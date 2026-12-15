@@ -11,6 +11,16 @@
 > **`b10fd662b41d4424a89b276532ec589bb740ab92`**. The non-force push to `origin` failed with GitHub HTTP 500;
 > `origin` remains empty and the local commit is intact. This report is a docs-only addendum after the merge.
 
+> **Update — 2026-12-15 finalization (later the same day):** this document records the consolidation as it stood at
+> 12:52 +07. Afterward the failed push was diagnosed (main-only pack 3.31 GiB > GitHub's 2 GiB push limit; a
+> 132.48 MiB historical recording > the 100 MiB hard per-file limit), a verified pre-publishing recovery checkpoint
+> was created, a policy-driven lightweight publisher with local asset manifest/restore was added, portable packaging
+> was validated, and — after explicit owner confirmation for the public repository — the lightweight snapshot was
+> published to `origin/main` from a separate workspace. Full local history/assets/approvals/candidates remain
+> preserved, so local `main` and `origin/main` intentionally do not share a SHA. See
+> [2026-12-15-finalization.md](2026-12-15-finalization.md), [INTEGRATION-STATUS.md](INTEGRATION-STATUS.md),
+> [RECOVERY.md](RECOVERY.md) and `docs/publishing/*`.
+
 ## 1. Initial repository state
 
 Audit started 2026-12-15 11:47 +07. Repository root is the independent `Dioramates` Git repository (the parent

@@ -167,3 +167,14 @@ tooling/docs/tests and later finalization changes; those are normal commits on t
 and are also exported in the public lightweight snapshot. The complete new bundle restores every branch, recovery
 ref, candidate branch and hidden checkpoint exactly as they existed at capture time. The older 11:55 checkpoint is
 still present and untouched at `20261215-1155-pre-consolidation`.
+
+## Final post-publication checkpoint
+
+After the final handoff commit (the docs/register commit following the verified code state `6949659`) and its
+lightweight publication, a compact final checkpoint is written to
+`C:\Users\phcar\Dioramates-recovery\20261215-final-postpublication`. It contains an all-refs Git bundle (including
+the final local `main` and every branch/recovery ref), a verified worktree copy of the final tracked tree, a
+SHA-256 manifest for that copy, a mirror-clone restore check and `FINAL-STATE.txt` with the final local main hash,
+remote main hash, workspace publication metadata and validation result. It is additive; neither earlier checkpoint
+is modified or deleted. The canonical file-level record of the final published source remains the remote
+`PUBLISH-SOURCE.json` and the final handoff answer.
