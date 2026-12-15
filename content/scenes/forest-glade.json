@@ -1,0 +1,733 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "forest-glade",
+    "title": "Curlet's Secret Garden",
+    "version": 4,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "P02 Secret Garden candidate. One mature tree_v3 landmark at the sakura focus shelters a mossy log bed tucked against the raised mound's camera-side rim; the pond opens at the right with one paired reed pocket behind the water while the near shore and west bank stay bare, and the quiet trail enters from the north boundary across low rear clumps to the short lane at the front east corner. The Milestone 02 arrangement is parked byte-identical under compositions.original and returns at one click. Provisional pending Studio review."
+  },
+  "label": "Curlet's Secret Garden",
+  "seed": 7,
+  "tiles": [
+    {
+      "id": "meadow_west",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "bush_round", "variant": "green", "rot": 20, "scale": 0.85 },
+        "ne": { "object": "mushroom_cluster", "variant": "coral", "rot": 200, "scale": 0.6 }
+      }
+    },
+    {
+      "id": "pines",
+      "type": "meadow",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "bush_round", "variant": "green", "rot": 20, "scale": 0.95 },
+        "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.7 },
+        "w": { "object": "mushroom_cluster", "variant": "coral", "rot": 300, "scale": 0.6 }
+      }
+    },
+    {
+      "id": "trailhead",
+      "type": "path_end",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.7 },
+        "ne": { "object": "flower_patch", "variant": "lilac", "rot": 90, "scale": 0.7 }
+      }
+    },
+    {
+      "id": "sakura",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_v3", "rot": 170, "offset": [0.2, -0.3] },
+        "s": { "object": "log_mossy", "rot": 0, "offset": [0.1, 0] },
+        "e": { "object": "flower_patch", "variant": "yellow", "rot": 40, "scale": 0.8, "offset": [0.15, 0.5] }
+      }
+    },
+    {
+      "id": "path_east",
+      "type": "meadow",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "s": { "object": "flower_patch", "variant": "yellow", "rot": 120, "scale": 0.55, "offset": [-0.2, 0.3] }
+      }
+    },
+    {
+      "id": "pond",
+      "type": "pond",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "n": { "object": "reeds", "rot": 0, "scale": 0.65, "offset": [0.47, -0.17] },
+        "ne": { "object": "reeds", "rot": 150, "scale": 0.85, "offset": [0.2, -0.1] },
+        "c": { "object": "lily_pads", "rot": 0, "offset": [-0.15, -0.1] }
+      }
+    },
+    {
+      "id": "mound",
+      "type": "meadow",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 1,
+      "slots": { "sw": { "object": "bush_round", "variant": "green", "rot": 40, "scale": 0.75 } }
+    },
+    { "id": "log_rest", "type": "path_end", "x": 1, "z": 2, "rot": 1, "level": 0, "slots": {} },
+    {
+      "id": "corner",
+      "type": "path_end",
+      "x": 2,
+      "z": 2,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "se": { "object": "bush_round", "variant": "green", "rot": 90, "scale": 0.85 },
+        "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.7 },
+        "s": { "object": "mushroom_cluster", "variant": "coral", "rot": 300, "scale": 0.6 }
+      }
+    }
+  ],
+  "creatures": [{ "id": "curlet-1", "species": "curlet", "variant": "peach", "name": "Sprig", "spawnTile": "log_rest" }],
+  "ambient": { "butterflies": 2, "fireflies": 14, "birds": 1, "clouds": 3 },
+  "scatterDensity": 1,
+  "compositions": {
+    "active": "secret-garden",
+    "layouts": {
+      "original": {
+        "label": "Original glade",
+        "guide": "thirds",
+        "story": "The Milestone 02 arrangement, parked byte-identical while the Secret Garden is on stage: the pond holds the centre with lily pads and a shore stone at its front corner, the raised mound and its old round tree close the back, and the stepping-stone lane drops down the east side to the mossy log where Sprig rests; the open middle and front meadows are the activity space.",
+        "focus": { "tile": "pond" },
+        "tiles": [
+          {
+            "id": "mound",
+            "type": "meadow",
+            "x": 0,
+            "z": 0,
+            "rot": 0,
+            "level": 1,
+            "slots": {
+              "c": { "object": "tree_round", "variant": "green", "rot": 20 },
+              "sw": { "object": "mushroom_cluster", "variant": "coral", "rot": 30 },
+              "ne": { "object": "flower_patch", "variant": "yellow", "rot": 0 }
+            }
+          },
+          {
+            "id": "pines",
+            "type": "meadow",
+            "x": 1,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "tree_pine", "rot": 10 },
+              "ne": { "object": "tree_pine", "rot": 70, "scale": 0.82 },
+              "s": { "object": "flower_patch", "variant": "white", "rot": 40 },
+              "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.8 }
+            }
+          },
+          {
+            "id": "trailhead",
+            "type": "path_end",
+            "x": 2,
+            "z": 0,
+            "rot": 2,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "stump", "rot": 0 },
+              "ne": { "object": "tree_pine", "rot": 140, "scale": 0.92 },
+              "w": { "object": "flower_patch", "variant": "lilac", "rot": 90, "scale": 0.9 }
+            }
+          },
+          {
+            "id": "sakura",
+            "type": "meadow",
+            "x": 0,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "e": { "object": "tree_round", "variant": "sakura", "rot": 200, "offset": [0.05, 0.05] },
+              "sw": { "object": "tree_pine", "rot": 30, "scale": 0.78 },
+              "nw": { "object": "rock_cluster", "variant": "plain", "rot": 120, "scale": 0.75 }
+            }
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 1,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "reeds", "rot": 0 },
+              "sw": { "object": "reeds", "rot": 150, "scale": 0.85 },
+              "c": { "object": "lily_pads", "rot": 0, "offset": [0.12, 0.1] },
+              "se": { "object": "rock_cluster", "variant": "plain", "rot": 40, "scale": 0.5 }
+            }
+          },
+          {
+            "id": "path_east",
+            "type": "path_straight",
+            "x": 2,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "e": { "object": "flower_patch", "variant": "pink", "rot": 15 },
+              "ne": { "object": "bush_round", "variant": "berry", "rot": 40, "scale": 0.85 }
+            }
+          },
+          {
+            "id": "meadow_west",
+            "type": "meadow",
+            "x": 0,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "c": { "object": "flower_patch", "variant": "pink", "rot": 0 },
+              "nw": { "object": "bush_round", "variant": "blossom", "rot": 20 },
+              "ne": { "object": "mushroom_cluster", "variant": "glowcap", "rot": 200, "scale": 0.9 },
+              "sw": { "object": "rock_cluster", "variant": "mossy", "rot": 60, "scale": 0.7 }
+            }
+          },
+          {
+            "id": "log_rest",
+            "type": "path_end",
+            "x": 1,
+            "z": 2,
+            "rot": 1,
+            "level": 0,
+            "slots": {
+              "w": { "object": "log_mossy", "rot": 90 },
+              "sw": { "object": "flower_patch", "variant": "yellow", "rot": 120, "scale": 0.85 }
+            }
+          },
+          {
+            "id": "corner",
+            "type": "path_corner",
+            "x": 2,
+            "z": 2,
+            "rot": 3,
+            "level": 0,
+            "slots": {
+              "se": { "object": "bush_round", "variant": "green", "rot": 180, "scale": 0.9 },
+              "s": { "object": "flower_patch", "variant": "white", "rot": 130, "scale": 0.8 },
+              "e": { "object": "mushroom_cluster", "variant": "coral", "rot": 300, "scale": 0.85 }
+            }
+          }
+        ]
+      },
+      "secret-garden": {
+        "label": "Curlet's Secret Garden",
+        "guide": "thirds",
+        "story": "The mature tree_v3 stands alone at the sakura focus and turns its low branch away from the camera while the mossy log bed rests against the raised mound's camera-side rim below it; the pond sits secondary at the right with reeds paired in one pocket behind the water, near shore and west bank left open, and the low rear clumps keep a clear view from the north boundary to the short lane at the front east corner.",
+        "focus": { "tile": "sakura", "slot": "c" }
+      },
+      "golden": {
+        "label": "Golden reach",
+        "guide": "golden",
+        "story": "A stepping-stone lane runs down the west rim and turns east to a mossy log on the pond's south-west shore; two pines crown a single raised knoll at the back while the sakura leans over the pond's north bank, and the quiet open middle meadow carries a loose spiral toward the water, which sits right of centre on the golden division.",
+        "focus": { "tile": "pond" },
+        "tiles": [
+          {
+            "id": "trailhead",
+            "type": "path_end",
+            "x": 0,
+            "z": 0,
+            "rot": 2,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "stump", "rot": 0 },
+              "e": { "object": "flower_patch", "variant": "lilac", "rot": 90 }
+            }
+          },
+          {
+            "id": "mound",
+            "type": "meadow",
+            "x": 1,
+            "z": 0,
+            "rot": 0,
+            "level": 1,
+            "slots": {
+              "nw": { "object": "tree_pine", "rot": 10 },
+              "ne": { "object": "tree_pine", "rot": 70 },
+              "sw": { "object": "mushroom_cluster", "variant": "coral", "rot": 30 }
+            }
+          },
+          {
+            "id": "sakura",
+            "type": "meadow",
+            "x": 2,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "s": { "object": "tree_round", "variant": "sakura", "rot": 200 },
+              "nw": { "object": "flower_patch", "variant": "pink", "rot": 15 }
+            }
+          },
+          {
+            "id": "path_east",
+            "type": "path_straight",
+            "x": 0,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "flower_patch", "variant": "white", "rot": 40 },
+              "sw": { "object": "flower_patch", "variant": "yellow", "rot": 15 }
+            }
+          },
+          {
+            "id": "pines",
+            "type": "meadow",
+            "x": 1,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "rock_cluster", "variant": "plain", "rot": 120 },
+              "se": { "object": "flower_patch", "variant": "white", "rot": 0 }
+            }
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 2,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "reeds", "rot": 0 },
+              "sw": { "object": "reeds", "rot": 150 },
+              "c": { "object": "lily_pads", "rot": 0, "offset": [0.12, 0.1] },
+              "se": { "object": "rock_cluster", "variant": "plain", "rot": 40 }
+            }
+          },
+          {
+            "id": "corner",
+            "type": "path_corner",
+            "x": 0,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "rock_cluster", "variant": "mossy", "rot": 200 },
+              "s": { "object": "flower_patch", "variant": "yellow", "rot": 130 }
+            }
+          },
+          {
+            "id": "log_rest",
+            "type": "path_end",
+            "x": 1,
+            "z": 2,
+            "rot": 3,
+            "level": 0,
+            "slots": {
+              "e": { "object": "log_mossy", "rot": 90 },
+              "se": { "object": "flower_patch", "variant": "pink", "rot": 120 }
+            }
+          },
+          {
+            "id": "meadow_west",
+            "type": "meadow",
+            "x": 2,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "n": { "object": "bush_round", "variant": "green", "rot": 0 },
+              "w": { "object": "flower_patch", "variant": "lilac", "rot": 90 }
+            }
+          }
+        ]
+      },
+      "symmetric": {
+        "label": "Twin banks",
+        "guide": "symmetric",
+        "story": "A still, formal clearing: two pine banks mirror each other across a centred pond, a single sakura stands on the axis behind the water's far corner, and the one deliberate break is the south lane, which ends at a mossy log on the east bank within reach of the water.",
+        "focus": { "tile": "pond" },
+        "tiles": [
+          {
+            "id": "sakura",
+            "type": "meadow",
+            "x": 0,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "mushroom_cluster", "variant": "glowcap", "rot": 200 },
+              "sw": { "object": "mushroom_cluster", "variant": "glowcap", "rot": 250 }
+            }
+          },
+          {
+            "id": "pines",
+            "type": "meadow",
+            "x": 1,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "tree_pine", "rot": 60 },
+              "s": { "object": "mushroom_cluster", "variant": "coral", "rot": 60 },
+              "w": { "object": "flower_patch", "variant": "white", "rot": 70 }
+            }
+          },
+          {
+            "id": "meadow_west",
+            "type": "meadow",
+            "x": 2,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "rock_cluster", "variant": "mossy", "rot": 250 },
+              "e": { "object": "flower_patch", "variant": "lilac", "rot": 0 }
+            }
+          },
+          {
+            "id": "mound",
+            "type": "meadow",
+            "x": 0,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "sw": { "object": "tree_pine", "rot": 30 },
+              "e": { "object": "mushroom_cluster", "variant": "coral", "rot": 30 },
+              "n": { "object": "flower_patch", "variant": "white", "rot": 20 }
+            }
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 1,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "tree_round", "variant": "sakura", "rot": 225 },
+              "ne": { "object": "reeds", "rot": 0 },
+              "sw": { "object": "reeds", "rot": 90 },
+              "c": { "object": "lily_pads", "rot": 0, "offset": [0.1, 0.1] }
+            }
+          },
+          {
+            "id": "log_rest",
+            "type": "path_end",
+            "x": 2,
+            "z": 1,
+            "rot": 2,
+            "level": 0,
+            "slots": {
+              "n": { "object": "log_mossy", "rot": 90 },
+              "w": { "object": "flower_patch", "variant": "yellow", "rot": 120 }
+            }
+          },
+          {
+            "id": "trailhead",
+            "type": "path_end",
+            "x": 0,
+            "z": 2,
+            "rot": 1,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "rock_cluster", "variant": "mossy", "rot": 200 },
+              "s": { "object": "flower_patch", "variant": "lilac", "rot": 90 }
+            }
+          },
+          {
+            "id": "path_east",
+            "type": "path_straight",
+            "x": 1,
+            "z": 2,
+            "rot": 1,
+            "level": 0,
+            "slots": { "n": { "object": "flower_patch", "variant": "pink", "rot": 15 } }
+          },
+          {
+            "id": "corner",
+            "type": "path_corner",
+            "x": 2,
+            "z": 2,
+            "rot": 3,
+            "level": 0,
+            "slots": {
+              "se": { "object": "rock_cluster", "variant": "plain", "rot": 45 },
+              "nw": { "object": "flower_patch", "variant": "white", "rot": 45 }
+            }
+          }
+        ]
+      },
+      "asymmetric": {
+        "label": "Wild bank",
+        "guide": "thirds",
+        "story": "A seesaw glade: the heavy pine bank rises on the west edge while the lane runs the quiet back of the glade and drops to a log above the pond, which sits open at the front-right third; the sakura marks the bend where the path turns down toward the water.",
+        "focus": { "tile": "pond" },
+        "tiles": [
+          {
+            "id": "trailhead",
+            "type": "path_end",
+            "x": 0,
+            "z": 0,
+            "rot": 1,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "stump", "rot": 0 },
+              "w": { "object": "flower_patch", "variant": "white", "rot": 90 }
+            }
+          },
+          {
+            "id": "path_east",
+            "type": "path_straight",
+            "x": 1,
+            "z": 0,
+            "rot": 1,
+            "level": 0,
+            "slots": {
+              "n": { "object": "flower_patch", "variant": "yellow", "rot": 40 },
+              "s": { "object": "rock_cluster", "variant": "mossy", "rot": 60 }
+            }
+          },
+          {
+            "id": "corner",
+            "type": "path_corner",
+            "x": 2,
+            "z": 0,
+            "rot": 2,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "tree_round", "variant": "sakura", "rot": 200 },
+              "sw": { "object": "rock_cluster", "variant": "plain", "rot": 120 }
+            }
+          },
+          {
+            "id": "mound",
+            "type": "meadow",
+            "x": 0,
+            "z": 1,
+            "rot": 0,
+            "level": 1,
+            "slots": {
+              "nw": { "object": "tree_pine", "rot": 10 },
+              "sw": { "object": "tree_pine", "rot": 70 },
+              "e": { "object": "mushroom_cluster", "variant": "coral", "rot": 30 }
+            }
+          },
+          {
+            "id": "sakura",
+            "type": "meadow",
+            "x": 1,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "flower_patch", "variant": "white", "rot": 0 },
+              "sw": { "object": "rock_cluster", "variant": "mossy", "rot": 60 }
+            }
+          },
+          {
+            "id": "log_rest",
+            "type": "path_end",
+            "x": 2,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "s": { "object": "log_mossy", "rot": 90 },
+              "se": { "object": "flower_patch", "variant": "pink", "rot": 120 }
+            }
+          },
+          {
+            "id": "meadow_west",
+            "type": "meadow",
+            "x": 0,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "n": { "object": "flower_patch", "variant": "pink", "rot": 0 },
+              "sw": { "object": "bush_round", "variant": "blossom", "rot": 20 }
+            }
+          },
+          {
+            "id": "pines",
+            "type": "meadow",
+            "x": 1,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "flower_patch", "variant": "lilac", "rot": 90 },
+              "se": { "object": "rock_cluster", "variant": "mossy", "rot": 200 }
+            }
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 2,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "reeds", "rot": 0 },
+              "sw": { "object": "reeds", "rot": 150 },
+              "c": { "object": "lily_pads", "rot": 0, "offset": [-0.12, -0.1] },
+              "se": { "object": "rock_cluster", "variant": "plain", "rot": 180 }
+            }
+          }
+        ]
+      },
+      "hybrid-grove": {
+        "label": "Hybrid grove (candidate)",
+        "guide": "thirds",
+        "story": "The original glade with its four trees replaced by the user's tree_v1..v4 as baked 2.5D impostors. A candidate for the hybrid pipeline comparison; the active layout is untouched.",
+        "focus": { "tile": "pond" },
+        "tiles": [
+          {
+            "id": "mound",
+            "type": "meadow",
+            "x": 0,
+            "z": 0,
+            "rot": 0,
+            "level": 1,
+            "slots": {
+              "c": { "object": "hybrid_tree_v1", "rot": 20 },
+              "sw": { "object": "mushroom_cluster", "variant": "coral", "rot": 30 },
+              "ne": { "object": "flower_patch", "variant": "yellow", "rot": 0 }
+            }
+          },
+          {
+            "id": "pines",
+            "type": "meadow",
+            "x": 1,
+            "z": 0,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "hybrid_tree_v2", "rot": 10, "offset": [0, 0.3] },
+              "ne": { "object": "hybrid_tree_v3", "rot": 70, "offset": [0, 0.3] },
+              "s": { "object": "flower_patch", "variant": "white", "rot": 40 },
+              "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.8 }
+            }
+          },
+          {
+            "id": "trailhead",
+            "type": "path_end",
+            "x": 2,
+            "z": 0,
+            "rot": 2,
+            "level": 0,
+            "slots": {
+              "nw": { "object": "stump", "rot": 0 },
+              "ne": { "object": "tree_pine", "rot": 140, "scale": 0.92 },
+              "w": { "object": "flower_patch", "variant": "lilac", "rot": 90, "scale": 0.9 }
+            }
+          },
+          {
+            "id": "sakura",
+            "type": "meadow",
+            "x": 0,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "e": { "object": "hybrid_tree_v4", "rot": 200, "offset": [0.05, 0.05] },
+              "sw": { "object": "tree_pine", "rot": 30, "scale": 0.78 },
+              "nw": { "object": "rock_cluster", "variant": "plain", "rot": 120, "scale": 0.75 }
+            }
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 1,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "ne": { "object": "reeds", "rot": 0 },
+              "sw": { "object": "reeds", "rot": 150, "scale": 0.85 },
+              "c": { "object": "lily_pads", "rot": 0, "offset": [0.12, 0.1] },
+              "se": { "object": "rock_cluster", "variant": "plain", "rot": 40, "scale": 0.5 }
+            }
+          },
+          {
+            "id": "path_east",
+            "type": "path_straight",
+            "x": 2,
+            "z": 1,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "e": { "object": "flower_patch", "variant": "pink", "rot": 15 },
+              "ne": { "object": "bush_round", "variant": "berry", "rot": 40, "scale": 0.85 }
+            }
+          },
+          {
+            "id": "meadow_west",
+            "type": "meadow",
+            "x": 0,
+            "z": 2,
+            "rot": 0,
+            "level": 0,
+            "slots": {
+              "c": { "object": "flower_patch", "variant": "pink", "rot": 0 },
+              "nw": { "object": "bush_round", "variant": "blossom", "rot": 20 },
+              "ne": { "object": "mushroom_cluster", "variant": "glowcap", "rot": 200, "scale": 0.9 },
+              "sw": { "object": "rock_cluster", "variant": "mossy", "rot": 60, "scale": 0.7 }
+            }
+          },
+          {
+            "id": "log_rest",
+            "type": "path_end",
+            "x": 1,
+            "z": 2,
+            "rot": 1,
+            "level": 0,
+            "slots": {
+              "w": { "object": "log_mossy", "rot": 90 },
+              "sw": { "object": "flower_patch", "variant": "yellow", "rot": 120, "scale": 0.85 }
+            }
+          },
+          {
+            "id": "corner",
+            "type": "path_corner",
+            "x": 2,
+            "z": 2,
+            "rot": 3,
+            "level": 0,
+            "slots": {
+              "se": { "object": "bush_round", "variant": "green", "rot": 180, "scale": 0.9 },
+              "s": { "object": "flower_patch", "variant": "white", "rot": 130, "scale": 0.8 },
+              "e": { "object": "mushroom_cluster", "variant": "coral", "rot": 300, "scale": 0.85 }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

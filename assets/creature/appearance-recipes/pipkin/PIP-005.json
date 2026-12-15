@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-005",
+  "slug": "petalop",
+  "name": "Petalop",
+  "family": "pipkin",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#E8C5D9",
+    "#CB96B7",
+    "#FFF0E0",
+    "#A4C6A2"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-005_BaseColor.png",
+  "parts": {
+    "ears": "petal",
+    "tail": "flower_puff",
+    "crown": "collar_leaves",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.glb"
+}

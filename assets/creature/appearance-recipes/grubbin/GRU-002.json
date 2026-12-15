@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-002",
+  "slug": "mudmunch",
+  "name": "Mudmunch",
+  "family": "grubbin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#C3A086",
+    "#A98270",
+    "#EAD8C0",
+    "#DCA6A5"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-002_BaseColor.png",
+  "parts": {
+    "nose": "heart",
+    "top": null,
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.glb"
+}

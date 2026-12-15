@@ -1,0 +1,649 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/standards.schema.json",
+  "title": "Pocket Biomes · standards",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "creatureBodyWidth": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit",
+        "creatureBodyWidth",
+        "note"
+      ]
+    },
+    "tile": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Tile footprint edge length (u)"
+        },
+        "cellsPerSide": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8,
+          "description": "Navigation/surface cells per tile edge"
+        },
+        "levelHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Height of one elevation level (u)"
+        },
+        "minLevel": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxLevel": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxStepLevels": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Max level difference a creature can hop across"
+        },
+        "baseDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Depth of the slab below level 0 (u)"
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Visible seam between neighbouring tiles (u)"
+        },
+        "capThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "capBevel": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cornerRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bodyInset": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bodyRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "waterDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Water surface below the cap top (u)"
+        },
+        "waterBank": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How far the pond opening grows past its water cells (u)"
+        },
+        "navSubdivision": {
+          "default": 1,
+          "description": "Navigation cells per surface cell, per axis. The surface grid stays cellsPerSide x cellsPerSide; paths and blocking run on this finer grid, so a creature smaller than a surface cell can pass between props",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "navClearance": {
+          "default": 0.175,
+          "description": "Extra radius (m) added around a solid footprint when it blocks navigation cells: how close a creature centre may come to a solid",
+          "type": "number",
+          "minimum": 0
+        },
+        "physicalClearance": {
+          "description": "Navigation blocking margin (m) beyond the creature capsule radius (M04). The one active clearance knob; old files without it keep their former navClearance, read as a conservative total blocking radius",
+          "type": "number",
+          "minimum": 0
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Named object slots in tile-local x,z (u), origin = tile centre"
+        }
+      },
+      "required": [
+        "size",
+        "cellsPerSide",
+        "levelHeight",
+        "minLevel",
+        "maxLevel",
+        "maxStepLevels",
+        "baseDepth",
+        "gap",
+        "capThickness",
+        "capBevel",
+        "cornerRadius",
+        "bodyInset",
+        "bodyRadius",
+        "waterDepth",
+        "waterBank",
+        "slots"
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "minBevelRatio": {
+          "type": "number",
+          "description": "Rounded parts: bevel/round radius >= ratio * smallest dimension"
+        },
+        "creaseAngleDeg": {
+          "type": "number"
+        },
+        "sphereSegments": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "latheSegments": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "vertexAO": {
+          "type": "object",
+          "properties": {
+            "ground": {
+              "type": "number"
+            },
+            "downFacing": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ground",
+            "downFacing"
+          ]
+        },
+        "tessellation": {
+          "default": {
+            "enabled": false,
+            "fullAt": 0.3,
+            "floor": 0.34
+          },
+          "description": "Controlled polygon density: segments follow the on-screen size of a part, not a global constant. A part below the floor of its own builder is unaffected",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Scale the segment counts of every part by its size, so a 2 cm petal does not get the segments of a 70 cm crown"
+            },
+            "fullAt": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "The largest half-extent (u) that still gets the full sphere and lathe segments; a smaller part gets sqrt(extent / fullAt) of them"
+            },
+            "floor": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1,
+              "description": "The least share of the segments any part keeps (the builders keep their own floors on top: 8 x 6 for a sphere, 8 around a lathe)"
+            }
+          },
+          "required": [
+            "enabled",
+            "fullAt",
+            "floor"
+          ]
+        }
+      },
+      "required": [
+        "minBevelRatio",
+        "creaseAngleDeg",
+        "sphereSegments",
+        "latheSegments",
+        "vertexAO"
+      ]
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "maxChroma": {
+          "type": "number",
+          "description": "OKLCH chroma ceiling for base colours"
+        },
+        "accentMaxChroma": {
+          "type": "number",
+          "description": "OKLCH chroma ceiling for colours flagged accent"
+        },
+        "minLightness": {
+          "type": "number"
+        },
+        "maxLightness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "maxChroma",
+        "accentMaxChroma",
+        "minLightness",
+        "maxLightness"
+      ]
+    },
+    "creature": {
+      "type": "object",
+      "properties": {
+        "heightRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "widthRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "eyeLineRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "maxSignatureFeatures": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "maxDetailFeatures": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "heightRange",
+        "widthRange",
+        "eyeLineRange",
+        "maxSignatureFeatures",
+        "maxDetailFeatures"
+      ]
+    },
+    "scale": {
+      "default": {
+        "metersPerUnit": 1,
+        "human": {
+          "height": 1.75,
+          "shoulderWidth": 0.46,
+          "eyeHeight": 1.63
+        },
+        "creature": {
+          "maxHeight": 1,
+          "maxPeakHeight": 1.75,
+          "restClips": [
+            "idle",
+            "walk",
+            "rest",
+            "sleep",
+            "sit_rest",
+            "observe"
+          ],
+          "sizeFollowsRarity": false
+        },
+        "treeToCreatureMin": 3,
+        "categories": {
+          "tree": {
+            "height": [
+              3,
+              7
+            ],
+            "note": "A young to mid-sized tree: clearly taller than a person."
+          },
+          "bush": {
+            "height": [
+              0.5,
+              1.6
+            ],
+            "note": "Knee to head height."
+          },
+          "rock": {
+            "height": [
+              0.2,
+              1
+            ],
+            "note": "Boulders, not pebbles."
+          },
+          "flower": {
+            "height": [
+              0.15,
+              1.5
+            ],
+            "note": "Meadow flowers 0.2 to 0.5 m; reeds and cattails reach 1.5 m."
+          },
+          "mushroom": {
+            "height": [
+              0.06,
+              0.3
+            ],
+            "note": "Real mushrooms are small; a fantasy glowcap may reach 0.3 m."
+          },
+          "log": {
+            "height": [
+              0.25,
+              0.7
+            ],
+            "note": "A fallen log or a stump."
+          },
+          "water": {
+            "height": [
+              0,
+              0.15
+            ],
+            "note": "Lily pads and floating plants."
+          },
+          "decor": {
+            "height": [
+              0.05,
+              2
+            ],
+            "note": "Anything else."
+          }
+        }
+      },
+      "description": "World Scale Standard (ADR 0022): metric units, the calibration human, the creature size limit and the real-world proportion ranges",
+      "type": "object",
+      "properties": {
+        "metersPerUnit": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Metres in one world unit. The standard is 1: a unit is a metre, a tile is 2 m across and the calibration human is 1.75 u tall"
+        },
+        "human": {
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Calibration mannequin (m): the proposed human reference every size is judged against"
+            },
+            "shoulderWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "eyeHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "height",
+            "shoulderWidth",
+            "eyeHeight"
+          ]
+        },
+        "creature": {
+          "type": "object",
+          "properties": {
+            "maxHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "No creature may stand taller than this in a normal standing or resting pose, permanent features (curl, bud, leaf, ears) included (m)"
+            },
+            "restClips": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Animation clips whose poses count as normal standing or resting; the tallest pose among them is the creature height"
+            },
+            "maxPeakHeight": {
+              "default": 1.75,
+              "description": "Not even a leap or a stretch may carry a creature above this height (m): the calibration human",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sizeFollowsRarity": {
+              "type": "boolean",
+              "description": "Must stay false: rarity, variants, finishes and placements never change a creature size"
+            }
+          },
+          "required": [
+            "maxHeight",
+            "restClips",
+            "sizeFollowsRarity"
+          ]
+        },
+        "treeToCreatureMin": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "A tree must be at least this many times taller than the tallest creature, so creatures are visibly smaller than trees"
+        },
+        "categories": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "height": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Plausible height range (m) of a fully grown object of this category, at placement scale 1"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "height",
+              "note"
+            ]
+          },
+          "description": "Real-world proportion ranges per object category (key = object category)"
+        }
+      },
+      "required": [
+        "metersPerUnit",
+        "human",
+        "creature",
+        "treeToCreatureMin",
+        "categories"
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "pitchDeg": {
+          "type": "number"
+        },
+        "yawDeg": {
+          "type": "number"
+        },
+        "fov": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "pitchDeg",
+        "yawDeg",
+        "fov"
+      ]
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "budgets": {
+          "type": "object",
+          "properties": {
+            "sceneTriangles": {
+              "type": "number"
+            },
+            "creatureTriangles": {
+              "type": "number"
+            },
+            "drawCalls": {
+              "type": "number"
+            },
+            "jsHeapMB": {
+              "type": "number"
+            },
+            "idleCpuPercent": {
+              "type": "number"
+            },
+            "memoryMB": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sceneTriangles",
+            "creatureTriangles",
+            "drawCalls",
+            "jsHeapMB",
+            "idleCpuPercent",
+            "memoryMB"
+          ]
+        }
+      },
+      "required": [
+        "budgets"
+      ]
+    },
+    "naming": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "units",
+    "tile",
+    "geometry",
+    "palette",
+    "creature",
+    "camera",
+    "performance",
+    "naming"
+  ]
+}

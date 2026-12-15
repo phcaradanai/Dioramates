@@ -1,0 +1,82 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T04:39:18.181Z",
+  "secondsPerTier": 3,
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = user interacting (fpsActive), idle = ambient after adaptive.idleAfterSeconds (fpsIdle), background = deep idle after 6× that (fpsBackground). A hidden window renders nothing and simulates at adaptive.hiddenSimHz.",
+  "firstFrameMs": 2043,
+  "results": [
+    {
+      "tier": "high",
+      "phase": "active",
+      "fps": 59.87,
+      "frameMs": 3.48,
+      "frameP95Ms": 4.37,
+      "frameMaxMs": 6,
+      "gpuMs": 1.174,
+      "gpuMaxMs": 4.95,
+      "simMs": 0.92,
+      "renderMs": 2.56,
+      "calls": 372.67,
+      "triangles": 376001.33,
+      "heapMB": 40.4,
+      "cpuPercent": 3.71,
+      "memMB": 907.4,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 129.1
+        },
+        "GPU": {
+          "cpu": 1.84,
+          "memMB": 376.7
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 46.9
+        },
+        "Tab": {
+          "cpu": 1.86,
+          "memMB": 354.7
+        }
+      }
+    }
+  ]
+}

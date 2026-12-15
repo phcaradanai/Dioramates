@@ -1,0 +1,5 @@
+# Canonical content is byte-exact LF: `npm run format:check` and `npm run schemas:check` compare bytes.
+# Without this, core.autocrlf=true (the Windows default) checks files out as CRLF and fails them.
+* text=auto eol=lf
+*.png binary
+*.webp binary

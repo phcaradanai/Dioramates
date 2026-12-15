@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-003",
+  "slug": "peachsky",
+  "name": "Peachsky",
+  "family": "nimbus",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#F4D1BB",
+    "#EAB4AC",
+    "#F9E5D1",
+    "#DDA2AE"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-003_BaseColor.png",
+  "parts": {
+    "crown": "swirl_bun",
+    "sides": null,
+    "tail": null,
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.glb"
+}

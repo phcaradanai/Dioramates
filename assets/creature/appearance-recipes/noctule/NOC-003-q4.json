@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-003",
+  "slug": "mochibat",
+  "name": "Mochibat",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-003-mochibat-q4-r01/NOC-003-q4-r01.runtime.glb",
+  "palette": [
+    "#F0DDC6",
+    "#BFA18D",
+    "#D8B8A4",
+    "#E9B5AC"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "cat ears, mocha scalloped wings, tiny bob tail",
+    "markings": "organic latte-brown calico patches",
+    "expression": "happy closed arc eyes, open D-smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-003-mochibat-q4-r01/NOC-003-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-003-mochibat-q4-r01/NOC-003-q4-r01.runtime.glb",
+  "recipeId": "NOC-003-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

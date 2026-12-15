@@ -1,0 +1,78 @@
+{
+  "boardId": "CUR-006",
+  "recipeId": "CUR-006-q4",
+  "slug": "frostbud",
+  "name": "Frostbud",
+  "family": "curlet",
+  "rarity": "rare",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "51f815c",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#CCE7EF",
+    "#A7C3E4",
+    "#E1D5F5",
+    "#F8FFFF"
+  ],
+  "materialPreset": "translucent_frost_crystal",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_BaseColor.png",
+      "sha256": "5fba0ab4329e49d0424db0f6f8582d854467e4e6fb865fee876b42a6a528125d",
+      "bytes": 145104
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_ORM.png",
+      "sha256": "851b4160a5bf5dc646ae845ab788e8afd6de1631235ab3a308bfc713b4eed84b",
+      "bytes": 2658753
+    }
+  ],
+  "parts": {
+    "crown": "frost_crystals",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-006-Q4_crystal_main",
+    "CUR-006-Q4_crystal_l",
+    "CUR-006-Q4_crystal_r",
+    "CUR-006-Q4_tail_puff"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.glb",
+  "sourceBlendSha256": "3fe02571bc6bad375fb16d10ef80ba9817f4e2b0e06ef6d98176443e8ae47cfd",
+  "sourceGlbSha256": "9fce78f27f45e3e6b771eeb6756182cdf79ca6fa3fdb813d84bcb53ace30653c",
+  "metrics": {
+    "totalTris": 9216,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 72.07,
+      "height_z": 73.08,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

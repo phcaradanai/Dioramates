@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "maxLaunchSpeed": 3.4,
+  "minReach": 0.3,
+  "maxReach": 1.2,
+  "maxRise": 0.25,
+  "maxDrop": 0.25,
+  "maxAirSpeed": 2.2,
+  "apexMin": 0.18,
+  "apexPerMeter": 0.12,
+  "apexMax": 0.4,
+  "clearance": 0.03,
+  "anticipation": { "time": 0.32, "squash": 0.12, "faceTolerance": 0.3, "alignWait": 0.6 },
+  "recovery": { "time": 0.4 },
+  "airborneGrace": 0.6,
+  "pose": { "stretch": 0.14, "tuck": 0.55, "tuckRate": 14, "landing": 1 }
+}

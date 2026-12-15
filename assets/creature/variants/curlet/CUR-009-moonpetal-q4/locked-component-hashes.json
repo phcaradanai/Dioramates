@@ -1,0 +1,112 @@
+{
+  "base_revision": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 11,
+  "hashes": {
+    "CUR-010-Q2_body": {
+      "before": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "after": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "match": true
+    },
+    "CUR-010-Q2_eye_l": {
+      "before": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "after": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "match": true
+    },
+    "CUR-010-Q2_eye_r": {
+      "before": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "after": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "match": true
+    },
+    "CUR-010-Q2_mouth": {
+      "before": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "after": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "match": true
+    },
+    "CUR-010-Q2_foot_l": {
+      "before": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "after": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "match": true
+    },
+    "CUR-010-Q2_foot_r": {
+      "before": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "after": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "after": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "match": true
+    },
+    "socket_crown_l": {
+      "before": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "after": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "match": true
+    },
+    "socket_crown_r": {
+      "before": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "after": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "after": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012",
+      "after": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012",
+      "match": true
+    }
+  },
+  "crescent_transform_lock": {
+    "locked_other_count": 13,
+    "all_other_identical": true,
+    "crescent_local_mesh_sha256_identical": true,
+    "crescent_local_mesh_sha256": "52511ecb6f2f9ef8cba4ba087116635285197af3670a9c360f85aec5e8ee9b8c",
+    "moon_location": [
+      0.01787,
+      -0.07267,
+      0.65068
+    ],
+    "moon_rotation_euler_deg": [
+      -19.76,
+      -4.076,
+      8.359
+    ],
+    "crown_contact_surface_z_m": 0.51577,
+    "crescent_min_z_m": 0.50477,
+    "crescent_max_z_m": 0.77639,
+    "seat_penetration_cm": 1.1,
+    "hashes_before_other": {
+      "CUR-010-Q2_body": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "CUR-010-Q2_eye_l": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "CUR-010-Q2_eye_r": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "CUR-010-Q2_mouth": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "CUR-010-Q2_foot_l": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "CUR-010-Q2_foot_r": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "CUR-009-Q4_petal_ear_l": "cf5372ebbab9e6baa41fd204780e943a365dde11a0add56289894e5d4012b6d7",
+      "CUR-009-Q4_petal_ear_r": "8e195ac76724da02c6df4575b587e2173eaae2b17a5b0476fe1ad5be943579b7",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    },
+    "hashes_after_other": {
+      "CUR-010-Q2_body": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "CUR-010-Q2_eye_l": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "CUR-010-Q2_eye_r": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "CUR-010-Q2_mouth": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "CUR-010-Q2_foot_l": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "CUR-010-Q2_foot_r": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "CUR-009-Q4_petal_ear_l": "cf5372ebbab9e6baa41fd204780e943a365dde11a0add56289894e5d4012b6d7",
+      "CUR-009-Q4_petal_ear_r": "8e195ac76724da02c6df4575b587e2173eaae2b17a5b0476fe1ad5be943579b7",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    }
+  }
+}

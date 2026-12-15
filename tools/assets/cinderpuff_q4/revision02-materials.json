@@ -1,0 +1,30 @@
+{
+  "White Gold Pearl": {
+    "blender": {
+      "Roughness": 0.46, "IOR": 1.46, "Coat Weight": 0.43, "Coat Roughness": 0.21,
+      "Thin Film Thickness": 345, "Thin Film IOR": 1.43
+    },
+    "film": 0.22
+  },
+  "Crest Pearl": {
+    "blender": {
+      "Roughness": 0.305, "IOR": 1.48, "Coat Weight": 0.7, "Coat Roughness": 0.115,
+      "Transmission Weight": 0.18, "Thin Film Thickness": 410, "Thin Film IOR": 1.46
+    },
+    "film": 0.48, "depth": 0.048, "attenuationColor": [1, 0.9, 0.79], "attenuationDistance": 0.21
+  },
+  "Champagne Solar Glass": {
+    "blender": {
+      "Roughness": 0.26, "IOR": 1.49, "Coat Weight": 0.67, "Coat Roughness": 0.14,
+      "Transmission Weight": 0.24, "Thin Film Thickness": 340, "Thin Film IOR": 1.45
+    },
+    "film": 0.34, "depth": 0.052, "attenuationColor": [1, 0.85, 0.64], "attenuationDistance": 0.19
+  },
+  "Crescent Solar Pearl": {
+    "blender": {
+      "Roughness": 0.245, "IOR": 1.47, "Coat Weight": 0.74, "Coat Roughness": 0.115,
+      "Transmission Weight": 0.29, "Thin Film Thickness": 440, "Thin Film IOR": 1.44
+    },
+    "film": 0.56, "depth": 0.075, "attenuationColor": [1, 0.88, 0.9], "attenuationDistance": 0.23
+  }
+}

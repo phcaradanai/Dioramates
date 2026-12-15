@@ -1,0 +1,221 @@
+{
+  "base_revision": "451acdd (CUR-010-q3-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 12,
+  "hashes": {
+    "CUR-010-Q2_body": {
+      "before": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "after": "432fd19d221df566ffd75e59a1242cab2c18a07ebbd233d390bde45f45ea726a",
+      "match": true
+    },
+    "CUR-010-Q2_eye_l": {
+      "before": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "after": "1b9225a489a301b05627742eb27e7ca45335f49474f35efa94bacb8110d96c72",
+      "match": true
+    },
+    "CUR-010-Q2_eye_r": {
+      "before": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "after": "feafc156c36c6fa4035b2aa61bb0dc704f278cee6f887325cb89221b2c38a0cf",
+      "match": true
+    },
+    "CUR-010-Q2_mouth": {
+      "before": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "after": "f0de0057ae73158d993d99c494c9ceb09a6ddd1045902988a87cf8f3274bd769",
+      "match": true
+    },
+    "CUR-010-Q2_foot_l": {
+      "before": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "after": "423cc2b7d0db943b5d0a9b8d29e12d8af2c6c0f0f818a40bde47b6d8b3da9b4f",
+      "match": true
+    },
+    "CUR-010-Q2_foot_r": {
+      "before": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "after": "154408706557859719c1be3c5a460b060be263f917b4d32a86d7910c333d1a26",
+      "match": true
+    },
+    "CUR-010-Q2_calyx": {
+      "before": "2aa5fa4f083946c185b559a01643036e068ded24c16bbbd6d64e94336bd13692",
+      "after": "2aa5fa4f083946c185b559a01643036e068ded24c16bbbd6d64e94336bd13692",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "after": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "match": true
+    },
+    "socket_crown_l": {
+      "before": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "after": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "match": true
+    },
+    "socket_crown_r": {
+      "before": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "after": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "after": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012",
+      "after": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012",
+      "match": true
+    }
+  },
+  "material_only_polish_lock": {
+    "locked_objects_count": 19,
+    "all_objects_geom_xform_vcol_identical": true,
+    "locked_non_crystal_materials_count": 5,
+    "all_non_crystal_materials_identical": true,
+    "modified_material": "Mat_CUR-010-Q4_Crystal",
+    "object_hashes": {
+      "CUR-010-Q2_body": "bcffe0c732ec4cd1b53742223bb15d08bb8cb7587522c37114df14f311830907",
+      "CUR-010-Q2_eye_l": "a1c5d08c09db8af113d8a135fb363c4f68bc78ada9f97ee4da04ae1f7a8a0098",
+      "CUR-010-Q2_eye_r": "3dc49fd385dc59ddf5e8b2689cf1b5e1c4731c97a8b70834a44d366a924cb92e",
+      "CUR-010-Q2_mouth": "6886cfcdba9b6c415045a9aa6b9c8699eb75c8dcbdc4f085083b6f16a0957ef4",
+      "CUR-010-Q2_foot_l": "7726e0e8d7f9ab962a111b6bde4c34fa9be2ee58ac941a3570dc7236e0015d4a",
+      "CUR-010-Q2_foot_r": "4f2ee03d5652eb2dc75732216d78c7b274124ca05b8b5854a27ccf773a1d3cd1",
+      "CUR-010-Q2_calyx": "560982246a66a93091e3681a8252aeb3e173f40c0c3965578d014f9ab9264372",
+      "CUR-010-Q4_lotus_c": "193a297cb78a439da794e21ee149ae0033f527f84f5765f6ee872880a522d01e",
+      "CUR-010-Q4_lotus_l": "45509b1e71c9f5fa8495eb3c43fdea46737ad286a4ad5f1d383bfc6784856d6d",
+      "CUR-010-Q4_lotus_r": "a9fc623888a442f9c0ed87e0e7662e612d0bf1e9b7593bfdb74bab246116893d",
+      "CUR-010-Q4_tail_crystal": "000cf0ea551f7fdc004f764868089910ae9dddced193d6187024ec5bb2ace6cb",
+      "CUR-010-Q4_brow_l": "c71e7e18b3bb62f81870e98ced304b8877b0d333166b37da24a177a9b749eca4",
+      "CUR-010-Q4_brow_r": "d2128a9ac869337163e788872759279e9b2edd81ec3f2503d9143a848bb1809b",
+      "CUR-010-Q2_root": "f4168b2d2449a23e9442f3be75828166affd3d40b76f39b99db7b32c7c40de81",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    },
+    "non_crystal_material_hashes": {
+      "Mat_CUR-010-Q2_Body": "c73aa028b3818920ebe6035de9955949866ccb4b07fd3d8aa6081f36fcc9b56e",
+      "Mat_CUR-010-Q2_Eye": "ef9fd872b86947e3c586d2c25f0407566814393b5e3582e7c4adaf6ec4c9cfe1",
+      "Mat_CUR-010-Q2_Feet": "3b2f8504fb97e364b4161b2a8a216ecf2bcdf4c28cb0f03450891c71db38e7fc",
+      "Mat_CUR-010-Q2_Calyx": "d8ae0d41a74853d63c173a3d624dc525a6cc0d7c8d6d439f8c3b2133283f506d",
+      "Mat_CUR-010-Q2_Ink": "3953ee94bc164e6d4f77d22de222205a157f158b23004e26b79cc912a915ba53"
+    }
+  },
+  "q1_crystal_material_restore_lock": {
+    "source_material_commit": "12b39e4 (CUR-010-q1-source.blend / Mat_CUR-010-Q1_Crystal)",
+    "locked_objects_count": 19,
+    "all_objects_geom_xform_vcol_identical": true,
+    "locked_non_crystal_materials_count": 5,
+    "all_non_crystal_materials_identical": true,
+    "modified_material": "Mat_CUR-010-Q4_Crystal",
+    "object_hashes": {
+      "CUR-010-Q2_body": "bcffe0c732ec4cd1b53742223bb15d08bb8cb7587522c37114df14f311830907",
+      "CUR-010-Q2_eye_l": "a1c5d08c09db8af113d8a135fb363c4f68bc78ada9f97ee4da04ae1f7a8a0098",
+      "CUR-010-Q2_eye_r": "3dc49fd385dc59ddf5e8b2689cf1b5e1c4731c97a8b70834a44d366a924cb92e",
+      "CUR-010-Q2_mouth": "6886cfcdba9b6c415045a9aa6b9c8699eb75c8dcbdc4f085083b6f16a0957ef4",
+      "CUR-010-Q2_foot_l": "7726e0e8d7f9ab962a111b6bde4c34fa9be2ee58ac941a3570dc7236e0015d4a",
+      "CUR-010-Q2_foot_r": "4f2ee03d5652eb2dc75732216d78c7b274124ca05b8b5854a27ccf773a1d3cd1",
+      "CUR-010-Q2_calyx": "560982246a66a93091e3681a8252aeb3e173f40c0c3965578d014f9ab9264372",
+      "CUR-010-Q4_lotus_c": "193a297cb78a439da794e21ee149ae0033f527f84f5765f6ee872880a522d01e",
+      "CUR-010-Q4_lotus_l": "45509b1e71c9f5fa8495eb3c43fdea46737ad286a4ad5f1d383bfc6784856d6d",
+      "CUR-010-Q4_lotus_r": "a9fc623888a442f9c0ed87e0e7662e612d0bf1e9b7593bfdb74bab246116893d",
+      "CUR-010-Q4_tail_crystal": "000cf0ea551f7fdc004f764868089910ae9dddced193d6187024ec5bb2ace6cb",
+      "CUR-010-Q4_brow_l": "c71e7e18b3bb62f81870e98ced304b8877b0d333166b37da24a177a9b749eca4",
+      "CUR-010-Q4_brow_r": "d2128a9ac869337163e788872759279e9b2edd81ec3f2503d9143a848bb1809b",
+      "CUR-010-Q2_root": "f4168b2d2449a23e9442f3be75828166affd3d40b76f39b99db7b32c7c40de81",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    },
+    "non_crystal_material_hashes": {
+      "Mat_CUR-010-Q2_Body": "c73aa028b3818920ebe6035de9955949866ccb4b07fd3d8aa6081f36fcc9b56e",
+      "Mat_CUR-010-Q2_Eye": "ef9fd872b86947e3c586d2c25f0407566814393b5e3582e7c4adaf6ec4c9cfe1",
+      "Mat_CUR-010-Q2_Feet": "3b2f8504fb97e364b4161b2a8a216ecf2bcdf4c28cb0f03450891c71db38e7fc",
+      "Mat_CUR-010-Q2_Calyx": "d8ae0d41a74853d63c173a3d624dc525a6cc0d7c8d6d439f8c3b2133283f506d",
+      "Mat_CUR-010-Q2_Ink": "3953ee94bc164e6d4f77d22de222205a157f158b23004e26b79cc912a915ba53"
+    }
+  },
+  "crown_geometry_cand_c_lock": {
+    "material_source": "CUR-010-q4-cand_c.blend (Mat_CUR-010-Q4_Crystal Candidate C)",
+    "locked_non_crown_objects_count": 16,
+    "all_non_crown_identical": true,
+    "locked_materials_count": 6,
+    "all_materials_identical": true,
+    "replaced_crown_meshes": [
+      "CUR-010-Q4_lotus_c",
+      "CUR-010-Q4_lotus_l",
+      "CUR-010-Q4_lotus_r"
+    ],
+    "object_hashes": {
+      "CUR-010-Q2_body": "bcffe0c732ec4cd1b53742223bb15d08bb8cb7587522c37114df14f311830907",
+      "CUR-010-Q2_eye_l": "a1c5d08c09db8af113d8a135fb363c4f68bc78ada9f97ee4da04ae1f7a8a0098",
+      "CUR-010-Q2_eye_r": "3dc49fd385dc59ddf5e8b2689cf1b5e1c4731c97a8b70834a44d366a924cb92e",
+      "CUR-010-Q2_mouth": "6886cfcdba9b6c415045a9aa6b9c8699eb75c8dcbdc4f085083b6f16a0957ef4",
+      "CUR-010-Q2_foot_l": "7726e0e8d7f9ab962a111b6bde4c34fa9be2ee58ac941a3570dc7236e0015d4a",
+      "CUR-010-Q2_foot_r": "4f2ee03d5652eb2dc75732216d78c7b274124ca05b8b5854a27ccf773a1d3cd1",
+      "CUR-010-Q2_calyx": "560982246a66a93091e3681a8252aeb3e173f40c0c3965578d014f9ab9264372",
+      "CUR-010-Q4_tail_crystal": "000cf0ea551f7fdc004f764868089910ae9dddced193d6187024ec5bb2ace6cb",
+      "CUR-010-Q4_brow_l": "c71e7e18b3bb62f81870e98ced304b8877b0d333166b37da24a177a9b749eca4",
+      "CUR-010-Q4_brow_r": "d2128a9ac869337163e788872759279e9b2edd81ec3f2503d9143a848bb1809b",
+      "CUR-010-Q2_root": "f4168b2d2449a23e9442f3be75828166affd3d40b76f39b99db7b32c7c40de81",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    },
+    "material_hashes": {
+      "Mat_CUR-010-Q2_Body": "b519ca6dea0b46cc8f1f62fd5ae0b15bd394e6c3eb752a8b3a86da1036263994",
+      "Mat_CUR-010-Q2_Eye": "fd7ddaddadeddfe1a9123b9877b23946c3d3aa59be479a5a9f1c5d6e0f228635",
+      "Mat_CUR-010-Q2_Feet": "ad2fcfcbdd81dcd7da1bcb6469e8efac7b9b48f6010d8b2b7f6703b3bb6bf16c",
+      "Mat_CUR-010-Q2_Calyx": "f685c6166523badfe26812365e9e85b3a494efc706487f49be72000e93ebaafe",
+      "Mat_CUR-010-Q2_Ink": "f61016caa55806f2c2427a915bc8cf894d38ed059fe46ed2e70d8b84a51984e4",
+      "Mat_CUR-010-Q4_Crystal": "a4bf95771e67b87b887ee4f30ff8d1696353dd99ac39ef06805e64234439fdd8"
+    }
+  },
+  "cand_c_minimal_crown_lock": {
+    "restored_from": "CUR-010-q4-cand_c.blend (c66b3ee)",
+    "locked_non_crown_objects_count": 16,
+    "all_non_crown_identical": true,
+    "locked_materials_count": 6,
+    "all_materials_identical": true,
+    "crown_topology_vcol_uv_identical": true,
+    "crown_topology_hashes": {
+      "CUR-010-Q4_lotus_c": "08301ed0a4be953a90ea1222b55de8fc50af1c0255e98e97f79654bb160f71ee",
+      "CUR-010-Q4_lotus_l": "754dcec3ef8e5e7973b0e75113e01a5db7d6cde6f85938532f1ddd331c181816",
+      "CUR-010-Q4_lotus_r": "c2569236d908999b08d452dde99fef7b2e76e3b8174d23c2232a84aadd747f5f"
+    },
+    "adjustments": {
+      "lotus_c_x_scale": 1.12,
+      "lotus_l_tilt_deg": -6.5,
+      "lotus_r_tilt_deg": 6.5,
+      "side_lift_z_m": 0.008
+    },
+    "object_hashes": {
+      "CUR-010-Q2_body": "bcffe0c732ec4cd1b53742223bb15d08bb8cb7587522c37114df14f311830907",
+      "CUR-010-Q2_eye_l": "a1c5d08c09db8af113d8a135fb363c4f68bc78ada9f97ee4da04ae1f7a8a0098",
+      "CUR-010-Q2_eye_r": "3dc49fd385dc59ddf5e8b2689cf1b5e1c4731c97a8b70834a44d366a924cb92e",
+      "CUR-010-Q2_mouth": "6886cfcdba9b6c415045a9aa6b9c8699eb75c8dcbdc4f085083b6f16a0957ef4",
+      "CUR-010-Q2_foot_l": "7726e0e8d7f9ab962a111b6bde4c34fa9be2ee58ac941a3570dc7236e0015d4a",
+      "CUR-010-Q2_foot_r": "4f2ee03d5652eb2dc75732216d78c7b274124ca05b8b5854a27ccf773a1d3cd1",
+      "CUR-010-Q2_calyx": "560982246a66a93091e3681a8252aeb3e173f40c0c3965578d014f9ab9264372",
+      "CUR-010-Q4_tail_crystal": "000cf0ea551f7fdc004f764868089910ae9dddced193d6187024ec5bb2ace6cb",
+      "CUR-010-Q4_brow_l": "c71e7e18b3bb62f81870e98ced304b8877b0d333166b37da24a177a9b749eca4",
+      "CUR-010-Q4_brow_r": "d2128a9ac869337163e788872759279e9b2edd81ec3f2503d9143a848bb1809b",
+      "CUR-010-Q2_root": "f4168b2d2449a23e9442f3be75828166affd3d40b76f39b99db7b32c7c40de81",
+      "socket_head_top": "53575804bf196cfd30a530594ad356b3e65bcd475911a1ff3256a35c0cd57bc5",
+      "socket_crown_l": "7f84b51a780d3d246f7a0431b4f129726e3deb374f8fec1a3582b800a25a20fa",
+      "socket_crown_r": "d8f5937f47019a4498dacf650daba1bf4264c1a5f48edac21f5967c99ccbfb13",
+      "socket_face_center": "f3bbf468c9aa356b8f0445c64f0b0dcf5226af97edefe367e4e21f8e27c3b821",
+      "socket_tail_root": "014b81db05a4f960882bd33f03c318fb4e10d88c9fc62250a1eed109b01d0012"
+    },
+    "material_hashes": {
+      "Mat_CUR-010-Q2_Body": "b519ca6dea0b46cc8f1f62fd5ae0b15bd394e6c3eb752a8b3a86da1036263994",
+      "Mat_CUR-010-Q2_Eye": "fd7ddaddadeddfe1a9123b9877b23946c3d3aa59be479a5a9f1c5d6e0f228635",
+      "Mat_CUR-010-Q2_Feet": "ad2fcfcbdd81dcd7da1bcb6469e8efac7b9b48f6010d8b2b7f6703b3bb6bf16c",
+      "Mat_CUR-010-Q2_Calyx": "f685c6166523badfe26812365e9e85b3a494efc706487f49be72000e93ebaafe",
+      "Mat_CUR-010-Q2_Ink": "f61016caa55806f2c2427a915bc8cf894d38ed059fe46ed2e70d8b84a51984e4",
+      "Mat_CUR-010-Q4_Crystal": "a4bf95771e67b87b887ee4f30ff8d1696353dd99ac39ef06805e64234439fdd8"
+    }
+  }
+}

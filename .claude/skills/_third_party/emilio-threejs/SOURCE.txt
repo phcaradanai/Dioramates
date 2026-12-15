@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/emiliodominguez/threejs-skills at commit ac4464c88ea395fc7df938de8db912b81d18c768 (MIT).
+See content/skills.json (sources.emilio-threejs) for what was inspected, copied and left out.

@@ -1,0 +1,115 @@
+{
+  "id": "CUR-010",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "revision": "q3",
+  "status": "provisional",
+  "approval_state": "awaiting_human_visual_review",
+  "base_revision": "e7f109b (CUR-010-q2-source.blend)",
+  "crystal_donor_revision": "12b39e4 (CUR-010-q1-source.blend)",
+  "rejected_revision": "a20c77e",
+  "source_blend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q3/CUR-010-q3-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q3/CUR-010-q3-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 9116,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 83.16,
+      "height_z": 76.52,
+      "min_z_m": 0.0
+    },
+    "qa_check": {
+      "pass": true,
+      "objects_checked": 13,
+      "errors": 0,
+      "zfighting": 0,
+      "back_to_back": 0,
+      "floating": 0,
+      "ground_z": 0.0
+    },
+    "khronos_gltf_validator": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15
+    },
+    "threejs_webgl2_verified": true
+  },
+  "component_inheritance": {
+    "locked_from_q2_sha256_verified": true,
+    "locked_count": 12,
+    "locked_objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "CUR-010-Q2_calyx",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "locked_hashes_file": "assets/creature/variants/curlet/CUR-010-aurorabloom-q3/locked-component-hashes.json",
+    "recovered_from_q1": [
+      "8-facet diamond-lotus cross-section & ridges",
+      "Selective 1-segment micro-bevel (angle 22 deg)",
+      "Flat-shaded crisp jewel planes (no SubSurf blur)",
+      "Crystal dispersion (0.08, Abbe 55), IOR 1.49, Transmission 0.54"
+    ],
+    "refined_in_q3": [
+      "CUR-010-Q3_lotus_c",
+      "CUR-010-Q3_lotus_l",
+      "CUR-010-Q3_lotus_r",
+      "CUR-010-Q3_brow_l",
+      "CUR-010-Q3_brow_r",
+      "CUR-010-Q3_tail_crystal",
+      "T_Curlet_CUR-010-Q3_BaseColor.png (clean base gradient/blush + steeper S-ribbons + single crisp flank diamond; face UV band u in [0.36, 0.64] max pixel diff = 0.00)",
+      "T_Curlet_CUR-010-Q3_ORM.png (locked face/blush band + satin ribbon roughness)"
+    ]
+  },
+  "signature_eye_standard": {
+    "compliant": true,
+    "standard_doc": "reports/art-production/signature-eye-standard.md",
+    "eye_meshes": ["CUR-010-Q2_eye_l", "CUR-010-Q2_eye_r"],
+    "eye_texture": "assets/creature/materials/textures/curlet/q3/T_Curlet_CUR-010-Q3_Eye.png (exact copy of T_Curlet_CUR-010-Q2_Eye.png)",
+    "palette": {
+      "upper_iris": "#4A2C4D",
+      "lower_glow": "#7C5482",
+      "catchlights": "Upper-left white oval + lower-right pearl dot painted inside UV dome (zero detached spheres)"
+    },
+    "material": {
+      "roughness": 0.08,
+      "coat_weight": 0.92,
+      "metallic": 0.0
+    },
+    "animation_readiness": "Modular left/right surface-conforming UV domes ready for blink, happy, sleep, curiosity, surprise and tracking."
+  },
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-hardsurface-modeling",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials",
+    "threejs-visual-validation"
+  ],
+  "evidence_boards": [
+    "assets/creature/collection-boards/curlet/q3/cur010-q3-main-comparison.png",
+    "assets/creature/collection-boards/curlet/q3/cur010-q3-crown-and-tail-closeups.png",
+    "assets/creature/collection-boards/curlet/q3/cur010-q3-views-and-readability.png",
+    "assets/creature/collection-boards/curlet/q3/cur010-q3-component-inheritance.png"
+  ],
+  "remaining_discrepancies": [
+    "Crystal transmission/dispersion and pearlescent body sheen do not transfer natively via plain glTF; Three.js runtime requires MeshPhysicalMaterial parity (transmission 0.52, clearcoat 0.94, iridescence 0.65, flatShading true on crystals; sheen 0.28 + clearcoat 0.22 on body).",
+    "Reference illustration includes painted atmospheric specular sparkle and soft inner refraction gradients that are approximated rather than baked into textures.",
+    "Forehead crystal buds and rear lotus petal separation are slightly simpler in silhouette than the 2D catalog illustration to stay clean and readable at 64-128 px desktop height.",
+    "Final artistic judgment belongs solely to the human reviewer; no numerical similarity score is claimed."
+  ]
+}

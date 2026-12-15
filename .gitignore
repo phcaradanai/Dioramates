@@ -1,0 +1,44 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-electron/
+.vite/
+release/
+*.tsbuildinfo
+
+# Logs & OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local, per-machine Claude/editor settings
+.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+.omp/config.yml.bak
+.omp/profiles/balanced/global-config.snapshot.yml
+.omp/profiles/balanced/effective-settings.json
+.omp/profiles/unsaved-*/
+
+# Scratch output and generated caches (never commit; reports/ itself IS versioned: it holds measured results)
+/tmp/
+__pycache__/
+*.py[cod]
+*.blend1
+*.blend2
+/*.bundle
+reports/tmp/
+reports/p03/final/perf/profiles/
+reports/**/tmp-profile/
+reports/**/profiles/
+reports/**/profile-*/
+reports/trees/qa/*.blend
+**/Crashpad/
+**/GPUCache/
+**/GrShaderCache/
+**/GPUPersistentCache/
+**/Code Cache/
+**/DawnGraphiteCache/
+**/DawnWebGPUCache/
+**/ShaderCache/

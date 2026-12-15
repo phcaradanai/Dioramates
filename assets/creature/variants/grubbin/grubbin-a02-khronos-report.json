@@ -1,0 +1,140 @@
+{
+  "family": "grubbin",
+  "totalChecked": 13,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "GRU-001",
+      "path": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.glb",
+      "bytes": 212876,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-002",
+      "path": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.glb",
+      "bytes": 202068,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-003",
+      "path": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.glb",
+      "bytes": 192180,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 13,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-004",
+      "path": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.glb",
+      "bytes": 225868,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-005",
+      "path": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.glb",
+      "bytes": 297672,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-006",
+      "path": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.glb",
+      "bytes": 233264,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 22,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-007",
+      "path": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.glb",
+      "bytes": 240320,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 22,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "GRU-008",
+      "path": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.glb",
+      "bytes": 293904,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 25,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "top_bear_ears",
+      "path": "assets/creature/parts/grubbin/tops/top_bear_ears.glb",
+      "bytes": 12392,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "top_pottery_ears",
+      "path": "assets/creature/parts/grubbin/tops/top_pottery_ears.glb",
+      "bytes": 12144,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "top_amethyst_ridge",
+      "path": "assets/creature/parts/grubbin/tops/top_amethyst_ridge.glb",
+      "bytes": 69424,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "top_jade_ears",
+      "path": "assets/creature/parts/grubbin/tops/top_jade_ears.glb",
+      "bytes": 18584,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "top_amber_crest",
+      "path": "assets/creature/parts/grubbin/tops/top_amber_crest.glb",
+      "bytes": 68480,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

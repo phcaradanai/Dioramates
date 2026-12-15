@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills at commit 9384ecd3073733427b21748eb07d10b288142392 (MIT).
+See content/skills.json (sources.scottstts-threejs) for what was inspected, copied and left out.

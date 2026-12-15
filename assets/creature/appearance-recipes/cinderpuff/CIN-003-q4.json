@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-003",
+  "slug": "sootkin",
+  "name": "Sootkin",
+  "family": "cinderpuff",
+  "rarity": "common",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-003-sootkin-q4-r01/CIN-003-q4-r01.runtime.glb",
+  "palette": [
+    "#777783",
+    "#A5A3AE",
+    "#D1C8CE",
+    "#E5B4AA"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": "tiny_nubs",
+    "crest": "smoke_swirl",
+    "tail": "puff_cloud",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-003-sootkin-q4-r01/CIN-003-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-003-sootkin-q4-r01/CIN-003-q4-r01.runtime.glb",
+  "recipeId": "CIN-003-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "dcbe593"
+}

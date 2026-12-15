@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/techniques.schema.json",
+  "title": "Pocket Biomes · techniques",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "techniques": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "rounded-geometry",
+              "materials-gradients",
+              "lighting-shadows-ao",
+              "vegetation-placement",
+              "creature-expression-animation",
+              "water-wind-vfx",
+              "behavior-environment",
+              "performance-optimization"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "studied",
+              "trial",
+              "validated",
+              "rejected"
+            ],
+            "description": "studied = read about, not used · trial = implemented, still being judged · validated = measurably improved this project (evidence required) · rejected = tried or reviewed and not adopted"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Bump when the implementation or its parameters change"
+          },
+          "updated": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "summary": {
+            "type": "string",
+            "description": "One or two sentences: what it is and why it works"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string",
+                  "description": "SPDX id, \"educational-only\", \"unknown\" or \"n/a\" (first-party)"
+                },
+                "use": {
+                  "type": "string",
+                  "enum": [
+                    "first-party",
+                    "adapted",
+                    "idea-only",
+                    "study-only",
+                    "not-reviewed"
+                  ],
+                  "description": "adapted = code or API used under its license · idea-only = the idea was re-implemented from scratch · study-only = look, never copy · not-reviewed = listed but never read"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "license",
+                "use"
+              ]
+            }
+          },
+          "implementation": {
+            "description": "Reusable code in this repo and how to call it. Required for validated techniques.",
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "usage": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "files",
+              "usage"
+            ]
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string",
+                  "description": "content path or Studio control"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "where",
+                "note"
+              ]
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Visual examples: project-relative image paths"
+          },
+          "measured": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "before",
+                "after",
+                "method"
+              ]
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decision": {
+            "description": "ADR file name in bible/decisions/",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "status",
+          "version",
+          "updated",
+          "summary",
+          "tags",
+          "sources",
+          "parameters",
+          "evidence",
+          "measured",
+          "limitations"
+        ]
+      }
+    },
+    "research": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string",
+            "enum": [
+              "read",
+              "second-hand",
+              "not-reviewed"
+            ],
+            "description": "read = the primary source was read here · second-hand = findings relayed by a reading assistant, not verified · not-reviewed = never read, so nothing may be claimed about it"
+          },
+          "installed": {
+            "type": "boolean",
+            "description": "true only for a source whose skills were installed under ADR 0021 (then `skillSource` names its entry in skills.sources); every other outside source stays study material (ADR 0013)"
+          },
+          "skillSource": {
+            "description": "id in skills.sources when `installed` is true",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "license",
+          "review",
+          "installed",
+          "outcome"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "techniques",
+    "research"
+  ]
+}

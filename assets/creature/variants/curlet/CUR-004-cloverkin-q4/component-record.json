@@ -1,0 +1,91 @@
+{
+  "id": "CUR-004",
+  "name": "Cloverkin",
+  "family": "curlet",
+  "rarity": "uncommon",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 15424,
+    "dims_cm": {
+      "width_x": 84.56,
+      "depth_y": 59.11,
+      "height_z": 74.66,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur004": [
+    "T_Curlet_CUR-004-Q4_BaseColor.png: #C4E2CE pastel mint body, #F5E3AD warm butter-cream chin glow, #B6D8C2 lower mint, #E8A9A7 airbrushed rosy cheeks, 4-leaf clover flank marking (#74B292) on both flanks",
+    "T_Curlet_CUR-004-Q4_ORM.png: Non-Color matte-to-satin vinyl roughness (~0.56-0.62)",
+    "Mat_CUR-010-Q2_Feet recolored to #F5E3AD warm butter-cream with zero vertex edits",
+    "CUR-004-Q4_stem & crown_hub: short organic curved stem (#4D8768 -> #68A88C) + nestled hub puff",
+    "CUR-004-Q4_clover_tl, clover_tr, clover_bl & clover_br: four thick, rounded heart-shaped clover leaflets with clear central clefts and midrib creases (#589576 -> #8DC894, mid #68A88C)",
+    "CUR-004-Q4_side_leaf_l & side_leaf_r: two sculpted side leaf appendages on upper-mid flanks (#5D9B7B -> #92CA96, mid #68A88C)"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Total source tris sit at 15,424 (slightly above 14k runtime target due to subdivided heart clover leaves); LOD/decimation deferred to OMP.",
+    "Subtle sheen & subsurface scattering require Three.js MeshPhysicalMaterial parity in runtime.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "ae5e0cd",
+  "frozen_artifacts": {
+    "source_blend_sha256": "988f8a7a41ceefab58993e922bc02da2c670359f1acb6a50b01c39562489b6a4",
+    "source_blend_bytes": 3156730,
+    "source_glb_sha256": "04fe88c243634319ad66e820f4bed0e528bcaf55378d47993e98a54353e51248",
+    "source_glb_bytes": 4025188,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_BaseColor.png",
+        "sha256": "91b7ba349f37456adc8e037e0acb19e587cae752cbb0e9f2c35d0291f652ced2",
+        "bytes": 92035
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_ORM.png",
+        "sha256": "90b41b741ba88a0ec8b300c8563ce77dccf390cadce6571837982c3d6c9297d6",
+        "bytes": 2656965
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur004-q4/raw/cur004_q4_34.png"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-004",
+  "slug": "cloverkin",
+  "name": "Cloverkin",
+  "family": "curlet",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#C4E2CE",
+    "#68A88C",
+    "#F5E3AD",
+    "#E8A9A7"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-004_BaseColor.png",
+  "parts": {
+    "crown": "four_leaf_clover",
+    "sides": "leaf_pair",
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.glb"
+}

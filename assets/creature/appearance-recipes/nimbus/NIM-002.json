@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-002",
+  "slug": "drizzle",
+  "name": "Drizzle",
+  "family": "nimbus",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#C2D9ED",
+    "#91B4D4",
+    "#E1EEF7",
+    "#D8B5C8"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-002_BaseColor.png",
+  "parts": {
+    "crown": null,
+    "sides": "rain_ears",
+    "tail": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.glb"
+}

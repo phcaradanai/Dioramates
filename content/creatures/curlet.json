@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schemas/creature.schema.json",
+  "meta": {
+    "id": "curlet",
+    "title": "Golden Creature: Curlet",
+    "version": 3,
+    "status": "candidate",
+    "bible": "05-creature-identity-behavior.md",
+    "notes": "Original IP. First golden creature candidate; awaiting human approval in the Studio Review panel. Proportions and variants are provisional until approved. The body, feet and tail have Blender-authored hero sculpts (assets/creature/curlet-hero.glb, built by tools/assets/build_curlet_hero.py) that load at runtime when they match these body numbers exactly; otherwise the rig stays procedural. The sculpts deviate from the analytic surface by at most 6 mm in the face zone, so surface-placed features still land."
+  },
+  "species": "curlet",
+  "name": "Curlet",
+  "epithet": "the Fiddlehead Dumpling",
+  "concept": "A plump pear-shaped forest sprite with a single fern fiddlehead growing from the crown of its head. The curl unfurls when it is curious, springs when it is happy and coils tight when it is sleepy; at its tip sits a lantern bud that glows softly after dusk.",
+  "scale": 0.72,
+  "personality": {
+    "summary": "Curious, dreamy and a little clumsy. Easily startled, instantly delighted. Treats every flower as a friend and every butterfly as a mystery.",
+    "traits": ["curious", "gentle", "dreamy", "clumsy", "easily delighted"],
+    "likes": [
+      "sniffing flowers",
+      "napping under big trees",
+      "watching ripples",
+      "butterflies",
+      "fireflies that mistake its bud for a friend"
+    ],
+    "quirks": [
+      "Sneezes petals after sniffing flowers too eagerly",
+      "Spins after its own tail puff and gets dizzy",
+      "Hiccups when surprised",
+      "Opens one eye and goes back to sleep if you poke it while it naps",
+      "Stargazes on clear nights, bud glowing"
+    ]
+  },
+  "silhouette": {
+    "signature": [
+      "Fiddlehead curl with a lantern bud rising from the crown, balanced by one broad leaf on the other side of the stem"
+    ],
+    "details": [
+      "Plump pear-dumpling body, wider than it is tall",
+      "Large low-set eyes with two catch-lights and blush",
+      "Cotton-puff tail",
+      "Stubby oval feet that peek out in front"
+    ]
+  },
+  "body": { "width": 0.84, "height": 0.72, "depth": 0.78, "pear": 0.24, "flatBottom": 0.28, "segments": [44, 30] },
+  "belly": { "enabled": false, "size": [0.25, 0.2, 0.09], "y": 0.2 },
+  "face": {
+    "eyeLine": 0.5,
+    "eyeSpacingDeg": 27,
+    "eyeSize": [0.09, 0.12],
+    "highlight": 0.024,
+    "cheekLine": 0.35,
+    "cheekSpacingDeg": 43,
+    "cheekSize": [0.1, 0.06],
+    "mouthLine": 0.335,
+    "mouthSize": 0.034,
+    "highlight2": 0.011
+  },
+  "curl": {
+    "length": 0.9,
+    "baseRadius": 0.07,
+    "tipRadius": 0.034,
+    "rest": 0.8,
+    "turns": 1.35,
+    "planeYawDeg": 78,
+    "leanDeg": -4,
+    "helix": 0.05,
+    "budRadius": 0.062,
+    "rings": 30,
+    "radial": 10
+  },
+  "feet": { "size": [0.17, 0.1, 0.22], "spacing": 0.2, "forward": 0.18 },
+  "tail": { "radius": 0.1, "height": 0.2 },
+  "motion": {
+    "walkSpeed": 0.54,
+    "hopHeight": 0.11,
+    "turnRate": 5.5,
+    "radius": 0.22,
+    "physical": { "height": 0.56, "gravity": 9.81, "water": "blocked" },
+    "facing": {
+      "enabled": true,
+      "chance": 0.9,
+      "delay": 0.9,
+      "lookLead": 0.35,
+      "offsetDeg": [8, 32],
+      "turnTime": 0.5,
+      "turnSpeed": 150,
+      "minTurnDeg": 14
+    }
+  },
+  "economy": { "basePointsPerMinute": 10 },
+  "defaultVariant": "peach",
+  "variants": {
+    "peach": {
+      "label": "Peach Cream",
+      "rarity": "common",
+      "finish": "vinyl",
+      "colors": {
+        "body": "curlet_peach",
+        "belly": "curlet_peach_belly",
+        "feet": "curlet_peach_feet",
+        "curl": "curl_fern",
+        "bud": "bud_glow",
+        "cheek": "cheek",
+        "eye": "face_ink"
+      }
+    },
+    "butter": {
+      "label": "Buttercup",
+      "rarity": "common",
+      "finish": "vinyl",
+      "colors": {
+        "body": "curlet_butter",
+        "belly": "curlet_butter_belly",
+        "feet": "curlet_butter_feet",
+        "curl": "curl_deep",
+        "bud": "bud_white",
+        "cheek": "cheek",
+        "eye": "face_ink"
+      }
+    },
+    "lilac": {
+      "label": "Lilac Dusk",
+      "rarity": "uncommon",
+      "finish": "velvet",
+      "colors": {
+        "body": "curlet_lilac",
+        "belly": "curlet_lilac_belly",
+        "feet": "curlet_lilac_feet",
+        "curl": "curl_fern",
+        "bud": "bud_glow",
+        "cheek": "cheek_soft",
+        "eye": "face_ink"
+      }
+    },
+    "mint": {
+      "label": "Mint Dew",
+      "rarity": "uncommon",
+      "finish": "vinyl",
+      "colors": {
+        "body": "curlet_mint",
+        "belly": "curlet_mint_belly",
+        "feet": "curlet_mint_feet",
+        "curl": "curl_deep",
+        "bud": "bud_glow",
+        "cheek": "cheek",
+        "eye": "face_ink"
+      }
+    },
+    "maple": {
+      "label": "Maple Ember",
+      "rarity": "rare",
+      "finish": "velvet",
+      "colors": {
+        "body": "curlet_maple",
+        "belly": "curlet_maple_belly",
+        "feet": "curlet_maple_feet",
+        "curl": "curl_maple",
+        "bud": "bud_glow",
+        "cheek": "cheek",
+        "eye": "face_ink"
+      }
+    },
+    "sakura": {
+      "label": "Sakura Pearl",
+      "rarity": "rare",
+      "finish": "pearl",
+      "colors": {
+        "body": "curlet_sakura",
+        "belly": "curlet_sakura_belly",
+        "feet": "curlet_sakura_feet",
+        "curl": "curl_pink",
+        "bud": "bud_white",
+        "cheek": "cheek",
+        "eye": "face_ink"
+      }
+    },
+    "midnight": {
+      "label": "Midnight Starlit",
+      "rarity": "epic",
+      "finish": "starlit",
+      "colors": {
+        "body": "curlet_midnight",
+        "belly": "curlet_midnight_belly",
+        "feet": "curlet_midnight_feet",
+        "curl": "curl_sky",
+        "bud": "bud_mint",
+        "cheek": "cheek_soft",
+        "eye": "face_ink_deep"
+      }
+    },
+    "aurora": {
+      "label": "Aurora Veil",
+      "rarity": "legendary",
+      "finish": "pearl",
+      "status": "provisional",
+      "note": "Legendary tier closure (Content & Collection V1.0): composed entirely from existing palette keys and the existing pearl finish — no new geometry. Awaiting Studio approval.",
+      "colors": {
+        "body": "curlet_lilac",
+        "belly": "curlet_sakura_belly",
+        "feet": "curlet_midnight_feet",
+        "curl": "curl_sky",
+        "bud": "bud_glow",
+        "cheek": "cheek",
+        "eye": "face_ink_deep"
+      }
+    }
+  },
+  "leaf": {
+    "enabled": true,
+    "along": 0.22,
+    "length": 0.36,
+    "width": 0.24,
+    "thickness": 0.05,
+    "aroundDeg": 160,
+    "liftDeg": 50,
+    "rollDeg": 35,
+    "fold": 0.35,
+    "bend": 0.3
+  }
+}

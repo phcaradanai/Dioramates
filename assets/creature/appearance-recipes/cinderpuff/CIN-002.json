@@ -1,0 +1,25 @@
+{
+  "boardId": "CIN-002",
+  "slug": "toastie",
+  "name": "Toastie",
+  "family": "cinderpuff",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+  "palette": [
+    "#E9C39C",
+    "#C99872",
+    "#F8E5C7",
+    "#DFA49B"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-002_BaseColor.png",
+  "parts": {
+    "horns": "bun_nubs",
+    "crest": null,
+    "tail": "swirl",
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.glb"
+}

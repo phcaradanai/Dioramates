@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-008",
+  "recipeId": "PUD-008-q4",
+  "slug": "tidehorn",
+  "name": "Tidehorn",
+  "family": "puddlim",
+  "rarity": "epic",
+  "revision": "q4",
+  "approvedRevision": "q4-r01",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "4204ea3",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#A4D3CB",
+    "#7CBBAE",
+    "#F2E8D2",
+    "#F09CA2"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_ORM.png",
+  "parts": {
+    "tail": "wave_curl",
+    "head": "nautilus_horns",
+    "sides": "dorsal_ridge",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.glb",
+  "metrics": {
+    "total_tris": 11116,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

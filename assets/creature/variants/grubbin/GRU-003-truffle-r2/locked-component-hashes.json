@@ -1,0 +1,62 @@
+{
+  "base_revision": "c706ba4 (GRU-003-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 11,
+  "hashes": {
+    "GRU-003_body": {
+      "before": "e53c3418bcb7a9dfa829c9235afeb1c2688ef5f39adb3834ee3ed781521edc8b",
+      "after": "e53c3418bcb7a9dfa829c9235afeb1c2688ef5f39adb3834ee3ed781521edc8b",
+      "match": true
+    },
+    "GRU-003_cheek_l": {
+      "before": "8dbf8284c4e46242a647e386ed894c09c8f9161e45f7643b4e4bdd91d52a7da6",
+      "after": "8dbf8284c4e46242a647e386ed894c09c8f9161e45f7643b4e4bdd91d52a7da6",
+      "match": true
+    },
+    "GRU-003_cheek_r": {
+      "before": "15ac7dd24515cd1bf6d2ca1d15e9b00c9dc020434f7930e7e97e5d55ae86f15a",
+      "after": "15ac7dd24515cd1bf6d2ca1d15e9b00c9dc020434f7930e7e97e5d55ae86f15a",
+      "match": true
+    },
+    "GRU-003_foot_l": {
+      "before": "e5d3cdabfc18c14597ad92f031c66d83f4cd5e82338c89123bd155d804f27096",
+      "after": "e5d3cdabfc18c14597ad92f031c66d83f4cd5e82338c89123bd155d804f27096",
+      "match": true
+    },
+    "GRU-003_foot_r": {
+      "before": "307b33385681ef7968240f121ed4817785289d9f3932b9a0369cb789a5d387bb",
+      "after": "307b33385681ef7968240f121ed4817785289d9f3932b9a0369cb789a5d387bb",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "87ffd8b8a90eecae19f2b0f7558456219732be27f8e04e78fdc40923edb802d7",
+      "after": "87ffd8b8a90eecae19f2b0f7558456219732be27f8e04e78fdc40923edb802d7",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "90ac562d02ed142246d45a226d2eae6e86138ae0f83fbbdc83199e89dcdad9cf",
+      "after": "90ac562d02ed142246d45a226d2eae6e86138ae0f83fbbdc83199e89dcdad9cf",
+      "match": true
+    },
+    "socket_snout": {
+      "before": "0f955f0a87d5da3798c05af40443eec098d47af49b872dd60f3a93d4cbe7f6d5",
+      "after": "0f955f0a87d5da3798c05af40443eec098d47af49b872dd60f3a93d4cbe7f6d5",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "8732bf4a5b499ff898b9d432ce6016d364a3be38b17f3656a3cbb1ad1a1244cb",
+      "after": "8732bf4a5b499ff898b9d432ce6016d364a3be38b17f3656a3cbb1ad1a1244cb",
+      "match": true
+    },
+    "GRU-003_eye_l": {
+      "before": "b509da80c44480788f02722309bddca0dd6ae4f832d336f4c8c87ed83281a287",
+      "after": "b509da80c44480788f02722309bddca0dd6ae4f832d336f4c8c87ed83281a287",
+      "match": true
+    },
+    "GRU-003_eye_r": {
+      "before": "f0eaff578ee366c1a621efbaf180974ddca8c7f9d04d0cb7522d64d677798cba",
+      "after": "f0eaff578ee366c1a621efbaf180974ddca8c7f9d04d0cb7522d64d677798cba",
+      "match": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "tree": "v4",
+ "file": "public/assets/environment/tree-lab/tree_v4.fidelity.glb",
+ "bytes": 59659120,
+ "sha256": "14ee688b06977ec59363dcc21d6640016abaec1e7a69d69d6321e2f1c6ac7561",
+ "originalBytes": 78584644,
+ "originalSha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+ "root": {
+  "scale": 3.4459187425133058,
+  "translation": [
+   0.048863143608728524,
+   1.2564568170978557e-7,
+   0.05120785603806401
+  ],
+  "heightTarget_m": 3.6
+ },
+ "boundsMetres": {
+  "min": [
+   -1.5033,
+   0,
+   -1.3131
+  ],
+  "max": [
+   1.5033,
+   3.6,
+   1.3131
+  ]
+ },
+ "checks": {
+  "imagesByteIdentical": true,
+  "attributesBitIdentical": true,
+  "indicesSameTrianglesAndWinding": true,
+  "triangleSetIdentical": true,
+  "triangleCountOriginal": 1499902,
+  "triangleCountFallback": 1499902,
+  "vertexCountOriginal": 907496,
+  "vertexCountFallback": 907496,
+  "maxAbsWorldPositionErrorVsPrepNormalisation_m": 0,
+  "attributes": [
+   "POSITION",
+   "NORMAL",
+   "TEXCOORD_0"
+  ],
+  "extensionsUsed": [
+   "EXT_meshopt_compression",
+   "KHR_materials_specular"
+  ],
+  "materialIdentical": true,
+  "skins": 0
+ },
+ "command": "node tools/production/hybrid-fidelity.mjs fallback v4",
+ "seconds": 2.4
+}

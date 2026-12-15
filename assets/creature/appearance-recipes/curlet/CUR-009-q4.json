@@ -1,0 +1,87 @@
+{
+  "boardId": "CUR-009",
+  "recipeId": "CUR-009-q4",
+  "slug": "moonpetal",
+  "name": "Moonpetal",
+  "family": "curlet",
+  "rarity": "epic",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "1496b81",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#D4C9EA",
+    "#9EABD8",
+    "#F1E8CE",
+    "#EAE4F7"
+  ],
+  "materialPreset": "pearl_satin",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_BaseColor.png",
+      "sha256": "7150b8df45fa63f851a3932a33c19a9b3faffb9a239c62cc6c2e6cfda1a211c1",
+      "bytes": 86066
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_Moon.png",
+      "sha256": "a970ce56b14dbc722d9a0bdfa6e8861a1a8e9f30bf53522399bc76986a82092c",
+      "bytes": 5608
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_ORM.png",
+      "sha256": "4c6846cba473dfc3bd35914891bad434a0a618752d3d3d763a5853e8eb6b3a02",
+      "bytes": 2657363
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_PetalEar.png",
+      "sha256": "aa8a19ea6673c63f5a312884d65cfeb325aeee4b6ffa826a8ca74ffc94700e7d",
+      "bytes": 5651
+    }
+  ],
+  "parts": {
+    "crown": "crescent_moon",
+    "sides": "droop_petals",
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-009-Q4_crescent_moon",
+    "CUR-009-Q4_petal_ear_l",
+    "CUR-009-Q4_petal_ear_r"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.glb",
+  "sourceBlendSha256": "2a3b823e2629d3ef9ce99c48f50692d220c9236d2c357ab673f872f50215c0d5",
+  "sourceGlbSha256": "e844780a7d19fbc5fd6ced2d6db96cee7b9b9262475e7a99774565ad2af34ccc",
+  "metrics": {
+    "totalTris": 15524,
+    "dimsCm": {
+      "width_x": 111.76,
+      "depth_y": 59.11,
+      "height_z": 77.64,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

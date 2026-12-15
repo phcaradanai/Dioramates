@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-008",
+  "slug": "nyxora",
+  "name": "Nyxora",
+  "family": "noctule",
+  "rarity": "legendary",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-008-nyxora-q4-r01/NOC-008-q4-r01.runtime.glb",
+  "palette": [
+    "#464561",
+    "#7772A2",
+    "#65A5AD",
+    "#D9C4E6"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "twin translucent crystal brow horns, translucent iridescent fairy-veined wings, drop-crystal tail",
+    "markings": "4-point diamond star forehead mark & flank constellations",
+    "expression": "heterochromatic pastel eyes, happy tiny smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-008-nyxora-q4-r01/NOC-008-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-008-nyxora-q4-r01/NOC-008-q4-r01.runtime.glb",
+  "recipeId": "NOC-008-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

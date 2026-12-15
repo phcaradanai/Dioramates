@@ -1,0 +1,28 @@
+{
+  "boardId": "NIM-006",
+  "slug": "haloft",
+  "name": "Haloft",
+  "family": "nimbus",
+  "rarity": "rare",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/nimbus/NIM-006-haloft-q4-r01/NIM-006-q4-r01.runtime.glb",
+  "palette": [
+    "#F8EEDB",
+    "#E7CEA0",
+    "#FFF8EC",
+    "#E9C3B5"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "crown": "cloud_halo",
+    "sides": null,
+    "tail": null,
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-006-haloft-q4-r01/NIM-006-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-006-haloft-q4-r01/NIM-006-q4-r01.runtime.glb",
+  "recipeId": "NIM-006-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "9638e0b"
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "provisional",
+  "humanVisualApproval": "all_standards_human_approved",
+  "goldenComponentsBlend": "assets/creature/reusable-standards/dioramates-golden-components.blend",
+  "goldenComponentsBlendSha256": "958bddb80056776ad69bb710b778cd76d182f02765097e2115bc50f7b3fbf605",
+  "signatureEyeTexture": {
+    "source": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_Eye.png",
+    "standardCopy": "assets/creature/reusable-standards/T_SignatureEye_Standard.png",
+    "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262"
+  },
+  "foundations": {
+    "curlet": {
+      "id": "CUR-001",
+      "revision": "q4",
+      "commit": "e5fa897",
+      "sourceBlend": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.blend",
+      "sourceBlendSha256": "fd5477ef6117f540d3283a9e1baf9570a6387bc1160803ce3bb391d776f8ff72",
+      "sourceGlb": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+      "sourceGlbSha256": "43fbc96987a8b2eadeb8381e4960c8d7963c5dbd0632511df84378545b94634e"
+    },
+    "curletLegendaryCrystal": {
+      "id": "CUR-010",
+      "revision": "q4",
+      "commit": "ce2d01e",
+      "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+      "sourceBlendSha256": "689a61f19311328ea245ac3a7f34b0f72b0653a04da1438900204d71b71cda5e",
+      "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.glb",
+      "sourceGlbSha256": "9b09eeab395c51271bc8c0d99ef0556c4b00314210c71230a0ec6fe389b65909",
+      "crystalMaterialName": "Mat_CUR-010-Q4_Crystal",
+      "libraryPreset": "aurora_opal_gem"
+    },
+    "pipkin": {
+      "id": "PIP-009",
+      "revision": "q4",
+      "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend",
+      "sourceBlendSha256": "d4157c9de19f827bd4c7d9791413c989f50d30e052c927f8d6cf60f5a3f9d369",
+      "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+      "sourceGlbSha256": "f73b203bbdec59f0e23aec7ab7a7833ed8707ad5efe673d5b4f5063f436a83cd",
+      "inheritedBody": "PIP-009_body",
+      "inheritedFeet": [
+        "PIP-009_foot_l",
+        "PIP-009_foot_r"
+      ],
+      "inheritedMouth": "PIP-009_mouth",
+      "sockets": [
+        "socket_ear_l",
+        "socket_ear_r",
+        "socket_face_center",
+        "socket_head_top",
+        "socket_tail_root"
+      ]
+    }
+  },
+  "reusableTechniques": {
+    "signatureEyes": {
+      "objects": [
+        "CUR-010-Q2_eye_l",
+        "CUR-010-Q2_eye_r"
+      ],
+      "material": "Mat_CUR-010-Q2_Eye",
+      "mouthMaterial": "Mat_CUR-010-Q2_Ink",
+      "rule": "Append via bpy.data.libraries.load from dioramates-golden-components.blend or CUR-010-q4-source.blend; adapt uniform scale and raycast seating only."
+    },
+    "uvSoftBlush": {
+      "referenceScripts": [
+        "tools/assets/gen_cur001_q4_textures.py",
+        "tools/assets/gen_pip009_q4_textures.py"
+      ],
+      "rule": "Draw cheek ellipses into a grayscale L mask, apply Pillow ImageFilter.GaussianBlur (radius 26 @ 2048px or 42 @ 4096px) + opacity ~0.82-0.84, and composite via Image.composite."
+    },
+    "auroraOpalGem": {
+      "libraryFile": "assets/creature/materials/a02-material-library.json",
+      "preset": "aurora_opal_gem",
+      "blenderMaterial": "Mat_CUR-010-Q4_Crystal",
+      "colorAttributeName": "Color",
+      "threejs": {
+        "type": "MeshPhysicalMaterial",
+        "roughness": 0.055,
+        "ior": 1.49,
+        "transmission": 0.88,
+        "thickness": 0.21,
+        "attenuationColor": "#b8c4ff",
+        "attenuationDistance": 0.22,
+        "dispersion": 0.28,
+        "clearcoat": 1.0,
+        "clearcoatRoughness": 0.018,
+        "iridescence": 1.0,
+        "iridescenceIOR": 1.48,
+        "iridescenceThicknessRange": [
+          260,
+          540
+        ],
+        "envMapIntensity": 1.62
+      }
+    }
+  }
+}

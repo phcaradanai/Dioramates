@@ -1,0 +1,280 @@
+{
+  "family": "curlet",
+  "totalChecked": 27,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "CUR-001",
+      "path": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.glb",
+      "bytes": 336988,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 22,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-002",
+      "path": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.glb",
+      "bytes": 326656,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-003",
+      "path": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.glb",
+      "bytes": 362976,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 22,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-004",
+      "path": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.glb",
+      "bytes": 358156,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 25,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-005",
+      "path": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.glb",
+      "bytes": 356840,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 26,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-006",
+      "path": "assets/creature/variants/curlet/CUR-006-frostbud/CUR-006-source.glb",
+      "bytes": 355600,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-007",
+      "path": "assets/creature/variants/curlet/CUR-007-sporelet/CUR-007-source.glb",
+      "bytes": 300436,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 24,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-008",
+      "path": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.glb",
+      "bytes": 328584,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 23,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-009",
+      "path": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.glb",
+      "bytes": 339420,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CUR-010",
+      "path": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.glb",
+      "bytes": 596560,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 28,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "crown_fiddlehead_curl",
+      "path": "assets/creature/parts/curlet/crowns/crown_fiddlehead_curl.glb",
+      "bytes": 48324,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_bean_sprout",
+      "path": "assets/creature/parts/curlet/crowns/crown_bean_sprout.glb",
+      "bytes": 33024,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_berry_cluster",
+      "path": "assets/creature/parts/curlet/crowns/crown_berry_cluster.glb",
+      "bytes": 67240,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_four_leaf_clover",
+      "path": "assets/creature/parts/curlet/crowns/crown_four_leaf_clover.glb",
+      "bytes": 32532,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_five_petal_bloom",
+      "path": "assets/creature/parts/curlet/crowns/crown_five_petal_bloom.glb",
+      "bytes": 36188,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_frost_crystals",
+      "path": "assets/creature/parts/curlet/crowns/crown_frost_crystals.glb",
+      "bytes": 70100,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_mushroom_cap",
+      "path": "assets/creature/parts/curlet/crowns/crown_mushroom_cap.glb",
+      "bytes": 57576,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 3,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_amber_horns_leaf",
+      "path": "assets/creature/parts/curlet/crowns/crown_amber_horns_leaf.glb",
+      "bytes": 64248,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_crescent_moon",
+      "path": "assets/creature/parts/curlet/crowns/crown_crescent_moon.glb",
+      "bytes": 26832,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_aurora_crystal_lotus",
+      "path": "assets/creature/parts/curlet/crowns/crown_aurora_crystal_lotus.glb",
+      "bytes": 54304,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_leaf_pair",
+      "path": "assets/creature/parts/curlet/sides/side_leaf_pair.glb",
+      "bytes": 27976,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_petal_pair",
+      "path": "assets/creature/parts/curlet/sides/side_petal_pair.glb",
+      "bytes": 28048,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_droop_petals",
+      "path": "assets/creature/parts/curlet/sides/side_droop_petals.glb",
+      "bytes": 21216,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_crystal_buds",
+      "path": "assets/creature/parts/curlet/sides/side_crystal_buds.glb",
+      "bytes": 42812,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_mini_mushroom",
+      "path": "assets/creature/parts/curlet/tails/tail_mini_mushroom.glb",
+      "bytes": 29280,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 3,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_amber_curl",
+      "path": "assets/creature/parts/curlet/tails/tail_amber_curl.glb",
+      "bytes": 21348,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_aurora_crystal",
+      "path": "assets/creature/parts/curlet/tails/tail_aurora_crystal.glb",
+      "bytes": 24296,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

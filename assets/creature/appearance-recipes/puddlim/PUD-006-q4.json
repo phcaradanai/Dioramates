@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-006",
+  "recipeId": "PUD-006-q4",
+  "slug": "coralfin",
+  "name": "Coralfin",
+  "family": "puddlim",
+  "rarity": "rare",
+  "revision": "q4",
+  "approvedRevision": "q4-r01",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "4204ea3",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#F1BEAD",
+    "#DC8F88",
+    "#FFF0DB",
+    "#EC928C"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_ORM.png",
+  "parts": {
+    "tail": "fan_tail",
+    "head": "coral_antlers",
+    "sides": "fan_fins",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.glb",
+  "metrics": {
+    "total_tris": 12052,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

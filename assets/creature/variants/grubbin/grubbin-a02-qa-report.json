@@ -1,0 +1,618 @@
+{
+  "family": "grubbin",
+  "batch": "A02-Batch-07",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/grubbin/grubbin-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "top_bear_ears",
+      "category": "tops",
+      "glb": "assets/creature/parts/grubbin/tops/top_bear_ears.glb",
+      "blend": "assets/creature/parts/grubbin/tops/top_bear_ears.blend",
+      "tris": 336,
+      "bytes": 12392
+    },
+    {
+      "name": "top_pottery_ears",
+      "category": "tops",
+      "glb": "assets/creature/parts/grubbin/tops/top_pottery_ears.glb",
+      "blend": "assets/creature/parts/grubbin/tops/top_pottery_ears.blend",
+      "tris": 336,
+      "bytes": 12144
+    },
+    {
+      "name": "top_amethyst_ridge",
+      "category": "tops",
+      "glb": "assets/creature/parts/grubbin/tops/top_amethyst_ridge.glb",
+      "blend": "assets/creature/parts/grubbin/tops/top_amethyst_ridge.blend",
+      "tris": 710,
+      "bytes": 69424
+    },
+    {
+      "name": "top_jade_ears",
+      "category": "tops",
+      "glb": "assets/creature/parts/grubbin/tops/top_jade_ears.glb",
+      "blend": "assets/creature/parts/grubbin/tops/top_jade_ears.blend",
+      "tris": 576,
+      "bytes": 18584
+    },
+    {
+      "name": "top_amber_crest",
+      "category": "tops",
+      "glb": "assets/creature/parts/grubbin/tops/top_amber_crest.glb",
+      "blend": "assets/creature/parts/grubbin/tops/top_amber_crest.blend",
+      "tris": 700,
+      "bytes": 68480
+    }
+  ],
+  "variants": [
+    {
+      "id": "GRU-001",
+      "slug": "original-grubbin",
+      "name": "Original Grubbin",
+      "rarity": "common",
+      "palette": [
+        "#E5CFB5",
+        "#F1B9BD",
+        "#F3E5D3",
+        "#D2B49C"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.glb",
+      "glb_bytes": 212876,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2859,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.438
+        ],
+        "size_m": [
+          0.6466,
+          0.5668,
+          0.438
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.7,
+        "height_cm": 43.8
+      },
+      "total_tris": 7052,
+      "mesh_count": 17,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-001-original-grubbin/previews/GRU-001-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-001-original-grubbin/previews/GRU-001-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-001-original-grubbin/previews/GRU-001-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-001-original-grubbin/previews/GRU-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-001",
+        "slug": "original-grubbin",
+        "name": "Original Grubbin",
+        "family": "grubbin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#E5CFB5",
+          "#F1B9BD",
+          "#F3E5D3",
+          "#D2B49C"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "nose": "star",
+          "top": null,
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.glb"
+      }
+    },
+    {
+      "id": "GRU-002",
+      "slug": "mudmunch",
+      "name": "Mudmunch",
+      "rarity": "common",
+      "palette": [
+        "#C3A086",
+        "#A98270",
+        "#EAD8C0",
+        "#DCA6A5"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.glb",
+      "glb_bytes": 202068,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2839,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.438
+        ],
+        "size_m": [
+          0.6466,
+          0.5648,
+          0.438
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.5,
+        "height_cm": 43.8
+      },
+      "total_tris": 6680,
+      "mesh_count": 12,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-002-mudmunch/previews/GRU-002-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-002-mudmunch/previews/GRU-002-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-002-mudmunch/previews/GRU-002-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-002-mudmunch/previews/GRU-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-002",
+        "slug": "mudmunch",
+        "name": "Mudmunch",
+        "family": "grubbin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#C3A086",
+          "#A98270",
+          "#EAD8C0",
+          "#DCA6A5"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-002_BaseColor.png",
+        "parts": {
+          "nose": "heart",
+          "top": null,
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-002-mudmunch/GRU-002-source.glb"
+      }
+    },
+    {
+      "id": "GRU-003",
+      "slug": "truffle",
+      "name": "Truffle",
+      "rarity": "common",
+      "palette": [
+        "#DCC5AE",
+        "#B89780",
+        "#F4E7D5",
+        "#E7B2AA"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.glb",
+      "glb_bytes": 192180,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2859,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.4555
+        ],
+        "size_m": [
+          0.6466,
+          0.5668,
+          0.4555
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.7,
+        "height_cm": 45.6
+      },
+      "total_tris": 6384,
+      "mesh_count": 10,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-003-truffle/previews/GRU-003-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-003-truffle/previews/GRU-003-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-003-truffle/previews/GRU-003-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-003-truffle/previews/GRU-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-003",
+        "slug": "truffle",
+        "name": "Truffle",
+        "family": "grubbin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#DCC5AE",
+          "#B89780",
+          "#F4E7D5",
+          "#E7B2AA"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-003_BaseColor.png",
+        "parts": {
+          "nose": "button",
+          "top": "bear_ears",
+          "expression": "happy_arc_nomouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.glb"
+      }
+    },
+    {
+      "id": "GRU-004",
+      "slug": "fossilump",
+      "name": "Fossilump",
+      "rarity": "uncommon",
+      "palette": [
+        "#E6C7A4",
+        "#BF9278",
+        "#F3E5CF",
+        "#D7A8A0"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.glb",
+      "glb_bytes": 225868,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2829,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.47
+        ],
+        "size_m": [
+          0.6466,
+          0.5638,
+          0.47
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.4,
+        "height_cm": 47.0
+      },
+      "total_tris": 7272,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-004-fossilump/previews/GRU-004-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-004-fossilump/previews/GRU-004-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-004-fossilump/previews/GRU-004-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-004-fossilump/previews/GRU-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-004",
+        "slug": "fossilump",
+        "name": "Fossilump",
+        "family": "grubbin",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#E6C7A4",
+          "#BF9278",
+          "#F3E5CF",
+          "#D7A8A0"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-004_BaseColor.png",
+        "parts": {
+          "nose": "spiral",
+          "top": "stone_ridge",
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.glb"
+      }
+    },
+    {
+      "id": "GRU-005",
+      "slug": "geodekin",
+      "name": "Geodekin",
+      "rarity": "uncommon",
+      "palette": [
+        "#B9B1C9",
+        "#968BAD",
+        "#C9D8E9",
+        "#E6D7F3"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.glb",
+      "glb_bytes": 297672,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2813,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.5682
+        ],
+        "size_m": [
+          0.6466,
+          0.5622,
+          0.5682
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.2,
+        "height_cm": 56.8
+      },
+      "total_tris": 7570,
+      "mesh_count": 17,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-005-geodekin/previews/GRU-005-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-005-geodekin/previews/GRU-005-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-005-geodekin/previews/GRU-005-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-005-geodekin/previews/GRU-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-005",
+        "slug": "geodekin",
+        "name": "Geodekin",
+        "family": "grubbin",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#B9B1C9",
+          "#968BAD",
+          "#C9D8E9",
+          "#E6D7F3"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-005_BaseColor.png",
+        "parts": {
+          "nose": "crystal",
+          "top": "amethyst_ridge",
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.glb"
+      }
+    },
+    {
+      "id": "GRU-006",
+      "slug": "terracotta",
+      "name": "Terracotta",
+      "rarity": "rare",
+      "palette": [
+        "#CF9680",
+        "#E7B79B",
+        "#F2E2CC",
+        "#A8B6A0"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.glb",
+      "glb_bytes": 233264,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2839,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.4881
+        ],
+        "size_m": [
+          0.6466,
+          0.5648,
+          0.4881
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.5,
+        "height_cm": 48.8
+      },
+      "total_tris": 7388,
+      "mesh_count": 19,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-006-terracotta/previews/GRU-006-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-006-terracotta/previews/GRU-006-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-006-terracotta/previews/GRU-006-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-006-terracotta/previews/GRU-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-006",
+        "slug": "terracotta",
+        "name": "Terracotta",
+        "family": "grubbin",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#CF9680",
+          "#E7B79B",
+          "#F2E2CC",
+          "#A8B6A0"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-006_BaseColor.png",
+        "parts": {
+          "nose": "flower",
+          "top": "pottery_ears",
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.glb"
+      }
+    },
+    {
+      "id": "GRU-007",
+      "slug": "jadeling",
+      "name": "Jadeling",
+      "rarity": "epic",
+      "palette": [
+        "#86B9A4",
+        "#B5D7BF",
+        "#609C89",
+        "#F0E4C9"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.glb",
+      "glb_bytes": 240320,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2839,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.502
+        ],
+        "size_m": [
+          0.6466,
+          0.5648,
+          0.502
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 56.5,
+        "height_cm": 50.2
+      },
+      "total_tris": 7628,
+      "mesh_count": 19,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-007-jadeling/previews/GRU-007-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-007-jadeling/previews/GRU-007-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-007-jadeling/previews/GRU-007-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-007-jadeling/previews/GRU-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-007",
+        "slug": "jadeling",
+        "name": "Jadeling",
+        "family": "grubbin",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#86B9A4",
+          "#B5D7BF",
+          "#609C89",
+          "#F0E4C9"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-007_BaseColor.png",
+        "parts": {
+          "nose": "flower",
+          "top": "jade_ears",
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.glb"
+      }
+    },
+    {
+      "id": "GRU-008",
+      "slug": "royal-amber",
+      "name": "Royal Amber",
+      "rarity": "legendary",
+      "palette": [
+        "#D9A253",
+        "#F1CD87",
+        "#B77D42",
+        "#F7E6C6"
+      ],
+      "blend": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.blend",
+      "glb": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.glb",
+      "glb_bytes": 293904,
+      "bounds": {
+        "min": [
+          -0.3233,
+          -0.2889,
+          0.0
+        ],
+        "max": [
+          0.3233,
+          0.2809,
+          0.5973
+        ],
+        "size_m": [
+          0.6466,
+          0.5698,
+          0.5973
+        ],
+        "width_cm": 64.7,
+        "depth_cm": 57.0,
+        "height_cm": 59.7
+      },
+      "total_tris": 7752,
+      "mesh_count": 22,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/grubbin/GRU-008-royal-amber/previews/GRU-008-render-three-quarter.png",
+        "front": "assets/creature/variants/grubbin/GRU-008-royal-amber/previews/GRU-008-render-front.png",
+        "side": "assets/creature/variants/grubbin/GRU-008-royal-amber/previews/GRU-008-render-side.png",
+        "rear": "assets/creature/variants/grubbin/GRU-008-royal-amber/previews/GRU-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "GRU-008",
+        "slug": "royal-amber",
+        "name": "Royal Amber",
+        "family": "grubbin",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+        "palette": [
+          "#D9A253",
+          "#F1CD87",
+          "#B77D42",
+          "#F7E6C6"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-008_BaseColor.png",
+        "parts": {
+          "nose": "star",
+          "top": "amber_crest",
+          "expression": "no_mouth"
+        },
+        "sourceBlend": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.blend",
+        "sourceGlb": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.glb"
+      }
+    }
+  ]
+}

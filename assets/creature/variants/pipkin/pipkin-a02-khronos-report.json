@@ -1,0 +1,240 @@
+{
+  "family": "pipkin",
+  "totalChecked": 23,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "PIP-001",
+      "path": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.glb",
+      "bytes": 271560,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 27,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-002",
+      "path": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.glb",
+      "bytes": 250964,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-003",
+      "path": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.glb",
+      "bytes": 172120,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 16,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-004",
+      "path": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.glb",
+      "bytes": 253960,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-005",
+      "path": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.glb",
+      "bytes": 269020,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 28,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-006",
+      "path": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.glb",
+      "bytes": 206300,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-007",
+      "path": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.glb",
+      "bytes": 262576,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 25,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-008",
+      "path": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.glb",
+      "bytes": 220792,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PIP-009",
+      "path": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.glb",
+      "bytes": 468536,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 23,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "ears_upright",
+      "path": "assets/creature/parts/pipkin/ears/ears_upright.glb",
+      "bytes": 33888,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_asym_fold",
+      "path": "assets/creature/parts/pipkin/ears/ears_asym_fold.glb",
+      "bytes": 25944,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_lop",
+      "path": "assets/creature/parts/pipkin/ears/ears_lop.glb",
+      "bytes": 16400,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_leaf",
+      "path": "assets/creature/parts/pipkin/ears/ears_leaf.glb",
+      "bytes": 18312,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_petal",
+      "path": "assets/creature/parts/pipkin/ears/ears_petal.glb",
+      "bytes": 26980,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_crystal",
+      "path": "assets/creature/parts/pipkin/ears/ears_crystal.glb",
+      "bytes": 27300,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_honey",
+      "path": "assets/creature/parts/pipkin/ears/ears_honey.glb",
+      "bytes": 57588,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_swirl",
+      "path": "assets/creature/parts/pipkin/ears/ears_swirl.glb",
+      "bytes": 36428,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_aurora_crystal",
+      "path": "assets/creature/parts/pipkin/ears/ears_aurora_crystal.glb",
+      "bytes": 27316,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_clover",
+      "path": "assets/creature/parts/pipkin/tails/tail_clover.glb",
+      "bytes": 27020,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_flower_puff",
+      "path": "assets/creature/parts/pipkin/tails/tail_flower_puff.glb",
+      "bytes": 30772,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_honey_drop",
+      "path": "assets/creature/parts/pipkin/tails/tail_honey_drop.glb",
+      "bytes": 11844,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_swirl",
+      "path": "assets/creature/parts/pipkin/tails/tail_swirl.glb",
+      "bytes": 17872,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_crystal",
+      "path": "assets/creature/parts/pipkin/tails/tail_crystal.glb",
+      "bytes": 40064,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

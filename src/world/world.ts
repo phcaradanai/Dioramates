@@ -1,0 +1,1797 @@
+/**
+ * PocketWorld — the one runtime shared by the Studio viewport and the desktop window.
+ * It builds everything from Content and can re-apply changed sections live, so a Studio edit is
+ * the runtime asset (no separate export or rebuild step).
+ */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { AO_OUTPUT, PbGTAOPass, aoAudit } from '../render/ao.ts';
+import { buildStudioEnvMap } from '../render/studioEnv.ts';
+import type { Content, ObjectDefT, QualityTierT, RepresentationT, SectionKey } from '../core/schema.ts';
+import { checkConnections, resolveTiles, resolveSlots, type ResolvedSlot, type ResolvedTile } from '../core/tiles.ts';
+import { NavGrid, computePois, type NavCell, type Poi } from '../core/nav.ts';
+import { buildPhysicalLayout, physicalMotion } from '../core/physical.ts';
+import { Rng, clamp, damp } from '../core/rng.ts';
+import { WindField, makeWindSample } from '../core/wind.ts';
+import { BendField, makePusher, type Pusher } from '../core/bendField.ts';
+import { Ledger, newSave, parseSave, type SaveState, type SavedCreature } from '../core/economy.ts';
+import { mergeScene } from '../core/sceneOps.ts';
+import type { PlayerResult } from '../core/playerApi.ts';
+import type { TilePlacementT } from '../core/schema.ts';
+import { GamePlayer } from './player.ts';
+import { CHANNEL, SurfaceState, type SurfaceDebug, type SurfaceSeed } from '../core/surfaces.ts';
+import { Weather, type Season, type WeatherMode } from '../core/weather.ts';
+import { EnvEvent, EnvEventBus, ENV_EVENT_TYPES, type EnvEventHandler } from '../core/envEvents.ts';
+import { MaterialLibrary, createWorldUniforms, setGrade, type WorldUniforms } from '../render/materials.ts';
+import { buildSeams, buildTile, disposeTile, waterParams, type TileView } from '../render/terrain.ts';
+import { PropFactory, type PropView } from '../render/props.ts';
+import { preloadVisualMeshes, visualAnchors } from '../render/visual.ts';
+import { GroundLight } from '../render/groundTex.ts';
+import { Scatter } from '../render/scatter.ts';
+import { GpuTimer } from '../render/gpuTimer.ts';
+import { sceneDiagnostics, type SceneDiagnostics } from '../render/diagnostics.ts';
+import { LightRig, sampleTime, type LightState } from '../render/lighting.ts';
+import { Sky, type BackdropMode } from '../render/sky.ts';
+import { Particles, Emotes, type EmotePalette, type FxEnv } from '../render/fx.ts';
+import { VegetationSystem, type VegetationFrame, type VegetationHost } from './vegetationSystem.ts';
+import { Precipitation, type PrecipitationHit, type PrecipitationKind } from '../render/precipitation.ts';
+import { PrecipitationField } from '../render/precipitationField.ts';
+import { SurfaceAudio } from '../render/surfaceAudio.ts';
+import { SurfaceView } from '../render/surfaceView.ts';
+import { Ambient } from '../render/ambient.ts';
+import { createCreatureRig } from '../render/creatureFactory.ts';
+import { preloadFamilyModels } from '../render/familyRig.ts';
+import { familyMotion, variantRarity } from '../core/families.ts';
+import { CreatureAgent, type AgentWorld, type WorldContact } from './agent.ts';
+import { CreatureWeatherSystem } from './creatureWeatherSystem.ts';
+import { PHYSICS_DT } from './characterPhysics.ts';
+import { PhysicalWorld } from './physicalWorld.ts';
+import type { WaterEnv, WaterSurface } from '../render/water.ts';
+
+export type WorldMode = 'studio' | 'desktop';
+export type Framing = 'diorama' | 'cozy' | 'creature';
+
+export interface WorldOptions {
+  canvas: HTMLCanvasElement;
+  content: Content;
+  mode: WorldMode;
+  transparent?: boolean;
+  tier?: string;
+  save?: SaveState;
+  /** Development-only roster override; never enters or mutates the ledger. */
+  devCreatureRoster?: { id: string; species: string; variant: string; name: string; spawnTile: string }[];
+}
+
+export type PickResult =
+  | { kind: 'creature'; agent: CreatureAgent; point: THREE.Vector3 }
+  | { kind: 'prop'; prop: PropView; point: THREE.Vector3 }
+  | { kind: 'tile'; tile: TileView; point: THREE.Vector3 }
+  | { kind: 'none' };
+
+type Listener = (data: unknown) => void;
+
+/**
+ * Boot the save: parse either save version, migrate v1 (seeding the roster from the authored scene
+ * creature when the old save has none), and fall back to a fresh save when the file is unreadable.
+ */
+function bootSave(raw: SaveState | undefined, content: Content): { state: SaveState; corrupt: boolean } {
+  if (raw) {
+    const seed = content.scene.creatures[0];
+    const seedCreature: SavedCreature | undefined =
+      seed && {
+        id: seed.id,
+        species: seed.species,
+        variant: seed.variant,
+        rarity: variantRarity(content, seed.species, seed.variant),
+        name: seed.name,
+        spawnTile: seed.spawnTile,
+      };
+    const state = parseSave(raw, {
+      seedCreature,
+      sceneTiles: content.scene.tiles,
+      tileUnlocks: content.economy.tileUnlocks,
+      capacities: content.collection.capacities,
+    });
+    if (state) return { state, corrupt: false };
+  }
+  return { state: newSave(Date.now()), corrupt: !!raw };
+}
+
+export class WorldClock {
+  hour = 9.5;
+  speed = 1;
+  paused = false;
+  mode: 'accelerated' | 'local' | 'fixed' = 'accelerated';
+  cycleMinutes = 18;
+  fixedHour = 13;
+
+  configure(c: Content['environment']['clock']): void {
+    this.mode = c.mode;
+    this.cycleMinutes = c.cycleMinutes;
+    this.fixedHour = c.fixedHour;
+  }
+
+  update(dt: number): void {
+    if (this.paused) return;
+    if (this.mode === 'accelerated') this.hour = (this.hour + ((dt / 60) * 24 * this.speed) / this.cycleMinutes) % 24;
+    else if (this.mode === 'local') {
+      const d = new Date();
+      this.hour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+    } else this.hour = this.fixedHour;
+  }
+}
+
+/** Surface kind ids carried by `EnvEvent.rainImpact` (payload `b`). */
+const HIT_KINDS: ReadonlyArray<PrecipitationHit['kind']> = ['soil', 'grass', 'stone', 'water', 'foliage', 'roof', 'creature'];
+const LIFT_LEAF = ['leaf_green_a', 'leaf_green_b'];
+const LIFT_PETAL = ['leaf_sakura_a', 'leaf_sakura_b'];
+const HIT_ID: Readonly<Record<PrecipitationHit['kind'], number>> = { soil: 0, grass: 1, stone: 2, water: 3, foliage: 4, roof: 5, creature: 6 };
+
+export class PocketWorld implements AgentWorld {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly scene = new THREE.Scene();
+  readonly camera = new THREE.PerspectiveCamera(24, 1, 0.1, 120);
+  readonly canvas: HTMLCanvasElement;
+  readonly mode: WorldMode;
+  content: Content;
+  readonly uniforms: WorldUniforms = createWorldUniforms();
+  readonly lib: MaterialLibrary;
+  readonly lights = new LightRig();
+  readonly sky = new Sky();
+  readonly scatter = new Scatter();
+  readonly ground: GroundLight;
+  /** joints that close the see-through slits between neighbouring tile bodies */
+  private seams: THREE.Mesh | null = null;
+  /** what the current ground bake was made from (a change re-bakes it) */
+  private groundSig = '';
+  readonly particles = new Particles();
+  readonly weather: Weather;
+  surface!: SurfaceState;
+  surfaceSpeed = 1;
+  private readonly surfaceView = new SurfaceView(this.uniforms);
+  private readonly surfaceAudio: SurfaceAudio;
+  private readonly precipitation = new Precipitation();
+  private readonly rainField = new PrecipitationField();
+  private readonly rainBounds = new THREE.Box3();
+  private readonly weatherRender = { density: 0, rainSpeed: 1, snowSpeed: 1, height: 1, rainColor: new THREE.Color(), snowColor: new THREE.Color() };
+  private readonly weatherTint = new THREE.Color();
+  private readonly windVector = new THREE.Vector3();
+  private readonly surfacePoint = new THREE.Vector3();
+  private readonly litterVelocity = new THREE.Vector3();
+  private readonly contactWater = [new THREE.Color(), new THREE.Color()];
+  private readonly contactSnow = [new THREE.Color()];
+  private readonly contactSoil = [new THREE.Color()];
+  private readonly litterColors = { leaf: new THREE.Color(), petal: new THREE.Color() };
+  private readonly carriedWater = new WeakMap<CreatureAgent, { water: number; time: number }>();
+  private readonly canopyRay = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
+  private readonly mistEmitters: { x: number; y: number; z: number; radius: number; rate: number; acc: number; rippleAcc: number; colors: THREE.Color[] }[] = [];
+  private readonly mistVel = new THREE.Vector3();
+  private readonly flowerTops: THREE.Vector3[] = [];
+  private readonly birdPerches: THREE.Vector3[] = [];
+  private readonly contextPoint = new THREE.Vector3();
+  private contextTick = 0;
+  private readonly component = new Map<NavCell, readonly NavCell[]>();
+  private readonly contextFlags = new WeakMap<CreatureAgent, { rain: boolean; puddle: number; leaves: number; snow: number; butterfly: number }>();
+  readonly surfaceEvents = {
+    rainHits: { soil: 0, grass: 0, stone: 0, water: 0, foliage: 0, roof: 0, creature: 0 },
+    step: 0, land: 0, rest: 0, splashes: 0, powder: 0, grass: 0, displaced: 0,
+  };
+  private lastRainSplash = -10;
+  /** Environment events of this update (rain impacts today; creature and vegetation producers share it). Drained once per update. */
+  readonly envBus = new EnvEventBus();
+  private readonly envHandlers: Array<EnvEventHandler | undefined> = (() => {
+    const table: Array<EnvEventHandler | undefined> = new Array(ENV_EVENT_TYPES).fill(undefined);
+    table[EnvEvent.rainImpact] = (x, y, z, _a, b) => this.onRainImpact(x, y, z, HIT_KINDS[b]);
+    table[EnvEvent.snowRelease] = (x, y, z, a, b, source) => {
+      this.vegetation.onSnowEvent(x, y, z, a, b, source);
+      this.creatureWeather.onSnowRelease(x, y, z);
+    };
+    table[EnvEvent.shake] = (x, y, z, a, _b, source) => this.onCreatureShake(x, y, z, a, source);
+    table[EnvEvent.drip] = (x, y, z, a) => this.onDrip(x, y, z, a);
+    table[EnvEvent.powder] = (x, y, z, a, b, source) => this.onCreaturePowder(x, y, z, a, b, source);
+    table[EnvEvent.litterLift] = (x, y, z) => this.creatureWeather.onLitterLift(x, y, z);
+    return table;
+  })();
+  /** Plants as sources of leaves, petals and snow (src/world/vegetationSystem.ts); built with the props, driven once per update. */
+  readonly vegetation: VegetationSystem;
+  /** Weather on the creatures themselves (P03 WP5, src/world/creatureWeatherSystem.ts): coats soak, snow settles, loaded creatures shake off. */
+  readonly creatureWeather: CreatureWeatherSystem;
+  private readonly vegetationFrame: VegetationFrame;
+  private readonly snowColor = new THREE.Color(0xf3f7ff);
+  private readonly litterVel = new THREE.Vector3(0, 0.45, 0);
+  private readonly dripVel = new THREE.Vector3(0, -0.2, 0);
+  private readonly shedVel = new THREE.Vector3();
+  /** Its own stream: a coat shedding snow never shifts the world's random sequence. */
+  private readonly shedRng = new Rng(11);
+  private readonly vegetationHost: VegetationHost = {
+    surface: () => this.surface,
+    spawn: (prop, kind, x, y, z) => {
+      const parts = prop.def.variants[prop.variant]?.particles ?? prop.def.particles;
+      if (!parts || (parts.kind !== 'leaf' && parts.kind !== 'petal')) return;
+      if (x === undefined) { this.spawnFoliageParticle(prop, kind, parts.colors, parts.emitHeight, parts.emitRadius); return; }
+      // an authored attachment: the leaf or petal detaches at the anchor itself (petal anchors use the sakura litter colours)
+      const colors = kind === 'petal' ? LIFT_PETAL : parts.colors;
+      this.particles.emit(kind, this.surfacePoint.set(x, y! - 0.02, z!), this.lib.color(this.rng.pick(colors)));
+    },
+    lift: (kind, x, y, z, amount) => {
+      const colors = kind === 'petal' ? LIFT_PETAL : LIFT_LEAF;
+      // only a launch the particle pool accepted is a real lift — that, and nothing else, is what a creature can notice
+      const launched = this.particles.emit(kind, this.surfacePoint.set(x, y + 0.03, z), this.lib.color(colors[(this.rng.next() * colors.length) | 0]), { vel: this.litterVel, spread: 0.01, deposit: amount });
+      if (launched) this.envBus.push(EnvEvent.litterLift, x, y + 0.03, z, amount);
+      return launched;
+    },
+    puff: (x, y, z, count, size, spread) => {
+      this.particles.burst('flake', this.surfacePoint.set(x, y, z), [this.snowColor], count, { speed: 0.2, up: 0.1, spread, size, life: 1.4 });
+    },
+  };
+  readonly emotes: Emotes;
+  readonly ambient = new Ambient();
+  readonly clock = new WorldClock();
+  readonly dioramaGroup = new THREE.Group();
+  readonly tileGroup = new THREE.Group();
+  readonly propGroup = new THREE.Group();
+  readonly agentGroup = new THREE.Group();
+  readonly overlayGroup = new THREE.Group();
+  props: PropView[] = [];
+  tiles: TileView[] = [];
+  resolvedTiles: ResolvedTile[] = [];
+  slots: ResolvedSlot[] = [];
+  nav!: NavGrid;
+  physical!: PhysicalWorld;
+  lastContact: WorldContact | undefined;
+  private physicsCarry = 0;
+  pois: Poi[] = [];
+  agents: CreatureAgent[] = [];
+  waters: WaterSurface[] = [];
+  readonly propFactory: PropFactory;
+  light!: LightState;
+  time = 0;
+  night = 0;
+  readonly bounds = new THREE.Box3();
+  /** Studio tools can switch the creature-focus cutaway off (for example while editing a tree) */
+  cutaway = true;
+  /** y of the lowest tile top: the ground plane the cutaway tests view rays against (set with the diorama) */
+  private cutGroundY = 0;
+  /** What the camera must keep in frame: the corners of the tile bounds and of every prop's real extent (metric trees are ~4 m tall) */
+  private fitPoints: THREE.Vector3[] = [];
+  readonly center = new THREE.Vector3();
+  radius = 3;
+  readonly cameraPosition = new THREE.Vector3();
+  playerTarget: THREE.Vector3 | null = null;
+  ledger: Ledger;
+  /** Player-facing economy runtime (eggs, shop, tiles, collection, onboarding); the desktop overlay consumes it. */
+  readonly player: GamePlayer;
+  /** true when a provided save could not be read and a fresh one was started (the page backs the file up) */
+  saveCorrupt = false;
+  /** Desktop placements, removed starter tiles and slot variants over the authored scene. */
+  playerScene: { tiles: TilePlacementT[]; variants: Record<string, string>; removedStarterIds: string[] } = {
+    tiles: [], variants: {}, removedStarterIds: [],
+  };
+  /** set once the constructor's first rebuild has run: applyPlayerScene may rebuild from then on */
+  private built = false;
+  private readonly devCreatureRoster?: WorldOptions['devCreatureRoster'];
+  tierId = 'medium';
+  tier!: QualityTierT;
+  backdropKey = 'sky';
+  transparent: boolean;
+  /** 'rig' = world drives the camera (desktop, presets); 'external' = Studio orbit controls own it */
+  cameraMode: 'rig' | 'external' = 'rig';
+  readonly rig = { yaw: 45, pitch: 33, fov: 24, zoom: 1, target: new THREE.Vector3(), offset: new THREE.Vector3(), framing: 'diorama' as Framing, fitDist: 14 };
+  private rigCur = { yaw: 45, pitch: 33, dist: 14, target: new THREE.Vector3(), fov: 24 };
+  private composer: EffectComposer | null = null;
+  private gtao: PbGTAOPass | null = null;
+  private listeners = new Map<string, Set<Listener>>();
+  private raycaster = new THREE.Raycaster();
+  /** the one wind field: its values feed the shader uniforms and the CPU consumers (leaves, rain slant, surface drying) */
+  private readonly wind = new WindField();
+  private readonly windSample = makeWindSample();
+  /** damped-spring lean of grass and flowers around the creatures; uploaded as a small texture only while it moves */
+  private readonly bend: BendField;
+  private bendTexture: THREE.DataTexture | null = null;
+  private bendKey = '';
+  private readonly pushers: Pusher[] = [];
+  private rng = new Rng(5);
+  private pokes: number[] = [];
+  private hoverTime = 0;
+  private envMap: THREE.Texture | null = null;
+  /** the studio settings the current env map was baked from (a change re-bakes it) */
+  private envKey = '';
+  private width = 1;
+  private height = 1;
+  private overrideMat: THREE.Material | null = null;
+  silhouette = false;
+  stats = { fps: 0, frameMs: 0, simMs: 0, renderMs: 0, calls: 0, triangles: 0, gpuMs: Number.NaN };
+  /** GPU time per frame (timer query); off until a self-test or the Studio's performance panel enables it */
+  readonly gpu: GpuTimer;
+
+  constructor(opts: WorldOptions) {
+    this.canvas = opts.canvas;
+    this.mode = opts.mode;
+    this.content = opts.content;
+    this.devCreatureRoster = opts.mode === 'desktop' ? opts.devCreatureRoster : undefined;
+    this.bend = new BendField(opts.content.environment.grass.spring);
+    const env = opts.content.environment;
+    this.vegetation = new VegetationSystem(env.foliage, env.vfx.leaves, env.creatureWeather.dripPerSecond, this.vegetationHost, this.envBus, visualAnchors);
+    this.vegetationFrame = { dt: 0, time: 0, wind: this.wind, spring: 0, summer: 0, autumn: 0, snow: 0, rain: 0, drying: 0, temperature: 0, quality: 1, agents: [], random: () => this.rng.next() };
+    this.weather = new Weather(opts.content.environment.weather);
+    this.creatureWeather = new CreatureWeatherSystem(env.creatureWeather, {
+      envBus: this.envBus,
+      weather: this.weather,
+      surface: () => this.surface,
+      agents: () => this.agents,
+      time: () => this.time,
+    });
+    this.surfaceAudio = new SurfaceAudio(opts.canvas.ownerDocument);
+    this.transparent = !!opts.transparent;
+    this.renderer = new THREE.WebGLRenderer({ canvas: opts.canvas, antialias: true, alpha: true, powerPreference: opts.mode === 'desktop' ? 'low-power' : 'high-performance' });
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.info.autoReset = false;
+    this.gpu = new GpuTimer(this.renderer.getContext());
+    this.envMap = this.makeEnvMap();
+    this.scene.environment = this.envMap;
+    this.lib = new MaterialLibrary(opts.content, this.uniforms);
+    this.propFactory = new PropFactory(opts.content, this.lib);
+    this.ground = new GroundLight(this.uniforms);
+    this.emotes = new Emotes(this.emotePalette());
+    const save = bootSave(opts.save, opts.content);
+    this.saveCorrupt = save.corrupt;
+    const inc = opts.content.economy.incubator;
+    save.state.incubator.slots = Math.min(inc.maxSlots, Math.max(inc.startSlots, save.state.incubator.slots));
+    this.ledger = new Ledger(opts.content.economy, save.state);
+    this.player = new GamePlayer({ world: this });
+    this.dioramaGroup.name = 'diorama';
+    this.tileGroup.name = 'tiles';
+    this.propGroup.name = 'props';
+    this.agentGroup.name = 'creatures';
+    this.overlayGroup.name = 'overlays';
+    this.dioramaGroup.add(this.tileGroup, this.propGroup, this.scatter.group);
+    this.scene.add(this.sky.group, this.lights.group, this.dioramaGroup, this.agentGroup, this.particles.group, this.precipitation.group, this.surfaceView.group, this.emotes.group, this.ambient.group, this.overlayGroup);
+    this.clock.configure(opts.content.environment.clock);
+    this.clock.hour = opts.content.environment.clock.startHour;
+    this.setQuality(opts.tier ?? (opts.mode === 'studio' ? 'high' : 'medium'), false);
+    this.rebuildAll();
+    this.built = true;
+    this.applyCameraPreset(opts.content.environment.camera.default, true);
+    this.setBackdrop(this.transparent ? 'transparent' : 'sky');
+  }
+
+  // ───────────────────────────────────────────── events
+
+  on(name: string, fn: Listener): () => void {
+    if (!this.listeners.has(name)) this.listeners.set(name, new Set());
+    this.listeners.get(name)!.add(fn);
+    return () => this.listeners.get(name)?.delete(fn);
+  }
+
+  emit(name: string, data?: unknown): void {
+    this.listeners.get(name)?.forEach((fn) => fn(data));
+  }
+
+  // ───────────────────────────────────────────── build
+
+  private emotePalette(): EmotePalette {
+    const c = (k: string) => this.lib.color(k);
+    return { heart: c('emote_heart'), ink: c('emote_ink'), glow: c('bud_glow'), sky: c('curl_sky'), mint: c('bud_mint'), moon: c('moon'), water: c('water_shallow') };
+  }
+
+  rebuildAll(): void {
+    this.rebuildDiorama();
+    void preloadFamilyModels(this.content);
+    this.rebuildCreatures();
+  }
+
+  /** Reject edits with invalid seams or no common traversable region before mutating ownership. */
+  acceptsPlayerScene(placed: readonly TilePlacementT[], variants: Record<string, string>, removedStarterIds: readonly string[] = []): PlayerResult {
+    const content = this.content;
+    const scene = mergeScene(content.scene, placed, variants, removedStarterIds);
+    const { tiles, byCoord, issues } = resolveTiles({ ...content, scene });
+    const blocked = { ok: false, reason: 'blocked' } as const;
+    if (!tiles.length || issues.length || checkConnections(content, tiles, byCoord).some((edge) => !edge.ok)) return blocked;
+    const resolved = resolveSlots(content, tiles);
+    if (resolved.issues.length) return blocked;
+    const layout = buildPhysicalLayout(content, tiles, resolved.slots);
+    const nav = new NavGrid(content, tiles, resolved.slots, layout);
+    for (const cells of nav.components()) {
+      const covered = new Set<string>();
+      for (const cell of cells) {
+        covered.add(cell.tileId);
+        if (covered.size === tiles.length) return { ok: true };
+      }
+    }
+    return blocked;
+  }
+
+  applyPlayerScene(tiles: readonly TilePlacementT[], variants: Record<string, string>, removedStarterIds: readonly string[] = []): void {
+    this.playerScene = { tiles: [...tiles], variants: { ...variants }, removedStarterIds: [...removedStarterIds] };
+    if (!this.built) return;
+    this.rebuildDiorama();
+    // Picking up a collected tile should not temporarily strand a creature off the dish.
+    for (const a of this.agents) {
+      if (this.nav.cellAt(a.pos.x, a.pos.z)) continue;
+      const safe = this.nav.nearestWalkable(a.pos.x, a.pos.z, Infinity);
+      if (safe) a.teleport(safe);
+    }
+  }
+
+  rebuildDiorama(): void {
+    const c = this.content;
+    for (const t of this.tiles) {
+      this.tileGroup.remove(t.group);
+      disposeTile(t);
+    }
+    for (const p of this.props) this.propGroup.remove(p.group);
+    if (this.seams) {
+      this.tileGroup.remove(this.seams);
+      this.seams.geometry.dispose();
+      this.seams = null;
+    }
+    this.tiles = [];
+    this.props = [];
+    this.waters = [];
+    this.propFactory.setContent(c);
+    // the player overlay (placed tiles, chosen looks) rides on top of the authored scene; content stays pristine
+    const scene = mergeScene(c.scene, this.playerScene.tiles, this.playerScene.variants, this.playerScene.removedStarterIds);
+    const { tiles } = resolveTiles({ standards: c.standards, tiles: c.tiles, scene });
+    this.resolvedTiles = tiles;
+    const rewards = new Map(this.ledger.state.collection?.tiles.map((tile) => [tile.id, tile.defId]));
+    for (const t of tiles) {
+      const defId = rewards.get(t.id);
+      const materials = defId ? c.collection.tileRewards[defId]?.materials : undefined;
+      const view = buildTile(t, c, this.lib, { uniforms: this.uniforms, materials });
+      this.tiles.push(view);
+      this.tileGroup.add(view.group);
+      if (view.water) this.waters.push(view.water);
+    }
+    this.seams = buildSeams(tiles, c, this.lib);
+    if (this.seams) this.tileGroup.add(this.seams);
+    const { slots } = resolveSlots(c, tiles);
+    this.slots = slots;
+    for (const s of slots) {
+      if (!c.objects.objects[s.fill.object]) continue;
+      const pv = this.propFactory.build(s);
+      this.props.push(pv);
+      this.propGroup.add(pv.group);
+    }
+    this.rebuildPhysicalWorld();
+    this.surface = new SurfaceState(c, tiles, this.surface?.snapshot() ?? this.ledger.state.surface);
+    this.rainField.build(this.surface, this.props);
+    this.rebuildGround();
+    this.rebuildScatter();
+    // bounds & framing
+    this.bounds.makeEmpty();
+    const half = c.standards.tile.size / 2;
+    for (const t of tiles) {
+      this.bounds.expandByPoint(new THREE.Vector3(t.origin[0] - half, -c.standards.tile.baseDepth, t.origin[2] - half));
+      this.bounds.expandByPoint(new THREE.Vector3(t.origin[0] + half, t.origin[1] + 0.5, t.origin[2] + half));
+    }
+    if (this.bounds.isEmpty()) this.bounds.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1, 1));
+    this.rainBounds.copy(this.bounds);
+    this.rainBounds.max.y = Math.max(this.rainBounds.max.y, this.rainField.top);
+    this.flowerTops.length = 0;
+    this.birdPerches.length = 0;
+    this.mistEmitters.length = 0;
+    for (const p of this.props) {
+      const pDef = p.def.variants[p.variant]?.particles ?? p.def.particles;
+      if (pDef?.kind === 'mist' && pDef.rate > 0) {
+        const sc = p.slot.scale;
+        this.mistEmitters.push({
+          x: p.slot.pos[0],
+          y: p.slot.pos[1] + ((pDef.emitHeight[0] + pDef.emitHeight[1]) * 0.5) * sc,
+          z: p.slot.pos[2],
+          radius: pDef.emitRadius * sc,
+          rate: pDef.rate,
+          acc: 0,
+          rippleAcc: 0,
+          colors: pDef.colors.map((k) => this.lib.color(k)),
+        });
+      }
+      if (p.def.category !== 'flower') continue;
+      const [x, y, z] = p.slot.pos;
+      const top = this.propSurface(p, x, z, y + p.def.height * p.slot.scale * 1.15);
+      if (top !== undefined) this.flowerTops.push(new THREE.Vector3(x, top + 0.017, z));
+    }
+    for (const poi of this.pois) {
+      if (!poi.tags.includes('perch')) continue;
+      const prop = this.props.find((p) => p.key === poi.objectKey);
+      const top = prop && this.propSurface(prop, poi.x, poi.z, poi.y + 0.2);
+      if (top !== undefined) this.birdPerches.push(new THREE.Vector3(poi.x, top, poi.z));
+    }
+    // where the creature-focus cutaway may open: only onto ground inside the tile footprint (no margin), at the lowest tile top
+    if (tiles.length) {
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, y = Infinity;
+      for (const t of tiles) {
+        x0 = Math.min(x0, t.origin[0] - half);
+        x1 = Math.max(x1, t.origin[0] + half);
+        z0 = Math.min(z0, t.origin[2] - half);
+        z1 = Math.max(z1, t.origin[2] + half);
+        y = Math.min(y, t.origin[1]);
+      }
+      this.uniforms.uCutBounds.value.set(x0, z0, 1 / (x1 - x0), 1 / (z1 - z0));
+      this.cutGroundY = y;
+    }
+    this.bounds.getCenter(this.center);
+    this.center.y = 0;
+    this.collectFitPoints();
+    const size = this.bounds.getSize(new THREE.Vector3());
+    this.radius = Math.hypot(size.x, size.z) / 2;
+    this.applyEnvironment(true);
+    this.rebuildVegetation();
+    this.surfaceView.bind(this.surface);
+    this.particles.clear();
+    this.fitCamera();
+    this.emit('rebuilt');
+  }
+
+  /** Plants of the current props as leaf, petal and snow sources; the snow grid covers the tile footprint plus a margin for overhanging crowns. */
+  private rebuildVegetation(): void {
+    if (!this.resolvedTiles.length) return;
+    const half = this.content.standards.tile.size / 2 + 1;
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const t of this.resolvedTiles) {
+      x0 = Math.min(x0, t.origin[0] - half);
+      x1 = Math.max(x1, t.origin[0] + half);
+      z0 = Math.min(z0, t.origin[2] - half);
+      z1 = Math.max(z1, t.origin[2] + half);
+    }
+    this.vegetation.build(this.props, [x0, z0, x1, z1], this.uniforms);
+  }
+
+  /** Wind classes and the bend field's look from content; re-sizes the bend grid (and its texture) when the footprint or window changes. */
+  private applyBend(): void {
+    const { wind, grass } = this.content.environment;
+    const u = this.uniforms;
+    this.bend.configure(grass.spring);
+    const [grassClass, treeClass] = u.uWindClass.value;
+    grassClass.set(wind.classes.grass.gain, wind.classes.grass.flutter, wind.classes.grass.lag, wind.classes.grass.jitter);
+    treeClass.set(wind.classes.tree.gain, wind.classes.tree.flutter, wind.classes.tree.lag, wind.classes.tree.jitter);
+    u.uBendLook.value.set((grass.spring.angleDeg * Math.PI) / 180, 0, 1, 0);
+    u.uBendTint.value.set(grass.look.shade, grass.look.crush, grass.look.sheen, 0);
+    if (!this.resolvedTiles.length) return;
+    const half = this.content.standards.tile.size / 2 + 1;
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const t of this.resolvedTiles) {
+      x0 = Math.min(x0, t.origin[0] - half);
+      x1 = Math.max(x1, t.origin[0] + half);
+      z0 = Math.min(z0, t.origin[2] - half);
+      z1 = Math.max(z1, t.origin[2] + half);
+    }
+    const key = `${x0},${z0},${x1},${z1},${grass.spring.window},${grass.spring.cellM}`;
+    if (key === this.bendKey) return;
+    this.bendKey = key;
+    const b = this.bend;
+    b.setBounds(x0, z0, x1, z1);
+    this.bendTexture?.dispose();
+    const tex = new THREE.DataTexture(b.data, b.cols, b.rows, THREE.RGBAFormat, THREE.UnsignedByteType);
+    tex.minFilter = tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.generateMipmaps = false;
+    tex.needsUpdate = true;
+    this.bendTexture = tex;
+    u.uBend.value = tex;
+    u.uBendRect.value.set(b.x0, b.z0, 1 / (b.cols * b.cell), 1 / (b.rows * b.cell));
+  }
+
+  private rebuildPhysicalWorld(): void {
+    const { content, resolvedTiles, slots } = this;
+    const layout = buildPhysicalLayout(content, resolvedTiles, slots);
+    const old = this.physical;
+    this.physical = new PhysicalWorld(layout, content);
+    this.nav = new NavGrid(content, resolvedTiles, slots, layout);
+    this.pois = computePois(content, resolvedTiles, slots, this.nav).pois;
+    this.component.clear();
+    for (const group of this.nav.components()) for (const cell of group) this.component.set(cell, group);
+    this.lastContact = undefined;
+    for (const a of this.agents) a.rebindPhysical();
+    old?.dispose();
+  }
+
+  /**
+   * Everything driven by environment.json (+ scene ambient counts) that needs no tile/prop geometry.
+   * Called on every environment edit, so Studio sliders (wind, fireflies, birds, clouds, water,
+   * shadows) apply live. Ambient creatures are only respawned when their build inputs change.
+   */
+  applyEnvironment(forceAmbient = false): void {
+    const c = this.content;
+    if (JSON.stringify(c.environment.studio) !== this.envKey) {
+      const old = this.envMap;
+      this.envMap = this.makeEnvMap();
+      this.scene.environment = this.envMap;
+      old?.dispose();
+    }
+    this.wind.configure(c.environment.wind, c.scene.seed);
+    this.vegetation.configure(c.environment.foliage, c.environment.vfx.leaves, c.environment.creatureWeather.dripPerSecond);
+    this.creatureWeather.configure(c.environment.creatureWeather);
+    this.applyBend();
+    const vfx = c.environment.vfx;
+    if (this.resolvedTiles.length && this.groundKey() !== this.groundSig) this.rebuildGround();
+    this.clock.configure(c.environment.clock);
+    this.lights.configure(c, this.center, this.radius, { enabled: this.tier.shadows, mapSize: this.tier.shadowMapSize });
+    const weather = c.environment.weather;
+    this.weather.configure(weather);
+    const draw = this.weatherRender;
+    draw.density = weather.density;
+    draw.rainSpeed = weather.rainSpeed;
+    draw.snowSpeed = weather.snowSpeed;
+    draw.height = weather.height;
+    draw.rainColor.copy(this.lib.color(weather.rainColor));
+    draw.snowColor.copy(this.lib.color(weather.snowColor));
+    this.weatherTint.copy(this.lib.color(weather.overcastColor));
+    if (this.surface) {
+      this.surface.config = c.environment.surfaces;
+      this.surface.setShelter((cell) => this.rainField.exposure(cell, this.surface));
+    }
+    this.surfaceAudio.configure(c.environment.surfaces.contacts.volume, c.environment.surfaces.contacts.mute);
+    this.surfaceView.configure(this.lib);
+    this.contactWater[0].copy(this.lib.color(vfx.water.shallow));
+    this.contactWater[1].copy(this.lib.color(vfx.water.foam));
+    this.contactSnow[0].copy(draw.snowColor);
+    this.contactSoil[0].copy(this.lib.color('soil_dark'));
+    this.litterColors.leaf.copy(this.lib.color('leaf_autumn_a'));
+    this.uniforms.uAutumnTint.value.copy(this.litterColors.leaf);
+    this.litterColors.petal.copy(this.lib.color('leaf_sakura_b'));
+    this.sky.build(c, this.lib, this.center, c.scene.ambient.clouds);
+    this.sky.setMode(this.sky.mode, c, this.lib, this.backdropKey);
+    for (const w of this.waters) w.setParams(waterParams(c, this.lib));
+    this.ambient.birdVisitEvery = vfx.birds.visitEvery;
+    this.ambient.birdStay = vfx.birds.stay;
+    this.ambient.butterflySpeed = vfx.butterflies.speed;
+    this.ambient.landChance = vfx.butterflies.landChance;
+    this.ambient.fireflySpeed = vfx.fireflies.speed;
+    this.ambient.budAttraction = vfx.fireflies.budAttraction;
+    const fireflies = Math.round(c.scene.ambient.fireflies * this.tier.particleScale);
+    const sig = JSON.stringify([c.scene.ambient, fireflies, vfx.butterflies.colors, vfx.birds.colors, this.bounds.min, this.bounds.max]);
+    if (forceAmbient || sig !== this.ambientSig) {
+      this.ambientSig = sig;
+      this.ambient.build({
+        butterflies: c.scene.ambient.butterflies,
+        fireflies,
+        birds: c.scene.ambient.birds,
+        butterflyColors: vfx.butterflies.colors.map((k) => this.lib.color(k)),
+        birdColors: vfx.birds.colors.map((k) => this.lib.color(k)),
+        fireflyColor: this.lib.color(vfx.fireflies.color),
+        fireflySize: vfx.fireflies.size,
+        bounds: this.bounds,
+      });
+    } else this.ambient.setFireflyLook(this.lib.color(vfx.fireflies.color), vfx.fireflies.size);
+  }
+
+  private ambientSig = '';
+  private representationRequest = 0;
+
+  /**
+   * Switch how hybrid objects (those with a `visual`) are drawn, for the whole world. Display only: physics,
+   * navigation, creatures, anchors and saves are untouched. null = each object's own default.
+   */
+  async setRepresentation(rep: RepresentationT | null): Promise<void> {
+    const request = ++this.representationRequest;
+    const content = this.content;
+    const defs = new Set<ObjectDefT>();
+    for (const prop of this.props) {
+      const mode = rep ?? prop.def.visual?.representation;
+      if (prop.def.visual && (!prop.def.visual.recipe || mode === 'mesh' || mode === 'auto')) defs.add(prop.def);
+    }
+    const load = preloadVisualMeshes(defs);
+    if (load) await load;
+    if (request !== this.representationRequest || content !== this.content) return;
+    this.propFactory.setRepresentation(rep, this.props);
+    this.updateHybridLod();
+  }
+
+  /** Per frame: hand `auto` objects over between sprite and mesh for the current camera. */
+  private updateHybridLod(): void {
+    this.propFactory.updateLod(this.camera, this.props, this.height * this.renderer.getPixelRatio());
+  }
+
+  /** Bake the ground light (contact shadows, shade pools, turf patchwork) for the current tiles and props. */
+  rebuildGround(): void {
+    this.groundSig = this.groundKey();
+    this.ground.build(this.content, this.resolvedTiles, this.props, this.lib);
+  }
+
+  private groundKey(): string {
+    return JSON.stringify([this.content.tiles.ground, this.content.environment.vfx.contactShadow, this.content.scene.seed]);
+  }
+
+  rebuildScatter(): void {
+    this.scatter.build(this.content, this.resolvedTiles, this.props, this.lib, this.content.scene.scatterDensity * this.tier.grassScale);
+  }
+
+  rebuildCreatures(): void {
+    for (const a of this.agents) {
+      a.physical.dispose();
+      a.rig.dispose();
+    }
+    this.lastContact = undefined;
+    this.agents = [];
+    this.creatureWeather.reset();
+    const c = this.content;
+    // The Studio previews the authored scene roster; the desktop window plays the saved roster.
+    const roster: { id: string; species: string; variant: string; name: string; spawnTile: string }[] =
+      this.devCreatureRoster ??
+      (this.mode === 'studio'
+        ? c.scene.creatures
+        : this.ledger.state.creatures.filter((entry) => entry.active !== false));
+    const occupied: { cell: NavCell; radius: number }[] = [];
+    roster.forEach((cr, i) => {
+      const spawnTile = this.resolvedTiles.find((t) => t.id === cr.spawnTile) ?? this.resolvedTiles[0];
+      if (!spawnTile) return;
+      const [x, , z] = spawnTile.origin;
+      const species = c.families.families[cr.species] ? cr.species : 'curlet';
+      if (species !== cr.species) console.warn(`[PocketWorld] Unknown creature species "${cr.species}" for ${cr.id}; using curlet.`);
+      const motion = familyMotion(c, species);
+      const spawnGap = 0.12;
+      const clear = (candidate: NavCell) => occupied.every(({ cell: other, radius }) =>
+        (candidate.x - other.x) ** 2 + (candidate.z - other.z) ** 2 >= (motion.radius + radius + spawnGap) ** 2);
+      let cell = this.nav.nearestWalkable(x, z, Infinity);
+      if (!cell || !clear(cell)) {
+        let best = Infinity;
+        for (const candidate of this.nav.cells.values()) {
+          if (!candidate.walkable || !clear(candidate)) continue;
+          const distance = (candidate.x - x) ** 2 + (candidate.z - z) ** 2;
+          if (distance < best) {
+            best = distance;
+            cell = candidate;
+          }
+        }
+      }
+      if (!cell || !clear(cell)) return;
+      occupied.push({ cell, radius: motion.radius });
+      const skin = this.equippedSkin(cr.id);
+      const mats = this.lib.creature(species, skin?.binding?.variant ?? cr.variant);
+      const rig = createCreatureRig(species, c, mats, this.propFactory.blobMaterial, skin?.presentation.pattern, skin ? undefined : cr.variant);
+      this.agentGroup.add(rig.root);
+      const agent = new CreatureAgent({ id: cr.id, name: cr.name, species, variant: cr.variant, rig, content: c, world: this, spawn: cell, seed: 100 + i * 17 + c.scene.seed });
+      agent.brain.onChange = () => this.emit('behavior', agent);
+      this.agents.push(agent);
+    });
+    // fresh rigs need the coat look constants even when the first `applyEnvironment` has already run
+    this.creatureWeather.configure(c.environment.creatureWeather);
+  }
+
+  /** The image-based light: the content-driven soft studio, or three's RoomEnvironment when the studio is switched off. */
+  private makeEnvMap(): THREE.Texture {
+    const studio = this.content.environment.studio;
+    this.envKey = JSON.stringify(studio);
+    if (studio.enabled) return buildStudioEnvMap(this.renderer, studio);
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const tex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    return tex;
+  }
+
+  /** Re-apply changed content sections live. */
+  setContent(content: Content, changed?: Iterable<SectionKey>): void {
+    const ch = new Set(changed ?? (Object.keys(content) as SectionKey[]));
+    const previous = this.content;
+    this.content = content;
+    if (ch.has('palette') || ch.has('materials')) {
+      this.lib.update(content);
+      this.emotes.setPalette(this.emotePalette());
+      for (const w of this.waters) w.setParams(waterParams(content, this.lib));
+    } else this.lib.content = content;
+    if (ch.has('economy')) this.ledger.def = content.economy;
+    if (ch.has('desktop')) this.setQuality(this.tierId, false);
+    const structural = ['standards', 'tiles', 'objects', 'scene'].some((k) => ch.has(k as SectionKey));
+    // tiles/objects need geometry; palette/material changes alter baked instance colours
+    if (structural || ch.has('palette') || ch.has('materials')) this.rebuildDiorama();
+    else if (ch.has('environment')) this.applyEnvironment();
+    if (ch.has('families')) void preloadFamilyModels(content);
+    if (!structural && !ch.has('palette') && !ch.has('materials') && (ch.has('creature') || ch.has('families'))) {
+      const from = physicalMotion(previous), to = physicalMotion(content);
+      if (from.height !== to.height || from.radius !== to.radius || from.gravity !== to.gravity || from.water !== to.water) {
+        this.rebuildPhysicalWorld();
+        this.emit('rebuilt');
+      }
+    }
+    const roster = (c: Content) => c.scene.creatures.map(({ id, species, name, spawnTile }) => [id, species, name, spawnTile]);
+    const rosterChanged = this.mode === 'studio' && ch.has('scene') && JSON.stringify(roster(content)) !== JSON.stringify(roster(previous));
+    if (rosterChanged || ch.has('families') || (this.mode === 'studio' && this.agents.length === 0)) this.rebuildCreatures();
+    else {
+      for (const a of this.agents) {
+        a.setContent(content);
+        const variant = ch.has('scene') ? content.scene.creatures.find((entry) => entry.id === a.id)?.variant ?? a.variant : a.variant;
+        if (variant !== a.variant || ch.has('creature') || ch.has('palette') || ch.has('materials') || ch.has('collection')) this.setCreatureVariant(a, variant);
+      }
+    }
+    this.emit('content', [...ch]);
+  }
+
+  private equippedSkin(creatureId: string) {
+    if (this.mode !== 'desktop') return;
+    const creature = this.ledger.state.creatures.find((entry) => entry.id === creatureId);
+    if (!creature?.skinId) return;
+    const instance = this.ledger.state.collection?.skins.find((entry) => entry.id === creature.skinId && entry.equippedTo === creatureId);
+    const skin = instance && this.content.collection.skins[instance.defId];
+    if (skin?.binding?.species === creature.species && skin.bodies.includes(creature.species)) return skin;
+  }
+
+  updateCreaturePresentation(creatureId: string): void {
+    const agent = this.agents.find((entry) => entry.id === creatureId);
+    if (agent) this.setCreatureVariant(agent, agent.variant);
+  }
+
+  setCreatureVariant(agent: CreatureAgent, variant: string): void {
+    agent.variant = variant;
+    const skin = this.equippedSkin(agent.id);
+    const mats = this.lib.creature(agent.species, skin?.binding?.variant ?? variant);
+    const next = createCreatureRig(agent.species, this.content, mats, this.propFactory.blobMaterial, skin?.presentation.pattern, skin ? undefined : variant);
+    const previous = agent.rig;
+    this.agentGroup.add(next.root);
+    agent.rig = next;
+    this.agentGroup.remove(previous.root);
+    previous.dispose();
+  }
+
+  // ───────────────────────────────────────────── quality, backdrop, camera
+
+  setQuality(tierId: string, rebuild = true): void {
+    const tiers = this.content.desktop.quality.tiers;
+    const id = tiers[tierId] ? tierId : tiers.medium ? 'medium' : Object.keys(tiers)[0];
+    const prevShadows = this.tier?.shadows;
+    this.tierId = id;
+    this.tier = tiers[id];
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.tier.pixelRatio));
+    this.renderer.shadowMap.enabled = this.tier.shadows;
+    this.particles.scale = this.tier.particleScale;
+    if (prevShadows !== undefined && prevShadows !== this.tier.shadows) this.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if (m) m.needsUpdate = true;
+    });
+    this.setupComposer();
+    if (rebuild && this.nav) {
+      this.lights.configure(this.content, this.center, this.radius, { enabled: this.tier.shadows, mapSize: this.tier.shadowMapSize });
+      this.rebuildScatter();
+    }
+    this.resize(this.width, this.height);
+    this.emit('quality', id);
+  }
+
+  private setupComposer(): void {
+    this.composer?.dispose();
+    this.composer = null;
+    this.gtao = null;
+    if (!this.tier.ao || this.transparent) return;
+    const composer = new EffectComposer(this.renderer);
+    composer.addPass(new RenderPass(this.scene, this.camera));
+    // PbGTAOPass keeps billboards, glows and overlays out of the AO G-buffer (see src/render/ao.ts)
+    const gtao = new PbGTAOPass(this.scene, this.camera, Math.max(1, this.width), Math.max(1, this.height));
+    gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.4, thickness: 1.2, scale: 1, samples: 12 });
+    gtao.blendIntensity = 0.65;
+    composer.addPass(gtao);
+    composer.addPass(new OutputPass());
+    this.composer = composer;
+    this.gtao = gtao;
+  }
+
+  /** Diagnostics: show the AO pass's own buffers instead of the final frame. Returns false when this quality tier / backdrop has no AO pass. */
+  setAoDebug(mode: 'off' | 'normal' | 'depth' | 'ao'): boolean {
+    if (!this.gtao) return false;
+    this.gtao.output = { off: AO_OUTPUT.Default, normal: AO_OUTPUT.Normal, depth: AO_OUTPUT.Depth, ao: AO_OUTPUT.AO }[mode];
+    return true;
+  }
+
+  /** Diagnostics: the meshes the AO G-buffer draws as solid occluders vs the ones it keeps out (with the reason). */
+  aoReport(): ReturnType<typeof aoAudit> & { enabled: boolean } {
+    return { enabled: !!this.gtao, ...aoAudit(this.scene) };
+  }
+
+  setBackdrop(key: string): void {
+    const b = this.content.environment.backdrops[key];
+    const mode: BackdropMode = key === 'transparent' || b?.mode === 'transparent' ? 'transparent' : (b?.mode ?? 'sky');
+    this.backdropKey = key;
+    const wasTransparent = this.transparent;
+    this.transparent = mode === 'transparent';
+    this.sky.setMode(mode, this.content, this.lib, key);
+    if (wasTransparent !== this.transparent) this.setupComposer();
+  }
+
+  applyCameraPreset(id: string, instant = false): void {
+    const p = this.content.environment.camera.presets[id];
+    if (!p) return;
+    this.rig.yaw = p.yaw;
+    this.rig.pitch = p.pitch;
+    this.rig.fov = p.fov;
+    this.rig.zoom = p.zoom;
+    this.rig.offset.set(...p.target);
+    this.fitCamera();
+    if (instant) this.snapCamera();
+  }
+
+  snapCamera(): void {
+    this.rigCur.yaw = this.rig.yaw;
+    this.rigCur.pitch = this.rig.pitch;
+    this.rigCur.fov = this.rig.fov;
+    this.rigCur.target.copy(this.rigTarget());
+    this.rigCur.dist = this.rig.fitDist / this.rig.zoom;
+    this.updateCamera(0, true);
+  }
+
+  private rigTarget(): THREE.Vector3 {
+    const t = this.center.clone().add(this.rig.offset);
+    if (this.rig.framing !== 'diorama' && this.agents[0]) {
+      const k = this.content.environment.camera.framings[this.rig.framing]?.follow ?? 0.5;
+      const a = this.agents[0];
+      t.lerp(a.pos.clone().setY(a.pos.y + a.rig.worldHeight * 0.85), k); // aim at the body centre of a metric creature
+    }
+    return t;
+  }
+
+  /** The corners of the tile bounds and of every prop's world box: what `fitCamera` keeps inside the frame. */
+  private collectFitPoints(): void {
+    const pts: THREE.Vector3[] = [];
+    const corners = (b: THREE.Box3) => {
+      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z));
+    };
+    corners(this.bounds);
+    const box = new THREE.Box3();
+    for (const p of this.props) {
+      p.group.updateWorldMatrix(true, true);
+      box.setFromObject(p.group);
+      if (!box.isEmpty()) corners(box);
+    }
+    this.fitPoints = pts;
+  }
+
+  /** The cutaway focus: the creature's centre, or off when the feature is disabled or there is no creature. */
+  private updateCutaway(a: CreatureAgent | undefined): void {
+    const cut = this.content.environment.camera.cutaway;
+    const f = this.uniforms.uFocus.value;
+    if (!a || !cut.enabled || !this.cutaway || (this.mode === 'desktop' && this.rig.framing === 'diorama')) {
+      f.w = 0;
+      return;
+    }
+    f.set(a.pos.x, a.pos.y + a.rig.worldHeight * 0.85, a.pos.z, cut.radius);
+    this.uniforms.uFocusShape.value.set(cut.softness, cut.fadeDistance, cut.backing, this.cutGroundY);
+  }
+
+  /** Find the camera distance that fits the diorama in the current aspect with a margin. */
+  fitCamera(): void {
+    const aspect = this.width / Math.max(1, this.height);
+    const yaw = (this.rig.yaw * Math.PI) / 180, pitch = (this.rig.pitch * Math.PI) / 180;
+    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    const cam = new THREE.PerspectiveCamera(this.rig.fov, aspect, 0.1, 200);
+    const target = this.center.clone().add(this.rig.offset);
+    const corners = this.fitPoints;
+    let lo = 1, hi = 80;
+    for (let i = 0; i < 24; i++) {
+      const d = (lo + hi) / 2;
+      cam.position.copy(target).addScaledVector(dir, d);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      const fits = corners.every((c) => {
+        const p = c.clone().project(cam);
+        return Math.abs(p.x) < 0.94 && Math.abs(p.y) < 0.94 && p.z < 1;
+      });
+      if (fits) hi = d;
+      else lo = d;
+    }
+    this.rig.fitDist = hi;
+  }
+
+  private updateCamera(dt: number, instant = false): void {
+    this.cameraPosition.copy(this.camera.position);
+    if (this.cameraMode !== 'rig') return;
+    const k = instant ? 1 : 1 - Math.exp(-4 * dt);
+    const r = this.rigCur;
+    r.yaw += (this.rig.yaw - r.yaw) * k;
+    r.pitch += (this.rig.pitch - r.pitch) * k;
+    r.fov += (this.rig.fov - r.fov) * k;
+    r.dist += (this.rig.fitDist / this.rig.zoom - r.dist) * k;
+    r.target.lerp(this.rigTarget(), instant ? 1 : 1 - Math.exp(-2.5 * dt));
+    const yaw = (r.yaw * Math.PI) / 180, pitch = (r.pitch * Math.PI) / 180;
+    this.camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(r.dist).add(r.target);
+    this.camera.lookAt(r.target);
+    if (Math.abs(this.camera.fov - r.fov) > 1e-3) {
+      this.camera.fov = r.fov;
+      this.camera.updateProjectionMatrix();
+    }
+    this.cameraPosition.copy(this.camera.position);
+  }
+
+  resize(w: number, h: number): void {
+    this.width = Math.max(1, Math.floor(w));
+    this.height = Math.max(1, Math.floor(h));
+    this.renderer.setSize(this.width, this.height, false);
+    this.camera.aspect = this.width / this.height;
+    this.camera.updateProjectionMatrix();
+    this.composer?.setSize(this.width, this.height);
+    this.gtao?.setSize(this.width, this.height);
+    if (this.nav) this.fitCamera();
+  }
+
+  // ───────────────────────────────────────────── AgentWorld
+
+  isNight(): boolean {
+    return this.night > 0.5;
+  }
+
+  nearestEntity(x: number, z: number, maxDist: number): THREE.Vector3 | null {
+    return this.ambient.nearestButterfly(x, z, maxDist);
+  }
+
+  emote(kind: string, agent: CreatureAgent): void {
+    this.emotes.spawn(kind, () => agent.rig.headWorld);
+  }
+
+  event(name: string, agent: CreatureAgent): void {
+    const head = agent.rig.headWorld;
+    if (name === 'sneeze') {
+      const fwd = new THREE.Vector3(Math.sin(agent.yaw), 0.3, Math.cos(agent.yaw));
+      const cols = ['flower_pink', 'flower_white', 'flower_yellow'].map((k) => this.lib.color(k));
+      const at = head.clone().add(new THREE.Vector3(0, -0.35, 0)).addScaledVector(fwd, 0.4);
+      for (let i = 0; i < 9; i++) this.particles.emit('petal', at, cols[i % 3], { vel: fwd.clone().multiplyScalar(this.rng.range(0.4, 0.9)).add(new THREE.Vector3(this.rng.range(-0.3, 0.3), this.rng.range(0, 0.5), this.rng.range(-0.3, 0.3))), spread: 0.04, life: 7 });
+    } else if (name === 'splash') {
+      const f = agent.poi?.focus ?? [agent.pos.x + Math.sin(agent.yaw) * 0.4, agent.pos.y - 0.07, agent.pos.z + Math.cos(agent.yaw) * 0.4];
+      const p = new THREE.Vector3(f[0], f[1] + 0.01, f[2]);
+      this.particles.burst('splash', p, [this.lib.color('water_foam'), this.lib.color('water_shallow')], 10, { speed: 0.45, up: 1.5, spread: 0.04 });
+      for (const w of this.waters) if (w.contains(p.x, p.z, 0.3)) w.ripple(p.x, p.z, 1, this.time);
+    } else if (name === 'sip') {
+      // a creature drinking at the pond: a few drops fall back and ring the water where its mouth was
+      const f = agent.poi?.focus ?? [agent.pos.x + Math.sin(agent.yaw) * 0.4, agent.pos.y - 0.07, agent.pos.z + Math.cos(agent.yaw) * 0.4];
+      const p = new THREE.Vector3(f[0], f[1] + 0.01, f[2]);
+      this.particles.burst('splash', p, [this.lib.color('water_foam')], 3, { speed: 0.12, up: 0.7, spread: 0.03, size: 0.7 });
+      this.causal.sips++;
+      for (const w of this.waters) {
+        if (!w.contains(p.x, p.z, 0.3)) continue;
+        w.ripple(p.x, p.z, 0.5, this.time);
+        this.causal.sipRipples++;
+        break;
+      }
+    } else if (name === 'touch') {
+      const key = agent.poi?.objectKey;
+      const prop = this.props.find((pp) => pp.key === key);
+      if (prop) this.touchProp(prop, 1);
+    } else if (name === 'sniff') {
+      const key = agent.poi?.objectKey;
+      const prop = this.props.find((pp) => pp.key === key);
+      if (prop?.def.category === 'flower') this.particles.emit('sparkle', new THREE.Vector3(...prop.slot.pos).add(new THREE.Vector3(0, 0.2, 0)), this.lib.color('bud_glow'));
+    }
+  }
+
+  /** Bump an object: sway impulse, falling leaves/petals, sparkles for glowing things. */
+  touchProp(prop: PropView, strength: number): void {
+    const s = this.uniforms.uShake.value;
+    let slot = 0;
+    for (let i = 1; i < s.length; i++) if (s[i].z < s[slot].z) slot = i;
+    s[slot].set(prop.slot.pos[0], prop.slot.pos[2], this.time, prop.def.interact?.shake ? 0.6 * strength : 0);
+    const plant = this.vegetation.plantOf(prop);
+    if (plant >= 0) this.vegetation.shake(plant, strength);
+    const v = prop.def.variants[prop.variant];
+    const parts = v?.particles ?? prop.def.particles;
+    if (prop.def.interact?.shake && parts && (parts.kind === 'leaf' || parts.kind === 'petal')) {
+      // a touched plant lets go of a handful: from its authored attachments when the recipe has them
+      if (plant >= 0) this.vegetation.release(plant, 7);
+      else for (let i = 0; i < 7; i++) this.spawnFoliageParticle(prop, parts.kind, parts.colors, parts.emitHeight, parts.emitRadius);
+    }
+    if (prop.def.category === 'mushroom' || prop.def.category === 'rock') {
+      const at = new THREE.Vector3(...prop.slot.pos).add(new THREE.Vector3(0, prop.def.height * prop.slot.scale * 0.8, 0));
+      this.particles.burst('sparkle', at, [this.lib.color('bud_glow')], 4, { speed: 0.25, spread: 0.08 });
+    }
+    this.emit('touch', prop.key);
+  }
+
+  private spawnFoliageParticle(prop: PropView, kind: 'leaf' | 'petal', colors: string[], h: [number, number], r: number): void {
+    const sc = prop.slot.scale;
+    const a = this.rng.range(0, Math.PI * 2), rr = Math.sqrt(this.rng.next()) * r * sc;
+    const x = prop.slot.pos[0] + Math.cos(a) * rr, z = prop.slot.pos[2] + Math.sin(a) * rr;
+    const top = this.propSurface(prop, x, z, prop.slot.pos[1] + prop.def.height * sc * 1.1);
+    const pos = this.surfacePoint.set(x, (top ?? prop.slot.pos[1] + this.rng.range(h[0], h[1]) * sc) - 0.025, z);
+    this.particles.emit(kind, pos, this.lib.color(this.rng.pick(colors)));
+  }
+
+  private propSurface(prop: PropView, x: number, z: number, fromY: number): number | undefined {
+    this.canopyRay.ray.origin.set(x, fromY, z);
+    return this.canopyRay.intersectObjects(prop.pickables, false)[0]?.point.y;
+  }
+
+  private senseEnvironment(agent: CreatureAgent): void {
+    if (agent.paused || agent.brain.paused || agent.brain.sleeping || agent.brain.current?.kind === 'reaction') return;
+    const pos = agent.pos;
+    const origin = this.nav.cellAt(pos.x, pos.z);
+    if (!origin?.walkable) return;
+    let remembered = this.contextFlags.get(agent);
+    if (!remembered) {
+      remembered = { rain: false, puddle: -1, leaves: -1, snow: -1, butterfly: -10 };
+      this.contextFlags.set(agent, remembered);
+    }
+    if (this.weather.rain < 0.16) remembered.rain = false;
+    if (!remembered.rain && this.weather.rain > 0.42 && (this.surface.at(pos.x, pos.z)?.sky ?? 1) > 0.62) {
+      let shelterDist = this.content.environment.creatureWeather.shelterSeekRadius ** 2;
+      let shelter: typeof origin | undefined;
+      for (const cell of this.component.get(origin) ?? []) {
+        if ((this.surface.at(cell.x, cell.z)?.sky ?? 1) > 0.48) continue;
+        const d = (cell.x - pos.x) ** 2 + (cell.z - pos.z) ** 2;
+        if (d < shelterDist) { shelterDist = d; shelter = cell; }
+      }
+      if (shelter && agent.context('rain', this.contextPoint.set(shelter.x, shelter.y, shelter.z), this.weather.rain)) {
+        remembered.rain = true;
+        return;
+      }
+    }
+
+    const data = this.surface.data;
+    const pool = this.surface.config.puddleThreshold;
+    const c = this.surface.cellSize;
+    // Walkable subcells are the activity anchors, including the edge of a deposit partly covered by a prop.
+    let puddle: typeof origin | undefined, leaves: typeof origin | undefined, snow: typeof origin | undefined;
+    let pd = 1.35 ** 2, ld = 1.55 ** 2, sd = 1.4 ** 2;
+    let pi = -1, li = -1, si = -1;
+    const r = Math.ceil(Math.max(1.55, c) / this.nav.cs);
+    for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) {
+      const anchor = this.nav.get(origin.gx + dx, origin.gz + dz);
+      if (!anchor?.walkable || this.component.get(anchor) !== this.component.get(origin) || Math.abs(anchor.y - pos.y) > c) continue;
+      const cell = this.surface.at(anchor.x, anchor.z);
+      if (!cell) continue;
+      const d = (anchor.x - pos.x) ** 2 + (anchor.z - pos.z) ** 2;
+      const i = cell.index, pack = data[i + CHANNEL.snow];
+      if (d < pd && pack < 0.2 && data[i + CHANNEL.water] >= pool) { pd = d; puddle = anchor; pi = i; }
+      if (d < ld && pack < 0.25 && data[i + CHANNEL.leaf] + data[i + CHANNEL.petal] > 0.33) { ld = d; leaves = anchor; li = i; }
+      if (d < sd && pack > 0.24) { sd = d; snow = anchor; si = i; }
+    }
+    const point = this.contextPoint;
+    if (!puddle) remembered.puddle = -1;
+    if (!leaves) remembered.leaves = -1;
+    if (!snow) remembered.snow = -1;
+    if (puddle && pi !== remembered.puddle && agent.context('puddle', point.set(puddle.x, puddle.y, puddle.z), data[pi + CHANNEL.water] * (1 - this.creatureWeather.wetOf(agent) * 0.7))) remembered.puddle = pi;
+    else if (leaves && li !== remembered.leaves && agent.context('leaf_pile', point.set(leaves.x, leaves.y, leaves.z), Math.min(1, data[li + CHANNEL.leaf] + data[li + CHANNEL.petal]))) remembered.leaves = li;
+    else if (snow && si !== remembered.snow && agent.context('snow', point.set(snow.x, snow.y, snow.z), data[si + CHANNEL.snow])) remembered.snow = si;
+    else if (this.time - remembered.butterfly > 12) {
+      const fly = this.nearestEntity(pos.x, pos.z, 1.45);
+      if (fly && agent.context('butterfly', fly)) remembered.butterfly = this.time;
+    }
+  }
+
+  setWeatherPreview(mode: WeatherMode | null, intensity?: number): void { this.weather.setPreview(mode, intensity); }
+
+  setSeasonPreview(season: Season | null): void { this.weather.setSeason(season); }
+
+  setSurfaceDebug(mode: SurfaceDebug): void { this.surfaceView.setDebug(mode); }
+
+  seedSurface(kind: SurfaceSeed, x: number, z: number, amount: number): boolean {
+    return this.surface.seed(kind, x, z, amount);
+  }
+
+  private readonly weatherHitAt = (x: number, z: number): PrecipitationHit | undefined => {
+    const hit = this.rainField.hit(this.surface, this.waters, x, z);
+    if (!hit) return;
+    const d = this.content.creature;
+    const r = d.body.width * d.scale * 0.56;
+    for (const a of this.agents) {
+      const radial = ((x - a.pos.x) ** 2 + (z - a.pos.z) ** 2) / (r * r);
+      if (radial >= 1) continue;
+      const top = a.rig.headWorld.y;
+      const y = top - (top - a.pos.y) * (1 - Math.sqrt(1 - radial)) * 0.65;
+      if (y > hit.y) { hit.y = y; hit.kind = 'creature'; }
+    }
+    return hit;
+  };
+
+  /** Shared per-frame input of every pond (rain rings, wind waves, floating litter). `shelter` is 1 where a canopy or roof covers the water. */
+  private readonly waterEnv: WaterEnv = {
+    rain: 0, windX: 0, windZ: 0, gust: 0, litter: 0, quality: 1,
+    shelter: (x, z) => (this.weatherHitAt(x, z)?.kind === 'water' ? 0 : 1),
+  };
+
+  /** Where a falling leaf or droplet stops: the pond surface over water (so it floats), otherwise the ground. */
+  private readonly fallFloor = (x: number, z: number): number | undefined => {
+    for (const wa of this.waters) if (wa.contains(x, z)) return wa.rect.y;
+    return this.groundHeight(x, z);
+  };
+
+  /** What the leaf, petal and snow-puff particles see each frame: the ground or water they land on, the wind where they are, what a landing does. */
+  private readonly fxEnv: FxEnv = {
+    heightAt: this.fallFloor,
+    wind: this.windVector,
+    sampleWind: (x, z, out) => { this.wind.sample(x, z, out); },
+    onSplashLand: (x, z) => {
+      for (const wa of this.waters) if (wa.contains(x, z, 0.1)) wa.ripple(x, z, 0.35, this.time);
+    },
+    onLand: (kind, x, y, z, deposit) => this.leafLanded(kind, x, y, z, deposit),
+  };
+
+  /** Producer side: a rain particle struck something. Throttled by intensity (heavier rain splashes more often), then queued on the bus. */
+  private readonly weatherImpact = (kind: PrecipitationKind, x: number, z: number, hit: PrecipitationHit): void => {
+    if (kind !== 'rain') return; // Snow builds from the exposure field, not camera/quality-dependent particles.
+    this.surfaceEvents.rainHits[hit.kind]++;
+    if (hit.kind === 'water') {
+      // the pond owns its rain rings: real drop impacts (WaterSurface.rainHit), no statistical spawner
+      for (const wa of this.waters) if (wa.contains(x, z, 0.05)) wa.rainHit(x, z, this.time);
+      return;
+    }
+    const [light, heavy] = this.surface.config.splashGap;
+    if (this.time - this.lastRainSplash < light + (heavy - light) * clamp(this.weather.rain, 0, 1)) return;
+    this.lastRainSplash = this.time;
+    this.envBus.push(EnvEvent.rainImpact, x, hit.y, z, this.weather.rain, HIT_ID[hit.kind]);
+  };
+
+  /** Consumer side (`EnvEvent.rainImpact`): a ring inside a puddle, a splash on wet ground, a bounce on stone or a roof. */
+  private onRainImpact(x: number, y: number, z: number, kind: PrecipitationHit['kind']): void {
+    // The hit height picks the level: a drop landing on a raised mound or a roof never touches the cell of the ground below it.
+    const cell = this.surface.at(x, z, y);
+    const pool = cell && (kind === 'soil' || kind === 'grass' || kind === 'stone') && y <= cell.y + 0.005 &&
+      this.surface.data[cell.index + CHANNEL.water] >= this.surface.config.puddleThreshold;
+    if (pool) {
+      this.surfaceView.ripple(x, y + 0.009, z, this.time, 0.42, 0.095);
+    } else if (kind === 'soil' || kind === 'grass') {
+      if (!cell || this.surface.data[cell.index + CHANNEL.wet] < 0.32) return;
+      this.particles.burst('splash', this.surfacePoint.set(x, y + 0.01, z), kind === 'soil' ? this.contactSoil : this.contactWater,
+        1, { up: 0.2, speed: 0.18, size: 0.35, spread: 0.006, life: 0.18 });
+    } else {
+      const hard = kind === 'stone' || kind === 'roof';
+      this.particles.burst('splash', this.surfacePoint.set(x, y + 0.012, z), this.contactWater, hard ? 3 : 1,
+        { up: hard ? 0.55 : 0.26, speed: kind === 'roof' ? 0.52 : 0.22, size: hard ? 0.48 : 0.39, spread: 0.008, life: 0.24 });
+    }
+  }
+
+  /** Consumer side (`EnvEvent.shake`): the creature shook itself off — a puff of snow and a spray of droplets off the coat. */
+  private onCreatureShake(x: number, y: number, z: number, strength: number, source: number): void {
+    const wx = this.creatureWeather.weatherOf(source);
+    if (!wx) return;
+    if (wx.snow > 0.05) {
+      this.shedSnow(source, x, y, z, 4 + Math.round(12 * wx.snow * strength), 0.5 * strength, 0.45, 0.28, 0.9, 1.2, 0.4);
+    }
+    if (wx.wet > 0.05) {
+      this.particles.burst('splash', this.surfacePoint.set(x, y, z), this.contactWater,
+        3 + Math.round(7 * wx.wet * strength), { speed: 0.4 * strength, up: 0.5, spread: 0.22, size: 0.5, life: 0.5 });
+    }
+  }
+
+  /** Consumer side (`EnvEvent.drip`): one drop falls off a soaked coat or a wet canopy after the rain has moved on. */
+  private onDrip(x: number, y: number, z: number, size: number): void {
+    this.particles.emit('splash', this.surfacePoint.set(x, y, z), this.contactWater[0],
+      { vel: this.dripVel, spread: 0.004, size: 0.3 + 0.4 * size, life: 0.8 });
+  }
+
+  /** Consumer side (`EnvEvent.powder`): a trotting snowy creature kicks up a little powder of its own.
+   *  `mass` is the true snow that left the coat; `strength` (in b) is the render response, so an honest
+   *  small mass still shows a readable puff — no extra emitters, just the shared flake pool. */
+  private onCreaturePowder(x: number, y: number, z: number, _mass: number, strength: number, source: number): void {
+    this.shedSnow(source, x, y, z, 2 + Math.round(8 * strength), 0.3, 0.12, 0.16, 0.7, 0.9, 0.25);
+  }
+
+  /** Snow leaving a coat: each flake starts on the moving mesh (`CreatureRig.snowPoint`: cap, back, ears, tail top) and drifts
+   *  away from the body; a share of the count are clumps that fall under gravity. `x,y,z` is the fallback when the rig has no surface. */
+  private shedSnow(source: number, x: number, y: number, z: number, count: number, speed: number, up: number, spread: number, size: number, life: number, clumpShare: number): void {
+    const rig = this.agents[source]?.rig;
+    const at = this.agents[source]?.pos;
+    const n = Math.max(1, Math.round(count * this.particles.scale));
+    const rng = this.shedRng;
+    const origin = this.surfacePoint;
+    for (let k = 0; k < n; k++) {
+      if (!rig?.snowPoint(rng.next(), rng.next(), origin)) origin.set(x + rng.range(-spread, spread), y, z + rng.range(-spread, spread));
+      const away = at ? Math.atan2(origin.x - at.x, origin.z - at.z) : rng.range(0, Math.PI * 2);
+      const a = away + rng.range(-0.9, 0.9);
+      const sp = speed * rng.range(0.4, 1);
+      const clump = rng.next() < clumpShare;
+      this.shedVel.set(Math.sin(a) * sp, clump ? 0.05 : up * rng.range(0.7, 1.2), Math.cos(a) * sp * (clump ? 0.6 : 1));
+      this.particles.emit(clump ? 'clump' : 'flake', origin, this.snowColor, { vel: this.shedVel, spread: 0.01, size: clump ? 0.6 + 0.5 * size : size, life: clump ? undefined : life });
+    }
+  }
+
+  surfaceContact(agent: CreatureAgent, contact: WorldContact): void {
+    this.lastContact = contact;
+    const { kind, position: at, intensity, radius, direction } = contact;
+    if (kind === 'bump' || !contact.terrain) return;
+    // A bridge deck stands over water cells: footsteps on dry wood should never stamp or splash the water underneath.
+    if (contact.surface === 'log' || contact.surface === 'wood') {
+      if (kind !== 'rest') this.surfaceAudio.play('soil', intensity * 0.5);
+      return;
+    }
+    // `at.y` is the support height of this grounded contact: a foot on a raised mound or a platform never stamps the level under it.
+    const cell = this.surface.at(at.x, at.z, at.y);
+    if (!cell) return;
+    const now = this.time;
+    const previous = this.carriedWater.get(agent);
+    const cfg = this.surface.config.contacts;
+    const carried = previous ? Math.max(0, previous.water - cfg.dry * (now - previous.time)) : 0;
+    const yaw = direction.x || direction.z ? Math.atan2(direction.x, direction.z) : agent.yaw;
+    const response = this.surface.contact(cell, at.x, at.z, yaw, intensity, radius, carried, at.y);
+    this.surfaceEvents[kind]++;
+    if (response.splash > 0) this.surfaceEvents.splashes++;
+    if (response.powder > 0) this.surfaceEvents.powder++;
+    if (response.kind === 'grass') this.surfaceEvents.grass++;
+    if (response.leaves + response.petals > 0.018) this.surfaceEvents.displaced++;
+    if (previous) { previous.water = response.carry; previous.time = now; }
+    else if (response.carry > 0) this.carriedWater.set(agent, { water: response.carry, time: now });
+    const point = this.surfacePoint.set(at.x, at.y + 0.013, at.z);
+    for (const water of this.waters) water.contact(at.x, at.z, intensity, now, kind); // a foot or landing on the bank rings the nearest pond
+    if (response.splash > 0) {
+      let pond = false;
+      for (const water of this.waters) {
+        if (response.kind !== 'water' || !water.contains(at.x, at.z)) continue;
+        point.y = water.rect.y + 0.009;
+        water.ripple(at.x, at.z, intensity * 0.8, now);
+        pond = true;
+      }
+      if (!pond) this.surfaceView.ripple(at.x, point.y, at.z, now, intensity, Math.max(radius * 2.8, 0.1));
+      if (kind !== 'rest') this.particles.burst('splash', point, this.contactWater, 2 + 8 * intensity * response.splash,
+        { speed: 0.42 * intensity, up: 0.70 + 1.15 * intensity, size: 0.85 + 0.50 * intensity, spread: radius * 0.45 });
+      this.surfaceAudio.play('water', intensity * response.splash);
+    } else if (kind !== 'rest' && (response.powder || response.dust)) {
+      const amount = response.powder || response.dust;
+      if (response.powder) point.y += this.surface.config.snowDepth * response.powder * 0.45;
+      this.particles.burst('dust', point, response.powder ? this.contactSnow : this.contactSoil, 2 + 6 * amount * intensity,
+        { speed: 0.33 + 0.42 * intensity, up: 0.16, spread: radius * 0.5, life: 0.56, size: 0.56 + 0.5 * amount });
+      this.surfaceAudio.play(response.powder ? 'snow' : 'soil', amount * intensity);
+    }
+    if (response.leaves > 0.018 || response.petals > 0.018) this.surfaceAudio.play('leaves', intensity);
+    this.kickLitter('leaf', response.leaves, point, yaw, intensity);
+    this.kickLitter('petal', response.petals, point, yaw, intensity);
+  }
+
+  /** Litter a foot displaced: kicked up visibly (1.5× the falling-leaf size), re-deposited where it lands. */
+  private kickLitter(kind: 'leaf' | 'petal', amount: number, at: THREE.Vector3, yaw: number, power: number): void {
+    if (amount <= 0) return;
+    const count = amount < 0.018 ? 0 : 1 + Math.ceil(amount * 8 * this.tier.particleScale);
+    for (let i = 0; i < count; i++) {
+      const a = yaw + this.rng.range(-1.9, 1.9);
+      const speed = (0.34 + 0.77 * power) * this.rng.range(0.8, 1.4);
+      const vel = this.litterVelocity.set(Math.sin(a) * speed, 0.9 + power * 0.75, Math.cos(a) * speed);
+      if (!this.particles.emit(kind, at, this.litterColors[kind], { vel, deposit: amount / count, spread: 0.01, size: 1.5 })) {
+        this.surface.deposit(at.x + vel.x * 0.19, at.z + vel.z * 0.19, kind, amount / count);
+      }
+    }
+    if (count === 0) this.surface.deposit(at.x + Math.sin(yaw) * 0.14, at.z + Math.cos(yaw) * 0.14, kind, amount);
+  }
+
+  // ───────────────────────────────────────────── input
+
+  pick(ndcX: number, ndcY: number): PickResult {
+    this.raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
+    let best: PickResult = { kind: 'none' };
+    let bestD = Infinity;
+    // what a solid surface must be in front of to take the pick away from the creature
+    let solidD = Infinity;
+    for (const a of this.agents) {
+      const hit = this.raycaster.intersectObjects(a.rig.pickables, false)[0];
+      // generous hit sphere around the body: tiny creatures should be easy to poke
+      const sphere = new THREE.Sphere(a.pos.clone().setY(a.pos.y + a.rig.worldHeight * 0.5), a.rig.worldHeight * 0.62);
+      const sp = this.raycaster.ray.intersectSphere(sphere, new THREE.Vector3());
+      const d = hit ? hit.distance : sp ? sp.distanceTo(this.raycaster.ray.origin) : Infinity;
+      if (d < bestD) {
+        bestD = d;
+        // a mesh hit loses only to a solid in front of it; a generous sphere pick yields to one in front of the
+        // body's middle — no poking the creature through the trunk or the tile edge in front of it
+        solidD = hit ? d - 0.05 : d + sphere.radius;
+        best = { kind: 'creature', agent: a, point: hit?.point ?? sp! };
+      }
+    }
+    for (const p of this.props) {
+      const hit = this.raycaster.intersectObjects(p.pickables, false)[0];
+      if (hit && hit.distance < solidD) {
+        bestD = solidD = hit.distance;
+        best = { kind: 'prop', prop: p, point: hit.point };
+      }
+    }
+    for (const t of this.tiles) {
+      const hit = this.raycaster.intersectObjects(t.pickables, false)[0];
+      if (hit && hit.distance < bestD - 0.05) {
+        bestD = hit.distance;
+        best = { kind: 'tile', tile: t, point: hit.point };
+      }
+    }
+    return best;
+  }
+
+  /** Player poked a creature (click). Three quick pokes = tickle. An in-flight hop swallows it — no mid-air startle. */
+  poke(agent: CreatureAgent): void {
+    if (agent.jumpPhase !== 'grounded') {
+      this.emit('interaction', { type: 'poke', agent: agent.id });
+      return;
+    }
+    const now = this.time;
+    this.pokes = this.pokes.filter((t) => now - t < 2.2);
+    this.pokes.push(now);
+    const reacted = this.pokes.length >= 3 ? agent.brain.react('tickle', agent) : agent.brain.react('poke', agent);
+    if (this.pokes.length >= 3 && reacted) this.pokes = [];
+    this.emit('interaction', { type: 'poke', agent: agent.id });
+  }
+
+  /** Player clicked the ground: the creature trots over to see. The ripple is world feedback either way; the route
+   * itself only retargets when the creature actually takes the call — awake, on its feet, not already mid-hop. */
+  call(point: THREE.Vector3): void {
+    for (const w of this.waters) if (w.contains(point.x, point.z)) w.ripple(point.x, point.z, 0.8, this.time);
+    const a = this.agents[0];
+    if (a && a.jumpPhase === 'grounded') {
+      const asleep = a.brain.sleeping;
+      if (a.brain.react('call', a) && !asleep) this.playerTarget = point.clone();
+    }
+    this.emit('interaction', { type: 'call' });
+  }
+
+  /** Cursor resting on a creature: after a moment it counts as petting. Not mid-hop — it lands first. */
+  hover(agent: CreatureAgent | null, dt: number): void {
+    if (!agent || agent.jumpPhase !== 'grounded') {
+      this.hoverTime = 0;
+      return;
+    }
+    this.hoverTime += dt;
+    if (this.hoverTime > 1.4) {
+      this.hoverTime = -4;
+      agent.brain.react('pet', agent);
+    }
+  }
+
+  // ───────────────────────────────────────────── simulation
+
+  /** Current camera look-at point (rig mode); the Studio hands it to its orbit controls. */
+  get cameraTarget(): THREE.Vector3 {
+    return this.rigCur.target;
+  }
+
+  /** Advance only the camera (Studio while the simulation is paused). */
+  stepCamera(dt: number): void {
+    this.updateCamera(dt);
+    this.updateHybridLod();
+  }
+
+  /** Re-light for the current clock hour without advancing the simulation (time-of-day scrubbing). */
+  applyLighting(): void {
+    const c = this.content;
+    this.light = sampleTime(c.environment.timeKeys, this.clock.hour, this.lib);
+    const cloud = Math.max(this.weather.rain, this.weather.snow) * c.environment.weather.overcast;
+    if (cloud > 0) {
+      this.light.sunIntensity *= 1 - cloud;
+      this.light.shadowIntensity *= 1 - cloud * 0.8;
+      this.light.skyTop.lerp(this.weatherTint, cloud * (1 - this.light.night) * 0.65);
+      this.light.skyBottom.lerp(this.weatherTint, cloud * (1 - this.light.night) * 0.45);
+    }
+    this.night = this.light.night;
+    this.lights.apply(this.light, c, this.lib, this.scene, this.renderer);
+    setGrade(this.uniforms, this.lib.color(c.environment.nightGrade.color), this.night * c.environment.nightGrade.strength);
+    this.sky.update(this.time, this.light, c, this.uniforms, this.height);
+    this.uniforms.uHaze.value.set(this.light.skyBottom.r, this.light.skyBottom.g, this.light.skyBottom.b, c.environment.haze.density);
+  }
+
+  update(dt: number): void {
+    dt = Math.min(dt, 0.1);
+    this.time += dt;
+    const c = this.content;
+    this.clock.update(dt);
+    const surfaceDt = dt * this.surfaceSpeed;
+    this.weather.step(surfaceDt, this.clock.hour);
+    const { rain, snow, seasons } = this.weather;
+    this.uniforms.uSeason.value.set(seasons.spring, seasons.summer, seasons.autumn, seasons.winter);
+    this.applyLighting();
+    this.uniforms.uTime.value = this.time;
+    const windVec = this.windVector;
+
+    // one travelling gust field: the same numbers drive the shaders and the CPU consumers
+    this.wind.step(dt);
+    const wv = this.wind.values;
+    this.uniforms.uWind.value.set(wv.dirX, wv.dirZ, wv.base, wv.gustAmp);
+    this.uniforms.uWindField.value.set(wv.invLambda, wv.frontPhase, wv.turbAmp, wv.turbFreq);
+    this.uniforms.uWindTurb.value.set(wv.turbPhase1, wv.turbPhase2, wv.envelope, wv.edge);
+    const ws = this.wind.sampleAverage(this.windSample);
+    windVec.set(ws.x, ws.gust * c.environment.wind.gustStrength, ws.z);
+    this.surface.advance(surfaceDt, rain, snow, windVec.x, windVec.z, this.weather.temperature);
+    if (this.time >= this.contextTick) {
+      this.contextTick = this.time + 0.75;
+      for (const a of this.agents) this.senseEnvironment(a);
+    }
+
+    this.physicsCarry += dt;
+    while (this.physicsCarry + 1e-9 >= PHYSICS_DT) {
+      this.physicsCarry -= PHYSICS_DT;
+      for (const a of this.agents) a.update(PHYSICS_DT);
+      this.physical.step();
+    }
+    for (const a of this.agents) a.interpolate(Math.max(0, this.physicsCarry / PHYSICS_DT));
+    // coats: exposure in, uniforms out; the shake, drips and powder it produces drain on this frame's bus
+    this.creatureWeather.update(dt);
+    const a0 = this.agents[0];
+    this.updateCutaway(a0);
+    const grass = c.environment.grass;
+    const pushing = Math.min(this.agents.length, grass.spring.maxPushers);
+    while (this.pushers.length < pushing) this.pushers.push(makePusher());
+    for (let i = 0; i < pushing; i++) {
+      const p = this.pushers[i], pos = this.agents[i].pos;
+      // frame-to-frame velocity: walking drags the lean along the path, standing still only parts the grass
+      const vdt = Math.max(dt, 1e-3);
+      const placed = p.strength > 0;
+      p.vx = placed ? (pos.x - p.x) / vdt : 0;
+      p.vz = placed ? (pos.z - p.z) / vdt : 0;
+      p.move = Math.min(1, Math.hypot(p.vx, p.vz) / grass.pushWalkSpeed);
+      p.x = pos.x;
+      p.z = pos.z;
+      p.radius = grass.pushRadius;
+      p.strength = grass.pushStrength * grass.sway * (grass.pushIdle + (1 - grass.pushIdle) * p.move);
+    }
+    if (this.bend.step(dt, this.pushers, pushing) && this.bendTexture) this.bendTexture.needsUpdate = true;
+
+    // plants: falling leaves and petals (more in a gust, a burst when the front passes), snow load and release,
+    // litter lifted by gusts, canopy drips after rain
+    const leaves = c.environment.vfx.leaves, petals = c.environment.vfx.petals;
+    const veg = this.vegetationFrame;
+    veg.dt = dt;
+    veg.time = this.time;
+    veg.spring = seasons.spring;
+    veg.summer = seasons.summer;
+    veg.autumn = seasons.autumn;
+    veg.snow = snow;
+    veg.rain = rain;
+    veg.drying = this.weather.drying;
+    veg.temperature = this.weather.temperature;
+    veg.quality = this.tier.particleScale;
+    veg.agents = this.agents;
+    this.vegetation.update(veg);
+    const fx = this.particles;
+    fx.setCaps(leaves.cap, petals.cap);
+    fx.setLitterScales(leaves.size, petals.size);
+    fx.fallSpeed = leaves.fallSpeed;
+    fx.flutter = leaves.flutter;
+    fx.leafLife = leaves.life;
+    fx.groundLife = leaves.groundLife;
+    fx.drag = leaves.drag;
+    fx.tumble = leaves.tumble;
+    fx.updraft = leaves.updraft;
+    fx.gustCarry = leaves.gustCarry;
+    fx.petalFall = petals.fallSpeed;
+    fx.petalFlutter = petals.flutter;
+    fx.petalLife = petals.life;
+    fx.update(dt, this.time, this.fxEnv);
+    this.precipitation.update(dt, rain, snow, windVec, this.rainBounds, this.tier.particleScale, this.weatherRender, this.weatherHitAt, this.weatherImpact);
+    this.envBus.drain(this.envHandlers);
+    const waterEnv = this.waterEnv;
+    waterEnv.rain = rain;
+    waterEnv.windX = windVec.x;
+    waterEnv.windZ = windVec.z;
+    waterEnv.gust = ws.gust;
+    waterEnv.litter = Math.min(1, 0.15 + seasons.autumn + 0.8 * seasons.spring);
+    waterEnv.quality = this.tier.particleScale;
+    for (const wa of this.waters) wa.update(dt, this.time, waterEnv);
+    // Waterfall / spring mist emitters: pooled gentle spray droplets + splash-pool ripples.
+    for (const me of this.mistEmitters) {
+      me.acc += (me.rate / 60) * dt * this.tier.particleScale;
+      while (me.acc >= 1) {
+        me.acc -= 1;
+        const a = this.rng.range(0, Math.PI * 2);
+        const rr = this.rng.range(0, me.radius);
+        this.surfacePoint.set(me.x + Math.cos(a) * rr, me.y, me.z + Math.sin(a) * rr);
+        this.mistVel.set(Math.cos(a) * 0.16, this.rng.range(0.28, 0.55), Math.sin(a) * 0.16 + 0.12);
+        const col = me.colors[Math.floor(this.rng.next() * me.colors.length)] ?? this.contactWater[1];
+        this.particles.emit('splash', this.surfacePoint, col, { vel: this.mistVel, spread: 0.03, size: this.rng.range(0.32, 0.55), life: 0.55 });
+      }
+      me.rippleAcc += dt;
+      if (me.rippleAcc >= 0.65) {
+        me.rippleAcc -= 0.65;
+        const rx = me.x + this.rng.range(-me.radius * 0.6, me.radius * 0.6);
+        const rz = me.z + me.radius * 0.45;
+        for (const wa of this.waters) {
+          if (wa.contains(rx, rz, 0.18)) { wa.ripple(rx, rz, 0.42, this.time); break; }
+        }
+      }
+    }
+    this.surfaceView.update(surfaceDt, this.time, rain, snow);
+    this.emotes.rise = c.environment.vfx.emotes.rise;
+    this.emotes.life = c.environment.vfx.emotes.life;
+    this.emotes.scale = c.environment.vfx.emotes.scale;
+    this.emotes.update(dt, this.camera);
+    this.ambient.update(dt, this.time, {
+      bounds: this.bounds,
+      night: this.night,
+      storm: Math.max(rain, snow),
+      creature: a0?.pos ?? null,
+      bud: a0 ? a0.rig.budWorld : null,
+      flowers: this.flowerTops,
+      perches: this.birdPerches,
+      heightAt: (x, z) => this.groundHeight(x, z),
+      onChirp: (pos) => this.emotes.spawn('note', () => pos),
+      onPerchShake: (pos) => {
+        const prop = this.props.reduce<PropView | null>((best, p) => (!best || Math.hypot(p.slot.pos[0] - pos.x, p.slot.pos[2] - pos.z) < Math.hypot(best.slot.pos[0] - pos.x, best.slot.pos[2] - pos.z) ? p : best), null);
+        if (prop && Math.hypot(prop.slot.pos[0] - pos.x, prop.slot.pos[2] - pos.z) < 0.8) this.touchProp(prop, 0.5);
+      },
+    }, this.height);
+
+    // passive points
+    const sp = c.creature;
+    const popup = this.ledger.tick(
+      dt,
+      this.agents.map((a) => ({ basePerMinute: sp.economy.basePointsPerMinute, rarity: variantRarity(c, a.species, a.variant), joy: a.brain.needs.joy, sleeping: a.brain.sleeping })),
+      Date.now(),
+    );
+    if (popup > 0 && a0) {
+      this.emotes.spawn('dew', () => a0.rig.headWorld);
+      this.emit('points', { gained: popup, total: this.ledger.state.points });
+    }
+    this.player.tick();
+    this.updateCamera(dt);
+    this.updateHybridLod();
+  }
+
+  /**
+   * Cause-and-effect counters (soak, diagnostics): leaves and petals that reached the ground, how many rang the pond,
+   * how many the creature noticed; drinking sips and the ripples they made.
+   */
+  readonly causal = { landed: 0, rippled: 0, noticed: 0, sips: 0, sipRipples: 0 };
+
+  /**
+   * Get every shader and buffer the scene can need ready before the first frame. Things that only appear at some hour (the
+   * night halo, the fireflies, the closed eyes) otherwise cost their first-use frame at that hour: measured at the first
+   * dusk of a session, 527 ms when the bud light switched on (every lit shader recompiled: fixed by keeping the light at
+   * intensity 0), then 121 ms for two programs, then 85 + 25 ms for the first draws of the halo and the fireflies (the
+   * driver finishes compiling and the buffers upload at the first draw, not at compile()). three's compile() and render()
+   * only see visible objects, so everything hidden is shown for one compile and one draw, then hidden and cleared again.
+   * Returns how many programs the renderer holds afterwards and how long it took (ms).
+   */
+  prewarm(): { programs: number; ms: number } {
+    const t0 = performance.now();
+    const hidden: THREE.Object3D[] = [];
+    this.scene.traverse((o) => {
+      if (!o.visible) {
+        hidden.push(o);
+        o.visible = true;
+      }
+    });
+    try {
+      this.renderer.compile(this.scene, this.camera);
+      this.renderer.render(this.scene, this.camera); // the driver links and the buffers upload at the first draw
+      this.renderer.clear(); // nothing of this frame stays on the canvas
+    } finally {
+      for (const o of hidden) o.visible = false;
+    }
+    return { programs: this.renderer.info.programs?.length ?? 0, ms: +(performance.now() - t0).toFixed(1) };
+  }
+
+  /** A leaf or petal reached the ground: a ripple if it fell on water, and the creature may notice it. */
+  private leafLanded(kind: 'leaf' | 'petal', x: number, y: number, z: number, deposit?: number): boolean {
+    this.causal.landed++;
+    const strength = this.content.environment.vfx.leaves.landRipple;
+    let floated = false;
+    if (this.nav?.cellAt(x, z)?.code === 'w') {
+      for (const wa of this.waters) {
+        if (!wa.contains(x, z, 0.02)) continue;
+        if (strength > 0 && wa.ripple(x, z, strength, this.time)) this.causal.rippled++;
+        floated = wa.land(kind, x, z, this.time); // the pond keeps it: it floats, drifts and fades (vfx.floating)
+        break;
+      }
+    }
+    if (deposit === undefined) for (const a of this.agents) if (a.perceive(kind, x, y, z)) this.causal.noticed++;
+    if (floated) return true;
+    const cell = this.surface.at(x, z);
+    if (!cell || this.surface.profile(cell).kind === 'water') return false;
+    this.surface.deposit(x, z, kind, deposit);
+    return true;
+  }
+
+  /** Let one leaf (or petal) fall from `height` above (x, z): the Studio's way to prove a cause and its effect. */
+  dropLeaf(x: number, z: number, opts: { height?: number; kind?: 'leaf' | 'petal'; color?: string } = {}): void {
+    const kind = opts.kind ?? 'leaf';
+    const colors = kind === 'petal' ? ['leaf_sakura_a', 'leaf_sakura_b'] : ['leaf_green_a', 'leaf_green_b'];
+    const base = this.groundHeight(x, z) ?? 0;
+    this.particles.emit(kind, new THREE.Vector3(x, base + (opts.height ?? 0.7), z), this.lib.color(opts.color ?? this.rng.pick(colors)), { life: this.content.environment.vfx.leaves.life });
+  }
+
+  groundHeight(x: number, z: number): number | undefined {
+    const cell = this.surface?.at(x, z);
+    if (!cell) return undefined;
+    if (cell.code === 'w') return cell.y - this.content.standards.tile.waterDepth;
+    return cell.y;
+  }
+
+  render(): void {
+    const t0 = performance.now();
+    this.renderer.info.reset();
+    this.gpu.begin();
+    if (this.silhouette) {
+      this.overrideMat ??= new THREE.MeshBasicMaterial({ color: 0x1d1726 });
+      this.scene.overrideMaterial = this.overrideMat;
+      // flat ink: only the creature/props themselves; no sky, clouds or contact-shadow blobs
+      const hidden: THREE.Object3D[] = [];
+      this.sky.group.visible = false;
+      for (const obj of [this.surfaceView.group, this.precipitation.group, this.particles.group, this.emotes.group, this.ambient.group]) {
+        if (obj.visible) { obj.visible = false; hidden.push(obj); }
+      }
+      this.scene.traverse((o) => {
+        if (o.visible && (o as THREE.Mesh).material === this.propFactory.blobMaterial) {
+          o.visible = false;
+          hidden.push(o);
+        }
+      });
+      this.renderer.setClearColor(0xf4efe6, 1);
+      this.renderer.render(this.scene, this.camera);
+      for (const o of hidden) o.visible = true;
+      this.sky.group.visible = true;
+      this.scene.overrideMaterial = null;
+      this.renderer.setClearColor(0x000000, 0);
+      this.sky.setMode(this.sky.mode, this.content, this.lib, this.backdropKey);
+    } else if (this.composer) this.composer.render();
+    else this.renderer.render(this.scene, this.camera);
+    this.gpu.end();
+    this.stats.gpuMs = this.gpu.lastMs;
+    this.stats.renderMs = performance.now() - t0;
+    this.stats.calls = this.renderer.info.render.calls;
+    this.stats.triangles = this.renderer.info.render.triangles;
+  }
+
+  /**
+   * Render a frame and return a PNG data URL (works without preserveDrawingBuffer). `annotate` can draw
+   * 2D overlays (labels) onto the finished frame; the live canvas is left untouched.
+   */
+  capture(annotate?: (ctx: CanvasRenderingContext2D, width: number, height: number) => void): string {
+    this.render();
+    if (!annotate) return this.canvas.toDataURL('image/png');
+    const out = document.createElement('canvas');
+    out.width = this.canvas.width;
+    out.height = this.canvas.height;
+    const ctx = out.getContext('2d')!;
+    ctx.drawImage(this.canvas, 0, 0);
+    annotate(ctx, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+
+  /** Where the triangles and draw calls go, by part of the scene (counted from the buffers; see src/render/diagnostics.ts) */
+  diagnostics(): SceneDiagnostics {
+    return sceneDiagnostics(
+      this.scene,
+      [
+        [this.tileGroup, 'terrain (tiles, water, seams)'],
+        [this.propGroup, 'props'],
+        [this.scatter.group, 'ground scatter'],
+        [this.agentGroup, 'creatures'],
+        [this.precipitation.group, 'precipitation'],
+        [this.surfaceView.group, 'surface responses'],
+        [this.particles.group, 'particles'],
+        [this.emotes.group, 'emotes'],
+        [this.ambient.group, 'ambient life'],
+        [this.sky.group, 'sky'],
+        [this.overlayGroup, 'studio overlays'],
+      ],
+      this.tier.shadows,
+    );
+  }
+
+  info(): Record<string, number> {
+    const i = this.renderer.info;
+    return {
+      calls: this.stats.calls,
+      triangles: this.stats.triangles,
+      geometries: i.memory.geometries,
+      textures: i.memory.textures,
+      programs: i.programs?.length ?? 0,
+      particles: this.particles.count(),
+      emotes: this.emotes.count(),
+      grass: this.scatter.counts.grass,
+      flowers: this.scatter.counts.flowers,
+      pebbles: this.scatter.counts.pebbles,
+      props: this.props.length,
+      tiles: this.tiles.length,
+      walkable: this.nav?.walkableCount() ?? 0,
+      pois: this.pois.length,
+    };
+  }
+
+  dispose(): void {
+    for (const t of this.tiles) disposeTile(t);
+    for (const a of this.agents) {
+      a.physical.dispose();
+      a.rig.dispose();
+    }
+    this.physical.dispose();
+    this.propFactory.dispose();
+    this.ground.dispose();
+    this.scatter.clear();
+    this.particles.dispose();
+    this.vegetation.dispose();
+    this.precipitation.dispose();
+    this.surfaceView.dispose();
+    this.surfaceAudio.dispose();
+    this.emotes.dispose();
+    this.ambient.clear();
+    this.sky.dispose();
+    this.lib.dispose();
+    this.composer?.dispose();
+    this.envMap?.dispose();
+    this.bendTexture?.dispose();
+    this.renderer.dispose();
+  }
+}
+
+export { clamp, damp };

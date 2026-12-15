@@ -1,0 +1,658 @@
+{
+  "family": "nimbus",
+  "batch": "A02-Batch-05",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/nimbus/nimbus-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "crown_swirl_bun",
+      "category": "crowns",
+      "glb": "assets/creature/parts/nimbus/crowns/crown_swirl_bun.glb",
+      "blend": "assets/creature/parts/nimbus/crowns/crown_swirl_bun.blend",
+      "tris": 528,
+      "bytes": 19088
+    },
+    {
+      "name": "crown_wind_crest",
+      "category": "crowns",
+      "glb": "assets/creature/parts/nimbus/crowns/crown_wind_crest.glb",
+      "blend": "assets/creature/parts/nimbus/crowns/crown_wind_crest.blend",
+      "tris": 280,
+      "bytes": 10204
+    },
+    {
+      "name": "crown_bolt_horns",
+      "category": "crowns",
+      "glb": "assets/creature/parts/nimbus/crowns/crown_bolt_horns.glb",
+      "blend": "assets/creature/parts/nimbus/crowns/crown_bolt_horns.blend",
+      "tris": 256,
+      "bytes": 20496
+    },
+    {
+      "name": "crown_cloud_halo",
+      "category": "crowns",
+      "glb": "assets/creature/parts/nimbus/crowns/crown_cloud_halo.glb",
+      "blend": "assets/creature/parts/nimbus/crowns/crown_cloud_halo.blend",
+      "tris": 696,
+      "bytes": 22824
+    },
+    {
+      "name": "crown_nebula_swirl",
+      "category": "crowns",
+      "glb": "assets/creature/parts/nimbus/crowns/crown_nebula_swirl.glb",
+      "blend": "assets/creature/parts/nimbus/crowns/crown_nebula_swirl.blend",
+      "tris": 560,
+      "bytes": 24364
+    },
+    {
+      "name": "side_rain_ears",
+      "category": "sides",
+      "glb": "assets/creature/parts/nimbus/sides/side_rain_ears.glb",
+      "blend": "assets/creature/parts/nimbus/sides/side_rain_ears.blend",
+      "tris": 336,
+      "bytes": 12700
+    },
+    {
+      "name": "side_crystal_buds",
+      "category": "sides",
+      "glb": "assets/creature/parts/nimbus/sides/side_crystal_buds.glb",
+      "blend": "assets/creature/parts/nimbus/sides/side_crystal_buds.blend",
+      "tris": 564,
+      "bytes": 55696
+    },
+    {
+      "name": "tail_rainbow",
+      "category": "tails",
+      "glb": "assets/creature/parts/nimbus/tails/tail_rainbow.glb",
+      "blend": "assets/creature/parts/nimbus/tails/tail_rainbow.blend",
+      "tris": 576,
+      "bytes": 23256
+    },
+    {
+      "name": "tail_wisp",
+      "category": "tails",
+      "glb": "assets/creature/parts/nimbus/tails/tail_wisp.glb",
+      "blend": "assets/creature/parts/nimbus/tails/tail_wisp.blend",
+      "tris": 280,
+      "bytes": 13512
+    }
+  ],
+  "variants": [
+    {
+      "id": "NIM-001",
+      "slug": "original-nimbus",
+      "name": "Original Nimbus",
+      "rarity": "common",
+      "palette": [
+        "#F5F7FA",
+        "#D6EAF5",
+        "#A6CBE7",
+        "#EFB9C8"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.glb",
+      "glb_bytes": 286792,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.4001,
+          0.1725,
+          0.5503
+        ],
+        "size_m": [
+          0.8002,
+          0.3805,
+          0.5503
+        ],
+        "width_cm": 80.0,
+        "depth_cm": 38.0,
+        "height_cm": 55.0
+      },
+      "total_tris": 9036,
+      "mesh_count": 12,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-001-original-nimbus/previews/NIM-001-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-001-original-nimbus/previews/NIM-001-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-001-original-nimbus/previews/NIM-001-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-001-original-nimbus/previews/NIM-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-001",
+        "slug": "original-nimbus",
+        "name": "Original Nimbus",
+        "family": "nimbus",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#F5F7FA",
+          "#D6EAF5",
+          "#A6CBE7",
+          "#EFB9C8"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "crown": null,
+          "sides": null,
+          "tail": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.glb"
+      }
+    },
+    {
+      "id": "NIM-002",
+      "slug": "drizzle",
+      "name": "Drizzle",
+      "rarity": "common",
+      "palette": [
+        "#C2D9ED",
+        "#91B4D4",
+        "#E1EEF7",
+        "#D8B5C8"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.glb",
+      "glb_bytes": 307492,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.4001,
+          0.1725,
+          0.5503
+        ],
+        "size_m": [
+          0.8002,
+          0.3805,
+          0.5503
+        ],
+        "width_cm": 80.0,
+        "depth_cm": 38.0,
+        "height_cm": 55.0
+      },
+      "total_tris": 9372,
+      "mesh_count": 14,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-002-drizzle/previews/NIM-002-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-002-drizzle/previews/NIM-002-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-002-drizzle/previews/NIM-002-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-002-drizzle/previews/NIM-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-002",
+        "slug": "drizzle",
+        "name": "Drizzle",
+        "family": "nimbus",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#C2D9ED",
+          "#91B4D4",
+          "#E1EEF7",
+          "#D8B5C8"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-002_BaseColor.png",
+        "parts": {
+          "crown": null,
+          "sides": "rain_ears",
+          "tail": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.glb"
+      }
+    },
+    {
+      "id": "NIM-003",
+      "slug": "peachsky",
+      "name": "Peachsky",
+      "rarity": "common",
+      "palette": [
+        "#F4D1BB",
+        "#EAB4AC",
+        "#F9E5D1",
+        "#DDA2AE"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.glb",
+      "glb_bytes": 290684,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.4001,
+          0.1725,
+          0.605
+        ],
+        "size_m": [
+          0.8002,
+          0.3805,
+          0.605
+        ],
+        "width_cm": 80.0,
+        "depth_cm": 38.0,
+        "height_cm": 60.5
+      },
+      "total_tris": 8932,
+      "mesh_count": 9,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-003-peachsky/previews/NIM-003-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-003-peachsky/previews/NIM-003-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-003-peachsky/previews/NIM-003-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-003-peachsky/previews/NIM-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-003",
+        "slug": "peachsky",
+        "name": "Peachsky",
+        "family": "nimbus",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#F4D1BB",
+          "#EAB4AC",
+          "#F9E5D1",
+          "#DDA2AE"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-003_BaseColor.png",
+        "parts": {
+          "crown": "swirl_bun",
+          "sides": null,
+          "tail": null,
+          "expression": "happy_arc"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.glb"
+      }
+    },
+    {
+      "id": "NIM-004",
+      "slug": "breezy",
+      "name": "Breezy",
+      "rarity": "uncommon",
+      "palette": [
+        "#C4E3DA",
+        "#B3D7CA",
+        "#EAF3E9",
+        "#D5E4EF"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.glb",
+      "glb_bytes": 323032,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.5192,
+          0.1725,
+          0.6468
+        ],
+        "size_m": [
+          0.9193,
+          0.3805,
+          0.6468
+        ],
+        "width_cm": 91.9,
+        "depth_cm": 38.0,
+        "height_cm": 64.7
+      },
+      "total_tris": 9844,
+      "mesh_count": 14,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-004-breezy/previews/NIM-004-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-004-breezy/previews/NIM-004-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-004-breezy/previews/NIM-004-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-004-breezy/previews/NIM-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-004",
+        "slug": "breezy",
+        "name": "Breezy",
+        "family": "nimbus",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#C4E3DA",
+          "#B3D7CA",
+          "#EAF3E9",
+          "#D5E4EF"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-004_BaseColor.png",
+        "parts": {
+          "crown": "wind_crest",
+          "sides": null,
+          "tail": "swirl_tail",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.glb"
+      }
+    },
+    {
+      "id": "NIM-005",
+      "slug": "thunderbun",
+      "name": "Thunderbun",
+      "rarity": "uncommon",
+      "palette": [
+        "#9290A9",
+        "#B7B5CB",
+        "#EAD69B",
+        "#DDB0C0"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.glb",
+      "glb_bytes": 326916,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.4001,
+          0.1725,
+          0.6306
+        ],
+        "size_m": [
+          0.8002,
+          0.3805,
+          0.6306
+        ],
+        "width_cm": 80.0,
+        "depth_cm": 38.0,
+        "height_cm": 63.1
+      },
+      "total_tris": 9580,
+      "mesh_count": 16,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-005-thunderbun/previews/NIM-005-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-005-thunderbun/previews/NIM-005-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-005-thunderbun/previews/NIM-005-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-005-thunderbun/previews/NIM-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-005",
+        "slug": "thunderbun",
+        "name": "Thunderbun",
+        "family": "nimbus",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#9290A9",
+          "#B7B5CB",
+          "#EAD69B",
+          "#DDB0C0"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-005_BaseColor.png",
+        "parts": {
+          "crown": "bolt_horns",
+          "sides": null,
+          "tail": null,
+          "expression": "cheeky_brows"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.glb"
+      }
+    },
+    {
+      "id": "NIM-006",
+      "slug": "haloft",
+      "name": "Haloft",
+      "rarity": "rare",
+      "palette": [
+        "#F8EEDB",
+        "#E7CEA0",
+        "#FFF8EC",
+        "#E9C3B5"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-006-haloft/NIM-006-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-006-haloft/NIM-006-source.glb",
+      "glb_bytes": 295912,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.4001,
+          0.1746,
+          0.6865
+        ],
+        "size_m": [
+          0.8002,
+          0.3826,
+          0.6865
+        ],
+        "width_cm": 80.0,
+        "depth_cm": 38.3,
+        "height_cm": 68.7
+      },
+      "total_tris": 9100,
+      "mesh_count": 9,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-006-haloft/previews/NIM-006-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-006-haloft/previews/NIM-006-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-006-haloft/previews/NIM-006-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-006-haloft/previews/NIM-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-006",
+        "slug": "haloft",
+        "name": "Haloft",
+        "family": "nimbus",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#F8EEDB",
+          "#E7CEA0",
+          "#FFF8EC",
+          "#E9C3B5"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-006_BaseColor.png",
+        "parts": {
+          "crown": "cloud_halo",
+          "sides": null,
+          "tail": null,
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-006-haloft/NIM-006-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-006-haloft/NIM-006-source.glb"
+      }
+    },
+    {
+      "id": "NIM-007",
+      "slug": "rainbowisp",
+      "name": "Rainbowisp",
+      "rarity": "epic",
+      "palette": [
+        "#E9BCD4",
+        "#F5DDA5",
+        "#B9DED0",
+        "#C6C1E9"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.glb",
+      "glb_bytes": 555848,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.5805,
+          0.1725,
+          0.5503
+        ],
+        "size_m": [
+          0.9806,
+          0.3805,
+          0.5503
+        ],
+        "width_cm": 98.1,
+        "depth_cm": 38.0,
+        "height_cm": 55.0
+      },
+      "total_tris": 9600,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-007-rainbowisp/previews/NIM-007-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-007-rainbowisp/previews/NIM-007-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-007-rainbowisp/previews/NIM-007-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-007-rainbowisp/previews/NIM-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-007",
+        "slug": "rainbowisp",
+        "name": "Rainbowisp",
+        "family": "nimbus",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#E9BCD4",
+          "#F5DDA5",
+          "#B9DED0",
+          "#C6C1E9"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-007_BaseColor.png",
+        "parts": {
+          "crown": null,
+          "sides": null,
+          "tail": "rainbow_tail",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.glb"
+      }
+    },
+    {
+      "id": "NIM-008",
+      "slug": "nebuloom",
+      "name": "Nebuloom",
+      "rarity": "legendary",
+      "palette": [
+        "#C8C8E8",
+        "#DFC4E8",
+        "#AEDBD9",
+        "#F4E7D6"
+      ],
+      "blend": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.blend",
+      "glb": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.glb",
+      "glb_bytes": 519880,
+      "bounds": {
+        "min": [
+          -0.4001,
+          -0.208,
+          0.0
+        ],
+        "max": [
+          0.5964,
+          0.1725,
+          0.6587
+        ],
+        "size_m": [
+          0.9964,
+          0.3805,
+          0.6587
+        ],
+        "width_cm": 99.6,
+        "depth_cm": 38.0,
+        "height_cm": 65.9
+      },
+      "total_tris": 9808,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/nimbus/NIM-008-nebuloom/previews/NIM-008-render-three-quarter.png",
+        "front": "assets/creature/variants/nimbus/NIM-008-nebuloom/previews/NIM-008-render-front.png",
+        "side": "assets/creature/variants/nimbus/NIM-008-nebuloom/previews/NIM-008-render-side.png",
+        "rear": "assets/creature/variants/nimbus/NIM-008-nebuloom/previews/NIM-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NIM-008",
+        "slug": "nebuloom",
+        "name": "Nebuloom",
+        "family": "nimbus",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+        "palette": [
+          "#C8C8E8",
+          "#DFC4E8",
+          "#AEDBD9",
+          "#F4E7D6"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-008_BaseColor.png",
+        "parts": {
+          "crown": "nebula_swirl",
+          "sides": "crystal_buds",
+          "tail": "wisp_tail",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.blend",
+        "sourceGlb": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.glb"
+      }
+    }
+  ]
+}

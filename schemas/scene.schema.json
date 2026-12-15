@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/scene.schema.json",
+  "title": "Pocket Biomes · scene",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "z": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "rot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Quarter turns clockwise (seen from above)"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "slots": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "object": {
+                  "type": "string"
+                },
+                "variant": {
+                  "type": "string"
+                },
+                "rot": {
+                  "description": "Yaw degrees (counter-clockwise seen from above, three.js rotation.y), added to the tile rotation",
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "offset": {
+                  "description": "Fine offset from the slot anchor (u), tile-local",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "required": [
+                "object"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "x",
+          "z",
+          "rot",
+          "level",
+          "slots"
+        ]
+      }
+    },
+    "creatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "species": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "spawnTile": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "species",
+          "variant",
+          "name",
+          "spawnTile"
+        ]
+      }
+    },
+    "ambient": {
+      "type": "object",
+      "properties": {
+        "butterflies": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "fireflies": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "birds": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "clouds": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "butterflies",
+        "fireflies",
+        "birds",
+        "clouds"
+      ]
+    },
+    "scatterDensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "compositions": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "layouts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "story": {
+                "type": "string",
+                "minLength": 1
+              },
+              "guide": {
+                "type": "string",
+                "enum": [
+                  "thirds",
+                  "golden",
+                  "symmetric"
+                ]
+              },
+              "focus": {
+                "type": "object",
+                "properties": {
+                  "tile": {
+                    "type": "string"
+                  },
+                  "slot": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tile"
+                ]
+              },
+              "tiles": {
+                "description": "Parked tiles; the active layout instead uses scene.tiles",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "x": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "z": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "rot": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3,
+                      "description": "Quarter turns clockwise (seen from above)"
+                    },
+                    "level": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "slots": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "object": {
+                            "type": "string"
+                          },
+                          "variant": {
+                            "type": "string"
+                          },
+                          "rot": {
+                            "description": "Yaw degrees (counter-clockwise seen from above, three.js rotation.y), added to the tile rotation",
+                            "type": "number"
+                          },
+                          "scale": {
+                            "type": "number"
+                          },
+                          "offset": {
+                            "description": "Fine offset from the slot anchor (u), tile-local",
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        },
+                        "required": [
+                          "object"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "x",
+                    "z",
+                    "rot",
+                    "level",
+                    "slots"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "label",
+              "story",
+              "guide",
+              "focus"
+            ]
+          }
+        }
+      },
+      "required": [
+        "active",
+        "layouts"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "label",
+    "seed",
+    "tiles",
+    "creatures",
+    "ambient",
+    "scatterDensity"
+  ]
+}

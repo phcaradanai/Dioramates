@@ -1,0 +1,77 @@
+{
+  "id": "nimbus",
+  "sourceFile": "assets/creature/nimbus/nimbus-source.glb",
+  "sourceSha256": "24b0dd2fbfca4b4661d485585b64b82ae6c2c884957dab328320f4bf78563dd1",
+  "tris": 9106,
+  "bboxMetres": {
+    "min": [
+      -0.400092,
+      0.0,
+      -0.172476
+    ],
+    "max": [
+      0.400092,
+      0.550338,
+      0.207976
+    ]
+  },
+  "height": 0.550338,
+  "footContacts": [
+    {
+      "name": "nimbus_foot_l",
+      "pos": [
+        -0.155,
+        0.0,
+        0.015
+      ]
+    },
+    {
+      "name": "nimbus_foot_r",
+      "pos": [
+        0.155,
+        0.0,
+        0.015
+      ]
+    }
+  ],
+  "sockets": {
+    "head_top": [
+      0.0,
+      0.5503,
+      -0.0
+    ],
+    "crown_side": [
+      0.15,
+      0.4503,
+      -0.0
+    ],
+    "face_center": [
+      0.0,
+      0.285,
+      0.208
+    ],
+    "tail_root": [
+      0.0,
+      0.2,
+      -0.1725
+    ]
+  },
+  "colliderRadius": 0.171204,
+  "colliderHeight": 0.550338,
+  "meshes": [
+    "nimbus_body",
+    "nimbus_cheek_l",
+    "nimbus_cheek_r",
+    "nimbus_eye_l",
+    "nimbus_eye_r",
+    "nimbus_foot_l",
+    "nimbus_foot_r",
+    "nimbus_mouth"
+  ],
+  "materialSlots": [
+    "Mat_Nimbus_Cloud",
+    "Mat_Nimbus_Feet",
+    "Mat_Nimbus_Ink",
+    "Mat_Nimbus_Pink"
+  ]
+}

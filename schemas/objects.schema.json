@@ -1,0 +1,1016 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/objects.schema.json",
+  "title": "Pocket Biomes · objects",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "objects": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "tree",
+              "bush",
+              "rock",
+              "flower",
+              "mushroom",
+              "log",
+              "water",
+              "decor"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Metric scale: design size to metres (1 u = 1 m). Multiplies geometry, footprint, anchors, particles and height of every placement of this object; a placement scale multiplies it again. `height` and the parts stay in design units, so the real height is height x scale",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "footprint": {
+            "type": "object",
+            "properties": {
+              "radius": {
+                "type": "number"
+              },
+              "blocks": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "radius",
+              "blocks"
+            ]
+          },
+          "collider": {
+            "description": "Authored collision shape (M04). Absent: an object with footprint.blocks keeps its legacy footprint cylinder",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "shape"
+                ],
+                "description": "Never collides"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "const": "box"
+                  },
+                  "offset": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Centre, local"
+                  },
+                  "size": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Full extents (w, h, d), local"
+                  }
+                },
+                "required": [
+                  "shape",
+                  "offset",
+                  "size"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "const": "cylinder"
+                  },
+                  "offset": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Centre, local"
+                  },
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Full height"
+                  }
+                },
+                "required": [
+                  "shape",
+                  "offset",
+                  "radius",
+                  "height"
+                ]
+              }
+            ]
+          },
+          "walkableDeck": {
+            "description": "Walkable bridge or ramp deck over water or gaps; creates real terrain support and opens water boundary walls at deck ends",
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Local centre of the walkable deck top surface at zero arch [x, y, z]"
+              },
+              "size": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Deck extents [lengthX, thicknessY, widthZ] in local design units"
+              },
+              "arch": {
+                "default": 0,
+                "description": "Gentle parabolic rise at deck centre (design units)",
+                "type": "number",
+                "minimum": 0
+              },
+              "railHeight": {
+                "default": 0,
+                "description": "Side guard rail height along ±Z edges (0 = none)",
+                "type": "number",
+                "minimum": 0
+              },
+              "railThickness": {
+                "default": 0.06,
+                "description": "Side guard rail thickness along Z",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "surface": {
+                "default": "wood",
+                "description": "Semantic surface id for footstep contacts",
+                "type": "string"
+              }
+            },
+            "required": [
+              "offset",
+              "size"
+            ]
+          },
+          "height": {
+            "type": "number"
+          },
+          "onWater": {
+            "type": "boolean"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "sphere",
+                    "roundedBox",
+                    "cylinder",
+                    "cone",
+                    "dome",
+                    "capsule",
+                    "torus",
+                    "leaf",
+                    "disc",
+                    "padDisc"
+                  ]
+                },
+                "size": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "material": {
+                  "type": "string"
+                },
+                "pos": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "rot": {
+                  "description": "Euler XYZ in degrees",
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "scale": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  ]
+                },
+                "params": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "ao": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "sway": {
+                  "description": "0 = rigid, 1 = canopy sway",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "shadow": {
+                  "type": "boolean"
+                },
+                "ring": {
+                  "description": "Replicate this part around the local Y axis",
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "radius": {
+                      "type": "number"
+                    },
+                    "jitter": {
+                      "type": "number"
+                    },
+                    "yJitter": {
+                      "type": "number"
+                    },
+                    "scaleJitter": {
+                      "type": "number"
+                    },
+                    "seed": {
+                      "type": "number"
+                    },
+                    "tilt": {
+                      "description": "Degrees: tilt each copy outward",
+                      "type": "number"
+                    },
+                    "phase": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "radius"
+                  ]
+                }
+              },
+              "required": [
+                "shape",
+                "size",
+                "material"
+              ]
+            }
+          },
+          "model": {
+            "description": "Authored base geometry with the procedural parts retained for older snapshots and comparisons",
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^assets\\/environment\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.glb$"
+              },
+              "metersPerUnit": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Metres per object design unit when the GLB was authored. Placement and collider scale still come from the object."
+              },
+              "swayMaterials": {
+                "description": "Source material names that receive canopy wind",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "path",
+              "metersPerUnit"
+            ]
+          },
+          "visual": {
+            "description": "Hybrid 2.5D visual; replaces parts and model for display only",
+            "type": "object",
+            "properties": {
+              "recipe": {
+                "description": "Optional baked impostor recipe (tools/trees/bake.mjs); absent means mesh-only display",
+                "type": "string",
+                "pattern": "^assets\\/environment\\/visuals\\/[a-z0-9_-]+\\/impostor\\.json$"
+              },
+              "mesh": {
+                "type": "string",
+                "pattern": "^assets\\/environment\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_.-]+\\.glb$",
+                "description": "Source-faithful textured 3D reference/fallback, metres, ground pivot"
+              },
+              "representation": {
+                "type": "string",
+                "enum": [
+                  "mesh",
+                  "billboard",
+                  "multiview",
+                  "blend",
+                  "layered",
+                  "auto"
+                ],
+                "description": "Default representation; the Studio and the desktop may override it for display"
+              },
+              "seasonal": {
+                "default": false,
+                "description": "Foliage takes the autumn tint",
+                "type": "boolean"
+              },
+              "lod": {
+                "default": {
+                  "zoomStart": 0.65,
+                  "zoomEnd": 0.9,
+                  "pitchStartDeg": 4,
+                  "pitchEndDeg": 8
+                },
+                "description": "Exclusive impostor ↔ 3D hand-over: either upper threshold selects 3D; both lower thresholds must be met to return to the impostor",
+                "type": "object",
+                "properties": {
+                  "zoomStart": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Return threshold in screen pixels per view texel (1 = displayed at 1:1)"
+                  },
+                  "zoomEnd": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Switch to geometry at this many screen pixels per view texel"
+                  },
+                  "pitchStartDeg": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Return threshold in degrees away from the baked elevation"
+                  },
+                  "pitchEndDeg": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Switch to geometry at this pitch error in degrees"
+                  }
+                },
+                "required": [
+                  "zoomStart",
+                  "zoomEnd",
+                  "pitchStartDeg",
+                  "pitchEndDeg"
+                ]
+              }
+            },
+            "required": [
+              "mesh",
+              "representation"
+            ]
+          },
+          "anchors": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "pos": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "facing": {
+                  "type": "number",
+                  "description": "Yaw in degrees, 0 = +Z"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "pos",
+                "facing",
+                "tags"
+              ]
+            }
+          },
+          "sway": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "speed": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "amount",
+              "speed"
+            ]
+          },
+          "particles": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "leaf",
+                  "petal",
+                  "mist",
+                  "none"
+                ]
+              },
+              "colors": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Palette key (preferred) or #rrggbb"
+                }
+              },
+              "rate": {
+                "type": "number",
+                "description": "Particles per minute in calm wind"
+              },
+              "emitHeight": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "emitRadius": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "kind",
+              "colors",
+              "rate",
+              "emitHeight",
+              "emitRadius"
+            ]
+          },
+          "interact": {
+            "type": "object",
+            "properties": {
+              "observe": {
+                "type": "boolean"
+              },
+              "shake": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "observe",
+              "shake"
+            ]
+          },
+          "defaultVariant": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "rarity": {
+                  "description": "Optional capsule rarity; absent means unassigned and is never rolled or priced",
+                  "type": "string",
+                  "enum": [
+                    "common",
+                    "uncommon",
+                    "rare",
+                    "epic",
+                    "legendary"
+                  ]
+                },
+                "materials": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "particles": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "leaf",
+                        "petal",
+                        "mist",
+                        "none"
+                      ]
+                    },
+                    "colors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Palette key (preferred) or #rrggbb"
+                      }
+                    },
+                    "rate": {
+                      "type": "number",
+                      "description": "Particles per minute in calm wind"
+                    },
+                    "emitHeight": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "emitRadius": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "colors",
+                    "rate",
+                    "emitHeight",
+                    "emitRadius"
+                  ]
+                },
+                "model": {
+                  "description": "Authored model replaces the base and variant geometry, never the physical contract",
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^assets\\/environment\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.glb$"
+                    },
+                    "metersPerUnit": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Metres per object design unit when the GLB was authored. Placement and collider scale still come from the object."
+                    },
+                    "swayMaterials": {
+                      "description": "Source material names that receive canopy wind",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "metersPerUnit"
+                  ]
+                },
+                "decor": {
+                  "description": "Cosmetic-only extra parts; never affect footprint/anchors",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "shape": {
+                        "type": "string",
+                        "enum": [
+                          "sphere",
+                          "roundedBox",
+                          "cylinder",
+                          "cone",
+                          "dome",
+                          "capsule",
+                          "torus",
+                          "leaf",
+                          "disc",
+                          "padDisc"
+                        ]
+                      },
+                      "size": {
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "material": {
+                        "type": "string"
+                      },
+                      "pos": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "rot": {
+                        "description": "Euler XYZ in degrees",
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "scale": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ],
+                            "items": false,
+                            "minItems": 3,
+                            "maxItems": 3
+                          }
+                        ]
+                      },
+                      "params": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "number"
+                        }
+                      },
+                      "ao": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "sway": {
+                        "description": "0 = rigid, 1 = canopy sway",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2
+                      },
+                      "shadow": {
+                        "type": "boolean"
+                      },
+                      "ring": {
+                        "description": "Replicate this part around the local Y axis",
+                        "type": "object",
+                        "properties": {
+                          "count": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "radius": {
+                            "type": "number"
+                          },
+                          "jitter": {
+                            "type": "number"
+                          },
+                          "yJitter": {
+                            "type": "number"
+                          },
+                          "scaleJitter": {
+                            "type": "number"
+                          },
+                          "seed": {
+                            "type": "number"
+                          },
+                          "tilt": {
+                            "description": "Degrees: tilt each copy outward",
+                            "type": "number"
+                          },
+                          "phase": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "count",
+                          "radius"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "shape",
+                      "size",
+                      "material"
+                    ]
+                  }
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "provisional",
+                    "candidate",
+                    "approved",
+                    "rejected",
+                    "deprecated"
+                  ]
+                }
+              },
+              "required": [
+                "label"
+              ]
+            }
+          },
+          "habitatThemes": {
+            "type": "object",
+            "properties": {
+              "habitats": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "description": "Compatible habitat theme ids; descriptive metadata only, not placement or rewards"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "provisional",
+                  "candidate",
+                  "approved",
+                  "rejected",
+                  "deprecated"
+                ]
+              }
+            },
+            "required": [
+              "habitats",
+              "basis",
+              "status"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "category",
+          "footprint",
+          "height",
+          "parts",
+          "defaultVariant",
+          "variants"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "objects"
+  ]
+}

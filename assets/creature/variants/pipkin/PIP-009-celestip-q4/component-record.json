@@ -1,0 +1,137 @@
+{
+  "id": "PIP-009",
+  "name": "Celestip",
+  "family": "pipkin",
+  "rarity": "legendary",
+  "revision": "q4",
+  "role": "pipkin_legendary_first_golden_base_pilot",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "foundation_locked": true,
+  "foundation_role": "pipkin_family_foundation_q4",
+  "inherited_from": "PIP-009-celestip-q4 foundation + CUR-010-aurorabloom-q4 (Signature Eyes, Mat_CUR-010-Q2_Eye, Mat_CUR-010-Q2_Ink, Mat_CUR-010-Q4_Crystal)",
+  "source_blend": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend",
+  "source_glb": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+  "source_blend_sha256": "d4157c9de19f827bd4c7d9791413c989f50d30e052c927f8d6cf60f5a3f9d369",
+  "source_glb_sha256": "f73b203bbdec59f0e23aec7ab7a7833ed8707ad5efe673d5b4f5063f436a83cd",
+  "reference_board": "assets/references/mons/Pipkin/Pastel Pipkin Collection Catalog.png",
+  "inheritance_verification": {
+    "eye_inheritance": {
+      "source_blend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+      "imported_objects": [
+        "CUR-010-Q2_eye_l",
+        "CUR-010-Q2_eye_r"
+      ],
+      "imported_materials": [
+        "Mat_CUR-010-Q2_Eye",
+        "Mat_CUR-010-Q2_Ink"
+      ],
+      "eye_l_topology_uv_sha256_match": true,
+      "eye_r_topology_uv_sha256_match": true,
+      "eye_texture_sha256_match": true,
+      "eye_material_params_match": true,
+      "curlet_eye_mat_params": {
+        "Roughness": 0.08,
+        "Coat Weight": 0.92,
+        "Coat Roughness": 0.04
+      },
+      "pipkin_eye_mat_params": {
+        "Roughness": 0.08,
+        "Coat Weight": 0.92,
+        "Coat Roughness": 0.04
+      }
+    },
+    "preserved_components_identical_topology_uv": {
+      "PIP-009-Q4_tail_main": true,
+      "PIP-009-Q4_tail_top": true,
+      "PIP-009-Q4_tail_side": true,
+      "PIP-009-Q4_bud_l": true,
+      "PIP-009-Q4_bud_r": true
+    },
+    "pole_uv_polys_fixed": 20
+  },
+  "shape_polish_lock_report": {
+    "locked_meshes_identical": {
+      "CUR-010-Q2_eye_l": true,
+      "CUR-010-Q2_eye_r": true,
+      "PIP-009_mouth": true,
+      "PIP-009-Q4_bud_l": true,
+      "PIP-009-Q4_bud_r": true,
+      "PIP-009-Q4_tail_main": true,
+      "PIP-009-Q4_tail_top": true,
+      "PIP-009-Q4_tail_side": true
+    },
+    "locked_textures_identical": {
+      "T_Pipkin_PIP-009-Q4_BaseColor.png": true,
+      "T_Pipkin_PIP-009-Q4_ORM.png": true,
+      "T_Pipkin_PIP-009-Q4_Eye.png": true
+    },
+    "polished_dims_world": {
+      "PIP-009_body": {
+        "w": 0.6527,
+        "d": 0.5981,
+        "h": 0.492,
+        "min_z": 0.022
+      },
+      "PIP-009-Q4_ear_l": {
+        "w": 0.3084,
+        "d": 0.1576,
+        "h": 0.3232,
+        "min_z": 0.3787
+      },
+      "PIP-009-Q4_ear_r": {
+        "w": 0.3084,
+        "d": 0.1576,
+        "h": 0.3232,
+        "min_z": 0.3787
+      },
+      "PIP-009_foot_l": {
+        "w": 0.1344,
+        "d": 0.1368,
+        "h": 0.0966,
+        "min_z": 0.0
+      },
+      "PIP-009_foot_r": {
+        "w": 0.1344,
+        "d": 0.1368,
+        "h": 0.0966,
+        "min_z": 0.0
+      }
+    }
+  },
+  "metrics": {
+    "total_tris": 8888,
+    "qa_check": {
+      "pass": true,
+      "errors": [],
+      "zfighting": 0,
+      "floating": 0,
+      "ground_z": 0.0
+    },
+    "khronos_gltf_validator": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15
+    },
+    "threejs_webgl2_verified": true
+  },
+  "reusable_for_pipkin_variants": [
+    "Plump rounded Pipkin Mochi Golden Base (`PIP-009_body`, W=0.628m, D=0.578m, H=0.500m, 2,376 tris) + chubby forward-tucked feet (`PIP-009_foot_l/r`, min_z=0.0m)",
+    "Actual imported Curlet Q4 Signature Eyes (`CUR-010-Q2_eye_l/r`, 362v/384p) + `Mat_CUR-010-Q2_Eye` + `Mat_CUR-010-Q2_Ink` + 5 OMP sockets",
+    "Pillow Gaussian-blur airbrushed blush & feathered cream belly/flower masks (`gen_pip009_q4_textures.py`)",
+    "Wider diamond-petal faceted crystal ear builder (`create_wider_crystal_ear`) & `aurora_opal_gem` Candidate C shader parity"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Three.js WebGL2 transmission renders slightly cooler/bluer pastel lavender on the ears than Cycles' warm multi-bounce pink-mint dispersion.",
+    "Minor difference in ear crystal facet refractions between 2D catalog illustration and physical Cycles transmission.",
+    "Awaiting human visual review; no numerical similarity percentage is claimed."
+  ]
+}

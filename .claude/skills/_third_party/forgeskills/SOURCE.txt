@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/sekaikx/ForgeSkills at commit cefbba0720b58b110a2e8ab36e71e46246ea1e29 (Apache-2.0).
+See content/skills.json (sources.forgeskills) for what was inspected, copied and left out.

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "dioramates-lightweight-v1",
+  "description": "Lightweight GitHub publishing policy for Dioramates. Source, documentation, configurations, tests, approval records, the asset manifest and small essential runtime assets are published; large production assets, bulk generated evidence, recovery archives and pending candidates stay in the owner-controlled local asset store/recovery backup. The complete production repository and its history remain local.",
+  "reviewThresholdBytes": 10485760,
+  "reviewThresholdNote": "10 MiB default per-file review threshold. Files larger than this are excluded unless demonstrably essential and explicitly authorized; no exception is granted by this policy.",
+  "hardFileLimitBytes": 104857600,
+  "targetRemoteBytes": 209715200,
+  "includeRoots": [
+    "src",
+    "electron",
+    "tools",
+    "tests",
+    "content",
+    "schemas",
+    "bible",
+    "docs",
+    "backlogs",
+    "release-docs",
+    ".omp",
+    ".claude",
+    ".agents",
+    "publishing",
+    "approved",
+    "assets/golden"
+  ],
+  "assetTextExtensions": [
+    ".json",
+    ".md",
+    ".txt",
+    ".yaml",
+    ".yml",
+    ".csv",
+    ".ts",
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".py",
+    ".html",
+    ".css",
+    ".toml",
+    ".xml"
+  ],
+  "reportIncludePrefixes": [
+    "reports/consolidation/",
+    "reports/moonbell-springs/"
+  ],
+  "reportIncludeSuffixes": [
+    ".md"
+  ],
+  "reportIncludeFiles": [
+    "reports/e2e-hotreload.json",
+    "reports/e2e-clickthrough.json",
+    "reports/perf-desktop.json",
+    "reports/screenshots/desktop-eco.png",
+    "reports/screenshots/desktop-low.png",
+    "reports/screenshots/desktop-medium.png",
+    "reports/screenshots/desktop-high.png",
+    "reports/art-production/cinderpuff-q4-approval-registry.json",
+    "reports/art-production/curlet-q4-approval-registry.json",
+    "reports/art-production/nimbus-q4-approval-registry.json",
+    "reports/art-production/noctule-q4-approval-registry.json",
+    "reports/art-production/pipkin-q4-approval-registry.json",
+    "reports/art-production/puddlim-q4-approval-registry.json",
+    "reports/art-production/creature-integration/egg-hatch-sample.json"
+  ],
+  "publicAssetMaxBytes": 10485760,
+  "runtimeAssetIncludeNote": "Files under public/assets at or below 10 MiB are included as essential lightweight runtime assets. Larger runtime files are local-only and restored by assets:restore.",
+  "categories": {
+    "source-asset": {
+      "kind": "source",
+      "description": "Raw owner-supplied GLBs, Blender sources, binary creature source parts/materials/boards and other production inputs under assets/. Local asset store; restored for development, tests, Studio source preview and re-bakes.",
+      "restoreByDefault": true,
+      "requiredForRuntime": false,
+      "requiredForTests": true,
+      "requiredForStudio": true
+    },
+    "runtime-asset-local": {
+      "kind": "runtime",
+      "description": "Essential runtime GLBs above the 10 MiB review threshold (public/assets/environment/tree-lab). Excluded from the lightweight remote and restored before full runtime use.",
+      "restoreByDefault": true,
+      "requiredForRuntime": true,
+      "requiredForTests": true,
+      "requiredForStudio": true
+    },
+    "reference-asset": {
+      "kind": "reference",
+      "description": "Mood references and concept art under assets/references and assets/concepts. Kept local for rights/size hygiene; restored for full Studio reference viewing.",
+      "restoreByDefault": true,
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": true,
+      "defaultRequiredBy": [
+        "src/studio/collection/catalog.ts",
+        "assets/references/REFERENCES.md"
+      ]
+    },
+    "generated-evidence": {
+      "kind": "evidence",
+      "description": "Bulk reports, QA renders/sheets, recordings and generated boards. Excluded from the lightweight remote; reproducible locally or retained in the recovery archive. Selected lightweight evidence is included via reports rules.",
+      "restoreByDefault": false,
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false
+    },
+    "pending-review": {
+      "kind": "review",
+      "description": "Unapproved candidate queue under candidates/. Never published without human approval; preserved on local branches/backups and restorable for review.",
+      "restoreByDefault": false,
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false
+    },
+    "recovery-archive": {
+      "kind": "archive",
+      "description": "Local source-recovery copies under assets/creature/*-recovery. Archival only; excluded from publication and default restore.",
+      "restoreByDefault": false,
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false
+    },
+    "unclassified": {
+      "kind": "unclassified",
+      "description": "Tracked path not covered by policy. Treated as excluded and is a publishing blocker until explicitly classified.",
+      "restoreByDefault": false,
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false
+    }
+  },
+  "localOnlyUntracked": [
+    {
+      "path": ".omp/config.yml.bak",
+      "category": "private-config",
+      "reason": "Machine-local OMP backup; ignored and never published or restored from assets."
+    },
+    {
+      "path": ".omp/profiles/balanced/global-config.snapshot.yml",
+      "category": "private-config",
+      "reason": "Machine-local global OMP snapshot; ignored and never published."
+    },
+    {
+      "path": ".omp/profiles/balanced/effective-settings.json",
+      "category": "private-config",
+      "reason": "Machine-local effective settings; ignored and never published."
+    },
+    {
+      "path": "reports/tmp/",
+      "category": "generated-reproducible",
+      "reason": "Tool scratch/temp output; ignored and reproducible."
+    },
+    {
+      "path": "tmp/",
+      "category": "generated-reproducible",
+      "reason": "Root scratch; ignored; removed during consolidation."
+    },
+    {
+      "path": "dist/",
+      "category": "generated-reproducible",
+      "reason": "Vite build output; rebuild with npm run build."
+    },
+    {
+      "path": "release/",
+      "category": "generated-reproducible",
+      "reason": "electron-builder packaging output; rebuild with npm run dist."
+    },
+    {
+      "path": "node_modules/",
+      "category": "generated-reproducible",
+      "reason": "Dependencies; reinstall with npm ci."
+    }
+  ],
+  "recoveryArchives": [
+    {
+      "path": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1155-pre-consolidation",
+      "role": "Pre-consolidation checkpoint (34.57 GB): dirty main working tree, pre-merge Git bundles, hidden Codex checkpoint, external art worktrees.",
+      "trackedInGit": false
+    },
+    {
+      "path": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1325-pre-publishing",
+      "role": "Pre-publishing checkpoint of consolidated main a1f3722: verified worktree copy, all-refs bundle, restore-check mirror clone, history/secret audit outputs.",
+      "trackedInGit": false
+    }
+  ]
+}

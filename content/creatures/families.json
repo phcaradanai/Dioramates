@@ -1,0 +1,1143 @@
+{
+  "$schema": "../../schemas/families.schema.json",
+  "meta": {
+    "id": "families",
+    "title": "Body families — runtime models, rig data and colliders",
+    "version": 1,
+    "status": "provisional",
+    "bible": "05-creature-identity-behavior.md",
+    "notes": "Per-species data for the shared FamilyRig (src/render/familyRig.ts). Curlet keeps its procedural CurletRig; the six frozen families load their runtime GLB (assets/creature/<id>/<id>.runtime.glb) and read their tunables here. Collider values are world metres and must equal the prep report."
+  },
+  "families": {
+    "curlet": {
+      "label": "Curlet",
+      "kind": "curlet",
+      "locomotion": "hop",
+      "speed": { "walk": 1, "hop": 1, "turn": 1 },
+      "collider": { "radius": 0.1584, "height": 0.56 },
+      "parts": [],
+      "sockets": [],
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "CUR-001": {
+          "id": "CUR-001",
+          "slug": "original-curlet",
+          "label": "Original Curlet",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "e5fa897"
+        },
+        "CUR-002": {
+          "id": "CUR-002",
+          "slug": "beanlet",
+          "label": "Beanlet",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "c0d9c89"
+        },
+        "CUR-003": {
+          "id": "CUR-003",
+          "slug": "berrybud",
+          "label": "Berrybud",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-003-berrybud-q4/CUR-003-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-003-berrybud-q4/CUR-003-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "3b4a2f7"
+        },
+        "CUR-004": {
+          "id": "CUR-004",
+          "slug": "cloverkin",
+          "label": "Cloverkin",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "ae5e0cd"
+        },
+        "CUR-005": {
+          "id": "CUR-005",
+          "slug": "bloomie",
+          "label": "Bloomie",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-005-bloomie-q4/CUR-005-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-005-bloomie-q4/CUR-005-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "bd0e5e3"
+        },
+        "CUR-006": {
+          "id": "CUR-006",
+          "slug": "frostbud",
+          "label": "Frostbud",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.blend",
+          "materialPreset": "translucent_frost_crystal",
+          "commit": "51f815c"
+        },
+        "CUR-007": {
+          "id": "CUR-007",
+          "slug": "sporelet",
+          "label": "Sporelet",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.blend",
+          "materialPreset": "velvet_vinyl",
+          "commit": "155bc67"
+        },
+        "CUR-008": {
+          "id": "CUR-008",
+          "slug": "amberhorn",
+          "label": "Amberhorn",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.blend",
+          "materialPreset": "translucent_amber",
+          "commit": "3a9a6bc"
+        },
+        "CUR-009": {
+          "id": "CUR-009",
+          "slug": "moonpetal",
+          "label": "Moonpetal",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-009.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.blend",
+          "materialPreset": "pearl_satin",
+          "commit": "1496b81"
+        },
+        "CUR-010": {
+          "id": "CUR-010",
+          "slug": "aurorabloom",
+          "label": "Aurorabloom",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/curlet/CUR-010.runtime.glb",
+          "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+          "materialPreset": "aurora_opal_gem",
+          "commit": "ce2d01e"
+        }
+      }
+    },
+    "pipkin": {
+      "label": "Pipkin",
+      "kind": "glb",
+      "model": { "glb": "assets/creature/pipkin/pipkin.runtime.glb", "prep": "assets/creature/pipkin/pipkin.prep.json" },
+      "locomotion": "hop",
+      "speed": { "walk": 1.1, "hop": 1.15, "turn": 1.1 },
+      "collider": { "radius": 0.24617, "height": 0.729211 },
+      "squash": { "min": -0.14, "max": 0.15, "volume": 0.5 },
+      "leanMax": 20,
+      "gait": { "stepHeight": 0.035, "stepForward": 0.03, "stride": 1, "rollPerStep": 2, "stretchPerStep": 0 },
+      "face": {
+        "eyes": ["pipkin_eye_l", "pipkin_eye_r"],
+        "cheeks": ["pipkin_cheek_l", "pipkin_cheek_r"],
+        "mouth": "pipkin_mouth",
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "pipkin_body",
+        "feet": [{ "node": "pipkin_foot_l", "gait": 0 }, { "node": "pipkin_foot_r", "gait": 1 }]
+      },
+      "parts": [
+        {
+          "node": "pipkin_ear_l",
+          "kind": "ear",
+          "pivot": "socket_ear_l",
+          "hz": 5,
+          "zeta": 0.32,
+          "velPitch": -9,
+          "velRoll": -5,
+          "leanPitch": -0.4,
+          "swayDeg": 3,
+          "swayHz": 0.5,
+          "maxDeg": 40
+        },
+        {
+          "node": "pipkin_ear_r",
+          "kind": "ear",
+          "pivot": "socket_ear_r",
+          "hz": 5,
+          "zeta": 0.32,
+          "velPitch": -9,
+          "velRoll": -5,
+          "leanPitch": -0.4,
+          "swayDeg": 3,
+          "swayHz": 0.5,
+          "maxDeg": 40
+        }
+      ],
+      "sockets": ["socket_ear_l", "socket_ear_r", "socket_face_center", "socket_head_top", "socket_tail_root"],
+      "ao": { "body": [0.22, 0.35], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "PIP-001": {
+          "id": "PIP-001",
+          "slug": "pipkin",
+          "label": "Pipkin",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-001-pipkin-q4/PIP-001-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-001-pipkin-q4/PIP-001-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-002": {
+          "id": "PIP-002",
+          "slug": "coco",
+          "label": "Coco",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-002-coco-q4/PIP-002-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-002-coco-q4/PIP-002-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-003": {
+          "id": "PIP-003",
+          "slug": "peachlop",
+          "label": "Peachlop",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-003-peachlop-q4/PIP-003-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-003-peachlop-q4/PIP-003-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-004": {
+          "id": "PIP-004",
+          "slug": "mossbun",
+          "label": "Mossbun",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-004-mossbun-q4/PIP-004-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-004-mossbun-q4/PIP-004-q4-source.blend",
+          "materialPreset": "velvet_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-005": {
+          "id": "PIP-005",
+          "slug": "petalop",
+          "label": "Petalop",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-005-petalop-q4/PIP-005-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-005-petalop-q4/PIP-005-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-006": {
+          "id": "PIP-006",
+          "slug": "snowdrop",
+          "label": "Snowdrop",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-006-snowdrop-q4/PIP-006-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-006-snowdrop-q4/PIP-006-q4-source.blend",
+          "materialPreset": "pearl_satin",
+          "commit": "b0589b0"
+        },
+        "PIP-007": {
+          "id": "PIP-007",
+          "slug": "honeyhop",
+          "label": "Honeyhop",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-007-honeyhop-q4/PIP-007-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-007-honeyhop-q4/PIP-007-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "b0589b0"
+        },
+        "PIP-008": {
+          "id": "PIP-008",
+          "slug": "dreamlop",
+          "label": "Dreamlop",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-008-dreamlop-q4/PIP-008-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-008-dreamlop-q4/PIP-008-q4-source.blend",
+          "materialPreset": "pearl_satin",
+          "commit": "b0589b0"
+        },
+        "PIP-009": {
+          "id": "PIP-009",
+          "slug": "celestip",
+          "label": "Celestip",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/pipkin/PIP-009.runtime.glb",
+          "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend",
+          "materialPreset": "aurora_opal_gem",
+          "commit": "11e859b"
+        }
+      }
+    },
+    "puddlim": {
+      "label": "Puddlim",
+      "kind": "glb",
+      "model": {
+        "glb": "assets/creature/puddlim/puddlim.runtime.glb",
+        "prep": "assets/creature/puddlim/puddlim.prep.json"
+      },
+      "locomotion": "waddle",
+      "speed": { "walk": 0.8, "hop": 0.5, "turn": 0.8 },
+      "collider": { "radius": 0.221616, "height": 0.414 },
+      "squash": { "min": -0.1, "max": 0.18, "volume": 0.5 },
+      "leanMax": 18,
+      "gait": { "stepHeight": 0.03, "stepForward": 0.025, "stride": 1, "rollPerStep": 7, "stretchPerStep": 0 },
+      "face": {
+        "eyes": ["puddlim_eye_l", "puddlim_eye_r"],
+        "cheeks": ["puddlim_cheek_l", "puddlim_cheek_r"],
+        "mouth": "puddlim_mouth",
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "puddlim_body",
+        "feet": [
+          { "node": "puddlim_foot_fl", "gait": 0 },
+          { "node": "puddlim_foot_br", "gait": 0 },
+          { "node": "puddlim_foot_fr", "gait": 1 },
+          { "node": "puddlim_foot_bl", "gait": 1 }
+        ]
+      },
+      "parts": [
+        {
+          "node": "puddlim_tail",
+          "kind": "tail",
+          "pivot": "socket_tail_root",
+          "hz": 6,
+          "zeta": 0.4,
+          "velPitch": 6,
+          "wagYaw": 28,
+          "swayDeg": 9,
+          "swayHz": 0.9,
+          "maxDeg": 40
+        }
+      ],
+      "sockets": ["socket_back_center", "socket_face_center", "socket_head_top", "socket_tail_root"],
+      "ao": { "body": [0.22, 0.35], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "PUD-001": {
+          "id": "PUD-001",
+          "slug": "original-puddlim",
+          "label": "Original Puddlim",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-002": {
+          "id": "PUD-002",
+          "slug": "pebble",
+          "label": "Pebble",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-003": {
+          "id": "PUD-003",
+          "slug": "lilypad",
+          "label": "Lilypad",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-004": {
+          "id": "PUD-004",
+          "slug": "axolumi",
+          "label": "Axolumi",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-005": {
+          "id": "PUD-005",
+          "slug": "blue-lagoon",
+          "label": "Blue Lagoon",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-006": {
+          "id": "PUD-006",
+          "slug": "coralfin",
+          "label": "Coralfin",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-007": {
+          "id": "PUD-007",
+          "slug": "jellydrop",
+          "label": "Jellydrop",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.blend",
+          "materialPreset": "pearl_satin",
+          "commit": "810f1b6"
+        },
+        "PUD-008": {
+          "id": "PUD-008",
+          "slug": "tidehorn",
+          "label": "Tidehorn",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "4204ea3"
+        },
+        "PUD-009": {
+          "id": "PUD-009",
+          "slug": "pearlescent",
+          "label": "Pearlescent",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/puddlim/PUD-009.runtime.glb",
+          "sourceGlb": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+          "sourceBlend": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.blend",
+          "materialPreset": "iridescent_pearl",
+          "commit": "b238c49"
+        }
+      }
+    },
+    "cinderpuff": {
+      "label": "Cinderpuff",
+      "kind": "glb",
+      "model": {
+        "glb": "assets/creature/cinderpuff/cinderpuff.runtime.glb",
+        "prep": "assets/creature/cinderpuff/cinderpuff.prep.json"
+      },
+      "locomotion": "stomp",
+      "speed": { "walk": 0.75, "hop": 0.7, "turn": 0.8 },
+      "collider": { "radius": 0.254944, "height": 0.561171 },
+      "squash": { "min": -0.12, "max": 0.15, "volume": 0.5 },
+      "leanMax": 14,
+      "gait": { "stepHeight": 0.04, "stepForward": 0.03, "stride": 1, "rollPerStep": 2.5, "stretchPerStep": 0 },
+      "face": {
+        "eyes": ["cinderpuff_eye_l", "cinderpuff_eye_r"],
+        "cheeks": ["cinderpuff_cheek_l", "cinderpuff_cheek_r"],
+        "mouth": "cinderpuff_mouth",
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "cinderpuff_body",
+        "feet": [
+          { "node": "cinderpuff_foot_fl", "gait": 0 },
+          { "node": "cinderpuff_foot_br", "gait": 0 },
+          { "node": "cinderpuff_foot_fr", "gait": 1 },
+          { "node": "cinderpuff_foot_bl", "gait": 1 }
+        ]
+      },
+      "parts": [
+        {
+          "node": "cinderpuff_horn_l",
+          "kind": "horn",
+          "pivot": "socket_horn_l",
+          "hz": 7,
+          "zeta": 0.5,
+          "velPitch": -5,
+          "velRoll": -3,
+          "leanPitch": -0.2,
+          "swayDeg": 1.5,
+          "swayHz": 0.6,
+          "maxDeg": 25
+        },
+        {
+          "node": "cinderpuff_horn_r",
+          "kind": "horn",
+          "pivot": "socket_horn_r",
+          "hz": 7,
+          "zeta": 0.5,
+          "velPitch": -5,
+          "velRoll": -3,
+          "leanPitch": -0.2,
+          "swayDeg": 1.5,
+          "swayHz": 0.6,
+          "maxDeg": 25
+        }
+      ],
+      "sockets": ["socket_face_center", "socket_head_top", "socket_horn_l", "socket_horn_r", "socket_tail_root"],
+      "ao": { "body": [0.22, 0.35], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "CIN-001": {
+          "id": "CIN-001",
+          "slug": "original-cinderpuff",
+          "label": "Original Cinderpuff",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff-q4-r01/CIN-001-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff-q4-r01/CIN-001-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-002": {
+          "id": "CIN-002",
+          "slug": "toastie",
+          "label": "Toastie",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-002-toastie-q4-r01/CIN-002-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-002-toastie-q4-r01/CIN-002-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-003": {
+          "id": "CIN-003",
+          "slug": "sootkin",
+          "label": "Sootkin",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-003-sootkin-q4-r01/CIN-003-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-003-sootkin-q4-r01/CIN-003-q4-r01-source.blend",
+          "materialPreset": "velvet_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-004": {
+          "id": "CIN-004",
+          "slug": "magmellow",
+          "label": "Magmellow",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-004-magmellow-q4-r01/CIN-004-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-004-magmellow-q4-r01/CIN-004-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-005": {
+          "id": "CIN-005",
+          "slug": "sunflare",
+          "label": "Sunflare",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-005-sunflare-q4-r01/CIN-005-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-005-sunflare-q4-r01/CIN-005-q4-r01-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-006": {
+          "id": "CIN-006",
+          "slug": "blue-ember",
+          "label": "Blue Ember",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-006-blue-ember-q4-r01/CIN-006-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-006-blue-ember-q4-r01/CIN-006-q4-r01-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-007": {
+          "id": "CIN-007",
+          "slug": "obsidian",
+          "label": "Obsidian",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-007-obsidian-q4-r01/CIN-007-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-007-obsidian-q4-r01/CIN-007-q4-r01-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "dcbe593"
+        },
+        "CIN-008": {
+          "id": "CIN-008",
+          "slug": "solstice",
+          "label": "Solstice",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/cinderpuff/CIN-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/cinderpuff/CIN-008-solstice-q4-r03/CIN-008-q4-r03.runtime.glb",
+          "sourceBlend": "assets/creature/variants/cinderpuff/CIN-008-solstice-q4-r03/CIN-008-q4-r03-source.blend",
+          "materialPreset": "iridescent_pearl",
+          "commit": "dcbe593"
+        }
+      }
+    },
+    "nimbus": {
+      "label": "Nimbus",
+      "kind": "glb",
+      "model": { "glb": "assets/creature/nimbus/nimbus.runtime.glb", "prep": "assets/creature/nimbus/nimbus.prep.json" },
+      "locomotion": "glide",
+      "speed": { "walk": 0.9, "hop": 0.6, "turn": 0.7 },
+      "collider": { "radius": 0.171204, "height": 0.550338 },
+      "squash": { "min": -0.14, "max": 0.15, "volume": 0.5 },
+      "leanMax": 12,
+      "gait": { "stepHeight": 0.025, "stepForward": 0.02, "stride": 1, "rollPerStep": 1.5, "stretchPerStep": 0 },
+      "face": {
+        "eyes": ["nimbus_eye_l", "nimbus_eye_r"],
+        "cheeks": ["nimbus_cheek_l", "nimbus_cheek_r"],
+        "mouth": "nimbus_mouth",
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "nimbus_body",
+        "feet": [{ "node": "nimbus_foot_l", "gait": 0 }, { "node": "nimbus_foot_r", "gait": 1 }]
+      },
+      "parts": [],
+      "sockets": ["socket_crown_side", "socket_face_center", "socket_head_top", "socket_tail_root"],
+      "ao": { "body": [0.12, 0.2], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "NIM-001": {
+          "id": "NIM-001",
+          "slug": "original-nimbus",
+          "label": "Original Nimbus",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-001-original-nimbus-q4-r01/NIM-001-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-001-original-nimbus-q4-r01/NIM-001-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-002": {
+          "id": "NIM-002",
+          "slug": "drizzle",
+          "label": "Drizzle",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-002-drizzle-q4-r01/NIM-002-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-002-drizzle-q4-r01/NIM-002-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-003": {
+          "id": "NIM-003",
+          "slug": "peachsky",
+          "label": "Peachsky",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-003-peachsky-q4-r01/NIM-003-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-003-peachsky-q4-r01/NIM-003-q4-r01-source.blend",
+          "materialPreset": "velvet_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-004": {
+          "id": "NIM-004",
+          "slug": "breezy",
+          "label": "Breezy",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-004-breezy-q4-r01/NIM-004-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-004-breezy-q4-r01/NIM-004-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-005": {
+          "id": "NIM-005",
+          "slug": "thunderbun",
+          "label": "Thunderbun",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-005-thunderbun-q4-r01/NIM-005-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-005-thunderbun-q4-r01/NIM-005-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-006": {
+          "id": "NIM-006",
+          "slug": "haloft",
+          "label": "Haloft",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-006-haloft-q4-r01/NIM-006-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-006-haloft-q4-r01/NIM-006-q4-r01-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "9638e0b"
+        },
+        "NIM-007": {
+          "id": "NIM-007",
+          "slug": "rainbowisp",
+          "label": "Rainbowisp",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-007-rainbowisp-q4-r01/NIM-007-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-007-rainbowisp-q4-r01/NIM-007-q4-r01-source.blend",
+          "materialPreset": "pearl_satin",
+          "commit": "9638e0b"
+        },
+        "NIM-008": {
+          "id": "NIM-008",
+          "slug": "nebuloom",
+          "label": "Nebuloom",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/nimbus/NIM-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/nimbus/NIM-008-nebuloom-q4-r01/NIM-008-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/nimbus/NIM-008-nebuloom-q4-r01/NIM-008-q4-r01-source.blend",
+          "materialPreset": "iridescent_pearl",
+          "commit": "9638e0b"
+        }
+      }
+    },
+    "noctule": {
+      "label": "Noctule",
+      "kind": "glb",
+      "model": {
+        "glb": "assets/creature/noctule/noctule.runtime.glb",
+        "prep": "assets/creature/noctule/noctule.prep.json"
+      },
+      "locomotion": "flutter",
+      "speed": { "walk": 1, "hop": 1.35, "turn": 1.2 },
+      "collider": { "radius": 0.201267, "height": 0.598552 },
+      "squash": { "min": -0.14, "max": 0.15, "volume": 0.5 },
+      "leanMax": 22,
+      "gait": { "stepHeight": 0.03, "stepForward": 0.03, "stride": 1, "rollPerStep": 3, "stretchPerStep": 0 },
+      "face": {
+        "eyes": ["noctule_eye_l", "noctule_eye_r"],
+        "cheeks": ["noctule_cheek_l", "noctule_cheek_r"],
+        "mouth": "noctule_mouth",
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "noctule_body",
+        "feet": [
+          { "node": "noctule_foot_fl", "gait": 0 },
+          { "node": "noctule_foot_br", "gait": 0 },
+          { "node": "noctule_foot_fr", "gait": 1 },
+          { "node": "noctule_foot_bl", "gait": 1 }
+        ]
+      },
+      "parts": [
+        {
+          "node": "noctule_ear_l",
+          "kind": "ear",
+          "pivot": "socket_ear_l",
+          "hz": 5.5,
+          "zeta": 0.3,
+          "velPitch": -10,
+          "velRoll": -6,
+          "leanPitch": -0.4,
+          "swayDeg": 3,
+          "swayHz": 0.6,
+          "maxDeg": 40
+        },
+        {
+          "node": "noctule_ear_r",
+          "kind": "ear",
+          "pivot": "socket_ear_r",
+          "hz": 5.5,
+          "zeta": 0.3,
+          "velPitch": -10,
+          "velRoll": -6,
+          "leanPitch": -0.4,
+          "swayDeg": 3,
+          "swayHz": 0.6,
+          "maxDeg": 40
+        },
+        {
+          "node": "noctule_wing_l",
+          "kind": "wing",
+          "pivot": "socket_wing_l",
+          "hz": 7,
+          "zeta": 0.28,
+          "velRoll": -16,
+          "swayDeg": 7,
+          "swayHz": 1.2,
+          "maxDeg": 50
+        },
+        {
+          "node": "noctule_wing_r",
+          "kind": "wing",
+          "pivot": "socket_wing_r",
+          "hz": 7,
+          "zeta": 0.28,
+          "velRoll": -16,
+          "swayDeg": 7,
+          "swayHz": 1.2,
+          "maxDeg": 50
+        }
+      ],
+      "sockets": [
+        "socket_ear_l",
+        "socket_ear_r",
+        "socket_face_center",
+        "socket_head_top",
+        "socket_tail_root",
+        "socket_wing_l",
+        "socket_wing_r"
+      ],
+      "ao": { "body": [0.22, 0.35], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "NOC-001": {
+          "id": "NOC-001",
+          "slug": "original-noctule",
+          "label": "Original Noctule",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-001-original-noctule-q4-r01/NOC-001-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-001-original-noctule-q4-r01/NOC-001-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-002": {
+          "id": "NOC-002",
+          "slug": "duskie",
+          "label": "Duskie",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-002-duskie-q4-r01/NOC-002-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-002-duskie-q4-r01/NOC-002-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-003": {
+          "id": "NOC-003",
+          "slug": "mochibat",
+          "label": "Mochibat",
+          "rarity": "common",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-003-mochibat-q4-r01/NOC-003-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-003-mochibat-q4-r01/NOC-003-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-004": {
+          "id": "NOC-004",
+          "slug": "mothkin",
+          "label": "Mothkin",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-004-mothkin-q4-r01/NOC-004-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-004-mothkin-q4-r01/NOC-004-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-005": {
+          "id": "NOC-005",
+          "slug": "vampuff",
+          "label": "Vampuff",
+          "rarity": "uncommon",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-005-vampuff-q4-r01/NOC-005-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-005-vampuff-q4-r01/NOC-005-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-006": {
+          "id": "NOC-006",
+          "slug": "echowing",
+          "label": "Echowing",
+          "rarity": "rare",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-006-echowing-q4-r01/NOC-006-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-006-echowing-q4-r01/NOC-006-q4-r01-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-007": {
+          "id": "NOC-007",
+          "slug": "eclipse",
+          "label": "Eclipse",
+          "rarity": "epic",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-007-eclipse-q4-r01/NOC-007-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-007-eclipse-q4-r01/NOC-007-q4-r01-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "ef2b530"
+        },
+        "NOC-008": {
+          "id": "NOC-008",
+          "slug": "nyxora",
+          "label": "Nyxora",
+          "rarity": "legendary",
+          "approval": "approved",
+          "glb": "assets/creature/variants/noctule/NOC-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/noctule/NOC-008-nyxora-q4-r01/NOC-008-q4-r01.runtime.glb",
+          "sourceBlend": "assets/creature/variants/noctule/NOC-008-nyxora-q4-r01/NOC-008-q4-r01-source.blend",
+          "materialPreset": "iridescent_pearl",
+          "commit": "ef2b530"
+        }
+      }
+    },
+    "grubbin": {
+      "label": "Grubbin",
+      "kind": "glb",
+      "model": {
+        "glb": "assets/creature/grubbin/grubbin.runtime.glb",
+        "prep": "assets/creature/grubbin/grubbin.prep.json"
+      },
+      "locomotion": "inch",
+      "speed": { "walk": 0.55, "hop": 0.3, "turn": 0.6 },
+      "collider": { "radius": 0.258685, "height": 0.438 },
+      "squash": { "min": -0.04, "max": 0.16, "volume": 0.5 },
+      "leanMax": 10,
+      "gait": { "stepHeight": 0.02, "stepForward": 0.02, "stride": 1, "rollPerStep": 0, "stretchPerStep": 0.1 },
+      "face": {
+        "eyes": ["grubbin_eye_l", "grubbin_eye_r"],
+        "cheeks": ["grubbin_cheek_l", "grubbin_cheek_r"],
+        "look": 0.012,
+        "blinkMin": 0.08,
+        "mouthGain": 0.6,
+        "cheekGain": 0.18
+      },
+      "meshes": {
+        "body": "grubbin_body",
+        "feet": [{ "node": "grubbin_foot_l", "gait": 0 }, { "node": "grubbin_foot_r", "gait": 1 }]
+      },
+      "parts": [
+        {
+          "node": "grubbin_nose",
+          "kind": "nose",
+          "pivot": "socket_snout",
+          "hz": 8,
+          "zeta": 0.3,
+          "velPitch": 8,
+          "swayDeg": 8,
+          "swayHz": 1.6,
+          "maxDeg": 25
+        }
+      ],
+      "sockets": ["socket_face_center", "socket_head_top", "socket_snout", "socket_tail_root"],
+      "ao": { "body": [0.22, 0.35], "feet": [0.3, 0.3] },
+      "preview": {
+        "idle": "idle",
+        "walk": "walk",
+        "turn": "idle",
+        "hop": "hop",
+        "sleep": "sleep",
+        "interact": "greet",
+        "happy": "happy_bounce"
+      },
+      "variants": {
+        "GRU-001": {
+          "id": "GRU-001",
+          "slug": "original-grubbin",
+          "label": "Original Grubbin",
+          "rarity": "common",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-001.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-001-original-grubbin-r2/GRU-001-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-001-original-grubbin-r2/GRU-001-r2-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-002": {
+          "id": "GRU-002",
+          "slug": "mudmunch",
+          "label": "Mudmunch",
+          "rarity": "common",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-002.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-002-mudmunch-r2/GRU-002-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-002-mudmunch-r2/GRU-002-r2-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-003": {
+          "id": "GRU-003",
+          "slug": "truffle",
+          "label": "Truffle",
+          "rarity": "common",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-003.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-003-truffle-r2/GRU-003-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-003-truffle-r2/GRU-003-r2-source.blend",
+          "materialPreset": "velvet_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-004": {
+          "id": "GRU-004",
+          "slug": "fossilump",
+          "label": "Fossilump",
+          "rarity": "uncommon",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-004.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-004-fossilump-r2/GRU-004-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-004-fossilump-r2/GRU-004-r2-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-005": {
+          "id": "GRU-005",
+          "slug": "geodekin",
+          "label": "Geodekin",
+          "rarity": "uncommon",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-005.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-005-geodekin-r2/GRU-005-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-005-geodekin-r2/GRU-005-r2-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-006": {
+          "id": "GRU-006",
+          "slug": "terracotta",
+          "label": "Terracotta",
+          "rarity": "rare",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-006.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-006-terracotta-r2/GRU-006-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-006-terracotta-r2/GRU-006-r2-source.blend",
+          "materialPreset": "matte_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-007": {
+          "id": "GRU-007",
+          "slug": "jadeling",
+          "label": "Jadeling",
+          "rarity": "epic",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-007.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-007-jadeling-r2/GRU-007-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-007-jadeling-r2/GRU-007-r2-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "r2-baseline"
+        },
+        "GRU-008": {
+          "id": "GRU-008",
+          "slug": "royal-amber",
+          "label": "Royal Amber",
+          "rarity": "legendary",
+          "approval": "provisional",
+          "glb": "assets/creature/variants/grubbin/GRU-008.runtime.glb",
+          "sourceGlb": "assets/creature/variants/grubbin/GRU-008-royal-amber-r2/GRU-008-r2-source.glb",
+          "sourceBlend": "assets/creature/variants/grubbin/GRU-008-royal-amber-r2/GRU-008-r2-source.blend",
+          "materialPreset": "satin_vinyl",
+          "commit": "r2-baseline"
+        }
+      }
+    }
+  }
+}

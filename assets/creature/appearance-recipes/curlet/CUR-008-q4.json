@@ -1,0 +1,79 @@
+{
+  "boardId": "CUR-008",
+  "recipeId": "CUR-008-q4",
+  "slug": "amberhorn",
+  "name": "Amberhorn",
+  "family": "curlet",
+  "rarity": "epic",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "3a9a6bc",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#EBC39A",
+    "#CB916C",
+    "#E9B759",
+    "#F9E0B2"
+  ],
+  "materialPreset": "translucent_amber",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_BaseColor.png",
+      "sha256": "87cb0ed1e216b26e6d3a0c4fbff3bc8a9111ade0a4347ec954a6cb6c73b92ed2",
+      "bytes": 102707
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_ORM.png",
+      "sha256": "2d6a9f2446c5245b32bb349d74c5b7a3e5df300ac28fa4cd1bb9615f4aee9687",
+      "bytes": 2659347
+    }
+  ],
+  "parts": {
+    "crown": "amber_horns_leaf",
+    "sides": null,
+    "tail": "amber_curl",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-008-Q4_horn_l",
+    "CUR-008-Q4_horn_r",
+    "CUR-008-Q4_leaf_stem",
+    "CUR-008-Q4_autumn_leaf",
+    "CUR-008-Q4_spiral_tail"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.glb",
+  "sourceBlendSha256": "e5ab93fbd06c6eca8826be69b26d8da7250d4f3f63c522de2c3652e8b00bd9f1",
+  "sourceGlbSha256": "3e09e187a1868fd5020686cba2c3259ae4f87b2c440e1569e19f63dd256ca9e4",
+  "metrics": {
+    "totalTris": 22640,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 78.14,
+      "height_z": 75.08,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

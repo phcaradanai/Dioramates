@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-003",
+  "slug": "lilypad",
+  "name": "Lilypad",
+  "family": "puddlim",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#BCD8AE",
+    "#87B59A",
+    "#E5F0D6",
+    "#E8B6BA"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-003_BaseColor.png",
+  "parts": {
+    "tail": "lilypad",
+    "head": "sprout",
+    "sides": null,
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.glb"
+}

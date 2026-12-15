@@ -1,0 +1,91 @@
+{
+  "id": "CUR-008",
+  "name": "Amberhorn",
+  "family": "curlet",
+  "rarity": "epic",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/CUR-008-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 22640,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 78.14,
+      "height_z": 75.08,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-008-amberhorn-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur008": [
+    "T_Curlet_CUR-008-Q4_BaseColor.png: #EBC39A golden-apricot body, #F9E0B2 golden-cream chin glow, #D8A679 lower caramel, #E48D86 rosy cheeks, organic warm-amber pebble flank markings (#C48458)",
+    "T_Curlet_CUR-008-Q4_ORM.png: Non-Color matte-to-satin vinyl roughness (~0.55-0.61)",
+    "Mat_CUR-010-Q2_Feet recolored to #D9A276 caramel-amber with zero vertex edits",
+    "CUR-008-Q4_horn_l & horn_r: two thick, smoothly curved golden amber horns (parallel-transport sweep + subsurf=2, hemispherical tips) with luxurious amber gemstone shader (#AE5812 -> #E6A030 -> #FFE488, IOR 1.54, transmission 0.30, coat 0.96)",
+    "CUR-008-Q4_leaf_stem & autumn_leaf: direct cubic BEZIER trace of cur008_ref_leaf_crop + isotropic VOXEL remesh + analytic soft convex pillow profile + sculpted central midrib & 4 branching veins oriented -48 deg yaw toward 3/4 view (14/14 non-leaf objects & sockets SHA-256 locked, #D68A5C -> #EBA272 -> #F6BD8C)",
+    "CUR-008-Q4_spiral_tail: plump curled spiral amber-caramel tail (#C88B5A -> #F3C99A) at the rear silhouette"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Total source tris sit at 19,740 (above 14k runtime target due to subsurf-2 amber horns, lobed leaf & spiral tail); LOD/decimation deferred to OMP.",
+    "Baltic amber horn transmission, SSS & clearcoat require Three.js MeshPhysicalMaterial parity in runtime.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "3a9a6bc",
+  "frozen_artifacts": {
+    "source_blend_sha256": "e5ab93fbd06c6eca8826be69b26d8da7250d4f3f63c522de2c3652e8b00bd9f1",
+    "source_blend_bytes": 3367286,
+    "source_glb_sha256": "3e09e187a1868fd5020686cba2c3259ae4f87b2c440e1569e19f63dd256ca9e4",
+    "source_glb_bytes": 4260856,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_BaseColor.png",
+        "sha256": "87cb0ed1e216b26e6d3a0c4fbff3bc8a9111ade0a4347ec954a6cb6c73b92ed2",
+        "bytes": 102707
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur008-q4/T_Curlet_CUR-008-Q4_ORM.png",
+        "sha256": "2d6a9f2446c5245b32bb349d74c5b7a3e5df300ac28fa4cd1bb9615f4aee9687",
+        "bytes": 2659347
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur008-q4/raw/cur008_q4_34.png"
+  }
+}

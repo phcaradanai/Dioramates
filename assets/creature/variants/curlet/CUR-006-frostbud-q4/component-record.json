@@ -1,0 +1,89 @@
+{
+  "id": "CUR-006",
+  "name": "Frostbud",
+  "family": "curlet",
+  "rarity": "rare",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-006-frostbud-q4/CUR-006-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 9216,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 72.07,
+      "height_z": 73.08,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-006-frostbud-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur006": [
+    "T_Curlet_CUR-006-Q4_BaseColor.png: #CCE7EF ice-blue body, #F8FFFF frosted chin highlight, #B4D4EC lower ice-blue, #E89BAE airbrushed rosy cheeks, large + small aspect-corrected 6-pointed frost-white snowflake flank markings (#FFFFFF)",
+    "T_Curlet_CUR-006-Q4_ORM.png: Non-Color matte-to-satin vinyl roughness (~0.54-0.60)",
+    "Mat_CUR-010-Q2_Feet recolored to #BEB6EA cool periwinkle-lavender with zero vertex edits",
+    "CUR-006-Q4_crystal_main, crystal_l & crystal_r: three volumetric kite-faceted ice crystals reusing Aurorabloom Q4 build_kite_faceted_gem & Mat_CUR-006-Q4_Crystal (#ABA4EA lavender base -> #9EC8EE ice-blue -> #EAF7FF frosted tips)",
+    "CUR-006-Q4_tail_puff: rounded lavender rear tail puff (#A69EE2 -> #E0D6FA, mid #C6BBEF)"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Blender Principled BSDF crystal transmission, subsurface scattering, coat & thin-film iridescence require Three.js MeshPhysicalMaterial parity in runtime.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "51f815c",
+  "frozen_artifacts": {
+    "source_blend_sha256": "3fe02571bc6bad375fb16d10ef80ba9817f4e2b0e06ef6d98176443e8ae47cfd",
+    "source_blend_bytes": 3125665,
+    "source_glb_sha256": "9fce78f27f45e3e6b771eeb6756182cdf79ca6fa3fdb813d84bcb53ace30653c",
+    "source_glb_bytes": 3895120,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_BaseColor.png",
+        "sha256": "5fba0ab4329e49d0424db0f6f8582d854467e4e6fb865fee876b42a6a528125d",
+        "bytes": 145104
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur006-q4/T_Curlet_CUR-006-Q4_ORM.png",
+        "sha256": "851b4160a5bf5dc646ae845ab788e8afd6de1631235ab3a308bfc713b4eed84b",
+        "bytes": 2658753
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur006-q4/raw/cur006_q4_34.png"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Dioramates / Pocket Biomes",
+  "milestone": "A02",
+  "status": "provisional",
+  "notes": "Shared designer-toy PBR material presets for Blender 5.3 source authoring and OMP Three.js / glTF 2.0 runtime parity. Studio preview lighting is NEVER baked into runtime textures.",
+  "presets": {
+    "matte_vinyl": {
+      "label": "Soft Matte Vinyl",
+      "blender": {
+        "roughness": 0.64,
+        "metallic": 0.0,
+        "specularIorLevel": 0.26,
+        "sheenWeight": 0.18,
+        "sheenRoughness": 0.62,
+        "subsurfaceWeight": 0.12,
+        "subsurfaceScale": 0.015,
+        "coatWeight": 0.0,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Native PBR metallicRoughness",
+      "runtimeHandoff": "Bind to project world shader `vinyl` finish (soft wrap diffuse, low broad specular)."
+    },
+    "velvet_vinyl": {
+      "label": "Velvet Matte Vinyl",
+      "blender": {
+        "roughness": 0.78,
+        "metallic": 0.0,
+        "specularIorLevel": 0.16,
+        "sheenWeight": 0.42,
+        "sheenRoughness": 0.72,
+        "subsurfaceWeight": 0.14,
+        "subsurfaceScale": 0.018,
+        "coatWeight": 0.0,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Sheen lost in base metallicRoughness without KHR_materials_sheen",
+      "runtimeHandoff": "Bind to project world shader `velvet` finish (broad rim sheen, matte core)."
+    },
+    "satin_vinyl": {
+      "label": "Satin Vinyl",
+      "blender": {
+        "roughness": 0.42,
+        "metallic": 0.0,
+        "specularIorLevel": 0.42,
+        "sheenWeight": 0.08,
+        "sheenRoughness": 0.48,
+        "subsurfaceWeight": 0.14,
+        "subsurfaceScale": 0.016,
+        "coatWeight": 0.18,
+        "coatRoughness": 0.28,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Base roughness exported; coat optional via KHR_materials_clearcoat",
+      "runtimeHandoff": "Smooth soft-toy satin response; subtle Fresnel lip on berries, petals, and cheeks."
+    },
+    "pearl_satin": {
+      "label": "Pearl Satin",
+      "blender": {
+        "roughness": 0.34,
+        "metallic": 0.04,
+        "specularIorLevel": 0.50,
+        "sheenWeight": 0.22,
+        "sheenRoughness": 0.42,
+        "subsurfaceWeight": 0.16,
+        "subsurfaceScale": 0.018,
+        "coatWeight": 0.32,
+        "coatRoughness": 0.22,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Approximated in glTF via metallicRoughness; sheen/clearcoat extensions optional",
+      "runtimeHandoff": "Bind to project world shader `pearl` finish (cool-to-warm grazing rim tint + soft clearcoat)."
+    },
+    "translucent_amber": {
+      "label": "Translucent Golden Amber",
+      "blender": {
+        "roughness": 0.18,
+        "metallic": 0.0,
+        "ior": 1.54,
+        "specularIorLevel": 0.58,
+        "subsurfaceWeight": 0.35,
+        "subsurfaceScale": 0.035,
+        "coatWeight": 0.55,
+        "coatRoughness": 0.12,
+        "transmissionWeight": 0.48
+      },
+      "gltfParity": "Preview uses Cycles transmission/SSS; exported GLB stays baseColor metallicRoughness for strict validator parity",
+      "runtimeHandoff": "OMP should enable `MeshPhysicalMaterial` (`transmission: 0.45`, `ior: 1.54`, `thickness: 0.18`, `attenuationColor: #E9B759`, `roughness: 0.18`, `clearcoat: 0.5`) or tinted subsurface Fresnel."
+    },
+    "translucent_frost_crystal": {
+      "label": "Translucent Frost Crystal",
+      "blender": {
+        "roughness": 0.16,
+        "metallic": 0.0,
+        "ior": 1.33,
+        "specularIorLevel": 0.62,
+        "subsurfaceWeight": 0.25,
+        "subsurfaceScale": 0.03,
+        "coatWeight": 0.65,
+        "coatRoughness": 0.10,
+        "transmissionWeight": 0.58
+      },
+      "gltfParity": "Preview uses Cycles transmission; exported GLB keeps clean metallicRoughness + bright albedo #A7C3E4/#E1D5F5",
+      "runtimeHandoff": "OMP should render with frosted crystal `MeshPhysicalMaterial` (`transmission: 0.55`, `ior: 1.33`, `thickness: 0.20`, `roughness: 0.16`, `clearcoat: 0.6`, subtle lavender Fresnel rim)."
+    },
+    "iridescent_pearl": {
+      "label": "Iridescent Aurora Pearl",
+      "blender": {
+        "roughness": 0.30,
+        "metallic": 0.05,
+        "specularIorLevel": 0.54,
+        "coatWeight": 0.48,
+        "coatRoughness": 0.18,
+        "subsurfaceWeight": 0.16,
+        "subsurfaceScale": 0.02,
+        "thinFilmThickness": 380.0,
+        "thinFilmIor": 1.42,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Base color carries pastel aurora UV gradient + ribbons; thin-film iridescence is preview-only in Cycles",
+      "runtimeHandoff": "OMP should enable `MeshPhysicalMaterial` (`iridescence: 0.65`, `iridescenceIOR: 1.42`, `iridescenceThicknessRange: [220, 480]`, `clearcoat: 0.45`) over the aurora baseColor texture."
+    },
+    "iridescent_crystal": {
+      "label": "Iridescent Aurora Crystal",
+      "blender": {
+        "roughness": 0.14,
+        "metallic": 0.0,
+        "ior": 1.46,
+        "specularIorLevel": 0.66,
+        "coatWeight": 0.72,
+        "coatRoughness": 0.08,
+        "thinFilmThickness": 440.0,
+        "thinFilmIor": 1.46,
+        "transmissionWeight": 0.56
+      },
+      "gltfParity": "Preview uses Cycles thin-film + transmission; GLB preserves clean faceted geometry & pastel albedo",
+      "runtimeHandoff": "OMP should enable `MeshPhysicalMaterial` (`transmission: 0.55`, `iridescence: 0.85`, `iridescenceIOR: 1.46`, `thickness: 0.22`, `roughness: 0.14`, `clearcoat: 0.7`)."
+    },
+    "aurora_opal_gem": {
+      "label": "Aurora Opal Gem (Approved Candidate C Gemstone Standard)",
+      "status": "provisional",
+      "referenceSource": "CUR-010 Aurorabloom Q4 Candidate C (Ce2d01e)",
+      "cyclesPrincipled": {
+        "roughness": 0.055,
+        "ior": 1.49,
+        "specularIorLevel": 0.9,
+        "transmissionWeight": 0.9,
+        "coatWeight": 1.0,
+        "coatRoughness": 0.018,
+        "coatIor": 1.58,
+        "thinFilmThickness": 500.0,
+        "thinFilmIor": 1.48,
+        "dispersionScale": 0.2,
+        "abbeNumber": 42.0,
+        "hsvSaturation": 0.78,
+        "hsvValue": 1.19,
+        "clearMixFactor": 0.2,
+        "clearMixRgb": [0.95, 0.965, 1.0],
+        "volumeAbsorptionColor": [0.88, 0.91, 1.0],
+        "volumeAbsorptionDensity": 0.65
+      },
+      "gltfParity": "GLB exports clean faceted crystal geometry, base color factor, and KHR_materials_transmission/ior/clearcoat/iridescence-ready slots without baked studio lighting",
+      "runtimeHandoff": "OMP should configure Three.js r187 `MeshPhysicalMaterial` with Beer-Lambert optical clarity: `roughness: 0.055`, `ior: 1.49`, `transmission: 0.88`, `thickness: 0.21`, `attenuationColor: '#b8c4ff'`, `attenuationDistance: 0.22`, `dispersion: 0.28`, `clearcoat: 1.0`, `clearcoatRoughness: 0.018`, `iridescence: 1.0`, `iridescenceIOR: 1.48`, `iridescenceThicknessRange: [260, 540]`, `envMapIntensity: 1.62`, plus subtle clear tint `#f2f6ff` (`clearMix: 0.06`)."
+    },
+    "glossy_eye_ink": {
+      "label": "Glossy Toy Eye Ink",
+      "blender": {
+        "roughness": 0.14,
+        "metallic": 0.0,
+        "specularIorLevel": 0.65,
+        "coatWeight": 0.85,
+        "coatRoughness": 0.06,
+        "subsurfaceWeight": 0.0,
+        "transmissionWeight": 0.0
+      },
+      "gltfParity": "Native PBR metallicRoughness (low roughness glossy bead)",
+      "runtimeHandoff": "High-gloss vinyl bead eye (`#3B2428` / `#3D2520`, roughness `0.14`)."
+    },
+    "eye_catchlight": {
+      "label": "Eye Catch-light Bead",
+      "blender": {
+        "roughness": 0.08,
+        "metallic": 0.0,
+        "specularIorLevel": 0.8,
+        "emissionColor": "#FFFFFF",
+        "emissionStrength": 0.35
+      },
+      "gltfParity": "Pure white crisp highlight bead",
+      "runtimeHandoff": "Crisp specular highlight dot (emissive boost optional so eyes read clearly at desktop size)."
+    }
+  }
+}

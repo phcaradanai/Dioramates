@@ -1,0 +1,180 @@
+{
+  "family": "nimbus",
+  "totalChecked": 17,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "NIM-001",
+      "path": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.glb",
+      "bytes": 286792,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 16,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-002",
+      "path": "assets/creature/variants/nimbus/NIM-002-drizzle/NIM-002-source.glb",
+      "bytes": 307492,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 17,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-003",
+      "path": "assets/creature/variants/nimbus/NIM-003-peachsky/NIM-003-source.glb",
+      "bytes": 290684,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 12,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-004",
+      "path": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.glb",
+      "bytes": 323032,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 17,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-005",
+      "path": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.glb",
+      "bytes": 326916,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 19,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-006",
+      "path": "assets/creature/variants/nimbus/NIM-006-haloft/NIM-006-source.glb",
+      "bytes": 295912,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 12,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-007",
+      "path": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.glb",
+      "bytes": 555848,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NIM-008",
+      "path": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.glb",
+      "bytes": 519880,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "crown_swirl_bun",
+      "path": "assets/creature/parts/nimbus/crowns/crown_swirl_bun.glb",
+      "bytes": 19088,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_wind_crest",
+      "path": "assets/creature/parts/nimbus/crowns/crown_wind_crest.glb",
+      "bytes": 10204,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_bolt_horns",
+      "path": "assets/creature/parts/nimbus/crowns/crown_bolt_horns.glb",
+      "bytes": 20496,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_cloud_halo",
+      "path": "assets/creature/parts/nimbus/crowns/crown_cloud_halo.glb",
+      "bytes": 22824,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crown_nebula_swirl",
+      "path": "assets/creature/parts/nimbus/crowns/crown_nebula_swirl.glb",
+      "bytes": 24364,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_rain_ears",
+      "path": "assets/creature/parts/nimbus/sides/side_rain_ears.glb",
+      "bytes": 12700,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_crystal_buds",
+      "path": "assets/creature/parts/nimbus/sides/side_crystal_buds.glb",
+      "bytes": 55696,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_rainbow",
+      "path": "assets/creature/parts/nimbus/tails/tail_rainbow.glb",
+      "bytes": 23256,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 3,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_wisp",
+      "path": "assets/creature/parts/nimbus/tails/tail_wisp.glb",
+      "bytes": 13512,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

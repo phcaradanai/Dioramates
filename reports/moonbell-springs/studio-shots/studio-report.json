@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-15T05:30:09.724Z",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "results": [
+    {
+      "name": "studio-moonbell",
+      "url": "http://127.0.0.1:5173/?scene=moonbell-springs#scene",
+      "status": 200,
+      "info": {
+        "title": "Pocket Biomes Studio",
+        "canvases": [
+          {
+            "w": 976,
+            "h": 1032,
+            "clientW": 976,
+            "clientH": 1032
+          }
+        ],
+        "bodyText": "Pocket Biomes Studio Scene & TilesArrange modular tiles, fill object slots, check connections and navigation ↶ ↷ all saved Save all content is provisional · nothing approved yet Desktop ↗ ❖ Bible & References ▦ Scene & Tiles ▦ Collection Library ✿ Objects ◕ Creature ◷ Animation ✦ Behavior ☀ Light & Environment ☂ Weather & Surfaces ◐ Palette & Materials ⚑ Performance ◫ Hybrid 2.5D ▭ Desktop & Economy ✦ Techniques ✓ Review & Approval ≡ All Data ◇ Production Edit Play ❚❚ 0.25× 0.5× 1× 2× 4× 8× Came",
+        "scaleButton": true
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "name": "studio-forest-glade",
+      "url": "http://127.0.0.1:5173/",
+      "status": 200,
+      "info": {
+        "title": "Pocket Biomes Studio",
+        "canvases": [
+          {
+            "w": 976,
+            "h": 1032,
+            "clientW": 976,
+            "clientH": 1032
+          }
+        ],
+        "bodyText": "Pocket Biomes Studio Scene & TilesArrange modular tiles, fill object slots, check connections and navigation ↶ ↷ all saved Save all content is provisional · nothing approved yet Desktop ↗ ❖ Bible & References ▦ Scene & Tiles ▦ Collection Library ✿ Objects ◕ Creature ◷ Animation ✦ Behavior ☀ Light & Environment ☂ Weather & Surfaces ◐ Palette & Materials ⚑ Performance ◫ Hybrid 2.5D ▭ Desktop & Economy ✦ Techniques ✓ Review & Approval ≡ All Data ◇ Production Edit Play ❚❚ 0.25× 0.5× 1× 2× 4× 8× Came",
+        "scaleButton": true
+      },
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

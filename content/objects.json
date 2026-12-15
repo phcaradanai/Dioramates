@@ -1,0 +1,1696 @@
+{
+  "$schema": "../schemas/objects.schema.json",
+  "meta": {
+    "id": "objects",
+    "title": "Object Library (forest set)",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Origin = centre of the object's ground contact, +Y up, facing +Z. Variants may only remap materials, particles and add cosmetic decor: footprint, anchors and height are locked per object (validator enforces)."
+  },
+  "objects": {
+    "hybrid_tree_v1": {
+      "label": "Hybrid Tree 1",
+      "category": "tree",
+      "description": "Candidate: the user's original `assets/models_mesh/trees/tree_broadleaf _v1.glb` drawn as a baked 2.5D impostor (or its 3D reference). Physical contract is this object; the visual is display only (Bible 15).",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.75], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.75], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.4, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.4,
+        "emitHeight": [2, 2.9],
+        "emitRadius": 1.1
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Original", "rarity": "common" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v1/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v1.fidelity.glb",
+        "representation": "mesh",
+        "seasonal": false
+      }
+    },
+    "hybrid_tree_v2": {
+      "label": "Hybrid Tree 2",
+      "category": "tree",
+      "description": "Candidate: the user's original `assets/models_mesh/trees/tree_maple_v1.glb` drawn as a baked 2.5D impostor (or its 3D reference). Physical contract is this object; the visual is display only (Bible 15).",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.75], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.75], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.4, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.4,
+        "emitHeight": [2, 2.9],
+        "emitRadius": 1.1
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Original", "rarity": "common" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v2.fidelity.glb",
+        "representation": "mesh",
+        "seasonal": false
+      }
+    },
+    "hybrid_tree_v3": {
+      "label": "Hybrid Tree 3",
+      "category": "tree",
+      "description": "Candidate: the user's original `assets/models_mesh/trees/tree_sakura_v1.glb`. Keep rest points on separate ground dressing outside the tree's wide root flare.",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": { "perch": { "pos": [0, 3.1999999999999997, 0], "facing": 0, "tags": ["perch"] } },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.4,
+        "emitHeight": [2, 2.9],
+        "emitRadius": 1.1
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Original", "rarity": "common" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v3/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v3.fidelity.glb",
+        "representation": "mesh",
+        "seasonal": false
+      }
+    },
+    "hybrid_tree_v4": {
+      "label": "Hybrid Tree 4",
+      "category": "tree",
+      "description": "Candidate: the user's original `assets/models_mesh/trees/tree_pine _v1.glb` drawn as a baked 2.5D impostor (or its 3D reference). Physical contract is this object; the visual is display only (Bible 15).",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.75], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.75], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.4, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.4,
+        "emitHeight": [2, 2.9],
+        "emitRadius": 1.1
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Original", "rarity": "common" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v4/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v4.fidelity.glb",
+        "representation": "mesh",
+        "seasonal": false
+      }
+    },
+    "hybrid_tree_cactus": {
+      "label": "Flowering Saguaro Cactus",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_cactus_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 0.57826, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.0155, 0.272, 0.0172], "radius": 0.4048, "height": 0.544 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.1907, 2.8683, -0.1338], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [-0.9309, 1.9809, 0.1312], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.1907, 3.4683, -0.1338], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [-0.7399, 2.4309, 0.1093], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.9244, 0, 0.2217], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_cactus.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["desert"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_coconut": {
+      "label": "Tropical Palm Tree",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_coconut_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 2.13052, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.797, 0.304, 0.8403], "radius": 1.4914, "height": 0.608 },
+      "height": 3.8,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.0784, 3.0485, -1.2548], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [-1.1848, 2.5896, -1.0553], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.0784, 3.6485, -1.2548], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [-0.9478, 3.0396, -0.8442], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.9, 0, 0.2], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_coconut.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["tropical-island", "beach"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_dungeon": {
+      "label": "Enchanted Dungeon Crystal Tree",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_dungeon_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 2.20512, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0.0547, 0.28, 0.0914], "radius": 1.5436, "height": 0.56 },
+      "height": 3.5,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [0.3671, 2.9064, -0.456], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.2934, 1.7913, -0.845], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [0.3671, 3.5064, -0.456], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [1.0567, 2.2413, -0.661], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [1.01, 0, 0.2748], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_dungeon.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["dungeon"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_grape": {
+      "label": "Sea Grape Tree",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_grape_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 1.92398, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.7056, 0.272, 0.2922], "radius": 1.3468, "height": 0.544 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [0.8, 2.4971, -0.4419], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.2209, 1.9087, -0.1496], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [0.8, 3.0971, -0.4419], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [0.865, 2.3587, -0.0863], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.3415, 0, 0.3669], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_grape.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["tropical-island", "beach"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_hollow": {
+      "label": "Enchanted Twisted Hollow Tree",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_hollow_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 2.22627, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0.0272, 0.296, 0.0528], "radius": 1.5584, "height": 0.592 },
+      "height": 3.7,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.03, 2.9413, -0.3236], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [-1.7469, 1.7702, -0.233], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.03, 3.5413, -0.3236], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [-1.4001, 2.2202, -0.1636], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.8869, 0, 0.314], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_hollow.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["graveyard", "forest"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_mushroom": {
+      "label": "Alien Mushroom Tree Sculptures",
+      "category": "tree",
+      "description": "User source: `assets/models_mesh/trees/tree_mushroom_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
+      "scale": 1,
+      "footprint": { "radius": 1.69833, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.08, 0.272, 0.412], "radius": 1.1888, "height": 0.544 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [0.783, 2.5738, -0.374], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.0866, 1.6871, 0.4211], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [0.783, 3.1738, -0.374], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [0.8771, 2.1371, 0.3806], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.9392, 0, 0.4186], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_mushroom.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["laboratory", "forest"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "tree_round": {
+      "label": "Round Tree",
+      "category": "tree",
+      "description": "Chunky deciduous tree: tapered trunk with root flare and a cluster of soft canopy puffs. The canopy is the variant canvas (green / autumn maple / sakura).",
+      "scale": 1.55,
+      "footprint": { "radius": 0.13, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.56, 0], "radius": 0.16, "height": 1.12 },
+      "height": 2.3,
+      "parts": [
+        {
+          "id": "trunk",
+          "shape": "cylinder",
+          "size": [0.16, 1.12, 0.1],
+          "params": { "bevel": 0.045, "flare": 0.1 },
+          "material": "bark",
+          "ao": 0.55
+        },
+        {
+          "id": "branch",
+          "shape": "cylinder",
+          "size": [0.052, 0.36, 0.034],
+          "params": { "bevel": 0.025 },
+          "material": "bark",
+          "pos": [0.05, 0.62, 0.02],
+          "rot": [0, 0, -52],
+          "ao": 0.3
+        },
+        {
+          "id": "crown_main",
+          "shape": "sphere",
+          "size": [0.74, 0.6, 0.72],
+          "params": { "flat": 0.42, "lumps": 0.035, "seed": 3 },
+          "material": "leaf_a",
+          "pos": [0, 1.44, 0],
+          "sway": 1,
+          "ao": 0.5
+        },
+        {
+          "id": "crown_e",
+          "shape": "sphere",
+          "size": [0.5, 0.44, 0.48],
+          "params": { "flat": 0.45, "lumps": 0.03, "seed": 5 },
+          "material": "leaf_b",
+          "pos": [0.5, 1.24, 0.18],
+          "sway": 1.15,
+          "ao": 0.5
+        },
+        {
+          "id": "crown_w",
+          "shape": "sphere",
+          "size": [0.48, 0.42, 0.46],
+          "params": { "flat": 0.45, "lumps": 0.03, "seed": 7 },
+          "material": "leaf_c",
+          "pos": [-0.46, 1.2, -0.1],
+          "sway": 1.15,
+          "ao": 0.5
+        },
+        {
+          "id": "crown_top",
+          "shape": "sphere",
+          "size": [0.44, 0.4, 0.42],
+          "params": { "flat": 0.3, "lumps": 0.03, "seed": 9 },
+          "material": "leaf_b",
+          "pos": [-0.05, 1.9, 0.06],
+          "sway": 1.3,
+          "ao": 0.3
+        },
+        {
+          "id": "crown_n",
+          "shape": "sphere",
+          "size": [0.4, 0.36, 0.38],
+          "params": { "flat": 0.4, "lumps": 0.03, "seed": 11 },
+          "material": "leaf_a",
+          "pos": [0.12, 1.3, -0.48],
+          "sway": 1.15,
+          "ao": 0.5
+        }
+      ],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.62], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [-0.08, 0, -0.62], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [-0.05, 2.28, 0.06], "facing": 0, "tags": ["perch"] }
+      },
+      "sway": { "amount": 0.035, "speed": 0.55 },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.6,
+        "emitHeight": [1, 1.6],
+        "emitRadius": 0.75
+      },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "green",
+      "variants": {
+        "green": {
+          "label": "Green",
+          "rarity": "common",
+          "decor": [
+            {
+              "id": "branch2",
+              "shape": "cylinder",
+              "size": [0.052, 0.36, 0.034],
+              "params": { "bevel": 0.025 },
+              "material": "bark",
+              "pos": [-0.05, 0.62, 0.02],
+              "rot": [0, 0, 52],
+              "ao": 0.3
+            },
+            {
+              "id": "puff_e",
+              "shape": "sphere",
+              "size": [0.32, 0.28, 0.3],
+              "params": { "flat": 0.45, "lumps": 0.03, "seed": 13 },
+              "material": "leaf_b",
+              "pos": [0.42, 1.58, 0.3],
+              "sway": 1.15,
+              "ao": 0.5
+            },
+            {
+              "id": "puff_w",
+              "shape": "sphere",
+              "size": [0.3, 0.26, 0.28],
+              "params": { "flat": 0.45, "lumps": 0.03, "seed": 15 },
+              "material": "leaf_c",
+              "pos": [-0.48, 1.52, -0.26],
+              "sway": 1.15,
+              "ao": 0.5
+            }
+          ]
+        },
+        "autumn": {
+          "label": "Autumn Maple",
+          "rarity": "uncommon",
+          "materials": { "leaf_a": "leaf_autumn_a", "leaf_b": "leaf_autumn_b", "leaf_c": "leaf_autumn_c" },
+          "particles": {
+            "kind": "leaf",
+            "colors": ["leaf_autumn_a", "leaf_autumn_b", "leaf_autumn_c"],
+            "rate": 4.5,
+            "emitHeight": [1, 1.6],
+            "emitRadius": 0.75
+          },
+          "decor": [
+            {
+              "shape": "leaf",
+              "size": [0.075, 0.012, 0.11],
+              "material": "leaf_c",
+              "pos": [0, 0.012, 0],
+              "ring": { "count": 9, "radius": 0.52, "jitter": 0.24, "seed": 7 }
+            },
+            {
+              "id": "branch_a",
+              "shape": "cylinder",
+              "size": [0.045, 0.55, 0.028],
+              "params": { "bevel": 0.02, "bend": 0.15 },
+              "material": "bark",
+              "pos": [0.1, 1.15, 0.15],
+              "rot": [0, -50, -45],
+              "ao": 0.3
+            },
+            {
+              "id": "branch_b",
+              "shape": "cylinder",
+              "size": [0.04, 0.5, 0.024],
+              "params": { "bevel": 0.02, "bend": -0.14 },
+              "material": "bark",
+              "pos": [-0.08, 1.1, -0.1],
+              "rot": [0, 140, 42],
+              "ao": 0.3
+            },
+            {
+              "id": "branch_c",
+              "shape": "cylinder",
+              "size": [0.036, 0.45, 0.022],
+              "params": { "bevel": 0.018, "bend": 0.1 },
+              "material": "bark",
+              "pos": [0, 1.6, 0.05],
+              "rot": [-8, 0, -16],
+              "ao": 0.3
+            },
+            {
+              "id": "maple_low",
+              "shape": "leaf",
+              "size": [0.14, 0.008, 0.16],
+              "params": { "lobes": 5 },
+              "material": "leaf_c",
+              "pos": [0, 1.5, 0],
+              "sway": 1.3,
+              "ring": { "count": 10, "radius": 0.68, "jitter": 0.18, "yJitter": 0.15, "tilt": 34, "seed": 21 }
+            },
+            {
+              "id": "maple_high",
+              "shape": "leaf",
+              "size": [0.13, 0.008, 0.15],
+              "params": { "lobes": 5 },
+              "material": "leaf_a",
+              "pos": [0, 1.98, 0.02],
+              "sway": 1.4,
+              "ring": { "count": 7, "radius": 0.44, "jitter": 0.15, "yJitter": 0.12, "tilt": 38, "seed": 22 }
+            }
+          ]
+        },
+        "sakura": {
+          "label": "Sakura",
+          "rarity": "rare",
+          "materials": { "leaf_a": "leaf_sakura_a", "leaf_b": "leaf_sakura_b", "leaf_c": "leaf_sakura_c" },
+          "particles": {
+            "kind": "petal",
+            "colors": ["leaf_sakura_a", "leaf_sakura_b", "flower_white"],
+            "rate": 6,
+            "emitHeight": [1, 1.7],
+            "emitRadius": 0.8
+          },
+          "decor": [
+            {
+              "shape": "sphere",
+              "size": [0.05, 0.04, 0.05],
+              "material": "blossom",
+              "pos": [0, 1.52, 0],
+              "ring": { "count": 12, "radius": 0.68, "yJitter": 0.2, "jitter": 0.05, "seed": 41 }
+            },
+            {
+              "shape": "sphere",
+              "size": [0.045, 0.036, 0.045],
+              "material": "blossom",
+              "pos": [-0.05, 2, 0.06],
+              "ring": { "count": 6, "radius": 0.34, "yJitter": 0.08, "seed": 42 }
+            },
+            {
+              "id": "weep_a",
+              "shape": "cylinder",
+              "size": [0.03, 0.62, 0.018],
+              "params": { "bevel": 0.015, "bend": 0.3 },
+              "material": "bark_dark",
+              "pos": [0.06, 1.28, 0.02],
+              "rot": [0, 35, -60],
+              "ao": 0.25
+            },
+            {
+              "id": "weep_b",
+              "shape": "cylinder",
+              "size": [0.026, 0.55, 0.016],
+              "params": { "bevel": 0.013, "bend": -0.32 },
+              "material": "bark_dark",
+              "pos": [-0.05, 1.32, -0.08],
+              "rot": [0, -150, 55],
+              "ao": 0.25
+            },
+            {
+              "id": "weep_c",
+              "shape": "cylinder",
+              "size": [0.022, 0.45, 0.014],
+              "params": { "bevel": 0.011, "bend": 0.26 },
+              "material": "bark_dark",
+              "pos": [0.01, 1.38, 0.07],
+              "rot": [0, 70, -45],
+              "ao": 0.25
+            },
+            {
+              "id": "cloud_a",
+              "shape": "sphere",
+              "size": [0.5, 0.34, 0.5],
+              "params": { "flat": 0.5, "lumps": 0.05, "seed": 31 },
+              "material": "leaf_b",
+              "pos": [0.15, 1.75, 0.05],
+              "sway": 1.1,
+              "ao": 0.4
+            },
+            {
+              "id": "cloud_b",
+              "shape": "sphere",
+              "size": [0.4, 0.3, 0.4],
+              "params": { "flat": 0.5, "lumps": 0.05, "seed": 33 },
+              "material": "leaf_a",
+              "pos": [-0.5, 1.5, -0.2],
+              "sway": 1.1,
+              "ao": 0.4
+            },
+            {
+              "id": "cloud_c",
+              "shape": "sphere",
+              "size": [0.38, 0.28, 0.38],
+              "params": { "flat": 0.5, "lumps": 0.05, "seed": 35 },
+              "material": "leaf_c",
+              "pos": [0.5, 1.45, 0.3],
+              "sway": 1.1,
+              "ao": 0.4
+            },
+            {
+              "id": "petals_top",
+              "shape": "leaf",
+              "size": [0.06, 0.005, 0.07],
+              "params": { "petal": 1 },
+              "material": "blossom",
+              "pos": [0, 1.82, 0],
+              "ring": { "count": 8, "radius": 0.36, "jitter": 0.2, "yJitter": 0.1, "tilt": 30, "seed": 44 }
+            },
+            {
+              "id": "petals_left",
+              "shape": "leaf",
+              "size": [0.055, 0.005, 0.065],
+              "params": { "petal": 1 },
+              "material": "blossom",
+              "pos": [-0.5, 1.68, -0.2],
+              "ring": { "count": 6, "radius": 0.28, "jitter": 0.18, "yJitter": 0.08, "tilt": 34, "seed": 45 }
+            }
+          ]
+        }
+      }
+    },
+    "tree_pine": {
+      "label": "Tiered Pine",
+      "category": "tree",
+      "description": "Three soft stacked cones on a stubby trunk. Reads well at the back of a diorama.",
+      "scale": 2.5,
+      "footprint": { "radius": 0.08, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.15, 0], "radius": 0.1, "height": 0.3 },
+      "height": 1.6,
+      "parts": [
+        {
+          "id": "trunk",
+          "shape": "cylinder",
+          "size": [0.1, 0.44, 0.075],
+          "params": { "bevel": 0.03, "flare": 0.04 },
+          "material": "bark",
+          "ao": 0.5
+        },
+        {
+          "id": "tier1",
+          "shape": "cone",
+          "size": [0.6, 0.72],
+          "params": { "bevel": 0.1, "tip": 0.1 },
+          "material": "pine_a",
+          "pos": [0, 0.3, 0],
+          "sway": 0.45,
+          "ao": 0.55
+        },
+        {
+          "id": "tier2",
+          "shape": "cone",
+          "size": [0.48, 0.62],
+          "params": { "bevel": 0.09, "tip": 0.09 },
+          "material": "pine_b",
+          "pos": [0, 0.7, 0],
+          "sway": 0.75,
+          "ao": 0.45
+        },
+        {
+          "id": "tier3",
+          "shape": "cone",
+          "size": [0.34, 0.52],
+          "params": { "bevel": 0.07, "tip": 0.075 },
+          "material": "pine_a",
+          "pos": [0, 1.06, 0],
+          "sway": 1.05,
+          "ao": 0.3
+        }
+      ],
+      "anchors": { "perch": { "pos": [0, 1.6, 0], "facing": 0, "tags": ["perch"] } },
+      "sway": { "amount": 0.028, "speed": 0.6 },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Evergreen", "rarity": "common" } }
+    },
+    "bush_round": {
+      "label": "Round Bush",
+      "category": "bush",
+      "description": "Three-puff shrub. Variants add berries or blossoms as decor only.",
+      "scale": 1.6,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0.02, 0.2, 0.07], "radius": 0.28, "height": 0.4 },
+      "height": 0.45,
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [0.3, 0.27, 0.29],
+          "params": { "flat": 0.5, "lumps": 0.03, "seed": 31 },
+          "material": "bush_a",
+          "pos": [0, 0.17, 0],
+          "sway": 0.25,
+          "ao": 0.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.22, 0.2, 0.21],
+          "params": { "flat": 0.5, "lumps": 0.03, "seed": 32 },
+          "material": "bush_b",
+          "pos": [0.25, 0.12, 0.08],
+          "sway": 0.3,
+          "ao": 0.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.2, 0.18, 0.2],
+          "params": { "flat": 0.5, "lumps": 0.03, "seed": 33 },
+          "material": "bush_a",
+          "pos": [-0.21, 0.11, 0.12],
+          "sway": 0.3,
+          "ao": 0.5
+        }
+      ],
+      "anchors": { "observe": { "pos": [0, 0, 0.58], "facing": 180, "tags": ["observe", "bush"] } },
+      "sway": { "amount": 0.02, "speed": 0.8 },
+      "interact": { "observe": true, "shake": true },
+      "defaultVariant": "green",
+      "variants": {
+        "green": { "label": "Leafy", "rarity": "common" },
+        "berry": {
+          "label": "Berry",
+          "rarity": "uncommon",
+          "decor": [
+            {
+              "shape": "sphere",
+              "size": [0.032, 0.032, 0.032],
+              "material": "berry",
+              "pos": [0, 0.21, 0],
+              "ring": { "count": 7, "radius": 0.27, "yJitter": 0.08, "jitter": 0.03, "seed": 8 }
+            }
+          ]
+        },
+        "blossom": {
+          "label": "Blossom",
+          "rarity": "uncommon",
+          "decor": [
+            {
+              "shape": "sphere",
+              "size": [0.036, 0.028, 0.036],
+              "material": "blossom",
+              "pos": [0, 0.22, 0],
+              "ring": { "count": 8, "radius": 0.27, "yJitter": 0.09, "jitter": 0.03, "seed": 9 }
+            }
+          ]
+        }
+      }
+    },
+    "rock_cluster": {
+      "label": "Rock Cluster",
+      "category": "rock",
+      "description": "A soft pebble trio in lavender grey. Mossy variant adds a moss cap.",
+      "scale": 1.4,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "box", "offset": [0.07, 0.16, 0.02], "size": [0.78, 0.32, 0.56] },
+      "height": 0.34,
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [0.3, 0.22, 0.26],
+          "params": { "flat": 0.55, "lumps": 0.05, "seed": 21 },
+          "material": "stone",
+          "pos": [0, 0.1, 0],
+          "ao": 0.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.16, 0.12, 0.15],
+          "params": { "flat": 0.55, "lumps": 0.04, "seed": 22 },
+          "material": "stone_light",
+          "pos": [0.3, 0.05, 0.12],
+          "ao": 0.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.1, 0.08, 0.1],
+          "params": { "flat": 0.55, "lumps": 0.04, "seed": 23 },
+          "material": "stone_dark",
+          "pos": [-0.22, 0.03, 0.2],
+          "ao": 0.4
+        }
+      ],
+      "anchors": {
+        "observe": { "pos": [0, 0, 0.56], "facing": 180, "tags": ["observe", "rock"] },
+        "perch": { "pos": [0, 0.33, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "mossy",
+      "variants": {
+        "plain": { "label": "Plain", "rarity": "common" },
+        "mossy": {
+          "label": "Mossy",
+          "rarity": "common",
+          "decor": [
+            {
+              "shape": "sphere",
+              "size": [0.23, 0.07, 0.2],
+              "params": { "flat": 0.6, "lumps": 0.05, "seed": 24 },
+              "material": "moss",
+              "pos": [-0.03, 0.27, -0.02],
+              "ao": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "mushroom_cluster": {
+      "label": "Mushroom Cluster",
+      "category": "mushroom",
+      "description": "Three toadstools. Spots glow faintly at night; the glowcap variant becomes a night lantern.",
+      "scale": 0.7,
+      "footprint": { "radius": 0.14, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.26,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [0.05, 0.17, 0.042],
+          "params": { "bevel": 0.018 },
+          "material": "mush_stem",
+          "ao": 0.4
+        },
+        {
+          "shape": "dome",
+          "size": [0.135, 0.1],
+          "params": { "lip": 0.03 },
+          "material": "mush_cap",
+          "pos": [0, 0.15, 0],
+          "ao": 0.2
+        },
+        {
+          "shape": "sphere",
+          "size": [0.024, 0.012, 0.024],
+          "material": "mush_spot",
+          "pos": [0, 0.228, 0],
+          "ring": { "count": 5, "radius": 0.07, "tilt": 30, "seed": 3 }
+        },
+        { "shape": "sphere", "size": [0.022, 0.011, 0.022], "material": "mush_spot", "pos": [0, 0.249, 0] },
+        {
+          "shape": "cylinder",
+          "size": [0.036, 0.11, 0.03],
+          "params": { "bevel": 0.013 },
+          "material": "mush_stem",
+          "pos": [0.15, 0, 0.07],
+          "rot": [0, 0, -8],
+          "ao": 0.4
+        },
+        {
+          "shape": "dome",
+          "size": [0.09, 0.07],
+          "params": { "lip": 0.022 },
+          "material": "mush_cap",
+          "pos": [0.165, 0.095, 0.07],
+          "rot": [0, 0, -8],
+          "ao": 0.2
+        },
+        {
+          "shape": "sphere",
+          "size": [0.018, 0.009, 0.018],
+          "material": "mush_spot",
+          "pos": [0.17, 0.147, 0.07],
+          "ring": { "count": 4, "radius": 0.045, "tilt": 30, "seed": 5 }
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.028, 0.075, 0.024],
+          "params": { "bevel": 0.01 },
+          "material": "mush_stem",
+          "pos": [-0.11, 0, 0.11],
+          "rot": [6, 0, 10],
+          "ao": 0.4
+        },
+        {
+          "shape": "dome",
+          "size": [0.066, 0.05],
+          "params": { "lip": 0.018 },
+          "material": "mush_cap",
+          "pos": [-0.123, 0.066, 0.117],
+          "rot": [6, 0, 10],
+          "ao": 0.2
+        }
+      ],
+      "anchors": { "observe": { "pos": [0, 0, 0.4], "facing": 180, "tags": ["observe", "mushroom"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "coral",
+      "variants": {
+        "coral": { "label": "Coral Toadstool", "rarity": "common" },
+        "glowcap": {
+          "label": "Glowcap",
+          "rarity": "rare",
+          "materials": { "mush_cap": "glowcap", "mush_spot": "glowcap_spot" }
+        }
+      }
+    },
+    "flower_patch": {
+      "label": "Flower Patch",
+      "category": "flower",
+      "description": "Five simple five-petal flowers on a leafy tuft. Variants recolour the petals.",
+      "scale": 1.4,
+      "footprint": { "radius": 0.16, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.27,
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [0.12, 0.05, 0.11],
+          "params": { "flat": 0.6, "lumps": 0.04, "seed": 51 },
+          "material": "bush_b",
+          "pos": [0, 0.015, 0],
+          "ao": 0.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.013, 0.22, 0.011],
+          "params": { "bevel": 0.005 },
+          "material": "stem",
+          "pos": [0, 0, 0],
+          "sway": 1.4
+        },
+        {
+          "shape": "sphere",
+          "size": [0.028, 0.022, 0.028],
+          "material": "flower_center",
+          "pos": [0, 0.225, 0],
+          "sway": 1.4
+        },
+        {
+          "shape": "sphere",
+          "size": [0.034, 0.011, 0.021],
+          "material": "petal",
+          "pos": [0, 0.22, 0],
+          "ring": { "count": 5, "radius": 0.037, "tilt": 16, "seed": 1 },
+          "sway": 1.4
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.012, 0.17, 0.01],
+          "params": { "bevel": 0.005 },
+          "material": "stem",
+          "pos": [0.13, 0, 0.07],
+          "sway": 1.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.025, 0.02, 0.025],
+          "material": "flower_center",
+          "pos": [0.13, 0.175, 0.07],
+          "sway": 1.5
+        },
+        {
+          "shape": "sphere",
+          "size": [0.03, 0.01, 0.019],
+          "material": "petal",
+          "pos": [0.13, 0.17, 0.07],
+          "ring": { "count": 5, "radius": 0.033, "tilt": 16, "seed": 2, "phase": 20 },
+          "sway": 1.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.013, 0.25, 0.011],
+          "params": { "bevel": 0.005 },
+          "material": "stem",
+          "pos": [-0.12, 0, 0.09],
+          "sway": 1.3
+        },
+        {
+          "shape": "sphere",
+          "size": [0.029, 0.023, 0.029],
+          "material": "flower_center",
+          "pos": [-0.12, 0.255, 0.09],
+          "sway": 1.3
+        },
+        {
+          "shape": "sphere",
+          "size": [0.035, 0.011, 0.022],
+          "material": "petal",
+          "pos": [-0.12, 0.25, 0.09],
+          "ring": { "count": 5, "radius": 0.038, "tilt": 16, "seed": 3, "phase": 40 },
+          "sway": 1.3
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.011, 0.15, 0.009],
+          "params": { "bevel": 0.004 },
+          "material": "stem",
+          "pos": [0.06, 0, -0.13],
+          "sway": 1.6
+        },
+        {
+          "shape": "sphere",
+          "size": [0.023, 0.018, 0.023],
+          "material": "flower_center",
+          "pos": [0.06, 0.155, -0.13],
+          "sway": 1.6
+        },
+        {
+          "shape": "sphere",
+          "size": [0.028, 0.01, 0.018],
+          "material": "petal",
+          "pos": [0.06, 0.15, -0.13],
+          "ring": { "count": 5, "radius": 0.031, "tilt": 16, "seed": 4, "phase": 60 },
+          "sway": 1.6
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.012, 0.19, 0.01],
+          "params": { "bevel": 0.005 },
+          "material": "stem",
+          "pos": [-0.1, 0, -0.08],
+          "sway": 1.45
+        },
+        {
+          "shape": "sphere",
+          "size": [0.026, 0.021, 0.026],
+          "material": "flower_center",
+          "pos": [-0.1, 0.195, -0.08],
+          "sway": 1.45
+        },
+        {
+          "shape": "sphere",
+          "size": [0.032, 0.011, 0.02],
+          "material": "petal",
+          "pos": [-0.1, 0.19, -0.08],
+          "ring": { "count": 5, "radius": 0.035, "tilt": 16, "seed": 5, "phase": 10 },
+          "sway": 1.45
+        }
+      ],
+      "anchors": { "observe": { "pos": [0, 0, 0.4], "facing": 180, "tags": ["observe", "flower", "sniff"] } },
+      "sway": { "amount": 0.08, "speed": 1.1 },
+      "particles": {
+        "kind": "petal",
+        "colors": ["flower_pink"],
+        "rate": 0.25,
+        "emitHeight": [0.15, 0.25],
+        "emitRadius": 0.12
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "pink",
+      "variants": {
+        "pink": { "label": "Pink", "rarity": "common" },
+        "white": {
+          "label": "White",
+          "rarity": "common",
+          "materials": { "petal": "petal_white" },
+          "particles": {
+            "kind": "petal",
+            "colors": ["flower_white"],
+            "rate": 0.25,
+            "emitHeight": [0.15, 0.25],
+            "emitRadius": 0.12
+          }
+        },
+        "yellow": {
+          "label": "Buttercup",
+          "rarity": "common",
+          "materials": { "petal": "petal_yellow" },
+          "particles": {
+            "kind": "petal",
+            "colors": ["flower_yellow"],
+            "rate": 0.25,
+            "emitHeight": [0.15, 0.25],
+            "emitRadius": 0.12
+          }
+        },
+        "lilac": {
+          "label": "Lilac",
+          "rarity": "uncommon",
+          "materials": { "petal": "petal_lilac" },
+          "particles": {
+            "kind": "petal",
+            "colors": ["flower_lilac"],
+            "rate": 0.25,
+            "emitHeight": [0.15, 0.25],
+            "emitRadius": 0.12
+          }
+        }
+      }
+    },
+    "log_mossy": {
+      "label": "Mossy Log",
+      "category": "log",
+      "description": "A fallen log with ringed end caps, a moss blanket and a tiny toadstool. A favourite sitting spot.",
+      "scale": 1.4,
+      "footprint": { "radius": 0.3, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.17, 0], "size": [1, 0.34, 0.34] },
+      "height": 0.4,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [0.17, 0.96, 0.17],
+          "params": { "bevel": 0.05 },
+          "material": "bark",
+          "pos": [-0.48, 0.17, 0],
+          "rot": [0, 0, -90],
+          "ao": 0.45
+        },
+        { "shape": "disc", "size": [0.125, 0.02], "material": "wood_ring", "pos": [0.475, 0.17, 0], "rot": [0, 0, -90] },
+        { "shape": "disc", "size": [0.125, 0.02], "material": "wood_ring", "pos": [-0.475, 0.17, 0], "rot": [0, 0, 90] },
+        { "shape": "torus", "size": [0.07, 0.008], "material": "bark_dark", "pos": [0.497, 0.17, 0], "rot": [0, 90, 0] },
+        {
+          "shape": "torus",
+          "size": [0.07, 0.008],
+          "material": "bark_dark",
+          "pos": [-0.497, 0.17, 0],
+          "rot": [0, 90, 0]
+        },
+        {
+          "shape": "sphere",
+          "size": [0.3, 0.05, 0.12],
+          "params": { "flat": 0.6, "lumps": 0.05, "seed": 9 },
+          "material": "moss",
+          "pos": [0.04, 0.315, 0],
+          "ao": 0.2
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.022, 0.06, 0.02],
+          "params": { "bevel": 0.008 },
+          "material": "mush_stem",
+          "pos": [0.3, 0.31, 0.06]
+        },
+        {
+          "shape": "dome",
+          "size": [0.05, 0.04],
+          "params": { "lip": 0.014 },
+          "material": "mush_cap",
+          "pos": [0.3, 0.362, 0.06]
+        }
+      ],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.42], "facing": 0, "tags": ["rest", "log"] },
+        "perch": { "pos": [-0.2, 0.34, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "oak",
+      "variants": { "oak": { "label": "Oak", "rarity": "common" } }
+    },
+    "stump": {
+      "label": "Tree Stump",
+      "category": "log",
+      "description": "Short flared stump with growth rings. Songbirds like to perch here.",
+      "scale": 1.4,
+      "footprint": { "radius": 0.2, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.135, 0], "radius": 0.27, "height": 0.27 },
+      "height": 0.29,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [0.27, 0.27, 0.235],
+          "params": { "bevel": 0.05, "flare": 0.07 },
+          "material": "bark",
+          "ao": 0.5
+        },
+        { "shape": "disc", "size": [0.205, 0.024], "material": "wood_ring", "pos": [0, 0.257, 0] },
+        { "shape": "torus", "size": [0.125, 0.007], "material": "bark_dark", "pos": [0, 0.282, 0], "rot": [90, 0, 0] },
+        { "shape": "torus", "size": [0.062, 0.006], "material": "bark_dark", "pos": [0, 0.282, 0], "rot": [90, 0, 0] }
+      ],
+      "anchors": {
+        "observe": { "pos": [0, 0, 0.52], "facing": 180, "tags": ["observe", "stump"] },
+        "perch": { "pos": [0, 0.29, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "oak",
+      "variants": { "oak": { "label": "Oak", "rarity": "common" } }
+    },
+    "reeds": {
+      "label": "Reeds",
+      "category": "flower",
+      "description": "Pond-side reeds and two cattails; the springiest thing in the wind.",
+      "scale": 2.3,
+      "footprint": { "radius": 0.08, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.52,
+      "parts": [
+        {
+          "shape": "cone",
+          "size": [0.024, 0.44],
+          "params": { "tip": 0.006, "bevel": 0.006 },
+          "material": "reed",
+          "rot": [3, 0, 5],
+          "sway": 1.5
+        },
+        {
+          "shape": "cone",
+          "size": [0.021, 0.35],
+          "params": { "tip": 0.006, "bevel": 0.006 },
+          "material": "reed",
+          "pos": [0.06, 0, 0.04],
+          "rot": [-4, 0, -10],
+          "sway": 1.7
+        },
+        {
+          "shape": "cone",
+          "size": [0.02, 0.3],
+          "params": { "tip": 0.006, "bevel": 0.006 },
+          "material": "reed",
+          "pos": [-0.05, 0, 0.05],
+          "rot": [6, 0, 13],
+          "sway": 1.7
+        },
+        {
+          "shape": "cone",
+          "size": [0.018, 0.26],
+          "params": { "tip": 0.005, "bevel": 0.005 },
+          "material": "reed",
+          "pos": [0.02, 0, -0.06],
+          "rot": [-10, 0, 2],
+          "sway": 1.8
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.008, 0.46, 0.007],
+          "params": { "bevel": 0.003 },
+          "material": "stem",
+          "pos": [0.03, 0, -0.02],
+          "rot": [0, 0, -3],
+          "sway": 1.4
+        },
+        {
+          "shape": "capsule",
+          "size": [0.022, 0.08],
+          "material": "reed_head",
+          "pos": [0.054, 0.5, -0.02],
+          "rot": [0, 0, -3],
+          "sway": 1.4
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.008, 0.36, 0.007],
+          "params": { "bevel": 0.003 },
+          "material": "stem",
+          "pos": [-0.04, 0, -0.03],
+          "rot": [5, 0, 7],
+          "sway": 1.6
+        },
+        {
+          "shape": "capsule",
+          "size": [0.02, 0.07],
+          "material": "reed_head",
+          "pos": [-0.084, 0.395, 0],
+          "rot": [5, 0, 7],
+          "sway": 1.6
+        }
+      ],
+      "sway": { "amount": 0.07, "speed": 1 },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Green", "rarity": "common" } }
+    },
+    "lily_pads": {
+      "label": "Lily Pads",
+      "category": "water",
+      "description": "Three floating pads and one water lily. Placed on water; bobs with the surface.",
+      "scale": 1.5,
+      "footprint": { "radius": 0.2, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.06,
+      "onWater": true,
+      "parts": [
+        {
+          "shape": "padDisc",
+          "size": [0.2, 0.014],
+          "params": { "notch": 32 },
+          "material": "lily_pad",
+          "rot": [0, 10, 0],
+          "sway": 0.3
+        },
+        {
+          "shape": "padDisc",
+          "size": [0.13, 0.014],
+          "params": { "notch": 28 },
+          "material": "lily_pad",
+          "pos": [0.3, 0, 0.2],
+          "rot": [0, 140, 0],
+          "sway": 0.4
+        },
+        {
+          "shape": "padDisc",
+          "size": [0.1, 0.014],
+          "params": { "notch": 30 },
+          "material": "lily_pad",
+          "pos": [-0.26, 0, 0.24],
+          "rot": [0, 250, 0],
+          "sway": 0.4
+        },
+        {
+          "shape": "sphere",
+          "size": [0.05, 0.022, 0.028],
+          "material": "lily_flower",
+          "pos": [0.04, 0.03, -0.02],
+          "ring": { "count": 6, "radius": 0.042, "tilt": 38, "seed": 2 },
+          "sway": 0.3
+        },
+        {
+          "shape": "sphere",
+          "size": [0.026, 0.02, 0.026],
+          "material": "flower_center",
+          "pos": [0.04, 0.045, -0.02],
+          "sway": 0.3
+        }
+      ],
+      "anchors": { "lily": { "pos": [0.04, 0.02, -0.02], "facing": 0, "tags": ["lily"] } },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "pink",
+      "variants": { "pink": { "label": "Pink Lily", "rarity": "common" } }
+    },
+    "wooden_bridge": {
+      "label": "Wooden Bridge",
+      "category": "decor",
+      "description": "Reusable arched honey-oak footbridge spanning a modular stream tile with walkable deck and curved rails.",
+      "scale": 1,
+      "footprint": { "radius": 0.12, "blocks": false },
+      "collider": { "shape": "none" },
+      "walkableDeck": {
+        "offset": [0, 0.025, 0],
+        "size": [1.32, 0.08, 0.84],
+        "arch": 0.1,
+        "railHeight": 0.36,
+        "railThickness": 0.07,
+        "surface": "wood"
+      },
+      "height": 0.44,
+      "parts": [],
+      "model": { "path": "assets/environment/moonbell/wooden_bridge.glb", "metersPerUnit": 1 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "oak",
+      "variants": { "oak": { "label": "Honey Oak", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "wooden_lantern": {
+      "label": "Garden Lantern",
+      "category": "decor",
+      "description": "Reusable curved wooden shepherd-hook lantern with a warm cream-gold globe that glows softly at dusk and night.",
+      "scale": 1,
+      "footprint": { "radius": 0.09, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.37, 0], "radius": 0.08, "height": 0.74 },
+      "height": 0.74,
+      "parts": [],
+      "model": { "path": "assets/environment/moonbell/wooden_lantern.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.42], "facing": 180, "tags": ["observe", "lantern"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "warm",
+      "variants": { "warm": { "label": "Warm Glow", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "spring_waterfall": {
+      "label": "Silver Spring Waterfall",
+      "category": "rock",
+      "description": "Reusable mossy twin-boulder cliff with animated turquoise waterfall sheet, foam puffs, mist droplets and shoulder sprouts.",
+      "scale": 1,
+      "footprint": { "radius": 0.56, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.42, -0.04], "size": [1.2, 0.84, 0.52] },
+      "height": 0.9,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/spring_waterfall.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["bush_b", "lavender_sprout"]
+      },
+      "sway": { "amount": 0.04, "speed": 0.9 },
+      "particles": {
+        "kind": "mist",
+        "colors": ["water_foam", "water_shallow"],
+        "rate": 120,
+        "emitHeight": [-0.03, 0.08],
+        "emitRadius": 0.26
+      },
+      "anchors": { "perch": { "pos": [0.35, 0.68, -0.05], "facing": 0, "tags": ["perch"] } },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "mossy",
+      "variants": { "mossy": { "label": "Mossy Spring", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "cozy_nest": {
+      "label": "Cozy Nest Shelter",
+      "category": "decor",
+      "description": "Reusable sculpted warm-ivory clay dome shelter topped with sage leaves and a woven golden nest cushion for creature naps.",
+      "scale": 1,
+      "footprint": { "radius": 0.46, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.44, -0.14], "size": [0.96, 0.88, 0.72] },
+      "height": 0.91,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/cozy_nest.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["leaf_a", "leaf_b"]
+      },
+      "sway": { "amount": 0.03, "speed": 0.8 },
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.58], "facing": 0, "tags": ["rest", "sleep", "shelter", "shade"] },
+        "observe": { "pos": [0, 0, 0.72], "facing": 180, "tags": ["observe", "nest"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "ivory",
+      "variants": { "ivory": { "label": "Warm Ivory", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "mushroom_pastel_cluster": {
+      "label": "Pastel Mushroom Cluster",
+      "category": "mushroom",
+      "description": "Reusable trio of spotted pastel-lavender toadstools with tiny pink baby mushrooms and leafy pebbles.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.3,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/mushroom_pastel_cluster.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["bush_b"]
+      },
+      "sway": { "amount": 0.04, "speed": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.44], "facing": 180, "tags": ["observe", "mushroom"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "lavender",
+      "variants": { "lavender": { "label": "Pastel Lavender", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "dream_flower_cluster": {
+      "label": "Dream Flower Cluster",
+      "category": "flower",
+      "description": "Reusable sculptural white star lily, tall lavender bud spikes, lilac blossom, sage leaves and garden stone.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.47,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/dream_flower_cluster.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["petal_white", "petal_lilac", "moonbell_petal", "bush_a", "bush_b"]
+      },
+      "sway": { "amount": 0.06, "speed": 1 },
+      "particles": {
+        "kind": "petal",
+        "colors": ["flower_white", "flower_lilac"],
+        "rate": 0.35,
+        "emitHeight": [0.16, 0.42],
+        "emitRadius": 0.22
+      },
+      "anchors": { "observe": { "pos": [0, 0, 0.48], "facing": 180, "tags": ["observe", "flower", "sniff"] } },
+      "interact": { "observe": true, "shake": true },
+      "defaultVariant": "starlight",
+      "variants": { "starlight": { "label": "Starlight", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "moonbell_sprout": {
+      "label": "Moonbell Sprout",
+      "category": "flower",
+      "description": "Reusable small pastel-lavender petal shoot tuft with sage leaves and pebble.",
+      "scale": 1,
+      "footprint": { "radius": 0.12, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.23,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/moonbell_sprout.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["lavender_sprout", "bush_b"]
+      },
+      "sway": { "amount": 0.06, "speed": 1.1 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "lavender",
+      "variants": { "lavender": { "label": "Lavender", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "lavender_berry_bush": {
+      "label": "Lavender Berry Tuft",
+      "category": "flower",
+      "description": "Reusable compact leafy rosette topped with plump pastel-lavender berries.",
+      "scale": 1,
+      "footprint": { "radius": 0.18, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.29,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/moonbell/lavender_berry_bush.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["bush_a", "bush_b", "mush_lavender"]
+      },
+      "sway": { "amount": 0.05, "speed": 0.95 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "lavender",
+      "variants": { "lavender": { "label": "Lavender Berry", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "stepping_stones": {
+      "label": "Stepping Stones",
+      "category": "decor",
+      "description": "Reusable curved trio of chunky rounded cream flagstones that guide paths softly across grass tiles.",
+      "scale": 1,
+      "footprint": { "radius": 0.3, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.05,
+      "parts": [],
+      "model": { "path": "assets/environment/moonbell/stepping_stones.glb", "metersPerUnit": 1 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "cream",
+      "variants": { "cream": { "label": "Warm Cream", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "whisperwood_pine": {
+      "label": "Whisperwood Pine",
+      "category": "tree",
+      "description": "Owner-supplied evergreen pine (`assets/models_mesh/trees/tree_pine _v1.glb`) rendered through its baked 2.5D blended impostor (with `tree_v4.runtime.glb` 3D reference) to meet desktop triangle and memory budgets (ADR 0027 / Bible 15).",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.75], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.4, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_green_a", "leaf_green_b"],
+        "rate": 1.1,
+        "emitHeight": [1.8, 2.9],
+        "emitRadius": 1
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "green",
+      "variants": { "green": { "label": "Original Pine", "rarity": "common" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v4/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v4.runtime.glb",
+        "representation": "blend",
+        "seasonal": false
+      },
+      "status": "provisional"
+    },
+    "placeholder_moonbell_tree": {
+      "label": "Moonbell Tree (Placeholder)",
+      "category": "tree",
+      "description": "TEMPORARY PLACEHOLDER pending owner-supplied Moonbell Tree GLB (ADR 0027 / Habitat 01 Section 5). Preserves exact placement, metric height (3.35 m), collider, shade anchors and petal emitters for 1-field visual.mesh swap.",
+      "scale": 1,
+      "footprint": { "radius": 0.24, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.85, 0], "radius": 0.22, "height": 1.7 },
+      "height": 3.35,
+      "parts": [
+        {
+          "shape": "sphere",
+          "size": [0.34, 0.14, 0.32],
+          "params": { "flat": 0.65, "lumps": 0.05, "seed": 41 },
+          "material": "moonbell_bark",
+          "pos": [0, 0.06, 0],
+          "ao": 0.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.22, 1.45, 0.16],
+          "params": { "bevel": 0.07, "flare": 0.1 },
+          "material": "moonbell_bark",
+          "pos": [0, 0, 0],
+          "rot": [4, 0, -9],
+          "ao": 0.42
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.16, 1.25, 0.11],
+          "params": { "bevel": 0.06 },
+          "material": "moonbell_bark",
+          "pos": [0.2, 1.32, 0.08],
+          "rot": [2, 0, 8],
+          "ao": 0.28
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.1, 0.72, 0.07],
+          "params": { "bevel": 0.03 },
+          "material": "moonbell_bark",
+          "pos": [0.1, 2.24, 0.06],
+          "rot": [6, 0, -42],
+          "ao": 0.22
+        },
+        {
+          "shape": "cylinder",
+          "size": [0.09, 0.65, 0.065],
+          "params": { "bevel": 0.03 },
+          "material": "moonbell_bark",
+          "pos": [0.1, 2.2, 0.12],
+          "rot": [12, 0, 46],
+          "ao": 0.22
+        },
+        {
+          "shape": "sphere",
+          "size": [0.58, 0.24, 0.44],
+          "params": { "flat": 0.3, "lumps": 0.05, "seed": 42 },
+          "material": "leaf_a",
+          "pos": [0.26, 2.86, 0.14],
+          "rot": [8, 0, -12],
+          "sway": 0.65,
+          "ao": 0.22
+        },
+        {
+          "shape": "sphere",
+          "size": [0.52, 0.22, 0.42],
+          "params": { "flat": 0.3, "lumps": 0.05, "seed": 43 },
+          "material": "leaf_b",
+          "pos": [-0.36, 2.7, 0.16],
+          "rot": [6, 0, 18],
+          "sway": 0.72,
+          "ao": 0.18
+        },
+        {
+          "shape": "sphere",
+          "size": [0.46, 0.2, 0.38],
+          "params": { "flat": 0.3, "lumps": 0.04, "seed": 44 },
+          "material": "leaf_c",
+          "pos": [0.74, 2.6, -0.02],
+          "rot": [6, 0, -24],
+          "sway": 0.78,
+          "ao": 0.22
+        },
+        {
+          "shape": "sphere",
+          "size": [0.44, 0.22, 0.38],
+          "params": { "flat": 0.3, "lumps": 0.04, "seed": 45 },
+          "material": "leaf_b",
+          "pos": [0.06, 3.12, -0.04],
+          "sway": 0.85,
+          "ao": 0.16
+        },
+        {
+          "shape": "cone",
+          "size": [0.34, 0.48],
+          "params": { "bevel": 0.08, "tip": 0.1 },
+          "material": "leaf_moonbell_petal",
+          "pos": [0.34, 2.18, 0.26],
+          "rot": [8, 0, -8],
+          "sway": 0.9,
+          "ao": 0.14
+        },
+        {
+          "shape": "sphere",
+          "size": [0.19, 0.16, 0.19],
+          "material": "leaf_moonbell_glow",
+          "pos": [0.36, 2.16, 0.28],
+          "sway": 0.9
+        },
+        {
+          "shape": "cone",
+          "size": [0.28, 0.42],
+          "params": { "bevel": 0.07, "tip": 0.09 },
+          "material": "leaf_moonbell_petal",
+          "pos": [-0.42, 2.12, 0.22],
+          "rot": [6, 0, 14],
+          "sway": 0.95,
+          "ao": 0.14
+        },
+        {
+          "shape": "sphere",
+          "size": [0.16, 0.14, 0.16],
+          "material": "leaf_moonbell_glow",
+          "pos": [-0.44, 2.1, 0.24],
+          "sway": 0.95
+        },
+        {
+          "shape": "cone",
+          "size": [0.26, 0.4],
+          "params": { "bevel": 0.07, "tip": 0.08 },
+          "material": "leaf_moonbell_petal",
+          "pos": [0.84, 2.04, 0.04],
+          "rot": [6, 0, -18],
+          "sway": 1,
+          "ao": 0.14
+        },
+        {
+          "shape": "sphere",
+          "size": [0.15, 0.13, 0.15],
+          "material": "leaf_moonbell_glow",
+          "pos": [0.87, 2.02, 0.06],
+          "sway": 1
+        }
+      ],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.72], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0.3, 3.18, 0.1], "facing": 0, "tags": ["perch"] }
+      },
+      "sway": { "amount": 0.035, "speed": 0.55 },
+      "particles": {
+        "kind": "petal",
+        "colors": ["moonbell_lavender", "lantern_glow"],
+        "rate": 1.2,
+        "emitHeight": [1.85, 2.65],
+        "emitRadius": 0.95
+      },
+      "interact": { "observe": true, "shake": true },
+      "defaultVariant": "lavender",
+      "variants": { "lavender": { "label": "Moonbell Placeholder", "rarity": "common" } },
+      "status": "provisional"
+    }
+  }
+}

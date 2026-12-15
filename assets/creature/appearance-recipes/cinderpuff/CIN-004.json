@@ -1,0 +1,25 @@
+{
+  "boardId": "CIN-004",
+  "slug": "magmellow",
+  "name": "Magmellow",
+  "family": "cinderpuff",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+  "palette": [
+    "#D99D8B",
+    "#B77973",
+    "#F3C18C",
+    "#F8DEBC"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-004_BaseColor.png",
+  "parts": {
+    "horns": "rock_chunks",
+    "crest": null,
+    "tail": "ember_leaf",
+    "expression": "cheeky_brows"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.glb"
+}

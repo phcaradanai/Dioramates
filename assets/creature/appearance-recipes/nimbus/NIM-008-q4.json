@@ -1,0 +1,28 @@
+{
+  "boardId": "NIM-008",
+  "slug": "nebuloom",
+  "name": "Nebuloom",
+  "family": "nimbus",
+  "rarity": "legendary",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/nimbus/NIM-008-nebuloom-q4-r01/NIM-008-q4-r01.runtime.glb",
+  "palette": [
+    "#C8C8E8",
+    "#DFC4E8",
+    "#AEDBD9",
+    "#F4E7D6"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "crown": "nebula_swirl",
+    "sides": "crystal_buds",
+    "tail": "wisp_tail",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-008-nebuloom-q4-r01/NIM-008-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-008-nebuloom-q4-r01/NIM-008-q4-r01.runtime.glb",
+  "recipeId": "NIM-008-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "9638e0b"
+}

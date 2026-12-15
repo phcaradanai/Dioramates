@@ -1,0 +1,92 @@
+[
+ {
+  "id": "v1",
+  "runtimeId": "v1",
+  "name": "broadleaf",
+  "file": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+  "reference": "assets/references/trees/Whimsical Broadleaf Tree Diorama-4.png",
+  "sha256": "4fe78046c755388981470822f1b41a659fd84a5c30a5994b1f78513c16ea3e82",
+  "bytes": 75110608
+ },
+ {
+  "id": "v2",
+  "runtimeId": "v2",
+  "name": "maple",
+  "file": "assets/models_mesh/trees/tree_maple_v1.glb",
+  "reference": "assets/references/trees/Stylized Autumn Maple Tree-3.png",
+  "sha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+  "bytes": 78138476
+ },
+ {
+  "id": "v3",
+  "runtimeId": "v3",
+  "name": "sakura",
+  "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+  "reference": "assets/references/trees/Stylized Sakura Blossom Tree Asset-2.png",
+  "sha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+  "bytes": 76961984
+ },
+ {
+  "id": "v4",
+  "runtimeId": "v4",
+  "name": "pine",
+  "file": "assets/models_mesh/trees/tree_pine _v1.glb",
+  "reference": "assets/references/trees/Stylized Layered Evergreen Tree Diorama-1.png",
+  "sha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+  "bytes": 78584644
+ },
+ {
+  "id": "cactus",
+  "runtimeId": "cactus",
+  "name": "cactus",
+  "file": "assets/models_mesh/trees/tree_cactus_v1.glb",
+  "reference": "assets/references/trees/Stylized Flowering Saguaro Cactus.png",
+  "sha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+  "bytes": 80282864
+ },
+ {
+  "id": "coconut",
+  "runtimeId": "coconut",
+  "name": "coconut",
+  "file": "assets/models_mesh/trees/tree_coconut_v1.glb",
+  "reference": "assets/references/trees/Stylized Tropical Palm Tree.png",
+  "sha256": "9053ec1d8e9132c263ccf353efd5fea7c759b9e912da43ea51161108a4b02714",
+  "bytes": 78613204
+ },
+ {
+  "id": "dungeon",
+  "runtimeId": "dungeon",
+  "name": "dungeon",
+  "file": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+  "reference": "assets/references/trees/Enchanted Dungeon Crystal Tree V1.png",
+  "sha256": "6a9406c6d241ae8d17e73adc4cf0ca516eb4274b4bf26890336307f7fdeef7b5",
+  "bytes": 76546356
+ },
+ {
+  "id": "grape",
+  "runtimeId": "grape",
+  "name": "grape",
+  "file": "assets/models_mesh/trees/tree_grape_v1.glb",
+  "reference": "assets/references/trees/Low-Poly Sea Grape Tree.png",
+  "sha256": "f05313585c2bca699a09fadca40d6992db90d4303989faf5c0fdb1636e1be8d7",
+  "bytes": 80275412
+ },
+ {
+  "id": "hollow",
+  "runtimeId": "hollow",
+  "name": "hollow",
+  "file": "assets/models_mesh/trees/tree_hollow_v1.glb",
+  "reference": "assets/references/trees/Enchanted Twisted Hollow Tree.png",
+  "sha256": "831fd1f2705dcd35920c9457d416ecda17e01d3c4c00bab87db4d442eb44297e",
+  "bytes": 76883740
+ },
+ {
+  "id": "mushroom",
+  "runtimeId": "mushroom",
+  "name": "mushroom",
+  "file": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+  "reference": "assets/references/trees/Alien Mushroom Tree Sculptures.png",
+  "sha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
+  "bytes": 80434468
+ }
+]

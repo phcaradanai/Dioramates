@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-005",
+  "slug": "sunflare",
+  "name": "Sunflare",
+  "family": "cinderpuff",
+  "rarity": "uncommon",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-005-sunflare-q4-r01/CIN-005-q4-r01.runtime.glb",
+  "palette": [
+    "#F4D58C",
+    "#E8B56B",
+    "#FFF0C8",
+    "#E9A89D"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": null,
+    "crest": "flame_lobe3",
+    "tail": "flame_tail",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-005-sunflare-q4-r01/CIN-005-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-005-sunflare-q4-r01/CIN-005-q4-r01.runtime.glb",
+  "recipeId": "CIN-005-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "dcbe593"
+}

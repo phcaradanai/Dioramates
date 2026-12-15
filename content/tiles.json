@@ -1,0 +1,155 @@
+{
+  "$schema": "../schemas/tiles.schema.json",
+  "meta": {
+    "id": "tiles",
+    "title": "Modular Tile Library",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Every tile is a 2u slab with a 4x4 surface grid. Edges are derived from the border cells (clockwise order) and must match their neighbour's edge reversed."
+  },
+  "surfaces": {
+    "g": {
+      "id": "grass",
+      "label": "Grass",
+      "walkable": true,
+      "ground": true,
+      "cost": 1,
+      "scatter": { "grass": 1, "flowers": 1, "pebbles": 0.35 }
+    },
+    "p": {
+      "id": "path",
+      "label": "Stone path",
+      "walkable": true,
+      "ground": true,
+      "cost": 0.75,
+      "scatter": { "grass": 0.2, "flowers": 0, "pebbles": 0.5 }
+    },
+    "s": {
+      "id": "shore",
+      "label": "Pond bank",
+      "walkable": true,
+      "ground": true,
+      "cost": 1.25,
+      "scatter": { "grass": 0.45, "flowers": 0.25, "pebbles": 0.9 }
+    },
+    "w": {
+      "id": "water",
+      "label": "Water",
+      "walkable": false,
+      "ground": false,
+      "cost": 0,
+      "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
+    }
+  },
+  "edgeCompat": [["g", "g"], ["g", "s"], ["s", "s"], ["p", "p"], ["w", "w"]],
+  "path": {
+    "stonesPerCell": 1,
+    "radius": [0.15, 0.2],
+    "height": 0.045,
+    "jitter": 0.07,
+    "materials": ["path_stone", "path_stone_alt"]
+  },
+  "scatter": {
+    "grassPerCell": 3.2,
+    "flowersPerCell": 0.4,
+    "pebblesPerCell": 0.18,
+    "grassMaterials": ["grass_tuft_a", "grass_tuft_b"],
+    "flowerColors": ["flower_white", "flower_yellow", "flower_pink", "flower_lilac"],
+    "clumping": {
+      "enabled": true,
+      "fieldScale": 0.95,
+      "grass": { "spacing": 0.5, "floor": 0.45, "perClump": [5, 11], "radius": 0.078, "singles": 0.3, "lush": 0.35 },
+      "flowers": { "spacing": 1, "chance": 0.8, "perDrift": [4, 8], "radius": 0.12, "accent": 0.2 }
+    },
+    "detail": { "grassBlade": [8, 4], "petal": [8, 6], "pebble": [8, 6] }
+  },
+  "ground": {
+    "enabled": true,
+    "resolution": 512,
+    "margin": 0.6,
+    "tint": { "lightness": 0.07, "warmth": 0.045, "scale": 1.15 },
+    "contact": { "color": "#4a3a63", "radiusScale": 1.9, "pad": 0.08 },
+    "canopy": { "minHeight": 1.2, "radiusPerHeight": 0.34, "opacity": 0.2, "softness": 0.9 }
+  },
+  "types": {
+    "meadow": {
+      "label": "Meadow",
+      "description": "Plain grass slab. The default building block; every slot is available.",
+      "cells": ["gggg", "gggg", "gggg", "gggg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "ground"]
+    },
+    "path_straight": {
+      "label": "Path, straight",
+      "description": "Two-cell-wide stepping-stone path running north-south (rotate for east-west).",
+      "cells": ["gppg", "gppg", "gppg", "gppg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "path"]
+    },
+    "path_end": {
+      "label": "Path, end",
+      "description": "Path enters from the north edge and ends in the middle of the tile.",
+      "cells": ["gppg", "gppg", "gggg", "gggg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "path"]
+    },
+    "path_corner": {
+      "label": "Path, corner",
+      "description": "Path enters from the north edge and leaves through the east edge.",
+      "cells": ["gppg", "gppp", "gppp", "gggg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "path"]
+    },
+    "path_tee": {
+      "label": "Path, tee",
+      "description": "Path north-south with a branch to the east.",
+      "cells": ["gppg", "gppp", "gppp", "gppg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "path"]
+    },
+    "pond": {
+      "label": "Pond",
+      "description": "A small closed pond. Water cells must form a rectangle that does not touch the tile border (v1 rule).",
+      "cells": ["gssg", "swws", "swws", "gssg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "water"]
+    },
+    "spring_source": {
+      "label": "Spring source",
+      "description": "Headwater pool framed by a north grass bank, flowing seamlessly out the south edge into a stream.",
+      "cells": ["gggg", "swws", "swws", "swws"],
+      "waterShape": "stream",
+      "waterFlow": [0, 0.9],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "moonbell", "water"]
+    },
+    "stream_straight": {
+      "label": "Stream, straight",
+      "description": "Flowing two-cell-wide stream running north-south (rotate for east-west) with walkable banks on both sides.",
+      "cells": ["swws", "swws", "swws", "swws"],
+      "waterShape": "stream",
+      "waterFlow": [0, 1],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "moonbell", "water"]
+    },
+    "pond_inlet": {
+      "label": "Pond, inlet",
+      "description": "Crescent basin fed seamlessly by a north stream inlet, leaving walkable shoreline around west, south and east.",
+      "cells": ["swws", "swws", "swws", "gssg"],
+      "waterShape": "basin",
+      "waterFlow": [0, 0.45],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["forest", "moonbell", "water"]
+    }
+  }
+}

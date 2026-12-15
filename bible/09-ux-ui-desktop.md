@@ -1,0 +1,146 @@
+# 09 · UX/UI and Desktop
+
+Two surfaces share one world: the **desktop corner window** that players live with, and the **Studio** that
+builders use. They run the same `PocketWorld` from the same content (ADR 0001).
+
+## The desktop window
+
+A small, transparent, frameless window that sits in a corner of the screen and keeps the diorama alive.
+
+**Principles**
+
+- **Present, not pushy.** Always on top by default but never focus-stealing; hidden from the taskbar; a tray icon
+  holds the menu. It should be easy to forget it is there and nice to notice it.
+- **Click-through where it should be.** In *smart* mode the window ignores the mouse except where something is
+  under the cursor (the creature, a prop, a tile, or a non-transparent backdrop), so the desktop behind the empty
+  corners stays usable. *Always* and *never* are available for the extremes.
+- **Minimal UI.** A small points readout that appears when you interact and fades away on its own. No panels, no
+  buttons in the window; settings live in the tray / right-click menu.
+- **Gentle input.** Hover shows what you can touch; click pokes the creature or shakes a tree and calls the
+  creature over; drag moves the window; wheel zooms within a range; Ctrl + wheel resizes the window; double-click
+  cycles the camera framing; right-click opens the menu. Size, position, framing and zoom persist between runs.
+- **Keeps living.** When unfocused, idle or minimised the world keeps simulating, at a lower rate; it never pauses
+  into a frozen scene and never stutters on return.
+
+<!-- bible:begin desktop-window -->
+> Generated from `content/desktop.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `window.width` | 460 |  |
+| `window.height` | 430 |  |
+| `window.minSize` | [260, 240] |  |
+| `window.maxSize` | [1400, 1200] |  |
+| `window.corner` | bottom-right |  |
+| `window.margin` | 18 |  |
+| `window.alwaysOnTop` | true |  |
+| `window.clickThrough` | smart |  |
+| `window.showInTaskbar` | false |  |
+| `camera.framing` | diorama |  |
+| `camera.zoom` | 1 |  |
+| `camera.zoomRange` | [0.6, 6] |  |
+| `camera.revision` | 3 | Raise it when the default camera changes materially (a new scale, say): a framing or zoom the user saved under an older revision is dropped once, so everyone sees the new default |
+| `channel` | working |  |
+<!-- bible:end desktop-window -->
+
+### Quality and adaptive frame rate
+
+The window is meant to run all day. Frame rate follows what the player is doing:
+
+- **Active** (recent interaction): the tier's top frame rate.
+- **Idle** (a while since interaction): a lower rate.
+- **Background** (a long time since interaction): a much lower rate.
+- **Hidden** (tray-hidden, minimised, locked screen): no rendering at all; the simulation keeps ticking at a low
+  rate so the world is where you left it.
+
+Quality tiers trade pixel ratio, shadows, ambient occlusion, antialiasing and the amount of grass and particles.
+In **auto** mode the window measures its own frame time, steps down a tier when it is struggling and back up when
+it has headroom. The player can pin a tier from the menu.
+
+<!-- bible:begin quality-tiers -->
+> Generated from `content/desktop.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+| Tier | Label | Pixel ratio | Shadows | AO | Antialias | FPS active / idle / background | Particles / grass scale |
+|---|---|---|---|---|---|---|---|
+| `eco` | Eco | 1 | no | no | yes | 30 / 15 / 8 | 0.5 / 0.6 |
+| `low` | Low | 1 | yes 1024px | no | yes | 30 / 20 / 10 | 0.75 / 0.8 |
+| `medium` | Medium | 1.5 | yes 2048px | no | yes | 60 / 30 / 15 | 1 / 1 |
+| `high` | High | 2 | yes 2048px | yes | yes | 60 / 40 / 20 | 1 / 1.15 |
+<!-- bible:end quality-tiers -->
+
+<!-- bible:begin adaptive-hud -->
+> Generated from `content/desktop.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `adaptive.enabled` | true |  |
+| `adaptive.sampleSeconds` | 4 |  |
+| `adaptive.downshiftFrameMs` | 14 |  |
+| `adaptive.upshiftFrameMs` | 5 |  |
+| `adaptive.hiddenSimHz` | 2 |  |
+| `adaptive.idleAfterSeconds` | 20 |  |
+| `hud.showPoints` | true |  |
+| `hud.fadeAfterSeconds` | 6 |  |
+<!-- bible:end adaptive-hud -->
+
+### Live content
+
+The desktop window reads `content/` (or `approved/`, per the `channel` setting) directly from the repository and
+**hot-reloads on change**, so a Studio save appears in the running window without a restart. A bad edit never
+crashes it: invalid content is reported and the previous world keeps running.
+
+## The Studio
+
+The Studio is a production tool, not a dashboard. Editing workspaces keep the real runtime viewport beside their tools.
+
+**Workspaces:** Bible & References · Scene & Tiles · Collection Library · Objects · Creature · Animation · Behavior · Light &
+Environment · Weather & Surfaces · Palette & Materials · Performance · Desktop & Economy · Techniques · Review & Approval · All Data.
+
+**Collection Library** is a read-only Studio workspace, separate from the player's collection. Browse or group
+the project inventory, inspect available 3D artwork, and compare assets at normalized or actual scale. Coverage
+distinguishes content targets from authored artwork. Use **Copy Asset Brief** for production handoff or export
+the filtered inventory and missing-content list; neither action changes game content.
+
+In **Weather & Surfaces**, choose an independent season and weather preview, accelerate the surface clock,
+or inspect a surface map. Choose a deposit or walk action and click ground in the viewport. Preview edits
+only affect the running session. **Edit starting deposits** writes tile-local placements for new surface
+saves; **Save** also persists tuned weather, surface and sound parameters. **Present** hides editor chrome
+and guides; Escape returns to editing.
+
+**Principles**
+
+- **Edit the real thing.** A change in the Studio changes the content in memory *and* the running world at once;
+  *Save* writes the content files, which is what the desktop window and `npm run check` see.
+- **One inspector for everything.** Forms are generated from the zod schemas (ADR 0011), so a new field is editable
+  the day it exists, with its range and description, and invalid values are refused before they apply.
+- **Never lose work.** Every edit is undoable and redoable; dirty sections are marked; if a file changes on disk
+  while you have unsaved edits the Studio shows a conflict and lets you choose.
+- **Select the content, not the object.** Selection refers to tiles, slots and creatures by id, so it survives
+  rebuilds and undo.
+- **Compare, always.** The side-by-side and overlay compare put references, golden references and candidate
+  screenshots next to the live viewport.
+- **Humans decide.** Approve and Reject buttons exist only in the Review workspace and ask for a note; the
+  server refuses any attempt to write `approved` status through the normal save path (rule 2).
+
+**Keyboard**
+
+| Key | Action |
+|---|---|
+| Ctrl + S | Save changed sections |
+| Ctrl + Z / Ctrl + Shift + Z / Ctrl + Y | Undo / redo |
+| Arrow keys | Move the selected tile one cell, or nudge the selected slot object |
+| R / Shift + R | Rotate the selected tile clockwise / counter-clockwise |
+| Page Up / Page Down | Raise / lower the selected tile one level |
+| W / E | Gizmo: move / rotate |
+| F | Frame the selection |
+| Delete | Remove the selected slot object or tile |
+| Space | Pause / resume the simulation |
+| Esc | Cancel the path test, or deselect |
+
+## Reviewing as a human
+
+1. Open **Review & Approval**. Candidates are listed with their screenshots and notes.
+2. Click a screenshot to compare it with the live viewport and the references.
+3. *Load into Studio* to inspect a candidate's content, or *Approve* / *Reject* with a note.
+4. After approval the sections are snapshotted into `approved/`, the decision is logged and the screenshots become
+   Golden References; the Bible regenerates to show the new status.

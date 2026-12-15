@@ -1,0 +1,80 @@
+{
+  "boardId": "CUR-007",
+  "recipeId": "CUR-007-q4",
+  "slug": "sporelet",
+  "name": "Sporelet",
+  "family": "curlet",
+  "rarity": "rare",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "155bc67",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#EAD8C3",
+    "#C99185",
+    "#FFF1DC",
+    "#A989AF"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_ORM.png",
+  "eyeTexture": null,
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_BaseColor.png",
+      "sha256": "c9ea0f4a36b3bbe4605a86218b69dee38a7a0d5664aad953e1c4dce3bbd15fd5",
+      "bytes": 90999
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_Cap.png",
+      "sha256": "58b7fc1ff26f3e21b00b2223c3d4eabb923ece3c7d13b3b4ae8310bbbd5093bd",
+      "bytes": 76817
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_ORM.png",
+      "sha256": "42a48456b78c48c04d0461e8332c72c8b5f3720153bbd3dce960c5412d90ff6d",
+      "bytes": 2658203
+    }
+  ],
+  "parts": {
+    "crown": "mushroom_cap",
+    "sides": null,
+    "tail": "mini_mushroom",
+    "expression": "sleepy_u"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-007_eye_l",
+    "CUR-007_eye_r",
+    "CUR-007-Q4_cap_stem",
+    "CUR-007-Q4_cap_dome",
+    "CUR-007-Q4_cap_dome_gills",
+    "CUR-007-Q4_tail_stem",
+    "CUR-007-Q4_tail_cap",
+    "CUR-007-Q4_tail_cap_gills"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.glb",
+  "sourceBlendSha256": "8ad7f6d7d256566b2183d8114562d5b37d75c88eec6acf450f3f90d6ccb96904",
+  "sourceGlbSha256": "294c12e768c17a75d8192cdc03af56081238de8e349eeb11ba212c68e66e51e1",
+  "metrics": {
+    "totalTris": 13724,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 73.57,
+      "height_z": 75.35,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

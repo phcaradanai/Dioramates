@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-003",
+  "recipeId": "PUD-003-q4",
+  "slug": "lilypad",
+  "name": "Lilypad",
+  "family": "puddlim",
+  "rarity": "common",
+  "revision": "q4",
+  "approvedRevision": "q4-r01",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "4204ea3",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#BCD8AE",
+    "#87B59A",
+    "#E5F0D6",
+    "#E8B6BA"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_ORM.png",
+  "parts": {
+    "tail": "lilypad",
+    "head": "sprout",
+    "sides": null,
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.glb",
+  "metrics": {
+    "total_tris": 8964,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

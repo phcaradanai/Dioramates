@@ -1,0 +1,118 @@
+{
+ "id": "tree_v3",
+ "kind": "tree",
+ "preset": "tree",
+ "source": {
+  "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+  "sha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+  "bytes": 76961984,
+  "triangles": 1482650,
+  "note": "original, never modified"
+ },
+ "bake": {
+  "source": "tree_v3.glb",
+  "blender": "5.3.0",
+  "engine": "BLENDER_EEVEE",
+  "frames": 16,
+  "elevationDeg": 33,
+  "frameSize": 512,
+  "height": 3.4,
+  "orthoMeters": 5.13,
+  "depthRange": 2.35,
+  "metersPerSourceUnit": 4.004158861454257,
+  "sourceBounds": [
+   [
+    -0.5041030049324036,
+    -0.45445117354393005,
+    -6.105951655399622e-8
+   ],
+   [
+    0.42338699102401733,
+    0.4645450711250305,
+    0.8491171598434448
+   ]
+  ],
+  "pivotV": 0.22207797943329027,
+  "azimuthConvention": "azimuth 0 = camera on +Z (three.js), frame i = i/frames turns about +Y",
+  "cols": 4,
+  "rows": 4,
+  "files": {
+   "color": "color.png",
+   "nd": "nd.png"
+  },
+  "padding": 16,
+  "premultipliedColor": true,
+  "quality": "lossless",
+  "supersample": 2,
+  "normalMap": true,
+  "material": {
+   "alphaMode": "OPAQUE",
+   "doubleSided": true,
+   "occlusion": 1,
+   "roughness": 0.9587850324438943,
+   "metallic": 0.05538879933859056,
+   "roughnessSd": 0.015092560163609665,
+   "metallicSd": 0.014501090393925822,
+   "specularColorFactor": [
+    2,
+    2,
+    2
+   ],
+   "specularFactor": 1,
+   "baseColorFactor": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "note": "visibility-weighted means of the source metallic-roughness texels; the near-constant PBR is carried here, not in an atlas"
+  },
+  "renderSeconds": 75.028,
+  "tool": "tools/trees/bake.mjs",
+  "coverage": 0.3016669750213623
+ },
+ "metric": {
+  "height": 3.4,
+  "orthoMeters": 5.13,
+  "pivotV": 0.22207797943329027,
+  "pivot": "ground-centre",
+  "metersPerPixel": 0.01001953125
+ },
+ "look": {
+  "alphaCut": 0.5,
+  "normalStrength": 1,
+  "depthStrength": 1,
+  "barkRef": [
+   0.62,
+   0.42,
+   0.25
+  ],
+  "foliageThreshold": [
+   0.12,
+   0.3
+  ]
+ },
+ "motion": {
+  "trunkBend": 0.35,
+  "branchSway": 0.6,
+  "flutter": 0.5,
+  "rootHold": 0.12,
+  "crownStart": 0.38
+ },
+ "anchors": [
+  { "id": "petal-fall_0", "kind": "petal-fall", "position": [-0.081, 2.5887, -0.1863], "bone": "branch_0", "radius": 0.45, "wind": [0.7244, 0.1722, 0.3656, 0.9943] },
+  { "id": "petal-fall_1", "kind": "petal-fall", "position": [0.4413, 2.2765, -0.6967], "bone": "branch_8", "radius": 0.45, "wind": [0.5235, 0.6188, 0.5544, 0.1825] },
+  { "id": "petal-fall_2", "kind": "petal-fall", "position": [1.0078, 2.2132, -0.0029], "bone": "branch_6", "radius": 0.45, "wind": [0.4579, 0.5616, 0.6544, 0.2455] },
+  { "id": "petal-fall_3", "kind": "petal-fall", "position": [0.5136, 2.1452, 0.5801], "bone": "branch_5", "radius": 0.45, "wind": [0.4582, 0.2402, 0.4019, 0.2104] },
+  { "id": "rain-drip_0", "kind": "rain-drip", "position": [0.7649, 1.7044, -1.2065], "bone": "tip_2", "radius": 0.12, "wind": [0.2276, 0.6632, 0.7494, 0.2485] },
+  { "id": "rain-drip_1", "kind": "rain-drip", "position": [-1.298, 1.9087, 0.9406], "bone": "tip_3", "radius": 0.12, "wind": [0.3986, 0.738, 0.7984, 0.7675] },
+  { "id": "rain-drip_2", "kind": "rain-drip", "position": [1.2025, 1.3806, 1.1148], "bone": "tip_1", "radius": 0.12, "wind": [0.1341, 0.5354, 0.5295, 0.3811] },
+  { "id": "snow-cap_0", "kind": "snow-accumulation", "position": [-0.081, 3.1887, -0.1863], "bone": "branch_0", "radius": 0.6, "wind": [0.9715, 0.1815, 0.3918, 0.1401] },
+  { "id": "snow-cap_1", "kind": "snow-accumulation", "position": [0.4413, 2.8765, -0.6967], "bone": "branch_8", "radius": 0.6, "wind": [0.8819, 0.7116, 0.7769, 0.3536] },
+  { "id": "snow-cap_2", "kind": "snow-accumulation", "position": [1.0078, 2.8132, -0.0029], "bone": "branch_6", "radius": 0.6, "wind": [0.7982, 0.6786, 0.7501, 0.4172] }
+ ],
+ "bytes": {
+  "color": 1709486,
+  "nd": 2787552
+ }
+}

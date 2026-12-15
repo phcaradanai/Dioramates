@@ -1,0 +1,522 @@
+{
+  "$schema": "../../schemas/animation.schema.json",
+  "meta": {
+    "id": "curlet.anim",
+    "title": "Curlet — pose channels, clips and procedural layers",
+    "version": 1,
+    "status": "candidate",
+    "bible": "06-motion-animation-vfx.md",
+    "notes": "Sparse keyframe clips over named pose channels + procedural layers (breath, blink, saccades, springs). Keys are [t, value, ease?]; ease applies to the segment ending at that key. Angles in degrees, lift in units, spin in turns."
+  },
+  "channels": {
+    "lift": { "label": "Hop lift (u)", "rest": 0, "min": -0.1, "max": 0.6 },
+    "squash": { "label": "Squash (+) / stretch (−)", "rest": 0, "min": -0.35, "max": 0.4 },
+    "lean": { "label": "Lean forward (deg)", "rest": 0, "min": -30, "max": 35 },
+    "roll": { "label": "Roll / head tilt (deg)", "rest": 0, "min": -30, "max": 30 },
+    "twist": { "label": "Body twist (deg)", "rest": 0, "min": -60, "max": 60 },
+    "spin": { "label": "Whole-body spin (turns)", "rest": 0, "min": -4, "max": 4 },
+    "curl": { "label": "Curl amount (0 straight – 1 tight)", "rest": 0.7, "min": 0, "max": 1 },
+    "curlBend": { "label": "Curl bend fwd/back (deg)", "rest": 0, "min": -40, "max": 40 },
+    "curlSway": { "label": "Curl sway side (deg)", "rest": 0, "min": -40, "max": 40 },
+    "leaf": { "label": "Stem leaf lift (deg)", "rest": 22, "min": -40, "max": 70 },
+    "eyeOpen": { "label": "Eye openness", "rest": 1, "min": 0, "max": 1.3 },
+    "eyeHappy": { "label": "Happy eyes (^ ^)", "rest": 0, "min": 0, "max": 1 },
+    "eyeSleep": { "label": "Sleepy closed eyes", "rest": 0, "min": 0, "max": 1 },
+    "peek": { "label": "One-eye peek (right eye)", "rest": 0, "min": 0, "max": 1 },
+    "lookX": { "label": "Gaze left/right", "rest": 0, "min": -1, "max": 1 },
+    "lookY": { "label": "Gaze down/up", "rest": 0, "min": -1, "max": 1 },
+    "mouthOpen": { "label": "Mouth open", "rest": 0, "min": 0, "max": 1 },
+    "mouthSmile": { "label": "Smile (− frown)", "rest": 0.4, "min": -1, "max": 1 },
+    "cheekGlow": { "label": "Blush", "rest": 0.35, "min": 0, "max": 1 },
+    "footL": { "label": "Left foot step", "rest": 0, "min": 0, "max": 1 },
+    "footR": { "label": "Right foot step", "rest": 0, "min": 0, "max": 1 },
+    "tailWag": { "label": "Tail wag", "rest": 0, "min": -1, "max": 1 },
+    "budGlow": { "label": "Bud glow boost", "rest": 0, "min": 0, "max": 2 }
+  },
+  "procedural": {
+    "breath": {
+      "rate": 0.27,
+      "amount": 0.018,
+      "variation": 0.5,
+      "skew": 0.3,
+      "sigh": { "every": [16, 30], "scale": 2.4 }
+    },
+    "blink": { "min": 2.2, "max": 6.5, "duration": 0.17, "doubleChance": 0.18 },
+    "saccade": { "min": 0.7, "max": 2.6, "amount": 0.16 },
+    "curlSpring": { "stiffness": 55, "damping": 6.5, "response": 1 },
+    "tailSpring": { "stiffness": 85, "damping": 8, "response": 0.7 },
+    "lookAt": { "speed": 3.2, "maxYawDeg": 38 },
+    "fade": 0.22,
+    "leafSpring": { "stiffness": 70, "damping": 6, "response": 1 },
+    "gait": { "enabled": true, "swing": [[0, 0.5], [0.5, 1]], "maxReach": 0.24, "startPhase": 0.25 },
+    "inertia": {
+      "lean": { "stiffness": 62, "damping": 8.5, "response": 1.1 },
+      "squash": { "stiffness": 95, "damping": 9.5, "brake": 0.004, "landing": 0.25, "landingMin": 1 },
+      "anticipation": { "time": 0.16, "squash": 0.1, "lean": 6, "stiffness": 260, "damping": 22 }
+    },
+    "posture": { "slump": 0.05, "droop": 14 },
+    "flight": { "curlPerVy": 7, "leafPerVy": 12 },
+    "bank": { "damp": 6, "response": 2.2, "limit": 2 }
+  },
+  "clips": {
+    "idle": {
+      "description": "Base idle: tiny weight shifts (breath and blinks are procedural).",
+      "duration": 4.6,
+      "loop": true,
+      "tracks": {
+        "roll": [[0, 0], [2.3, 1.6, "smooth"], [4.6, 0, "smooth"]],
+        "squash": [[0, 0], [2.3, 0.014, "smooth"], [4.6, 0, "smooth"]],
+        "curlSway": [[0, 0], [1.4, 3.5, "smooth"], [3.1, -2.5, "smooth"], [4.6, 0, "smooth"]],
+        "leaf": [[0, 22], [1.6, 27, "smooth"], [3.2, 18, "smooth"], [4.6, 22, "smooth"]]
+      }
+    },
+    "walk": {
+      "description": "Waddle-hop gait. One cycle = left + right step. Playback rate follows ground speed so feet never slide.",
+      "duration": 0.62,
+      "loop": true,
+      "tracks": {
+        "lift": [[0, 0], [0.155, 0.05, "out"], [0.31, 0, "in"], [0.465, 0.05, "out"], [0.62, 0, "in"]],
+        "squash": [
+          [0, 0.08],
+          [0.06, 0, "out"],
+          [0.155, -0.045, "out"],
+          [0.28, 0, "in"],
+          [0.31, 0.08, "in"],
+          [0.37, 0, "out"],
+          [0.465, -0.045, "out"],
+          [0.59, 0, "in"],
+          [0.62, 0.08, "in"]
+        ],
+        "roll": [[0, -5], [0.31, 5, "smooth"], [0.62, -5, "smooth"]],
+        "lean": [[0, 7], [0.62, 7]],
+        "footL": [[0, 0], [0.155, 1, "out"], [0.31, 0, "in"], [0.62, 0]],
+        "footR": [[0, 0], [0.31, 0], [0.465, 1, "out"], [0.62, 0, "in"]],
+        "curlBend": [[0, -5], [0.155, 4, "out"], [0.31, -5, "smooth"], [0.465, 4, "out"], [0.62, -5, "smooth"]],
+        "tailWag": [[0, -0.6], [0.31, 0.6, "smooth"], [0.62, -0.6, "smooth"]],
+        "leaf": [[0, 22], [0.155, 12, "out"], [0.31, 24, "in"], [0.465, 12, "out"], [0.62, 22, "in"]]
+      }
+    },
+    "hop": {
+      "description": "Bigger hop used for level steps and joyful jumps.",
+      "duration": 0.72,
+      "loop": false,
+      "tracks": {
+        "squash": [
+          [0, 0],
+          [0.13, 0.24, "out"],
+          [0.22, -0.24, "out"],
+          [0.42, -0.05],
+          [0.56, 0.2, "in"],
+          [0.72, 0, "out"]
+        ],
+        "lift": [[0, 0], [0.16, 0], [0.37, 0.3, "out"], [0.56, 0, "in"], [0.72, 0]],
+        "footL": [[0.16, 0], [0.3, 0.8], [0.5, 0.3], [0.6, 0]],
+        "footR": [[0.16, 0], [0.32, 0.8], [0.5, 0.3], [0.6, 0]],
+        "curlBend": [[0, 0], [0.2, -14], [0.4, 18, "out"], [0.6, -10], [0.72, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.2, 1.12], [0.54, 1.12], [0.6, 0.55], [0.72, 1]],
+        "leaf": [[0, 22], [0.13, 8, "out"], [0.22, 52, "out"], [0.42, 38, "smooth"], [0.56, 6, "in"], [0.72, 22, "out"]]
+      }
+    },
+    "look_around": {
+      "description": "Turns to look left, then right.",
+      "duration": 3.2,
+      "loop": false,
+      "tracks": {
+        "twist": [[0, 0], [0.5, 24, "smooth"], [1.4, 24], [2, -24, "smooth"], [2.8, -24], [3.2, 0, "smooth"]],
+        "lookX": [[0, 0], [0.4, 0.8, "smooth"], [1.4, 0.8], [1.9, -0.8, "smooth"], [2.8, -0.8], [3.2, 0, "smooth"]],
+        "roll": [[0, 0], [0.6, 4, "smooth"], [1.5, 4], [2.1, -4, "smooth"], [2.8, -4], [3.2, 0, "smooth"]],
+        "leaf": [[0, 22], [0.8, 30, "smooth"], [1.6, 26, "smooth"], [2.4, 32, "smooth"], [3.2, 22, "smooth"]]
+      }
+    },
+    "sniff": {
+      "description": "Leans in and sniffs three times.",
+      "duration": 2.1,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.4, 18, "smooth"], [1.6, 18], [2.1, 0, "smooth"]],
+        "squash": [[0.5, 0], [0.6, 0.06], [0.7, 0], [0.82, 0.06], [0.92, 0], [1.04, 0.06], [1.14, 0]],
+        "lookY": [[0, 0], [0.4, -0.6, "smooth"], [1.6, -0.6], [2.1, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.6, 0.72, "smooth"], [1.3, 0.72], [1.6, 1, "smooth"]],
+        "curlBend": [[0, 0], [0.5, 10, "smooth"], [1.6, 10], [2.1, 0, "smooth"]],
+        "leaf": [[0, 22], [0.5, 22], [0.6, 30], [0.7, 20], [0.82, 30], [0.92, 20], [1.04, 30], [1.14, 22]]
+      },
+      "events": [{ "t": 0.6, "name": "sniff" }]
+    },
+    "sneeze": {
+      "description": "Flower-pollen sneeze: wind-up, snap, a puff of petals.",
+      "duration": 2.3,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.8, -14, "in"], [1, 22, "out"], [1.4, 8], [2.3, 0, "smooth"]],
+        "squash": [[0, 0], [0.8, -0.15, "in"], [1, 0.22, "out"], [1.3, 0], [2.3, 0]],
+        "eyeOpen": [[0, 1], [0.5, 0.6], [0.8, 0.08], [1.2, 0.08], [1.5, 1, "out"]],
+        "mouthOpen": [[0, 0], [0.7, 0.5, "in"], [0.95, 0.9], [1.05, 0.2], [1.4, 0]],
+        "curl": [[0, 0.7], [0.8, 0.86], [1, 0.3, "out"], [1.7, 0.7, "elastic"]],
+        "cheekGlow": [[0, 0.35], [0.8, 0.8], [1.6, 0.35]]
+      },
+      "events": [{ "t": 1, "name": "sneeze" }, { "t": 1.7, "name": "emote:sparkle" }]
+    },
+    "happy_bounce": {
+      "description": "Two delighted bounces.",
+      "duration": 1.6,
+      "loop": false,
+      "tracks": {
+        "lift": [[0, 0], [0.25, 0.15, "out"], [0.45, 0, "in"], [0.75, 0.2, "out"], [1, 0, "in"], [1.6, 0]],
+        "squash": [
+          [0, 0],
+          [0.1, 0.18, "out"],
+          [0.2, -0.15, "out"],
+          [0.45, 0.15, "in"],
+          [0.55, -0.15, "out"],
+          [1, 0.18, "in"],
+          [1.15, 0, "out"],
+          [1.6, 0]
+        ],
+        "eyeHappy": [[0, 0], [0.15, 1, "out"], [1.3, 1], [1.6, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.2, 0.5], [1.2, 0.5], [1.6, 0]],
+        "mouthSmile": [[0, 0.4], [0.2, 1], [1.3, 1], [1.6, 0.4]],
+        "cheekGlow": [[0, 0.35], [0.2, 0.9], [1.3, 0.9], [1.6, 0.35]],
+        "curl": [[0, 0.7], [0.3, 0.45, "out"], [0.8, 0.5], [1.6, 0.7, "elastic"]],
+        "leaf": [
+          [0, 22],
+          [0.1, 10],
+          [0.2, 50, "out"],
+          [0.45, 12],
+          [0.55, 52, "out"],
+          [1, 14],
+          [1.15, 50, "out"],
+          [1.6, 22, "smooth"]
+        ]
+      },
+      "events": [{ "t": 0.3, "name": "emote:heart" }]
+    },
+    "curl_wiggle": {
+      "description": "Unfurls and re-curls its fiddlehead (self-grooming).",
+      "duration": 1.9,
+      "loop": false,
+      "tracks": {
+        "curl": [[0, 0.7], [0.5, 0.18, "out"], [1, 0.18], [1.9, 0.7, "elastic"]],
+        "curlSway": [[0.4, 0], [0.6, 15], [0.8, -15], [1, 12], [1.2, -8], [1.5, 0, "smooth"]],
+        "eyeHappy": [[0, 0], [0.3, 0.7], [1.4, 0.7], [1.9, 0]],
+        "budGlow": [[0, 0], [0.6, 0.8], [1.2, 0.8], [1.9, 0]],
+        "lean": [[0, 0], [0.5, -6, "smooth"], [1.3, -6], [1.9, 0, "smooth"]]
+      }
+    },
+    "sit_rest": {
+      "description": "Settles down to rest.",
+      "duration": 1.3,
+      "loop": false,
+      "tracks": {
+        "squash": [[0, 0], [0.5, 0.14, "smooth"], [1.3, 0.1, "smooth"]],
+        "lift": [[0, 0], [0.5, -0.03, "smooth"], [1.3, -0.03]],
+        "eyeOpen": [[0, 1], [1.3, 0.65, "smooth"]],
+        "curl": [[0, 0.7], [1.3, 0.8, "smooth"]],
+        "curlBend": [[0, 0], [1.3, -10, "smooth"]],
+        "mouthSmile": [[0, 0.4], [1.3, 0.6, "smooth"]],
+        "leaf": [[0, 22], [0.8, 10, "smooth"], [1.3, 8]]
+      }
+    },
+    "rest": {
+      "description": "Resting loop (half-lidded, slow sway).",
+      "duration": 5,
+      "loop": true,
+      "tracks": {
+        "squash": [[0, 0.1], [2.5, 0.12, "smooth"], [5, 0.1, "smooth"]],
+        "lift": [[0, -0.03], [5, -0.03]],
+        "eyeOpen": [[0, 0.65], [2.5, 0.58, "smooth"], [5, 0.65, "smooth"]],
+        "curl": [[0, 0.8], [5, 0.8]],
+        "curlBend": [[0, -10], [2.5, -7, "smooth"], [5, -10, "smooth"]],
+        "mouthSmile": [[0, 0.6], [5, 0.6]],
+        "roll": [[0, 0], [2.5, 2.5, "smooth"], [5, 0, "smooth"]],
+        "leaf": [[0, 4], [2.5, 8, "smooth"], [5, 4, "smooth"]]
+      }
+    },
+    "sleep": {
+      "description": "Sleeping loop: closed eyes, drooping curl, soft bud glow.",
+      "duration": 6,
+      "loop": true,
+      "tracks": {
+        "squash": [[0, 0.16], [3, 0.2, "smooth"], [6, 0.16, "smooth"]],
+        "lift": [[0, -0.04], [6, -0.04]],
+        "eyeSleep": [[0, 1], [6, 1]],
+        "curl": [[0, 0.95], [6, 0.95]],
+        "curlBend": [[0, -24], [3, -20, "smooth"], [6, -24, "smooth"]],
+        "roll": [[0, 6], [6, 6]],
+        "mouthOpen": [[0, 0.08], [3, 0.16, "smooth"], [6, 0.08, "smooth"]],
+        "mouthSmile": [[0, 0.2], [6, 0.2]],
+        "budGlow": [[0, 0.2], [3, 0.5, "smooth"], [6, 0.2, "smooth"]],
+        "leaf": [[0, -18], [3, -14, "smooth"], [6, -18, "smooth"]]
+      },
+      "events": [{ "t": 3, "name": "emote:zzz" }]
+    },
+    "wake": {
+      "description": "Big stretch and yawn after sleeping.",
+      "duration": 2.6,
+      "loop": false,
+      "tracks": {
+        "squash": [[0, 0.18], [0.6, -0.22, "smooth"], [1.4, -0.22], [1.8, 0.05, "out"], [2.6, 0, "smooth"]],
+        "lift": [[0, -0.04], [0.6, 0.02, "smooth"], [1.8, 0], [2.6, 0]],
+        "eyeSleep": [[0, 1], [1.6, 1], [2, 0, "out"]],
+        "eyeOpen": [[0, 1], [1.6, 0.5], [2.1, 1, "smooth"]],
+        "mouthOpen": [[0, 0.1], [0.6, 0.9, "smooth"], [1.4, 0.9], [1.7, 0, "smooth"]],
+        "curl": [[0, 0.95], [0.6, 0.15, "out"], [1.4, 0.15], [2.3, 0.7, "elastic"]],
+        "curlBend": [[0, -24], [0.6, 10, "smooth"], [2.3, 0, "smooth"]],
+        "roll": [[0, 6], [0.8, -4, "smooth"], [1.8, 0, "smooth"]],
+        "leaf": [[0, -18], [0.6, -24], [1.4, -24], [1.8, 40, "out"], [2.6, 22, "smooth"]]
+      },
+      "events": [{ "t": 2.2, "name": "emote:sparkle" }]
+    },
+    "yawn": {
+      "description": "A sleepy yawn.",
+      "duration": 2,
+      "loop": false,
+      "tracks": {
+        "mouthOpen": [[0, 0], [0.6, 0.95, "smooth"], [1.2, 0.95], [1.5, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.5, 0.15, "smooth"], [1.3, 0.15], [1.7, 0.85, "smooth"]],
+        "squash": [[0, 0], [0.6, -0.12, "smooth"], [1.3, -0.12], [1.6, 0.04], [2, 0, "smooth"]],
+        "lean": [[0, 0], [0.6, -8, "smooth"], [1.3, -8], [2, 0, "smooth"]],
+        "leaf": [[0, 22], [0.6, 40, "smooth"], [1.5, 40], [2, 22, "smooth"]]
+      }
+    },
+    "observe": {
+      "description": "Curious head-tilt, leans in and boops the object with its curl.",
+      "duration": 3.2,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.6, 12, "smooth"], [2.6, 12], [3.2, 0, "smooth"]],
+        "roll": [[0, 0], [0.7, 14, "smooth"], [1.3, 14], [1.7, -10, "smooth"], [2.4, -10], [3.2, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.5, 1.15, "smooth"], [2.6, 1.15], [3.2, 1, "smooth"]],
+        "curlBend": [[0, 0], [0.6, -12, "smooth"], [1.9, -14], [2.1, 30, "out"], [2.4, 22], [3.2, 0, "smooth"]],
+        "lookY": [[0, 0], [0.6, 0.2, "smooth"], [2.6, 0.2], [3.2, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.7, 0.25], [1, 0.25], [1.2, 0]],
+        "leaf": [[0, 22], [0.4, 56, "out"], [2.6, 56, "smooth"], [3.2, 22, "smooth"]]
+      },
+      "events": [{ "t": 0.8, "name": "emote:question" }, { "t": 2.15, "name": "touch" }]
+    },
+    "splash": {
+      "description": "Paddles at the pond's edge.",
+      "duration": 1.6,
+      "loop": false,
+      "tracks": {
+        "lean": [
+          [0, 0],
+          [0.3, 15, "out"],
+          [0.6, -4, "smooth"],
+          [0.9, 15, "out"],
+          [1.2, -4, "smooth"],
+          [1.6, 0, "smooth"]
+        ],
+        "footR": [[0, 0], [0.25, 1, "out"], [0.45, 0, "in"], [0.85, 1, "out"], [1.05, 0, "in"]],
+        "squash": [[0, 0], [0.3, -0.06], [0.45, 0.08], [0.6, 0], [0.9, -0.06], [1.05, 0.08], [1.2, 0]],
+        "eyeHappy": [[0, 0], [0.3, 1, "out"], [1.3, 1], [1.6, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.3, 0.45], [1.3, 0.45], [1.6, 0]],
+        "mouthSmile": [[0, 0.4], [0.3, 1], [1.3, 1], [1.6, 0.4]],
+        "leaf": [[0, 22], [0.3, 10], [0.45, 40], [0.6, 22], [0.9, 10], [1.05, 40], [1.2, 22], [1.6, 22]]
+      },
+      "events": [{ "t": 0.3, "name": "splash" }, { "t": 0.9, "name": "splash" }]
+    },
+    "tail_chase": {
+      "description": "Spots its own tail and chases it in two circles.",
+      "duration": 2.8,
+      "loop": false,
+      "tracks": {
+        "spin": [[0, 0], [0.3, -0.05, "smooth"], [2.5, 2, "inOut"], [2.8, 2]],
+        "lift": [
+          [0.3, 0],
+          [0.5, 0.06, "out"],
+          [0.7, 0, "in"],
+          [0.9, 0.06, "out"],
+          [1.1, 0, "in"],
+          [1.3, 0.06, "out"],
+          [1.5, 0, "in"],
+          [1.7, 0.06, "out"],
+          [1.9, 0, "in"],
+          [2.1, 0.06, "out"],
+          [2.3, 0, "in"]
+        ],
+        "lean": [[0, 0], [0.4, 10], [2.3, 10], [2.8, 0, "smooth"]],
+        "lookX": [[0, 0], [0.3, -0.9, "out"], [2.5, -0.9], [2.8, 0]],
+        "eyeOpen": [[0, 1], [0.3, 1.2], [2.5, 1.2], [2.8, 1]],
+        "mouthOpen": [[0, 0], [0.4, 0.4], [2.4, 0.4], [2.8, 0]],
+        "tailWag": [[0, 0], [0.4, 1], [0.7, -1], [1, 1], [1.3, -1], [1.6, 1], [1.9, -1], [2.2, 1], [2.5, 0]]
+      }
+    },
+    "dizzy": {
+      "description": "Wobbly and dizzy after spinning.",
+      "duration": 2.4,
+      "loop": false,
+      "tracks": {
+        "roll": [
+          [0, 0],
+          [0.3, 12, "smooth"],
+          [0.7, -12, "smooth"],
+          [1.1, 10, "smooth"],
+          [1.5, -8, "smooth"],
+          [1.9, 4, "smooth"],
+          [2.4, 0, "smooth"]
+        ],
+        "eyeOpen": [[0, 1], [0.2, 0.5], [2, 0.5], [2.4, 1, "smooth"]],
+        "lookX": [
+          [0, 0],
+          [0.3, 0.5, "smooth"],
+          [0.7, -0.5, "smooth"],
+          [1.1, 0.5, "smooth"],
+          [1.5, -0.4, "smooth"],
+          [2, 0, "smooth"]
+        ],
+        "mouthSmile": [[0, 0.4], [0.3, -0.2], [2, -0.2], [2.4, 0.4]],
+        "mouthOpen": [[0, 0], [0.3, 0.3], [1.9, 0.3], [2.4, 0]]
+      },
+      "events": [{ "t": 0.25, "name": "emote:dizzy" }]
+    },
+    "startle": {
+      "description": "Poked while awake: a little jump of surprise.",
+      "duration": 1.2,
+      "loop": false,
+      "tracks": {
+        "lift": [[0, 0], [0.12, 0.2, "out"], [0.35, 0, "in"], [1.2, 0]],
+        "squash": [[0, 0], [0.06, -0.25, "out"], [0.35, 0.2, "in"], [0.5, 0, "out"], [1.2, 0]],
+        "eyeOpen": [[0, 1], [0.06, 1.25, "out"], [0.8, 1.25], [1.2, 1, "smooth"]],
+        "mouthOpen": [[0, 0], [0.06, 0.6, "out"], [0.6, 0.6], [0.9, 0, "smooth"]],
+        "curl": [[0, 0.7], [0.08, 0.12, "out"], [1, 0.7, "elastic"]],
+        "leaf": [[0, 22], [0.06, 6], [0.35, 64, "out"], [0.8, 40, "smooth"], [1.2, 22, "smooth"]]
+      },
+      "events": [{ "t": 0.05, "name": "emote:exclaim" }]
+    },
+    "giggle": {
+      "description": "Ticklish giggle.",
+      "duration": 1.6,
+      "loop": false,
+      "tracks": {
+        "roll": [
+          [0, 0],
+          [0.1, 6],
+          [0.2, -6],
+          [0.3, 6],
+          [0.4, -6],
+          [0.5, 6],
+          [0.6, -6],
+          [0.7, 5],
+          [0.8, -4],
+          [0.9, 3],
+          [1, 0]
+        ],
+        "squash": [[0, 0], [0.1, 0.06], [0.2, 0], [0.3, 0.06], [0.4, 0], [0.5, 0.06], [0.6, 0], [1.6, 0]],
+        "eyeHappy": [[0, 0], [0.1, 1, "out"], [1.3, 1], [1.6, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.1, 0.55], [1.2, 0.55], [1.6, 0]],
+        "mouthSmile": [[0, 0.4], [0.1, 1], [1.3, 1], [1.6, 0.4]],
+        "cheekGlow": [[0, 0.35], [0.1, 1], [1.3, 1], [1.6, 0.35]],
+        "leaf": [[0, 22], [0.1, 34], [0.2, 16], [0.3, 34], [0.4, 16], [0.5, 34], [0.6, 22], [1.6, 22]]
+      },
+      "events": [{ "t": 0.4, "name": "emote:heart" }]
+    },
+    "peek": {
+      "description": "Poked while asleep: one eye peeks open, then dozes off again.",
+      "duration": 2.6,
+      "loop": false,
+      "tracks": {
+        "eyeSleep": [[0, 1], [2.6, 1]],
+        "peek": [[0, 0], [0.4, 1, "out"], [1.8, 1], [2.2, 0, "smooth"]],
+        "lookX": [[0, 0], [0.4, 0], [0.8, 0.6, "smooth"], [1.8, 0.6], [2.2, 0, "smooth"]],
+        "squash": [[0, 0.16], [2.6, 0.16]],
+        "lift": [[0, -0.04], [2.6, -0.04]],
+        "curl": [[0, 0.95], [0.5, 0.82, "smooth"], [2.2, 0.95, "smooth"]],
+        "curlBend": [[0, -24], [0.5, -14, "smooth"], [2.2, -24, "smooth"]],
+        "roll": [[0, 6], [2.6, 6]],
+        "mouthSmile": [[0, 0.2], [2.6, 0.2]]
+      },
+      "events": [{ "t": 2.4, "name": "emote:zzz" }]
+    },
+    "stargaze": {
+      "description": "Night: gazes up at the sky while its bud glows in slow pulses.",
+      "duration": 6,
+      "loop": false,
+      "tracks": {
+        "lookY": [[0, 0], [0.8, 0.9, "smooth"], [5, 0.9], [6, 0, "smooth"]],
+        "lean": [[0, 0], [0.8, -14, "smooth"], [5, -14], [6, 0, "smooth"]],
+        "budGlow": [[0, 0], [1, 1.2, "smooth"], [3, 0.6, "smooth"], [4.5, 1.4, "smooth"], [6, 0, "smooth"]],
+        "curl": [[0, 0.7], [1, 0.45, "smooth"], [5, 0.45], [6, 0.7, "smooth"]],
+        "eyeHappy": [[1.5, 0], [2, 0.6, "smooth"], [4.5, 0.6], [5, 0, "smooth"]],
+        "leaf": [[0, 22], [1, 50, "smooth"], [5, 50], [6, 22, "smooth"]]
+      },
+      "events": [{ "t": 2.5, "name": "emote:star" }]
+    },
+    "hiccup": {
+      "description": "A surprised little hiccup.",
+      "duration": 1.4,
+      "loop": false,
+      "tracks": {
+        "lift": [[0, 0], [0.08, 0.09, "out"], [0.22, 0, "in"], [1.4, 0]],
+        "squash": [[0, 0], [0.04, -0.16, "out"], [0.2, 0.06, "in"], [0.32, 0, "out"]],
+        "eyeOpen": [[0, 1], [0.04, 1.3, "out"], [0.5, 1, "smooth"]],
+        "mouthOpen": [[0, 0], [0.06, 0.45, "out"], [0.3, 0, "smooth"]],
+        "curl": [[0, 0.7], [0.06, 0.5, "out"], [0.9, 0.7, "elastic"]]
+      },
+      "events": [{ "t": 0.06, "name": "emote:bubble" }]
+    },
+    "greet": {
+      "description": "Waves its curl at the player.",
+      "duration": 1.7,
+      "loop": false,
+      "tracks": {
+        "curlSway": [
+          [0, 0],
+          [0.3, 22, "smooth"],
+          [0.6, -22, "smooth"],
+          [0.9, 22, "smooth"],
+          [1.2, -10, "smooth"],
+          [1.7, 0, "smooth"]
+        ],
+        "eyeHappy": [[0, 0], [0.2, 0.85, "out"], [1.4, 0.85], [1.7, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.2, 0.35], [1.3, 0.35], [1.7, 0]],
+        "lift": [[0, 0], [0.12, 0.06, "out"], [0.28, 0, "in"]],
+        "cheekGlow": [[0, 0.35], [0.2, 0.75], [1.4, 0.75], [1.7, 0.35]],
+        "leaf": [[0, 22], [0.12, 52, "out"], [0.9, 52], [1.7, 22, "smooth"]]
+      },
+      "events": [{ "t": 0.2, "name": "emote:note" }]
+    },
+    "drink": {
+      "description": "Bends to the water and takes three small sips; each sip lets a few drops fall back and rings the pond.",
+      "duration": 3.1,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.55, 21, "smooth"], [2.55, 21], [3.1, 0, "smooth"]],
+        "squash": [
+          [0, 0],
+          [0.55, -0.05, "smooth"],
+          [0.95, -0.05],
+          [1.05, 0.03],
+          [1.2, -0.05],
+          [1.6, -0.05],
+          [1.7, 0.03],
+          [1.85, -0.05],
+          [2.2, -0.05],
+          [2.3, 0.03],
+          [2.45, -0.05],
+          [2.55, -0.05],
+          [3.1, 0, "smooth"]
+        ],
+        "lookY": [[0, 0], [0.5, -0.85, "smooth"], [2.55, -0.85], [3.1, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.6, 0.8, "smooth"], [2.5, 0.8], [3.1, 1, "smooth"]],
+        "curlBend": [[0, 0], [0.55, 12, "smooth"], [2.55, 12], [3.1, 0, "smooth"]],
+        "mouthOpen": [
+          [0, 0],
+          [0.85, 0],
+          [1, 0.5],
+          [1.22, 0],
+          [1.5, 0],
+          [1.65, 0.5],
+          [1.87, 0],
+          [2.1, 0],
+          [2.25, 0.5],
+          [2.47, 0],
+          [3.1, 0]
+        ],
+        "mouthSmile": [[0, 0.4], [0.6, 0.7, "smooth"], [2.5, 0.7], [3.1, 0.4, "smooth"]],
+        "tailWag": [[0, 0], [1, 0.35, "smooth"], [2.6, 0.35], [3.1, 0, "smooth"]],
+        "leaf": [[0, 22], [0.55, 32, "smooth"], [2.55, 32], [3.1, 22, "smooth"]]
+      },
+      "events": [{ "t": 1.02, "name": "sip" }, { "t": 1.67, "name": "sip" }, { "t": 2.27, "name": "sip" }]
+    }
+  }
+}

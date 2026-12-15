@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-008",
+  "slug": "solstice",
+  "name": "Solstice",
+  "family": "cinderpuff",
+  "rarity": "legendary",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-008-solstice-q4-r03/CIN-008-q4-r03.runtime.glb",
+  "palette": [
+    "#FFF0D5",
+    "#EBC98C",
+    "#F6D5C1",
+    "#E5DDF2"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": "SolarGold",
+    "crest": "Crest Pearl",
+    "tail": "SolarGold crescent",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-008-solstice-q4-r03/CIN-008-q4-r03-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-008-solstice-q4-r03/CIN-008-q4-r03.runtime.glb",
+  "recipeId": "CIN-008-q4",
+  "revision": "q4-r03",
+  "frozenCommit": "dcbe593"
+}

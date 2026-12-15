@@ -1,0 +1,84 @@
+{
+  "boardId": "CUR-005",
+  "recipeId": "CUR-005-q4",
+  "slug": "bloomie",
+  "name": "Bloomie",
+  "family": "curlet",
+  "rarity": "uncommon",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "bd0e5e3",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-005-bloomie-q4/CUR-005-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#F8DFAC",
+    "#ECA7BE",
+    "#A6C59A",
+    "#FFF4DE"
+  ],
+  "materialPreset": "satin_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_BaseColor.png",
+      "sha256": "dbc975cb071b6d8804ab075047e7cd58870f878e5ae531221ef490d10c488603",
+      "bytes": 68222
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur005-q4/T_Curlet_CUR-005-Q4_ORM.png",
+      "sha256": "6cc45c72cfe87dd1785c839e73fa409c6b1faee4ef9aaba0c6ad31ca6fa45081",
+      "bytes": 2659660
+    }
+  ],
+  "parts": {
+    "crown": "five_petal_bloom",
+    "sides": "petal_pair",
+    "tail": "puff",
+    "expression": "happy_d"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-005-Q4_calyx_base",
+    "CUR-005-Q4_petal_0",
+    "CUR-005-Q4_petal_1",
+    "CUR-005-Q4_petal_2",
+    "CUR-005-Q4_petal_3",
+    "CUR-005-Q4_petal_4",
+    "CUR-005-Q4_flower_center",
+    "CUR-005-Q4_side_petal_l",
+    "CUR-005-Q4_side_petal_r",
+    "CUR-005-Q4_mouth_outer",
+    "CUR-005-Q4_mouth_tongue"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-005-bloomie-q4/CUR-005-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-005-bloomie-q4/CUR-005-q4-source.glb",
+  "sourceBlendSha256": "de2acd083f7168792adea4fb4daf264c1c02dfc96c42773ab6944856f23e41ba",
+  "sourceGlbSha256": "551286b36b7dfd36b2d86a52e05858a64f70b23cd6aea4aadac1884740739cf9",
+  "metrics": {
+    "totalTris": 15844,
+    "dimsCm": {
+      "width_x": 84.15,
+      "depth_y": 59.73,
+      "height_z": 77.54,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

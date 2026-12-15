@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-009",
+  "slug": "celestip",
+  "name": "Celestip",
+  "family": "pipkin",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#E4EAF5",
+    "#B9DFD5",
+    "#DCC6F0",
+    "#F5DDA5"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-009_BaseColor.png",
+  "parts": {
+    "ears": "aurora_crystal",
+    "tail": "crystal_tail",
+    "crown": "mini_crystals",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.glb"
+}

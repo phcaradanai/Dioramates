@@ -1,0 +1,578 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/behavior.schema.json",
+  "title": "Pocket Biomes · behavior",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "needs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "active": {
+            "type": "number"
+          },
+          "rest": {
+            "type": "number"
+          },
+          "sleep": {
+            "type": "number"
+          },
+          "play": {
+            "type": "number"
+          },
+          "night": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "start",
+          "active",
+          "rest",
+          "sleep",
+          "play",
+          "night"
+        ]
+      }
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "temperature": {
+          "type": "number",
+          "description": "Softmax temperature: lower = more predictable choices"
+        },
+        "repeatPenalty": {
+          "type": "number",
+          "description": "Score multiplier loss for recently chosen behaviours"
+        },
+        "historySize": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "idleGap": {
+          "default": [
+            1.5,
+            4.5
+          ],
+          "description": "Seconds of quiet idling between behaviours (calm pacing)",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "temperature",
+        "repeatPenalty",
+        "historySize"
+      ]
+    },
+    "behaviors": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cooldown": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "when": {
+            "type": "object",
+            "properties": {
+              "minEnergy": {
+                "type": "number"
+              },
+              "maxEnergy": {
+                "type": "number"
+              },
+              "day": {
+                "type": "boolean"
+              },
+              "night": {
+                "type": "boolean"
+              },
+              "minJoy": {
+                "type": "number"
+              },
+              "minCuriosity": {
+                "type": "number"
+              }
+            }
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "number"
+              },
+              "fatigue": {
+                "description": "× (1 - energy)",
+                "type": "number"
+              },
+              "energy": {
+                "description": "× energy",
+                "type": "number"
+              },
+              "curiosity": {
+                "type": "number"
+              },
+              "joy": {
+                "type": "number"
+              },
+              "night": {
+                "type": "number"
+              },
+              "day": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "base"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "active",
+              "rest",
+              "sleep",
+              "play"
+            ],
+            "description": "Drives need dynamics while running"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            }
+          }
+        },
+        "required": [
+          "label",
+          "description",
+          "weight",
+          "cooldown",
+          "score",
+          "mode",
+          "steps"
+        ]
+      }
+    },
+    "reactions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "cooldown": {
+            "type": "number"
+          },
+          "priority": {
+            "type": "number"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "sleeping": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "trigger": {
+            "type": "object",
+            "properties": {
+              "stimuli": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "leaf",
+                    "petal",
+                    "rain",
+                    "puddle",
+                    "leaf_pile",
+                    "snow",
+                    "snow_release",
+                    "gust_leaf",
+                    "butterfly",
+                    "snowfall"
+                  ]
+                },
+                "description": "What in the world sets it off: a leaf or petal reaching the ground, rain setting in (the world passes the nearest reachable shelter as the position), a puddle / leaf pile / settling snow it walked up to, a crown shaking off its snow, leaves a gust picked up off the ground, a butterfly drifting close, snowfall settling on the creature itself (the sky above it is the position)"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "How close to the creature it has to land to be noticed (u)"
+              },
+              "chance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Probability that a stimulus within range is noticed, before curiosity and distance"
+              },
+              "curiosity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How much its curiosity scales that chance: 0 = not at all; 1 = a bored creature notices nothing and a curious one twice as often"
+              },
+              "falloff": {
+                "default": 0.5,
+                "description": "How much less likely it is at the very edge of the radius than right beside it",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "interrupts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Behaviours it may interrupt. Between behaviours it always may; a sleeping creature never notices"
+              }
+            },
+            "required": [
+              "stimuli",
+              "radius",
+              "chance",
+              "curiosity",
+              "interrupts"
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "cooldown",
+          "priority",
+          "steps"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "needs",
+    "selection",
+    "behaviors",
+    "reactions"
+  ],
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "goto"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "poi",
+                "random",
+                "explore",
+                "player",
+                "entity",
+                "stimulus"
+              ]
+            },
+            "tag": {
+              "type": "string"
+            },
+            "radius": {
+              "type": "number"
+            },
+            "near": {
+              "type": "number"
+            },
+            "speed": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "do",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "face"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "poi",
+                "camera",
+                "entity",
+                "water",
+                "random",
+                "stimulus"
+              ]
+            }
+          },
+          "required": [
+            "do",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "anim"
+            },
+            "clip": {
+              "type": "string"
+            },
+            "loops": {
+              "type": "number"
+            },
+            "duration": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "do",
+            "clip"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "wait"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "idle": {
+              "type": "string",
+              "enum": [
+                "look",
+                "still",
+                "rest",
+                "sleep"
+              ]
+            }
+          },
+          "required": [
+            "do",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "emote"
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "do",
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "needs"
+            },
+            "energy": {
+              "type": "number"
+            },
+            "curiosity": {
+              "type": "number"
+            },
+            "joy": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "do"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "chance"
+            },
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "then": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "do",
+            "p",
+            "then"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "pick"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            }
+          },
+          "required": [
+            "do",
+            "options"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "special"
+            },
+            "name": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "do",
+            "name"
+          ]
+        }
+      ]
+    }
+  }
+}

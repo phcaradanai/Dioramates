@@ -1,0 +1,81 @@
+{
+  "boardId": "CUR-010",
+  "recipeId": "CUR-010-q4",
+  "slug": "aurorabloom",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "ce2d01e",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E0E9F3",
+    "#A8DCCB",
+    "#DDBCEB",
+    "#F7E5B6"
+  ],
+  "materialPreset": "aurora_opal_gem",
+  "crystalMaterialStandard": "aurora_opal_gem",
+  "bodyTexture": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_BaseColor.png",
+      "sha256": "a1d1856f781c0992e83570172fc85e9ff8228b4adf28d22031a27b89b6bf5399",
+      "bytes": 317962
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_ORM.png",
+      "sha256": "f4bc31091947db2867f171247888a41fe3af9ed3fa3caf1a1350ee70a9cc2f5c",
+      "bytes": 116747
+    }
+  ],
+  "parts": {
+    "crown": "aurora_crystal_lotus",
+    "sides": "crystal_buds",
+    "tail": "aurora_crystal",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-010-Q2_calyx",
+    "CUR-010-Q4_lotus_c",
+    "CUR-010-Q4_lotus_l",
+    "CUR-010-Q4_lotus_r",
+    "CUR-010-Q4_tail_crystal",
+    "CUR-010-Q4_brow_l",
+    "CUR-010-Q4_brow_r"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.glb",
+  "sourceBlendSha256": "689a61f19311328ea245ac3a7f34b0f72b0653a04da1438900204d71b71cda5e",
+  "sourceGlbSha256": "9b09eeab395c51271bc8c0d99ef0556c4b00314210c71230a0ec6fe389b65909",
+  "metrics": {
+    "totalTris": 9080,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 82.39,
+      "height_z": 75.0,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

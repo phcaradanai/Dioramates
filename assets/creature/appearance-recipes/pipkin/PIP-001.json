@@ -1,0 +1,26 @@
+{
+  "boardId": "PIP-001",
+  "slug": "pipkin",
+  "name": "Pipkin",
+  "family": "pipkin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#EEDAC5",
+    "#FFF5EA",
+    "#F2B5B0",
+    "#C9A68E",
+    "#86D29A"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-001_BaseColor.png",
+  "parts": {
+    "ears": "upright",
+    "tail": "bob",
+    "crown": "sprout",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.glb"
+}

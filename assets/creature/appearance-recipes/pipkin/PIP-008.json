@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-008",
+  "slug": "dreamlop",
+  "name": "Dreamlop",
+  "family": "pipkin",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#C8BCE7",
+    "#A5AEDC",
+    "#F0DDEC",
+    "#FFF0CD"
+  ],
+  "materialPreset": "pearl_satin",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-008_BaseColor.png",
+  "parts": {
+    "ears": "swirl",
+    "tail": "swirl_tail",
+    "crown": null,
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.glb"
+}

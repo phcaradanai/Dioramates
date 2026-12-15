@@ -1,0 +1,2176 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "meta": {
+    "id": "collection",
+    "title": "Collection Catalog: Habitats, Bodies, Skins & Rewards",
+    "version": 1,
+    "status": "provisional",
+    "bible": "08-economy-rarity-gacha.md",
+    "notes": "Content & Collection V1.0. Art direction references only: assets/references/tile-art.webp, mon-skins.webp and mon-concepts.webp. Each habitat lists its nine tiles in row-major 3×3 order. Playable is live in the runtime; provisional uses existing assets and is not final art; planned is unbound and never acquirable. Capsules roll rarity first, then pick uniformly among eligible rewards in that tier."
+  },
+  "habitats": {
+    "forest": {
+      "label": "Forest",
+      "status": "playable",
+      "theme": "The quiet golden-scene forest floor the starter diorama already lives on.",
+      "atmosphere": "Dappled green light, moss-warm air, the hush of high crowns; everything soft underfoot.",
+      "materials": ["grass_cap", "soil", "moss", "path_stone", "stone"],
+      "landmarks": [
+        "The landmark hybrid tree on the raised glade",
+        "The fern hollow with its mossy log",
+        "The rippling pool with lily pads"
+      ],
+      "decor": [
+        "Flower patches in drifts of pink, white and yellow",
+        "Rounded bushes with berry and blossom looks",
+        "Mushroom clusters along the shaded edges"
+      ],
+      "environment": "Clear late-morning light; fireflies at dusk; no weather drama.",
+      "rarity": "common",
+      "interactions": [
+        "Nap under the landmark tree",
+        "Sniff every flower patch",
+        "Watch ripples from the pool bank",
+        "Chase fireflies along the trail"
+      ],
+      "tiles": [
+        {
+          "id": "forest_clearing",
+          "label": "Open Clearing",
+          "tile": "meadow",
+          "description": "Sun-warmed open lawn under the high crowns."
+        },
+        {
+          "id": "forest_grove",
+          "label": "Deep Grove",
+          "tile": "meadow",
+          "description": "Denser lawn where the canopy closes overhead."
+        },
+        {
+          "id": "forest_glade_rise",
+          "label": "Glade Rise",
+          "tile": "meadow",
+          "description": "One level up: a raised glade that catches the light first."
+        },
+        {
+          "id": "forest_trail",
+          "label": "Forest Trail",
+          "tile": "path_straight",
+          "description": "The straight moss-edged path the creature trots."
+        },
+        {
+          "id": "forest_trail_end",
+          "label": "Trail End Nook",
+          "tile": "path_end",
+          "description": "A quiet dead end with a sniff-worthy stump."
+        },
+        {
+          "id": "forest_trail_corner",
+          "label": "Trail Corner",
+          "tile": "path_corner",
+          "description": "A turning corner framed by ferns."
+        },
+        {
+          "id": "forest_trail_junction",
+          "label": "Trail Junction",
+          "tile": "path_tee",
+          "description": "The three-way meeting point of the paths."
+        },
+        {
+          "id": "forest_pool",
+          "label": "Forest Pool",
+          "tile": "pond",
+          "description": "The rippling pond with lily pads and reeds."
+        },
+        {
+          "id": "forest_bank",
+          "label": "Pool Bank",
+          "tile": "pond",
+          "description": "The second water tile: a still bank pool."
+        }
+      ]
+    },
+    "park": {
+      "label": "Park",
+      "status": "provisional",
+      "theme": "A pocket city park: cut lawn, a model-boat pond and one long avenue of trees.",
+      "atmosphere": "Sunday-morning civic calm; fresh-cut grass, chalk-pale path edges, petals on the water.",
+      "materials": ["grass_cap", "path_stone", "petal", "lily_pad", "reed"],
+      "landmarks": ["The model-boat pond with its lily flotilla", "The tree avenue", "The bench nook at the path end"],
+      "decor": ["Flower borders along the avenue", "Rounded park bushes", "A picnic-blanket corner on the lawn"],
+      "environment": "Bright noon light, a few drifting petals; the calmest place to nap.",
+      "rarity": "uncommon",
+      "interactions": ["Paddle at the pond edge", "Nap on the picnic lawn", "Follow the avenue butterflies"],
+      "tiles": [
+        {
+          "id": "park_lawn",
+          "label": "Open Lawn",
+          "tile": "meadow",
+          "description": "The main cut lawn, flat and open for games; the capsule reward places it with the deep moss-green lawn cap."
+        },
+        {
+          "id": "park_flower_border",
+          "label": "Flower Border",
+          "tile": "meadow",
+          "description": "Lawn edged with a drift of petal colors."
+        },
+        {
+          "id": "park_picnic_lawn",
+          "label": "Picnic Lawn",
+          "tile": "meadow",
+          "description": "A quiet lawn corner kept for blanket naps."
+        },
+        {
+          "id": "park_avenue",
+          "label": "Tree Avenue",
+          "tile": "path_straight",
+          "description": "The straight tree-lined avenue across the park."
+        },
+        {
+          "id": "park_path_end",
+          "label": "Bench Nook",
+          "tile": "path_end",
+          "description": "The path's end: a bench-shaped calm spot."
+        },
+        {
+          "id": "park_path_corner",
+          "label": "Fountain Corner",
+          "tile": "path_corner",
+          "description": "The corner where the path bends past flowers."
+        },
+        {
+          "id": "park_junction",
+          "label": "Avenue Junction",
+          "tile": "path_tee",
+          "description": "The three-way junction in the middle of the park."
+        },
+        {
+          "id": "park_pond",
+          "label": "Model-Boat Pond",
+          "tile": "pond",
+          "description": "The pond with lily pads ready for tiny regattas."
+        },
+        {
+          "id": "park_shore_walk",
+          "label": "Shore Walk",
+          "tile": "pond",
+          "description": "The second water tile: a still shoreline pool."
+        }
+      ]
+    },
+    "tropical-island": {
+      "label": "Tropical Island",
+      "status": "planned",
+      "theme": "A pocket of warm sand, leaning palms and tide pools small enough for a diorama.",
+      "atmosphere": "Turquoise water, cream sand, hard noon glare softened by palm shadow.",
+      "materials": ["sand", "grass_cap", "stone_light", "petal_coral", "reed", "lily_pad"],
+      "landmarks": [
+        "A beached skiff with a fern growing through the prow",
+        "The coral arch at the shoreline",
+        "The hammock between two palms"
+      ],
+      "decor": ["Starfish and shells pressed into the sand", "Half-buried driftwood", "Reed tufts at the waterline"],
+      "environment": "Warm noon; the hush of small waves; petals instead of snow.",
+      "rarity": "rare",
+      "interactions": ["Sniff a starfish", "Nap in the beached skiff", "Paw-wave at the tide"],
+      "tiles": [
+        { "id": "palm_grove", "label": "Palm Grove", "description": "Shaded sand under leaning palms." },
+        { "id": "lagoon_edge", "label": "Lagoon Edge", "description": "Shallow turquoise where the tide pools begin." },
+        { "id": "tide_pool", "label": "Tide Pool", "description": "A ring of bath-warm water, starfish on the floor." },
+        { "id": "sand_bar", "label": "Sand Bar", "description": "A raised finger of pale sand." },
+        { "id": "reef_shelf", "label": "Reef Shelf", "description": "Coral shelf just under the surface." },
+        { "id": "hammock_clearing", "label": "Hammock Clearing", "description": "A slung hammock between two palms." },
+        {
+          "id": "lookout_dune",
+          "label": "Lookout Dune",
+          "description": "The highest dune, shells embedded at the crest."
+        },
+        { "id": "spring_pool", "label": "Spring Pool", "description": "Cool freshwater ringed with reeds." },
+        {
+          "id": "jungle_fringe",
+          "label": "Jungle Fringe",
+          "description": "Dense green where the island interior starts."
+        }
+      ]
+    },
+    "desert": {
+      "label": "Desert",
+      "status": "planned",
+      "theme": "Rolling dunes and one green secret: an oasis pool under two palms.",
+      "atmosphere": "Bleached noon light, long violet shadows, the smell of hot stone.",
+      "materials": ["sand", "stone", "stone_light", "path_stone", "reed"],
+      "landmarks": ["The oasis pool", "The leaning twin palms", "The flat mesa table"],
+      "decor": ["A clutch of round cacti", "Wind-carved ripples in the sand", "A forgotten watering can"],
+      "environment": "Dry heat by day, cold violet by night; nothing moves at noon.",
+      "rarity": "uncommon",
+      "interactions": ["Dig a cool hollow in the dune", "Nap in the mesa shade", "Drink-ceremony at the oasis"],
+      "tiles": [
+        { "id": "dune_crest", "label": "Dune Crest", "description": "The sharp line where two dunes meet." },
+        { "id": "dune_hollow", "label": "Dune Hollow", "description": "A sheltered scoop out of the wind." },
+        { "id": "oasis_pool", "label": "Oasis Pool", "description": "Green water, reed-ringed, improbably cool." },
+        {
+          "id": "sun_baked_flat",
+          "label": "Sun-Baked Flat",
+          "description": "Cracked even ground that holds the noon heat."
+        },
+        { "id": "cactus_stand", "label": "Cactus Stand", "description": "Round cacti in a proud little row." },
+        { "id": "caravan_stop", "label": "Caravan Stop", "description": "Old fire ring and a flat stone for tea." },
+        { "id": "mesa_shade", "label": "Mesa Shade", "description": "The one strip of shadow worth napping in." },
+        { "id": "moon_dune", "label": "Moon Dune", "description": "The pale dune that keeps the night's cold." },
+        { "id": "dry_riverbed", "label": "Dry Riverbed", "description": "A curled line of smooth stones, waiting." }
+      ]
+    },
+    "beach": {
+      "label": "Beach",
+      "status": "planned",
+      "theme": "A quiet pebble beach where the forest meets the tide line.",
+      "atmosphere": "Soft grey-blue morning, salt-washed stone, gull cries far away.",
+      "materials": ["sand", "stone", "reed", "grass_tuft_a", "path_stone_alt"],
+      "landmarks": ["The driftwood bank", "Gull Perch Rock", "The shell bar at low tide"],
+      "decor": ["Rounded pebbles in drifts", "Dried dune grass", "One lost sandal, far too big to matter"],
+      "environment": "Low-tide light, a cool steady breeze off the water.",
+      "rarity": "common",
+      "interactions": ["Collect the prettiest shell", "Nap against warm driftwood", "Sketch lines in the flat sand"],
+      "tiles": [
+        { "id": "shore_strand", "label": "Shore Strand", "description": "Open sand that takes footprints kindly." },
+        { "id": "pebble_cove", "label": "Pebble Cove", "description": "Smooth stones in every grey." },
+        { "id": "dune_grass_hump", "label": "Dune Grass Hump", "description": "A pale hump anchored by dune grass." },
+        { "id": "driftwood_bank", "label": "Driftwood Bank", "description": "Sun-bleached logs stacked by old tides." },
+        { "id": "tidal_flat", "label": "Tidal Flat", "description": "Wet sand that mirrors the sky." },
+        { "id": "shell_bar", "label": "Shell Bar", "description": "A raised bar of small spiral shells." },
+        { "id": "gull_perch_rock", "label": "Gull Perch Rock", "description": "One flat rock with the best view." },
+        {
+          "id": "kite_clearing",
+          "label": "Kite Clearing",
+          "description": "Open sand where the wind is always welcome."
+        },
+        {
+          "id": "evening_beachfire",
+          "label": "Evening Beachfire",
+          "description": "A tidy fire ring for the end of the day."
+        }
+      ]
+    },
+    "graveyard": {
+      "label": "Graveyard",
+      "status": "planned",
+      "theme": "A friendly moonlit churchyard: moss, headstones and candle stubs, nothing spooky.",
+      "atmosphere": "Cool silver-green light, ivy everywhere, the sleepy hush of a well-kept yard.",
+      "materials": ["grass_cap", "stone_dark", "moss", "path_stone_alt", "glowcap"],
+      "landmarks": ["The old yew tree", "The chapel step", "The lich gate with its lantern"],
+      "decor": ["Rounded mossy headstones in rows", "Candle stubs in jars", "Ivy climbing everything"],
+      "environment": "Permanent gentle moonlight; fireflies instead of fog.",
+      "rarity": "uncommon",
+      "interactions": ["Sniff the oldest headstone", "Nap in the yew shade", "Guard a candle from the wind"],
+      "tiles": [
+        { "id": "moonlit_lawn", "label": "Moonlit Lawn", "description": "Silver-green grass kept short for visitors." },
+        { "id": "headstone_row", "label": "Headstone Row", "description": "Rounded stones leaning like sleepy teeth." },
+        { "id": "chapel_step", "label": "Chapel Step", "description": "One broad step, warmed by old candles." },
+        { "id": "yew_shade", "label": "Yew Shade", "description": "The deepest, softest shade in the yard." },
+        { "id": "candle_nook", "label": "Candle Nook", "description": "Jar-candles gathered in a corner." },
+        { "id": "lich_gate", "label": "Lich Gate", "description": "The little gate that squeaks politely." },
+        { "id": "old_crypt_door", "label": "Old Crypt Door", "description": "A door that is only a door, firmly shut." },
+        { "id": "fog_hollow", "label": "Fog Hollow", "description": "Low ground where the mist pools harmlessly." },
+        { "id": "bell_path", "label": "Bell Path", "description": "The path to the bell, moss between stones." }
+      ]
+    },
+    "laboratory": {
+      "label": "Laboratory",
+      "status": "planned",
+      "theme": "A cozy field-research lab: mossy flagstones under glass domes of growing things.",
+      "atmosphere": "Warm lamp light, brass and glass, the green smell of a working greenhouse.",
+      "materials": ["path_stone", "stone_light", "moss", "scatter_white", "glowcap"],
+      "landmarks": ["The great observation window", "The gear-corner engine", "The specimen shelf wall"],
+      "decor": ["Glass domes with ferns inside", "Chalk diagrams on slate", "A watering schedule nobody follows"],
+      "environment": "Steady warm light; a soft bubbling hum; no harsh chemicals.",
+      "rarity": "uncommon",
+      "interactions": ["Tap a glass dome hello", "Nap on the stair landing", "Watch the gears turn"],
+      "tiles": [
+        { "id": "study_floor", "label": "Study Floor", "description": "Flagstones worn into comfortable curves." },
+        {
+          "id": "glass_dome_bench",
+          "label": "Glass Dome Bench",
+          "description": "A workbench lined with humming domes."
+        },
+        { "id": "greenhouse_row", "label": "Greenhouse Row", "description": "Planter troughs under tall glass." },
+        { "id": "specimen_shelf", "label": "Specimen Shelf", "description": "Shelves of labeled moss jars." },
+        { "id": "gear_corner", "label": "Gear Corner", "description": "Brass gears turning for no urgent reason." },
+        { "id": "vent_console", "label": "Vent Console", "description": "A soft steam vent with many switches." },
+        { "id": "night_lab_bench", "label": "Night Lab Bench", "description": "The bench where the lamp stays on." },
+        {
+          "id": "spill_tray",
+          "label": "Spill Tray",
+          "description": "A tray of moss that arrived by accident and stayed."
+        },
+        {
+          "id": "observation_window",
+          "label": "Observation Window",
+          "description": "The tall window that watches the forest back."
+        }
+      ]
+    },
+    "dungeon": {
+      "label": "Dungeon",
+      "status": "planned",
+      "theme": "A mossy retired dungeon kept as a garden: torchlight, glowcaps, no dangers.",
+      "atmosphere": "Amber torch glow on green moss; cozy, not scary — a den, not a threat.",
+      "materials": ["stone_dark", "stone", "moss", "glowcap", "wood_ring"],
+      "landmarks": ["The ember brazier hall", "The mushroom grotto", "The old cell with the softest moss bed"],
+      "decor": ["Rounded arches of fitted stone", "Glowcap clusters by the wall", "A rope left coiled for no reason"],
+      "environment": "Constant torch-warm night; the drip of the cistern is the only clock.",
+      "rarity": "rare",
+      "interactions": ["Warm paws at the brazier", "Nap in the mossy cell", "Count glowcaps in the grotto"],
+      "tiles": [
+        { "id": "torch_corridor", "label": "Torch Corridor", "description": "A straight hall of even torchlight." },
+        { "id": "cell_recess", "label": "Cell Recess", "description": "A little room with a moss mattress." },
+        {
+          "id": "mushroom_grotto",
+          "label": "Mushroom Grotto",
+          "description": "Glowcaps in polite rows along the wall."
+        },
+        { "id": "cistern_edge", "label": "Cistern Edge", "description": "Dark still water that drips on schedule." },
+        { "id": "rubble_arch", "label": "Rubble Arch", "description": "A half-fallen arch gone green with moss." },
+        { "id": "mossy_stairwell", "label": "Mossy Stairwell", "description": "Stairs down to somewhere even cozier." },
+        { "id": "ember_brazier", "label": "Ember Brazier", "description": "The warm heart of the hall." },
+        { "id": "echo_chamber", "label": "Echo Chamber", "description": "A round room that repeats hellos kindly." },
+        { "id": "larder_nook", "label": "Larder Nook", "description": "A shelf nook kept for snacks that keep." }
+      ]
+    },
+    "jungle": {
+      "label": "Jungle",
+      "status": "planned",
+      "theme": "Deep green interior: fern floors, vine arches and one bright creek.",
+      "atmosphere": "Saturated wet green, bird calls overhead, light falling in shafts.",
+      "materials": ["grass_cap", "leaf_a", "leaf_b", "moss", "bark"],
+      "landmarks": ["The rope bridge over the creek", "The buttress roots of the old kapok", "The orchid ledge"],
+      "decor": ["Bromeliad cups of water", "Vine arches to duck under", "A fallen leaf bigger than the creature"],
+      "environment": "Steam-soft light, brief warm rain, everything quietly growing.",
+      "rarity": "uncommon",
+      "interactions": [
+        "Drink from a bromeliad cup",
+        "Swing one step of the rope bridge",
+        "Nap against warm buttress roots"
+      ],
+      "tiles": [
+        { "id": "fern_floor", "label": "Fern Floor", "description": "Springy ground under waist-high ferns." },
+        { "id": "canopy_shade", "label": "Canopy Shade", "description": "Deep shade where the light lands in coins." },
+        { "id": "vine_arch", "label": "Vine Arch", "description": "A living archway to duck through." },
+        { "id": "bromeliad_pool", "label": "Bromeliad Pool", "description": "A bright creek pool cupped by leaves." },
+        { "id": "rope_bridge", "label": "Rope Bridge", "description": "One swayy plank over the creek." },
+        { "id": "flower_thicket", "label": "Flower Thicket", "description": "A wall of blooms hiding a nap spot." },
+        { "id": "creek_shallows", "label": "Creek Shallows", "description": "Quick bright water over round stones." },
+        { "id": "mist_hollow", "label": "Mist Hollow", "description": "A low place that keeps the morning mist." },
+        { "id": "buttress_roots", "label": "Buttress Roots", "description": "The old kapok's green stone-like roots." }
+      ]
+    },
+    "golf": {
+      "label": "Golf",
+      "status": "planned",
+      "theme": "A pocket putting green: cut lawn, one flag, sand kept soft on purpose.",
+      "atmosphere": "Early-week calm; dew on the green, nobody keeping score.",
+      "materials": ["grass_cap", "grass_tuft_a", "path_stone", "petal_white", "sand"],
+      "landmarks": ["The little flag hole", "The sand bunker", "The clubhouse step"],
+      "decor": ["A forgotten ball of dew-grass", "Pin flags along the fairway", "A bench with folded towels"],
+      "environment": "Fresh morning light, cut-grass smell, almost no wind.",
+      "rarity": "common",
+      "interactions": ["Sink a nose-putt at the flag", "Roll in the bunker sand", "Nap on the clubhouse step"],
+      "tiles": [
+        { "id": "tee_lawn", "label": "Tee Lawn", "description": "The neat starting patch." },
+        { "id": "fairway_sweep", "label": "Fairway Sweep", "description": "A long curve of perfect grass." },
+        {
+          "id": "putting_green",
+          "label": "Putting Green",
+          "description": "Grass cut to velvet for slow, serious walks."
+        },
+        { "id": "sand_bunker", "label": "Sand Bunker", "description": "A soft hollow of raked sand." },
+        { "id": "water_hazard", "label": "Water Hazard", "description": "A polite little pond, technically a hazard." },
+        { "id": "cart_path_nook", "label": "Cart Path Nook", "description": "A pale path with one parked cart." },
+        { "id": "flag_hollow", "label": "Flag Hollow", "description": "The flag and its tiny, important hole." },
+        { "id": "rough_patch", "label": "Rough Patch", "description": "Taller grass where crickets live." },
+        { "id": "clubhouse_step", "label": "Clubhouse Step", "description": "A broad step in permanent shade." }
+      ]
+    },
+    "lava": {
+      "label": "Lava",
+      "status": "planned",
+      "theme": "A gentle ember field: warm stone, soft glow, safe paths kept by lantern keepers.",
+      "atmosphere": "Deep umber and ember orange; heat that soothes rather than scares.",
+      "materials": ["stone_dark", "stone", "berry", "glowcap", "bark_dark"],
+      "landmarks": ["The ember falls", "The smoke vent with its rhythm", "The warm stone bench"],
+      "decor": ["Cracks of low ember light", "Ash gardens of pale grass", "Heat-shimmer over the flat"],
+      "environment": "Warm dim glow day and night; distant rumbles like a purr.",
+      "rarity": "epic",
+      "interactions": ["Toast paws on the warm bench", "Watch the ember falls", "Nap in the ash garden"],
+      "tiles": [
+        { "id": "ember_field", "label": "Ember Field", "description": "Dark ground veined with soft light." },
+        { "id": "obsidian_shelf", "label": "Obsidian Shelf", "description": "A raised shelf of glassy stone." },
+        { "id": "magma_vein", "label": "Magma Vein", "description": "A slow bright seam underfoot." },
+        { "id": "cinder_flat", "label": "Cinder Flat", "description": "Even, warm, perfect for sprawling." },
+        {
+          "id": "cooled_basalt_pool",
+          "label": "Cooled Basalt Pool",
+          "description": "A hollow of smooth stone, warm as a bath."
+        },
+        { "id": "smoke_vent", "label": "Smoke Vent", "description": "A vent that puffs on a slow count." },
+        { "id": "ash_garden", "label": "Ash Garden", "description": "Pale grass growing in grey drifts." },
+        {
+          "id": "glow_cavern_edge",
+          "label": "Glow Cavern Edge",
+          "description": "Where the field dips toward a glowing dark."
+        },
+        {
+          "id": "warm_stone_bench",
+          "label": "Warm Stone Bench",
+          "description": "A slab that keeps the mountain's heat."
+        }
+      ]
+    },
+    "volcano": {
+      "label": "Volcano",
+      "status": "planned",
+      "theme": "The sleeping caldera: a garden grown inside a volcano, kept warm by its breath.",
+      "atmosphere": "Vast and calm; violet dusk above, ember-warm below, smoke ribbons drifting.",
+      "materials": ["stone_dark", "stone", "glowcap", "bark_dark", "berry"],
+      "landmarks": ["The crater garden", "The obsidian spire", "The summit lookout over the whole diorama world"],
+      "decor": ["Crater flowers that only open at dusk", "Rounded cinder terraces", "One perfect skipping stone"],
+      "environment": "Slow dusk that never fully darkens; the mountain breathes evenly.",
+      "rarity": "legendary",
+      "interactions": ["Watch the world from the lookout", "Warm paws at the crater rim", "Nap in the crater garden"],
+      "tiles": [
+        { "id": "caldera_rim", "label": "Caldera Rim", "description": "The high edge with the best long view." },
+        {
+          "id": "lava_lake_edge",
+          "label": "Lava Lake Edge",
+          "description": "A bright shore kept at a polite distance."
+        },
+        { "id": "vent_field", "label": "Vent Field", "description": "Small vents glowing in a loose ring." },
+        { "id": "ash_plain", "label": "Ash Plain", "description": "Soft grey ground, easy on the feet." },
+        { "id": "obsidian_spire", "label": "Obsidian Spire", "description": "The dark tooth of old glass." },
+        { "id": "ember_falls", "label": "Ember Falls", "description": "Slow drops of light down the inner wall." },
+        { "id": "cinder_slope", "label": "Cinder Slope", "description": "A gentle climb of rounded cinders." },
+        { "id": "crater_garden", "label": "Crater Garden", "description": "The warm green heart of the mountain." },
+        { "id": "summit_lookout", "label": "Summit Lookout", "description": "The highest point, windless and quiet." }
+      ]
+    },
+    "pirate-ship": {
+      "label": "Pirate Ship",
+      "status": "planned",
+      "theme": "A beached pirate ship turned playground: decks, ropes and a crow's nest view.",
+      "atmosphere": "Sun-bleached wood, rope shadows, a harbor breeze that rocks nothing.",
+      "materials": ["wood_ring", "bark", "bark_dark", "sand", "reed"],
+      "landmarks": ["The crow's nest", "The captain's window", "The bowsprit pointing at the horizon"],
+      "decor": ["Coiled ropes and stacked barrels", "A flag gone soft with weather", "Sand swept between the planks"],
+      "environment": "Salt light, rigging creaks, the calmest mutiny ever recorded.",
+      "rarity": "rare",
+      "interactions": ["Climb to the crow's nest base", "Nap in a coiled rope", "Stand at the bowsprit and stare nobly"],
+      "tiles": [
+        { "id": "main_deck", "label": "Main Deck", "description": "Wide planks with salt-swept seams." },
+        { "id": "quarterdeck", "label": "Quarterdeck", "description": "The raised stern with the wheel." },
+        { "id": "bowsprit_point", "label": "Bowsprit Point", "description": "The nose of the ship over the sand." },
+        {
+          "id": "crow_nest_base",
+          "label": "Crow's Nest Base",
+          "description": "The mast foot, ropes gathered like a nest."
+        },
+        { "id": "cargo_hold_edge", "label": "Cargo Hold Edge", "description": "The open hold, dry and echo-soft." },
+        { "id": "captains_window", "label": "Captain's Window", "description": "One thick glass window, warmly lit." },
+        { "id": "gunwale_walk", "label": "Gunwale Walk", "description": "The ship's side rail, narrow and proud." },
+        { "id": "rope_coil_nook", "label": "Rope Coil Nook", "description": "A perfect coil, exactly nap-sized." },
+        { "id": "gangplank_landing", "label": "Gangplank Landing", "description": "The plank down to the warm sand." }
+      ]
+    },
+    "cave": {
+      "label": "Cave",
+      "status": "planned",
+      "theme": "A crystal cave kept half-lit by a collapsed ceiling of moonlight.",
+      "atmosphere": "Cool mineral air, pale glow from crystal and glowcap, one shaft of moon.",
+      "materials": ["stone_dark", "stone_light", "moss", "glowcap", "mush_cap"],
+      "landmarks": ["The crystal hollow", "The moonshaft clearing", "The bat roost ledge"],
+      "decor": ["Rounded stone shelves", "Fossil imprints to sniff", "A shallow dripping pool"],
+      "environment": "Constant cool night with one warm shaft of moon; echoes are friendly here.",
+      "rarity": "uncommon",
+      "interactions": ["Watch the moon shaft move", "Nap on the warm stone shelf", "Echo a hello down the tunnel"],
+      "tiles": [
+        { "id": "crystal_hollow", "label": "Crystal Hollow", "description": "Pale clusters that hum very faintly." },
+        { "id": "glowcap_gallery", "label": "Glowcap Gallery", "description": "A corridor lit entirely by mushrooms." },
+        { "id": "dripping_pool", "label": "Dripping Pool", "description": "Cold, clear, counting its own drips." },
+        { "id": "stone_shelf", "label": "Stone Shelf", "description": "A ledge that holds the day's warmth." },
+        { "id": "echo_tunnel", "label": "Echo Tunnel", "description": "A low tunnel that returns hellos kindly." },
+        { "id": "fossil_nook", "label": "Fossil Nook", "description": "A wall of old spirals to sniff slowly." },
+        { "id": "bat_roost", "label": "Bat Roost", "description": "A high ledge, currently unoccupied." },
+        { "id": "mossy_den", "label": "Mossy Den", "description": "The softest corner in the whole cave." },
+        { "id": "moonshaft_clearing", "label": "Moonshaft Clearing", "description": "The floor where the moon lands." }
+      ]
+    },
+    "winter": {
+      "label": "Winter",
+      "status": "planned",
+      "theme": "A hushed snowfield clearing where the pines hold their branches like umbrellas.",
+      "atmosphere": "Blue-white quiet, warm breath clouds, lantern light at the cocoa camp.",
+      "materials": ["stone_light", "path_stone_alt", "grass_cap", "reed"],
+      "landmarks": ["The cocoa camp hearth", "The frozen pond edge", "The lantern walk"],
+      "decor": ["Snowdrifts against the pines", "Icicle rows on the ledge", "Mitten-red accents at the camp"],
+      "environment": "Soft snowfall that never quite settles; the registry has no snow-cap material yet, so the ground reads as pale stone and frost grass — the one known theme asset gap.",
+      "rarity": "uncommon",
+      "interactions": ["Warm paws at the hearth", "Slide a step at the pond edge", "Follow the lantern walk"],
+      "tiles": [
+        { "id": "hushed_snowfield", "label": "Hushed Snowfield", "description": "Open pale ground, sound tucked in." },
+        { "id": "frozen_pond_edge", "label": "Frozen Pond Edge", "description": "Ice with one polite sliding patch." },
+        { "id": "pine_frost_row", "label": "Pine Frost Row", "description": "Dark pines in a windbreak line." },
+        { "id": "hearthstone_camp", "label": "Hearthstone Camp", "description": "The warm center of the cold." },
+        { "id": "snowdrift_hollow", "label": "Snowdrift Hollow", "description": "A scoop of deep, soft quiet." },
+        { "id": "icicle_ledge", "label": "Icicle Ledge", "description": "A shelf of hanging glass teeth." },
+        { "id": "cocoa_camp", "label": "Cocoa Camp", "description": "A bench, a kettle, a mitt-red blanket." },
+        { "id": "lantern_walk", "label": "Lantern Walk", "description": "A path of small warm lights." },
+        {
+          "id": "starlit_frost_field",
+          "label": "Starlit Frost Field",
+          "description": "Where frost sparkles loudest at night."
+        }
+      ]
+    },
+    "wild-west": {
+      "label": "Wild West",
+      "status": "planned",
+      "theme": "A one-street frontier town at golden hour: dust, porches and one heroic cactus.",
+      "atmosphere": "Dust-gold light, long shadows, a harmonica note that never resolves.",
+      "materials": ["sand", "path_stone", "wood_ring", "bark", "grass_tuft_b"],
+      "landmarks": ["The sheriff's porch", "The water trough", "The sunset butte edge"],
+      "decor": ["Barrel stacks by the wall", "Wagon ruts in the road", "A wanted poster for a very small bandit"],
+      "environment": "Dry golden dusk; the wind turns the weathervane and nothing else.",
+      "rarity": "uncommon",
+      "interactions": ["Nap on the sheriff's porch", "Drink-ceremony at the trough", "Watch the butte turn red"],
+      "tiles": [
+        { "id": "dusty_main_street", "label": "Dusty Main Street", "description": "The whole town, one road wide." },
+        { "id": "water_trough_corner", "label": "Water Trough Corner", "description": "A wooden trough, always full." },
+        { "id": "porch_boarding", "label": "Porch Boarding", "description": "A boardwalk with the best creak." },
+        { "id": "cactus_flats", "label": "Cactus Flats", "description": "Open ground patrolled by cacti." },
+        { "id": "sheriffs_porch", "label": "Sheriff's Porch", "description": "The shadiest porch, officially." },
+        { "id": "wagon_rut_road", "label": "Wagon Rut Road", "description": "Old ruts leading somewhere patient." },
+        {
+          "id": "barrel_stack_nook",
+          "label": "Barrel Stack Nook",
+          "description": "Barrels stacked just so for climbing."
+        },
+        { "id": "sunset_butte_edge", "label": "Sunset Butte Edge", "description": "The red line where the town ends." },
+        { "id": "harmonica_corner", "label": "Harmonica Corner", "description": "A corner that keeps a little music." }
+      ]
+    },
+    "factory": {
+      "label": "Factory",
+      "status": "planned",
+      "theme": "A retired toy factory gone green: conveyor planters, brass pipes, moss on everything.",
+      "atmosphere": "Warm workshop light through tall windows; the machines are asleep, the plants are not.",
+      "materials": ["stone_dark", "path_stone", "wood_ring", "moss", "scatter_white"],
+      "landmarks": ["The conveyor planter row", "The boiler-room step", "The rooftop crane garden"],
+      "decor": ["Paint-tint floor aisles", "A lunch pail left open", "Sprockets reused as plant pots"],
+      "environment": "Steady lamp light, one soft steam vent, the hum of a building resting.",
+      "rarity": "rare",
+      "interactions": ["Ride one lazy conveyor step", "Nap in the lunch corner", "Water the planter row"],
+      "tiles": [
+        { "id": "assembly_floor", "label": "Assembly Floor", "description": "Open floor, swept and echo-clean." },
+        {
+          "id": "conveyor_planter_row",
+          "label": "Conveyor Planter Row",
+          "description": "A stopped belt now full of green."
+        },
+        {
+          "id": "brass_pipe_corner",
+          "label": "Brass Pipe Corner",
+          "description": "Warm pipes bending politely around."
+        },
+        { "id": "workshop_bench", "label": "Workshop Bench", "description": "A bench of small tidy tools." },
+        {
+          "id": "paint_spill_aisle",
+          "label": "Paint Spill Aisle",
+          "description": "A floor stained every friendly color."
+        },
+        { "id": "boiler_room_step", "label": "Boiler Room Step", "description": "The warmest seat in the building." },
+        { "id": "lunch_pail_corner", "label": "Lunch Pail Corner", "description": "A corner kept for slow breaks." },
+        { "id": "clockwork_wall", "label": "Clockwork Wall", "description": "A wall of quiet, precise gears." },
+        {
+          "id": "rooftop_crane_garden",
+          "label": "Rooftop Crane Garden",
+          "description": "A crane with planters on its hook."
+        }
+      ]
+    },
+    "moon": {
+      "label": "Moon",
+      "status": "planned",
+      "theme": "A quiet crater garden on the moon: dust terraces, one glass dome, earth-shine.",
+      "atmosphere": "Silver-blue earth-shine, absolute stillness, the home planet hanging low.",
+      "materials": ["stone_light", "stone", "scatter_white", "glowcap", "stone_dark"],
+      "landmarks": [
+        "The glass dome greenhouse",
+        "The crater-rim lookout at earth-rise",
+        "The bootprint path left by a visitor"
+      ],
+      "decor": ["Rounded regolith terraces", "A flag gone crisp with cold", "Dust pools that hold footprints for years"],
+      "environment": "Slow earth-rise light; no wind at all; every sound is yours.",
+      "rarity": "legendary",
+      "interactions": ["Watch the earth rise", "Nap in the glass dome", "Leave one careful bootprint"],
+      "tiles": [
+        { "id": "crater_floor", "label": "Crater Floor", "description": "The flat pale heart of the garden." },
+        { "id": "regolith_rise", "label": "Regolith Rise", "description": "A low step of loose silver dust." },
+        {
+          "id": "earth_shine_terrace",
+          "label": "Earth-Shine Terrace",
+          "description": "A shelf that catches the blue light."
+        },
+        { "id": "dust_sea_flat", "label": "Dust Sea Flat", "description": "An open flat, perfectly still." },
+        { "id": "antenna_nook", "label": "Antenna Nook", "description": "A small dish that listens patiently." },
+        { "id": "bootprint_path", "label": "Bootprint Path", "description": "Old footprints pointing home." },
+        {
+          "id": "domed_greenhouse_nook",
+          "label": "Domed Greenhouse Nook",
+          "description": "One warm dome of stubborn green."
+        },
+        { "id": "crater_rim_walk", "label": "Crater Rim Walk", "description": "The high edge over the whole garden." },
+        { "id": "quiet_landing_pad", "label": "Quiet Landing Pad", "description": "A circle kept clear, just in case." }
+      ]
+    }
+  },
+  "bodies": {
+    "curlet": {
+      "label": "Curlet",
+      "status": "provisional",
+      "concept": "Plump pear-dumpling forest sprite with a fern fiddlehead and lantern bud; the one body live in the runtime today.",
+      "anatomy": {
+        "horns": ["none"],
+        "tails": ["puff"],
+        "fur": ["none"],
+        "whiskers": ["none"],
+        "ears": ["none"],
+        "eyes": ["glossy_pair"],
+        "mouth": ["tiny_line"],
+        "cheeks": ["blush_pair"],
+        "noses": ["none"],
+        "pattern": ["solid"],
+        "accessory": ["fern_curl", "side_leaf"]
+      },
+      "sockets": {
+        "head-top": { "label": "Crown of the head, where the fiddlehead rises", "allow": ["fern_curl"] },
+        "crown-side": { "label": "The side of the crown opposite the curl", "allow": ["side_leaf"] },
+        "tail-root": { "label": "The tail root at the back", "allow": ["puff"] }
+      }
+    },
+    "pipkin": {
+      "label": "Pipkin",
+      "status": "provisional",
+      "concept": "Long-eared meadow burrower; tall velvet ears, a bob tail and a sprout stem on the crown.",
+      "anatomy": {
+        "horns": ["none"],
+        "tails": ["bob", "fluff"],
+        "fur": ["short_plush", "none"],
+        "whiskers": ["cheek_pair"],
+        "ears": ["tall_pair", "lopsided_pair"],
+        "eyes": ["glossy_pair"],
+        "mouth": ["tiny_line", "buck_smile"],
+        "cheeks": ["blush_pair"],
+        "noses": ["button"],
+        "pattern": ["solid", "ear_tips"],
+        "accessory": ["sprout_stem", "clover_pin"]
+      },
+      "sockets": {
+        "head-top": { "label": "Crown between the tall ears", "allow": ["sprout_stem"] },
+        "chest": { "label": "The front of the chest", "allow": ["clover_pin"] },
+        "ear-root": { "label": "Base of either ear", "allow": ["tall_pair", "lopsided_pair"] },
+        "tail-root": { "label": "The tail root at the back", "allow": ["bob", "fluff"] }
+      }
+    },
+    "puddlim": {
+      "label": "Puddlim",
+      "status": "provisional",
+      "concept": "Round pond paddler; waterproof coat, flat paddle tail and a reed crest between the ears.",
+      "anatomy": {
+        "horns": ["none"],
+        "tails": ["flat_paddle"],
+        "fur": ["waterproof_short"],
+        "whiskers": ["snout_pair"],
+        "ears": ["rounded_pair"],
+        "eyes": ["glossy_pair"],
+        "mouth": ["tiny_line", "bill_pout"],
+        "cheeks": ["blush_pair", "none"],
+        "noses": ["button"],
+        "pattern": ["solid", "pebble_spots"],
+        "accessory": ["reed_crest"]
+      },
+      "sockets": {
+        "head-top": { "label": "Crown between the rounded ears", "allow": ["reed_crest"] },
+        "snout": { "label": "The broad snout", "allow": ["snout_pair"] },
+        "ear-root": { "label": "Base of either ear", "allow": ["rounded_pair"] },
+        "tail-root": { "label": "The paddle tail root", "allow": ["flat_paddle"] }
+      }
+    },
+    "grubbin": {
+      "label": "Grubbin",
+      "status": "provisional",
+      "concept": "Subterranean snuffler; star-tipped nose, dusty velvet coat and a seed lantern for dark places.",
+      "anatomy": {
+        "horns": ["none", "soil_fin"],
+        "tails": ["stub"],
+        "fur": ["velvet_dust"],
+        "whiskers": ["snout_bristles"],
+        "ears": ["none"],
+        "eyes": ["bead_pair"],
+        "mouth": ["snuffle"],
+        "cheeks": ["none"],
+        "noses": ["star_tip", "button"],
+        "pattern": ["solid", "dust_gradient"],
+        "accessory": ["seed_lantern"]
+      },
+      "sockets": {
+        "head-top": { "label": "Crown above the star nose", "allow": ["soil_fin", "seed_lantern"] },
+        "snout": { "label": "The star-tipped snout", "allow": ["snout_bristles", "star_tip", "button"] },
+        "tail-root": { "label": "The stub tail root", "allow": ["stub"] }
+      }
+    },
+    "cinderpuff": {
+      "label": "Cinderpuff",
+      "status": "provisional",
+      "concept": "Small hearth imp; candle-flame horns, ash fuzz and an ember bud that never goes out.",
+      "anatomy": {
+        "horns": ["single_candle", "short_pair", "none"],
+        "tails": ["ember_tuft"],
+        "fur": ["ash_fuzz"],
+        "whiskers": ["none"],
+        "ears": ["rounded_pair", "none"],
+        "eyes": ["ember_pair", "glossy_pair"],
+        "mouth": ["tiny_line", "warm_grin"],
+        "cheeks": ["soot"],
+        "noses": ["button"],
+        "pattern": ["solid", "crackle_glow"],
+        "accessory": ["ember_bud"]
+      },
+      "sockets": {
+        "head-top": { "label": "Crown between the candle horns", "allow": ["single_candle", "short_pair"] },
+        "crown-side": { "label": "The side of the crown opposite the horns", "allow": ["ember_bud"] },
+        "tail-root": { "label": "The ember tuft root", "allow": ["ember_tuft"] }
+      }
+    },
+    "noctule": {
+      "label": "Noctule",
+      "status": "provisional",
+      "concept": "Night glider; velvet dusk coat, leaf-wing arms and moon-round eyes.",
+      "anatomy": {
+        "horns": ["none"],
+        "tails": ["none", "tuft"],
+        "fur": ["velvet_dusk"],
+        "whiskers": ["brow_pair"],
+        "ears": ["wing_lobes", "tuft_pair"],
+        "eyes": ["moon_pair", "glossy_pair"],
+        "mouth": ["tiny_line", "fruit_peek"],
+        "cheeks": ["none"],
+        "noses": ["button"],
+        "pattern": ["solid", "wing_dapple"],
+        "accessory": ["leaf_wings"]
+      },
+      "sockets": {
+        "ear-root": { "label": "Base of either ear lobe", "allow": ["wing_lobes", "tuft_pair"] },
+        "brow": { "label": "Above the moon eyes", "allow": ["brow_pair"] },
+        "arm-root": { "label": "The outer fold of each arm", "allow": ["leaf_wings"] }
+      }
+    },
+    "nimbus": {
+      "label": "Nimbus",
+      "status": "provisional",
+      "concept": "Cloud dweller; fleece body, wisp tail and a weather bud that glows sun or rain.",
+      "anatomy": {
+        "horns": ["none", "raindrop_tip"],
+        "tails": ["wisp"],
+        "fur": ["cloud_fleece"],
+        "whiskers": ["none"],
+        "ears": ["none", "rounded_pair"],
+        "eyes": ["glossy_pair"],
+        "mouth": ["tiny_line"],
+        "cheeks": ["blush_pair"],
+        "noses": ["none"],
+        "pattern": ["solid", "sky_gradient"],
+        "accessory": ["weather_bud"]
+      },
+      "sockets": {
+        "head-top": { "label": "The crown of the fleece", "allow": ["raindrop_tip"] },
+        "crown-side": { "label": "The side of the crown", "allow": ["weather_bud"] },
+        "tail-root": { "label": "The wisp tail root", "allow": ["wisp"] }
+      }
+    }
+  },
+  "skins": {
+    "morning-peach": {
+      "label": "Morning Peach",
+      "rarity": "common",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "everyday",
+      "concept": "Fresh cream-and-peach wake-up coat; the everyday Curlet everyone meets first.",
+      "presentation": {
+        "finish": "vinyl",
+        "pattern": "sunrise",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_peach_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "peach" }
+    },
+    "raincoat-stroll": {
+      "label": "Raincoat Stroll",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin", "puddlim"],
+      "family": "everyday",
+      "concept": "Glossy drizzle-yellow slicker tones with slate-blue boots and a pale bud.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "hearth-cocoa": {
+      "label": "Hearth Cocoa",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "everyday",
+      "concept": "Cocoa-warm coat, cream belly and an ember-glow bud for evenings by the fire.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_butter_feet",
+          "curl": "curl_deep",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "picnic-blanket": {
+      "label": "Picnic Blanket",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin", "nimbus"],
+      "family": "everyday",
+      "concept": "Checkered blush-and-mint weave with a petal-pink curl.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_mint_feet",
+          "curl": "curl_pink",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "night-lantern": {
+      "label": "Night Lantern",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "everyday",
+      "concept": "Deep dusk coat that carries its bud like a reading lamp.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "mint-grove": {
+      "label": "Mint Grove",
+      "rarity": "uncommon",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "nature",
+      "concept": "Cool mint grove coat; the freshest of the uncommon looks.",
+      "presentation": {
+        "finish": "vinyl",
+        "pattern": "sprig",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_mint_feet",
+          "curl": "curl_deep",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "mint" }
+    },
+    "petal-drift": {
+      "label": "Petal Drift",
+      "rarity": "rare",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "nature",
+      "concept": "Drifting sakura petals over a pearl-soft body.",
+      "presentation": {
+        "finish": "pearl",
+        "pattern": "petal",
+        "colors": {
+          "body": "curlet_sakura",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_sakura_feet",
+          "curl": "curl_pink",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "sakura" }
+    },
+    "fern-shadow": {
+      "label": "Fern Shadow",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "nature",
+      "concept": "Deep-fern coat with a bright fiddlehead for shy forest mornings.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_mint",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "birch-whisper": {
+      "label": "Birch Whisper",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "nature",
+      "concept": "Pale birch-bark tones with a leaf-fall accent.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_peach_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "moss-stone": {
+      "label": "Moss Stone",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "nature",
+      "concept": "Mossy stone greys with one fern-glow bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "buttermilk-bun": {
+      "label": "Buttermilk Bun",
+      "rarity": "common",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "food",
+      "concept": "Warm butter-cream bun with a deep-green sprig.",
+      "presentation": {
+        "finish": "vinyl",
+        "pattern": "seed",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_butter_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "butter" }
+    },
+    "berry-jam": {
+      "label": "Berry Jam",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "food",
+      "concept": "Jam-stained blush with a deep-red maple curl.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_sakura",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "honey-drip": {
+      "label": "Honey Drip",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "food",
+      "concept": "Amber honey coat with one slow drip of a curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_butter_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "matcha-swirl": {
+      "label": "Matcha Swirl",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "food",
+      "concept": "Powdered-tea green with a cream swirl, pearl-set.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_mint_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "sunset-sorbet": {
+      "label": "Sunset Sorbet",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "food",
+      "concept": "Layered peach-to-lilac sorbet scoops in a pearl dish.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "hedge-nap": {
+      "label": "Hedge Nap",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "animals",
+      "concept": "Cedar-brown dozy coat with an apple-leaf bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "robins-egg": {
+      "label": "Robin's Egg",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "animals",
+      "concept": "Speckled robin-egg shell blue with a sky curl.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "fawn-dapple": {
+      "label": "Fawn Dapple",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "animals",
+      "concept": "Fawn-cream dapple with a springy frolic curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_mint",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "owl-watch": {
+      "label": "Owl Watch",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "animals",
+      "concept": "Round night-owl silhouette under a moonlit sheen.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "stag-king": {
+      "label": "Stag King",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "animals",
+      "concept": "Autumn-crowned stag majesty with an antler-shadow curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "gardener-apron": {
+      "label": "Gardener's Apron",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "occupations",
+      "concept": "Soil-worn apron green with seed-pocket cheeks.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_deep",
+          "bud": "bud_mint",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "baker-flour": {
+      "label": "Baker's Flour",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "occupations",
+      "concept": "Flour-dusted cream coat with a jam-warm bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_butter_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "librarian-ink": {
+      "label": "Librarian Ink",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "occupations",
+      "concept": "Quiet ink-navy coat with a bookmark-straight curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_white",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "astronomer-coat": {
+      "label": "Astronomer's Coat",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "occupations",
+      "concept": "Observatory coat, star-chart feet and a comet bud.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_mint",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "harbor-keeper": {
+      "label": "Harbor Keeper",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "occupations",
+      "concept": "Lighthouse-keeper brass coat; the bud is the lamp.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "trailblazer": {
+      "label": "Trailblazer",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "pipkin"],
+      "family": "adventure",
+      "concept": "Worn canvas tan, boot-scuff feet and a canteen bud.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "compass-rose": {
+      "label": "Compass Rose",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "adventure",
+      "concept": "Cartographer teal with a rose-compass curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_mint",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "maple-wanderer": {
+      "label": "Maple Wanderer",
+      "rarity": "rare",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "adventure",
+      "concept": "The road-worn maple traveller: ember velvet and a leaf that points home.",
+      "presentation": {
+        "finish": "velvet",
+        "pattern": "ribbon",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "maple" }
+    },
+    "summit-frost": {
+      "label": "Summit Frost",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "adventure",
+      "concept": "Above-the-clouds frost coat with an alpenglow belly.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "expedition-crest": {
+      "label": "Expedition Crest",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "adventure",
+      "concept": "Peak-conqueror's gilt crest under an aurora-lit finish.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "lilac-lantern": {
+      "label": "Lilac Lantern",
+      "rarity": "uncommon",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "fantasy",
+      "concept": "Velvet lilac dusk with a lantern bud that glows first.",
+      "presentation": {
+        "finish": "velvet",
+        "pattern": "lantern",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_lilac_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "lilac" }
+    },
+    "mushroom-folk": {
+      "label": "Mushroom Folk",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["grubbin"],
+      "family": "fantasy",
+      "concept": "Glowcap-capped fellow with spore-dusted cheeks.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "attachments": [
+        { "socket": "head-top", "option": "seed_lantern", "note": "The glowcap cap this fellow is named for." }
+      ]
+    },
+    "gilded-spellbook": {
+      "label": "Gilded Spellbook",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "fantasy",
+      "concept": "Old spellbook leather with a gilded page-bud.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_deep",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "pocket-dragon": {
+      "label": "Pocket Dragon",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "fantasy",
+      "concept": "Tiny hearth dragon: ember belly and a smoke curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "dream-forge": {
+      "label": "Dream Forge",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "fantasy",
+      "concept": "Dreamsmith's star-iron coat; the bud holds one dream ember.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "tidepool": {
+      "label": "Tidepool",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "puddlim"],
+      "family": "ocean",
+      "concept": "Shallow-water teal with pebble-warm feet.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_peach_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "pearl-diver": {
+      "label": "Pearl Diver",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "puddlim"],
+      "family": "ocean",
+      "concept": "Diver's sheen with a real pearl for a bud.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "coral-bloom": {
+      "label": "Coral Bloom",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "puddlim"],
+      "family": "ocean",
+      "concept": "Coral-pink reef coat with an anemone bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_sakura",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_sakura_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "abyss-glow": {
+      "label": "Abyss Glow",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "puddlim"],
+      "family": "ocean",
+      "concept": "Deep-water navy carrying one lure-light bud.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "leviathan-crest": {
+      "label": "Leviathan Crest",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "puddlim"],
+      "family": "ocean",
+      "concept": "Old-of-the-deep storm-teal majesty.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "copper-wiring": {
+      "label": "Copper Wiring",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "technology",
+      "concept": "Polished copper housing with a cable-tidy curl.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_deep",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "circuit-bloom": {
+      "label": "Circuit Bloom",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "technology",
+      "concept": "Circuit-trace green with a solder-cool bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_mint",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "retro-robot": {
+      "label": "Retro Robot",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "technology",
+      "concept": "Cream-and-red tin toy robot shell.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_pink",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "hologram-shift": {
+      "label": "Hologram Shift",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "technology",
+      "concept": "Hologram shimmer that shifts lilac to mint.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_mint",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "first-light-ai": {
+      "label": "First Light AI",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "technology",
+      "concept": "The first sunrise after boot: warm gold under a sky glow.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "confetti-pop": {
+      "label": "Confetti Pop",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "festival",
+      "concept": "Confetti-flecked cream party coat.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_butter_belly",
+          "feet": "curlet_peach_feet",
+          "curl": "curl_pink",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "paper-lantern": {
+      "label": "Paper Lantern",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "festival",
+      "concept": "Rice-paper lantern glow with a tassel curl.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_sakura",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_butter_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "fireworks-fall": {
+      "label": "Fireworks Fall",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "festival",
+      "concept": "Night-sky coat dusted with falling sparks.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "masquerade-vale": {
+      "label": "Masquerade Vale",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "festival",
+      "concept": "Masquerade velvet with a pearl-drop mask bud.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_fern",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "millennium-parade": {
+      "label": "Millennium Parade",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "festival",
+      "concept": "Parade-float gold under a thousand lanterns.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "dawn-mist": {
+      "label": "Dawn Mist",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "celestial",
+      "concept": "First-pale peach mist coat.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_peach",
+          "belly": "curlet_peach_belly",
+          "feet": "curlet_mint_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "dusk-ember": {
+      "label": "Dusk Ember",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "noctule"],
+      "family": "celestial",
+      "concept": "Last warm maple light cooling into violet.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_maple_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink"
+        }
+      }
+    },
+    "comet-trail": {
+      "label": "Comet Trail",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "celestial",
+      "concept": "Comet-ice coat with a trailing sparkle curl.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_mint",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "starlit-night": {
+      "label": "Starlit Night",
+      "rarity": "epic",
+      "status": "playable",
+      "bodies": ["curlet"],
+      "family": "celestial",
+      "concept": "The night-sky coat: deep navy, star sheen, mint bud.",
+      "presentation": {
+        "finish": "starlit",
+        "pattern": "star",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_midnight_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_mint",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "midnight" }
+    },
+    "aurora-veil": {
+      "label": "Aurora Veil",
+      "rarity": "legendary",
+      "status": "provisional",
+      "bodies": ["curlet"],
+      "family": "celestial",
+      "concept": "The legendary veil: lilac pearl over midnight feet, sky curl and a warm lantern bud.",
+      "presentation": {
+        "finish": "pearl",
+        "pattern": "arc",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      },
+      "binding": { "species": "curlet", "variant": "aurora" }
+    },
+    "ember-sprite": {
+      "label": "Ember Sprite",
+      "rarity": "common",
+      "status": "planned",
+      "bodies": ["cinderpuff"],
+      "family": "mythical",
+      "concept": "Hearth-ash coat with one live ember bud.",
+      "presentation": {
+        "finish": "velvet",
+        "colors": {
+          "body": "curlet_maple",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink"
+        }
+      },
+      "attachments": [
+        { "socket": "crown-side", "option": "ember_bud", "note": "The one live ember this sprite carries." }
+      ]
+    },
+    "frost-troll-lad": {
+      "label": "Frost Troll Lad",
+      "rarity": "uncommon",
+      "status": "planned",
+      "bodies": ["curlet", "grubbin"],
+      "family": "mythical",
+      "concept": "Glacier-teal lad with an icicle-tipped curl.",
+      "presentation": {
+        "finish": "vinyl",
+        "colors": {
+          "body": "curlet_mint",
+          "belly": "curlet_mint_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "thunder-drum": {
+      "label": "Thunder Drum",
+      "rarity": "rare",
+      "status": "planned",
+      "bodies": ["nimbus"],
+      "family": "mythical",
+      "concept": "Storm-cloud coat; the bud hums before the rain.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_midnight",
+          "belly": "curlet_lilac_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_pink",
+          "bud": "bud_glow",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      },
+      "attachments": [{ "socket": "crown-side", "option": "weather_bud", "note": "The bud that hums before the rain." }]
+    },
+    "dragons-hoard": {
+      "label": "Dragon's Hoard",
+      "rarity": "epic",
+      "status": "planned",
+      "bodies": ["curlet", "cinderpuff"],
+      "family": "mythical",
+      "concept": "Coin-gilded scales among hoard shadows.",
+      "presentation": {
+        "finish": "pearl",
+        "colors": {
+          "body": "curlet_butter",
+          "belly": "curlet_maple_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_maple",
+          "bud": "bud_glow",
+          "cheek": "cheek",
+          "eye": "face_ink_deep"
+        }
+      }
+    },
+    "star-weaver": {
+      "label": "Star Weaver",
+      "rarity": "legendary",
+      "status": "planned",
+      "bodies": ["curlet", "nimbus"],
+      "family": "mythical",
+      "concept": "Weaver of constellations in star-silk.",
+      "presentation": {
+        "finish": "starlit",
+        "colors": {
+          "body": "curlet_lilac",
+          "belly": "curlet_sakura_belly",
+          "feet": "curlet_midnight_feet",
+          "curl": "curl_sky",
+          "bud": "bud_white",
+          "cheek": "cheek_soft",
+          "eye": "face_ink_deep"
+        }
+      }
+    }
+  },
+  "tileRewards": {
+    "forest_clearing": {
+      "label": "Forest Clearing",
+      "rarity": "common",
+      "habitat": "forest",
+      "tile": "meadow",
+      "status": "provisional"
+    },
+    "forest_trail": {
+      "label": "Forest Trail",
+      "rarity": "common",
+      "habitat": "forest",
+      "tile": "path_straight",
+      "status": "provisional"
+    },
+    "forest_trail_end": {
+      "label": "Trail End Nook",
+      "rarity": "common",
+      "habitat": "forest",
+      "tile": "path_end",
+      "status": "provisional"
+    },
+    "forest_trail_corner": {
+      "label": "Trail Corner",
+      "rarity": "common",
+      "habitat": "forest",
+      "tile": "path_corner",
+      "status": "provisional"
+    },
+    "park_lawn": {
+      "label": "Open Park Lawn",
+      "rarity": "common",
+      "habitat": "park",
+      "tile": "meadow",
+      "materials": { "grass_cap": "moss" },
+      "status": "provisional"
+    },
+    "forest_pool": {
+      "label": "Forest Pool",
+      "rarity": "uncommon",
+      "habitat": "forest",
+      "tile": "pond",
+      "status": "provisional"
+    },
+    "park_pond": {
+      "label": "Model-Boat Pond",
+      "rarity": "uncommon",
+      "habitat": "park",
+      "tile": "pond",
+      "status": "provisional"
+    },
+    "forest_trail_junction": {
+      "label": "Trail Junction",
+      "rarity": "rare",
+      "habitat": "forest",
+      "tile": "path_tee",
+      "status": "provisional"
+    },
+    "park_junction": {
+      "label": "Avenue Junction",
+      "rarity": "rare",
+      "habitat": "park",
+      "tile": "path_tee",
+      "status": "provisional"
+    }
+  },
+  "objectRewards": {
+    "flower_white": {
+      "label": "White Flower Patch",
+      "rarity": "common",
+      "object": "flower_patch",
+      "variant": "white",
+      "status": "provisional"
+    },
+    "flower_yellow": {
+      "label": "Yellow Flower Patch",
+      "rarity": "common",
+      "object": "flower_patch",
+      "variant": "yellow",
+      "status": "provisional"
+    },
+    "bush_blossom": {
+      "label": "Blossoming Bush",
+      "rarity": "uncommon",
+      "object": "bush_round",
+      "variant": "blossom",
+      "status": "provisional"
+    },
+    "reed_bank": {
+      "label": "Reed Bank",
+      "rarity": "uncommon",
+      "object": "reeds",
+      "variant": "green",
+      "status": "provisional"
+    },
+    "lily_pink": {
+      "label": "Pink Lily Pads",
+      "rarity": "rare",
+      "object": "lily_pads",
+      "variant": "pink",
+      "status": "provisional"
+    },
+    "mossy_oak_log": {
+      "label": "Mossy Oak Log",
+      "rarity": "rare",
+      "object": "log_mossy",
+      "variant": "oak",
+      "status": "provisional"
+    },
+    "sentinel_tree": {
+      "label": "Sentinel Hybrid Tree",
+      "rarity": "epic",
+      "object": "hybrid_tree_v2",
+      "variant": "green",
+      "status": "provisional"
+    },
+    "canopy_tree": {
+      "label": "High-Canopy Hybrid Tree",
+      "rarity": "epic",
+      "object": "hybrid_tree_v4",
+      "variant": "green",
+      "status": "provisional"
+    },
+    "landmark_tree": {
+      "label": "Landmark Hybrid Tree",
+      "rarity": "legendary",
+      "object": "hybrid_tree_v3",
+      "variant": "green",
+      "status": "provisional"
+    }
+  },
+  "capsules": {
+    "habitat": {
+      "label": "Habitat Capsule",
+      "cost": 240,
+      "rarityWeights": { "common": 55, "uncommon": 28, "rare": 12, "epic": 4, "legendary": 1 },
+      "note": "Rolls a rarity, then a tile or decoration in that tier. Forest and provisional Park tiles can drop."
+    },
+    "style": {
+      "label": "Style Capsule",
+      "cost": 150,
+      "rarityWeights": { "common": 55, "uncommon": 28, "rare": 12, "epic": 4, "legendary": 1 },
+      "note": "Rolls a skin: rarity tier by the global curve, then uniformly among that tier's acquirable skins."
+    }
+  },
+  "capacities": [
+    { "tiles": 9, "creatures": 3, "cost": 0 },
+    { "tiles": 18, "creatures": 6, "cost": 350 },
+    { "tiles": 27, "creatures": 9, "cost": 800 },
+    { "tiles": 36, "creatures": 12, "cost": 1600 }
+  ],
+  "exchangeDew": { "common": 10, "uncommon": 20, "rare": 45, "epic": 100, "legendary": 250 }
+}

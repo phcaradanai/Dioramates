@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-005",
+  "slug": "vampuff",
+  "name": "Vampuff",
+  "family": "noctule",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#947EAD",
+    "#B9829C",
+    "#694F82",
+    "#E4B1BA"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-005_BaseColor.png",
+  "parts": {
+    "ears": "bat",
+    "wings": "bat_web",
+    "tail": "swirl_tail",
+    "expression": "fang_smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.glb"
+}

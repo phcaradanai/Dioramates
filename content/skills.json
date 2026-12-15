@@ -1,0 +1,2285 @@
+{
+  "$schema": "../schemas/skills.schema.json",
+  "meta": {
+    "id": "skills",
+    "title": "Specialist skill registry",
+    "version": 1,
+    "status": "provisional",
+    "bible": "13-hybrid-pipeline-and-skills.md",
+    "notes": "Project-scope third-party agent skills (ADR 0021): where each came from (repository, pinned commit, licence), what was inspected, what was left out, and what it was actually used for. Status ladder: installed, used (a real task, with evidence), validated (a with/without benchmark improved the result). Installing is not validating. Whether this registry is a standard is a human decision like every other section."
+  },
+  "sources": {
+    "blender-skills": {
+      "name": "EL4CTEO/blender-skills",
+      "repo": "https://github.com/EL4CTEO/blender-skills",
+      "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+      "version": "1.4.3",
+      "license": "MIT",
+      "licenseFiles": ["LICENSE"],
+      "requires": "Blender 5.2 or newer (verified by its authors on 5.3; Blender 5.3 is installed here). Runs headless through `blender -b`; the Blender MCP add-on is optional and was not connected.",
+      "group": "A",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "Every text file of the 14 selected skills was scanned (network, install, destructive, credential, global-config, prompt-injection and dynamic-exec patterns). 7 lines flagged, all benign: an importlib.reload usage example, subprocess.run of Blender and wslpath in run_in_blender.py, one Windows path note. The other 13 skills had no flagged line.",
+        "executables": [
+          "scripts/run_in_blender.py (blender-core): read in full. It only locates blender.exe and runs `blender -b --factory-startup -P <script>`; it is the one runner used.",
+          "scripts/_bpyx.py: the same 4.5 kB helper copied into every skill (hash-identical); imported by the other scripts.",
+          "Other scripts run inside Blender on our own meshes (qa_check, review_shots, turntable, export_asset, ...). Each is read in full before its first run and then listed in that skill's scriptsRead.",
+          "The repository's install/, cli/blender-skills.js, package.json and .claude-plugin/ (installers and a plugin manifest) are not copied and never run."
+        ],
+        "notes": "The repository's own AGENTS.md says \"run the scripts, do not read them\". That is not followed: a script is read before it is run."
+      },
+      "excluded": [
+        "install/, cli/, .claude-plugin/, package.json: installers and the plugin manifest",
+        "the 14 skills of the repository that the Milestone 03 brief does not name",
+        "agents/ manifests (other agent products)"
+      ]
+    },
+    "mengto-skills": {
+      "name": "MengTo/Skills",
+      "repo": "https://github.com/MengTo/Skills",
+      "commit": "ba28b61832ce9e857492439144b7807f6be81060",
+      "version": "unversioned",
+      "license": "MIT",
+      "licenseFiles": ["LICENSE"],
+      "requires": "nothing for the instructions; a few skills describe browser capture with playwright-core (not installed, not followed).",
+      "group": "B",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "All files of the 17 named skills were scanned, demos included. Hits are inside the demos' vendored three.min.js (not copied) and one `npm i playwright-core` line in game-dev-character-model/SKILL.md (an instruction to install into a scratch folder; not followed).",
+        "executables": [
+          "game-dev-character-model/scripts/capture.mjs (needs playwright-core): not run.",
+          "build-rigged-game-assets/scripts/validate_asset_manifest.py: a manifest validator; not run until read in full.",
+          "render-depth-snow/assets/snow.mjs and animate-procedural-birds/references/check-perch.cjs: sample code, study only."
+        ],
+        "notes": "The 17 skills are tutorials written for demos that vendor an old three.min.js; their techniques are adapted to our renderer (three r187) rather than copied."
+      },
+      "excluded": [
+        "demo/ folders: vendored three.min.js (up to 608 kB each), preview images, demo pages",
+        "agents/openai.yaml manifests",
+        "assets/viewer.html",
+        "the other ~270 skills of the repository"
+      ]
+    },
+    "cloudai-threejs": {
+      "name": "CloudAI-X/threejs-skills",
+      "repo": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "version": "unversioned",
+      "license": "MIT",
+      "licenseFiles": ["LICENSE"],
+      "requires": "nothing (reference text only; no scripts)",
+      "group": "C",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "The 10 SKILL.md files were scanned. 27 lines flagged: 26 `npx @gltf-transform/cli` examples in threejs-asset-pipeline (instructions to run an npm tool on demand; not followed, see ADR 0021) and one fetch() example in threejs-loaders.",
+        "executables": ["none ship"],
+        "notes": "Written for three r186 and WebGPU/TSL-first. The project keeps WebGLRenderer (ADR 0013, point 4); skills of this source are read for the geometry, material, lighting and performance reasoning, not for the API surface."
+      },
+      "excluded": ["the 3 skills of the repository the brief does not name"]
+    },
+    "gamedev-awesome": {
+      "name": "gamedev-skills/awesome-gamedev-agent-skills",
+      "repo": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "38c4a0267b7fc7e454a53186992ba30d209f04ac",
+      "version": "unversioned",
+      "license": "Apache-2.0",
+      "licenseFiles": ["LICENSE", "NOTICE"],
+      "requires": "nothing for the instructions; create-game-assets ships Python scripts that need Pillow (not installed, not run).",
+      "group": "D",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "All files of the 8 named disciplines were scanned: 2 flagged lines, both the words \"content credentials\" (C2PA) in a provenance note. No install, network or destructive pattern.",
+        "executables": [
+          "create-game-assets/scripts/asset_report.py and build_preview_sheet.py: not run (they need Pillow; requirements.txt is not copied)."
+        ],
+        "notes": "Apache-2.0: LICENSE and NOTICE travel with the skills in .claude/skills/_third_party/gamedev-awesome/."
+      },
+      "excluded": [
+        "requirements.txt (dependency install)",
+        "agents/ manifests",
+        "the other disciplines of the repository"
+      ]
+    },
+    "forgeskills": {
+      "name": "sekaikx/ForgeSkills",
+      "repo": "https://github.com/sekaikx/ForgeSkills",
+      "commit": "cefbba0720b58b110a2e8ab36e71e46246ea1e29",
+      "version": "unversioned",
+      "license": "Apache-2.0",
+      "licenseFiles": ["LICENSE"],
+      "requires": "nothing (reference text only)",
+      "group": "E",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "The selected skills were scanned: no flagged line.",
+        "executables": [
+          "none ship in the selected skills (the repository has a tools/ folder and requirements.txt that are not copied)"
+        ],
+        "notes": "The repository has no NOTICE file, so only LICENSE travels with the skills."
+      },
+      "excluded": [
+        "tools/, requirements.txt",
+        "~20 skills of the repository outside this project's scope (Godot, Unity, bosses, concept design, GIS worlds)"
+      ]
+    },
+    "emilio-threejs": {
+      "name": "emiliodominguez/threejs-skills",
+      "repo": "https://github.com/emiliodominguez/threejs-skills",
+      "commit": "ac4464c88ea395fc7df938de8db912b81d18c768",
+      "version": "0.1.0",
+      "license": "MIT",
+      "licenseFiles": ["LICENSE"],
+      "requires": "a Chromium/Chrome/Edge for the render scripts (found on this machine); Node.",
+      "group": "E",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "The 3 selected skills were scanned: 15 lines flagged, all expected for their purpose: scripts launch Chrome through the DevTools protocol (render.mjs, doctor.mjs) or call `npx @gltf-transform/cli` (optimize.mjs); one base64 decode.",
+        "executables": [
+          "threejs-scene-doctor/scripts/doctor.mjs, threejs-model-inspect/scripts/{inspect,render}.mjs, convert_blender.py, threejs-model-optimize/scripts/optimize.mjs: copied as text, not run until read in full.",
+          "install.sh and profiles.json of the repository: not copied, never run."
+        ],
+        "notes": "ADR 0013 (Milestone 02) recorded this source as \"scripts use network APIs and tokens: not run\". The text of the three selected skills was re-read in Milestone 03: nothing there sends data off the machine; the installer remains out."
+      },
+      "excluded": [
+        "install.sh, profiles.json, scripts/ of the repository root",
+        "threejs-assets (downloads third-party models: AGENTS.md rule 5)",
+        "skills whose names collide with the CloudAI-X set (geometry, materials, lighting, ...)",
+        "assets/viewer.html pages"
+      ]
+    },
+    "scottstts-threejs": {
+      "name": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "repo": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "commit": "9384ecd3073733427b21748eb07d10b288142392",
+      "version": "0.14.1",
+      "license": "MIT",
+      "licenseFiles": ["LICENSE"],
+      "requires": "nothing for the instructions",
+      "group": "E",
+      "inspection": {
+        "date": "2026-12-11",
+        "scan": "The 4 selected skills were scanned through git objects (the Windows checkout of this repository failed): 2 benign hits in files that are not copied (a GPL text, a shader line).",
+        "executables": [
+          "threejs-visual-validation/scripts/measure.py and threejs-camera-direction/scripts/camera-solve.mjs: copied as text, not run until read in full."
+        ],
+        "notes": "threejs-precipitation-surfaces ships a GPL-3.0 licensed rain example and ~9 MB of textures. The examples/ and assets/ folders are NOT copied and their code is not read: only the MIT-licensed SKILL.md and references are installed, so no GPL-derived code can enter the project."
+      },
+      "excluded": [
+        "threejs-precipitation-surfaces/assets/ and examples/ (GPL-3.0 licensed rain example, 9 MB of textures)",
+        "the ~24 other skills of the repository",
+        "agents/ manifests"
+      ]
+    }
+  },
+  "skills": {
+    "blender-core": {
+      "source": "blender-skills",
+      "path": "skills/blender-core",
+      "role": "Technical Artist",
+      "summary": "Headless Blender runner, scene conventions (1 unit = 1 m) and the verify-by-render routine every Blender task here starts from.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": {
+        "bodyRead": "full",
+        "scriptsRead": ["scripts/run_in_blender.py", "scripts/_bpyx.py", "scripts/env_report.py"]
+      },
+      "exclude": [],
+      "install": {
+        "files": 6,
+        "bytes": 41941,
+        "scripts": 3,
+        "treeHash": "b6965c11dcf69ad0e2660b94ee1957e9796cf54e317a3b84cd5ef23fc8d86945"
+      },
+      "uses": [
+        {
+          "task": "Inspect C01's untouched Curlet source in headless Blender.",
+          "implementation": ["assets/creature/curlet-hero.blend"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Confirmed metre units and three static mesh parts; no skeleton, actions or shape keys."
+        },
+        {
+          "task": "Separate editable Curlet source from the runtime procedural rig in the Studio collection.",
+          "implementation": ["src/studio/collection/catalog.ts"],
+          "evidence": ["reports/c01/README.md", "reports/c01/representations.png"],
+          "result": "Reused the existing Blender source audit; no source assets were changed."
+        },
+        {
+          "task": "Build and export Curlet's metric hero mesh with Blender 5.3 headless.",
+          "implementation": [
+            "tools/assets/build_curlet_hero.py",
+            "assets/creature/curlet-hero.blend",
+            "assets/creature/curlet-hero.glb"
+          ],
+          "evidence": ["tests/hero-art.test.ts", "reports/screenshots/m03-runtime-curlet-turntable.png"],
+          "result": "The exported GLB fits the canonical body parameters and renders on the existing rig."
+        },
+        {
+          "task": "Run native Windows headless authoring, editable save, GLB export and re-import.",
+          "implementation": ["tools/production/blender.mjs", "tools/production/build_fixture.py"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Blender 5.3.0 produced source.blend, a runtime GLB and three six-angle review sheets without a live MCP listener."
+        },
+        {
+          "task": "Build and render editable metric forest massing in headless Blender 5.3.",
+          "implementation": ["tools/production/forest-massing.mjs", "tools/production/forest-massing.py"],
+          "evidence": ["reports/m05/massing.png"],
+          "result": "Four arrangements share one proxy library and a matched camera; the runner saves a metric .blend and renders each scene."
+        },
+        {
+          "task": "Diagnose foliage fidelity loss in the headless Blender tree bake.",
+          "implementation": ["tools/trees/bake_impostor.py", "tools/trees/bake_pack.mjs"],
+          "evidence": ["reports/hybrid/fidelity/README.md"],
+          "result": "The raw passes isolated the inverted view-space normal and separated coverage from depth before atlas packing."
+        },
+        {
+          "task": "P02: Measure the four supplied trees and render the selected landmark at the actual habitat scale.",
+          "implementation": ["content/scenes/forest-glade.json"],
+          "evidence": ["reports/p02/tree-bounds.json", "reports/p02/tree-massing.jpg"],
+          "result": "Blender 5.3 headless measured canopy spans, root reach, and the metric silhouette. The layout uses tree_v3 at scale 1."
+        },
+        {
+          "task": "Measure and prepare the six additional user-supplied tree meshes for the shared runtime.",
+          "implementation": [
+            "tools/trees/sources.json",
+            "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+            "public/assets/environment/tree-lab/tree_coconut.runtime.glb",
+            "public/assets/environment/tree-lab/tree_dungeon.runtime.glb",
+            "public/assets/environment/tree-lab/tree_grape.runtime.glb",
+            "public/assets/environment/tree-lab/tree_hollow.runtime.glb",
+            "public/assets/environment/tree-lab/tree_mushroom.runtime.glb"
+          ],
+          "evidence": ["reports/trees/integration-table.json", "reports/trees/integration-table.md"],
+          "result": "Blender 5.3 measured 3.4–3.8 m height and root footprints; mesh derivatives were retained, with winding/z-fighting QA findings recorded as limitations."
+        },
+        {
+          "task": "Prepare source-faithful runtime derivatives and metric metadata for the six A01 body families.",
+          "implementation": [
+            "public/assets/creature/pipkin/pipkin.runtime.glb",
+            "public/assets/creature/puddlim/puddlim.runtime.glb",
+            "public/assets/creature/cinderpuff/cinderpuff.runtime.glb",
+            "public/assets/creature/nimbus/nimbus.runtime.glb",
+            "public/assets/creature/noctule/noctule.runtime.glb",
+            "public/assets/creature/grubbin/grubbin.runtime.glb"
+          ],
+          "evidence": [
+            "reports/creatures/a01-source-inventory.json",
+            "reports/creatures/a01-runtime-table.md",
+            "reports/creatures/qa"
+          ],
+          "result": "Blender 5.3 kept family meshes modular and preserved names/materials/attributes, added socket empties, and removed Nimbus mouth coplanar pairs in the derivative; source hashes and runtime metadata are recorded."
+        },
+        {
+          "task": "Build and export Solstice on the Cinderpuff R2 foundation.",
+          "implementation": [
+            "tools/assets/cinderpuff_q4/build.py",
+            "assets/creature/variants/cinderpuff/CIN-008-solstice-q4/CIN-008-q4-source.blend"
+          ],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/hero.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/model.json"
+          ],
+          "result": "Blender 5.3 saved an editable source, packed the albedo and exported a grounded GLB."
+        },
+        {
+          "task": "Revise only the three Solstice flame lobes and the finish on the existing Q4 model.",
+          "implementation": ["tools/assets/cinderpuff_q4/revision02.py"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/model.json",
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/geometry-lock.json"
+          ],
+          "result": "Saved an editable revision with 12,092 triangles and the original dimensions."
+        },
+        {
+          "task": "Produce the eight Cinderpuff Q4 collection candidates.",
+          "implementation": ["tools/assets/cinderpuff_q4/collection.py"],
+          "evidence": ["reports/art-production/cinderpuff-q4/collection/CIN-008/geometry-lock.json"],
+          "result": "Locked the R02 anatomy and produced eight editable Q4 sources and GLBs."
+        },
+        {
+          "task": "Produce the Nimbus Q4 family for a single review.",
+          "implementation": ["tools/assets/nimbus_q4/collection.py", "tools/assets/nimbus_q4/shots.py"],
+          "evidence": [
+            "reports/art-production/nimbus-q4/collection/NIM-001/model.json",
+            "reports/art-production/nimbus-q4/collection/NIM-001/hero.png"
+          ],
+          "result": "Saved eight editable sources and rendered the reimported GLBs with Cycles."
+        },
+        {
+          "task": "Build and inspect Noctule Q4 R01.",
+          "implementation": ["tools/assets/noctule_q4/build_family.py"],
+          "evidence": ["reports/art-production/noctule-q4/collection/NOC-001/model.json"],
+          "result": "Saved eight editable sources and reimported their runtime GLBs for Cycles."
+        }
+      ],
+      "overlaps": [],
+      "limitations": [
+        "Needs Blender 5.2+; the live MCP link was not available, so everything runs headless through run_in_blender.py."
+      ]
+    },
+    "blender-sculpting": {
+      "source": "blender-skills",
+      "path": "skills/blender-sculpting",
+      "role": "3D Artist",
+      "summary": "Soft organic hero forms (creature body, tree crowns) when procedural shapes read as stacked primitives.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 18261,
+        "scripts": 2,
+        "treeHash": "24dc2ffd06eb15f6a35b961c4adbaa420a67dfb3a5b23baca73deb233dc14fef"
+      },
+      "uses": [
+        {
+          "task": "Shape Curlet's body, feet and curl with soft, continuous surfaces.",
+          "implementation": ["tools/assets/build_curlet_hero.py", "assets/creature/curlet-hero.blend"],
+          "evidence": [
+            "reports/screenshots/m03-hero-creature-review.png",
+            "reports/screenshots/m03-runtime-curlet-turntable.png"
+          ],
+          "result": "Rounded silhouette preserved around the existing face; planted-foot rig and variant finishes are unchanged."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "blender-hardsurface-modeling": {
+      "source": "blender-skills",
+      "path": "skills/blender-hardsurface-modeling",
+      "role": "3D Artist",
+      "summary": "Bevel and weighted-normal stacks for chunky rounded props and tile edges (soft bevels, matte vinyl).",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 15556,
+        "scripts": 2,
+        "treeHash": "0f08f54cc27afc654a41b231769cc9b5e2f275bb42853a654a11718b8fd5b01d"
+      },
+      "uses": [
+        {
+          "task": "Produce the Nimbus Q4 family for a single review.",
+          "implementation": ["tools/assets/nimbus_q4/collection.py"],
+          "evidence": [
+            "reports/art-production/nimbus-q4/collection/NIM-005/detail.png",
+            "reports/art-production/nimbus-q4/collection/NIM-005/blender-qa.json"
+          ],
+          "result": "Beveled the front and rear lightning profiles before triangulation. Game QA found no coplanar overlap."
+        }
+      ],
+      "overlaps": [],
+      "limitations": [
+        "Applied the bevel and profile guidance with native BMesh. The optional modifier-stack scripts were not run."
+      ]
+    },
+    "blender-geometry-nodes": {
+      "source": "blender-skills",
+      "path": "skills/blender-geometry-nodes",
+      "role": "Environment Artist",
+      "summary": "Parametric tree crowns and branch networks as geometry-node trees, baked to GLB for the three tree variants.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 24359,
+        "scripts": 2,
+        "treeHash": "22c0adbc5e463784f1b8884b09cd37ebab4971b9d751986deb9ecbd972b1a45d"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "blender-environment-kits": {
+      "source": "blender-skills",
+      "path": "skills/blender-environment-kits",
+      "role": "Environment Artist",
+      "summary": "Modular kit and scatter thinking for the forest set dressing.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 5,
+        "bytes": 39413,
+        "scripts": 4,
+        "treeHash": "19b381d1f6fa5ad17b59d23a52dad34ae3b44a8679aa83738c666ee89abf7e1f"
+      },
+      "uses": [
+        {
+          "task": "Block out the modular glade using metric terrain and shared prop envelopes.",
+          "implementation": ["content/scenes/forest-glade.json", "tools/production/forest-massing.py"],
+          "evidence": ["reports/m05/massing.png", "tests/compositions.test.ts"],
+          "result": "Compared the same tile footprint with three canopy masses, connected paths and distinct activity clearings."
+        }
+      ],
+      "overlaps": [],
+      "limitations": [
+        "Used the kit and metric blockout guidance, not the upstream scripts; the project generates proxies from canonical game data."
+      ]
+    },
+    "blender-retopology-uv": {
+      "source": "blender-skills",
+      "path": "skills/blender-retopology-uv",
+      "role": "Technical Artist",
+      "summary": "Clean quad topology and UV layout for the hero meshes.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 5,
+        "bytes": 24561,
+        "scripts": 4,
+        "treeHash": "05b7d92c828ba12db51b3541790205fc48160f6dcafa11911d5fd36a80a0bf8d"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "blender-pbr-materials": {
+      "source": "blender-skills",
+      "path": "skills/blender-pbr-materials",
+      "role": "Technical Artist",
+      "summary": "Material parameter conventions that map onto content/materials.json finishes.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 25369,
+        "scripts": 2,
+        "treeHash": "2058d095352cdd8d6c2aa910b66a4e5774f65f08043b411fbb82c4411c63602b"
+      },
+      "uses": [
+        {
+          "task": "Build dielectric ivory pearl and champagne thermal anatomy in Solstice.",
+          "implementation": [
+            "tools/assets/cinderpuff_q4/solstice-materials.json",
+            "assets/creature/variants/cinderpuff/CIN-008-solstice-q4/CIN-008-q4.runtime.glb"
+          ],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/hero.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/horn.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/runtime.json"
+          ],
+          "result": "Visible warmth comes from sRGB albedo, linear pigment, transmission, film and coat. No emission."
+        },
+        {
+          "task": "Refine Solstice champagne, ivory and lavender color with dielectric coats and optical depth.",
+          "implementation": ["tools/assets/cinderpuff_q4/revision02-materials.json"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/detail-comparison.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/khronos.json"
+          ],
+          "result": "Stock glTF iridescence and shallow volume use the revised linear pigment with zero metallic or emissive contribution."
+        },
+        {
+          "task": "Produce the eight Cinderpuff Q4 collection candidates.",
+          "implementation": ["tools/assets/cinderpuff_q4/collection.py"],
+          "evidence": ["reports/art-production/cinderpuff-q4/collection/CIN-008/runtime.json"],
+          "result": "SolarGold retains metallic, clearcoat and thin film through stock GLTFLoader."
+        },
+        {
+          "task": "Produce the Nimbus Q4 family for a single review.",
+          "implementation": ["tools/assets/nimbus_q4/collection.py"],
+          "evidence": [
+            "reports/art-production/nimbus-q4/collection/NIM-002/runtime.json",
+            "reports/art-production/nimbus-q4/collection/NIM-008/runtime.json"
+          ],
+          "result": "Checked droplet transmission, coated cloud vinyl and opal upgrades on loaded GLBs."
+        },
+        {
+          "task": "Build and inspect Noctule Q4 R01.",
+          "implementation": ["tools/assets/noctule_q4/build_family.py"],
+          "evidence": ["reports/art-production/noctule-q4/collection/NOC-008/hero.png"],
+          "result": "Used mapped gradients and optical extensions for Nyxora."
+        }
+      ],
+      "overlaps": [],
+      "limitations": [
+        "Solstice uses the material constraints in custom project code. The skill’s packaged scripts were not run."
+      ]
+    },
+    "blender-lighting-lookdev": {
+      "source": "blender-skills",
+      "path": "skills/blender-lighting-lookdev",
+      "role": "Visual QA Reviewer",
+      "summary": "Turntable and lookdev renders: the multi-angle previews of the creature and trees.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 17728,
+        "scripts": 2,
+        "treeHash": "03818dc7051011fcf662b9b21f86ecf8bee8b7afb155f9604112ef189a4b8cff"
+      },
+      "uses": [],
+      "overlaps": ["threejs-lighting", "light-a-threejs-workspace"],
+      "limitations": []
+    },
+    "blender-facial-shapekeys": {
+      "source": "blender-skills",
+      "path": "skills/blender-facial-shapekeys",
+      "role": "Character and Motion Artist",
+      "summary": "Expression shape keys for the creature face (blink, smile, sleepy).",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 15816,
+        "scripts": 2,
+        "treeHash": "0f0a8506036c9e68e6ad82870f456e541018df0fafdf3ea1c7cd9f4222782a43"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "blender-character-rigging": {
+      "source": "blender-skills",
+      "path": "skills/blender-character-rigging",
+      "role": "Character and Motion Artist",
+      "summary": "Rig conventions and checks. The runtime rig stays procedural; a Blender body mesh follows it.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 6,
+        "bytes": 39641,
+        "scripts": 5,
+        "treeHash": "7e4206ea827c6ac72933df8b13048157f315a3bafa197ca9427e7372c0652365"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "blender-animation": {
+      "source": "blender-skills",
+      "path": "skills/blender-animation",
+      "role": "Character and Motion Artist",
+      "summary": "Authored clips and loop checks where an authored clip beats the procedural spring pose.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": ["scripts/loop_check.py", "scripts/_bpyx.py"] },
+      "exclude": [],
+      "install": {
+        "files": 5,
+        "bytes": 34357,
+        "scripts": 4,
+        "treeHash": "dc77c68d51509ef76d59fb7a0101d4ae3e74a87f13dcd16a859f9c37365d9613"
+      },
+      "uses": [
+        {
+          "task": "Determine whether C01's source has reusable authored animation.",
+          "implementation": ["assets/creature/curlet-hero.blend"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Probed Blender action, armature and shape-key counts; the temporary source has none."
+        },
+        {
+          "task": "Author and test the fixture's bone and morph animation.",
+          "implementation": ["tools/production/build_fixture.py"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "The pinned loop check reported no pops or hitches on the source action or the Blender round trip."
+        }
+      ],
+      "overlaps": ["animation-systems", "threejs-animation"],
+      "limitations": []
+    },
+    "blender-game-optimization": {
+      "source": "blender-skills",
+      "path": "skills/blender-game-optimization",
+      "role": "Technical Artist",
+      "summary": "Triangle budgets, LODs and mesh statistics for GLB assets.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 22234,
+        "scripts": 3,
+        "treeHash": "d4898cffa34aadae41cffa083194c4ec1531ce21c352fc1488bd5c2155b7ab14"
+      },
+      "uses": [],
+      "overlaps": ["gamedev-performance", "threejs-performance"],
+      "limitations": []
+    },
+    "blender-export-pipelines": {
+      "source": "blender-skills",
+      "path": "skills/blender-export-pipelines",
+      "role": "Technical Artist",
+      "summary": "GLB export settings that three's GLTFLoader reads without conversion.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 7,
+        "bytes": 34744,
+        "scripts": 2,
+        "treeHash": "dbcb6b5cac24d7addbf953be3a32efcd7e0b3769b64cc181dc80e8024d8512be"
+      },
+      "uses": [],
+      "overlaps": ["threejs-asset-pipeline", "threejs-loaders"],
+      "limitations": []
+    },
+    "blender-asset-qa": {
+      "source": "blender-skills",
+      "path": "skills/blender-asset-qa",
+      "role": "Visual QA Reviewer",
+      "summary": "Automated asset QA (scale, normals, topology, UVs) before an asset enters the project.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": {
+        "bodyRead": "full",
+        "scriptsRead": ["scripts/qa_check.py", "scripts/review_shots.py", "scripts/_bpyx.py"]
+      },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 37401,
+        "scripts": 3,
+        "treeHash": "a91e7078eefaa46c79acec4d4f99b24edf363b3cbaa16f8878d8f5e2e51a68a2"
+      },
+      "uses": [
+        {
+          "task": "Check Curlet's body, feet and tail before GLB delivery and in the runtime.",
+          "implementation": ["tests/hero-art.test.ts", "tools/assets/build_curlet_hero.py"],
+          "evidence": [
+            "reports/screenshots/m03-hero-creature-review.png",
+            "reports/screenshots/m03-runtime-ao.png",
+            "reports/m03/art-acceptance.json"
+          ],
+          "result": "Three mesh QA checks passed; exported face fit, material mapping and multi-angle runtime rendering checked."
+        },
+        {
+          "task": "Check source and re-imported Blender fixture and inspect its real silhouette/topology sheets.",
+          "implementation": ["tools/production/build_fixture.py"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Pinned QA passed both meshes on both sides of export; inspected solid and wire contact sheets at six angles."
+        },
+        {
+          "task": "P02: Check the integrated landmark against its source and validate ground-level placement.",
+          "implementation": ["content/objects.json", "content/scenes/forest-glade.json"],
+          "evidence": ["reports/p02/tree-bounds.json", "reports/p02/tree-massing.jpg", "reports/p02/matched-layout.jpg"],
+          "result": "Measured the source and live fidelity asset without editing either. Removed misleading trunk-side rest points after measuring the root band; actual placement was checked from multiple angles."
+        },
+        {
+          "task": "Inspect the six new tree runtime derivatives with the Blender asset QA routines.",
+          "implementation": [
+            "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+            "public/assets/environment/tree-lab/tree_coconut.runtime.glb",
+            "public/assets/environment/tree-lab/tree_dungeon.runtime.glb",
+            "public/assets/environment/tree-lab/tree_grape.runtime.glb",
+            "public/assets/environment/tree-lab/tree_hollow.runtime.glb",
+            "public/assets/environment/tree-lab/tree_mushroom.runtime.glb"
+          ],
+          "evidence": ["reports/trees/qa"],
+          "result": "QA reported winding/z-fighting findings; source-faithful geometry was retained unchanged."
+        },
+        {
+          "task": "Use existing source integrity evidence when preparing the Studio collection.",
+          "implementation": ["src/studio/collection/catalog.ts"],
+          "evidence": ["reports/c01/README.md", "reports/c01/representations.png", "reports/p02/tree-bounds.json"],
+          "result": "Used prior Curlet and tree source checks to distinguish original artwork from runtime representations; no new meshes were generated."
+        },
+        {
+          "task": "Run source, pre-export and runtime Blender QA for the six A01 derivatives.",
+          "implementation": [
+            "public/assets/creature/pipkin/pipkin.runtime.glb",
+            "public/assets/creature/puddlim/puddlim.runtime.glb",
+            "public/assets/creature/cinderpuff/cinderpuff.runtime.glb",
+            "public/assets/creature/nimbus/nimbus.runtime.glb",
+            "public/assets/creature/noctule/noctule.runtime.glb",
+            "public/assets/creature/grubbin/grubbin.runtime.glb"
+          ],
+          "evidence": ["reports/creatures/qa"],
+          "result": "All six runtime files passed the game QA profile; Nimbus went from six source mouth z-fight pairs to zero after derivative repair."
+        },
+        {
+          "task": "Inspect Solstice geometry, UVs and bindings after welding the inherited seams.",
+          "implementation": ["assets/creature/variants/cinderpuff/CIN-008-solstice-q4/CIN-008-q4-source.blend"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/blender-qa.json",
+            "reports/art-production/cinderpuff-q4/CIN-008/three-clay.png"
+          ],
+          "result": "The game profile passed with zero errors, warnings, floating parts or z-fighting."
+        },
+        {
+          "task": "Check Revision 02 crest and preserved Solstice meshes.",
+          "implementation": ["tools/assets/cinderpuff_q4/revision02.py"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/blender-qa.json",
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/detail-comparison.png"
+          ],
+          "result": "The Blender game profile passed. The retained geometry, UVs and socket transforms matched the previous source."
+        },
+        {
+          "task": "Produce the eight Cinderpuff Q4 collection candidates.",
+          "implementation": ["tools/assets/cinderpuff_q4/anatomy.py"],
+          "evidence": ["reports/art-production/cinderpuff-q4/collection/CIN-003/blender-qa.json"],
+          "result": "Corrected shared tail roots. Game-profile QA retains mirrored Signature Eye UV warnings."
+        },
+        {
+          "task": "Produce the Nimbus Q4 family for a single review.",
+          "implementation": ["tools/assets/nimbus_q4/cloud.py", "tools/assets/nimbus_q4/collection.py"],
+          "evidence": [
+            "reports/art-production/nimbus-q4/collection/NIM-004/blender-qa.json",
+            "reports/art-production/nimbus-q4/collection/NIM-005/blender-qa.json"
+          ],
+          "result": "Corrected the spiral root and bolt edges. The shared eye texture uses stacked UVs."
+        },
+        {
+          "task": "Build and inspect Noctule Q4 R01.",
+          "implementation": ["tools/assets/nimbus_q4/contact.py"],
+          "evidence": ["reports/art-production/noctule-q4/collection/NOC-005/contact.json"],
+          "result": "Adjusted tail paths after mesh checks. All eight assemblies connect through the body."
+        }
+      ],
+      "overlaps": ["threejs-model-inspect"],
+      "limitations": []
+    },
+    "game-dev-character-model": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/game-dev-character-model",
+      "role": "Character and Motion Artist",
+      "summary": "Reference-driven character modelling workflow (silhouette, proportions, face captures), adapted to the soft designer-toy style.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 17763,
+        "scripts": 1,
+        "treeHash": "dd03e40b766eec22430926ddf651a2bdcbd12a756ba7801e09a54891c8f17bf7"
+      },
+      "uses": [],
+      "overlaps": ["gamedev-reference-reconstruction"],
+      "limitations": ["Its capture script needs playwright-core, which is not installed."]
+    },
+    "build-hybrid-game-assets": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/build-hybrid-game-assets",
+      "role": "3D Artist",
+      "summary": "Hybrid asset pipeline: authored hero geometry plus procedural modular parts plus shared instancing.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 2992,
+        "scripts": 0,
+        "treeHash": "584c6246ceef9a2e5edf84df154e313417a3851fe13671c34fd2214fb3f9ab92"
+      },
+      "uses": [
+        {
+          "task": "Trial a layered representation without replacing C01's 3D creature.",
+          "implementation": ["src/studio/creatureLabRepresentations.ts"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Compares the raw asset, the live rig, and a depth cutout with live feet and crown."
+        }
+      ],
+      "overlaps": ["gamedev-procedural-modeling"],
+      "limitations": []
+    },
+    "build-rigged-game-assets": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/build-rigged-game-assets",
+      "role": "Character and Motion Artist",
+      "summary": "Rigged-asset manifest discipline: what a creature or prop must declare before it ships.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 6,
+        "bytes": 44949,
+        "scripts": 1,
+        "treeHash": "af8168fa54fd8b11cc2fddfcf89fe7d8565134f566042a76dea4ccb472a92bd3"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "threejs-landscape": {
+      "source": "mengto-skills",
+      "path": "agent-skills/web-design/threejs-landscape",
+      "role": "Environment Artist",
+      "summary": "Landscape composition ideas: layered depth, fog, silhouettes.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 8466,
+        "scripts": 0,
+        "treeHash": "36a35e2520f702c10370ac3619d166ec08efbf9a9cd5b2122ab67a0191c5c92e"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": ["Tutorial for a demo built on an old three.min.js; ideas only."]
+    },
+    "threejs-weather": {
+      "source": "mengto-skills",
+      "path": "agent-skills/web-design/threejs-weather",
+      "role": "VFX Artist",
+      "summary": "Weather layering ideas (rain, snow, fog) compared with our shared weather state.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 7941,
+        "scripts": 0,
+        "treeHash": "2e841f08d97fb3b025329457b1f38a7a724ee8c70a0212f8d80558ce9a83acf1"
+      },
+      "uses": [
+        {
+          "task": "Weather envelopes and precipitation impacts",
+          "implementation": ["src/core/weather.ts", "src/render/precipitation.ts", "src/render/precipitationField.ts"],
+          "evidence": ["tests/surfaces.test.ts", "tests/precipitation.test.ts"],
+          "result": "Rain and snow share the world clock; rain samples the first exposed surface rather than falling through the scene."
+        },
+        {
+          "task": "P03: couple rain transitions to exposed ground accumulation and drying.",
+          "implementation": ["src/core/weather.ts", "src/core/surfaces.ts", "src/render/precipitation.ts"],
+          "evidence": ["reports/p03/wp3/v2-B-log.json", "tests/groundWeather.test.ts"],
+          "result": "Wetness and pooling rise during rain and decay separately after it stops."
+        }
+      ],
+      "overlaps": ["threejs-precipitation-surfaces"],
+      "limitations": ["Per-weather demo systems: the project builds one reusable surface-state architecture instead."]
+    },
+    "3d-four-seasons": {
+      "source": "mengto-skills",
+      "path": "agent-skills/3d/3d-four-seasons",
+      "role": "Environment Artist",
+      "summary": "Seasonal palette and behaviour ideas for the green, maple, sakura and winter looks.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 5498,
+        "scripts": 0,
+        "treeHash": "362c297a2210001e0b9f055116df661ecf5b8c5e3f1cbee602d3a38578ce1a0d"
+      },
+      "uses": [
+        {
+          "task": "Independent seasons and weather",
+          "implementation": ["src/core/weather.ts", "src/world/world.ts"],
+          "evidence": [
+            "tests/surfaces.test.ts",
+            "reports/screenshots/m03-after-autumn.png",
+            "reports/m03/studio-acceptance.json"
+          ],
+          "result": "Season weights blend and drive foliage and litter without rebuilding the world or resetting weather time."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "3d-falling-leaves": {
+      "source": "mengto-skills",
+      "path": "agent-skills/3d/3d-falling-leaves",
+      "role": "VFX Artist",
+      "summary": "Falling-leaf motion references (tumble, flutter, settle).",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 5510,
+        "scripts": 0,
+        "treeHash": "aad5b0a807fd78a2a18193c8a8e0e7580fd8165b781b4e1570774938c6c24d83"
+      },
+      "uses": [
+        {
+          "task": "Litter detachment, landing and redistribution",
+          "implementation": ["src/render/fx.ts", "src/core/surfaces.ts", "src/world/world.ts"],
+          "evidence": ["tests/surfaces.test.ts"],
+          "result": "Leaves and petals enter the shared ground field on contact; wind and steps move settled mass instead of discarding it."
+        },
+        {
+          "task": "P03: detach and tumble leaves and petals from plant sources.",
+          "implementation": ["src/render/fx.ts", "src/core/litter.ts", "src/world/vegetationSystem.ts"],
+          "evidence": ["reports/p03/wp4/autumn-studio-sheet.png", "tests/litter.test.ts"],
+          "result": "Batched flying litter samples the shared wind; bounded gust lift removes existing deposits before re-emitting."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "render-depth-snow": {
+      "source": "mengto-skills",
+      "path": "agent-skills/web-design/render-depth-snow",
+      "role": "VFX Artist",
+      "summary": "Depth-based snow accumulation idea (height and occlusion decide where snow lies).",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 8410,
+        "scripts": 1,
+        "treeHash": "0516106028f2ba395a60cbf4f64bdbd106cf5e3655a5e42687efbfe2ff48bf44"
+      },
+      "uses": [
+        {
+          "task": "Depth-scaled snowflakes and settling",
+          "implementation": ["src/render/precipitation.ts", "src/render/surfaceView.ts"],
+          "evidence": ["tests/precipitation.test.ts", "tests/surfaces.test.ts"],
+          "result": "Fixed-capacity flakes have their own drift and attenuation; the CPU field retains snow depth independently of the camera."
+        }
+      ],
+      "overlaps": ["threejs-precipitation-surfaces"],
+      "limitations": []
+    },
+    "perching-butterfly": {
+      "source": "mengto-skills",
+      "path": "agent-skills/3d/perching-butterfly",
+      "role": "Living World Engineer",
+      "summary": "Butterfly perch and flutter behaviour for the ambient butterflies a creature can watch.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 1534,
+        "scripts": 0,
+        "treeHash": "4c3472738f1b5366c25acd8ddf9fa1f8f9e60dbda275a3efb5db284dca6f609f"
+      },
+      "uses": [
+        {
+          "task": "Perching butterfly as a creature stimulus",
+          "implementation": ["src/render/ambient.ts", "src/world/world.ts"],
+          "evidence": ["reports/m03/PROGRESS.md"],
+          "result": "Banks on approach, perches on real foliage, retreats in rain and can be noticed by Curlet."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "animate-procedural-birds": {
+      "source": "mengto-skills",
+      "path": "agent-skills/3d/animate-procedural-birds",
+      "role": "Living World Engineer",
+      "summary": "Procedural bird motion and perch ideas for the single ambient bird.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 3964,
+        "scripts": 1,
+        "treeHash": "e10f0cd4a7f3837b5ef8894cfef736609aca99b9d9d9ffbcc0bd85981f0c8873"
+      },
+      "uses": [
+        {
+          "task": "Link bird visits to scene perches and weather",
+          "implementation": ["src/render/ambient.ts", "src/world/world.ts"],
+          "evidence": ["reports/m03/PROGRESS.md"],
+          "result": "Reuses the existing procedural bird with geometry-derived perches and no new visits in rain."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "light-a-threejs-workspace": {
+      "source": "mengto-skills",
+      "path": "agent-skills/3d/light-a-threejs-workspace",
+      "role": "Environment Artist",
+      "summary": "Lighting rig recipe for a miniature scene (key, fill, rim, contact shadow).",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 3266,
+        "scripts": 0,
+        "treeHash": "2b38d94d2d0135159046ac1fba3feeec55c6a0001b4174efd837e50480816335"
+      },
+      "uses": [],
+      "overlaps": ["threejs-lighting", "blender-lighting-lookdev"],
+      "limitations": []
+    },
+    "animation-systems": {
+      "source": "mengto-skills",
+      "path": "agent-skills/web-design/animation-systems",
+      "role": "Character and Motion Artist",
+      "summary": "Layering of base, procedural and additive animation, compared with our Animator.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 5237,
+        "scripts": 0,
+        "treeHash": "a8e501b55c7df5f10e036be40822c7c2ecb5cc55d8a1c9b74b2b7b619f029c51"
+      },
+      "uses": [
+        {
+          "task": "Keep acquisition feedback out of the way of inventory controls.",
+          "implementation": ["src/desktop/player/index.ts", "src/desktop/player/ui.css"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "The visible outcome uses the existing short toast and reduced-motion rules; the reward remains inspectable after the transient feedback."
+        },
+        {
+          "task": "Keep Studio collection controls responsive and readable without long transitions.",
+          "implementation": ["src/studio/panels/collectionLibrary.ts"],
+          "evidence": ["reports/screenshots/collection-library/gallery.png"],
+          "result": "Browse and inspect in place, with a separate interactive stage rather than animations on every card."
+        }
+      ],
+      "overlaps": ["threejs-animation", "blender-animation", "game-feel"],
+      "limitations": []
+    },
+    "create-game-vfx": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/create-game-vfx",
+      "role": "VFX Artist",
+      "summary": "VFX production checklist: anticipation, impact, decay, pooling.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 1078,
+        "scripts": 0,
+        "treeHash": "485f18f8f1cc2442399085b20f1d433b88dd1219df3c1797228fae94efbaa52e"
+      },
+      "uses": [
+        {
+          "task": "Surface-specific contact effects",
+          "implementation": ["src/world/world.ts", "src/render/fx.ts", "src/render/surfaceView.ts"],
+          "evidence": ["tests/contact.test.ts", "tests/surfaces.test.ts"],
+          "result": "Reuses bounded pools for water, soil, powder and litter, chosen by animation contacts and materials."
+        },
+        {
+          "task": "P03: separate small rain rings from readable bank-contact waves.",
+          "implementation": ["src/render/water.ts", "src/core/waterLayers.ts"],
+          "evidence": ["reports/p03/wp2/after-close-rain-0.9.png", "reports/p03/wp2/after-bank-ring-0.5s.png"],
+          "result": "The same bounded event field evaluates small point ripples and a wider, slower bank ring."
+        },
+        {
+          "task": "Author and round-trip an isolated bounded splash recipe.",
+          "implementation": ["src/production/vfx.ts", "tools/production/browser-proof.mjs"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "An edited emission count rendered in Chromium and reloading the saved recipe reproduced the same frame. Playback expired and clear returned the pool to zero."
+        }
+      ],
+      "overlaps": ["threejs-precipitation-surfaces"],
+      "limitations": []
+    },
+    "build-game-audio-feedback": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/build-game-audio-feedback",
+      "role": "Living World Engineer",
+      "summary": "Audio feedback design: subtle contextual sounds with independent volume and mute.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 1107,
+        "scripts": 0,
+        "treeHash": "cd7121831a834a0bd125de1c6b106c371ff5434c7f7bbd8c62369311c8679b50"
+      },
+      "uses": [
+        {
+          "task": "Opt-in surface sound feedback",
+          "implementation": ["src/render/surfaceAudio.ts", "src/world/world.ts", "src/studio/panels/weather.ts"],
+          "evidence": ["reports/m03/PROGRESS.md"],
+          "result": "Throttled contact cues use separate mute and volume controls and no audio asset dependency."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "optimize-threejs-games": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/optimize-threejs-games",
+      "role": "Technical Artist",
+      "summary": "Performance checklist for Three.js games.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 1682,
+        "scripts": 0,
+        "treeHash": "3ad60bc83c0707e63d6fcce9f1d6a23b7941a98f2d5de8a8920033e45467c947"
+      },
+      "uses": [
+        {
+          "task": "Measure baseline and bound reactive rendering cost",
+          "implementation": ["src/render/surfaceView.ts", "src/render/precipitation.ts", "electron/main.cjs"],
+          "evidence": ["reports/m03/perf-before-reactive.json", "reports/m03/PROGRESS.md"],
+          "result": "Fixed desktop weather scenarios test batching and an independently clocked surface field."
+        }
+      ],
+      "overlaps": ["threejs-performance", "gamedev-performance", "performance-optimization"],
+      "limitations": []
+    },
+    "test-playable-web-games": {
+      "source": "mengto-skills",
+      "path": "agent-skills/game-development/test-playable-web-games",
+      "role": "Visual QA Reviewer",
+      "summary": "Playable-test discipline: drive the game, screenshot, assert.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 1715,
+        "scripts": 0,
+        "treeHash": "68f036594ee89937305676e8e6c0d4cc02d2ca4977d00a2bde7131bdd642514c"
+      },
+      "uses": [
+        {
+          "task": "Drive deterministic rain, leaf and snow contacts through the real Studio.",
+          "implementation": ["src/studio/panels/weather.ts", "src/world/agent.ts"],
+          "evidence": [
+            "reports/m03/studio-acceptance.json",
+            "reports/screenshots/m03-rain-contact.png",
+            "reports/screenshots/m03-snow-contact.png"
+          ],
+          "result": "Viewport placement, path traversal, contacts, accumulation, recovery and presentation mode were exercised in Chromium."
+        },
+        {
+          "task": "Drive the Production workspace in the real Studio.",
+          "implementation": ["tools/production/browser.mjs", "tools/production/browser-proof.mjs"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Chromium exercised playback, real recipe download/upload, camera/layout controls and live world diagnostics."
+        },
+        {
+          "task": "Exercise M04 movement and collider persistence in the real Studio and desktop page.",
+          "implementation": ["tools/production/physical-world.mjs", "tools/production/physical-world-proof.mjs"],
+          "evidence": ["reports/m04/PROGRESS.md"],
+          "result": "Uses a disposable content server to exercise Studio edits and the shared runtime without changing the working forest or saves."
+        },
+        {
+          "task": "Drive collection progression in actual packaged Electron.",
+          "implementation": ["tools/e2e-playtest.mjs"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "Playwright exercised real control actions, a reopened v3 save, and traversable Forest/Park seams at 36 tiles and 12 active creatures."
+        },
+        {
+          "task": "Exercise the Studio Collection Library in the real browser.",
+          "implementation": ["tools/e2e-collection-library.mjs"],
+          "evidence": [
+            "reports/screenshots/collection-library/gallery.png",
+            "reports/screenshots/collection-library/habitat.png"
+          ],
+          "result": "The browser opens the same Studio workspace as a user; the check drives browsing, inspection and handoff controls."
+        }
+      ],
+      "overlaps": ["gamedev-game-testing"],
+      "limitations": []
+    },
+    "iterate-until-verified": {
+      "source": "mengto-skills",
+      "path": "agent-skills/codex/iterate-until-verified",
+      "role": "Visual QA Reviewer",
+      "summary": "Loop discipline: change, run, verify with evidence before claiming done.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 7522,
+        "scripts": 0,
+        "treeHash": "7e5348bec4c650b54f5e6e0b30f3d57a2e2626d3068ffb3776498a6b475dccb8"
+      },
+      "uses": [
+        {
+          "task": "Build and verify the Studio Collection Library across scoped implementation and QA roles.",
+          "implementation": ["src/studio/main.ts", "tools/e2e-collection-library.mjs"],
+          "evidence": [
+            "reports/screenshots/collection-library/gallery.png",
+            "reports/screenshots/collection-library/comparison.png"
+          ],
+          "result": "Inventory and presentation were implemented separately, then exercised as one workspace."
+        }
+      ],
+      "overlaps": ["gamedev-verification", "gamedev-visual-iteration"],
+      "limitations": []
+    },
+    "threejs-geometry": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-geometry",
+      "role": "3D Artist",
+      "summary": "BufferGeometry, instancing and merging reasoning for the shared tree and vegetation geometry.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 25372,
+        "scripts": 0,
+        "treeHash": "ad1ad4c8d75e3d4594603ea2804e41dd0e1b08962787541ef3574acbd27c3345"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-materials": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-materials",
+      "role": "Technical Artist",
+      "summary": "Material and finish reasoning behind content/materials.json.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 26722,
+        "scripts": 0,
+        "treeHash": "36bddce03e5b3f3a0573edd70b2b8a9113307e9262c467022a0c29f1573561f5"
+      },
+      "uses": [
+        {
+          "task": "P02: Keep the live tree's opaque material fidelity and compare the habitat under matched day, golden-hour and night light.",
+          "implementation": ["content/scenes/forest-glade.json"],
+          "evidence": ["reports/p02/matched-lighting.jpg", "reports/p02/creature-activity.png"],
+          "result": "Checked the unchanged materials in WebGL; retained the live crown and source silhouettes instead of relying on the cheaper impostor."
+        },
+        {
+          "task": "P03: retain grass and path material identity when they get wet.",
+          "implementation": ["src/render/materials.ts", "src/render/groundWeatherChunk.ts"],
+          "evidence": ["reports/p03/wp3/after-B-1-clear.png", "reports/p03/wp3/after-B-3-heavy.png"],
+          "result": "Porous ground darkens separately from puddle coverage; highlights are restricted to wet ground."
+        },
+        {
+          "task": "Present provisional Park tiles and Curlet coats without replacing source artwork.",
+          "implementation": ["src/render/terrain.ts", "src/render/creature.ts", "src/render/coatPattern.ts"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "Park uses a registry cap material and Curlet uses body-local motifs, with no new cosmetic mesh."
+        },
+        {
+          "task": "Present existing Three.js artwork and materials under consistent collection lighting.",
+          "implementation": ["src/studio/collection/preview.ts", "src/studio/collection/previewAssets.ts"],
+          "evidence": ["reports/screenshots/collection-library/comparison.png"],
+          "result": "Collection previews preserve existing material assignments instead of substituting swatches for renderable models."
+        },
+        {
+          "task": "Exercise Solstice GLB materials through the shared native loader.",
+          "implementation": ["tools/assets/cinderpuff_q4/runtime.js"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/three-neutral.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/game-idle.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/runtime.json"
+          ],
+          "result": "WebGL2 retained COLOR_0, sRGB albedo, coat, thin-film iridescence and controlled transmission."
+        },
+        {
+          "task": "Compare Q4 and Revision 02 in the shared neutral and desktop renderer.",
+          "implementation": ["tools/assets/cinderpuff_q4/runtime.js", "tools/assets/cinderpuff_q4/proof.mjs"],
+          "evidence": [
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/desktop-scale.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/gameplay-comparison.png",
+            "reports/art-production/cinderpuff-q4/CIN-008/revision-02/runtime.json"
+          ],
+          "result": "Rendered both revisions at matched scales with the expected runtime transmission, film and volume values."
+        },
+        {
+          "task": "Produce the eight Cinderpuff Q4 collection candidates.",
+          "implementation": ["tools/assets/cinderpuff_q4/runtime.js"],
+          "evidence": ["reports/art-production/cinderpuff-q4/collection/CIN-001/runtime.json"],
+          "result": "Inspected sRGB, linear pigment and physical materials in the shared native rig."
+        },
+        {
+          "task": "Produce the Nimbus Q4 family for a single review.",
+          "implementation": ["tools/assets/cinderpuff_q4/runtime.js"],
+          "evidence": [
+            "reports/art-production/nimbus-q4/collection/NIM-008/runtime.json",
+            "reports/art-production/nimbus-q4/collection/NIM-008/game-idle.png"
+          ],
+          "result": "Checked the opal pair and opaque cloud surface in the shared renderer."
+        },
+        {
+          "task": "Build and inspect Noctule Q4 R01.",
+          "implementation": ["tools/assets/cinderpuff_q4/runtime.js"],
+          "evidence": ["reports/art-production/noctule-q4/collection/NOC-008/runtime.json"],
+          "result": "Checked loaded materials and compared identical poses under two habitat light settings."
+        }
+      ],
+      "overlaps": [],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-lighting": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-lighting",
+      "role": "Environment Artist",
+      "summary": "Light, shadow and probe reasoning for the miniature scene.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 23467,
+        "scripts": 0,
+        "treeHash": "7a017bf0a9ae91653d286a913fa0bb4d61d08cc2ab2c93d2f5b0677879cfabbd"
+      },
+      "uses": [],
+      "overlaps": ["light-a-threejs-workspace", "blender-lighting-lookdev"],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-shaders": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-shaders",
+      "role": "Technical Artist",
+      "summary": "GLSL and onBeforeCompile reasoning for the shared world shader (surface-state sampling).",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "outline", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 26503,
+        "scripts": 0,
+        "treeHash": "921e520ae85033d39cff335d78fcb0cd51b526da9df78806756ab481468283d8"
+      },
+      "uses": [
+        {
+          "task": "Integrate weather into the existing WebGL material",
+          "implementation": ["src/render/materials.ts", "src/render/surfaceView.ts"],
+          "evidence": ["reports/m03/PROGRESS.md"],
+          "result": "The shared shader samples surface data for wetness and grass recovery, with upward-facing snow caps."
+        },
+        {
+          "task": "P03: give the shared shader a travelling wind sample and independent ground material channels.",
+          "implementation": ["src/render/windChunk.ts", "src/render/groundWeatherChunk.ts", "src/render/materials.ts"],
+          "evidence": ["reports/p03/wp1/wind-parity.json", "reports/p03/wp3/v2-C-1-snow-cover.png"],
+          "result": "Compared the GLSL wind sample against the CPU and inspected snow coverage in the product shader."
+        }
+      ],
+      "overlaps": ["shader-programming"],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-animation": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-animation",
+      "role": "Character and Motion Artist",
+      "summary": "Mixer, clips and procedural animation reasoning.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 21367,
+        "scripts": 0,
+        "treeHash": "11cf77212ab285a05a5e8159ff800b7a3456b415a7fa151d4c5aa75796778a81"
+      },
+      "uses": [
+        {
+          "task": "Animate the C01 runtime without rigging new source geometry.",
+          "implementation": ["src/core/jump.ts", "src/world/agent.ts"],
+          "evidence": ["reports/c01/README.md", "tests/jump.test.ts"],
+          "result": "The pose layer anticipates and recovers around actual capsule motion, reusing the existing procedural rig."
+        },
+        {
+          "task": "P01: bring the unchanged Curlet model to life with existing procedural pose channels.",
+          "implementation": ["src/core/anim.ts", "src/core/jump.ts", "src/studio/creatureLab.ts"],
+          "evidence": ["reports/p01/README.md", "tests/motion.test.ts", "tests/jump.test.ts"],
+          "result": "Asymmetric blinking, anchored stance during speed ramps, a settling step, and physical vertical velocity driving curl and leaf follow-through."
+        },
+        {
+          "task": "Change presentation without resetting the active Curlet rig.",
+          "implementation": ["src/world/world.ts", "src/render/creature.ts"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "Applying or removing a skin changes the look of the existing live rig; locomotion, poses, and collision retain their owners."
+        },
+        {
+          "task": "Preview existing Curlet motion without inventing embedded source clips.",
+          "implementation": ["src/studio/collection/previewAssets.ts"],
+          "evidence": ["reports/screenshots/collection-library/creature.png"],
+          "result": "The inspector uses the existing procedural runtime rig and exposes its supported previews separately from source model metadata."
+        }
+      ],
+      "overlaps": ["animation-systems", "blender-animation"],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-textures": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-textures",
+      "role": "Technical Artist",
+      "summary": "Texture formats, data textures and memory reasoning (the surface-state textures are data textures).",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 22589,
+        "scripts": 0,
+        "treeHash": "a7c9e69a7125226455fca1d04e8e62518f936e3dd188a49e0e47f121a9e30be7"
+      },
+      "uses": [
+        {
+          "task": "Upload compact ground-state channels",
+          "implementation": ["src/render/surfaceView.ts", "src/render/materials.ts"],
+          "evidence": ["tests/surfaces.test.ts", "reports/m03/PROGRESS.md"],
+          "result": "Uses linear-data RGBA byte textures, not sRGB color maps, for a shared terrain and grass lookup."
+        }
+      ],
+      "overlaps": [],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-loaders": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-loaders",
+      "role": "Technical Artist",
+      "summary": "GLTFLoader usage and async loading for the Blender-authored hero meshes.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 22165,
+        "scripts": 0,
+        "treeHash": "fd0fcd9a3a1eacb441c5a30820e78e1f84c948d39e0b05417c209f92bc1cd14d"
+      },
+      "uses": [
+        {
+          "task": "Preview source and Meshopt fixture GLBs with the same WebGL camera and animation time.",
+          "implementation": ["src/production/assetPreview.ts", "tools/production/browser-proof.mjs"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Both GLBs loaded and played the authored clip with matching metric bounds and matched-pose pixels."
+        }
+      ],
+      "overlaps": ["blender-export-pipelines"],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-postprocessing": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-postprocessing",
+      "role": "Technical Artist",
+      "summary": "Post-processing cost and ordering (the GTAO pass stays Studio-high only).",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 27097,
+        "scripts": 0,
+        "treeHash": "fcd7da15f99b533591ed7263f8cafc693d9e4193fa194d5e6f7efcab5351ae94"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-performance": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-performance",
+      "role": "Technical Artist",
+      "summary": "Draw-call, memory and frame-time reasoning for the long-run budgets.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 25315,
+        "scripts": 0,
+        "treeHash": "ce6274b798ebe5d5bc0b47e6df712909fcc05042ae06960aa7865892832718a7"
+      },
+      "uses": [
+        {
+          "task": "Profile the active desktop corner across four weather states and simplify the rain streak mesh.",
+          "implementation": ["src/render/precipitation.ts", "electron/main.cjs"],
+          "evidence": [
+            "reports/m03/perf-rain-dense.json",
+            "reports/m03/perf-rain.json",
+            "reports/m03/surface-soak.json"
+          ],
+          "result": "Weather uses bounded instancing; native frame, GPU, draw, triangle and memory samples distinguish hot-path cost from simulation bounds."
+        },
+        {
+          "task": "C01: count the entire layered creature render, not just the forward pass.",
+          "implementation": ["src/studio/creatureLab.ts", "src/studio/creatureLabRepresentations.ts"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Matched Studio views separate the layer capture pass from the final WebGL draw counts; live mesh remains the default."
+        }
+      ],
+      "overlaps": ["gamedev-performance", "performance-optimization", "optimize-threejs-games"],
+      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+    },
+    "threejs-asset-pipeline": {
+      "source": "cloudai-threejs",
+      "path": "skills/threejs-asset-pipeline",
+      "role": "Technical Artist",
+      "summary": "glTF inspection, optimisation and validation workflow.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 18013,
+        "scripts": 0,
+        "treeHash": "b8ad8bcb5847fa5c7c6a1d43b1d1d7706dfd973b998a532d4ada70b1a66fcea3"
+      },
+      "uses": [
+        {
+          "task": "Inspect, validate and compress a disposable Blender GLB and a separate textured fixture.",
+          "implementation": ["tools/production/assets.mjs"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Lossless Meshopt decreased storage with unchanged metric dimensions and clip structure; the WebP probe checks decoded pixels."
+        },
+        {
+          "task": "Assess runtime derivative delivery for the six A01 family GLBs.",
+          "implementation": [
+            "public/assets/creature/pipkin/pipkin.runtime.glb",
+            "public/assets/creature/puddlim/puddlim.runtime.glb",
+            "public/assets/creature/cinderpuff/cinderpuff.runtime.glb",
+            "public/assets/creature/nimbus/nimbus.runtime.glb",
+            "public/assets/creature/noctule/noctule.runtime.glb",
+            "public/assets/creature/grubbin/grubbin.runtime.glb"
+          ],
+          "evidence": ["reports/creatures/a01-runtime-table.md", "reports/creatures/inspection/runtime"],
+          "result": "Kept plain GLBs: existing project loader paths support Meshopt, but no measured bottleneck justified lossy or lossless transformation; names, coordinates, materials and source fidelity were prioritized."
+        }
+      ],
+      "overlaps": ["blender-export-pipelines", "threejs-model-optimize"],
+      "limitations": [
+        "Uses pinned glTF Transform SDK packages and the Khronos validator, not the skill's npx CLI. Optimized output is decoded locally as an additional gate."
+      ]
+    },
+    "create-game-assets": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/create-game-assets",
+      "role": "3D Artist",
+      "summary": "Asset brief, manifest and provenance discipline for the authored creature and tree assets.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 9,
+        "bytes": 37489,
+        "scripts": 2,
+        "treeHash": "9f22a9ae73fe7417fffcf41eeaedda15c68ebff8b84954f3aa6bc53cd1ac04c2"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": ["Its Python scripts need Pillow, which is not installed; not run."]
+    },
+    "game-ai": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/game-ai",
+      "role": "Living World Engineer",
+      "summary": "Game AI structure: how a creature decides, and how that decision stays legible.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 22213,
+        "scripts": 0,
+        "treeHash": "d018b4ea2f2923c3e4c1fefca954a45cbf4e5bcb1e7debf6b597dd38ba2e1bed"
+      },
+      "uses": [
+        {
+          "task": "Use physically reachable waypoints in the existing utility-driven creature.",
+          "implementation": ["src/core/nav.ts", "src/world/agent.ts"],
+          "evidence": ["tests/physicalWorld.test.ts", "reports/m04/PROGRESS.md"],
+          "result": "Preserves the existing A* and personality logic; the shared physical layout filters routes, and bounded real collision resolves each step."
+        },
+        {
+          "task": "P01: finish route traversal and contextual player reactions in the shared runtime.",
+          "implementation": ["src/world/agent.ts", "src/core/brain.ts", "src/world/world.ts"],
+          "evidence": ["reports/p01/README.md", "tests/agentSeamHop.test.ts"],
+          "result": "The existing goto state can pause for one physical seam hop and then resume its goal. Contextual clicks and sleep retain their behavior sequences."
+        },
+        {
+          "task": "P02: Put observation, rest and pond targets on an existing physically connected route.",
+          "implementation": ["content/scenes/forest-glade.json", "content/objects.json"],
+          "evidence": ["reports/p02/studio.json", "reports/p02/activity-observations.json"],
+          "result": "The existing autonomous behavior reached the meadow, shore, flowers and sheltered sleep through its normal navigation. Water remained excluded."
+        },
+        {
+          "task": "Cross habitat boundaries with the shared navigation and physical movement.",
+          "implementation": ["src/world/world.ts", "src/world/player.ts"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "A native call moved Curlet from authored Forest into a placed Park tile using a normal route and contact."
+        }
+      ],
+      "overlaps": ["ai-behavior-trees-utility-ai"],
+      "limitations": []
+    },
+    "ai-behavior-trees-utility-ai": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/ai-behavior-trees-utility-ai",
+      "role": "Living World Engineer",
+      "summary": "Utility scoring for the new reactions: notice rain, seek shelter, investigate puddles, play in leaves.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 5,
+        "bytes": 52023,
+        "scripts": 0,
+        "treeHash": "69890267fbcf7cb3ae00760b40c573c4ef09caf1ef50890f6b7d48e3dfa9a350"
+      },
+      "uses": [
+        {
+          "task": "Milestone 03: route the world's transitions (rain, puddle, leaf pile, snow, butterfly) into the creature's existing reaction architecture",
+          "implementation": ["src/world/agent.ts", "src/core/schema.ts", "content/creatures/curlet.behavior.json"],
+          "evidence": ["tests/contact.test.ts"],
+          "result": "Followed the skill's first workflow rule (extend the runtime that exists, never add a second): one new entry point context() feeds the same notice pipeline with the world's strength clamped to 0..1 as a normalized consideration, five authored reactions reuse the trigger/cooldown/interrupt contract, and a refused goto aborts the reaction with the cooldown deadline kept."
+        }
+      ],
+      "overlaps": ["game-ai"],
+      "limitations": [
+        "Used for its lifecycle and normalization guidance only; the skill ships no scripts and none were run."
+      ]
+    },
+    "game-feel": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/game-feel",
+      "role": "Character and Motion Artist",
+      "summary": "Weight, anticipation and follow-through checklist for hops, landings and contact.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 15103,
+        "scripts": 0,
+        "treeHash": "17f24b6c658918238f8c95e25c17949c08f6642fbe1016a696d9c8b3c0ee0467"
+      },
+      "uses": [
+        {
+          "task": "Milestone 03: ground-contact events from the animation itself (foot plants, landings, rest settling) for the reactive world",
+          "implementation": ["src/core/anim.ts", "src/world/agent.ts"],
+          "evidence": ["tests/contact.test.ts"],
+          "result": "Contacts are discrete event hooks off the pose channels, never timers: a footstep's intensity is the peak foot lift since the last plant (the small tier), a landing shares one cause with the squash spring and reads its impact velocity (the medium tier), a rest reads how far the body presses down. Pose scrubbing emits nothing and a stalled caller cannot double-fire a crossing."
+        },
+        {
+          "task": "P01: separate the physical hop from the pose cue, contact and settling response.",
+          "implementation": ["src/core/anim.ts", "src/core/jump.ts", "content/creatures/curlet.anim.json"],
+          "evidence": ["reports/p01/README.md", "tests/jump.test.ts"],
+          "result": "Rapier owns the root and landing; an equipped curl and leaf respond to the real rise and descent, then spring back without changing collision or ground contact."
+        },
+        {
+          "task": "P02: Keep takeoff, landing and recovery legible on the occupied garden route.",
+          "implementation": ["content/scenes/forest-glade.json"],
+          "evidence": ["reports/p02/activity-witnesses.jpg", "reports/p02/desktop-gameplay.mp4"],
+          "result": "Left an open run-up and landing beside the raised mound. Native playback preserves the existing anticipation and recovery, with the landing on the Rapier cap."
+        },
+        {
+          "task": "P03: give trampled plants a damped recovery and bank contacts a stronger ring.",
+          "implementation": ["src/core/bendField.ts", "src/render/water.ts"],
+          "evidence": ["reports/p03/wp1/after-bend-recovery-sheet.png", "reports/p03/wp2/after-bank-ring-0.5s.png"],
+          "result": "The bend remains briefly after contact and returns; the bank ring visibly differs from a rain impact close up."
+        },
+        {
+          "task": "Acknowledge collection progress without adding real-money prompts.",
+          "implementation": ["src/desktop/player/index.ts", "tools/e2e-playtest.mjs"],
+          "evidence": ["reports/mvp/PLAYTEST-RESULTS.md"],
+          "result": "One reveal per paid reward, visible updated capacity, rarity, and a clear duplicate-kept cue."
+        },
+        {
+          "task": "Make Collection Library inspection and selection respond directly to controls.",
+          "implementation": ["src/studio/panels/collectionLibrary.ts", "src/studio/collection/preview.ts"],
+          "evidence": [
+            "reports/screenshots/collection-library/creature.png",
+            "reports/screenshots/collection-library/comparison.png"
+          ],
+          "result": "Selection, camera controls and motion previews give immediate feedback without changing runtime game state."
+        }
+      ],
+      "overlaps": ["animation-systems"],
+      "limitations": [
+        "Used for its event-hook and impact-tier discipline only; the skill ships no scripts and none were run."
+      ]
+    },
+    "shader-programming": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/shader-programming",
+      "role": "Technical Artist",
+      "summary": "Shader authoring discipline for the world-shader surface sampler.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 17903,
+        "scripts": 0,
+        "treeHash": "d5a25e17240af7ab0a3eda59d6712535e09a74d630d758ce2325014ea58e4e00"
+      },
+      "uses": [],
+      "overlaps": ["threejs-shaders"],
+      "limitations": []
+    },
+    "physics-tuning": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/physics-tuning",
+      "role": "Living World Engineer",
+      "summary": "Fixed-step contact tuning and separation of collision execution from surface and navigation policy.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 17907,
+        "scripts": 0,
+        "treeHash": "5280a73a50f520d2341c0462ff782af54779ee54fea6d9e2375d8979f22c2fcf"
+      },
+      "uses": [
+        {
+          "task": "Exercise physical jumping and supported landings for C01.",
+          "implementation": ["src/world/characterPhysics.ts", "src/world/agent.ts"],
+          "evidence": ["tests/characterJump.test.ts", "tests/jump.test.ts", "reports/c01/README.md"],
+          "result": "Fixed-step support, stepped terrain, wall and ceiling collision, and refusals stay under the shared Rapier policy."
+        },
+        {
+          "task": "Exercise an isolated grounded controller across modular terrain, a wall, a ledge and non-walkable water.",
+          "implementation": ["tools/production/physics.ts"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Sixteen measured gates cover solid blocking, ground support, falling and an A* route across the seam that avoids the rock and water."
+        },
+        {
+          "task": "Use the fixture controller for production movement and ground contacts.",
+          "implementation": ["src/world/characterPhysics.ts", "src/world/physicalWorld.ts", "src/world/agent.ts"],
+          "evidence": ["tests/physicalWorld.test.ts", "reports/m04/PROGRESS.md"],
+          "result": "One fixed-step character adapter drives both the isolated fixture and the live forest; physical support gates posed contact events."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "camera-systems": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/camera-systems",
+      "role": "Technical Artist",
+      "summary": "Framing and camera rules for keeping the creature readable at desktop-corner size.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 15929,
+        "scripts": 0,
+        "treeHash": "cb9beff7ac70d4f8d3ede627883c5b0487091758ec17201cc016eaa5ba13d199"
+      },
+      "uses": [],
+      "overlaps": ["threejs-camera-direction"],
+      "limitations": []
+    },
+    "performance-optimization": {
+      "source": "gamedev-awesome",
+      "path": "skills/disciplines/performance-optimization",
+      "role": "Technical Artist",
+      "summary": "Budgeting and profiling discipline for the long-run measurements.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 20776,
+        "scripts": 0,
+        "treeHash": "d8fe570a5f749d5542368ff0318e6e399d0ee98d7dd17b1c7009a73368fb2143"
+      },
+      "uses": [],
+      "overlaps": ["threejs-performance", "gamedev-performance", "optimize-threejs-games"],
+      "limitations": []
+    },
+    "gamedev-reference-reconstruction": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-reference-reconstruction",
+      "role": "Visual QA Reviewer",
+      "summary": "Measured silhouette and proportion comparison against the three original reference images.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 16180,
+        "scripts": 0,
+        "treeHash": "264c42b86370d5e0425b111f4cc4b53732da281485d951df8c1c5cf0cab5d2a7"
+      },
+      "uses": [],
+      "overlaps": ["game-dev-character-model", "threejs-reference-reading"],
+      "limitations": []
+    },
+    "gamedev-visual-iteration": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-visual-iteration",
+      "role": "Visual QA Reviewer",
+      "summary": "Render, compare, rank discrepancies, fix one cause, re-render: the before/after loop.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 6903,
+        "scripts": 0,
+        "treeHash": "fba8600a98e34edc80b51ad599442d590a63b612c29a12a5ee1b102d409d211b"
+      },
+      "uses": [],
+      "overlaps": ["iterate-until-verified", "threejs-visual-validation"],
+      "limitations": []
+    },
+    "gamedev-visual-artifacts": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-visual-artifacts",
+      "role": "Visual QA Reviewer",
+      "summary": "Cause-by-symptom diagnosis of rendering artifacts (screen-space halos, shimmer, z-fighting): guards the AO rectangle fix.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 9599,
+        "scripts": 0,
+        "treeHash": "d91fd343f40ec200a7d005cef18b61387722c8869f4ebf1e6adf293278c41078"
+      },
+      "uses": [],
+      "overlaps": [],
+      "limitations": []
+    },
+    "gamedev-verification": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-verification",
+      "role": "Visual QA Reviewer",
+      "summary": "Prove work is finished by inspecting the actual result before reporting done.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 6309,
+        "scripts": 0,
+        "treeHash": "ce2baa6bd36544df097a4a72f7460889d0f45fa5b4662e0af9b32b6fea341491"
+      },
+      "uses": [
+        {
+          "task": "Prove specialist tool invocation and actual rendered image delivery.",
+          "implementation": [".omp/agents/technical-qa-engineer.md", ".omp/agents/visual-qa-reviewer.md"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Technical QA read the skill and ran native Node; visual QA opened a real Blender contact sheet and identified its overhead silhouette."
+        },
+        {
+          "task": "C01: verify the live Creature Lab in Chromium, including recordings of the three requested motions.",
+          "implementation": ["src/studio/creatureLab.ts"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Inspected the actual renders and contact traces separately from automated checks and human approval."
+        }
+      ],
+      "overlaps": ["iterate-until-verified"],
+      "limitations": []
+    },
+    "gamedev-performance": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-performance",
+      "role": "Technical Artist",
+      "summary": "Frame-budget discipline: draw calls, LOD, texture memory, detail by screen size.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 6467,
+        "scripts": 0,
+        "treeHash": "2b63f85b4178607ed6664f327734776e8066e77ca69515e963697302d0726cad"
+      },
+      "uses": [],
+      "overlaps": [
+        "threejs-performance",
+        "performance-optimization",
+        "optimize-threejs-games",
+        "blender-game-optimization"
+      ],
+      "limitations": []
+    },
+    "gamedev-game-testing": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-game-testing",
+      "role": "Visual QA Reviewer",
+      "summary": "Smoke, state and visual-regression tests for game behaviour.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 7079,
+        "scripts": 0,
+        "treeHash": "ef87c68e8dfbb0f25fa10cd7e1073de762a7d56df4a62367aabf7c6c0fad0f7a"
+      },
+      "uses": [
+        {
+          "task": "Deterministic weather, contact and save coverage",
+          "implementation": ["tests/surfaces.test.ts", "tests/precipitation.test.ts", "tests/contact.test.ts"],
+          "evidence": ["tests/surfaces.test.ts", "tests/precipitation.test.ts", "tests/contact.test.ts"],
+          "result": "Exercises pooling, recovery, seam continuity, autonomous contacts, and a 10,000-contact memory bound."
+        },
+        {
+          "task": "Exercise physical clearance, water, support and navigation against the shipped forest data.",
+          "implementation": ["tests/physicalWorld.test.ts", "tests/contact.test.ts"],
+          "evidence": ["reports/m04/PROGRESS.md"],
+          "result": "Deterministic cases use production placement and the real capsule rather than a hand-authored scene substitute."
+        }
+      ],
+      "overlaps": ["test-playable-web-games"],
+      "limitations": []
+    },
+    "gamedev-foliage": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-foliage",
+      "role": "Environment Artist",
+      "summary": "Foliage that does not read as paper cards: canopy normals, wind, instanced ground cover (tree variants, grass).",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 5852,
+        "scripts": 0,
+        "treeHash": "b5255d8522daabaf04bf114dc4b1d407584534c3d901fa1b473d1b3192e78b7a"
+      },
+      "uses": [
+        {
+          "task": "P03: weight plant wind by height and keep accumulation on upper plant surfaces.",
+          "implementation": ["src/render/materials.ts", "src/core/bendField.ts", "src/core/foliage.ts"],
+          "evidence": ["reports/p03/wp1/after-bend-recovery-sheet.png", "reports/p03/wp4/snow-default.png"],
+          "result": "Roots stay anchored while tips bend; the snow load shows on canopy tops rather than replacing the plant colour."
+        }
+      ],
+      "overlaps": [],
+      "limitations": []
+    },
+    "gamedev-procedural-modeling": {
+      "source": "forgeskills",
+      "path": "skills/gamedev-procedural-modeling",
+      "role": "3D Artist",
+      "summary": "Which parts of an asset stay procedural and which are hand-authored (the hybrid decision).",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 1,
+        "bytes": 7381,
+        "scripts": 0,
+        "treeHash": "eb036ce1d8c3a081b7e071547064796e9ea5fcd6d86ee7642879053eed1b05e6"
+      },
+      "uses": [],
+      "overlaps": ["build-hybrid-game-assets"],
+      "limitations": []
+    },
+    "threejs-scene-doctor": {
+      "source": "emilio-threejs",
+      "path": "skills/threejs-scene-doctor",
+      "role": "Visual QA Reviewer",
+      "summary": "Scene diagnostics: where triangles, draw calls, materials and lights go.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 28594,
+        "scripts": 2,
+        "treeHash": "9e269b2d89bd36590399c6b4960d00f05ff4cfbcfda13c12af69ff55aa381462"
+      },
+      "uses": [],
+      "overlaps": ["gamedev-visual-artifacts"],
+      "limitations": ["Its scripts drive a real Chrome over the DevTools protocol; read in full before the first run."]
+    },
+    "threejs-model-inspect": {
+      "source": "emilio-threejs",
+      "path": "skills/threejs-model-inspect",
+      "role": "Technical Artist",
+      "summary": "GLB/glTF inspection: bounds, materials, skins, budgets, multi-angle renders of an asset.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": ["scripts/inspect.mjs"] },
+      "exclude": [],
+      "install": {
+        "files": 5,
+        "bytes": 67947,
+        "scripts": 3,
+        "treeHash": "35a7ab306306532fbefd5dd462ad13089cbe6adf0da9e7d900b796ef67fe4b66"
+      },
+      "uses": [
+        {
+          "task": "Inspect C01's existing Curlet GLB before comparing representations.",
+          "implementation": ["assets/creature/curlet-hero.glb"],
+          "evidence": ["reports/c01/README.md"],
+          "result": "Inspector measured 7,088 triangles, 0.818 m raw height and no skins or clips."
+        },
+        {
+          "task": "Inspect source and runtime GLBs for the six A01 body families and confirm runtime parsing.",
+          "implementation": [
+            "assets/creature/pipkin/pipkin-source.glb",
+            "assets/creature/puddlim/puddlim-source.glb",
+            "assets/creature/cinderpuff/cinderpuff-source.glb",
+            "assets/creature/nimbus/nimbus-source.glb",
+            "assets/creature/noctule/noctule-source.glb",
+            "assets/creature/grubbin/grubbin-source.glb",
+            "public/assets/creature/pipkin/pipkin.runtime.glb",
+            "public/assets/creature/puddlim/puddlim.runtime.glb",
+            "public/assets/creature/cinderpuff/cinderpuff.runtime.glb",
+            "public/assets/creature/nimbus/nimbus.runtime.glb",
+            "public/assets/creature/noctule/noctule.runtime.glb",
+            "public/assets/creature/grubbin/grubbin.runtime.glb"
+          ],
+          "evidence": [
+            "reports/creatures/inspection/source",
+            "reports/creatures/inspection/runtime",
+            "reports/creatures/a01-runtime-table.md"
+          ],
+          "result": "Three.js GLTFLoader inspection parsed all twelve files and recorded geometry counts, names, materials, bounds, bytes and extensions."
+        }
+      ],
+      "overlaps": ["blender-asset-qa"],
+      "limitations": ["Its scripts drive a real Chrome over the DevTools protocol; read in full before the first run."]
+    },
+    "threejs-model-optimize": {
+      "source": "emilio-threejs",
+      "path": "skills/threejs-model-optimize",
+      "role": "Technical Artist",
+      "summary": "Optimisation recipe for GLB hero meshes.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 2,
+        "bytes": 17505,
+        "scripts": 1,
+        "treeHash": "399d99dfe327ad3581310b9d7d642534661c3e5093473c3effae9537270ed959"
+      },
+      "uses": [],
+      "overlaps": ["threejs-asset-pipeline", "blender-game-optimization"],
+      "limitations": ["optimize.mjs calls `npx @gltf-transform/cli`; not run (ADR 0021)."]
+    },
+    "threejs-reference-reading": {
+      "source": "scottstts-threejs",
+      "path": "skills/threejs-reference-reading",
+      "role": "Visual QA Reviewer",
+      "summary": "How to read a reference image for proportions, shape language and materials before building.",
+      "status": "installed",
+      "loadedVia": "not-yet",
+      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 3,
+        "bytes": 27012,
+        "scripts": 0,
+        "treeHash": "448cf7bb38a71fc0031769b37bc9bd25aed37caf29f907e35f4902b18b413717"
+      },
+      "uses": [],
+      "overlaps": ["gamedev-reference-reconstruction"],
+      "limitations": []
+    },
+    "threejs-visual-validation": {
+      "source": "scottstts-threejs",
+      "path": "skills/threejs-visual-validation",
+      "role": "Visual QA Reviewer",
+      "summary": "Visual validation of renders (measured, multi-angle, before/after).",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": ["scripts/measure.py"] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 30968,
+        "scripts": 1,
+        "treeHash": "f2810d50721f51224b4ad93ec1887805504851c412cf493b1ef3c995328450e0"
+      },
+      "uses": [
+        {
+          "task": "Check optimization against matched-pose renders and inspect desktop-size composition candidates.",
+          "implementation": ["tools/production/browser-proof.mjs", "src/production/composition.ts"],
+          "evidence": ["reports/production/readiness.md"],
+          "result": "Paired asset renders passed a fixed per-channel difference threshold; composition candidates were captured from two angles without assigning artistic rank."
+        },
+        {
+          "task": "Compare the production glade layouts from matched studio and desktop angles.",
+          "implementation": [
+            "tools/production/forest-composition-proof.mjs",
+            "tools/production/forest-composition-desktop.mjs"
+          ],
+          "evidence": ["reports/m05/forest-views.png", "reports/m05/desktop.png"],
+          "result": "Reviewed 460 × 430 views, separating hero and reverse composition from native creature-follow visibility."
+        },
+        {
+          "task": "Compare tree representations against the original GLBs instead of the decimated reference.",
+          "implementation": ["tools/production/hybrid-fidelity.mjs", "src/render/impostor.ts"],
+          "evidence": ["reports/hybrid/fidelity/README.md"],
+          "result": "Matched camera comparisons separate source geometry, atlas sampling, view blending, and depth reconstruction."
+        },
+        {
+          "task": "C01: compare live and layered Curlet at a fixed pose and inspect rendered collision trials.",
+          "implementation": ["src/studio/creatureLab.ts", "src/studio/creatureLabRepresentations.ts"],
+          "evidence": [
+            "reports/c01/representations.png",
+            "reports/c01/representation-delta.json",
+            "reports/c01/jump-up.mp4"
+          ],
+          "result": "Matched views show jagged face detail in the layer; the live rig remains the comparison baseline. Live motion trials show physical landings on and off the 25 cm step."
+        }
+      ],
+      "overlaps": ["gamedev-visual-iteration", "gamedev-game-testing"],
+      "limitations": []
+    },
+    "threejs-precipitation-surfaces": {
+      "source": "scottstts-threejs",
+      "path": "skills/threejs-precipitation-surfaces",
+      "role": "VFX Artist",
+      "summary": "Rain, puddle and snow-accumulation surface systems: study material for the shared surface-state architecture.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": ["assets", "examples"],
+      "install": {
+        "files": 2,
+        "bytes": 9741,
+        "scripts": 0,
+        "treeHash": "3a3ed27b9795431c86f32790e5b299c12f765cca131294c238d0fa206ebdaeae"
+      },
+      "uses": [
+        {
+          "task": "One accumulation and contact architecture for multiple materials",
+          "implementation": ["src/core/surfaces.ts", "src/render/precipitationField.ts", "src/render/surfaceView.ts"],
+          "evidence": ["tests/surfaces.test.ts", "tests/precipitation.test.ts"],
+          "result": "WebGL wet sheen, snow depth, settled litter and contact marks use the same sparse field without importing WebGPU examples."
+        },
+        {
+          "task": "P03: improve puddle retention and the snow-to-footprint loop.",
+          "implementation": ["src/core/surfaces.ts", "src/render/groundWeatherChunk.ts", "src/render/surfaceView.ts"],
+          "evidence": [
+            "reports/p03/wp3/v2-B-log.json",
+            "reports/p03/wp3/v2-C-1-snow-cover.png",
+            "tests/groundWeather.test.ts"
+          ],
+          "result": "Fixed-rate accumulation uses exposure and elevation; grounded marks persist until snow refills or melts them."
+        }
+      ],
+      "overlaps": ["threejs-weather", "render-depth-snow"],
+      "limitations": [
+        "Its examples are GPL-licensed and WebGPU/TSL-first: not installed, not read; only the MIT SKILL.md and reference text are used."
+      ]
+    },
+    "threejs-camera-direction": {
+      "source": "scottstts-threejs",
+      "path": "skills/threejs-camera-direction",
+      "role": "Technical Artist",
+      "summary": "Camera direction and framing rules for the desktop-corner view.",
+      "status": "used",
+      "loadedVia": "skill-tool",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
+      "exclude": [],
+      "install": {
+        "files": 4,
+        "bytes": 30666,
+        "scripts": 1,
+        "treeHash": "f0506f6adb36fff1b965c0b099be69a95e634e2ff3a46f2fff2c5e5241f8fb9b"
+      },
+      "uses": [
+        {
+          "task": "Compare world massing without changing lens, asset scale or game camera settings.",
+          "implementation": ["src/studio/panels/composition.ts", "tools/production/forest-composition-proof.mjs"],
+          "evidence": ["reports/m05/forest-views.png"],
+          "result": "Arrangement switches preserve the viewing camera; a matched opposite view reveals occlusion the hero view misses."
+        },
+        {
+          "task": "Separate framing, orientation and scale in the collection inspector.",
+          "implementation": ["src/studio/collection/preview.ts"],
+          "evidence": ["reports/screenshots/collection-library/comparison.png"],
+          "result": "Camera presets and object framing are inspector-only, with independent normalized and actual metric comparison controls."
+        }
+      ],
+      "overlaps": ["camera-systems"],
+      "limitations": ["Used camera framing and ownership guidance; no upstream scripts were executed."]
+    }
+  },
+  "skipped": [
+    {
+      "source": "emilio-threejs",
+      "name": "threejs-assets",
+      "reason": "Downloads third-party models and textures; the project is original-IP only (AGENTS.md rule 5)."
+    },
+    {
+      "source": "emilio-threejs",
+      "name": "threejs-geometry, -materials, -lighting, -shaders, -animation, -textures, -loaders, -postprocessing, -performance",
+      "reason": "Same names as the CloudAI-X skills already installed; one folder per name, and the CloudAI-X set is the one the brief names."
+    },
+    {
+      "source": "emilio-threejs",
+      "name": "threejs-model-fix, threejs-model-animate, threejs-upgrade",
+      "reason": "Not needed: our assets come from our own Blender pipeline and the engine is not being upgraded. Can be installed later if a task needs them."
+    },
+    {
+      "source": "blender-skills",
+      "name": "the 14 skills the brief does not name",
+      "reason": "Not named in the Milestone 03 brief; none was needed for the first creature and forest."
+    },
+    {
+      "source": "mengto-skills",
+      "name": "the other ~270 skills",
+      "reason": "Only the 17 the brief names are installed."
+    },
+    {
+      "source": "forgeskills",
+      "name": "animation, audio-wire, boss-encounter, concept-*, godot-*, unity-pipeline, world-from-data, gameplay-systems, vfx-impact, ...",
+      "reason": "Outside this project's scope (other engines, combat, concept design). gamedev-blender-headless, -lighting, -camera, -locomotion, -modular-kit and -art-direction overlap installed skills and were left out to avoid duplicates; they can be added when a task needs them."
+    },
+    {
+      "source": "scottstts-threejs",
+      "name": "the ~24 other skills",
+      "reason": "Not selected: WebGPU/TSL-first or outside this milestone (planets, ocean, volumetric clouds, architecture). threejs-procedural-vegetation and threejs-temporal-surfaces may be added when a task calls for them."
+    }
+  ]
+}

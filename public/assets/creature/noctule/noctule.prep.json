@@ -1,0 +1,115 @@
+{
+  "id": "noctule",
+  "sourceFile": "assets/creature/noctule/noctule-source.glb",
+  "sourceSha256": "c5b233a9fc8f715861cbb73fce137f70e4b91b27d9640885feb1a3582b726873",
+  "tris": 11636,
+  "bboxMetres": {
+    "min": [
+      -0.413314,
+      0.0,
+      -0.21887
+    ],
+    "max": [
+      0.413314,
+      0.598552,
+      0.22839
+    ]
+  },
+  "height": 0.598552,
+  "footContacts": [
+    {
+      "name": "noctule_foot_bl",
+      "pos": [
+        -0.142,
+        0.0,
+        -0.122
+      ]
+    },
+    {
+      "name": "noctule_foot_br",
+      "pos": [
+        0.142,
+        0.0,
+        -0.122
+      ]
+    },
+    {
+      "name": "noctule_foot_fl",
+      "pos": [
+        -0.142,
+        0.0,
+        0.122
+      ]
+    },
+    {
+      "name": "noctule_foot_fr",
+      "pos": [
+        0.142,
+        0.0,
+        0.122
+      ]
+    }
+  ],
+  "sockets": {
+    "head_top": [
+      0.0,
+      0.502,
+      -0.0
+    ],
+    "ear_l": [
+      -0.138,
+      0.455,
+      0.055
+    ],
+    "ear_r": [
+      0.138,
+      0.455,
+      0.055
+    ],
+    "wing_l": [
+      -0.2208,
+      0.295,
+      -0.02
+    ],
+    "wing_r": [
+      0.2208,
+      0.295,
+      -0.02
+    ],
+    "face_center": [
+      0.0,
+      0.29,
+      0.215
+    ],
+    "tail_root": [
+      0.0,
+      0.18,
+      -0.215
+    ]
+  },
+  "colliderRadius": 0.201267,
+  "colliderHeight": 0.598552,
+  "meshes": [
+    "noctule_body",
+    "noctule_cheek_l",
+    "noctule_cheek_r",
+    "noctule_ear_l",
+    "noctule_ear_r",
+    "noctule_eye_l",
+    "noctule_eye_r",
+    "noctule_foot_bl",
+    "noctule_foot_br",
+    "noctule_foot_fl",
+    "noctule_foot_fr",
+    "noctule_mouth",
+    "noctule_wing_l",
+    "noctule_wing_r"
+  ],
+  "materialSlots": [
+    "Mat_Noctule_Body",
+    "Mat_Noctule_Cheek",
+    "Mat_Noctule_Ink",
+    "Mat_Noctule_Inner",
+    "Mat_Noctule_Wing"
+  ]
+}

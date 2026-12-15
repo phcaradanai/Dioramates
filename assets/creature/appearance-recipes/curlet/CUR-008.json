@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-008",
+  "slug": "amberhorn",
+  "name": "Amberhorn",
+  "family": "curlet",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#EBC39A",
+    "#CB916C",
+    "#E9B759",
+    "#F9E0B2"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-008_BaseColor.png",
+  "parts": {
+    "crown": "amber_horns_leaf",
+    "sides": null,
+    "tail": "amber_curl",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.glb"
+}

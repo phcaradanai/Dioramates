@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-002",
+  "slug": "pebble",
+  "name": "Pebble",
+  "family": "puddlim",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#D5D0C7",
+    "#B5B9BD",
+    "#F0E5D5",
+    "#DDAE9F"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-002_BaseColor.png",
+  "parts": {
+    "tail": "paddle",
+    "head": "stone_nubs",
+    "sides": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.glb"
+}

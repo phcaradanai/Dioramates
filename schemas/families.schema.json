@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/families.schema.json",
+  "title": "Pocket Biomes · families",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "families": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "curlet",
+              "glb"
+            ],
+            "description": "\"curlet\" is the procedural CurletRig (content/creatures/curlet*.json); \"glb\" is a FamilyRig over a frozen runtime model"
+          },
+          "model": {
+            "type": "object",
+            "properties": {
+              "glb": {
+                "type": "string",
+                "description": "Runtime GLB URL relative to the web root, e.g. assets/creature/pipkin/pipkin.runtime.glb"
+              },
+              "prep": {
+                "type": "string",
+                "description": "Prep report beside it (collider, sockets, bounds); tools/validate.ts checks the collider against it"
+              }
+            },
+            "required": [
+              "glb",
+              "prep"
+            ]
+          },
+          "locomotion": {
+            "type": "string",
+            "enum": [
+              "hop",
+              "waddle",
+              "stomp",
+              "glide",
+              "flutter",
+              "inch"
+            ]
+          },
+          "speed": {
+            "type": "object",
+            "properties": {
+              "walk": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Multiplier on creature.motion.walkSpeed"
+              },
+              "hop": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Multiplier on the lift channel (hop height, and the foot lift that follows it)"
+              },
+              "turn": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Multiplier on creature.motion.turnRate"
+              }
+            },
+            "required": [
+              "walk",
+              "hop",
+              "turn"
+            ],
+            "description": "Family scales on the shared creature motion numbers"
+          },
+          "collider": {
+            "type": "object",
+            "properties": {
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Capsule radius (m, world)"
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Capsule height (m, world); never above standards.scale.creature.maxHeight"
+              }
+            },
+            "required": [
+              "radius",
+              "height"
+            ],
+            "description": "Physical capsule in world metres. For a glb family it must equal the prep report; for curlet it equals physicalMotion()"
+          },
+          "squash": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "maximum": 0,
+                "description": "Stretch limit (squash channel, negative)"
+              },
+              "max": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Squash limit (squash channel, positive)"
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Sideways growth per unit of squash (0.5 keeps the volume)"
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "volume"
+            ]
+          },
+          "leanMax": {
+            "description": "Largest body lean/roll/twist the rig shows (degrees)",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gait": {
+            "type": "object",
+            "properties": {
+              "stepHeight": {
+                "type": "number",
+                "minimum": 0,
+                "description": "How far a foot rises per unit of the footL/footR channel (m)"
+              },
+              "stepForward": {
+                "type": "number",
+                "description": "How far a foot swings forward per unit of the foot channel (m)"
+              },
+              "stride": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Multiplier on the Animator reach (world units) the foot is shifted by"
+              },
+              "rollPerStep": {
+                "type": "number",
+                "description": "Degrees of body roll per unit of (footL − footR): the waddle"
+              },
+              "stretchPerStep": {
+                "type": "number",
+                "description": "Body length stretch per unit of (footL − footR): the inchworm wave"
+              }
+            },
+            "required": [
+              "stepHeight",
+              "stepForward",
+              "stride",
+              "rollPerStep",
+              "stretchPerStep"
+            ]
+          },
+          "face": {
+            "type": "object",
+            "properties": {
+              "eyes": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "The two eye meshes, in either order (the rig sorts them by x); the x<0 eye is the one that opens on a peek"
+              },
+              "cheeks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mouth": {
+                "description": "Omit for a family with no mouth mesh",
+                "type": "string"
+              },
+              "look": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Eye travel for lookX/lookY = ±1 (m)"
+              },
+              "blinkMin": {
+                "type": "number",
+                "minimum": 0.02,
+                "maximum": 0.5,
+                "description": "Eye height scale when closed"
+              },
+              "mouthGain": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Mouth height change per unit of mouthOpen"
+              },
+              "cheekGain": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Cheek emissive intensity at cheekGlow = 1"
+              }
+            },
+            "required": [
+              "eyes",
+              "cheeks",
+              "look",
+              "blinkMin",
+              "mouthGain",
+              "cheekGain"
+            ]
+          },
+          "meshes": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "feet": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "node": {
+                      "type": "string"
+                    },
+                    "gait": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "0 follows footL/reach[0], 1 follows footR/reach[1]; a four-footed family pairs diagonals"
+                    }
+                  },
+                  "required": [
+                    "node",
+                    "gait"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "body",
+              "feet"
+            ]
+          },
+          "parts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node": {
+                  "type": "string",
+                  "description": "GLB node (a mesh or a group of meshes) that moves as one piece"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "ear",
+                    "horn",
+                    "wing",
+                    "tail",
+                    "nose"
+                  ]
+                },
+                "pivot": {
+                  "type": "string",
+                  "description": "socket_* node whose position is the pivot the part rotates about"
+                },
+                "hz": {
+                  "default": 4,
+                  "description": "Spring frequency (Hz)",
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 12
+                },
+                "zeta": {
+                  "default": 0.45,
+                  "description": "Damping ratio: below 1 overshoots, which is the follow-through",
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1.5
+                },
+                "velPitch": {
+                  "default": 0,
+                  "description": "Degrees of pitch per unit/s of body lift velocity (negative trails behind a rising body)",
+                  "type": "number"
+                },
+                "velRoll": {
+                  "default": 0,
+                  "description": "Degrees of roll per unit/s of lift velocity, mirrored across the body (the sign follows the pivot side): + lifts a wing or horn tip and pulls an ear in toward the head, − lets a wing trail down and flares an ear out",
+                  "type": "number"
+                },
+                "leanPitch": {
+                  "default": 0,
+                  "description": "Degrees of pitch per degree of body lean",
+                  "type": "number"
+                },
+                "wagYaw": {
+                  "default": 0,
+                  "description": "Degrees of yaw per unit of the tailWag channel",
+                  "type": "number"
+                },
+                "swayDeg": {
+                  "default": 0,
+                  "description": "Idle sway amplitude (degrees): roll for ears/horns/wings, yaw for tail/nose",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "swayHz": {
+                  "default": 0.4,
+                  "type": "number",
+                  "minimum": 0
+                },
+                "maxDeg": {
+                  "default": 35,
+                  "description": "Hard clamp on every axis (degrees)",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "node",
+                "kind",
+                "pivot"
+              ]
+            }
+          },
+          "sockets": {
+            "default": [],
+            "description": "socket_* nodes the runtime GLB must carry",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ao": {
+            "description": "Baked vertex AO [strength, downFacing] for the body and feet, the same bake the Curlet uses",
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "feet": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "body",
+              "feet"
+            ]
+          },
+          "preview": {
+            "description": "Animation clip each preview state samples (turn is procedural and ignores it)",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "idle",
+                "walk",
+                "turn",
+                "hop",
+                "sleep",
+                "interact",
+                "happy"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "required": [
+              "idle",
+              "walk",
+              "turn",
+              "hop",
+              "sleep",
+              "interact",
+              "happy"
+            ]
+          },
+          "variants": {
+            "description": "All native collectible creature variants belonging to this body family",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable board/variant ID, e.g. CUR-001 or PIP-009"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "rarity": {
+                  "type": "string"
+                },
+                "approval": {
+                  "type": "string",
+                  "enum": [
+                    "approved",
+                    "provisional"
+                  ],
+                  "description": "approved = human visually approved; provisional = R2/unapproved runtime test asset"
+                },
+                "glb": {
+                  "type": "string",
+                  "description": "Runtime GLB URL relative to the web root, e.g. assets/creature/variants/curlet/CUR-001.runtime.glb"
+                },
+                "sourceGlb": {
+                  "type": "string",
+                  "description": "Authoritative source GLB path in assets/creature/variants/"
+                },
+                "sourceBlend": {
+                  "type": "string",
+                  "description": "Authoritative editable Blender source path"
+                },
+                "materialPreset": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "slug",
+                "label",
+                "rarity",
+                "approval",
+                "glb",
+                "sourceGlb",
+                "sourceBlend"
+              ]
+            }
+          }
+        },
+        "required": [
+          "label",
+          "kind",
+          "locomotion",
+          "speed",
+          "collider"
+        ]
+      },
+      "description": "Body families by species id: curlet plus the six frozen GLB families"
+    }
+  },
+  "required": [
+    "meta",
+    "families"
+  ]
+}

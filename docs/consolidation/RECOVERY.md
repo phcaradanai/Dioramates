@@ -1,0 +1,169 @@
+# Recovery checkpoint — 2026-12-15 consolidation
+
+This file records the recovery assets created **before** any repository mutation, how to verify them and how to
+restore from them. The backup lives outside the working tree and outside Git history; it is local/private and must
+not be committed or pushed.
+
+## Location and summary
+
+- **Recovery root:** `C:\Users\phcar\Dioramates-recovery\20261215-1155-pre-consolidation`
+- **Snapshot time:** 2026-12-15 11:55 +07 (Asia/Bangkok); the OMP session had exited by SIGHUP at 11:42:47 with
+  `pendingToolCalls: 0`; the last source write was 11:42:14.
+- **Size:** 34.57 GB across 28,571 files (after verification logs and bundles were added).
+- **Verified backup manifest:** 21,490 files, **0 missing, 0 mismatched** SHA-256 on 2026-12-15
+  (`backup-manifest-verify.txt`, 85.8 s).
+
+| Asset | Size | State / verification |
+|---|---:|---|
+| `worktree/` | 11,893.1 MB, 21,490 files | Copy of the dirty `main` working tree (tracked + untracked + ignored) at 11:55, excluding root `node_modules/`, `dist/`, `release/`, `.git/` and generated scratch caches. Manifest: `worktree-SHA256-manifest.tsv`; all 21,490 entries re-hashed and matched. |
+| `git/pre-consolidation-all.bundle` | 4,548.9 MB | `git bundle verify`: **okay**, complete history, 11 refs (6 branches, `HEAD`, 3 worktree HEADs, hidden Codex checkpoint tree). SHA-256 `9D79306AAB81964764D1C484D1057FCA99AB26AE16C6E3FF9FD7EF0EB4C161E0`. |
+| `git/with-recovery-refs.bundle` | 4,549.1 MB | Same plus 25 `refs/recovery/20261215/*` refs (36 refs total); verified **okay**. SHA-256 `75C3A270ECCF751F588B59D59019C1140648BF3DDA363D08A1F144B20CA0D45C`. |
+| `git/restore-check/` | bare clone | Restore test: cloned from the pre-consolidation bundle (`clone_exit=0`); `main` = `14719530585ce01bc65d66908cd431e953738b36`; `git fsck --connectivity-only` exit 0. |
+| `git/checkpoint-1002.tar` | 4,300.3 MB | Archive of the hidden Codex working-tree snapshot `3478327…` (2026-12-15 10:02:40 +07, 8,307 files), also pinned by the existing hidden ref and by `refs/recovery/20261215/codex-turn-checkpoint-tree`. |
+| `patches/main-tracked.patch`, `patches/main-staged.patch` | — | Binary diffs of the 57 tracked modifications and empty staged set at 11:55. |
+| `git/main-status-porcelain.txt`, `main-status-branch.txt`, `main-diff-stat.txt`, `show-ref.txt`, `for-each-ref.txt`, `reflog-all.txt`, `worktree-list.txt`, `stash-list.txt`, `fsck-unreachable.txt`, `recovery-ref-map.tsv` | — | Initial Git state: 57 modified tracked files, 0 staged, 2,101 untracked, 0 stashes; 25 recovery refs mapped to commits/notes. |
+| `worktrees/grubbin-q4/`, `worktrees/q4-final/`, `worktrees/Dioramates-clean/` | 745.8 MB each for the two art worktrees | Each external worktree's status, HEAD, diff patches, modified files and untracked non-bytecode files. The two art worktrees' 10 GLBs + 3 JPGs were confirmed SHA-256-identical to main's copies; `Dioramates-clean` held only a test edit already equal to main. |
+| `check-*.txt`, `build-*.txt`, `production-smoke*.txt`, `baseline-tests-*.txt`, `clean-main-check.txt` | — | Command outputs used as test/build evidence. |
+
+### Scope caveats (honest limits)
+
+- Root `node_modules/` (747 MB), `dist/` (459 MB) and `release/` (1,366 MB) are generated outputs and were not copied.
+  `release/` is an older packaged build and remains untouched in the working tree; `dist/` was rebuilt from final
+  `main`.
+- All non-scratch `reports/` directories matched the initial inventory file-for-file and size-for-size (P03, P03.1,
+  art-production, hybrid, trees, screenshots, creatures, moonbell-springs, tree-motion, MVP, p01–p05, c01, m02–m05,
+  production). `tmp/` (root scratch, 439 files / 564.1 MB) was copied completely.
+- `reports/tmp/` is gitignored tool scratch. The backup contains **12,714 files / 7,527.3 MB** of it; the initial
+  directory measured 13,053 files / 9,090.8 MB. The difference was also ignored scratch under `reports/tmp` (generated
+  app/profile/build copies), not source, content, evidence or owner assets. It was removed with the rest of
+  `reports/tmp` after this backup. Read-only audits classified `reports/tmp` as derived scratch only (no original
+  assets; M06 rejected raw models remain on `rejected/m06-art`).
+- The backup contains local machine paths, test saves/settings and Chromium test profiles (not real user saves and no
+  API keys/credentials). Keep it private; never add it to Git.
+
+## Recovery references in Git
+
+The repository keeps 25 refs under `refs/recovery/20261215/` (plus the pre-existing hidden Codex turn-diff ref). They
+are reachable from `with-recovery-refs.bundle` and from the local object store; do not prune until the recovery backup
+is no longer needed.
+
+| Ref group | Points at | Meaning |
+|---|---|---|
+| `main-before` | `1471953` | `main` before consolidation. |
+| `master` | `9717031` | Deleted fully-integrated `master` pointer (ancestor of main). |
+| `branch-art-grubbin-q4` | `b5aea57` | Grubbin Q4 R02 candidate collection. |
+| `branch-art-creature-q4-final-audit` | `018dedf` | Grubbin + Q4 audit (three R03 candidates, three optical candidates). |
+| `branch-codex-q5-rarity` | `0cf1998` | Superset of the above + nine Q5-r01 candidates. |
+| `branch-rejected-m06-art` | `7665a58` | Intentionally rejected M06 art; preserved by policy. |
+| `worktree-dioramates-clean-detached` | `24a6728` | P03.1 commit checked out by the removed stale worktree. |
+| `codex-turn-checkpoint-tree` | `3478327` (tree) | Hidden Codex working-tree snapshot at 10:02:40 +07; archive in `git/checkpoint-1002.tar`. |
+| `dangling/<short>` (17 refs) | see `git/recovery-ref-map.tsv` | Auto-stash/WIP snapshots and one pre-amend commit found by `git fsck --unreachable`: 7 empty index/tree snapshots already in main, 6 WIP snapshots reflecting the dirty worktree (older `validate.ts`/`vite.config.ts`), one pre-amend Puddlim commit differing only by a removed pyc, and 2 older drafts (`b01083b` collection-library-era WIP; `5ad8cc4` early M03 WIP). Preserved-only; not production. |
+
+The hidden ref `refs/codex/turn-diffs/checkpoints/…` was left untouched as an external tool's checkpoint. Comparing its
+tree to the working tree at consolidation found no missing files; 30 tracked source/doc files had evolved between
+10:02 and 11:42, and their newer content is in `main`.
+
+Two additional unreachable commit objects (`f877a8c`, `24fb1c6`) are pre-amend versions of the local hygiene/OMP
+commits (message-only amendments; trees identical to `73bcf7a` and `8f2ffa4`). They are not work.
+
+## How to restore
+
+### 1. Recover Git history and refs
+
+```powershell
+$rec = 'C:\Users\phcar\Dioramates-recovery\20261215-1155-pre-consolidation'
+git bundle verify "$rec\git\with-recovery-refs.bundle"
+git clone --mirror "$rec\git\with-recovery-refs.bundle" Dioramates-restored.git
+git --git-dir=Dioramates-restored.git for-each-ref refs/recovery
+```
+
+To add the recovery refs to an existing clone that already has the objects:
+
+```powershell
+git fetch "$rec\git\with-recovery-refs.bundle" "refs/recovery/20261215/*:refs/recovery/restored/20261215/*"
+```
+
+### 2. Inspect or restore working-tree files
+
+- The final integrated state is ordinary Git history on `main`; a normal clone/checkout restores it.
+- To inspect a pre-consolidation file, read it directly from `$rec\worktree\<relative path>`.
+- Verify the whole backup copy:
+
+```powershell
+$root = "$rec\worktree"
+Get-Content "$rec\worktree-SHA256-manifest.tsv" | ForEach-Object {
+  $hash, $size, $rel = $_ -split "`t", 3
+  if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root $rel)).Hash -ne $hash) { "MISMATCH $rel" }
+}
+```
+
+- To recreate the exact dirty `main` state from before consolidation: check out `1471953` in a scratch clone, apply
+  `git\patches\main-tracked.patch` (`git apply --binary`), then copy untracked files from `worktree\` (or simply diff
+  against `recovery/20261215/main-before`).
+- Untracked evidence from external worktrees is under `worktrees\<name>\untracked\`; modified tracked files are under
+  `worktrees\<name>\modified\`, with full diffs in `patches\`.
+
+### 3. Inspect the hidden checkpoint
+
+```powershell
+tar -tf "$rec\git\checkpoint-1002.tar" | Select-Object -First 20
+git show refs/recovery/20261215/codex-turn-checkpoint-tree:content/objects.json
+```
+
+## What was removed after verification
+
+All of these are present in the backup copy or in Git history; nothing here is a unique production source asset.
+
+| Removed from working tree | Amount | Preserved in |
+|---|---|---|
+| P03.1 test Chromium profile dirs (`reports/p03_1/B/profiles`, `probe*/profile-9512`) | 400 files / 72.25 MB (96 tracked + 304 untracked/ignored) | Backup `worktree/reports/p03_1/B/...`; 96 tracked deletions recorded in Git history (`73bcf7a`). |
+| Moonbell test profile `reports/moonbell-springs/tmp-profile` | 111 files / 12.86 MB (test saves/caches) | Backup `worktree/reports/moonbell-springs/tmp-profile`. |
+| Blender auto-backups (`assets/environment/moonbell/*.blend1`) | 9 files / 1.59 MB | Backup `worktree/assets/environment/moonbell/`. Tracked `PIP-009-q4-source.blend1` was not touched. |
+| Python bytecode under skill scripts | 3 files + regenerated `.agents` cache | Backup; scripts are tracked and the cache is gitignored. |
+| `Puddlim-Q4.bundle` (redundant backup; head already ancestor of main) | 82.16 MB | Backup `worktree/Puddlim-Q4.bundle`; commit `f6e4890` reachable from main. |
+| One-off `tools/moonbell-studio-preview.mjs` (used unregistered `ego-browser`; empty output) | 3.4 KB | Backup `worktree/tools/`; replaced by project Playwright Studio validation. |
+| Tree QA snapshot copies `reports/trees/qa/*.blend` (derived from runtime GLBs, not originals) | 6 files / 50.72 MB | Backup `worktree/reports/trees/qa/`; originals are the tracked owner GLBs. |
+| Temporary screenshots `reports/screenshots/m03-tmp-transparent-*`, `reports/p03/wp4/_dbg.png` | 5 files | Backup `worktree/reports/...`. |
+| Stale pre-final `desktop-golden-back.json`, `shots-golden-back/` and old `tmp-profile` captures | 2 files | Backup `worktree/reports/moonbell-springs/...`; final evidence was recaptured. |
+| Ignored scratch `tmp/` (root) | 439 files / 564.1 MB | Backup `worktree/tmp/` (fully copied). |
+| Ignored scratch `reports/tmp/` | 13,053 files / 9,090.8 MB | Backup `worktree/reports/tmp/` contains 12,714 files / 7,527.3 MB; see caveat above. |
+| Generated `console.log` scratch logs under `reports/p03*` | 30+ ignored log files | Backup `worktree/reports/...`; `*.log` ignored. |
+
+Kept locally/ignored (never committed): `.omp/config.yml.bak`, `profiles/balanced/global-config.snapshot.yml`,
+`profiles/balanced/effective-settings.json`, `dist/` (final build), `release/` (older packaged build), `node_modules/`.
+Local Browser profile/cache dirs under `reports/tmp` and old test profile paths are covered by the new ignore rules.
+
+## 2026-12-15 pre-publishing checkpoint (consolidated `main` + docs addendum)
+
+Created **before** any publishing-tooling or finalization work (13:26–13:29 +07), while the earlier checkpoint above
+was left untouched. This is the verified checkpoint of the consolidated `main` including the documentation addendum.
+
+| Item | Value |
+|---|---|
+| **Location** | `C:\Users\phcar\Dioramates-recovery\20261215-1325-pre-publishing` |
+| **Size** | 15.73 GB across 7,847 files (total recovery root with the older checkpoint: 50.30 GB) |
+| **Captured `main`** | `a1f3722212dda3fbdae4d922f9ef3e661c84fcae` (parent `b10fd662b41d4424a89b276532ec589bb740ab92`), tree `5a775a21e25e89d554a1d3b9b8f88118168202e3`; includes `docs/consolidation/{2026-12-15-consolidation,RECOVERY,INTEGRATION-STATUS}.md` |
+| **Working-tree copy** | `worktree/` — 7,806 files / 3,586.6 MB (all tracked files at `a1f3722` + local ignored/project config files; excludes root `node_modules/`, `dist/`, `release/`, `.git/`). `worktree-SHA256-manifest.tsv` (7,806 entries) re-hashed: **0 missing, 0 mismatched** (`backup-manifest-verify.txt`, 26.1 s). |
+| **All-refs Git bundle** | `git/all-refs-and-main.bundle` — 4,566.9 MiB, **34 refs** (5 local branches including `main` @ a1f3722, 25 `refs/recovery/20261215/*`, hidden Codex tree ref, HEAD/worktree heads); `git bundle verify` = complete history; SHA-256 `9150FD4AE5B7F0D022765790BB6E63F803BCFAA9FD92523CA7FC20EF81D4851E`. |
+| **Restore verification** | `git/restore-check/` — `git clone --mirror` of the bundle (50.2 s) restores all 34 refs (5 heads, 25 recovery refs, hidden Codex tree); `main` = `a1f3722212dda3fbdae4d922f9ef3e661c84fcae`, docs addendum present; `git fsck --connectivity-only --no-progress` exit 0 with **0** dangling/unreachable/error lines. |
+| **Audit artifacts** | `audit/history-blob-audit.json`, `audit/all-reachable-blobs.tsv`, `audit/current-tree-files.tsv`, `audit/secret-audit.json`, `audit/main-a1f3722-history.bundle` (3,387.44 MiB main-only pack estimate; SHA-256 `78B65B1C95AE7E590499F090B1366490954E7936200B95EF93C6EDA839FB07E6`), `audit/audit-history.mjs`, `audit/audit-secrets.mjs`; docs in `docs/publishing/HISTORY-AUDIT-2026-12-15.md`. |
+| **Metadata** | `git/{main-hash,branches,worktrees,status,log,show-ref,recovery-refs,stash,bundle-heads}.txt`, `FINAL-STATE` of the old checkpoint; `worktree` copy itself is the fastest asset source for `npm run assets:restore -- --from <this-checkpoint>`. |
+
+### Restore or inspect the pre-publishing checkpoint
+
+```powershell
+$r2 = 'C:\Users\phcar\Dioramates-recovery\20261215-1325-pre-publishing'
+git clone --mirror "$r2\git\all-refs-and-main.bundle" C:\Temp\Dioramates-restore-mirror
+git --git-dir C:\Temp\Dioramates-restore-mirror fsck --connectivity-only --no-progress
+git --git-dir C:\Temp\Dioramates-restore-mirror log -1 --format='%H%n%P%n%s' main
+# compare/inspect the copied worktree without touching production:
+Get-Content "$r2\backup-manifest-verify.txt"
+# restore production assets from this checkpoint (hash-verified; never overwrites valid files):
+npm run assets:restore -- --from $r2 --dry-run
+```
+
+The checkpoint was taken before `tools/repo/*`, `publishing/*`, `docs/publishing/*`, the lightweight publishing
+tooling/docs/tests and later finalization changes; those are normal commits on top of `a1f3722` in local `main`
+and are also exported in the public lightweight snapshot. The complete new bundle restores every branch, recovery
+ref, candidate branch and hidden checkpoint exactly as they existed at capture time. The older 11:55 checkpoint is
+still present and untouched at `20261215-1155-pre-consolidation`.

@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-001",
+  "slug": "original-grubbin",
+  "name": "Original Grubbin",
+  "family": "grubbin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#E5CFB5",
+    "#F1B9BD",
+    "#F3E5D3",
+    "#D2B49C"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "nose": "star",
+    "top": null,
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-001-original-grubbin/GRU-001-source.glb"
+}

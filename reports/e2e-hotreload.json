@@ -1,0 +1,30 @@
+{
+  "kind": "e2e-hotreload",
+  "at": "2026-12-15T05:33:10.263Z",
+  "pass": true,
+  "runs": [
+    {
+      "step": "edit wind.strength",
+      "ok": true,
+      "latencyMs": 322,
+      "applied": {
+        "changed": [
+          "environment"
+        ],
+        "ms": 12.5
+      }
+    },
+    {
+      "step": "restore original",
+      "ok": true,
+      "latencyMs": 320,
+      "applied": {
+        "changed": [
+          "environment"
+        ],
+        "ms": 12
+      }
+    }
+  ],
+  "note": "File write → fs.watch (debounced 250 ms, hash-deduped) → IPC → page re-fetch + zod validation → world.setContent."
+}

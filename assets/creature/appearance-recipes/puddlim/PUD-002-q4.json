@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-002",
+  "recipeId": "PUD-002-q4",
+  "slug": "pebble",
+  "name": "Pebble",
+  "family": "puddlim",
+  "rarity": "common",
+  "revision": "q4",
+  "approvedRevision": "q4-r01",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "4204ea3",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#D5D0C7",
+    "#EBE1D2",
+    "#9FA5AB",
+    "#DDAE9F"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_ORM.png",
+  "parts": {
+    "tail": "paddle",
+    "head": "stone_nubs",
+    "sides": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.glb",
+  "metrics": {
+    "total_tris": 8876,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

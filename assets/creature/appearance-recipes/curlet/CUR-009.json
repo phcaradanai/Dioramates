@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-009",
+  "slug": "moonpetal",
+  "name": "Moonpetal",
+  "family": "curlet",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#D4C9EA",
+    "#9EABD8",
+    "#F1E8CE",
+    "#EAE4F7"
+  ],
+  "materialPreset": "pearl_satin",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-009_BaseColor.png",
+  "parts": {
+    "crown": "crescent_moon",
+    "sides": "droop_petals",
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.glb"
+}

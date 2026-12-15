@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-003",
+  "slug": "peachlop",
+  "name": "Peachlop",
+  "family": "pipkin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#F4C5B5",
+    "#FFF0DE",
+    "#DA94A0",
+    "#E8AD91"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "ears": "lop",
+    "tail": "bob",
+    "crown": null,
+    "expression": "happy_arc_heart_cheeks"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.glb"
+}

@@ -1,0 +1,79 @@
+{
+  "boardId": "CUR-002",
+  "recipeId": "CUR-002-q4",
+  "slug": "beanlet",
+  "name": "Beanlet",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "c0d9c89",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#C7DDA8",
+    "#83AE78",
+    "#F6E7B0",
+    "#AFC78F"
+  ],
+  "materialPreset": "matte_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_BaseColor.png",
+      "sha256": "d1fa28b88e2c43e8df61877cabd146c80186abb61a103a169a8cb593e37504f6",
+      "bytes": 69829
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_ORM.png",
+      "sha256": "52f4f0c2c9a9006523ee8173b1915e42b8c9431950cd29c37ea381a17ab7a496",
+      "bytes": 2658111
+    }
+  ],
+  "parts": {
+    "crown": "bean_sprout",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_o"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-002-Q4_stem",
+    "CUR-002-Q4_leaf_l",
+    "CUR-002-Q4_leaf_r",
+    "CUR-002-Q4_mouth_outer",
+    "CUR-002-Q4_mouth_tongue",
+    "CUR-002-Q4_tail_puff"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.glb",
+  "sourceBlendSha256": "6ee847d5609c2d6466bffc699c84c590ca17e39058c78869a7b174b8244f540d",
+  "sourceGlbSha256": "640389a4de40e7c2eda33345af22c307d746c6c1e5ef67f2b11371486e545bd4",
+  "metrics": {
+    "totalTris": 18152,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 70.53,
+      "height_z": 70.46,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

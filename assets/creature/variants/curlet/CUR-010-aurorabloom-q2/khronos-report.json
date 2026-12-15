@@ -1,0 +1,35 @@
+{
+  "totalChecked": 4,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "results": [
+    {
+      "file": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/CUR-010-q2-source.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15,
+      "validatorVersion": "2.0.0-dev.3.10"
+    },
+    {
+      "file": "assets/creature/parts/curlet/q2/crown_aurora_crystal_lotus_q2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "validatorVersion": "2.0.0-dev.3.10"
+    },
+    {
+      "file": "assets/creature/parts/curlet/q2/tail_aurora_crystal_q2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "validatorVersion": "2.0.0-dev.3.10"
+    },
+    {
+      "file": "assets/creature/parts/curlet/q2/brow_crystal_buds_q2.glb",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "validatorVersion": "2.0.0-dev.3.10"
+    }
+  ]
+}

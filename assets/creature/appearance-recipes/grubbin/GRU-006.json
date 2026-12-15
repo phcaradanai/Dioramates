@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-006",
+  "slug": "terracotta",
+  "name": "Terracotta",
+  "family": "grubbin",
+  "rarity": "rare",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#CF9680",
+    "#E7B79B",
+    "#F2E2CC",
+    "#A8B6A0"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-006_BaseColor.png",
+  "parts": {
+    "nose": "flower",
+    "top": "pottery_ears",
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-006-terracotta/GRU-006-source.glb"
+}

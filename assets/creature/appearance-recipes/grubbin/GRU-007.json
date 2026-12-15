@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-007",
+  "slug": "jadeling",
+  "name": "Jadeling",
+  "family": "grubbin",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#86B9A4",
+    "#B5D7BF",
+    "#609C89",
+    "#F0E4C9"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-007_BaseColor.png",
+  "parts": {
+    "nose": "flower",
+    "top": "jade_ears",
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-007-jadeling/GRU-007-source.glb"
+}

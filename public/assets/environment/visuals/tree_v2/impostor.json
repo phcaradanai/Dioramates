@@ -1,0 +1,107 @@
+{
+ "id": "tree_v2",
+ "kind": "tree",
+ "preset": "tree",
+ "source": {
+  "file": "assets/models_mesh/trees/tree_maple_v1.glb",
+  "sha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+  "bytes": 78138476,
+  "triangles": 1500092,
+  "note": "original, never modified"
+ },
+ "bake": {
+  "source": "tree_v2.glb",
+  "blender": "5.3.0",
+  "engine": "BLENDER_EEVEE",
+  "frames": 16,
+  "elevationDeg": 33,
+  "frameSize": 512,
+  "height": 3.6,
+  "orthoMeters": 4.9,
+  "depthRange": 2.3,
+  "metersPerSourceUnit": 3.9876596025068167,
+  "sourceBounds": [
+   [
+    -0.4989149868488312,
+    -0.4770521819591522,
+    -6.409616304381416e-8
+   ],
+   [
+    0.40525001287460327,
+    0.4449620544910431,
+    0.9027851819992065
+   ]
+  ],
+  "pivotV": 0.19191693422412998,
+  "azimuthConvention": "azimuth 0 = camera on +Z (three.js), frame i = i/frames turns about +Y",
+  "cols": 4,
+  "rows": 4,
+  "files": {
+   "color": "color.png",
+   "nd": "nd.png"
+  },
+  "padding": 16,
+  "premultipliedColor": true,
+  "quality": "lossless",
+  "supersample": 2,
+  "normalMap": true,
+  "material": {
+   "alphaMode": "OPAQUE",
+   "doubleSided": true,
+   "occlusion": 1,
+   "roughness": 0.9568516391946037,
+   "metallic": 0.06284571241231876,
+   "roughnessSd": 0.02449194750908197,
+   "metallicSd": 0.022262741365413195,
+   "specularColorFactor": [
+    2,
+    2,
+    2
+   ],
+   "specularFactor": 1,
+   "baseColorFactor": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "note": "visibility-weighted means of the source metallic-roughness texels; the near-constant PBR is carried here, not in an atlas"
+  },
+  "renderSeconds": 73.057,
+  "tool": "tools/trees/bake.mjs",
+  "coverage": 0.3202085494995117
+ },
+ "metric": {
+  "height": 3.6,
+  "orthoMeters": 4.9,
+  "pivotV": 0.19191693422412998,
+  "pivot": "ground-centre",
+  "metersPerPixel": 0.0095703125
+ },
+ "look": {
+  "alphaCut": 0.5,
+  "normalStrength": 1,
+  "depthStrength": 1,
+  "barkRef": [
+   0.62,
+   0.42,
+   0.25
+  ],
+  "foliageThreshold": [
+   0.12,
+   0.3
+  ]
+ },
+ "motion": {
+  "trunkBend": 0.35,
+  "branchSway": 0.6,
+  "flutter": 0.5,
+  "rootHold": 0.12,
+  "crownStart": 0.38
+ },
+ "anchors": [],
+ "bytes": {
+  "color": 2095969,
+  "nd": 2860964
+ }
+}

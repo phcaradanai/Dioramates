@@ -1,0 +1,110 @@
+{
+  "White Gold Pearl": {
+    "blender": {
+      "Roughness": 0.46,
+      "IOR": 1.46,
+      "Coat Weight": 0.43,
+      "Coat Roughness": 0.21,
+      "Thin Film Thickness": 345,
+      "Thin Film IOR": 1.43
+    },
+    "film": 0.22
+  },
+  "Crest Pearl": {
+    "blender": {
+      "Roughness": 0.305,
+      "IOR": 1.48,
+      "Coat Weight": 0.7,
+      "Coat Roughness": 0.115,
+      "Transmission Weight": 0.18,
+      "Thin Film Thickness": 410,
+      "Thin Film IOR": 1.46
+    },
+    "film": 0.48,
+    "depth": 0.048,
+    "attenuationColor": [
+      1,
+      0.9,
+      0.79
+    ],
+    "attenuationDistance": 0.21
+  },
+  "Champagne Solar Glass": {
+    "blender": {
+      "Roughness": 0.285,
+      "IOR": 1.49,
+      "Coat Weight": 0.45,
+      "Coat Roughness": 0.16,
+      "Transmission Weight": 0,
+      "Thin Film Thickness": 290,
+      "Thin Film IOR": 1.45,
+      "Metallic": 0.61
+    },
+    "film": 0.055,
+    "attenuationColor": [
+      1,
+      0.85,
+      0.64
+    ],
+    "attenuationDistance": 0.19,
+    "SolarGold": [
+      [
+        0,
+        "#B87A32"
+      ],
+      [
+        0.38,
+        "#E4AE54"
+      ],
+      [
+        0.73,
+        "#FFDC89"
+      ],
+      [
+        1,
+        "#FFF1C9"
+      ]
+    ]
+  },
+  "Crescent Solar Pearl": {
+    "blender": {
+      "Roughness": 0.265,
+      "IOR": 1.47,
+      "Coat Weight": 0.53,
+      "Coat Roughness": 0.16,
+      "Transmission Weight": 0,
+      "Thin Film Thickness": 380,
+      "Thin Film IOR": 1.44,
+      "Metallic": 0.53
+    },
+    "film": 0.155,
+    "attenuationColor": [
+      1,
+      0.88,
+      0.9
+    ],
+    "attenuationDistance": 0.23,
+    "SolarGold": [
+      [
+        0,
+        "#C98B37"
+      ],
+      [
+        0.32,
+        "#F1B950"
+      ],
+      [
+        0.74,
+        "#FFDA83"
+      ],
+      [
+        0.91,
+        "#F8CDAD"
+      ],
+      [
+        1,
+        "#D8B8E8"
+      ]
+    ]
+  }
+}

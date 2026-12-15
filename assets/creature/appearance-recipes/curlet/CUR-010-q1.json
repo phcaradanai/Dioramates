@@ -1,0 +1,42 @@
+{
+  "boardId": "CUR-010",
+  "revision": "Q1",
+  "slug": "aurorabloom-q1",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E0E9F3",
+    "#A8DCCB",
+    "#DDBCEB",
+    "#F7E5B6"
+  ],
+  "materials": {
+    "body": {
+      "preset": "iridescent_pearl_q1",
+      "baseColor": "assets/creature/materials/textures/curlet/q1/T_Curlet_CUR-010-Q1_BaseColor.png",
+      "orm": "assets/creature/materials/textures/curlet/q1/T_Curlet_CUR-010-Q1_ORM.png"
+    },
+    "crystals": {
+      "preset": "refractive_dispersion_crystal_q1",
+      "vertexColor": true,
+      "ior": 1.48,
+      "transmission": 0.66,
+      "roughness": 0.08,
+      "clearcoat": 0.9,
+      "thinFilmNm": 480,
+      "dispersionScale": 0.08
+    }
+  },
+  "parts": {
+    "crown": "crown_aurora_crystal_lotus_q1",
+    "tail": "tail_aurora_crystal_q1",
+    "browBuds": "brow_crystal_buds_q1",
+    "expression": "open_smile_plum"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q1/CUR-010-q1-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q1/CUR-010-q1-source.glb"
+}

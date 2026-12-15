@@ -1,0 +1,49 @@
+{
+  "kind": "e2e-clickthrough",
+  "at": "2026-12-15T05:33:18.387Z",
+  "pass": true,
+  "mode": "smart",
+  "window": {
+    "width": 460,
+    "height": 430
+  },
+  "steps": [
+    {
+      "name": "empty corner (top-left)",
+      "x": 3,
+      "y": 3,
+      "expectIgnoring": true,
+      "ignoring": true,
+      "pageReportsHit": null,
+      "ok": true
+    },
+    {
+      "name": "over the diorama",
+      "x": 230,
+      "y": 249,
+      "expectIgnoring": false,
+      "ignoring": false,
+      "pageReportsHit": true,
+      "ok": true
+    },
+    {
+      "name": "empty corner (top-right)",
+      "x": 456,
+      "y": 3,
+      "expectIgnoring": true,
+      "ignoring": true,
+      "pageReportsHit": false,
+      "ok": true
+    },
+    {
+      "name": "over the diorama again",
+      "x": 230,
+      "y": 249,
+      "expectIgnoring": false,
+      "ignoring": false,
+      "pageReportsHit": true,
+      "ok": true
+    }
+  ],
+  "note": "Synthetic pointer moves → page pick → IPC pb:hit → setIgnoreMouseEvents(!hit, { forward: true }). Proves the shell drives pass-through correctly; the OS-level pass-through is Electron’s own."
+}

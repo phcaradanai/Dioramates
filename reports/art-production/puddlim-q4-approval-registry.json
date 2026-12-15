@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "family": "puddlim",
+  "bodyForm": "03",
+  "status": "approved",
+  "humanVisualApproval": "complete_puddlim_q4_collection_approved",
+  "puddlimGoldenBase": {
+    "id": "PUD-009",
+    "name": "Pearlescent",
+    "revision": "q4-r03",
+    "frozenCommit": "b238c49",
+    "locked": true,
+    "blendSha256": "d6a1bf4484332463637ce74826c25ea96ad8185c9dec5298c80b7de6cb46413f",
+    "glbSha256": "ddd3771eb009dcf9373362bbd4eea8b1dbecee4e017c03a369024fbe582e5542"
+  },
+  "variants": [
+    {
+      "id": "PUD-001",
+      "name": "Original Puddlim",
+      "slug": "original-puddlim",
+      "rarity": "common",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "matte_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.blend",
+      "sourceBlendSha256": "a121b52487d39d55937370faf84153b35fbb1675e518d2aa08ddccd4693d62d8",
+      "sourceBlendBytes": 414059,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.glb",
+      "sourceGlbSha256": "4be03ed619a89972d46caa069fa9de6efa1ee0a4d71975cf0164db44a290a97c",
+      "sourceGlbBytes": 401872,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-001.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud001-q4/T_Puddlim_PUD-001-Q4_BaseColor.png",
+          "sha256": "a92cc470b477b33731c292d35c81cb77b6e7136575ca5171fa19ee1f281081af",
+          "bytes": 104408
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud001-q4/T_Puddlim_PUD-001-Q4_ORM.png",
+          "sha256": "7b51431a9ea1366db41ed38bb3d5890e04452005a96f32d79b26ae43ed50fd20",
+          "bytes": 33742
+        }
+      ],
+      "totalTris": 7836,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-002",
+      "name": "Pebble",
+      "slug": "pebble",
+      "rarity": "common",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "matte_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.blend",
+      "sourceBlendSha256": "d6d8827316583296113459eb543901fb421937ec92c2fb744775a3a9ada362f6",
+      "sourceBlendBytes": 418869,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.glb",
+      "sourceGlbSha256": "3c5dbdbe0b62a74fd9b183c6c06b07e06123f30205e30f8e97d6b9a11d200ddd",
+      "sourceGlbBytes": 419476,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-002.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_BaseColor.png",
+          "sha256": "e1592269c7e17d18ce3a8f8b5ec4e7b58b150cd8fac47bb5a2a7b7ed4e29d61a",
+          "bytes": 84723
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_ORM.png",
+          "sha256": "e063c2c6fefe4465858315a7ef57668047d72217aa649cc3613dc79fbb123f5c",
+          "bytes": 33547
+        }
+      ],
+      "totalTris": 8876,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-003",
+      "name": "Lilypad",
+      "slug": "lilypad",
+      "rarity": "common",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "matte_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.blend",
+      "sourceBlendSha256": "09f9c2d6f7057ae6c2d52a05543a390ac896046d669d84c04cc90ed9fc3e6b2e",
+      "sourceBlendBytes": 392362,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.glb",
+      "sourceGlbSha256": "23f4eaaf4101bcc9f05ec14df97f14fe0baa913bb6aa43583a28f946fd78a23a",
+      "sourceGlbBytes": 431952,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-003.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_BaseColor.png",
+          "sha256": "70c3782545ca724b7753ec113dcbefcb896b4dd8894dfcfe27f045542bb8d3e4",
+          "bytes": 104349
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_ORM.png",
+          "sha256": "ca1b8affc690a0ac0a32604ef36a0bf4b6ba7a91ab8064e8ca2777e9be5b0838",
+          "bytes": 33458
+        }
+      ],
+      "totalTris": 8964,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-004",
+      "name": "Axolumi",
+      "slug": "axolumi",
+      "rarity": "uncommon",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "satin_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.blend",
+      "sourceBlendSha256": "0d415ba6c126a89902289fb71d7f3157e7b443fd6b923ff4ae1b1ab510e63cef",
+      "sourceBlendBytes": 449318,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.glb",
+      "sourceGlbSha256": "a48069ebf41ef36ef68185c791d2c78ed1e15e159bf5f9db37874a6852769351",
+      "sourceGlbBytes": 504220,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-004.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_BaseColor.png",
+          "sha256": "7f0cf48275c27a4b84368cc4f8fc31c7a34dd6b800d86782b79bccc5d28cbbc0",
+          "bytes": 99347
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_ORM.png",
+          "sha256": "5a3e00cc6acdd1f4997d555173c6ff72bf6b107959a40231dcd9c29d5a136a24",
+          "bytes": 33547
+        }
+      ],
+      "totalTris": 10288,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-005",
+      "name": "Blue Lagoon",
+      "slug": "blue-lagoon",
+      "rarity": "uncommon",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "satin_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.blend",
+      "sourceBlendSha256": "8ddbbb8cdfbd241dac37056adcd66d91475e1fe1cc4ce2026228553fa6565322",
+      "sourceBlendBytes": 486966,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.glb",
+      "sourceGlbSha256": "cd504f5954bbd1856d32c72be6f9282350c33703286ec50cc8d7f6969cd63a87",
+      "sourceGlbBytes": 512380,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-005.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud005-q4/T_Puddlim_PUD-005-Q4_BaseColor.png",
+          "sha256": "808e4317e3e4ed014b6c2f80e57e47470cedc57e6ca72850f699fc0c006cc1e0",
+          "bytes": 153798
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud005-q4/T_Puddlim_PUD-005-Q4_ORM.png",
+          "sha256": "2871a5c9c32f1cbe919cb0692b216335f4f3e09cab18fbfda85a75ca0fe15422",
+          "bytes": 45589
+        }
+      ],
+      "totalTris": 9124,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-006",
+      "name": "Coralfin",
+      "slug": "coralfin",
+      "rarity": "rare",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "matte_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.blend",
+      "sourceBlendSha256": "a9ffe7f7d2325592cbdaa9320fb520a28abc96b10679b117d5107e8691cbcd61",
+      "sourceBlendBytes": 518227,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.glb",
+      "sourceGlbSha256": "6439245c1d39424a053a0354eb09ee4ed7310a18995ea5f74c350e05e192572e",
+      "sourceGlbBytes": 613080,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-006.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_BaseColor.png",
+          "sha256": "63f1af81a35731bbf7236fa90a9bc1dcba29bf044475cfdb6f8e8c75f632632e",
+          "bytes": 137413
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_ORM.png",
+          "sha256": "a443c45f8707252b54218453115206728f88904c33c13d78f3f61542a3c16e76",
+          "bytes": 41228
+        }
+      ],
+      "totalTris": 12052,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-007",
+      "name": "Jellydrop",
+      "slug": "jellydrop",
+      "rarity": "rare",
+      "revision": "q4-r02",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "810f1b6",
+      "materialPreset": "pearl_satin",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.blend",
+      "sourceBlendSha256": "6d5aabffdd97cab910708052f32136bc8f81a056a22bedb825e0769f1f79fa47",
+      "sourceBlendBytes": 494309,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.glb",
+      "sourceGlbSha256": "85e846c056b90993b0b95768d19e7e317fe0879e1a4173b5f45e11c61a0e0264",
+      "sourceGlbBytes": 597328,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-007.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_BaseColor.png",
+          "sha256": "0acaffd6d889394593fad90507395e46fdd04ac4ce04d68b69b8a5fcf03b64f2",
+          "bytes": 132843
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_ORM.png",
+          "sha256": "dfb5e449095a9a0589301723651c49e5e29a9ff4c021e70119bf22a104f7e903",
+          "bytes": 36329
+        }
+      ],
+      "totalTris": 13600,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-008",
+      "name": "Tidehorn",
+      "slug": "tidehorn",
+      "rarity": "epic",
+      "revision": "q4-r01",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "4204ea3",
+      "materialPreset": "satin_vinyl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.blend",
+      "sourceBlendSha256": "5a622110dbda668e741e90a3be5be79f9552981fffa83d243537b51bb5439e08",
+      "sourceBlendBytes": 501807,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.glb",
+      "sourceGlbSha256": "5c2e41be937aa6dc4c79f40d46cbd2656c1ee237ed24c1b74ffe1b59095a1033",
+      "sourceGlbBytes": 582196,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-008.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_BaseColor.png",
+          "sha256": "e742c730d2f1c0c974c8546ec1a92d0ccc7879ceb6b1e9e84a4b93eaa825f5e1",
+          "bytes": 147217
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_ORM.png",
+          "sha256": "4c33e64fd8303d28d1738bbb93bc6da2d08043aa1ba75355714d28964c6e6754",
+          "bytes": 41844
+        }
+      ],
+      "totalTris": 11116,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    },
+    {
+      "id": "PUD-009",
+      "name": "Pearlescent",
+      "slug": "pearlescent",
+      "rarity": "legendary",
+      "revision": "q4-r03",
+      "status": "Q4 \u2014 HUMAN APPROVED",
+      "commit": "b238c49",
+      "materialPreset": "iridescent_pearl",
+      "sourceBlend": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.blend",
+      "sourceBlendSha256": "d6a1bf4484332463637ce74826c25ea96ad8185c9dec5298c80b7de6cb46413f",
+      "sourceBlendBytes": 658894,
+      "sourceGlb": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+      "sourceGlbSha256": "ddd3771eb009dcf9373362bbd4eea8b1dbecee4e017c03a369024fbe582e5542",
+      "sourceGlbBytes": 736796,
+      "runtimeGlb": "public/assets/creature/variants/puddlim/PUD-009.runtime.glb",
+      "textures": [
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_BaseColor.png",
+          "sha256": "afc0ab41ed7914d80635ebbd052acf52548a08263f98be095d6e14bfed6fa16d",
+          "bytes": 237373
+        },
+        {
+          "path": "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_ORM.png",
+          "sha256": "7c599919468b0036affaa3b575e3ff6cad21efca26e8f982a05fee616eec3992",
+          "bytes": 48117
+        }
+      ],
+      "totalTris": 13580,
+      "qaPass": true,
+      "khronosErrors": 0,
+      "khronosWarnings": 0
+    }
+  ],
+  "modelFreeze": {
+    "branch": "art/puddlim-q4",
+    "scope": "PUD-001 through PUD-009. Human approval covers all nine Puddlim Q4 models (R01 for 001..006/008, R02 for 007, R03 for 009 Golden Base).",
+    "sha256": {
+      "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.blend": "a121b52487d39d55937370faf84153b35fbb1675e518d2aa08ddccd4693d62d8",
+      "assets/creature/variants/puddlim/PUD-001-original-puddlim-q4/PUD-001-q4-source.glb": "4be03ed619a89972d46caa069fa9de6efa1ee0a4d71975cf0164db44a290a97c",
+      "public/assets/creature/variants/puddlim/PUD-001.runtime.glb": "4be03ed619a89972d46caa069fa9de6efa1ee0a4d71975cf0164db44a290a97c",
+      "assets/creature/materials/textures/puddlim/pud001-q4/T_Puddlim_PUD-001-Q4_BaseColor.png": "a92cc470b477b33731c292d35c81cb77b6e7136575ca5171fa19ee1f281081af",
+      "assets/creature/materials/textures/puddlim/pud001-q4/T_Puddlim_PUD-001-Q4_ORM.png": "7b51431a9ea1366db41ed38bb3d5890e04452005a96f32d79b26ae43ed50fd20",
+      "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.blend": "d6d8827316583296113459eb543901fb421937ec92c2fb744775a3a9ada362f6",
+      "assets/creature/variants/puddlim/PUD-002-pebble-q4/PUD-002-q4-source.glb": "3c5dbdbe0b62a74fd9b183c6c06b07e06123f30205e30f8e97d6b9a11d200ddd",
+      "public/assets/creature/variants/puddlim/PUD-002.runtime.glb": "3c5dbdbe0b62a74fd9b183c6c06b07e06123f30205e30f8e97d6b9a11d200ddd",
+      "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_BaseColor.png": "e1592269c7e17d18ce3a8f8b5ec4e7b58b150cd8fac47bb5a2a7b7ed4e29d61a",
+      "assets/creature/materials/textures/puddlim/pud002-q4/T_Puddlim_PUD-002-Q4_ORM.png": "e063c2c6fefe4465858315a7ef57668047d72217aa649cc3613dc79fbb123f5c",
+      "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.blend": "09f9c2d6f7057ae6c2d52a05543a390ac896046d669d84c04cc90ed9fc3e6b2e",
+      "assets/creature/variants/puddlim/PUD-003-lilypad-q4/PUD-003-q4-source.glb": "23f4eaaf4101bcc9f05ec14df97f14fe0baa913bb6aa43583a28f946fd78a23a",
+      "public/assets/creature/variants/puddlim/PUD-003.runtime.glb": "23f4eaaf4101bcc9f05ec14df97f14fe0baa913bb6aa43583a28f946fd78a23a",
+      "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_BaseColor.png": "70c3782545ca724b7753ec113dcbefcb896b4dd8894dfcfe27f045542bb8d3e4",
+      "assets/creature/materials/textures/puddlim/pud003-q4/T_Puddlim_PUD-003-Q4_ORM.png": "ca1b8affc690a0ac0a32604ef36a0bf4b6ba7a91ab8064e8ca2777e9be5b0838",
+      "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.blend": "0d415ba6c126a89902289fb71d7f3157e7b443fd6b923ff4ae1b1ab510e63cef",
+      "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.glb": "a48069ebf41ef36ef68185c791d2c78ed1e15e159bf5f9db37874a6852769351",
+      "public/assets/creature/variants/puddlim/PUD-004.runtime.glb": "a48069ebf41ef36ef68185c791d2c78ed1e15e159bf5f9db37874a6852769351",
+      "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_BaseColor.png": "7f0cf48275c27a4b84368cc4f8fc31c7a34dd6b800d86782b79bccc5d28cbbc0",
+      "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_ORM.png": "5a3e00cc6acdd1f4997d555173c6ff72bf6b107959a40231dcd9c29d5a136a24",
+      "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.blend": "8ddbbb8cdfbd241dac37056adcd66d91475e1fe1cc4ce2026228553fa6565322",
+      "assets/creature/variants/puddlim/PUD-005-blue-lagoon-q4/PUD-005-q4-source.glb": "cd504f5954bbd1856d32c72be6f9282350c33703286ec50cc8d7f6969cd63a87",
+      "public/assets/creature/variants/puddlim/PUD-005.runtime.glb": "cd504f5954bbd1856d32c72be6f9282350c33703286ec50cc8d7f6969cd63a87",
+      "assets/creature/materials/textures/puddlim/pud005-q4/T_Puddlim_PUD-005-Q4_BaseColor.png": "808e4317e3e4ed014b6c2f80e57e47470cedc57e6ca72850f699fc0c006cc1e0",
+      "assets/creature/materials/textures/puddlim/pud005-q4/T_Puddlim_PUD-005-Q4_ORM.png": "2871a5c9c32f1cbe919cb0692b216335f4f3e09cab18fbfda85a75ca0fe15422",
+      "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.blend": "a9ffe7f7d2325592cbdaa9320fb520a28abc96b10679b117d5107e8691cbcd61",
+      "assets/creature/variants/puddlim/PUD-006-coralfin-q4/PUD-006-q4-source.glb": "6439245c1d39424a053a0354eb09ee4ed7310a18995ea5f74c350e05e192572e",
+      "public/assets/creature/variants/puddlim/PUD-006.runtime.glb": "6439245c1d39424a053a0354eb09ee4ed7310a18995ea5f74c350e05e192572e",
+      "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_BaseColor.png": "63f1af81a35731bbf7236fa90a9bc1dcba29bf044475cfdb6f8e8c75f632632e",
+      "assets/creature/materials/textures/puddlim/pud006-q4/T_Puddlim_PUD-006-Q4_ORM.png": "a443c45f8707252b54218453115206728f88904c33c13d78f3f61542a3c16e76",
+      "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.blend": "6d5aabffdd97cab910708052f32136bc8f81a056a22bedb825e0769f1f79fa47",
+      "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.glb": "85e846c056b90993b0b95768d19e7e317fe0879e1a4173b5f45e11c61a0e0264",
+      "public/assets/creature/variants/puddlim/PUD-007.runtime.glb": "85e846c056b90993b0b95768d19e7e317fe0879e1a4173b5f45e11c61a0e0264",
+      "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_BaseColor.png": "0acaffd6d889394593fad90507395e46fdd04ac4ce04d68b69b8a5fcf03b64f2",
+      "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_ORM.png": "dfb5e449095a9a0589301723651c49e5e29a9ff4c021e70119bf22a104f7e903",
+      "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.blend": "5a622110dbda668e741e90a3be5be79f9552981fffa83d243537b51bb5439e08",
+      "assets/creature/variants/puddlim/PUD-008-tidehorn-q4/PUD-008-q4-source.glb": "5c2e41be937aa6dc4c79f40d46cbd2656c1ee237ed24c1b74ffe1b59095a1033",
+      "public/assets/creature/variants/puddlim/PUD-008.runtime.glb": "5c2e41be937aa6dc4c79f40d46cbd2656c1ee237ed24c1b74ffe1b59095a1033",
+      "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_BaseColor.png": "e742c730d2f1c0c974c8546ec1a92d0ccc7879ceb6b1e9e84a4b93eaa825f5e1",
+      "assets/creature/materials/textures/puddlim/pud008-q4/T_Puddlim_PUD-008-Q4_ORM.png": "4c33e64fd8303d28d1738bbb93bc6da2d08043aa1ba75355714d28964c6e6754",
+      "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.blend": "d6a1bf4484332463637ce74826c25ea96ad8185c9dec5298c80b7de6cb46413f",
+      "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb": "ddd3771eb009dcf9373362bbd4eea8b1dbecee4e017c03a369024fbe582e5542",
+      "public/assets/creature/variants/puddlim/PUD-009.runtime.glb": "ddd3771eb009dcf9373362bbd4eea8b1dbecee4e017c03a369024fbe582e5542",
+      "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_BaseColor.png": "afc0ab41ed7914d80635ebbd052acf52548a08263f98be095d6e14bfed6fa16d",
+      "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_ORM.png": "7c599919468b0036affaa3b575e3ff6cad21efca26e8f982a05fee616eec3992"
+    }
+  }
+}

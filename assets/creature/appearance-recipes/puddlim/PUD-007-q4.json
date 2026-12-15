@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-007",
+  "recipeId": "PUD-007-q4",
+  "slug": "jellydrop",
+  "name": "Jellydrop",
+  "family": "puddlim",
+  "rarity": "rare",
+  "revision": "q4",
+  "approvedRevision": "q4-r02",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "810f1b6",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#BDC1EE",
+    "#9FA5E2",
+    "#D7CEEF",
+    "#7CD5FA"
+  ],
+  "materialPreset": "pearl_satin",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud007-q4/T_Puddlim_PUD-007-Q4_ORM.png",
+  "parts": {
+    "tail": "bubble_tail",
+    "head": null,
+    "sides": "dewdrop_fins",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-007-jellydrop-q4/PUD-007-q4-source.glb",
+  "metrics": {
+    "total_tris": 13600,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

@@ -1,0 +1,2838 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/environment.schema.json",
+  "title": "Pocket Biomes · environment",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "accelerated",
+            "local",
+            "fixed"
+          ]
+        },
+        "cycleMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "startHour": {
+          "type": "number"
+        },
+        "fixedHour": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mode",
+        "cycleMinutes",
+        "startHour",
+        "fixedHour"
+      ]
+    },
+    "timeKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "label": {
+            "type": "string"
+          },
+          "sunAzimuth": {
+            "type": "number"
+          },
+          "sunElevation": {
+            "type": "number"
+          },
+          "sunColor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "sunIntensity": {
+            "type": "number"
+          },
+          "shadowIntensity": {
+            "type": "number"
+          },
+          "hemiSky": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "hemiGround": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "hemiIntensity": {
+            "type": "number"
+          },
+          "envIntensity": {
+            "type": "number"
+          },
+          "skyTop": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "skyBottom": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "exposure": {
+            "type": "number"
+          },
+          "night": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "hour",
+          "label",
+          "sunAzimuth",
+          "sunElevation",
+          "sunColor",
+          "sunIntensity",
+          "shadowIntensity",
+          "hemiSky",
+          "hemiGround",
+          "hemiIntensity",
+          "envIntensity",
+          "skyTop",
+          "skyBottom",
+          "exposure",
+          "night"
+        ]
+      }
+    },
+    "shadows": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "type": "number"
+        },
+        "bias": {
+          "type": "number"
+        },
+        "normalBias": {
+          "type": "number"
+        },
+        "extent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "radius",
+        "bias",
+        "normalBias",
+        "extent"
+      ]
+    },
+    "fill": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Palette key (preferred) or #rrggbb"
+        },
+        "intensity": {
+          "type": "number"
+        },
+        "azimuth": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "color",
+        "intensity",
+        "azimuth",
+        "elevation"
+      ]
+    },
+    "studio": {
+      "default": {
+        "enabled": false,
+        "blur": 0.04,
+        "sky": {
+          "top": "#e8f1ff",
+          "horizon": "#fff3e3",
+          "ground": "#d9c8ad",
+          "topIntensity": 0.85,
+          "horizonIntensity": 0.7,
+          "groundIntensity": 0.35
+        },
+        "lights": []
+      },
+      "description": "Miniature photo-studio image-based light: soft gradient dome plus softboxes (Bible 07)",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false = three's RoomEnvironment (the Milestone 01 look)"
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "PMREM blur sigma: higher = a softer, broader reflection"
+        },
+        "sky": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "type": "string"
+            },
+            "horizon": {
+              "type": "string"
+            },
+            "ground": {
+              "type": "string"
+            },
+            "topIntensity": {
+              "type": "number"
+            },
+            "horizonIntensity": {
+              "type": "number"
+            },
+            "groundIntensity": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "top",
+            "horizon",
+            "ground",
+            "topIntensity",
+            "horizonIntensity",
+            "groundIntensity"
+          ]
+        },
+        "lights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "intensity": {
+                "type": "number",
+                "description": "Radiance of the softbox (HDR: above 1 is a light)"
+              },
+              "azimuthDeg": {
+                "type": "number",
+                "description": "0 = the sun's direction (the whole studio is turned to the sun every frame)"
+              },
+              "elevationDeg": {
+                "type": "number"
+              },
+              "size": {
+                "type": "number",
+                "description": "Edge of the square softbox at 10 units"
+              },
+              "softness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "0 = hard disc, 1 = smooth glow"
+              }
+            },
+            "required": [
+              "id",
+              "color",
+              "intensity",
+              "azimuthDeg",
+              "elevationDeg",
+              "size",
+              "softness"
+            ]
+          }
+        }
+      },
+      "required": [
+        "enabled",
+        "blur",
+        "sky",
+        "lights"
+      ]
+    },
+    "haze": {
+      "default": {
+        "density": 0
+      },
+      "description": "Atmospheric depth: every world material drifts toward the sky horizon colour with distance, so layered depth reads without moving anything",
+      "type": "object",
+      "properties": {
+        "density": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "description": "Exponential density per metre of camera distance; 0 = off"
+        }
+      },
+      "required": [
+        "density"
+      ]
+    },
+    "nightGrade": {
+      "default": {
+        "color": "night_grade",
+        "strength": 0.5
+      },
+      "description": "Night colour grade in the world shader. Emissive light (bud, fireflies, glowcaps) is excluded so it stays warm.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Moonlight tint the lit colours drift toward at night (luminance-normalised)"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = no grade; 1 = fully monochrome tint at full night"
+        }
+      },
+      "required": [
+        "color",
+        "strength"
+      ]
+    },
+    "wind": {
+      "type": "object",
+      "properties": {
+        "strength": {
+          "type": "number",
+          "description": "Steady breeze (drives base sway, rain tilt and leaf drift)"
+        },
+        "gustStrength": {
+          "type": "number",
+          "description": "Peak extra push of a gust crest"
+        },
+        "gustEvery": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Seconds between gust events [min, max]"
+        },
+        "directionDeg": {
+          "type": "number",
+          "description": "Direction the wind blows towards; also the travel direction of the gust front"
+        },
+        "speed": {
+          "type": "number",
+          "description": "Cloud-shadow drift multiplier"
+        },
+        "front": {
+          "default": {
+            "wavelengthM": 10,
+            "speedMps": 2.4,
+            "edge": 0.3
+          },
+          "description": "The travelling gust front. One field drives trees, grass, flowers, leaves, rain and snow",
+          "type": "object",
+          "properties": {
+            "wavelengthM": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Distance between gust-band crests along the wind (m). Larger than the diorama = one band at a time"
+            },
+            "speedMps": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Speed the band travels along the wind (m/s)"
+            },
+            "edge": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.95,
+              "description": "Band sharpness: the sine wave above this (0..1) becomes a gust, below it the air is calm"
+            }
+          },
+          "required": [
+            "wavelengthM",
+            "speedMps",
+            "edge"
+          ]
+        },
+        "envelope": {
+          "default": {
+            "rise": 1.6,
+            "fall": 3.2
+          },
+          "description": "Time envelope of one gust event. The band is only felt while the envelope is up",
+          "type": "object",
+          "properties": {
+            "rise": {
+              "type": "number",
+              "minimum": 0.05,
+              "description": "Seconds for a gust event to build up"
+            },
+            "fall": {
+              "type": "number",
+              "minimum": 0.05,
+              "description": "Seconds for a gust event to die away"
+            }
+          },
+          "required": [
+            "rise",
+            "fall"
+          ]
+        },
+        "turbulence": {
+          "default": {
+            "amp": 0.35,
+            "freq": 0.45
+          },
+          "description": "Two summed sine octaves of small-scale turbulence on top of the front",
+          "type": "object",
+          "properties": {
+            "amp": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Strength of the fast, spatially varying wobble"
+            },
+            "freq": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Spatial frequency of the wobble (cycles per metre)"
+            }
+          },
+          "required": [
+            "amp",
+            "freq"
+          ]
+        },
+        "classes": {
+          "default": {
+            "grass": {
+              "gain": 1,
+              "flutter": 1,
+              "lag": 0,
+              "jitter": 0.5
+            },
+            "tree": {
+              "gain": 1,
+              "flutter": 1,
+              "lag": 0.35,
+              "jitter": 0.3
+            }
+          },
+          "description": "Per-class response. A plant is \"grass\" when its authored sway speed is fast, \"tree\" when it is slow, blended between",
+          "type": "object",
+          "properties": {
+            "grass": {
+              "type": "object",
+              "properties": {
+                "gain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Multiplier on base sway + gust push"
+                },
+                "flutter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Multiplier on the fast per-vertex flutter and the turbulence term"
+                },
+                "lag": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Metres the field is sampled upwind per metre of height: tips lag their roots, so the crown follows the trunk"
+                },
+                "jitter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Metres of per-instance offset in where the front is sampled: neighbours catch the same gust a beat apart"
+                }
+              },
+              "required": [
+                "gain",
+                "flutter",
+                "lag",
+                "jitter"
+              ],
+              "description": "Grass, flowers, reeds: fast, short, little lag"
+            },
+            "tree": {
+              "type": "object",
+              "properties": {
+                "gain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Multiplier on base sway + gust push"
+                },
+                "flutter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Multiplier on the fast per-vertex flutter and the turbulence term"
+                },
+                "lag": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Metres the field is sampled upwind per metre of height: tips lag their roots, so the crown follows the trunk"
+                },
+                "jitter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Metres of per-instance offset in where the front is sampled: neighbours catch the same gust a beat apart"
+                }
+              },
+              "required": [
+                "gain",
+                "flutter",
+                "lag",
+                "jitter"
+              ],
+              "description": "Trees and bushes: slow, tall, tips lag the trunk"
+            }
+          },
+          "required": [
+            "grass",
+            "tree"
+          ]
+        }
+      },
+      "required": [
+        "strength",
+        "gustStrength",
+        "gustEvery",
+        "directionDeg",
+        "speed"
+      ]
+    },
+    "grass": {
+      "type": "object",
+      "properties": {
+        "sway": {
+          "type": "number"
+        },
+        "pushRadius": {
+          "type": "number",
+          "description": "Radius (m) over which a creature bends grass"
+        },
+        "pushStrength": {
+          "type": "number",
+          "description": "Bend target at the creature (0..1 of the maximum tilt)"
+        },
+        "pushIdle": {
+          "default": 0.35,
+          "description": "Bend target fraction at a standstill: a standing creature parts the grass gently instead of blasting a radial wake",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pushWalkSpeed": {
+          "default": 0.4,
+          "description": "Speed (m/s) at which the lean fully follows the movement direction; slower speeds blend towards the parting",
+          "type": "number",
+          "minimum": 0.05
+        },
+        "spring": {
+          "default": {
+            "k": 22,
+            "c": 4.2,
+            "holdS": 0,
+            "holdRate": 1,
+            "maxPushers": 4,
+            "window": 64,
+            "cellM": 0.125,
+            "hz": 30,
+            "angleDeg": 65
+          },
+          "description": "Damped-spring recovery of grass bent by creatures",
+          "type": "object",
+          "properties": {
+            "k": {
+              "type": "number",
+              "minimum": 0.1,
+              "description": "Spring stiffness (1/s²) pulling bent grass back upright"
+            },
+            "c": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Damping (1/s). Slightly under critical: one soft overshoot, settled in about 2 s"
+            },
+            "holdS": {
+              "default": 0,
+              "description": "Seconds a blade stays bent after the pusher leaves before the spring pulls it back (the visible trail)",
+              "type": "number",
+              "minimum": 0
+            },
+            "holdRate": {
+              "default": 1,
+              "description": "Fraction of the spring stiffness that acts during the hold: 1 = no hold, ~0.2 = a slow leak so the wake keeps its shape",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "maxPushers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Creatures that can bend grass at once"
+            },
+            "window": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 64,
+              "description": "Largest bend-field edge in cells (the field covers the diorama footprint)"
+            },
+            "cellM": {
+              "type": "number",
+              "minimum": 0.05,
+              "description": "Bend-field cell size (m); grows if the diorama would need more than `window` cells"
+            },
+            "hz": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 60,
+              "description": "Bend-field update rate"
+            },
+            "angleDeg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 89,
+              "description": "Maximum lean (deg) at full bend; wind and creature bend combined never tilt past it"
+            }
+          },
+          "required": [
+            "k",
+            "c",
+            "maxPushers",
+            "window",
+            "cellM",
+            "hz",
+            "angleDeg"
+          ]
+        },
+        "look": {
+          "default": {
+            "shade": 0,
+            "crush": 0,
+            "sheen": 0
+          },
+          "description": "How bent grass shades, so a wake is a colour wedge, not just a displacement",
+          "type": "object",
+          "properties": {
+            "shade": {
+              "default": 0,
+              "description": "Bend magnitude that reads as fully flattened (0 = no shading response)",
+              "type": "number",
+              "minimum": 0
+            },
+            "crush": {
+              "default": 0,
+              "description": "Root darkening at full flatten: trampled grass shows crushed, shaded roots",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "sheen": {
+              "default": 0,
+              "description": "Tip lightening at full flatten: bent blades catch the light on their upper side",
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "required": [
+        "sway",
+        "pushRadius",
+        "pushStrength"
+      ]
+    },
+    "weather": {
+      "default": {
+        "cycle": [
+          {
+            "season": "summer",
+            "mode": "clear",
+            "intensity": 0,
+            "seconds": 240
+          }
+        ],
+        "transition": 2.5,
+        "density": 320,
+        "rainSpeed": 7.5,
+        "snowSpeed": 0.9,
+        "height": 1.5,
+        "rainColor": "water_shallow",
+        "snowColor": "water_foam",
+        "overcastColor": "fill_cool",
+        "overcast": 0.44,
+        "temperature": {
+          "curve": {
+            "spring": 11,
+            "summer": 22,
+            "autumn": 8,
+            "winter": -3
+          },
+          "dayAmp": 4
+        },
+        "drying": {
+          "seconds": 90
+        }
+      },
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "season": {
+                "type": "string",
+                "enum": [
+                  "spring",
+                  "summer",
+                  "autumn",
+                  "winter"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "clear",
+                  "rain",
+                  "snow"
+                ]
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "season",
+              "mode",
+              "intensity",
+              "seconds"
+            ]
+          }
+        },
+        "transition": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds for the precipitation and seasonal envelope to ease toward a new state"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "rainSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "snowSpeed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Emission height above the tallest object (m)"
+        },
+        "rainColor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Palette key (preferred) or #rrggbb"
+        },
+        "snowColor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Palette key (preferred) or #rrggbb"
+        },
+        "overcastColor": {
+          "default": "fill_cool",
+          "type": "string",
+          "minLength": 1,
+          "description": "Palette key (preferred) or #rrggbb"
+        },
+        "overcast": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "temperature": {
+          "default": {
+            "curve": {
+              "spring": 11,
+              "summer": 22,
+              "autumn": 8,
+              "winter": -3
+            },
+            "dayAmp": 4
+          },
+          "description": "Drives melt speed and evaporation; it never starts or stops precipitation (the cycle does)",
+          "type": "object",
+          "properties": {
+            "curve": {
+              "type": "object",
+              "properties": {
+                "spring": {
+                  "type": "number"
+                },
+                "summer": {
+                  "type": "number"
+                },
+                "autumn": {
+                  "type": "number"
+                },
+                "winter": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "spring",
+                "summer",
+                "autumn",
+                "winter"
+              ],
+              "description": "Air temperature (°C) by season; blended with the season weights"
+            },
+            "dayAmp": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Day/night swing (±°C), warmest at 15:00"
+            }
+          },
+          "required": [
+            "curve",
+            "dayAmp"
+          ]
+        },
+        "drying": {
+          "default": {
+            "seconds": 90
+          },
+          "description": "The phase between \"precipitation stopped\" and \"clear\": the sky is dry, surfaces are not yet",
+          "type": "object",
+          "properties": {
+            "seconds": {
+              "type": "number",
+              "minimum": 1,
+              "description": "How long the explicit \"drying\" phase lasts after rain or snow stops"
+            }
+          },
+          "required": [
+            "seconds"
+          ]
+        }
+      },
+      "required": [
+        "cycle",
+        "transition",
+        "density",
+        "rainSpeed",
+        "snowSpeed",
+        "height",
+        "rainColor",
+        "snowColor",
+        "overcast"
+      ]
+    },
+    "surfaces": {
+      "default": {
+        "hz": 8,
+        "wetting": 0.115,
+        "evaporation": 0.014,
+        "pooling": 0.075,
+        "draining": 0.019,
+        "puddleThreshold": 0.23,
+        "snowfall": 0.044,
+        "melt": 0.011,
+        "snowDepth": 0.115,
+        "leafDeposit": 0.24,
+        "leafDecay": 0.0012,
+        "leafDrift": 0.022,
+        "recovery": 0.045,
+        "grassRecovery": 1.4,
+        "trackLife": 48,
+        "shelter": 0.88,
+        "canopyRadius": 0.27,
+        "contacts": {
+          "carry": 0.66,
+          "dry": 0.14,
+          "deform": 0.44,
+          "scatter": 0.55,
+          "volume": 0.2,
+          "mute": true
+        },
+        "initial": [],
+        "profiles": {
+          "g": {
+            "kind": "grass",
+            "retention": 0.35,
+            "softness": 0.42,
+            "snowGrip": 1,
+            "porosity": 0.78
+          },
+          "p": {
+            "kind": "stone",
+            "retention": 0.19,
+            "softness": 0.08,
+            "snowGrip": 0.66,
+            "porosity": 0.22
+          },
+          "s": {
+            "kind": "soil",
+            "retention": 0.9,
+            "softness": 0.88,
+            "snowGrip": 0.88,
+            "porosity": 0.92
+          },
+          "w": {
+            "kind": "water",
+            "retention": 0,
+            "softness": 0,
+            "snowGrip": 0,
+            "porosity": 0
+          }
+        },
+        "puddleDecay": 0.0042,
+        "refill": 0.045,
+        "layerBand": 0.125,
+        "rippleLayers": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "freezing": 0,
+        "meltRange": 8,
+        "splashGap": [
+          0.16,
+          0.05
+        ],
+        "look": {
+          "dampDark": 0.52,
+          "gloss": 0.34,
+          "rippleStrength": 0.45,
+          "snowNormal": 0.9,
+          "snowShade": 0.2,
+          "slopeCut": [
+            0.5,
+            0.86
+          ],
+          "puddleTint": 0.28,
+          "puddleMix": 0.85,
+          "puddleEdge": 0.05,
+          "puddleRough": 0.14,
+          "trackScale": 2,
+          "snowTrackScale": 3.2,
+          "snowTrackPit": 0.72,
+          "snowTrackMound": 0.8,
+          "snowTrackOpacity": 0.82,
+          "snowCatch": [
+            0.3,
+            0.8
+          ],
+          "snowBlue": 0.28,
+          "snowBury": 0.11,
+          "snowTip": 0.75
+        }
+      },
+      "type": "object",
+      "properties": {
+        "hz": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 15,
+          "description": "Fixed surface simulation ticks per second"
+        },
+        "wetting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "evaporation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "pooling": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "draining": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "puddleThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "snowfall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "melt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "snowDepth": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.3,
+          "description": "Maximum packed depth (m)"
+        },
+        "leafDeposit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "leafDecay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "leafDrift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "recovery": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "grassRecovery": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "trackLife": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shelter": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "canopyRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Relative canopy coverage radius (0.27 matches the canopy geometry)"
+        },
+        "contacts": {
+          "type": "object",
+          "properties": {
+            "carry": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "dry": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "deform": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "scatter": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "mute": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "carry",
+            "dry",
+            "deform",
+            "scatter",
+            "volume",
+            "mute"
+          ]
+        },
+        "initial": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tile": {
+                "type": "string"
+              },
+              "cell": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "puddle",
+                  "leaves",
+                  "snow"
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "tile",
+              "cell",
+              "kind",
+              "amount"
+            ]
+          }
+        },
+        "profiles": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "grass",
+                  "soil",
+                  "stone",
+                  "water"
+                ]
+              },
+              "retention": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Depression capacity: share of maximum puddle coverage a surface cell can hold"
+              },
+              "softness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How much a contact may deform and mark this ground"
+              },
+              "snowGrip": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How readily falling snow settles on this surface"
+              },
+              "porosity": {
+                "default": 0.5,
+                "description": "How much a wet surface darkens and holds moisture: soil and turf soak, stone sheds (gloss, not dark)",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "kind",
+              "retention",
+              "softness",
+              "snowGrip"
+            ]
+          }
+        },
+        "puddleDecay": {
+          "default": 0.0042,
+          "description": "Slow loss of standing water per second at 1x sun; puddles outlive the fast surface wetness",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "refill": {
+          "default": 0.045,
+          "description": "Snowfall refill of a footprint per second at full snowfall and full sky",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "layerBand": {
+          "default": 0.125,
+          "description": "Largest vertical gap (m) between a contact and a surface cell for the contact to stamp it; keeps stacked levels apart",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rippleLayers": {
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ],
+          "description": "Rain intensities at which the 2nd, 3rd and 4th ripple layers switch on (the 1st is on in any rain)",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "freezing": {
+          "default": 0,
+          "description": "Temperature (°C) below which snow does not melt",
+          "type": "number"
+        },
+        "meltRange": {
+          "default": 8,
+          "description": "Degrees above freezing at which snow melts at the authored `melt` rate",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "splashGap": {
+          "default": [
+            0.16,
+            0.05
+          ],
+          "description": "Seconds between ground rain splashes at the lightest and at the heaviest rain: impact rate follows intensity",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "look": {
+          "default": {
+            "dampDark": 0.52,
+            "gloss": 0.34,
+            "rippleStrength": 0.45,
+            "snowNormal": 0.9,
+            "snowShade": 0.2,
+            "slopeCut": [
+              0.5,
+              0.86
+            ],
+            "puddleTint": 0.28,
+            "puddleMix": 0.85,
+            "puddleEdge": 0.05,
+            "puddleRough": 0.14,
+            "trackScale": 2,
+            "snowTrackScale": 3.2,
+            "snowTrackPit": 0.72,
+            "snowTrackMound": 0.8,
+            "snowTrackOpacity": 0.82,
+            "snowCatch": [
+              0.3,
+              0.8
+            ],
+            "snowBlue": 0.28,
+            "snowBury": 0.11,
+            "snowTip": 0.75
+          },
+          "type": "object",
+          "properties": {
+            "dampDark": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Albedo lost to wetness on a fully porous surface"
+            },
+            "gloss": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Lowest roughness a damp (not flooded) surface reaches: wet reads as sheen, never as plastic"
+            },
+            "rippleStrength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Normal tilt of rain ripples inside puddles"
+            },
+            "snowNormal": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4,
+              "description": "Strength of the snow-thickness normal"
+            },
+            "snowShade": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much thin snow shows the ground and thick snow cools in its shadows"
+            },
+            "slopeCut": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Surface up-normal range over which accumulation fades out on steep faces [none, full]"
+            },
+            "puddleTint": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Brightness of the standing-water tint (a scale on the water shallow colour): a dark tint reads as depth next to merely wet ground"
+            },
+            "puddleMix": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How completely a full puddle replaces the ground colour"
+            },
+            "puddleEdge": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.3,
+              "description": "Depth band above the threshold over which the puddle edge fades in: small = ragged puddle, large = clean sheet"
+            },
+            "puddleRough": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Roughness of a full puddle (low = the sky reflects in it)"
+            },
+            "trackScale": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8,
+              "description": "Size of a wet or muddy footprint glyph against the true contact radius, so prints stay readable at diorama scale"
+            },
+            "snowTrackScale": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8,
+              "description": "Size of a snow footprint glyph against its (landing-compressed) contact radius, so prints read at diorama scale"
+            },
+            "snowTrackPit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Darkness of the blue-shaded pit inside a snow footprint"
+            },
+            "snowTrackMound": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much brighter than the surrounding cover the displaced snow rim reads on its lit flank"
+            },
+            "snowTrackOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Opacity of the displaced snow rim around a footprint"
+            },
+            "snowCatch": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Surface up-normal range over which objects start to hold snow [first flecks, holds a full cap]: low values cover curved tops early, steep sides never"
+            },
+            "snowBlue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Cool blue cast of snow on the shaded, tilted side of an object against its lit, flat top"
+            },
+            "snowBury": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.4,
+              "description": "Height (m) of grass blade bases buried under a full snow sheet"
+            },
+            "snowTip": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much of a grass tuft tip and stem top is dusted white once the snow sheet is thick"
+            }
+          },
+          "required": [
+            "dampDark",
+            "gloss",
+            "rippleStrength",
+            "snowNormal",
+            "snowShade",
+            "slopeCut",
+            "puddleTint",
+            "puddleMix",
+            "puddleEdge",
+            "puddleRough",
+            "trackScale",
+            "snowTrackScale",
+            "snowTrackPit",
+            "snowTrackMound",
+            "snowTrackOpacity",
+            "snowCatch",
+            "snowBlue",
+            "snowBury",
+            "snowTip"
+          ]
+        }
+      },
+      "required": [
+        "hz",
+        "wetting",
+        "evaporation",
+        "pooling",
+        "draining",
+        "puddleThreshold",
+        "snowfall",
+        "melt",
+        "snowDepth",
+        "leafDeposit",
+        "leafDecay",
+        "leafDrift",
+        "recovery",
+        "grassRecovery",
+        "trackLife",
+        "shelter",
+        "canopyRadius",
+        "contacts",
+        "profiles"
+      ]
+    },
+    "foliage": {
+      "default": {
+        "snow": {
+          "thawFrom": -2,
+          "thawRange": 12,
+          "loadRate": 0.014,
+          "meltRate": 0.01,
+          "minLoad": 0.12,
+          "shakeRelease": 0.85,
+          "gustThreshold": 0.92,
+          "gustRelease": 0.35,
+          "cooldown": 1.4,
+          "puffCount": 7,
+          "puffSize": 1,
+          "groundDeposit": 0.2,
+          "groundSpots": 3,
+          "perSecond": 8
+        },
+        "grid": {
+          "cellM": 0.08,
+          "window": 96
+        }
+      },
+      "type": "object",
+      "properties": {
+        "snow": {
+          "type": "object",
+          "properties": {
+            "thawFrom": {
+              "type": "number",
+              "minimum": -30,
+              "maximum": 30,
+              "description": "Air temperature (°C) above which snow on a crown starts to melt"
+            },
+            "thawRange": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Degrees above `thawFrom` at which a crown melts at the authored rate (warmer melts faster, up to 1.5x)"
+            },
+            "loadRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of a crown that fills with snow per second at full snowfall"
+            },
+            "meltRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of a crown that melts away per second when it is not snowing"
+            },
+            "minLoad": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Below this load a shaken crown has nothing to drop"
+            },
+            "shakeRelease": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of its load a crown drops when it is bumped at full strength"
+            },
+            "gustThreshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Local gust strength above which a loaded crown shakes some snow off by itself"
+            },
+            "gustRelease": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of its load a crown drops when a gust shakes it"
+            },
+            "cooldown": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds a crown waits before it can drop snow again"
+            },
+            "puffCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24,
+              "description": "Snow puff particles a full-load crown releases, before the quality scale"
+            },
+            "puffSize": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 4,
+              "description": "Size of the snow puff particles"
+            },
+            "groundDeposit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Ground snow a full release puts down under the crown (0..1 of a tile cell, shared by the spots)"
+            },
+            "groundSpots": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Ground cells under a crown that receive that snow"
+            },
+            "perSecond": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Most release events the world accepts per second (a bump spam cannot flood the particle pools)"
+            }
+          },
+          "required": [
+            "thawFrom",
+            "thawRange",
+            "loadRate",
+            "meltRate",
+            "minLoad",
+            "shakeRelease",
+            "gustThreshold",
+            "gustRelease",
+            "cooldown",
+            "puffCount",
+            "puffSize",
+            "groundDeposit",
+            "groundSpots",
+            "perSecond"
+          ]
+        },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "cellM": {
+              "type": "number",
+              "minimum": 0.03,
+              "maximum": 0.5,
+              "description": "Cell size (m) of the texture that carries each crown's snow load"
+            },
+            "window": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 256,
+              "description": "Most cells along one side of that texture; the cell grows to fit a larger diorama"
+            }
+          },
+          "required": [
+            "cellM",
+            "window"
+          ]
+        }
+      },
+      "required": [
+        "snow",
+        "grid"
+      ]
+    },
+    "creatureWeather": {
+      "default": {
+        "wetRate": 0.055,
+        "dryRate": 0.014,
+        "snowRate": 0.024,
+        "snowSpeed": 0.12,
+        "snowShedSpeed": 0.34,
+        "snowShed": 0.28,
+        "meltRate": 0.02,
+        "shakeThreshold": 0.55,
+        "shakeCooldown": 5,
+        "shakeTime": 0.85,
+        "faceMask": 0.9,
+        "faceMaskRadius": 0.14,
+        "porosity": 0.72,
+        "glossFloor": 0.34,
+        "dripPerSecond": 0.7,
+        "powderMass": 0.05,
+        "shelterSeekRadius": 4.2
+      },
+      "description": "Weather carried on the creature itself (P03 WP5): a soaked coat darkens and drips, snow settles on a standing creature, a loaded one shakes off",
+      "type": "object",
+      "properties": {
+        "wetRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Wetness gained per second from full soaking (rain on the coat, standing in a puddle, damp ground)"
+        },
+        "dryRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Wetness lost per second on a mild day in the clear; scaled down by cold"
+        },
+        "snowRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Snow load gained per second at full snowfall while standing still under open sky"
+        },
+        "snowSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Speed (m/s) below which falling snow can settle on the creature"
+        },
+        "snowShedSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Speed (m/s) above which movement starts working the snow load off"
+        },
+        "snowShed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Snow load shed per second at a full trot"
+        },
+        "meltRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Snow load melted per degree band above 1 °C, turning into wetness"
+        },
+        "shakeThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Combined wet + snow mass above which a stopped creature wants to shake off"
+        },
+        "shakeCooldown": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Seconds between two shake-offs for the same creature"
+        },
+        "shakeTime": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5,
+          "description": "Seconds the shake-off animation plays"
+        },
+        "faceMask": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How strongly the face region is protected from snow and rain marks: expressions stay readable"
+        },
+        "faceMaskRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Padding (m) around the mouth-to-eyes band kept clear"
+        },
+        "porosity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How porous the coat is: darkens more when wet (Lagarde-style), never plastic"
+        },
+        "glossFloor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Roughness floor wetness brings the coat down to (higher = less shiny)"
+        },
+        "dripPerSecond": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Drips per second at full drip strength once the rain has stopped"
+        },
+        "powderMass": {
+          "default": 0.05,
+          "description": "Snow mass movement must shed before one powder puff; sub-quantum carry is banked across frames",
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5
+        },
+        "shelterSeekRadius": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "How far (m) a rain-soaked creature looks for a rain-safe spot"
+        }
+      },
+      "required": [
+        "wetRate",
+        "dryRate",
+        "snowRate",
+        "snowSpeed",
+        "snowShedSpeed",
+        "snowShed",
+        "meltRate",
+        "shakeThreshold",
+        "shakeCooldown",
+        "shakeTime",
+        "faceMask",
+        "faceMaskRadius",
+        "porosity",
+        "glossFloor",
+        "dripPerSecond",
+        "shelterSeekRadius"
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string"
+        },
+        "presets": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "yaw": {
+                "type": "number"
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "fov": {
+                "type": "number"
+              },
+              "zoom": {
+                "type": "number"
+              },
+              "target": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "label",
+              "yaw",
+              "pitch",
+              "fov",
+              "zoom",
+              "target"
+            ]
+          }
+        },
+        "framings": {
+          "default": {
+            "diorama": {
+              "zoom": 1,
+              "follow": 0
+            },
+            "cozy": {
+              "zoom": 1.8,
+              "follow": 0.35
+            },
+            "creature": {
+              "zoom": 3.2,
+              "follow": 0.9
+            }
+          },
+          "description": "Framings shared by the Studio and the desktop window. A creature is 0.9 m tall in a 6 m diorama (ADR 0022): it reads through framing, never through size",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "diorama",
+              "cozy",
+              "creature"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "zoom": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Zoom relative to the distance that fits the whole diorama"
+              },
+              "follow": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How far the camera target moves from the diorama centre toward the creature (0 = fixed, 1 = on the creature)"
+              }
+            },
+            "required": [
+              "zoom",
+              "follow"
+            ]
+          },
+          "required": [
+            "diorama",
+            "cozy",
+            "creature"
+          ]
+        },
+        "cutaway": {
+          "default": {
+            "enabled": true,
+            "radius": 0.85,
+            "softness": 0.45,
+            "fadeDistance": 0.8,
+            "backing": 0.4
+          },
+          "description": "Creature-focus cutaway: tall foliage between the camera and the creature gets a dithered hole, so a creature walking behind a crown never disappears (ADR 0022)",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Cut a see-through hole in `cutaway` materials where they hide the creature"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Radius (m) of the hole around the line of sight to the creature"
+            },
+            "softness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of the radius over which the hole fades out (0 = hard edge)"
+            },
+            "fadeDistance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Distance (m) in front of the creature over which the hole fades in, so nothing beside the creature pops"
+            },
+            "backing": {
+              "default": 0.4,
+              "description": "Radius (m) around the line of sight that is always cut, because the creature itself is behind it. Further out the hole is cut only where ground lies behind it (inside the diorama footprint), so a creature at the edge never opens a window onto the backdrop or, in the desktop window, onto the desktop",
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "enabled",
+            "radius",
+            "softness",
+            "fadeDistance"
+          ]
+        }
+      },
+      "required": [
+        "default",
+        "presets"
+      ]
+    },
+    "backdrops": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sky",
+              "gradient",
+              "transparent"
+            ]
+          },
+          "top": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "bottom": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          }
+        },
+        "required": [
+          "label",
+          "mode"
+        ]
+      }
+    },
+    "vfx": {
+      "type": "object",
+      "properties": {
+        "leaves": {
+          "type": "object",
+          "properties": {
+            "rateScale": {
+              "type": "number"
+            },
+            "fallSpeed": {
+              "type": "number"
+            },
+            "flutter": {
+              "type": "number"
+            },
+            "life": {
+              "type": "number"
+            },
+            "groundLife": {
+              "type": "number"
+            },
+            "landRipple": {
+              "default": 0,
+              "description": "Strength of the ripple when a leaf or a petal lands on water (0 = none)",
+              "type": "number",
+              "minimum": 0
+            },
+            "cap": {
+              "default": 90,
+              "description": "Most leaves in the air or resting on the ground as a particle at once (instanced, no physics bodies)",
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 256
+            },
+            "size": {
+              "default": 3.4,
+              "description": "Visual scale of a leaf particle at the diorama presentation; the physical falling model is untouched. 3.4 renders a ~0.2 m blade ≈ 7 px at the 460x430 desktop scale (35 px/m)",
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 6
+            },
+            "drag": {
+              "default": 2.4,
+              "description": "How fast (1/s) a leaf takes up the local wind: a kicked leaf loses its throw at this rate",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 10
+            },
+            "tumble": {
+              "default": 1,
+              "description": "How much the air slipping past a leaf spins it and swings it side to side",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "updraft": {
+              "default": 0.55,
+              "description": "Upward speed (m/s) a leaf gains in a full gust front",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "gustCarry": {
+              "default": 6,
+              "description": "How much a full gust adds to the calm drift of a falling leaf (multiples of the drift)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "detachThreshold": {
+              "default": 0.35,
+              "description": "Local gust strength at which a tree or a flower patch lets go of a burst of leaves or petals",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "detachBurst": {
+              "default": 14,
+              "description": "Leaves or petals one source releases per gust front, before the quality scale",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "liftThreshold": {
+              "default": 0.55,
+              "description": "Local gust strength above which a gust picks settled litter off the ground",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "liftPerSecond": {
+              "default": 6,
+              "description": "Most litter particles a gust lifts per second (they come out of the pool, so the cap still holds)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "liftTake": {
+              "default": 0.1,
+              "description": "Ground litter (0..1 of a tile cell) one lifted particle carries away and later puts back down",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "settledDark": {
+              "default": 0.22,
+              "description": "How much darker than the airborne palette a settled leaf renders: the ground-contact tone",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "settledDesat": {
+              "default": 0.35,
+              "description": "How much of its colour a settled leaf loses toward grey: damp resting litter, not fresh canopy",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "rateScale",
+            "fallSpeed",
+            "flutter",
+            "life",
+            "groundLife"
+          ]
+        },
+        "petals": {
+          "default": {
+            "cap": 110,
+            "size": 4.5,
+            "fallSpeed": 0.21,
+            "flutter": 1.3,
+            "life": 10
+          },
+          "type": "object",
+          "properties": {
+            "cap": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 256,
+              "description": "Most petals alive at once"
+            },
+            "size": {
+              "default": 4.5,
+              "description": "Visual scale of a petal particle (petals are physically ~0.04 m; 4.5 renders ≈ 7 px at the 460x430 desktop scale)",
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8
+            },
+            "fallSpeed": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 2,
+              "description": "Terminal fall speed (m/s) of a petal"
+            },
+            "flutter": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4,
+              "description": "Side-to-side flutter of a petal"
+            },
+            "life": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Seconds a petal lives before it fades"
+            }
+          },
+          "required": [
+            "cap",
+            "fallSpeed",
+            "flutter",
+            "life"
+          ]
+        },
+        "fireflies": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "size": {
+              "type": "number"
+            },
+            "speed": {
+              "type": "number"
+            },
+            "budAttraction": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "color",
+            "size",
+            "speed",
+            "budAttraction"
+          ]
+        },
+        "butterflies": {
+          "type": "object",
+          "properties": {
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            },
+            "speed": {
+              "type": "number"
+            },
+            "landChance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "colors",
+            "speed",
+            "landChance"
+          ]
+        },
+        "birds": {
+          "type": "object",
+          "properties": {
+            "visitEvery": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "stay": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            }
+          },
+          "required": [
+            "visitEvery",
+            "stay",
+            "colors"
+          ]
+        },
+        "clouds": {
+          "type": "object",
+          "properties": {
+            "speed": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scale": {
+              "type": "number"
+            },
+            "shadowOpacity": {
+              "type": "number"
+            },
+            "area": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "speed",
+            "height",
+            "scale",
+            "shadowOpacity",
+            "area"
+          ]
+        },
+        "water": {
+          "type": "object",
+          "properties": {
+            "shallow": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "deep": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "foam": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "waveSpeed": {
+              "type": "number"
+            },
+            "waveScale": {
+              "type": "number"
+            },
+            "rippleStrength": {
+              "type": "number"
+            },
+            "opacity": {
+              "type": "number"
+            },
+            "rippleCap": {
+              "default": 24,
+              "description": "Live ripple rings per pond (uniform array length; the oldest weakest ring is recycled for a stronger event, rain never evicts)",
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 48
+            },
+            "rainRippleCapPerFrame": {
+              "default": 4,
+              "description": "Most real rain-impact rings one frame may start",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "rainRippleReserve": {
+              "default": 6,
+              "description": "Ring slots rain may never take, kept for creature and landing rings",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "rippleLife": {
+              "default": [
+                1.1,
+                2.8
+              ],
+              "description": "Seconds a ring lives: [smallest rain ring, strongest landing ring]",
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ringSpeed": {
+              "default": [
+                0.24,
+                0.4
+              ],
+              "description": "Ring expansion speed (m/s): [smallest rain ring, strongest landing ring]",
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ringWidth": {
+              "default": [
+                0.075,
+                0.15
+              ],
+              "description": "Ring crest half width (m): [smallest rain ring, strongest landing ring]",
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "strengthMax": {
+              "default": 1.5,
+              "description": "Ring strength is clamped to this",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 3
+            },
+            "bankReach": {
+              "default": 0.3,
+              "description": "A foot or landing this close to the bank (m, outside the open water) still rings the pond",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.6
+            },
+            "contact": {
+              "default": {
+                "step": 1.05,
+                "land": 1.5,
+                "inset": 0.14,
+                "rain": 0.42
+              },
+              "type": "object",
+              "properties": {
+                "step": {
+                  "default": 1.05,
+                  "description": "Ring strength of a foot step on the bank at full intensity",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "land": {
+                  "default": 1.5,
+                  "description": "Ring strength of a landing on the bank at full intensity",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "inset": {
+                  "default": 0.14,
+                  "description": "How far (m) into the open water the contact ring starts, so it clears the foam line",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5
+                },
+                "rain": {
+                  "default": 0.42,
+                  "description": "Ring strength of one real raindrop impact on the open water (a +/-25% per-position jitter keeps no two drops identical)",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+                }
+              }
+            },
+            "windWaves": {
+              "default": {
+                "amp": 1,
+                "calm": 0.12,
+                "windToAmp": 1.6,
+                "windRef": 0.07,
+                "choppiness": 0.85
+              },
+              "type": "object",
+              "properties": {
+                "amp": {
+                  "default": 1,
+                  "description": "Overall wind-wave normal strength",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "calm": {
+                  "default": 0.12,
+                  "description": "Share of the wave strength that stays at zero wind (glassy pond)",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "windToAmp": {
+                  "default": 1.6,
+                  "description": "Wave strength gained per unit of normalised wind (base breeze + gust)",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "windRef": {
+                  "default": 0.07,
+                  "description": "uWind z + w that counts as normalised wind 1",
+                  "type": "number",
+                  "minimum": 0.001
+                },
+                "choppiness": {
+                  "default": 0.85,
+                  "description": "How sharp the wind crests are (0 = rolling swell, 2 = short chop)",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              }
+            },
+            "shore": {
+              "default": {
+                "swash": 0.012,
+                "swashWind": 0.03
+              },
+              "type": "object",
+              "properties": {
+                "swash": {
+                  "default": 0.012,
+                  "description": "How far (m) the foam line moves in and out at zero wind",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.08
+                },
+                "swashWind": {
+                  "default": 0.03,
+                  "description": "Extra swash (m) at full wind",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.12
+                }
+              }
+            }
+          },
+          "required": [
+            "shallow",
+            "deep",
+            "foam",
+            "waveSpeed",
+            "waveScale",
+            "rippleStrength",
+            "opacity"
+          ]
+        },
+        "floating": {
+          "default": {
+            "cap": 48,
+            "ambientMax": 10,
+            "initial": 5,
+            "shoreRate": 3.6,
+            "drag": 0.55,
+            "windDrift": 0.55,
+            "current": {
+              "speed": 0.035,
+              "swirl": 0.8
+            },
+            "shoreRepel": 0.2,
+            "shoreRange": 0.4,
+            "leeReturn": 1.5,
+            "spin": 0.45,
+            "bob": 0.045,
+            "lifeOnWater": 90,
+            "fade": 3,
+            "size": 3.4,
+            "petalChance": 0.35,
+            "wetShade": 0.55,
+            "leafColors": [
+              "leaf_autumn_a",
+              "leaf_autumn_b",
+              "leaf_green_a",
+              "leaf_green_b"
+            ],
+            "petalColors": [
+              "leaf_sakura_a",
+              "leaf_sakura_b"
+            ]
+          },
+          "type": "object",
+          "properties": {
+            "cap": {
+              "default": 48,
+              "description": "Pooled floating pieces per pond (one instanced draw call)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96
+            },
+            "ambientMax": {
+              "default": 10,
+              "description": "Most pieces the bank wind may add itself (landed leaves can use the rest of the cap)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "initial": {
+              "default": 5,
+              "description": "Pieces already floating on a pond when it first appears",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "shoreRate": {
+              "default": 3.6,
+              "description": "Pieces per minute the wind blows from the upwind bank onto the water at full litter",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "drag": {
+              "default": 0.55,
+              "description": "Share of the wind the water holds back: drift = current + wind x (1 - drag)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "windDrift": {
+              "default": 0.55,
+              "description": "World wind speed to surface drift speed",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "current": {
+              "default": {
+                "speed": 0.035,
+                "swirl": 0.8
+              },
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "default": 0.035,
+                  "description": "Peak speed (m/s) of the slow surface current",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.3
+                },
+                "swirl": {
+                  "default": 0.8,
+                  "description": "How much the current turns around the pond instead of running straight",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              }
+            },
+            "shoreRepel": {
+              "default": 0.2,
+              "description": "Peak speed (m/s) the surface pushes pieces off the bank, so wind never pins them to it",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.6
+            },
+            "shoreRange": {
+              "default": 0.4,
+              "description": "Distance from the bank (m) over which that push fades in",
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.8
+            },
+            "leeReturn": {
+              "default": 1.5,
+              "description": "How strongly the wind drift is cancelled near the lee bank (1 = none left there, >1 = a return flow), so pieces circulate",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "spin": {
+              "default": 0.45,
+              "description": "Peak yaw rate (rad/s)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "bob": {
+              "default": 0.045,
+              "description": "Bob height (m); the piece never dips below the surface. 0.045 reads as 1-2 px at the 460x430 desktop scale (36 px/m)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.08
+            },
+            "lifeOnWater": {
+              "default": 90,
+              "description": "Seconds a piece floats before it starts to fade",
+              "type": "number",
+              "minimum": 1
+            },
+            "fade": {
+              "default": 3,
+              "description": "Seconds the fade-out takes (it shrinks into the water)",
+              "type": "number",
+              "minimum": 0.1
+            },
+            "size": {
+              "default": 3.4,
+              "description": "Scale of a floating piece against a falling one; 3.4 keeps floaters legible next to vfx.leaves.size 3.4",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 6
+            },
+            "petalChance": {
+              "default": 0.35,
+              "description": "Chance a blown-on piece is a petal",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "wetShade": {
+              "default": 0.55,
+              "description": "Wet look of a floating piece: darkening and desaturation against the dry airborne palette",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "leafColors": {
+              "default": [
+                "leaf_autumn_a",
+                "leaf_autumn_b",
+                "leaf_green_a",
+                "leaf_green_b"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            },
+            "petalColors": {
+              "default": [
+                "leaf_sakura_a",
+                "leaf_sakura_b"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            }
+          }
+        },
+        "emotes": {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "number"
+            },
+            "rise": {
+              "type": "number"
+            },
+            "life": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "scale",
+            "rise",
+            "life"
+          ]
+        },
+        "contactShadow": {
+          "type": "object",
+          "properties": {
+            "opacity": {
+              "type": "number"
+            },
+            "softness": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "opacity",
+            "softness"
+          ]
+        },
+        "dust": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "opacity": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "enabled",
+            "opacity"
+          ]
+        }
+      },
+      "required": [
+        "leaves",
+        "fireflies",
+        "butterflies",
+        "birds",
+        "clouds",
+        "water",
+        "emotes",
+        "contactShadow",
+        "dust"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "clock",
+    "timeKeys",
+    "shadows",
+    "fill",
+    "wind",
+    "grass",
+    "camera",
+    "backdrops",
+    "vfx"
+  ]
+}

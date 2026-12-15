@@ -1,0 +1,14 @@
+{
+  "family": "grubbin",
+  "count": 8,
+  "recipes": [
+    "GRU-001",
+    "GRU-002",
+    "GRU-003",
+    "GRU-004",
+    "GRU-005",
+    "GRU-006",
+    "GRU-007",
+    "GRU-008"
+  ]
+}

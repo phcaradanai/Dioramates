@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-007",
+  "slug": "rainbowisp",
+  "name": "Rainbowisp",
+  "family": "nimbus",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#E9BCD4",
+    "#F5DDA5",
+    "#B9DED0",
+    "#C6C1E9"
+  ],
+  "materialPreset": "pearl_satin",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-007_BaseColor.png",
+  "parts": {
+    "crown": null,
+    "sides": null,
+    "tail": "rainbow_tail",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-007-rainbowisp/NIM-007-source.glb"
+}

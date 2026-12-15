@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-002",
+  "slug": "beanlet",
+  "name": "Beanlet",
+  "family": "curlet",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#C7DDA8",
+    "#83AE78",
+    "#F6E7B0",
+    "#AFC78F"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-002_BaseColor.png",
+  "parts": {
+    "crown": "bean_sprout",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_o"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.glb"
+}

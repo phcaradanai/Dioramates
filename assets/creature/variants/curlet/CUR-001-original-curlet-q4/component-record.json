@@ -1,0 +1,95 @@
+{
+  "id": "CUR-001",
+  "name": "Original Curlet",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "704d9dc (CUR-010-aurorabloom-q4/CUR-010-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 14596,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 70.72,
+      "height_z": 75.61,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur001": [
+    "Removed Aurorabloom crystal lotus, brow buds, tail crystal & calyx",
+    "T_Curlet_CUR-001-Q4_BaseColor.png: creamy apricot-peach (#F3C5A5) + airbrushed rosy-coral blush (#EB9894) on inherited Q2 UV layout",
+    "T_Curlet_CUR-001-Q4_ORM.png: Non-Color soft matte-satin vinyl roughness (~0.58-0.61)",
+    "Mat_CUR-010-Q2_Feet recolored to warm peach (#E9AD90) with zero vertex edits",
+    "CUR-001-Q4_sprout_curl: 20-station parallel-transport fiddlehead curl with hemispherical dome tip",
+    "CUR-001-Q4_bud_1 & CUR-001-Q4_bud_2: 2 plump golden-cream dewdrop buds nestled inside the curl",
+    "CUR-001-Q4_sprout_leaf: 10x14 Catmull-Clark cushion leaf sweeping backward-left",
+    "CUR-001-Q4_tail_puff: plump cream-vanilla puff tail seated cleanly at rear silhouette"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Subtle sheen & subsurface scattering on peach vinyl body and cream puff tail require Three.js MeshPhysicalMaterial parity.",
+    "Total source tris sit at 14,596 (slightly above 14k runtime target); LOD/decimation deferred to OMP.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "e5fa897",
+  "foundation_locked": true,
+  "foundation_role": "curlet_family_foundation_q4",
+  "frozen_artifacts": {
+    "source_blend_sha256": "fd5477ef6117f540d3283a9e1baf9570a6387bc1160803ce3bb391d776f8ff72",
+    "source_blend_bytes": 3146777,
+    "source_glb_sha256": "43fbc96987a8b2eadeb8381e4960c8d7963c5dbd0632511df84378545b94634e",
+    "source_glb_bytes": 3941700,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_BaseColor.png",
+        "sha256": "2662a931b4a93c1c7c95d757409ee75459fee90bf755522a6cd113907ce9af38",
+        "bytes": 43723
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_ORM.png",
+        "sha256": "2120e4ecb388ad796f3ebe5711eb2c2c31ffd633662b5fb9d3bfe9a2db03ec23",
+        "bytes": 2658197
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur001-q4/raw/cur001_q4_34.png"
+  }
+}

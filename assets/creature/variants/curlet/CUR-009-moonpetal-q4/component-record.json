@@ -1,0 +1,99 @@
+{
+  "id": "CUR-009",
+  "name": "Moonpetal",
+  "family": "curlet",
+  "rarity": "epic",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/CUR-009-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 15524,
+    "dims_cm": {
+      "width_x": 111.76,
+      "depth_y": 59.11,
+      "height_z": 77.64,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-009-moonpetal-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur009": [
+    "T_Curlet_CUR-009-Q4_BaseColor.png: #D4C9EA soft pastel lavender body, #EAE4F7 front pearl-lavender glow, #F09EB8 rosy cheeks, and Chaikin-smoothed 5-pointed rounded star markings (#F5E9C2 / #F1E8CE) positioned cleanly on open flank",
+    "T_Curlet_CUR-009-Q4_ORM.png: Non-Color matte-to-satin vinyl roughness (~0.55-0.61)",
+    "Mat_CUR-010-Q2_Feet recolored to #DFBCE4 soft lilac-pink with zero vertex edits",
+    "CUR-009-Q4_crescent_moon: transform-only placement correction moving moon forward toward forehead (y=-0.0727, z=0.6507, 1.1 cm snug crown seat) and adjusting tilt/yaw so full lower curve clears head without sinking; local crescent mesh, size, materials and all 13/13 non-crescent objects & sockets SHA-256 locked",
+    "CUR-009-Q4_petal_ear_l & petal_ear_r: symmetric downward-curving plump botanical petal ears with delicate dorsal crease, outward tip flare, and seamless 1024x1024 periwinkle-lavender to blossom-pink UV gradient (#9EABD8 -> #D4C9EA -> #FBD7E9)"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-animation",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Total source tris sit at 15,524 (1,524 above 14k runtime budget due to swept high-density crescent moon & petal ear surfaces); LOD/decimation deferred to OMP.",
+    "Petal ear outer width spans 111.76 cm tip-to-tip while standing height stays 75.45 cm (well below 100 cm metric ceiling).",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "1496b81",
+  "frozen_artifacts": {
+    "source_blend_sha256": "2a3b823e2629d3ef9ce99c48f50692d220c9236d2c357ab673f872f50215c0d5",
+    "source_blend_bytes": 3124575,
+    "source_glb_sha256": "e844780a7d19fbc5fd6ced2d6db96cee7b9b9262475e7a99774565ad2af34ccc",
+    "source_glb_bytes": 3933748,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_BaseColor.png",
+        "sha256": "7150b8df45fa63f851a3932a33c19a9b3faffb9a239c62cc6c2e6cfda1a211c1",
+        "bytes": 86066
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_Moon.png",
+        "sha256": "a970ce56b14dbc722d9a0bdfa6e8861a1a8e9f30bf53522399bc76986a82092c",
+        "bytes": 5608
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_ORM.png",
+        "sha256": "4c6846cba473dfc3bd35914891bad434a0a618752d3d3d763a5853e8eb6b3a02",
+        "bytes": 2657363
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur009-q4/T_Curlet_CUR-009-Q4_PetalEar.png",
+        "sha256": "aa8a19ea6673c63f5a312884d65cfeb325aeee4b6ffa826a8ca74ffc94700e7d",
+        "bytes": 5651
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur009-q4/raw/cur009_q4_34.png"
+  }
+}

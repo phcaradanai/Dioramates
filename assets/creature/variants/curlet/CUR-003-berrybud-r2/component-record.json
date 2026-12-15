@@ -1,0 +1,43 @@
+{
+  "id": "CUR-003",
+  "name": "Berrybud",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "r2",
+  "status": "provisional",
+  "approval_state": "awaiting_human_visual_review",
+  "base_revision": "c706ba4 (CUR-003-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-003-berrybud-r2/CUR-003-r2-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-003-berrybud-r2/CUR-003-r2-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 17628,
+    "dims_cm": { "width_x": 60.67, "depth_y": 67.53, "height_z": 70.89, "min_z_m": 0.0 },
+    "qa_check": { "pass": true, "objects_checked": 14, "errors": 0, "zfighting": 0, "back_to_back": 0, "floating": 0, "ground_z": 0.0 },
+    "khronos_gltf_validator": { "errors": 0, "warnings": 0, "infos": 16 },
+    "threejs_webgl2_verified": true
+  },
+  "locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "hashes_file": "assets/creature/variants/curlet/CUR-003-berrybud-r2/locked-component-hashes.json"
+  },
+  "targeted_refinements": [
+    "Signature Eye Standard applied: planar UV plum dome (#4A2C4D -> #7C5482) with dual catchlights; 4 detached catchlight spheres removed",
+    "3 plump glossy raspberry-rose berries with soft color gradient & clearcoat sheen",
+    "2 lush sculpted pointed-oval sage-green leaves framing the berries",
+    "Plump rosy-berry tail nub visible at lower-rear silhouette",
+    "Supersampled creamy strawberry-pink gradient with 5 wider, aspect-corrected teardrop seeds on both flanks"
+  ],
+  "signature_eye_standard": {
+    "compliant": true,
+    "eye_meshes": ["CUR-003_eye_l", "CUR-003_eye_r"],
+    "eye_texture": "assets/creature/materials/textures/curlet/r2/T_Curlet_Signature_Eye.png"
+  },
+  "skills_activated": ["blender-core", "stylized-designer-toy-art", "blender-organic-curves", "blender-texture-masks", "blender-pbr-materials", "blender-lighting-lookdev", "blender-asset-qa", "threejs-materials"],
+  "remaining_discrepancies": [
+    "Source tris sit at 17,628 (above 14k runtime target); runtime decimation/LOD deferred to OMP.",
+    "Tail nub is slightly rounder than the illustrated teardrop fold.",
+    "Awaiting human visual review; no numerical similarity score is claimed."
+  ]
+}

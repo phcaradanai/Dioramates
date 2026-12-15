@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/creature.schema.json",
+  "title": "Pocket Biomes · creature",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "species": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "epithet": {
+      "type": "string"
+    },
+    "concept": {
+      "type": "string"
+    },
+    "scale": {
+      "default": 1,
+      "description": "Metric scale of the whole creature: design size to metres (1 u = 1 m). The creature is never enlarged to read at desktop-corner size; framing and silhouette do that (ADR 0022). Its height at rest must stay within standards.scale.creature.maxHeight",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "personality": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "likes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quirks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "traits",
+        "likes",
+        "quirks"
+      ]
+    },
+    "silhouette": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "signature",
+        "details"
+      ]
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "pear": {
+          "type": "number",
+          "description": ">0 = wider at the bottom"
+        },
+        "flatBottom": {
+          "type": "number"
+        },
+        "segments": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "depth",
+        "pear",
+        "flatBottom",
+        "segments"
+      ]
+    },
+    "belly": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "size",
+        "y"
+      ]
+    },
+    "face": {
+      "type": "object",
+      "properties": {
+        "eyeLine": {
+          "type": "number",
+          "description": "Eye height as fraction of body height"
+        },
+        "eyeSpacingDeg": {
+          "type": "number"
+        },
+        "eyeSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "highlight": {
+          "type": "number"
+        },
+        "highlight2": {
+          "default": 0,
+          "description": "Radius of the small second eye highlight, lower on the eye (0 = none)",
+          "type": "number"
+        },
+        "cheekLine": {
+          "type": "number"
+        },
+        "cheekSpacingDeg": {
+          "type": "number"
+        },
+        "cheekSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "mouthLine": {
+          "type": "number"
+        },
+        "mouthSize": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "eyeLine",
+        "eyeSpacingDeg",
+        "eyeSize",
+        "highlight",
+        "cheekLine",
+        "cheekSpacingDeg",
+        "cheekSize",
+        "mouthLine",
+        "mouthSize"
+      ]
+    },
+    "curl": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "type": "number"
+        },
+        "baseRadius": {
+          "type": "number"
+        },
+        "tipRadius": {
+          "type": "number"
+        },
+        "rest": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Resting curl amount (0 straight .. 1 tight spiral)"
+        },
+        "turns": {
+          "type": "number",
+          "description": "Total turning at full curl, in turns"
+        },
+        "planeYawDeg": {
+          "type": "number"
+        },
+        "leanDeg": {
+          "type": "number"
+        },
+        "helix": {
+          "type": "number"
+        },
+        "budRadius": {
+          "type": "number"
+        },
+        "rings": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "radial": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "length",
+        "baseRadius",
+        "tipRadius",
+        "rest",
+        "turns",
+        "planeYawDeg",
+        "leanDeg",
+        "helix",
+        "budRadius",
+        "rings",
+        "radial"
+      ]
+    },
+    "leaf": {
+      "default": {
+        "enabled": false,
+        "along": 0.32,
+        "length": 0.26,
+        "width": 0.13,
+        "thickness": 0.03,
+        "aroundDeg": 180,
+        "liftDeg": 20,
+        "rollDeg": 0,
+        "fold": 0.3,
+        "bend": 0.25
+      },
+      "description": "One leaf on the stem: the second silhouette feature, and the creature's most expressive part",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "along": {
+          "type": "number",
+          "description": "Where on the stem it grows (0 base .. 1 tip)"
+        },
+        "length": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "thickness": {
+          "type": "number"
+        },
+        "aroundDeg": {
+          "type": "number",
+          "description": "Which way it grows, around the stem: 0 = the side the curl leans toward, 180 = the opposite side"
+        },
+        "liftDeg": {
+          "type": "number",
+          "description": "Resting angle: 0 straight out from the stem, + toward the tip, − drooping"
+        },
+        "rollDeg": {
+          "type": "number",
+          "description": "Twist about its own length: 0 = flat face up, + turns the face toward the front"
+        },
+        "fold": {
+          "type": "number",
+          "description": "Midrib fold: 0 flat .. 1 deep V"
+        },
+        "bend": {
+          "type": "number",
+          "description": "Bend along its length: + curls up, − droops"
+        }
+      },
+      "required": [
+        "enabled",
+        "along",
+        "length",
+        "width",
+        "thickness",
+        "aroundDeg",
+        "liftDeg",
+        "rollDeg",
+        "fold",
+        "bend"
+      ]
+    },
+    "feet": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "spacing": {
+          "type": "number"
+        },
+        "forward": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "size",
+        "spacing",
+        "forward"
+      ]
+    },
+    "tail": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "radius",
+        "height"
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "walkSpeed": {
+          "type": "number"
+        },
+        "hopHeight": {
+          "type": "number"
+        },
+        "turnRate": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "description": "Collision/clearance radius (u)"
+        },
+        "physical": {
+          "description": "Physical capsule and water policy (M04). The capsule radius is always derived: motion.radius x scale",
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Standing collision capsule height (m), feet to top. Default: body.height x scale x metersPerUnit"
+            },
+            "gravity": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Downward acceleration (m/s²). Default: 9.81"
+            },
+            "water": {
+              "type": "string",
+              "enum": [
+                "blocked",
+                "wade"
+              ],
+              "description": "'blocked': invisible boundary walls keep the creature out of the water; 'wade': it may enter, standing on the pond bed"
+            }
+          },
+          "required": [
+            "height",
+            "gravity",
+            "water"
+          ]
+        },
+        "facing": {
+          "default": {
+            "enabled": false,
+            "chance": 0.75,
+            "delay": 1.1,
+            "lookLead": 0.35,
+            "offsetDeg": [
+              8,
+              32
+            ],
+            "turnTime": 0.5,
+            "turnSpeed": 150,
+            "minTurnDeg": 14
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Pauses sometimes end with the creature turning to show its face to the camera"
+            },
+            "chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Probability that a pause ends that way"
+            },
+            "delay": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds of standing still before it decides (s)"
+            },
+            "lookLead": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds the eyes lead the body when it turns (s)"
+            },
+            "offsetDeg": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "How far off dead-on it settles, min and max, either side (deg): a three-quarter view reads better than a stare"
+            },
+            "turnTime": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Smoothing time of the settle turn: bigger is lazier (s)"
+            },
+            "turnSpeed": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Fastest the body turns while settling (deg/s)"
+            },
+            "minTurnDeg": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Already within this many degrees of that: no turn (deg)"
+            }
+          },
+          "required": [
+            "enabled",
+            "chance",
+            "delay",
+            "lookLead",
+            "offsetDeg",
+            "turnTime",
+            "turnSpeed",
+            "minTurnDeg"
+          ]
+        }
+      },
+      "required": [
+        "walkSpeed",
+        "hopHeight",
+        "turnRate",
+        "radius"
+      ]
+    },
+    "economy": {
+      "type": "object",
+      "properties": {
+        "basePointsPerMinute": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "basePointsPerMinute"
+      ]
+    },
+    "defaultVariant": {
+      "type": "string"
+    },
+    "variants": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "finish": {
+            "type": "string"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "belly": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "feet": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "curl": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "bud": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "cheek": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "eye": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            },
+            "required": [
+              "body",
+              "belly",
+              "feet",
+              "curl",
+              "bud",
+              "cheek",
+              "eye"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "rarity",
+          "finish",
+          "colors"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "species",
+    "name",
+    "epithet",
+    "concept",
+    "personality",
+    "silhouette",
+    "body",
+    "belly",
+    "face",
+    "curl",
+    "feet",
+    "tail",
+    "motion",
+    "economy",
+    "defaultVariant",
+    "variants"
+  ]
+}

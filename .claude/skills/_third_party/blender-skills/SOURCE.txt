@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/EL4CTEO/blender-skills at commit 6a3a46fe136f07a00f27ac961d6cb3762057e7a0 (MIT).
+See content/skills.json (sources.blender-skills) for what was inspected, copied and left out.

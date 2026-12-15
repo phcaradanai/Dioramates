@@ -1,0 +1,52 @@
+{
+  "base_revision": "c706ba4 (GRU-006-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 9,
+  "hashes": {
+    "GRU-006_body": {
+      "before": "1e9fc39cf5a29945b27b9a01da7aac38bbaf2a38e5e7116ea1581f3783b64c98",
+      "after": "1e9fc39cf5a29945b27b9a01da7aac38bbaf2a38e5e7116ea1581f3783b64c98",
+      "match": true
+    },
+    "GRU-006_cheek_l": {
+      "before": "a3c90bb8787533537bcc563fc3acd2242d69b5c6a0cbc647420fa2b42320ed81",
+      "after": "a3c90bb8787533537bcc563fc3acd2242d69b5c6a0cbc647420fa2b42320ed81",
+      "match": true
+    },
+    "GRU-006_cheek_r": {
+      "before": "2def320b9b1f33a5df4e5674710305954ec3256092bbb042c47c80e7050ba0fe",
+      "after": "2def320b9b1f33a5df4e5674710305954ec3256092bbb042c47c80e7050ba0fe",
+      "match": true
+    },
+    "GRU-006_foot_l": {
+      "before": "b56f4fbb36d94e1fdba687208e5ca302763699231c2c2737e99c9c4ee2076c7b",
+      "after": "b56f4fbb36d94e1fdba687208e5ca302763699231c2c2737e99c9c4ee2076c7b",
+      "match": true
+    },
+    "GRU-006_foot_r": {
+      "before": "b98b2fe410c79f43956c0344626252175b4256f0ac1370b6a3add0155e98c146",
+      "after": "b98b2fe410c79f43956c0344626252175b4256f0ac1370b6a3add0155e98c146",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "87ffd8b8a90eecae19f2b0f7558456219732be27f8e04e78fdc40923edb802d7",
+      "after": "87ffd8b8a90eecae19f2b0f7558456219732be27f8e04e78fdc40923edb802d7",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "90ac562d02ed142246d45a226d2eae6e86138ae0f83fbbdc83199e89dcdad9cf",
+      "after": "90ac562d02ed142246d45a226d2eae6e86138ae0f83fbbdc83199e89dcdad9cf",
+      "match": true
+    },
+    "socket_snout": {
+      "before": "0f955f0a87d5da3798c05af40443eec098d47af49b872dd60f3a93d4cbe7f6d5",
+      "after": "0f955f0a87d5da3798c05af40443eec098d47af49b872dd60f3a93d4cbe7f6d5",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "8732bf4a5b499ff898b9d432ce6016d364a3be38b17f3656a3cbb1ad1a1244cb",
+      "after": "8732bf4a5b499ff898b9d432ce6016d364a3be38b17f3656a3cbb1ad1a1244cb",
+      "match": true
+    }
+  }
+}

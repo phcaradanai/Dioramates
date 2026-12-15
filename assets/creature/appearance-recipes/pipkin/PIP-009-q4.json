@@ -1,0 +1,60 @@
+{
+  "boardId": "PIP-009",
+  "recipeId": "PIP-009-q4",
+  "slug": "celestip",
+  "name": "Celestip",
+  "family": "pipkin",
+  "rarity": "legendary",
+  "revision": "q4",
+  "status": "provisional",
+  "baseModel": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+  "palette": [
+    "#E4EAF5",
+    "#B9DFD5",
+    "#DCC6F0",
+    "#F5DDA5"
+  ],
+  "materialPreset": "aurora_opal_gem",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_Eye.png",
+  "parts": {
+    "ears": "aurora_crystal",
+    "tail": "crystal_tail",
+    "crown": "mini_crystals",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "PIP-009_body",
+    "PIP-009_foot_l",
+    "PIP-009_foot_r",
+    "PIP-009_mouth",
+    "PIP-009-Q4_bud_l",
+    "PIP-009-Q4_bud_r",
+    "PIP-009-Q4_tail_main",
+    "PIP-009-Q4_tail_top",
+    "PIP-009-Q4_tail_side",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "PIP-009-Q4_ear_l",
+    "PIP-009-Q4_ear_r"
+  ],
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+  "metrics": {
+    "total_tris": 8888,
+    "qa_check": {
+      "pass": true,
+      "errors": [],
+      "zfighting": 0,
+      "floating": 0,
+      "ground_z": 0.0
+    },
+    "khronos_gltf_validator": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15
+    },
+    "threejs_webgl2_verified": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-008",
+  "slug": "royal-amber",
+  "name": "Royal Amber",
+  "family": "grubbin",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#D9A253",
+    "#F1CD87",
+    "#B77D42",
+    "#F7E6C6"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-008_BaseColor.png",
+  "parts": {
+    "nose": "star",
+    "top": "amber_crest",
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-008-royal-amber/GRU-008-source.glb"
+}

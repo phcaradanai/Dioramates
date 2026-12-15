@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-004",
+  "slug": "axolumi",
+  "name": "Axolumi",
+  "family": "puddlim",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#F1C9D5",
+    "#D99EB5",
+    "#FFF0E9",
+    "#C9B7E5"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-004_BaseColor.png",
+  "parts": {
+    "tail": "frill_tail",
+    "head": null,
+    "sides": "axolotl_gills",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.glb"
+}

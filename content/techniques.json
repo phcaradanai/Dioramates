@@ -1,0 +1,1570 @@
+{
+  "$schema": "../schemas/techniques.schema.json",
+  "meta": {
+    "id": "techniques",
+    "title": "Technique Library",
+    "version": 1,
+    "status": "provisional",
+    "bible": "11-technique-library.md",
+    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section."
+  },
+  "techniques": {
+    "reactive-surface-memory": {
+      "title": "Tile-local environmental memory on a shared surface field",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-11",
+      "summary": "A fixed-rate surface field resolves accumulation, shelter, foot contact and recovery independently of decorative precipitation. A bounded GPU field and instanced overlays visualize the same ground state.",
+      "tags": ["weather", "contact", "surfaces", "seams", "persistence"],
+      "sources": [
+        {
+          "name": "Three.js compute rain",
+          "url": "https://threejs.org/examples/webgpu_compute_particles_rain.html",
+          "license": "MIT",
+          "use": "idea-only"
+        },
+        {
+          "name": "Penev interactive grass",
+          "url": "https://penev.tech/labs/grass",
+          "license": "unknown",
+          "use": "idea-only"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/surfaces.ts",
+          "src/render/precipitationField.ts",
+          "src/render/surfaceView.ts",
+          "src/world/world.ts"
+        ],
+        "usage": "Bind assembled tiles to SurfaceState, feed the shared weather state, and submit step, land, and rest contacts. Only transfer deposits across connected ground."
+      },
+      "parameters": [
+        {
+          "name": "Accumulation and recovery",
+          "where": "environment.surfaces",
+          "note": "Shared by Studio and desktop."
+        }
+      ],
+      "evidence": [
+        "reports/m03/studio-acceptance.json",
+        "reports/m03/surface-soak.json",
+        "reports/screenshots/m03-rain-contact.png",
+        "reports/screenshots/m03-snow-contact.png"
+      ],
+      "measured": [
+        {
+          "metric": "Accumulated state and saved trace bounds in the Golden Scene",
+          "before": "No shared accumulation or saved traces",
+          "after": "At most 120 ground marks and a 3,208-byte surface save during the run",
+          "method": "720 simulated seconds in Chromium with alternating weather and repeated contacts; see reports/m03/surface-soak.json"
+        }
+      ],
+      "limitations": [
+        "Prop occlusion uses compact geometric proxies; exposed object snow is shading, not saved geometry.",
+        "Ripples are not serialized; only a bounded set of unexpired ground marks is retained."
+      ],
+      "decision": "0023-bounded-reactive-surfaces.md"
+    },
+    "ao-gbuffer-filter": {
+      "title": "AO that only sees solid occluders",
+      "category": "lighting-shadows-ao",
+      "status": "validated",
+      "version": 2,
+      "updated": "2026-12-11",
+      "summary": "three's GTAOPass re-renders the scene with an override material and hides only Points and Lines, so billboards, clip-space quads, glows and overlays become solid walls in the AO buffer. PbGTAOPass keeps everything that is not a solid occluder out of that pass. The ground scatter (grass, flower heads, pebbles) is flagged out as well: blades two pixels wide cannot occlude anything.",
+      "tags": ["ao", "gtao", "postprocessing", "artifact", "billboard"],
+      "sources": [
+        {
+          "name": "three.js GTAOPass (examples/jsm/postprocessing, r187)",
+          "url": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "use": "adapted",
+          "note": "Subclassed. Reading its render() showed the G-buffer pass hides only isPoints / isLine / isLine2."
+        },
+        {
+          "name": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Second-hand summary: AO should ignore sky, water and emissive surfaces. Nothing copied; the rule here was derived from the measured defect."
+        },
+        {
+          "name": "Milestone 02 isolation experiments (AO output switched to its normal buffer)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/ao.ts",
+          "src/world/world.ts",
+          "src/render/creature.ts",
+          "src/render/sky.ts",
+          "tests/ao.test.ts"
+        ],
+        "usage": "Build AO with new PbGTAOPass(scene, camera, w, h), never GTAOPass. A mesh enters the AO G-buffer only if it is opaque, writes depth and uses a non-Shader material; setAoRole(obj, 'skip' | 'caster') overrides that either way. world.setAoDebug('normal' | 'depth' | 'ao') shows the buffers and world.aoReport() lists what is skipped and why."
+      },
+      "parameters": [
+        {
+          "name": "userData.ao",
+          "where": "any Object3D: 'skip' | 'caster'",
+          "note": "Explicit override of the default rule"
+        },
+        {
+          "name": "AO output mode",
+          "where": "world.setAoDebug(mode)",
+          "note": "off | normal | depth | ao; diagnostics only"
+        }
+      ],
+      "evidence": [
+        "reports/screenshots/m02-before-creature-turntable-night.png",
+        "reports/screenshots/m02-after-creature-turntable-night.png",
+        "reports/screenshots/m02-before-ao-phantom-wall.png",
+        "reports/screenshots/m02-after-ao-phantom-wall.png"
+      ],
+      "measured": [
+        {
+          "metric": "Non-occluder meshes drawn into the AO G-buffer (Studio, high tier, Golden Scene)",
+          "before": "every one of the 42 meshes the filter now skips (backdrop, water, 27 contact-shadow blobs, splash, 12 overlay boxes, plus the halo when lit); the stock pass hides only Points and Lines",
+          "after": "0 (the 42 are skipped)",
+          "method": "world.aoReport() after the fix lists the 42 skipped meshes and why; that the stock pass draws all of them is read from its source and pinned by tests/ao.test.ts, not counted on a separate run"
+        },
+        {
+          "metric": "Solid wall in the AO normal buffer with the night halo forced on",
+          "before": "2 m × 2 m plane through the creature's body",
+          "after": "none; normal buffer and AO term identical with the halo on and off",
+          "method": "captures.aoProbeShots(), panels C/D and E/F"
+        }
+      ],
+      "limitations": [
+        "Only the AO pass is affected. The desktop window has no AO pass (transparent canvas), so it never showed the artifact; the Studio's high tier did.",
+        "The default rule skips every transparent mesh. A transparent object that must occlude (glass) needs userData.ao = 'caster'.",
+        "Relies on two private GTAOPass hooks (_overrideVisibility, _restoreVisibility); tests/ao.test.ts fails loudly if a three upgrade renames them.",
+        "The scatter skip is a Studio-only gain: the transparent desktop window never runs AO."
+      ],
+      "decision": "0014-ao-gbuffer-filter.md"
+    },
+    "bevel-every-visible-edge": {
+      "title": "Bevel every visible edge, smooth per part",
+      "category": "rounded-geometry",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-10",
+      "summary": "Round every edge the camera can see with a radius tied to the part's smallest dimension, and choose normal smoothing per part instead of one global crease angle, so highlights roll off like moulded vinyl.",
+      "tags": ["bevel", "normals", "silhouette"],
+      "sources": [
+        {
+          "name": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Second-hand summary of the procedural-geometry guidance; verify against the source before relying on details."
+        },
+        {
+          "name": "Pocket Biomes geometry standard",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "standards.geometry.minBevelRatio already enforces the ratio on rounded parts"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "minBevelRatio",
+          "where": "standards.geometry.minBevelRatio",
+          "note": "Bevel or round radius >= ratio * smallest dimension"
+        }
+      ],
+      "evidence": [],
+      "measured": [],
+      "limitations": ["Studied only; promote after the creature and prop rebuilds show it in the Golden Scene."]
+    },
+    "static-shadow-bake": {
+      "title": "Render static shadows once",
+      "category": "performance-optimization",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-10",
+      "summary": "Scenery that never moves does not need a new shadow map every frame: render it once (shadowMap.autoUpdate = false, needsUpdate on change), start normalBias at 0 and keep the shadow camera's near/far tight to keep precision.",
+      "tags": ["shadows", "cpu", "gpu", "energy"],
+      "sources": [
+        {
+          "name": "three.js manual: Optimize lots of objects / shadows",
+          "url": "https://threejs.org/manual/",
+          "license": "MIT",
+          "use": "idea-only"
+        },
+        {
+          "name": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Second-hand summary."
+        }
+      ],
+      "parameters": [],
+      "evidence": [],
+      "measured": [],
+      "limitations": [
+        "The creature and any moving prop still cast shadows: a split static/dynamic shadow needs a measured trade-off before adoption."
+      ]
+    },
+    "personality-and-sleep-hysteresis": {
+      "title": "Personality multipliers and sleep hysteresis",
+      "category": "behavior-environment",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-10",
+      "summary": "Give each creature a few personality multipliers (speed, pause chance, hop probability, bedtime) on top of the needs-driven brain, and ease sleepiness toward its target with hysteresis so behaviour does not flicker around dusk.",
+      "tags": ["utility-ai", "personality", "hysteresis"],
+      "sources": [
+        {
+          "name": "paulrobello/small-world",
+          "url": "https://github.com/paulrobello/small-world",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Second-hand summary of its creature behaviour; the idea is re-implemented from scratch against our brain."
+        }
+      ],
+      "parameters": [],
+      "evidence": [],
+      "measured": [],
+      "limitations": ["Studied only; promote with a soak run that shows the dusk flicker is gone."]
+    },
+    "spring-secondary-motion": {
+      "title": "Spring follow-through on authored motion",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 3,
+      "updated": "2026-12-12",
+      "summary": "Keep the main action in its pose channels and add damped follow-through only to suitable appendages. Feed the jump's real vertical speed into Curlet's curl and leaf and let the offsets decay after contact.",
+      "tags": ["springs", "follow-through", "anticipation"],
+      "sources": [
+        {
+          "name": "Classic animation principles (anticipation, follow-through, settle)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "flight",
+          "where": "animation.procedural.flight",
+          "note": "Curl and leaf response per m/s of actual jump velocity; neutral by default for other rigs."
+        },
+        {
+          "name": "bank",
+          "where": "animation.procedural.bank",
+          "note": "Damping, roll response and input limit for a turn; doesn't change physical heading or support."
+        }
+      ],
+      "evidence": ["reports/p01/README.md", "tests/jump.test.ts", "tests/motion.test.ts"],
+      "measured": [],
+      "limitations": [
+        "Curlet's curl and leaf map to authored pivots; another anatomy needs its own fit.",
+        "Kept at trial. Pose traces are technical evidence, not artistic approval."
+      ],
+      "implementation": {
+        "files": ["src/core/anim.ts", "src/core/jump.ts", "content/creatures/curlet.anim.json"],
+        "usage": "Run JumpPoseLayer on the real capsule's phase and vertical velocity, then apply pose channels to the live rig. Do not independently animate a root jump over the capsule."
+      }
+    },
+    "instanced-vegetation-clusters": {
+      "title": "Art-directed instanced vegetation clusters",
+      "category": "vegetation-placement",
+      "status": "trial",
+      "version": 3,
+      "updated": "2026-12-11",
+      "summary": "Grass and flowers are placed from WORLD position: a smooth meadow field says where the ground is lush, a jittered world grid gives one candidate spot per square, and each spot grows a clump (or a flower drift) with a gaussian spread. Tufts, bare patches and drifts come out of three numbers instead of a uniform sprinkle, and nothing changes at tile seams.",
+      "tags": ["instancing", "scatter", "composition", "noise", "deterministic"],
+      "sources": [
+        {
+          "name": "three.js docs: InstancedMesh",
+          "url": "https://threejs.org/docs/#api/en/objects/InstancedMesh",
+          "license": "MIT",
+          "use": "idea-only"
+        },
+        {
+          "name": "paulrobello/small-world",
+          "url": "https://github.com/paulrobello/small-world",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Second-hand summary: instanced grass with a count control. The clustering rule below is first-party."
+        },
+        {
+          "name": "Milestone 02 scatter experiments (uniform vs clumped, same seed, same camera)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": ["src/core/meadow.ts", "src/render/scatter.ts", "tests/meadow.test.ts"],
+        "usage": "Pure helpers in src/core/meadow.ts: meadowField(x, z, scale, seed) in [0,1]; jitteredSpots(rect, spacing, seed) returns one jittered spot per world-grid square of a half-open rect (so a spot belongs to exactly one tile); keepChance(field, floor) turns the field into a keep probability. scatter.ts runs them per tile when tiles.scatter.clumping.enabled."
+      },
+      "parameters": [
+        {
+          "name": "clumping.enabled",
+          "where": "tiles.scatter.clumping.enabled",
+          "note": "off = the Milestone 01 uniform scatter"
+        },
+        {
+          "name": "fieldScale",
+          "where": "tiles.scatter.clumping.fieldScale",
+          "note": "size of the lush and dry patches"
+        },
+        {
+          "name": "grass spacing / floor",
+          "where": "tiles.scatter.clumping.grass",
+          "note": "spacing of clump sites; floor = chance a clump survives on the driest ground"
+        },
+        {
+          "name": "grass perClump / radius / singles / lush",
+          "where": "tiles.scatter.clumping.grass",
+          "note": "blades per clump (lerped by the field), gaussian spread, stray single blades, how much lush ground greens and darkens"
+        },
+        {
+          "name": "flowers spacing / chance / perDrift / radius / accent",
+          "where": "tiles.scatter.clumping.flowers",
+          "note": "drift sites, how many sites bloom, flowers per drift, spread, share of accent colour"
+        },
+        {
+          "name": "detail",
+          "where": "tiles.scatter.detail",
+          "note": "segments of the blades, petals and pebbles (tessellation-by-size)"
+        }
+      ],
+      "evidence": [],
+      "measured": [],
+      "limitations": [
+        "Trial: the before/after pair and the instance counts are recorded with the Milestone 02 evidence set, not yet promoted.",
+        "Flowers and grass are still separate instanced meshes per tile, so the draw-call count does not change; the gain is look, not speed."
+      ]
+    },
+    "ripple-on-contact": {
+      "title": "Water ripples caused by the creature",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 3,
+      "updated": "2026-12-12",
+      "summary": "A ripple is spawned at the exact spot the creature's foot or muzzle meets the water, with strength from the action (drink, splash, play), so behaviour, animation and VFX are one causal chain. In rain the landing ripple is keyed up by contact.rain so a puddle-step contact reads on the same ring field.",
+      "tags": ["water", "ripple", "causality"],
+      "sources": [
+        {
+          "name": "Pocket Biomes water shader (uRipples)",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "The ripple uniform array already exists; contact-driven spawning is the new part."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "contact.rain 0.42",
+          "where": "environment.vfx.water.contact",
+          "note": "Rain-keyed contact strength; ring lines travel 2.7-5.4 px at the 460x430 desktop scale (36 px/m)."
+        }
+      ],
+      "evidence": [
+        "reports/p03_1/B/before-after-pond-rings.png",
+        "reports/p03_1/B/before-after-contact-splash.png",
+        "reports/p03_1/B/after-staged/contact-0.json"
+      ],
+      "measured": [
+        {
+          "metric": "Landing ring and splash read at the desktop scale",
+          "before": "Rings sub-2 px and splashes unmeasurable at 460x430",
+          "after": "Landing rings read as 2.7-5.4 px travelling lines; splash is a compact 8-12 px bright cluster peaking +0.6 s after contact, gone by +2.0 s",
+          "method": "Staged contact run at world (2.365, 2.6), water depth 0.2845 (reports/p03_1/B/after-staged/); creature-masked bright-blob extents over a 30-px neighbourhood; see reports/p03_1/B/measure-after.py"
+        }
+      ],
+      "limitations": [
+        "Trial until a human judges the contact chain in reports/p03_1/B/before-after-contact-splash.png and the Review motion strips."
+      ]
+    },
+    "restrained-vertex-gradients": {
+      "title": "Restrained vertex gradients on palette materials",
+      "category": "materials-gradients",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-10",
+      "summary": "Bake a gentle top-to-bottom tint and ambient occlusion into vertex colours so one palette-driven matte material reads as soft volume without textures or noise.",
+      "tags": ["vertex-colors", "palette", "matte"],
+      "sources": [
+        {
+          "name": "three.js docs: color management",
+          "url": "https://threejs.org/manual/#en/color-management",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "Vertex colours are linear; keep them in the working colour space."
+        },
+        { "name": "Pocket Biomes geometry.bakeAO", "license": "n/a", "use": "first-party" }
+      ],
+      "parameters": [],
+      "evidence": [],
+      "measured": [],
+      "limitations": ["Studied only; promote after the creature and tile rebuilds."]
+    },
+    "ground-shade-bake": {
+      "title": "Baked ground light: contact shadows, canopy shade and turf patchwork in one texture",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-11",
+      "summary": "The ground is lit by a small world-space RGBA8 texture baked once from the placed props (soft contact pools under every prop, bigger canopy pools under tall ones) plus a slow turf tint. Ground materials multiply it into the albedo, so one texture replaces a blob mesh per prop and the shading follows the layout, not a hand-painted image.",
+      "tags": ["baked-lighting", "contact-shadow", "texture", "draw-calls", "composition"],
+      "sources": [
+        {
+          "name": "three.js docs: DataTexture",
+          "url": "https://threejs.org/docs/#api/en/textures/DataTexture",
+          "license": "MIT",
+          "use": "idea-only"
+        },
+        {
+          "name": "Milestone 02 static-shadow-bake study (see static-shadow-bake)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/ground.ts",
+          "src/render/groundTex.ts",
+          "src/render/materials.ts",
+          "src/world/world.ts",
+          "tests/meadow.test.ts"
+        ],
+        "usage": "groundOccluders(content, props) lists the pools; bakeGround(input) rasterises them (pure, Node-testable) and sampleGround reads it back like the shader does; GroundLight.build() uploads it and sets uGround/uGroundRect. A material opts in with groundBake: true, which defines PB_GROUND and multiplies the texel into the diffuse colour. world.rebuildGround() re-bakes when tiles.ground, the contact shadow settings or the scene seed change."
+      },
+      "parameters": [
+        {
+          "name": "ground.enabled / resolution / margin",
+          "where": "tiles.ground",
+          "note": "off = per-prop blob meshes as in Milestone 01; resolution is texels per tile edge x board size (512 is ample)"
+        },
+        {
+          "name": "ground.tint",
+          "where": "tiles.ground.tint",
+          "note": "slow turf patchwork: lightness, warmth, patch scale"
+        },
+        {
+          "name": "ground.contact",
+          "where": "tiles.ground.contact",
+          "note": "pool colour, radius scale and padding around a prop footprint"
+        },
+        {
+          "name": "ground.canopy",
+          "where": "tiles.ground.canopy",
+          "note": "minimum prop height that casts a pool, radius per height, opacity, softness"
+        },
+        {
+          "name": "groundBake",
+          "where": "materials.<id>.groundBake",
+          "note": "which materials receive the bake (grass cap, sand, path stones)"
+        }
+      ],
+      "evidence": [],
+      "measured": [],
+      "limitations": [
+        "Trial: it removes the per-prop blob meshes (one draw call each) from the desktop corner; the per-tier frame and draw-call comparison is recorded under reports/m02/ with the performance step.",
+        "The bake is static: a prop that moves at run time does not move its pool until the next re-bake (editing in the Studio re-bakes in about 0.1 s).",
+        "Soft pools are a stylised stand-in for real shadows; the sun still casts real shadows from the trees through the normal shadow map."
+      ]
+    },
+    "tessellation-by-size": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["lod", "tessellation", "triangles", "instancing", "gpu", "budget"],
+      "sources": [
+        {
+          "name": "Milestone 02 scene census (world.diagnostics) and the in-page alternating A/B",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "three.js docs: SphereGeometry, InstancedMesh",
+          "url": "https://threejs.org/docs/#api/en/geometries/SphereGeometry",
+          "license": "MIT",
+          "use": "idea-only"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "enabled",
+          "where": "standards.geometry.tessellation.enabled",
+          "note": "off = every part at the full sphere and lathe segments (the Milestone 01 segment counts)"
+        },
+        {
+          "name": "fullAt",
+          "where": "standards.geometry.tessellation.fullAt",
+          "note": "the largest half-extent (u) that still gets the full counts; smaller parts get sqrt(extent / fullAt) of them"
+        },
+        {
+          "name": "floor",
+          "where": "standards.geometry.tessellation.floor",
+          "note": "the least share of the segments any part keeps"
+        },
+        {
+          "name": "grassBlade / petal / pebble",
+          "where": "tiles.scatter.detail",
+          "note": "segments of the instanced scatter blades, flower petals and pebbles"
+        },
+        {
+          "name": "seg",
+          "where": "objects.json part params.seg",
+          "note": "a per-part multiplier on top of the size rule, for a part that is looked at closely"
+        }
+      ],
+      "evidence": ["reports/screenshots/m02-after-diet-closeups.png", "reports/screenshots/m02-after-diet-scene.png"],
+      "measured": [
+        {
+          "metric": "Triangles per frame, all passes (medium / high tier, Studio page)",
+          "before": "1 182 k / 2 034 k",
+          "after": "379 k / 656 k (−68 % at both)",
+          "method": "renderer.info after one frame at each tier; the before is the same build with the standard off and the Milestone 01 scatter detail (reports/m02/gpu-diet-ab.json)"
+        },
+        {
+          "metric": "GPU ms per frame (medium / high tier, Studio page)",
+          "before": "4.56 / 5.94",
+          "after": "3.37 / 4.85 (−26 % / −18 %)",
+          "method": "in-page alternating A/B, 6 cycles, GPU timer, sim paused, medians"
+        },
+        {
+          "metric": "GPU ms per frame in the desktop window (eco / low / medium / high, active phase)",
+          "before": "the same build with the diet switched off: 1.05 / 1.60 / 1.66 / 1.75",
+          "after": "0.65 / 1.15 / 1.31 / 1.25 (−39 % / −28 % / −21 % / −29 %)",
+          "method": "three builds alternated, three rounds, GPU timer (reports/m02/ab/tri-*.json, perf-comparison.md set 2)"
+        },
+        {
+          "metric": "Picture difference on one frozen 1280 × 800 hero frame",
+          "before": "diet off",
+          "after": "mean absolute difference 0.35 of 255; 0.53 % of the pixels differ by more than 16 and 0.23 % by more than 48 (blade tips and petal rims)",
+          "method": "pixel diff of two captures of the same frame with the creature and the ambient life hidden (m02-after-diet-scene.png); close-ups of flowers, lilies and mushrooms in m02-after-diet-closeups.png"
+        }
+      ],
+      "limitations": [
+        "The GPU time that remains is fragment, shadow-map and overdraw work: the diet does not touch it (GPU time fell 21 to 39 % for 68 % fewer triangles).",
+        "extent is the largest half-extent of a part, so a long thin part (a trunk) counts as large: tune fullAt for the silhouette you care about, not for the part.",
+        "At 1 to 1.35 u from the camera the lean petals and the mushroom-cap rims are visibly faceted (m02-after-diet-closeups.png); the desktop and hero cameras never come that close. A part that is looked at closely gets a seg multiplier, not a higher global count.",
+        "The triangle budget in standards.performance (220 000) is still exceeded (379 k at the medium tier): see ADR 0020 \"Not decided here\"."
+      ],
+      "title": "Polygon density follows on-screen size",
+      "category": "performance-optimization",
+      "status": "validated",
+      "summary": "Segment counts scale with the square root of a part's size, and the instanced scatter has its own segment budget, so a 2 cm petal stops costing what a 70 cm crown costs. Same picture, 68 % fewer triangles per frame, 21 to 39 % less GPU time in the desktop window (by tier), 18 to 26 % in the Studio page.",
+      "implementation": {
+        "files": [
+          "src/render/geometry.ts",
+          "src/render/scatter.ts",
+          "src/render/diagnostics.ts",
+          "src/render/props.ts",
+          "tests/tessellation.test.ts",
+          "tests/meadow.test.ts"
+        ],
+        "usage": "tessellationScale(extent, std.tessellation) in geometry.ts is the share of the standard segments for a part of that half-extent; shapeGeo() applies it to spheres, lathes and discs (partExtent() reads the part). scatter.ts reads tiles.scatter.detail for blades, petals and pebbles. world.diagnostics() (Studio → Performance → Scene diagnostics) counts where the triangles are before and after."
+      },
+      "decision": "0020-polygon-density-follows-size.md"
+    },
+    "gpu-timer-query": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["gpu", "profiling", "timer-query", "measurement"],
+      "sources": [
+        {
+          "name": "WebGL extension registry: EXT_disjoint_timer_query_webgl2",
+          "url": "https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/",
+          "license": "n/a",
+          "use": "idea-only",
+          "note": "The API is used as specified; the code is first-party."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "enable",
+          "where": "world.gpu.enable(true) · the self-test · Studio → Performance",
+          "note": "off by default; a disjoint event discards the samples in flight"
+        }
+      ],
+      "evidence": ["reports/screenshots/m02-after-gpu-chart.png"],
+      "measured": [
+        {
+          "metric": "What it shows that the wall-clock frame time cannot",
+          "before": "wall-clock frame ms at the medium tier: 2.18 (Milestone 01) vs 2.21 (this branch), \"no change\"",
+          "after": "GPU ms at the same tier and moment: 1.97 → 1.24 ms (−37 %) (set 1); 1.84 → 1.31 (−29 %) in set 2",
+          "method": "3 alternating rounds of the desktop self-test, Milestone 01 head vs this branch, medians (reports/m02/perf-comparison.md)"
+        }
+      ],
+      "limitations": [
+        "Chromium-family only (needs the extension); gpu.supported is false elsewhere and the report shows a dash.",
+        "Results lag by two or three frames; a disjoint event discards the samples in flight.",
+        "On this integrated GPU the GPU time of one build varies between cross-process runs by a median of 10 % and at worst 27 % in the active phase (22 % idle, 36 % background): alternate and take medians (alternating-ab-desktop-perf).",
+        "It counts the time the GPU spends on other processes' work between its two markers: a loaded machine inflates it (the first A/B of Milestone 02, +47 % GPU, did not reproduce on a quiet one)."
+      ],
+      "title": "GPU time per frame from a timer query",
+      "category": "performance-optimization",
+      "status": "validated",
+      "summary": "The GPU's own time for one frame, read two or three frames late from a small ring of EXT_disjoint_timer_query_webgl2 queries. It is the number that shows what a render change costs the GPU; the wall-clock frame time of the page is mostly the driver waiting.",
+      "implementation": {
+        "files": [
+          "src/render/gpuTimer.ts",
+          "tests/gputimer.test.ts",
+          "src/world/world.ts",
+          "src/desktop/main.ts",
+          "src/studio/panels/system.ts"
+        ],
+        "usage": "world.gpu.enable(true) switches it on (nothing is issued while it is off); world.render() brackets itself with begin/end; world.gpu.drain() returns { meanMs, maxMs, samples } since the last drain; world.stats.gpuMs is the latest sample. The desktop self-test writes gpuMs and gpuMaxMs per tier and phase; Studio → Performance shows it live (the page must be visible: a hidden page does not render)."
+      },
+      "decision": "0019-measure-gpu-time-and-alternate-builds.md"
+    },
+    "alternating-ab-desktop-perf": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["method", "ab-test", "measurement", "variance"],
+      "sources": [
+        {
+          "name": "Milestone 02 measurements (a stored baseline that was not reproducible, and a first A/B that did not reproduce)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "--tiers / --phases / --out",
+          "where": "electron . --selftest=N",
+          "note": "a focused run of one tier or phase writes to the file named by --out"
+        },
+        {
+          "name": "rounds / cycles",
+          "where": "the runner scripts",
+          "note": "three rounds cross-process, six cycles in-page"
+        }
+      ],
+      "evidence": ["reports/screenshots/m02-after-gpu-chart.png"],
+      "measured": [
+        {
+          "metric": "Milestone 01 frame time, stored baseline against a same-day alternating run",
+          "before": "2.5 ms in the stored baseline report (another day)",
+          "after": "4.2 to 5.4 ms when the Milestone 01 build was run alternately with Milestone 02 on a loaded machine, 2.1 to 2.2 ms on a quiet one",
+          "method": "interleaved self-tests, medium tier (reports/m02/ab/before-diet, fin-*, tri-*)"
+        },
+        {
+          "metric": "A first alternating set that did not reproduce",
+          "before": "Milestone 02 before the diet at +47 % GPU time (medium) against Milestone 01 (loaded machine, 30 s active-only sets)",
+          "after": "the same content with the diet off, three builds alternated on a quiet machine: −10 % (medium)",
+          "method": "reports/m02/ab/before-diet vs tri-*; the lesson: repeat a surprising result under a second protocol before acting on it"
+        },
+        {
+          "metric": "Spread of one build's GPU time",
+          "before": "cross-process, between three runs of one build: median 10 %, worst 27 % (active phase); worst 22 % idle and 36 % background",
+          "after": "in-page: 4 to 9 % between six cycles of one variant",
+          "method": "reports/m02/gpu-diet-ab.json and the A/B runs"
+        }
+      ],
+      "limitations": [
+        "The machine must be quiet: the Studio tabs parked on a static page, nothing else on the GPU.",
+        "Three rounds resolve effects of roughly 10 % or more on the iGPU; smaller ones need more rounds or the in-page method.",
+        "In-page runs measure the Studio canvas, not the transparent desktop window."
+      ],
+      "title": "Alternating A/B for desktop performance",
+      "category": "performance-optimization",
+      "status": "validated",
+      "summary": "Compare two builds by running them alternately (A B A B A B) in the same minutes with the same protocol and report medians; compare two content or geometry variants inside one page the same way. A stored report from another day is not a baseline.",
+      "implementation": {
+        "files": ["tools/perf-compare.ts", "tests/perfcompare.test.ts", "electron/main.cjs"],
+        "usage": "Cross-process: run `electron . --selftest=15 --out=run.json` for each build, alternating, three or more rounds; then `node tools/perf-compare.ts --a a1.json,a2.json,a3.json --b b1.json,b2.json,b3.json --label-a … --label-b …`. In-page: setContent(variant) → warm-up discarded → drain the GPU timer, with the order reversed on odd cycles (the Studio page, sim paused)."
+      },
+      "decision": "0019-measure-gpu-time-and-alternate-builds.md"
+    },
+    "prewarm-first-use": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["hitch", "shader-compile", "first-frame", "lights"],
+      "sources": [
+        {
+          "name": "Milestone 02 dusk profiling (frame spike at the first dusk of every session)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [],
+      "evidence": [],
+      "measured": [
+        {
+          "metric": "Worst frame at the first dusk",
+          "before": "527 ms (programs 19 → 36)",
+          "after": "no spike; two simulated days: geometries 142, programs 21, textures 5 at the start and the end, worst frame 6.8 ms, p95 4.4 ms, mean 2.55 ms",
+          "method": "Studio-pane desktop page, 460 × 430, medium tier, one frame per 0.2 h; the before numbers were recorded during the session, their raw frame log was not kept"
+        },
+        {
+          "metric": "Frame pacing and shader programs across two dusks and two dawns, final build",
+          "before": "n/a: the spike cannot be reproduced from this build, so there is nothing to compare against",
+          "after": "2160 frames in 36 s at 60 fps with the clock at x60 over 48 simulated hours: p99 18.1 ms, worst 20.6 ms, none over 33 ms; programs 22, geometries 149, textures 5 at the start and at the end",
+          "method": "desktop page in the Studio's browser pane, 460 × 430, medium tier, device pixel ratio 2, every requestAnimationFrame interval recorded (reports/m02/dusk-hitch-m02.json); frame pacing, not GPU time"
+        }
+      ],
+      "limitations": [
+        "Kept at trial: the \"before\" cannot be reproduced from this build (the light toggle is gone), so only the after is re-measurable (re-measured on the final build: reports/m02/dusk-hitch-m02.json).",
+        "A tier change that alters shadow settings can still compile new programs."
+      ],
+      "title": "Prewarm everything that first appears later",
+      "category": "performance-optimization",
+      "status": "trial",
+      "summary": "Anything that only exists at some hour or state (the night halo, the fireflies, the creature's bud light) is shown once for a compile() and a draw, then hidden, so its first real frame does not pay for the shader link and the buffer upload. Lights are never toggled with `visible`: three keys its shaders on the light count.",
+      "implementation": {
+        "files": ["src/world/world.ts", "src/render/creature.ts", "src/desktop/main.ts"],
+        "usage": "PocketWorld.prewarm() is called once by the desktop page after its first layout; it is idempotent. A new hour-dependent effect only has to be reachable in the scene graph while hidden, and must not change the number of lights."
+      },
+      "decision": "0018-no-first-use-hitches.md"
+    },
+    "gait-foot-lock": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["locomotion", "foot-lock", "springs", "anticipation", "weight"],
+      "sources": [
+        {
+          "name": "Milestone 02 gait and inertia design (first-party; the spring is the standard damped spring)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "gait",
+          "where": "animation.procedural.gait (Studio → Animation → Procedural layers)",
+          "note": "enabled, per-foot swing windows (must match the walk clip), maxReach, startPhase"
+        },
+        {
+          "name": "inertia",
+          "where": "animation.procedural.inertia",
+          "note": "lean and squash springs (stiffness, damping, response), braking and landing squash, anticipation time, squash, lean"
+        },
+        {
+          "name": "breath",
+          "where": "animation.procedural.breath",
+          "note": "rate and depth, how much they drift (variation, skew), the occasional deeper breath"
+        }
+      ],
+      "evidence": ["reports/screenshots/m02-after-motion-strip.png"],
+      "measured": [
+        {
+          "metric": "Planted-foot movement as a share of the body's own step (real foot meshes, real agent)",
+          "before": "110 % (Milestone 01 sine walk: the feet skated)",
+          "after": "11 %",
+          "method": "ADR 0016 measurement; captures.motionStrip() repeats it and prints it in the Review note"
+        },
+        {
+          "metric": "Start delay (the crouch before setting off)",
+          "before": "0 s, an instantaneous start",
+          "after": "0.18 s",
+          "method": "motionStrip start delay"
+        }
+      ],
+      "limitations": [
+        "Below 0.4 x walking speed a planted foot can creep up to 0.01 u per frame.",
+        "Turning on the spot does not step the feet.",
+        "There is no explicit \"feet together\" settle after a stop.",
+        "There is no skeleton or IK: the reach is closed-form, which is the point (ADR 0006) and also the limit for rough terrain."
+      ],
+      "title": "Foot lock: where a foot is follows the body's real speed",
+      "category": "creature-expression-animation",
+      "status": "validated",
+      "summary": "The walk clip decides WHEN each foot lifts; a stateless gait function decides WHERE it is along the walking direction. In stance the foot slides back under the body at exactly the body's speed, so its world position holds; in swing it comes forward to where it will land. The reach follows speed x period x stance share, so the lock holds at every speed and vanishes at rest. Body springs (lean into a start, squash on a brake or a landing) and a short anticipation crouch add the weight.",
+      "implementation": {
+        "files": [
+          "src/core/gait.ts",
+          "src/core/anim.ts",
+          "src/world/agent.ts",
+          "src/studio/captures.ts",
+          "tests/motion.test.ts"
+        ],
+        "usage": "gaitReach(def, speed, period) is the half stance travel; footReach(phase, swingWindow, reach) is a foot's offset from home along the walking direction; inSwing() says whether it is in the air. The animator applies them to the foot meshes and runs the lean, squash and anticipation springs. captures.motionStrip() photographs a real start, walk and stop from the side and measures the planted-foot drift."
+      },
+      "decision": "0016-motion-has-weight-pure-gait-and-inertia.md"
+    },
+    "stimulus-driven-reactions": {
+      "version": 2,
+      "updated": "2026-12-11",
+      "tags": ["perception", "cooldown", "affordance", "causal", "personality"],
+      "sources": [
+        {
+          "name": "paulrobello/small-world (personality and sleepiness hysteresis, second-hand summary)",
+          "url": "https://github.com/paulrobello/small-world",
+          "license": "MIT",
+          "use": "idea-only",
+          "note": "The stimulus model is first-party."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "trigger",
+          "where": "behavior.reactions.<id>.trigger",
+          "note": "stimuli (leaf, petal, rain, puddle, leaf_pile, snow, butterfly), radius, chance, curiosity, falloff, interrupts; world transitions arrive with a 0..1 strength that scales the notice chance"
+        },
+        {
+          "name": "cooldown / priority",
+          "where": "behavior.reactions.<id>",
+          "note": "how soon the same reaction can fire again, and what it outranks"
+        }
+      ],
+      "evidence": ["reports/screenshots/m02-after-leaf-sequence.png"],
+      "measured": [
+        {
+          "metric": "90 simulated minutes (Studio soak)",
+          "before": "Milestone 01: no environment-driven behaviour",
+          "after": "980 leaves landed, 71 on the water, 260 within the notice radius, 10 noticed, 7 walked over, 63 sips with 63 sip ripples, all 15 behaviours fired, 0 non-finite positions, 0 off-navigation samples",
+          "method": "Studio → Performance → Behaviour soak, 90 simulated minutes, start hour 8 (reports/m02/soak-m02.json); an earlier run of the same length noticed 15 and walked to 12: the roll is random"
+        }
+      ],
+      "limitations": [
+        "Rain seeks the nearest reachable shelter the world passes; with none reachable the reaction is not called, and anything the Studio forces stays uninterruptible (rain only interrupts the idle set).",
+        "A leaf cannot land on the creature.",
+        "Kept at trial: whether it feels right is a human judgement (Review motion and leaf sequences)."
+      ],
+      "title": "Stimulus-driven reactions: notice, walk over, sniff",
+      "category": "behavior-environment",
+      "status": "trial",
+      "summary": "A leaf or petal reaching the ground, or a world transition (rain setting in, a puddle, leaf pile or settling snow walked up to, a butterfly drifting close), is published with its position; a creature within range may notice it, with a chance that falls with distance and rises with its curiosity, and a reaction has a cooldown so it cannot fixate. A noticed leaf turns the creature, walks it over and has it sniff; a leaf on the pond rings the water, and at the pond it drinks and rings it again. World transitions enter through the same pipeline (context()), so cause and effect are visible instead of random.",
+      "implementation": {
+        "files": [
+          "src/core/stimulus.ts",
+          "src/world/agent.ts",
+          "src/world/world.ts",
+          "src/studio/panels/behavior.ts",
+          "tests/causal.test.ts",
+          "src/core/schema.ts",
+          "tests/contact.test.ts"
+        ],
+        "usage": "The ambient leaf reports its landing (world.leafLanded); the world reports its own transitions through context(kind, position, strength), which feeds the same notice roll with the strength as a scale; each CreatureAgent calls noticeBlock() (too far, asleep, reacting, busy) and noticeChance() from core/stimulus.ts against the reaction's trigger. A noticed stimulus sets agent.stimulus, the target of the face and goto steps that say \"stimulus\". Studio → Behavior can drop a leaf and lists what the creature perceives."
+      },
+      "decision": "0017-stimuli-causal-reactions.md"
+    },
+    "metric-scale-validation": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["scale", "metric", "validation", "creature", "proportion", "reference"],
+      "sources": [
+        {
+          "name": "Pocket Biomes World Scale Standard (ADR 0022)",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Original standard. The 175 cm calibration human is a reference height, drawn as a plain mannequin."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "metersPerUnit, human, creature limits, treeToCreatureMin",
+          "where": "standards.scale",
+          "note": "the unit, the 175 cm reference, the 100 cm standing limit, the 175 cm peak limit and the tree ratio"
+        },
+        {
+          "name": "categories",
+          "where": "standards.scale.categories",
+          "note": "real-world height range per object category (tree 3 to 7 m, mushroom 6 to 30 cm, and so on)"
+        },
+        {
+          "name": "scale",
+          "where": "objects.<id>.scale",
+          "note": "design size to metres; folded into every placement scale"
+        },
+        {
+          "name": "scale",
+          "where": "creature.scale",
+          "note": "the only creature size; the validator measures the rig and refuses more than 100 cm standing"
+        }
+      ],
+      "evidence": [
+        "reports/screenshots/m02-after-scene-day.png",
+        "reports/screenshots/m03-after-scale-scene-day.png",
+        "reports/screenshots/m03-after-scale-reference-mode.png",
+        "reports/screenshots/m03-after-scale-creature-turntable-day.png"
+      ],
+      "measured": [
+        {
+          "metric": "Creature height with curl and bud: rest / walking / top of a startle",
+          "before": "1.42 m / 1.50 m / 2.47 m (creature.scale 1.2, Milestone 02)",
+          "after": "0.85 m / 0.90 m / 1.48 m (creature.scale 0.72)",
+          "method": "measureCreature on the built rig with every clip posed, run at both scales (tests/scale.test.ts measures the shipped content)"
+        },
+        {
+          "metric": "Trees against the creature",
+          "before": "tallest tree 2.3 m, pine 1.6 m, walking creature 1.50 m (the pine was 1.1 times the creature)",
+          "after": "smallest placed tree 3.12 m, tallest 4.0 m, walking creature 0.90 m (smallest tree 3.5 times the creature)",
+          "method": "reports/m03-baseline-scale-audit.json for before; npm run validate stats smallestTreeCm and creatureHeightCm for after"
+        }
+      ],
+      "limitations": [
+        "One species exists: measureCreature measures creature.species (variant-independent, by test). A second species must pass the same check before it ships.",
+        "Action clips are reported, not held to 100 cm: the brief limits standing and resting height, and the peak rule keeps a leap under the human (175 cm).",
+        "The calibration human is a primitive mannequin, a scale reference and not a character.",
+        "Kept at trial: whether the new proportions feel right is a human judgement (Review the scene and desktop-corner shots)."
+      ],
+      "title": "Metric world scale with a measured creature height",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "summary": "One unit is one metre. Every object states a metric scale and a real-world height range per category; the creature is measured from the built rig (every clip posed, vertex-exact bounds, contact blob and halo excluded) and held to 100 cm standing and 175 cm at the top of an action. The measurement, not a declared number, decides, so a curl or a bud cannot push the creature over the limit unnoticed.",
+      "implementation": {
+        "files": [
+          "src/core/scale.ts",
+          "src/render/scale.ts",
+          "src/render/creature.ts",
+          "src/studio/scaleRef.ts",
+          "src/studio/panels/scale.ts",
+          "tools/validate.ts",
+          "tests/scale.test.ts"
+        ],
+        "usage": "scaleIssues(content, { slots, measure }) from core/scale.ts runs inside validateContent; measureCreature(content) from render/scale.ts poses the real CurletRig in every clip and returns metres (about 100 ms). The Studio Scale chip draws Scale Reference Mode (grid, ruler, 175 cm human, bounding boxes) and the World scale card shows the same numbers."
+      },
+      "decision": "0022-metric-world-scale.md"
+    },
+    "creature-focus-cutaway": {
+      "version": 1,
+      "updated": "2026-12-11",
+      "tags": ["cutaway", "dither", "occlusion", "camera", "shader", "foliage", "creature"],
+      "sources": [
+        {
+          "name": "Ordered (Bayer) dithering, a textbook technique",
+          "license": "n/a",
+          "use": "idea-only",
+          "note": "Implemented from scratch in the shared world shader; the matrix is the standard 4 x 4 Bayer."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "enabled, radius, softness, fadeDistance",
+          "where": "environment.camera.cutaway",
+          "note": "size of the hole (m), the dithered share of its radius, and the distance in front of the creature over which it fades in"
+        },
+        {
+          "name": "cutaway",
+          "where": "materials.<id>.cutaway",
+          "note": "which materials may be cut open: the crown materials only"
+        }
+      ],
+      "evidence": [
+        "reports/screenshots/m03-after-cutaway-off.png",
+        "reports/screenshots/m03-after-cutaway-on.png",
+        "reports/screenshots/m03-after-scale-ao-probe.png"
+      ],
+      "measured": [
+        {
+          "metric": "Walkable cells where a crown hides the creature (default Studio camera)",
+          "before": "102 of 393 (26 %): the creature disappears completely behind the pine",
+          "after": "the creature shows through the hole at the worst cell (behind the pine), checked in the same frame with the cutaway off and on",
+          "method": "bounding-sphere ray test from the camera to the creature centre over every walkable cell, then a screenshot A/B at that cell (m03-after-cutaway-off and -on)"
+        },
+        {
+          "metric": "AO change on the creature inside the hole",
+          "before": "AO pass off",
+          "after": "AO pass on: 0.1 % of full scale on the creature (3 % on a plain crown)",
+          "method": "mean colour of the creature region in the same frame with the AO pass off and on"
+        },
+        {
+          "metric": "Frame time with the cutaway on and off",
+          "before": "off: 6.6 to 8.3 ms (median of each of four blocks)",
+          "after": "on: 7.7 to 8.1 ms",
+          "method": "four alternating blocks of 24 samples in the Studio (embedded browser, vsync-bound, no GPU timer): no visible difference; GPU time is not measured yet"
+        }
+      ],
+      "limitations": [
+        "GPU cost is not measured with the GPU timer yet: it belongs to the Milestone 03 performance runs on the desktop window.",
+        "The AO G-buffer and the shadow maps still draw the whole crown (effect on the creature: 0.1 %).",
+        "Only crowns are cut: a trunk or a prop in front of the creature still hides it.",
+        "The dithered edge shows as a stipple on foliage next to the creature; radius, softness and fade-in distance are content, and the cutaway can be switched off.",
+        "Kept at trial: how it looks is a human judgement."
+      ],
+      "title": "Creature-focus cutaway: a dithered hole through foliage",
+      "category": "materials-gradients",
+      "status": "trial",
+      "summary": "Crown materials flagged cutaway discard the fragments of a 4 x 4 Bayer dither inside a soft cylinder around the line of sight from the camera to the creature, fading in over the last decimetres in front of it. A creature behind a 3 to 4 m tree stays visible without being made larger, while shadows, collisions and the AO pass still see the whole crown.",
+      "implementation": {
+        "files": [
+          "src/render/materials.ts",
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "src/core/scale.ts",
+          "tests/scale.test.ts"
+        ],
+        "usage": "Set cutaway: true on a material in content/materials.json. PocketWorld.updateCutaway() writes uFocus (creature centre, hole radius) every frame; the shared world shader (pbCutaway, program key pb-world-v4) discards the dithered fragments. environment.camera.cutaway holds the numbers; PocketWorld.cutaway = false switches it off for a capture."
+      },
+      "decision": "0022-metric-world-scale.md"
+    },
+    "baked-depth-impostor": {
+      "version": 1,
+      "updated": "2026-12-12",
+      "title": "Baked depth impostor: user-supplied 3D tree presented as a view-blended sprite",
+      "category": "materials-gradients",
+      "status": "trial",
+      "summary": "Auto LOD (ADR 0029) hands a tree over between sprite and mesh by a screen-space dither; the bake spreads normal and depth into transparent texels so edges stay clean. Blender bakes the untouched original into 16 azimuth frames (unlit colour RGBA plus camera-space normal and depth). A patched world-shader quad faces the camera, picks and cross-fades the two nearest frames, re-lights the baked normals with the live world light and writes the baked depth to gl_FragDepth. Physics, navigation and anchors stay on the object; a fixed low-poly proxy casts the shadow.",
+      "tags": ["impostor", "billboard", "foliage", "shader", "bake", "depth", "performance"],
+      "sources": [
+        {
+          "name": "Octahedral and multi-view impostors, a widely used real-time technique",
+          "license": "n/a",
+          "use": "idea-only",
+          "note": "Implemented from scratch for this world shader; no third-party code or assets."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "frames, frameSize, elevationDeg",
+          "where": "tools/trees/impostor-presets.json",
+          "note": "bake preset: azimuth count, pixels per frame, capture pitch"
+        },
+        {
+          "name": "look.alphaCut, normalStrength, depthStrength",
+          "where": "impostor.json look",
+          "note": "edge cut, baked-normal relight strength, depth-write strength"
+        },
+        {
+          "name": "motion.trunkBend, branchSway, flutter, rootHold",
+          "where": "impostor.json motion",
+          "note": "layered wind; rootHold keeps the base grounded"
+        }
+      ],
+      "evidence": [
+        "reports/hybrid/sheet_desktop.png",
+        "reports/hybrid/sheet_camera.png",
+        "reports/hybrid/sheet_light_weather.png",
+        "reports/hybrid/measurements.json"
+      ],
+      "measured": [
+        {
+          "metric": "Scene triangles, four trees at the hero framing",
+          "before": "2,498,421 (120k-triangle runtime mesh each)",
+          "after": "580,501",
+          "method": "PocketWorld.stats after one frame, mesh vs layered, same camera"
+        },
+        {
+          "metric": "Per-tree asset size",
+          "before": "10.4-12.6 MB runtime GLB (75 MB original)",
+          "after": "0.34-0.42 MB (two webp atlases)",
+          "method": "file sizes in public/assets/environment"
+        },
+        {
+          "metric": "CPU frame median, headless software GL",
+          "before": "9.5 ms",
+          "after": "4.7-5.5 ms",
+          "method": "60 frames, update + render + finish; not a GPU measurement"
+        },
+        {
+          "metric": "GPU frame time, native Electron window (AMD Radeon 860M), hybrid-grove, medium tier, active",
+          "before": "6.9 ms (mesh)",
+          "after": "2.1 ms (auto)",
+          "method": "tools/production/hybrid-desktop-perf.mjs, 2 alternating rounds of 20 s; reports/hybrid/refine/native-measurements.json"
+        },
+        {
+          "metric": "Scene triangles, native window, same runs",
+          "before": "1,296,894 (mesh)",
+          "after": "338,926 (auto)",
+          "method": "same runs"
+        },
+        {
+          "metric": "Process-tree working set, native window, same runs",
+          "before": "765 MB (mesh)",
+          "after": "652 MB (auto)",
+          "method": "same runs; CPU frame time, CPU percent, draw calls and first-frame time were equal within noise"
+        }
+      ],
+      "limitations": [
+        "VRAM is not exposed by Electron or three.js; GPU-process working set (RAM) is the only memory figure besides JS heap.",
+        "Historical performance runs used 256 px frames and a decimated mesh. Production trees now use source-faithful 3D; opt-in auto uses a nearest view and hands off to that mesh by projected pixels per texel and camera pitch. See ADR 0030.",
+        "A hybrid tree has no seasonal tint (seasonal: false), the supplied colours are the art.",
+        "Falling-leaf emission uses authored rest anchors when present, with def.particles as the fallback; anchor edits do not rebake the impostor cache hot.",
+        "The artistic look is provisional until a human reviews it."
+      ],
+      "implementation": {
+        "files": [
+          "src/render/impostor.ts",
+          "src/render/visual.ts",
+          "tools/production/hybrid-desktop-perf.mjs",
+          "src/render/props.ts",
+          "tools/trees/bake.mjs",
+          "tools/trees/bake_impostor.py",
+          "src/studio/panels/hybrid.ts"
+        ],
+        "usage": "Give an object a `visual` block (recipe, mesh, representation); bake with node tools/trees/bake.mjs vN; switch in Studio -> Hybrid 2.5D or world.setRepresentation()."
+      },
+      "decision": "0030-source-fidelity-before-impostor-lod.md"
+    },
+    "shared-wind-field": {
+      "title": "One travelling wind field sampled identically on CPU and GPU, with a damped bend texture for creature push",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-12",
+      "summary": "A single WindField (travelling front plus two-octave turbulence, gust events on an envelope) is sampled by a CPU function and by a GLSL chunk built from the same constants, so grass, flowers, trees, impostors, rain and leaves agree on direction and timing. Creatures push low plants through a 0.125 m RGBA8 bend texture advanced by a damped spring on the CPU and uploaded only while it is active. Grass bends by a root-pinned, length-preserving rotation (angle mapped linearly from bend magnitude, clamped with wind tilt to ~65 deg from rest) instead of additive shear, so blades lean without stretching.",
+      "tags": ["wind", "vegetation", "shader", "spring", "parity"],
+      "sources": [
+        {
+          "name": "Project vertex wind (materials.ts) before P03",
+          "url": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "use": "idea-only"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/wind.ts",
+          "src/render/windChunk.ts",
+          "src/core/bendField.ts",
+          "src/render/materials.ts",
+          "src/render/scatter.ts",
+          "src/render/foliage.ts",
+          "src/world/world.ts",
+          "tools/production/p03-wind-parity.ts"
+        ],
+        "usage": "WindField.configure(environment.wind, seed) then step(dt) each frame; copy wind.values into uWind, uWindField, uWindTurb. Pass every agent as a Pusher to BendField.step; upload the bend texture only when step returns true. Grass deforms by a root-pinned rotation: theta = angleDeg * min(bendMagnitude, 1) clamped so wind tilt plus bend stays within angleDeg of rest, and the vertex rotates about the root; a blade-constant fold (kv = offset / (weight * |v|)) keeps each blade rigid through the bend. A class gate on grassK (step(0.9, grassK)) disables the per-vertex softness fade for grass so a blade rotates as one rigid body, while flower heads keep the authored fade; pusher strength blends with agent speed through pushIdle and pushWalkSpeed."
+      },
+      "parameters": [
+        {
+          "name": "Wind front, envelope, turbulence, per-class response",
+          "where": "environment.wind",
+          "note": "Grass/flower and tree/bush classes blend on the authored sway speed."
+        },
+        {
+          "name": "Spring stiffness, damping, pusher cap, cell size, bend angle",
+          "where": "environment.grass.spring",
+          "note": "k 15, c 5.6, 0.6 s hold at 0.22 hold rate, angleDeg 65, pushIdle 0.35, pushWalkSpeed 0.4, 4 pushers, 0.125 m cells, 64x64 window."
+        }
+      ],
+      "evidence": [
+        "reports/p03/wp1/wind-parity.json",
+        "reports/p03/wp1/after-scene-a.mp4",
+        "reports/p03/wp1/after-bend-recovery-sheet.png",
+        "reports/p03/wp1/after-gust-peak.png",
+        "reports/p03/wp1/before-gust-peak.png",
+        "reports/p03_1/A/fix/length-sweep.json",
+        "reports/p03_1/A/fix/length-plot.png",
+        "reports/p03_1/A/fix/sheet-before-after-closeup.png",
+        "reports/p03_1/A/fix/a-native.mp4"
+      ],
+      "measured": [
+        {
+          "metric": "GLSL vs CPU wind sample, 4096 texels, six points through a gust",
+          "before": "No shared field; direction disagreed between grass, trees and rain",
+          "after": "Max absolute error 1.0e-5 against a 1.0e-3 tolerance",
+          "method": "tools/production/p03-wind-parity.ts in Chromium, float render target, one readback; see reports/p03/wp1/wind-parity.json"
+        },
+        {
+          "metric": "Blade length under wind and creature push: root-pinned rotation vs additive shear",
+          "before": "Additive shear (off.xz += bend*low*h*gain, gain 2.3) stretched tips to 2.302x rest length (+130.2%), interiors +141.1% at the dominant scale, +288% saturated",
+          "after": "0.0000% exact in every measured state; worst residual flutter row +0.4173% (conservative upper bound: the live grass class flutter 2.2 vs gain 4 gives a true ratio of 0.121); tilt from rest capped at 65 deg; root error ~1e-15",
+          "method": "deterministic sweep mirroring the GLSL in tests/grassArc.test.ts (reports/tmp/p03_1/length-check.mjs); see reports/p03_1/A/fix/length-sweep.json and reports/p03_1/A/fix/length-plot.png"
+        }
+      ],
+      "limitations": [
+        "Evidence is from headless Chromium (software GL); GPU millisecond cost was not measured.",
+        "The bend window covers the assembled tiles only; creatures outside it do not bend grass.",
+        "Bend sees up to 4 pushers."
+      ]
+    },
+    "rain-ripple-field": {
+      "title": "World-position ripples from rain and bank contacts",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-12",
+      "summary": "Rings start only where real precipitation droplets hit: world.ts dispatches impact positions to WaterSurface.rainHit (deterministic jitter, cap 4/frame, 6 slots reserved against contact floods); the statistical RainRipples spawner is gone. Ring width, speed and contrast are authored for the 36 px/m desktop scale.",
+      "tags": ["rain", "water", "ripples", "contact"],
+      "sources": [{ "name": "P03 local weather breakdown, video 17", "license": "unknown", "use": "idea-only" }],
+      "implementation": {
+        "files": [
+          "src/core/waterLayers.ts",
+          "src/core/waterSchema.ts",
+          "src/render/water.ts",
+          "src/render/surfaceView.ts",
+          "src/world/world.ts"
+        ],
+        "usage": "world.ts weatherImpact forwards real drop impact XZ to WaterSurface.rainHit; the shader reads the packed uRing vec4 (x, z, age, power) and evaluates the ring profile in world XZ."
+      },
+      "parameters": [
+        {
+          "name": "ringSpeed [0.24,0.4], ringWidth [0.075,0.15], rippleLife [1.1,2.8], rippleStrength 1.6, rainRippleCapPerFrame 4, rainRippleReserve 6",
+          "where": "environment.vfx.water",
+          "note": "Ring traversal and contrast authored for 36 px/m: 2.7-5.4 px ring lines at 460x430. Schema defaults equal the shipped values."
+        }
+      ],
+      "evidence": [
+        "reports/p03_1/B/ring-isolate-pond.png",
+        "reports/p03_1/B/before-after-pond-rings.png",
+        "reports/p03_1/B/after-staged/pond-0.json",
+        "tests/water.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Pond rain-ring pixel energy at 460x430, isolated from rain streaks and waves",
+          "before": "Statistical-spawner rings produced <13 luma peak frame animation inside the pond rect on a ~155-luma pond (invisible; BEFORE whole-pond diff vs calm scores ~37 in both eras, so that metric does not separate them)",
+          "after": "Same-frame isolation: rings alone change 7.2-10.1% of pond pixels, p95 22-29 luma, crest peaks 60-88 luma; zero pixels change outside the pond and the power-restore frame is bit-identical",
+          "method": "reports/p03_1/B/ring-isolate.mjs renders each heavy-rain frame twice in one JS turn with only the ripple-slot powers zeroed (t=34.5/36.5/38.5/41.0); A-B is pure ring energy, see reports/p03_1/B/ring-isolate-pond.png"
+        },
+        {
+          "metric": "Rings originate at real drop impacts and stop with the rain",
+          "before": "world.ts discarded the counted real impacts (rainHits.water) and RainRipples.step seeded random pond positions",
+          "after": "Live rings 15-20 during rain, all inside the pond rect; 0 live rings at every calm sample; rainHits.water counter frozen at rain stop (591 primary / 537 adaptive run)",
+          "method": "Rain frame snap JSON ring buffers (reports/p03_1/B/after-staged/*.json) gated on age < ringLife(power); impact counter from milestone logs; rainHit dispatch covered by tests/water.test.ts"
+        }
+      ],
+      "limitations": ["Trial until a human judges reports/p03_1/B/before-after-pond-rings.png at the desktop framing."]
+    },
+    "creature-weather-state": {
+      "version": 1,
+      "updated": "2026-12-12",
+      "tags": ["creature", "weather", "wetness", "snow", "shake-off", "stimulus", "deterministic"],
+      "sources": [
+        {
+          "name": "P03 brief WP5: creature wetness/snow, shake-off, environment-driven reactions",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "The coat model, the gust-litter perception and the two reactions are first-party."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "wetRate, dryRate, snowRate, snowSpeed, snowShedSpeed, snowShed, meltRate, shakeThreshold, shakeCooldown, shakeTime, faceMask, faceMaskRadius, porosity, glossFloor, dripPerSecond, powderMass, shelterSeekRadius",
+          "where": "environment.creatureWeather",
+          "note": "every knob of the coat in one content block; schema defaults equal the shipped values"
+        }
+      ],
+      "evidence": [
+        "reports/p03/wp5/coat-dry.png",
+        "reports/p03/wp5/coat-wet.png",
+        "reports/p03/wp5/coat-wet-face.png",
+        "reports/p03/wp5/coat-snow.png",
+        "reports/p03/wp5/coat-snow-face.png",
+        "reports/p03/wp5/shake-contact-sheet.png",
+        "reports/p03/wp5/eventlog.json"
+      ],
+      "measured": [
+        {
+          "metric": "90 s of live Studio sim with rain, snow, gusts and canopy releases (eventlog.json)",
+          "before": "no coat response of any kind",
+          "after": "wetPeak 1.0, snowPeak 0.79, 18 shakes, 63 drips, 1 noticed snow release (reaction notice_snow_release in the brain log), simEma 0.79 ms, frameEma 3.2 ms",
+          "method": "Studio at http://localhost:5173 driven through window.pb: setWeatherPreview/setSeasonPreview, captures.settle, creatureWeather counters and dump(); staged coat states loaded through the public weatherOf accessor for the close-ups"
+        }
+      ],
+      "limitations": [
+        "Face readability, wet darkening quality and snow-cap placement are human judgements: NOT VERIFIED here, art stays provisional.",
+        "Draw-call delta needs a pre-WP5 baseline; coat clones substitute materials in place (no added meshes), 459 calls at capture.",
+        "Kept at trial: whether the shake and the snow load feel right is a human judgement (Review the shake contact sheet)."
+      ],
+      "title": "Creature weather state: wetness, snow load, shake-off and weather notices",
+      "category": "behavior-environment",
+      "status": "trial",
+      "summary": "Every creature carries a small transient coat state (wetness, snow mass split head/back) stepped by exposure readings: rain and puddles soak it, warmth dries it, snow settles only while standing under falling snow, movement and a shake-off shed it, a thaw melts it into wetness. The rig renders it with cloned coat materials (wet darken + snow cap + face mask, one shared program), a loaded creature that stops plays one eased shake with a spray event, soaked coats drip and trotting snowy creatures puff powder, and canopy snow releases / gust-lifted litter enter the same stimulus pipeline as leaves. Nothing is saved: the state is rebuilt from exposure in seconds.",
+      "implementation": {
+        "files": [
+          "src/core/creatureWeather.ts",
+          "src/world/creatureWeatherSystem.ts",
+          "src/render/creature.ts",
+          "src/world/agent.ts",
+          "src/world/world.ts",
+          "content/environment.json",
+          "content/creatures/curlet.behavior.json",
+          "tests/creatureWeather.test.ts"
+        ],
+        "usage": "The world constructs CreatureWeatherSystem with a host (envBus, weather, surface, agents, time) and calls update(dt) once per frame after the agent loop; content edits land through configure(environment.creatureWeather); the world's snowRelease handler calls onSnowRelease(x, y, z) and its litterLift handler onLitterLift(x, y, z) — pushed only when the particle pool accepted the launch in vegetationHost.lift; reactions fire from the stimuli snow_release and gust_leaf like any leaf landing."
+      },
+      "decision": "0017-stimuli-causal-reactions.md"
+    },
+    "floating-debris": {
+      "title": "Bounded floating litter with a wind-driven return flow",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-12",
+      "summary": "Leaves and petals that land on water transfer to an instanced pool. Surface drift, shore repulsion and a lee-side return flow circulate the pieces without a fluid solver.",
+      "tags": ["water", "litter", "instancing"],
+      "sources": [{ "name": "Pocket Biomes pond and shared wind", "license": "n/a", "use": "first-party" }],
+      "implementation": {
+        "files": ["src/core/waterLayers.ts", "src/render/water.ts", "tests/water.test.ts"],
+        "usage": "Feed pond litter landings to WaterSurface and advance the capped debris pool with the pond's wind and tide."
+      },
+      "parameters": [
+        {
+          "name": "Shore range and lee return",
+          "where": "environment.vfx.floating",
+          "note": "Keeps downwind pieces from settling at the same shoreline equilibrium."
+        }
+      ],
+      "evidence": ["reports/p03/wp2/after-debris-spread-30s.png"],
+      "measured": [],
+      "limitations": ["The current is stylised and does not model obstacles such as lily pads."]
+    },
+    "snow-footprint-refill": {
+      "title": "Grounded snow footprints that refill during snowfall",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-12",
+      "summary": "Grounded steps and landings compress snow on the contacted elevation. New accumulation fills the compression instead of fading every print on a simple timer.",
+      "tags": ["snow", "footprints", "elevation", "persistence"],
+      "sources": [{ "name": "Pocket Biomes reactive surface memory", "license": "n/a", "use": "first-party" }],
+      "implementation": {
+        "files": [
+          "src/core/surfaces.ts",
+          "src/render/surfaceView.ts",
+          "src/render/groundWeatherChunk.ts",
+          "tests/groundWeather.test.ts"
+        ],
+        "usage": "Use grounded contact for mark yaw and radius; store the mark with the surface and let snowfall or melt change its remaining depth."
+      },
+      "parameters": [],
+      "evidence": ["reports/p03/wp3/v2-C-3-prints-t0-on-curlet.png"],
+      "measured": [],
+      "limitations": [
+        "The fixture verifies refill and elevation separation; the current print silhouette remains round and refill is subtle in video."
+      ]
+    },
+    "object-local-accumulation": {
+      "title": "Local snow loads and litter release on vegetation",
+      "category": "vegetation-placement",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-12",
+      "summary": "Plant sources carry separate snow loads; a height-aware mask and upward normal select where snow shows. Contact or gusts can release a bounded part of the load.",
+      "tags": ["snow", "vegetation", "canopy", "gust"],
+      "sources": [{ "name": "P03 local weather breakdown, video 17", "license": "unknown", "use": "idea-only" }],
+      "implementation": {
+        "files": ["src/core/foliage.ts", "src/world/vegetationSystem.ts", "tests/litter.test.ts"],
+        "usage": "Build sources from the user's existing plants and authored anchors; attach the mask to the world position and height of the rendered surface."
+      },
+      "parameters": [
+        {
+          "name": "Snow load, release and drip envelopes",
+          "where": "environment.foliage",
+          "note": "Controls accumulation, limited release and post-rain dripping."
+        }
+      ],
+      "evidence": ["reports/p03/wp4/snow-default.png", "reports/p03/wp4/snow-close.png"],
+      "measured": [],
+      "limitations": ["The canopy load is transient. Close views can expose thin edges of the shading mask."]
+    },
+    "nimbus-cloud-shell": {
+      "title": "Continuous cloud lobes on one radial mesh",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-14",
+      "summary": "Intersect rays from inside the belly with a smooth union of six ellipsoids. Relax the shared rings across the valleys and keep one azimuth and latitude UV map.",
+      "tags": ["creature", "silhouette", "normals", "cloud"],
+      "sources": [
+        {
+          "name": "Nimbus body form 05 and collection catalog",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Study the lobe spacing in the supplied body and catalog references."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Lobe centers, radii, smooth minimum and ring density",
+          "where": "tools/assets/nimbus_q4/cloud.py",
+          "note": "Use a common interior origin. Preserve enough angular samples at the shoulder valleys."
+        }
+      ],
+      "evidence": [
+        "reports/art-production/nimbus-q4/collection/NIM-001/hero.png",
+        "reports/art-production/nimbus-q4/collection/NIM-001/three-neutral.png"
+      ],
+      "measured": [],
+      "limitations": [
+        "Only for star-shaped volumes. Curled tips require separate closed sweeps. The azimuth seam belongs on the back."
+      ],
+      "implementation": {
+        "files": ["tools/assets/nimbus_q4/cloud.py", "tools/assets/nimbus_q4/collection.py"],
+        "usage": "cloud() creates the body. albedo() paints its UVs. Check the body island and boundaries in the game-profile audit before review."
+      }
+    },
+    "noctule-rounded-cube": {
+      "title": "Rounded cubic shell and scalloped wings",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-14",
+      "summary": "Project sphere directions onto an Lp surface for a broad face and continuous soft corners. Shape both edges of a closed wing around a varying thickness.",
+      "tags": ["creature", "silhouette", "wings"],
+      "sources": [
+        {
+          "name": "Noctule catalog and lavender cube reference",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Use the supplied silhouette, facial spacing and wing profiles."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Shell exponent and wing contours",
+          "where": "tools/assets/noctule_q4/night.py",
+          "note": "Keep the shell exponent at 4.35 for this family. Vary the lower contour and span by variant."
+        }
+      ],
+      "evidence": [
+        "reports/art-production/noctule-q4/collection/clay.png",
+        "reports/art-production/noctule-q4/collection/day-night.png"
+      ],
+      "measured": [],
+      "limitations": [
+        "The wing roots intersect the shell. Independent wing deformation would require additional bindings."
+      ],
+      "implementation": {
+        "files": ["tools/assets/noctule_q4/night.py", "tools/assets/noctule_q4/build_family.py"],
+        "usage": "Sample position() for both surface rings and paint masks. Check both lower scallops in profile and test the face against the actual mesh."
+      }
+    }
+  },
+  "research": {
+    "three-js-source": {
+      "name": "three.js r187 (installed package: GTAOPass, EffectComposer, RoomEnvironment)",
+      "url": "https://github.com/mrdoob/three.js",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "Read directly. GTAOPass.render() is where the AO artifact came from; PbGTAOPass subclasses it. Already a dependency, nothing new installed."
+    },
+    "three-js-manual": {
+      "name": "three.js docs and manual (InstancedMesh, BatchedMesh, transparency, color management, optimize lots of objects)",
+      "url": "https://threejs.org/manual/",
+      "license": "MIT",
+      "review": "second-hand",
+      "installed": false,
+      "outcome": "Checklist recorded as studied techniques (instancing, static shadows, alphaTest over transparency, linear working colour space). Adopted only where measured."
+    },
+    "scottstts-threejs-agent-skills": {
+      "name": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "license": "MIT (its rain example is GPL-3.0: never copied, never read)",
+      "review": "read",
+      "installed": true,
+      "skillSource": "scottstts-threejs",
+      "outcome": "Milestone 02: second-hand, not installed; ideas kept as studied records (bevel every visible edge, static shadow bake, AO on indirect light only, per-scope vegetation wind). Milestone 03 (ADR 0021, the owner's brief names it): read at commit 9384ecd, 4 skills installed text-only at project scope (reference reading, visual validation, precipitation surfaces, camera direction). Its installer is not run, and its GPL example and textures are not copied."
+    },
+    "emiliodominguez-threejs-skills": {
+      "name": "emiliodominguez/threejs-skills",
+      "url": "https://github.com/emiliodominguez/threejs-skills",
+      "license": "MIT",
+      "review": "read",
+      "installed": true,
+      "skillSource": "emilio-threejs",
+      "outcome": "Milestone 02: second-hand; install.sh installs user-wide, so nothing was installed. Milestone 03 (ADR 0021): read at commit ac4464c; 3 skills installed text-only (scene doctor, model inspect, model optimize). install.sh is not copied or run, and its scripts are read in full before any run."
+    },
+    "small-world": {
+      "name": "paulrobello/small-world",
+      "url": "https://github.com/paulrobello/small-world",
+      "license": "MIT (its music is unlicensed: never used)",
+      "review": "second-hand",
+      "installed": false,
+      "outcome": "Ideas only: personality presets, sleepiness hysteresis, instanced grass with a count control, per-tier pixel-ratio caps. Re-implemented against our own brain. Its README addresses AI agents directly; that text was not acted on."
+    },
+    "gltf-transform": {
+      "name": "gltf-transform",
+      "url": "https://gltf-transform.dev",
+      "license": "MIT",
+      "review": "second-hand",
+      "installed": false,
+      "outcome": "Not added for one small authored hero asset. Evaluate mesh or texture compression when transfer size or decode time is measured as a bottleneck."
+    },
+    "moments-epic-net": {
+      "name": "moments.epic.net",
+      "url": "https://moments.epic.net",
+      "license": "educational-only",
+      "review": "second-hand",
+      "installed": false,
+      "outcome": "Study reference only; its source is published for educational use and the page text could not be verified. No technique extracted, nothing copied."
+    },
+    "fable-kawaii-3d-threejs": {
+      "name": "huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS",
+      "url": "https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS",
+      "license": "MIT",
+      "review": "second-hand",
+      "installed": false,
+      "outcome": "Only the dataset card was read; no rows were read. Nothing extracted. Individual rows would be studied, never loaded in bulk."
+    },
+    "folio-2025": {
+      "name": "brunosimon/folio-2025 and bruno-simon.com",
+      "url": "https://github.com/brunosimon/folio-2025",
+      "license": "unknown",
+      "review": "not-reviewed",
+      "installed": false,
+      "outcome": "NOT REVIEWED. The request to read it was declined by the permission system and was not retried or worked around. No claim is made about it. If you want it studied, allow that step explicitly."
+    },
+    "three-compute-rain": {
+      "name": "Three.js Compute Rain",
+      "url": "https://threejs.org/examples/webgpu_compute_particles_rain.html",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "Study only. Uses an overhead position texture and GPU particle collision. Kept the idea of an overhead query, using the shared CPU surface field and compact object proxies instead of a WebGPU migration."
+    },
+    "rain-puddles": {
+      "name": "Rain puddles, splashes, ripples and lightning",
+      "url": "https://discourse.threejs.org/t/puddles-with-rain-splashes-ripples-and-lightning/84260",
+      "license": "GPL-3.0 (linked project)",
+      "review": "read",
+      "installed": false,
+      "outcome": "Localized wet gloss and impact rings are useful visual cues. No GPL source was copied."
+    },
+    "penev-grass": {
+      "name": "Penev interactive grass",
+      "url": "https://penev.tech/labs/grass",
+      "license": "unknown",
+      "review": "read",
+      "installed": false,
+      "outcome": "Study only. Implemented recoverable contact pressure in the shared ground field; existing instanced grass samples it."
+    },
+    "abel-grass": {
+      "name": "AbelSanzDev/grass",
+      "url": "https://github.com/AbelSanzDev/grass",
+      "license": "unknown",
+      "review": "read",
+      "installed": false,
+      "outcome": "Read the project overview as study material. No implementation was adopted."
+    },
+    "cheapwater": {
+      "name": "mqnc/cheapwater",
+      "url": "https://github.com/mqnc/cheapwater",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "Height-derived surface normals are useful for continuous bodies of water. Existing pond waves and bounded ripple stamps avoid another simulation pass for miniature puddles."
+    },
+    "tsl-snow": {
+      "name": "Three.js Journey: Snow",
+      "url": "https://threejs-journey.com/lessons/webgpu-tsl/snow",
+      "license": "educational-only",
+      "review": "read",
+      "installed": false,
+      "outcome": "Public lesson preview only. Adopted no source. Coverage and compression come from the shared WebGL ground field, not a separate TSL pipeline."
+    },
+    "three-decals": {
+      "name": "Three.js DecalGeometry",
+      "url": "https://threejs.org/docs/pages/DecalGeometry.html",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "Projecting mesh triangles is useful for arbitrary static surfaces. Footprints in this ground plane use pooled instanced marks instead of allocating a mesh per step."
+    },
+    "three-quarks": {
+      "name": "three.quarks",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "The batched WebGL particle engine is suitable for authoring effects. Retained the existing fixed pools: the essential weather requirement is surface-hit routing, rather than a different emitter."
+    },
+    "three-quarks-editor": {
+      "name": "three.quarks editor",
+      "url": "https://github.com/Alchemist0823/three.quarks-editor",
+      "license": "MIT",
+      "review": "read",
+      "installed": false,
+      "outcome": "The linked repository is archived. Kept parameter editing in Studio against the shared runtime instead of importing an editor asset format."
+    },
+    "playwright": {
+      "name": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "review": "read",
+      "installed": false,
+      "outcome": "Browser automation is useful for visual and interaction checks; use the installed Chromium browser controller and the existing Electron self-test rather than adding another browser dependency."
+    }
+  }
+}

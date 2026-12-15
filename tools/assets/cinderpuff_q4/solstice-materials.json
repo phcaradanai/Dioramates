@@ -1,0 +1,14 @@
+{
+  "White Gold Pearl": {
+    "Roughness": 0.43, "IOR": 1.46, "Coat Weight": 0.35, "Coat Roughness": 0.23,
+    "Thin Film Thickness": 330, "Thin Film IOR": 1.42
+  },
+  "Crest Pearl": {
+    "Roughness": 0.245, "IOR": 1.48, "Coat Weight": 0.56, "Coat Roughness": 0.13,
+    "Transmission Weight": 0.16, "Thin Film Thickness": 405, "Thin Film IOR": 1.43
+  },
+  "Champagne Solar Crystal": {
+    "Roughness": 0.19, "IOR": 1.49, "Coat Weight": 0.66, "Coat Roughness": 0.105,
+    "Transmission Weight": 0.32, "Thin Film Thickness": 365, "Thin Film IOR": 1.43
+  }
+}

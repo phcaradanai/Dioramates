@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/economy.schema.json",
+  "title": "Pocket Biomes · economy",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "currency": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "plural": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "plural",
+        "icon"
+      ]
+    },
+    "rarities": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "pointsMultiplier": {
+            "type": "number"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "label",
+          "color",
+          "weight",
+          "pointsMultiplier",
+          "order"
+        ]
+      }
+    },
+    "passive": {
+      "type": "object",
+      "properties": {
+        "moodBonus": {
+          "type": "number",
+          "description": "Extra multiplier at full joy"
+        },
+        "sleepMultiplier": {
+          "type": "number"
+        },
+        "offlineEfficiency": {
+          "type": "number"
+        },
+        "offlineCapHours": {
+          "type": "number"
+        },
+        "popupEvery": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "moodBonus",
+        "sleepMultiplier",
+        "offlineEfficiency",
+        "offlineCapHours",
+        "popupEvery"
+      ]
+    },
+    "eggs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "hatchMinutes": {
+            "type": "number"
+          },
+          "pool": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "species": {
+                  "type": "string"
+                },
+                "weight": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "species",
+                "weight"
+              ]
+            }
+          },
+          "rarityWeights": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "cost",
+          "hatchMinutes",
+          "pool",
+          "rarityWeights",
+          "status"
+        ]
+      }
+    },
+    "colorGacha": {
+      "type": "object",
+      "properties": {
+        "cost": {
+          "type": "number"
+        },
+        "rerollCost": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cost",
+        "rerollCost",
+        "status",
+        "note"
+      ]
+    },
+    "objectVariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          }
+        },
+        "required": [
+          "object",
+          "variant",
+          "cost",
+          "status"
+        ]
+      }
+    },
+    "tileUnlocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "type",
+          "cost",
+          "status"
+        ]
+      }
+    },
+    "incubator": {
+      "type": "object",
+      "properties": {
+        "startSlots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maxSlots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "slotCost": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "startSlots",
+        "maxSlots",
+        "slotCost"
+      ],
+      "description": "Egg slots: startSlots at a fresh start, one more per slotCost purchase, up to maxSlots"
+    },
+    "onboarding": {
+      "type": "object",
+      "properties": {
+        "firstEgg": {
+          "type": "string",
+          "description": "Egg id granted free during onboarding"
+        },
+        "firstEggHatchMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "firstEgg",
+        "firstEggHatchMinutes"
+      ]
+    },
+    "hatchNames": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Name pool for hatched creatures, first unused name wins"
+    }
+  },
+  "required": [
+    "meta",
+    "currency",
+    "rarities",
+    "passive",
+    "eggs",
+    "colorGacha",
+    "objectVariants",
+    "tileUnlocks",
+    "incubator",
+    "onboarding",
+    "hatchNames"
+  ]
+}

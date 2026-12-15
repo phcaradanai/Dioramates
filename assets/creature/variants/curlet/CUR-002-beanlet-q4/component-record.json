@@ -1,0 +1,91 @@
+{
+  "id": "CUR-002",
+  "name": "Beanlet",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-002-beanlet-q4/CUR-002-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 18152,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 70.53,
+      "height_z": 70.46,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 10,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-002-beanlet-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur002": [
+    "T_Curlet_CUR-002-Q4_BaseColor.png: #C7DDA8 pistachio-green, #F6E7B0 warm chin glow, #AFC78F lower sage, #ECA29E airbrushed blush, aspect-corrected circular olive freckles (#7EA872)",
+    "T_Curlet_CUR-002-Q4_ORM.png: Non-Color matte-satin vinyl roughness (~0.58-0.61)",
+    "Mat_CUR-010-Q2_Feet recolored to #AFC78F with zero vertex edits",
+    "CUR-002-Q4_stem: flared sage-green stem (#74A06A -> #92BE84)",
+    "CUR-002-Q4_leaf_l & leaf_r: two thick, rounded, outward-curving 10x14 Catmull-Clark cotyledon bean leaves",
+    "CUR-002-Q4_mouth_outer & mouth_tongue: tiny dark-plum open 'o' mouth with warm coral inner tongue cushion",
+    "CUR-002-Q4_tail_puff: small plump sage-green rear tail puff"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Total source tris sit at 18,152 (above 14k runtime target due to subdivided cushion leaves); LOD/decimation deferred to OMP.",
+    "Subtle sheen & subsurface scattering require Three.js MeshPhysicalMaterial parity in runtime.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "c0d9c89",
+  "frozen_artifacts": {
+    "source_blend_sha256": "6ee847d5609c2d6466bffc699c84c590ca17e39058c78869a7b174b8244f540d",
+    "source_blend_bytes": 3202638,
+    "source_glb_sha256": "640389a4de40e7c2eda33345af22c307d746c6c1e5ef67f2b11371486e545bd4",
+    "source_glb_bytes": 4067524,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_BaseColor.png",
+        "sha256": "d1fa28b88e2c43e8df61877cabd146c80186abb61a103a169a8cb593e37504f6",
+        "bytes": 69829
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur002-q4/T_Curlet_CUR-002-Q4_ORM.png",
+        "sha256": "52f4f0c2c9a9006523ee8173b1915e42b8c9431950cd29c37ea381a17ab7a496",
+        "bytes": 2658111
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur002-q4/raw/cur002_q4_34.png"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-004",
+  "slug": "fossilump",
+  "name": "Fossilump",
+  "family": "grubbin",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#E6C7A4",
+    "#BF9278",
+    "#F3E5CF",
+    "#D7A8A0"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-004_BaseColor.png",
+  "parts": {
+    "nose": "spiral",
+    "top": "stone_ridge",
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-004-fossilump/GRU-004-source.glb"
+}

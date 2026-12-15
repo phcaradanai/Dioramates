@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "publisher": "tools/repo/publish.ts",
+  "policy": "dioramates-lightweight-v1",
+  "sourceRepository": "Dioramates",
+  "sourceRepositoryUrl": "https://github.com/phcaradanai/Dioramates.git",
+  "sourceBranch": "main",
+  "sourceCommit": "262fcc83ce91584d31fd65a4eae56cc7ded2a3c9",
+  "sourceTree": "fb3a68f44c3c2a9086e376c4ee4c7f826e4da027",
+  "publishedAt": "2026-12-15T07:20:26.270Z",
+  "previousPublicationCommit": null,
+  "remote": "https://github.com/phcaradanai/Dioramates.git",
+  "remoteBranch": "main",
+  "includedFiles": 1638,
+  "includedBytes": 173361667,
+  "excludedFiles": 6137,
+  "excludedBytes": 3594370394,
+  "assetManifest": "publishing/asset-manifest.json",
+  "assetManifestSha256": "a7c601c5254c3626dd8849a39aa4f7aa5920f3ba1b5afd56d499ff4e58c5cf40",
+  "snapshotDigest": "0ca530e53a577d5c96c5ea8ce4d404407e887697dd7caef4434646c4370f500a",
+  "history": "Lightweight filtered snapshot. The complete production Git history is local-only and not included in this remote. Large production assets, generated evidence, recovery archives and unapproved candidates are excluded and recorded in publishing/asset-manifest.json; restore them from the owner asset directory/recovery backup."
+}

@@ -1,0 +1,49 @@
+{
+  "locked_meshes_identical": {
+    "CUR-010-Q2_eye_l": true,
+    "CUR-010-Q2_eye_r": true,
+    "PIP-009_mouth": true,
+    "PIP-009-Q4_bud_l": true,
+    "PIP-009-Q4_bud_r": true,
+    "PIP-009-Q4_tail_main": true,
+    "PIP-009-Q4_tail_top": true,
+    "PIP-009-Q4_tail_side": true
+  },
+  "locked_textures_identical": {
+    "T_Pipkin_PIP-009-Q4_BaseColor.png": true,
+    "T_Pipkin_PIP-009-Q4_ORM.png": true,
+    "T_Pipkin_PIP-009-Q4_Eye.png": true
+  },
+  "polished_dims_world": {
+    "PIP-009_body": {
+      "w": 0.6527,
+      "d": 0.5981,
+      "h": 0.492,
+      "min_z": 0.022
+    },
+    "PIP-009-Q4_ear_l": {
+      "w": 0.3084,
+      "d": 0.1576,
+      "h": 0.3232,
+      "min_z": 0.3787
+    },
+    "PIP-009-Q4_ear_r": {
+      "w": 0.3084,
+      "d": 0.1576,
+      "h": 0.3232,
+      "min_z": 0.3787
+    },
+    "PIP-009_foot_l": {
+      "w": 0.1344,
+      "d": 0.1368,
+      "h": 0.0966,
+      "min_z": 0.0
+    },
+    "PIP-009_foot_r": {
+      "w": 0.1344,
+      "d": 0.1368,
+      "h": 0.0966,
+      "min_z": 0.0
+    }
+  }
+}

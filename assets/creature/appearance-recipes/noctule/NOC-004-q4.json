@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-004",
+  "slug": "mothkin",
+  "name": "Mothkin",
+  "family": "noctule",
+  "rarity": "uncommon",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-004-mothkin-q4-r01/NOC-004-q4-r01.runtime.glb",
+  "palette": [
+    "#C5D4B6",
+    "#F0E5CB",
+    "#C8A47C",
+    "#E8A8AB"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "knobbed moth antennae, broad rounded butterfly/moth wings with eye-spots",
+    "markings": "scalloped pale belly fur border",
+    "expression": "sleepy closed U-eyes, gentle smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-004-mothkin-q4-r01/NOC-004-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-004-mothkin-q4-r01/NOC-004-q4-r01.runtime.glb",
+  "recipeId": "NOC-004-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

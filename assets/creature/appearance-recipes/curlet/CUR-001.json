@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-001",
+  "slug": "original-curlet",
+  "name": "Original Curlet",
+  "family": "curlet",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#F3C5A5",
+    "#91B98A",
+    "#FFF0D5",
+    "#ECA4A0"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "crown": "fiddlehead",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.glb"
+}

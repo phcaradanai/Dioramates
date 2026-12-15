@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-006",
+  "slug": "echowing",
+  "name": "Echowing",
+  "family": "noctule",
+  "rarity": "rare",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#AFC3E8",
+    "#8FCBCB",
+    "#789BBF",
+    "#DAD5F1"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-006_BaseColor.png",
+  "parts": {
+    "ears": "sonar",
+    "wings": "wave",
+    "tail": "swirl_tail",
+    "expression": "open_o"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.glb"
+}

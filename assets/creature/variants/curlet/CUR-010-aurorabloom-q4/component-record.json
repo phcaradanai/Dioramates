@@ -1,0 +1,100 @@
+{
+  "id": "CUR-010",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "base_revision": "451acdd (CUR-010-q3-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 9080,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 82.39,
+      "height_z": 75.0,
+      "min_z_m": 0.0
+    },
+    "qa_check": {
+      "pass": true,
+      "objects_checked": 13,
+      "errors": 0,
+      "zfighting": 0,
+      "back_to_back": 0,
+      "floating": 0,
+      "ground_z": 0.0
+    },
+    "khronos_gltf_validator": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 15
+    },
+    "threejs_webgl2_verified": true
+  },
+  "locked_components": {
+    "count": 16,
+    "all_identical_sha256": true,
+    "hashes_file": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/locked-component-hashes.json"
+  },
+  "targeted_refinements": [
+    "Candidate C Aurora Opal Gem crystal material selected & SHA-256 locked (Transmission 0.90, Roughness 0.055, IOR 1.49, Thin Film 500nm@1.48, Dispersion 0.20, HSV+Mix pastel clarity, VolAbs (0.88,0.91,1)@0.65)",
+    "Restored exact Candidate C crown geometry/topology/facets (92/92/92 verts, 96/98/98 polys) with minimal adjustments only: CUR-010-Q4_lotus_c X widened 1.12x and lotus_l/lotus_r tilted outward +/-6.5 deg around Y at calyx root (+0.008 m Z lift)",
+    "Large, clearly readable flat-shaded gemstone planes with soft 1-segment micro-bevel",
+    "Plump rounded volumetric curved gemstone tail",
+    "High-arch flowing double-layered lavender/pearl aurora markings + crisp flank diamond",
+    "Richer creamy pastel body coloration (mint #BDE3DB -> pale sky-blue #C3DDF0 -> lavender #D1BFE8)"
+  ],
+  "signature_eye_standard": {
+    "compliant": true,
+    "eye_meshes": [
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r"
+    ],
+    "eye_texture": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_Eye.png (exact copy of Q2 Signature Eye)"
+  },
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-hardsurface-modeling",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials",
+    "threejs-visual-validation"
+  ],
+  "remaining_discrepancies": [
+    "Three.js WebGL2 parity verified with Candidate C MeshPhysicalMaterial (transmission 0.88, roughness 0.055, ior 1.49, attenuation #b8c4ff@0.22, iridescence 1.0@1.48, dispersion 0.28).",
+    "Painted 2D catalog sparkle highlights are approximated via real geometry & specular response.",
+    "Awaiting human visual review; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "ce2d01e",
+  "crystal_material_standard": "aurora_opal_gem",
+  "frozen_artifacts": {
+    "source_blend_sha256": "689a61f19311328ea245ac3a7f34b0f72b0653a04da1438900204d71b71cda5e",
+    "source_blend_bytes": 740014,
+    "source_glb_sha256": "9b09eeab395c51271bc8c0d99ef0556c4b00314210c71230a0ec6fe389b65909",
+    "source_glb_bytes": 871088,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_BaseColor.png",
+        "sha256": "a1d1856f781c0992e83570172fc85e9ff8228b4adf28d22031a27b89b6bf5399",
+        "bytes": 317962
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/q4/T_Curlet_CUR-010-Q4_ORM.png",
+        "sha256": "f4bc31091947db2867f171247888a41fe3af9ed3fa3caf1a1350ee70a9cc2f5c",
+        "bytes": 116747
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur010-q4/raw/cur010_q4_crown_after_34.png"
+  }
+}

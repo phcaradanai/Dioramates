@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-008",
+  "slug": "tidehorn",
+  "name": "Tidehorn",
+  "family": "puddlim",
+  "rarity": "epic",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#A4D3CB",
+    "#6CA9AB",
+    "#F2E8D2",
+    "#BDC9E5"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-008_BaseColor.png",
+  "parts": {
+    "tail": "wave_curl",
+    "head": "nautilus_horns",
+    "sides": "dorsal_ridge",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.glb"
+}

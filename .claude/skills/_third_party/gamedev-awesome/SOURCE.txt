@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/gamedev-skills/awesome-gamedev-agent-skills at commit 38c4a0267b7fc7e454a53186992ba30d209f04ac (Apache-2.0).
+See content/skills.json (sources.gamedev-awesome) for what was inspected, copied and left out.

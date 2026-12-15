@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-009",
+  "slug": "pearlescent",
+  "name": "Pearlescent",
+  "family": "puddlim",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#E7EEF2",
+    "#B6DED8",
+    "#D7C8EB",
+    "#F5E7CD"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-009_BaseColor.png",
+  "parts": {
+    "tail": "shell_tail",
+    "head": "pearl_buds",
+    "sides": "pearl_fins",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.glb"
+}

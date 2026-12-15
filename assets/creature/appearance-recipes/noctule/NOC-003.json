@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-003",
+  "slug": "mochibat",
+  "name": "Mochibat",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#F0DDC6",
+    "#BFA18D",
+    "#D8B8A4",
+    "#E9B5AC"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-003_BaseColor.png",
+  "parts": {
+    "ears": "cat",
+    "wings": "scallop",
+    "tail": "bob",
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.glb"
+}

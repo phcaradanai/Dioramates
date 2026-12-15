@@ -1,0 +1,81 @@
+{
+  "boardId": "CUR-003",
+  "recipeId": "CUR-003-q4",
+  "slug": "berrybud",
+  "name": "Berrybud",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "3b4a2f7",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-003-berrybud-q4/CUR-003-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E9AFC0",
+    "#BD7898",
+    "#86B69A",
+    "#F9DDD8"
+  ],
+  "materialPreset": "satin_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_BaseColor.png",
+      "sha256": "49cb77d32c7c15985bef4cce1c981e67a188fd21f867f88bbc199ee4ff579123",
+      "bytes": 95508
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur003-q4/T_Curlet_CUR-003-Q4_ORM.png",
+      "sha256": "096b0c78a4b526465a9149761d03e12f7f7b5c5500f996a3d9791af8d7cb439e",
+      "bytes": 2658701
+    }
+  ],
+  "parts": {
+    "crown": "berry_cluster",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-003-Q4_stem_base",
+    "CUR-003-Q4_berry_top",
+    "CUR-003-Q4_berry_l",
+    "CUR-003-Q4_berry_r",
+    "CUR-003-Q4_leaf_l",
+    "CUR-003-Q4_leaf_r",
+    "CUR-003-Q4_tail_puff"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-003-berrybud-q4/CUR-003-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-003-berrybud-q4/CUR-003-q4-source.glb",
+  "sourceBlendSha256": "7152544d032a7ae251c40ce743a6ecb11e078bd381ce4e493751bce95427804e",
+  "sourceGlbSha256": "0a7658ee19fb6a1715271f6f060301728bcfa5f906b73781079df86a04572658",
+  "metrics": {
+    "totalTris": 12140,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 73.26,
+      "height_z": 71.78,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

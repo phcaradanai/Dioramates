@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-006",
+  "slug": "snowdrop",
+  "name": "Snowdrop",
+  "family": "pipkin",
+  "rarity": "rare",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#E8F1F5",
+    "#B6D7E6",
+    "#C5C5E5",
+    "#FFFFFF"
+  ],
+  "materialPreset": "pearl_satin",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-006_BaseColor.png",
+  "parts": {
+    "ears": "crystal",
+    "tail": "bob",
+    "crown": null,
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.glb"
+}

@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/MengTo/Skills at commit ba28b61832ce9e857492439144b7807f6be81060 (MIT).
+See content/skills.json (sources.mengto-skills) for what was inspected, copied and left out.

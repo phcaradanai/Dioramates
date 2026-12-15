@@ -1,0 +1,33 @@
+{
+  "family": "curlet",
+  "count": 10,
+  "recipes": [
+    "CUR-001",
+    "CUR-002",
+    "CUR-003",
+    "CUR-004",
+    "CUR-005",
+    "CUR-006",
+    "CUR-007",
+    "CUR-008",
+    "CUR-009",
+    "CUR-010"
+  ],
+  "revision": "q4",
+  "approvalState": "all_10_curlet_q4_human_visually_approved",
+  "foundationRecipe": "CUR-001-q4",
+  "foundationCommit": "e5fa897",
+  "crystalMaterialStandard": "aurora_opal_gem",
+  "q4Recipes": [
+    "CUR-001-q4",
+    "CUR-002-q4",
+    "CUR-003-q4",
+    "CUR-004-q4",
+    "CUR-005-q4",
+    "CUR-006-q4",
+    "CUR-007-q4",
+    "CUR-008-q4",
+    "CUR-009-q4",
+    "CUR-010-q4"
+  ]
+}

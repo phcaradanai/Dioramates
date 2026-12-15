@@ -1,0 +1,90 @@
+{
+  "$schema": "../schemas/desktop.schema.json",
+  "meta": {
+    "id": "desktop",
+    "title": "Desktop Living-World Preview",
+    "version": 1,
+    "status": "provisional",
+    "bible": "09-ux-ui-desktop.md",
+    "notes": "Defaults for the corner window. Per-user overrides are stored in Electron userData/settings.json, never here."
+  },
+  "window": {
+    "width": 460,
+    "height": 430,
+    "minSize": [260, 240],
+    "maxSize": [1400, 1200],
+    "corner": "bottom-right",
+    "margin": 18,
+    "alwaysOnTop": true,
+    "clickThrough": "smart",
+    "showInTaskbar": false
+  },
+  "camera": { "framing": "diorama", "zoom": 1, "zoomRange": [0.6, 6], "revision": 3 },
+  "quality": {
+    "default": "auto",
+    "tiers": {
+      "eco": {
+        "label": "Eco",
+        "pixelRatio": 1,
+        "shadows": false,
+        "shadowMapSize": 512,
+        "ao": false,
+        "antialias": true,
+        "fpsActive": 30,
+        "fpsIdle": 15,
+        "fpsBackground": 8,
+        "particleScale": 0.5,
+        "grassScale": 0.6
+      },
+      "low": {
+        "label": "Low",
+        "pixelRatio": 1,
+        "shadows": true,
+        "shadowMapSize": 1024,
+        "ao": false,
+        "antialias": true,
+        "fpsActive": 30,
+        "fpsIdle": 20,
+        "fpsBackground": 10,
+        "particleScale": 0.75,
+        "grassScale": 0.8
+      },
+      "medium": {
+        "label": "Medium",
+        "pixelRatio": 1.5,
+        "shadows": true,
+        "shadowMapSize": 2048,
+        "ao": false,
+        "antialias": true,
+        "fpsActive": 60,
+        "fpsIdle": 30,
+        "fpsBackground": 15,
+        "particleScale": 1,
+        "grassScale": 1
+      },
+      "high": {
+        "label": "High",
+        "pixelRatio": 2,
+        "shadows": true,
+        "shadowMapSize": 2048,
+        "ao": true,
+        "antialias": true,
+        "fpsActive": 60,
+        "fpsIdle": 40,
+        "fpsBackground": 20,
+        "particleScale": 1,
+        "grassScale": 1.15
+      }
+    }
+  },
+  "adaptive": {
+    "enabled": true,
+    "sampleSeconds": 4,
+    "downshiftFrameMs": 14,
+    "upshiftFrameMs": 5,
+    "hiddenSimHz": 2,
+    "idleAfterSeconds": 20
+  },
+  "hud": { "showPoints": true, "fadeAfterSeconds": 6 },
+  "channel": "working"
+}

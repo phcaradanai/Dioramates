@@ -1,0 +1,121 @@
+{
+  "id": "CUR-010-Q2",
+  "status": "provisional",
+  "bounds": {
+    "min": [
+      -0.3293,
+      -0.2988,
+      0.0
+    ],
+    "max": [
+      0.3294,
+      0.5049,
+      0.7801
+    ],
+    "size_m": [
+      0.6586,
+      0.8036,
+      0.7801
+    ],
+    "width_cm": 65.9,
+    "depth_cm": 80.4,
+    "height_cm": 78.0
+  },
+  "total_tris": 15984,
+  "mesh_count": 13,
+  "socket_count": 5,
+  "glb_bytes": 886996,
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_warnings": [
+    "CUR-010-Q2_body: duplicate verts=134 loose verts=0",
+    "CUR-010-Q2_brow_l: duplicate verts=110 loose verts=0",
+    "CUR-010-Q2_brow_r: duplicate verts=110 loose verts=0",
+    "CUR-010-Q2_calyx: duplicate verts=50 loose verts=0",
+    "CUR-010-Q2_eye_l: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "CUR-010-Q2_eye_r: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "CUR-010-Q2_foot_l: duplicate verts=59 loose verts=0",
+    "CUR-010-Q2_foot_r: duplicate verts=59 loose verts=0",
+    "CUR-010-Q2_lotus_c: duplicate verts=128 loose verts=0",
+    "CUR-010-Q2_lotus_l: duplicate verts=128 loose verts=0",
+    "CUR-010-Q2_lotus_r: duplicate verts=128 loose verts=0",
+    "CUR-010-Q2_mouth: duplicate verts=84 loose verts=0",
+    "CUR-010-Q2_tail_crystal: duplicate verts=130 loose verts=0"
+  ],
+  "ground_z": 0.0,
+  "parts": [
+    {
+      "name": "crown_aurora_crystal_lotus_q2",
+      "blend": "assets/creature/parts/curlet/q2/crown_aurora_crystal_lotus_q2.blend",
+      "glb": "assets/creature/parts/curlet/q2/crown_aurora_crystal_lotus_q2.glb",
+      "tris": 4476,
+      "bytes": 148780
+    },
+    {
+      "name": "tail_aurora_crystal_q2",
+      "blend": "assets/creature/parts/curlet/q2/tail_aurora_crystal_q2.blend",
+      "glb": "assets/creature/parts/curlet/q2/tail_aurora_crystal_q2.glb",
+      "tris": 1408,
+      "bytes": 47300
+    },
+    {
+      "name": "brow_crystal_buds_q2",
+      "blend": "assets/creature/parts/curlet/q2/brow_crystal_buds_q2.blend",
+      "glb": "assets/creature/parts/curlet/q2/brow_crystal_buds_q2.glb",
+      "tris": 2304,
+      "bytes": 76612
+    }
+  ],
+  "renders": {
+    "ref_matched": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-ref-matched.png",
+    "front": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-render-front.png",
+    "side": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-render-side.png",
+    "rear": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-render-rear.png",
+    "detail_crown": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-detail-crown.png",
+    "detail_tail": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-detail-tail.png",
+    "detail_brows": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-detail-brows.png",
+    "detail_flank": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-detail-flank.png",
+    "turntable": [
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-000.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-045.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-090.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-135.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-180.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-225.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-270.png",
+      "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-turntable-315.png"
+    ],
+    "habitat_tq": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/previews/CUR-010-q2-habitat-three-quarter.png"
+  },
+  "rarity_renders": {
+    "CUR-001": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/rarity-test/CUR-001-parity-tq.png",
+    "CUR-006": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/rarity-test/CUR-006-parity-tq.png",
+    "CUR-009": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/rarity-test/CUR-009-parity-tq.png",
+    "CUR-010-Q2": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/rarity-test/CUR-010-Q2-parity-tq.png"
+  },
+  "recipe": {
+    "boardId": "CUR-010",
+    "revision": "Q2",
+    "slug": "aurorabloom-q2",
+    "name": "Aurorabloom",
+    "family": "curlet",
+    "rarity": "legendary",
+    "status": "provisional",
+    "productionMethod": "curved-spine subdivision crystal modeling + crease weights (0.68) + organic mochi-orb body sculpt + UV-painted eyes + 4K->2K grayscale-mask aurora/blush + Non-Color ORM",
+    "baseModel": "assets/creature/curlet-hero.glb",
+    "baseScale": 0.72,
+    "palette": [
+      "#E0E9F3",
+      "#A8DCCB",
+      "#DDBCEB",
+      "#F7E5B6"
+    ],
+    "textures": {
+      "baseColor": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_BaseColor.png",
+      "orm": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_ORM.png",
+      "eye": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_Eye.png"
+    },
+    "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/CUR-010-q2-source.blend",
+    "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/CUR-010-q2-source.glb"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "cinderpuff",
+  "sourceFile": "assets/creature/cinderpuff/cinderpuff-source.glb",
+  "sourceSha256": "18171d1c962a7ff0a72b4904f14cf55401e51e0e777075f4cdd1af080af14b62",
+  "tris": 9840,
+  "bboxMetres": {
+    "min": [
+      -0.331634,
+      0.0,
+      -0.283271
+    ],
+    "max": [
+      0.331635,
+      0.561171,
+      0.283271
+    ]
+  },
+  "height": 0.561171,
+  "footContacts": [
+    {
+      "name": "cinderpuff_foot_bl",
+      "pos": [
+        -0.165,
+        0.0,
+        -0.115
+      ]
+    },
+    {
+      "name": "cinderpuff_foot_br",
+      "pos": [
+        0.165,
+        0.0,
+        -0.115
+      ]
+    },
+    {
+      "name": "cinderpuff_foot_fl",
+      "pos": [
+        -0.165,
+        0.0,
+        0.115
+      ]
+    },
+    {
+      "name": "cinderpuff_foot_fr",
+      "pos": [
+        0.165,
+        0.0,
+        0.115
+      ]
+    }
+  ],
+  "sockets": {
+    "head_top": [
+      0.0,
+      0.531,
+      -0.0
+    ],
+    "horn_l": [
+      -0.145,
+      0.455,
+      -0.0
+    ],
+    "horn_r": [
+      0.145,
+      0.455,
+      -0.0
+    ],
+    "face_center": [
+      0.0,
+      0.33,
+      0.23
+    ],
+    "tail_root": [
+      0.0,
+      0.18,
+      -0.24
+    ]
+  },
+  "colliderRadius": 0.254944,
+  "colliderHeight": 0.561171,
+  "meshes": [
+    "cinderpuff_body",
+    "cinderpuff_cheek_l",
+    "cinderpuff_cheek_r",
+    "cinderpuff_eye_l",
+    "cinderpuff_eye_r",
+    "cinderpuff_foot_bl",
+    "cinderpuff_foot_br",
+    "cinderpuff_foot_fl",
+    "cinderpuff_foot_fr",
+    "cinderpuff_horn_l",
+    "cinderpuff_horn_r",
+    "cinderpuff_mouth"
+  ],
+  "materialSlots": [
+    "Mat_Cinderpuff_Body",
+    "Mat_Cinderpuff_Cheek",
+    "Mat_Cinderpuff_Horn",
+    "Mat_Cinderpuff_Ink"
+  ]
+}

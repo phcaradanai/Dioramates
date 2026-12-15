@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-005",
+  "slug": "vampuff",
+  "name": "Vampuff",
+  "family": "noctule",
+  "rarity": "uncommon",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-005-vampuff-q4-r01/NOC-005-q4-r01.runtime.glb",
+  "palette": [
+    "#947EAD",
+    "#B9829C",
+    "#694F82",
+    "#E4B1BA"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "pointed bat ears, webbed bat-membrane wings, curled devil-ish cute tail",
+    "markings": "pink heart chest emblem",
+    "expression": "open glossy eyes, smiling mouth with 2 tiny fangs"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-005-vampuff-q4-r01/NOC-005-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-005-vampuff-q4-r01/NOC-005-q4-r01.runtime.glb",
+  "recipeId": "NOC-005-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

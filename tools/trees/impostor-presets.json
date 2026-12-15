@@ -1,0 +1,6 @@
+{
+  "tree":       { "frames": 16, "frameSize": 512, "elevationDeg": 33, "supersample": 2, "samples": 8, "filter": 1.0, "paddingFraction": 0.03125, "quality": "lossless" },
+  "vegetation": { "frames": 8,  "frameSize": 256, "elevationDeg": 33, "supersample": 2, "samples": 8, "filter": 1.0, "paddingFraction": 0.03125, "quality": "lossless" },
+  "prop":       { "frames": 8,  "frameSize": 256, "elevationDeg": 33, "supersample": 2, "samples": 8, "filter": 1.0, "paddingFraction": 0.03125, "quality": "lossless" },
+  "creature":   { "frames": 8,  "frameSize": 384, "elevationDeg": 33, "supersample": 2, "samples": 8, "filter": 1.0, "paddingFraction": 0.03125, "quality": "lossless" }
+}

@@ -1,0 +1,20 @@
+{
+  "family": "pipkin",
+  "count": 9,
+  "approvedFoundation": "PIP-009-q4",
+  "crystalMaterialStandard": "aurora_opal_gem",
+  "q4Recipes": [
+    "PIP-009-q4"
+  ],
+  "recipes": [
+    "PIP-001",
+    "PIP-002",
+    "PIP-003",
+    "PIP-004",
+    "PIP-005",
+    "PIP-006",
+    "PIP-007",
+    "PIP-008",
+    "PIP-009"
+  ]
+}

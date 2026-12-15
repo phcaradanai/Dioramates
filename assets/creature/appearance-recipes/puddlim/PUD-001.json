@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-001",
+  "slug": "original-puddlim",
+  "name": "Original Puddlim",
+  "family": "puddlim",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#B5DFE6",
+    "#E1F3F1",
+    "#83BBCB",
+    "#ECA9B4"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "tail": "paddle",
+    "head": null,
+    "sides": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.glb"
+}

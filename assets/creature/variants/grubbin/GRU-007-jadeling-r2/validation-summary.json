@@ -1,0 +1,18 @@
+{
+  "id": "GRU-007",
+  "dir": "assets/creature/variants/grubbin/GRU-007-jadeling-r2",
+  "family": "grubbin",
+  "status": "provisional",
+  "approval_state": "awaiting_human_visual_review",
+  "locked_count": 9,
+  "all_locked_identical": true,
+  "qa_pass": true,
+  "qa_errors": [],
+  "qa_ground_z": 0.0,
+  "qa_zfight": 0,
+  "qa_b2b": 0,
+  "qa_floating": 0,
+  "khronos_err": 0,
+  "khronos_warn": 0,
+  "khronos_info": 15
+}

@@ -1,0 +1,3 @@
+Model: opencode-go/glm-5.3 (environment-artist, effort level not disclosed/verified).
+This is a smoke test (TASK-ID: omp-smoke-quality); no production content was touched.
+Head commit 2488863; evidence path .omp/quality/smoke/.

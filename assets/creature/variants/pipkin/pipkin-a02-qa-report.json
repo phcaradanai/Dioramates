@@ -1,0 +1,772 @@
+{
+  "family": "pipkin",
+  "batch": "A02-Batch-02",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/pipkin/pipkin-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "ears_upright",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_upright.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_upright.blend",
+      "tris": 1040,
+      "bytes": 33888
+    },
+    {
+      "name": "ears_asym_fold",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_asym_fold.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_asym_fold.blend",
+      "tris": 772,
+      "bytes": 25944
+    },
+    {
+      "name": "ears_lop",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_lop.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_lop.blend",
+      "tris": 504,
+      "bytes": 16400
+    },
+    {
+      "name": "ears_leaf",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_leaf.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_leaf.blend",
+      "tris": 576,
+      "bytes": 18312
+    },
+    {
+      "name": "ears_petal",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_petal.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_petal.blend",
+      "tris": 840,
+      "bytes": 26980
+    },
+    {
+      "name": "ears_crystal",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_crystal.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_crystal.blend",
+      "tris": 264,
+      "bytes": 27300
+    },
+    {
+      "name": "ears_honey",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_honey.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_honey.blend",
+      "tris": 1768,
+      "bytes": 57588
+    },
+    {
+      "name": "ears_swirl",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_swirl.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_swirl.blend",
+      "tris": 1152,
+      "bytes": 36428
+    },
+    {
+      "name": "ears_aurora_crystal",
+      "category": "ears",
+      "glb": "assets/creature/parts/pipkin/ears/ears_aurora_crystal.glb",
+      "blend": "assets/creature/parts/pipkin/ears/ears_aurora_crystal.blend",
+      "tris": 264,
+      "bytes": 27316
+    },
+    {
+      "name": "tail_clover",
+      "category": "tails",
+      "glb": "assets/creature/parts/pipkin/tails/tail_clover.glb",
+      "blend": "assets/creature/parts/pipkin/tails/tail_clover.blend",
+      "tris": 864,
+      "bytes": 27020
+    },
+    {
+      "name": "tail_flower_puff",
+      "category": "tails",
+      "glb": "assets/creature/parts/pipkin/tails/tail_flower_puff.glb",
+      "blend": "assets/creature/parts/pipkin/tails/tail_flower_puff.blend",
+      "tris": 868,
+      "bytes": 30772
+    },
+    {
+      "name": "tail_honey_drop",
+      "category": "tails",
+      "glb": "assets/creature/parts/pipkin/tails/tail_honey_drop.glb",
+      "blend": "assets/creature/parts/pipkin/tails/tail_honey_drop.blend",
+      "tris": 352,
+      "bytes": 11844
+    },
+    {
+      "name": "tail_swirl",
+      "category": "tails",
+      "glb": "assets/creature/parts/pipkin/tails/tail_swirl.glb",
+      "blend": "assets/creature/parts/pipkin/tails/tail_swirl.blend",
+      "tris": 528,
+      "bytes": 17872
+    },
+    {
+      "name": "tail_crystal",
+      "category": "tails",
+      "glb": "assets/creature/parts/pipkin/tails/tail_crystal.glb",
+      "blend": "assets/creature/parts/pipkin/tails/tail_crystal.blend",
+      "tris": 396,
+      "bytes": 40064
+    }
+  ],
+  "variants": [
+    {
+      "id": "PIP-001",
+      "slug": "pipkin",
+      "name": "Pipkin",
+      "rarity": "common",
+      "palette": [
+        "#EEDAC5",
+        "#FFF5EA",
+        "#F2B5B0",
+        "#C9A68E",
+        "#86D29A"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.glb",
+      "glb_bytes": 271560,
+      "bounds": {
+        "min": [
+          -0.28,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.28,
+          0.35,
+          0.7412
+        ],
+        "size_m": [
+          0.56,
+          0.6286,
+          0.7412
+        ],
+        "width_cm": 56.0,
+        "depth_cm": 62.9,
+        "height_cm": 74.1
+      },
+      "total_tris": 8372,
+      "mesh_count": 23,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-001-pipkin/previews/PIP-001-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-001-pipkin/previews/PIP-001-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-001-pipkin/previews/PIP-001-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-001-pipkin/previews/PIP-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-001",
+        "slug": "pipkin",
+        "name": "Pipkin",
+        "family": "pipkin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#EEDAC5",
+          "#FFF5EA",
+          "#F2B5B0",
+          "#C9A68E",
+          "#86D29A"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-001_BaseColor.png",
+        "parts": {
+          "ears": "upright",
+          "tail": "bob",
+          "crown": "sprout",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-001-pipkin/PIP-001-source.glb"
+      }
+    },
+    {
+      "id": "PIP-002",
+      "slug": "coco",
+      "name": "Coco",
+      "rarity": "common",
+      "palette": [
+        "#BC947C",
+        "#F1DCC6",
+        "#926C5D",
+        "#E9B7B2"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.glb",
+      "glb_bytes": 250964,
+      "bounds": {
+        "min": [
+          -0.28,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.28,
+          0.35,
+          0.7412
+        ],
+        "size_m": [
+          0.56,
+          0.6286,
+          0.7412
+        ],
+        "width_cm": 56.0,
+        "depth_cm": 62.9,
+        "height_cm": 74.1
+      },
+      "total_tris": 7336,
+      "mesh_count": 16,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-002-coco/previews/PIP-002-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-002-coco/previews/PIP-002-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-002-coco/previews/PIP-002-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-002-coco/previews/PIP-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-002",
+        "slug": "coco",
+        "name": "Coco",
+        "family": "pipkin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#BC947C",
+          "#F1DCC6",
+          "#926C5D",
+          "#E9B7B2"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-002_BaseColor.png",
+        "parts": {
+          "ears": "asym_fold",
+          "tail": "bob",
+          "crown": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.glb"
+      }
+    },
+    {
+      "id": "PIP-003",
+      "slug": "peachlop",
+      "name": "Peachlop",
+      "rarity": "common",
+      "palette": [
+        "#F4C5B5",
+        "#FFF0DE",
+        "#DA94A0",
+        "#E8AD91"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.glb",
+      "glb_bytes": 172120,
+      "bounds": {
+        "min": [
+          -0.3392,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.3392,
+          0.35,
+          0.568
+        ],
+        "size_m": [
+          0.6785,
+          0.6286,
+          0.568
+        ],
+        "width_cm": 67.8,
+        "depth_cm": 62.9,
+        "height_cm": 56.8
+      },
+      "total_tris": 5908,
+      "mesh_count": 11,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-003-peachlop/previews/PIP-003-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-003-peachlop/previews/PIP-003-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-003-peachlop/previews/PIP-003-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-003-peachlop/previews/PIP-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-003",
+        "slug": "peachlop",
+        "name": "Peachlop",
+        "family": "pipkin",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#F4C5B5",
+          "#FFF0DE",
+          "#DA94A0",
+          "#E8AD91"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "ears": "lop",
+          "tail": "bob",
+          "crown": null,
+          "expression": "happy_arc_heart_cheeks"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-003-peachlop/PIP-003-source.glb"
+      }
+    },
+    {
+      "id": "PIP-004",
+      "slug": "mossbun",
+      "name": "Mossbun",
+      "rarity": "uncommon",
+      "palette": [
+        "#C5D6AD",
+        "#8EA77A",
+        "#F0E7CE",
+        "#B6C68E"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.glb",
+      "glb_bytes": 253960,
+      "bounds": {
+        "min": [
+          -0.2823,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.2823,
+          0.28,
+          0.7513
+        ],
+        "size_m": [
+          0.5646,
+          0.5586,
+          0.7513
+        ],
+        "width_cm": 56.5,
+        "depth_cm": 55.9,
+        "height_cm": 75.1
+      },
+      "total_tris": 7652,
+      "mesh_count": 17,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-004-mossbun/previews/PIP-004-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-004-mossbun/previews/PIP-004-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-004-mossbun/previews/PIP-004-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-004-mossbun/previews/PIP-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-004",
+        "slug": "mossbun",
+        "name": "Mossbun",
+        "family": "pipkin",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#C5D6AD",
+          "#8EA77A",
+          "#F0E7CE",
+          "#B6C68E"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-004_BaseColor.png",
+        "parts": {
+          "ears": "leaf",
+          "tail": "clover_tail",
+          "crown": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.glb"
+      }
+    },
+    {
+      "id": "PIP-005",
+      "slug": "petalop",
+      "name": "Petalop",
+      "rarity": "uncommon",
+      "palette": [
+        "#E8C5D9",
+        "#CB96B7",
+        "#FFF0E0",
+        "#A4C6A2"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.glb",
+      "glb_bytes": 269020,
+      "bounds": {
+        "min": [
+          -0.2903,
+          -0.2784,
+          0.0
+        ],
+        "max": [
+          0.2903,
+          0.358,
+          0.7621
+        ],
+        "size_m": [
+          0.5805,
+          0.6364,
+          0.7621
+        ],
+        "width_cm": 58.1,
+        "depth_cm": 63.6,
+        "height_cm": 76.2
+      },
+      "total_tris": 8484,
+      "mesh_count": 24,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-005-petalop/previews/PIP-005-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-005-petalop/previews/PIP-005-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-005-petalop/previews/PIP-005-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-005-petalop/previews/PIP-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-005",
+        "slug": "petalop",
+        "name": "Petalop",
+        "family": "pipkin",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#E8C5D9",
+          "#CB96B7",
+          "#FFF0E0",
+          "#A4C6A2"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-005_BaseColor.png",
+        "parts": {
+          "ears": "petal",
+          "tail": "flower_puff",
+          "crown": "collar_leaves",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-005-petalop/PIP-005-source.glb"
+      }
+    },
+    {
+      "id": "PIP-006",
+      "slug": "snowdrop",
+      "name": "Snowdrop",
+      "rarity": "rare",
+      "palette": [
+        "#E8F1F5",
+        "#B6D7E6",
+        "#C5C5E5",
+        "#FFFFFF"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.glb",
+      "glb_bytes": 206300,
+      "bounds": {
+        "min": [
+          -0.28,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.28,
+          0.35,
+          0.7902
+        ],
+        "size_m": [
+          0.56,
+          0.6286,
+          0.7902
+        ],
+        "width_cm": 56.0,
+        "depth_cm": 62.9,
+        "height_cm": 79.0
+      },
+      "total_tris": 6196,
+      "mesh_count": 11,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-006-snowdrop/previews/PIP-006-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-006-snowdrop/previews/PIP-006-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-006-snowdrop/previews/PIP-006-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-006-snowdrop/previews/PIP-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-006",
+        "slug": "snowdrop",
+        "name": "Snowdrop",
+        "family": "pipkin",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#E8F1F5",
+          "#B6D7E6",
+          "#C5C5E5",
+          "#FFFFFF"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-006_BaseColor.png",
+        "parts": {
+          "ears": "crystal",
+          "tail": "bob",
+          "crown": null,
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-006-snowdrop/PIP-006-source.glb"
+      }
+    },
+    {
+      "id": "PIP-007",
+      "slug": "honeyhop",
+      "name": "Honeyhop",
+      "rarity": "rare",
+      "palette": [
+        "#F3D397",
+        "#D7AA65",
+        "#FFF1C9",
+        "#BD9274"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.glb",
+      "glb_bytes": 262576,
+      "bounds": {
+        "min": [
+          -0.28,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.28,
+          0.396,
+          0.7491
+        ],
+        "size_m": [
+          0.56,
+          0.6746,
+          0.7491
+        ],
+        "width_cm": 56.0,
+        "depth_cm": 67.5,
+        "height_cm": 74.9
+      },
+      "total_tris": 8332,
+      "mesh_count": 21,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-007-honeyhop/previews/PIP-007-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-007-honeyhop/previews/PIP-007-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-007-honeyhop/previews/PIP-007-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-007-honeyhop/previews/PIP-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-007",
+        "slug": "honeyhop",
+        "name": "Honeyhop",
+        "family": "pipkin",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#F3D397",
+          "#D7AA65",
+          "#FFF1C9",
+          "#BD9274"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-007_BaseColor.png",
+        "parts": {
+          "ears": "honey",
+          "tail": "honey_drop",
+          "crown": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.glb"
+      }
+    },
+    {
+      "id": "PIP-008",
+      "slug": "dreamlop",
+      "name": "Dreamlop",
+      "rarity": "epic",
+      "palette": [
+        "#C8BCE7",
+        "#A5AEDC",
+        "#F0DDEC",
+        "#FFF0CD"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.glb",
+      "glb_bytes": 220792,
+      "bounds": {
+        "min": [
+          -0.3005,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.3005,
+          0.405,
+          0.7276
+        ],
+        "size_m": [
+          0.6011,
+          0.6836,
+          0.7276
+        ],
+        "width_cm": 60.1,
+        "depth_cm": 68.4,
+        "height_cm": 72.8
+      },
+      "total_tris": 7260,
+      "mesh_count": 11,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-008-dreamlop/previews/PIP-008-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-008-dreamlop/previews/PIP-008-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-008-dreamlop/previews/PIP-008-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-008-dreamlop/previews/PIP-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-008",
+        "slug": "dreamlop",
+        "name": "Dreamlop",
+        "family": "pipkin",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#C8BCE7",
+          "#A5AEDC",
+          "#F0DDEC",
+          "#FFF0CD"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-008_BaseColor.png",
+        "parts": {
+          "ears": "swirl",
+          "tail": "swirl_tail",
+          "crown": null,
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-008-dreamlop/PIP-008-source.glb"
+      }
+    },
+    {
+      "id": "PIP-009",
+      "slug": "celestip",
+      "name": "Celestip",
+      "rarity": "legendary",
+      "palette": [
+        "#E4EAF5",
+        "#B9DFD5",
+        "#DCC6F0",
+        "#F5DDA5"
+      ],
+      "blend": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.blend",
+      "glb": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.glb",
+      "glb_bytes": 468536,
+      "bounds": {
+        "min": [
+          -0.2889,
+          -0.2786,
+          0.0
+        ],
+        "max": [
+          0.2889,
+          0.2901,
+          0.8141
+        ],
+        "size_m": [
+          0.5779,
+          0.5687,
+          0.8141
+        ],
+        "width_cm": 57.8,
+        "depth_cm": 56.9,
+        "height_cm": 81.4
+      },
+      "total_tris": 7304,
+      "mesh_count": 19,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/pipkin/PIP-009-celestip/previews/PIP-009-render-three-quarter.png",
+        "front": "assets/creature/variants/pipkin/PIP-009-celestip/previews/PIP-009-render-front.png",
+        "side": "assets/creature/variants/pipkin/PIP-009-celestip/previews/PIP-009-render-side.png",
+        "rear": "assets/creature/variants/pipkin/PIP-009-celestip/previews/PIP-009-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PIP-009",
+        "slug": "celestip",
+        "name": "Celestip",
+        "family": "pipkin",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+        "palette": [
+          "#E4EAF5",
+          "#B9DFD5",
+          "#DCC6F0",
+          "#F5DDA5"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-009_BaseColor.png",
+        "parts": {
+          "ears": "aurora_crystal",
+          "tail": "crystal_tail",
+          "crown": "mini_crystals",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.blend",
+        "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip/PIP-009-source.glb"
+      }
+    }
+  ]
+}

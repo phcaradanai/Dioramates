@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-006",
+  "slug": "echowing",
+  "name": "Echowing",
+  "family": "noctule",
+  "rarity": "rare",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-006-echowing-q4-r01/NOC-006-q4-r01.runtime.glb",
+  "palette": [
+    "#AFC3E8",
+    "#8FCBCB",
+    "#789BBF",
+    "#DAD5F1"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "oversized curved sonar ears, layered teal wave wings, curled lilac tail",
+    "markings": "white sonar-wave arc mark on front chest",
+    "expression": "open glossy eyes, small surprised 'o' mouth"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-006-echowing-q4-r01/NOC-006-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-006-echowing-q4-r01/NOC-006-q4-r01.runtime.glb",
+  "recipeId": "NOC-006-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

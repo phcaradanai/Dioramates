@@ -1,0 +1,1106 @@
+{
+  "family": "curlet",
+  "batch": "A02-Batch-01",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/curlet/curlet-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "crown_fiddlehead_curl",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_fiddlehead_curl.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_fiddlehead_curl.blend",
+      "tris": 1564,
+      "bytes": 48324
+    },
+    {
+      "name": "crown_bean_sprout",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_bean_sprout.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_bean_sprout.blend",
+      "tris": 1136,
+      "bytes": 33024
+    },
+    {
+      "name": "crown_berry_cluster",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_berry_cluster.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_berry_cluster.blend",
+      "tris": 2372,
+      "bytes": 67240
+    },
+    {
+      "name": "crown_four_leaf_clover",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_four_leaf_clover.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_four_leaf_clover.blend",
+      "tris": 952,
+      "bytes": 32532
+    },
+    {
+      "name": "crown_five_petal_bloom",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_five_petal_bloom.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_five_petal_bloom.blend",
+      "tris": 1008,
+      "bytes": 36188
+    },
+    {
+      "name": "crown_frost_crystals",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_frost_crystals.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_frost_crystals.blend",
+      "tris": 936,
+      "bytes": 70100
+    },
+    {
+      "name": "crown_mushroom_cap",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_mushroom_cap.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_mushroom_cap.blend",
+      "tris": 2100,
+      "bytes": 57576
+    },
+    {
+      "name": "crown_amber_horns_leaf",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_amber_horns_leaf.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_amber_horns_leaf.blend",
+      "tris": 2164,
+      "bytes": 64248
+    },
+    {
+      "name": "crown_crescent_moon",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_crescent_moon.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_crescent_moon.blend",
+      "tris": 864,
+      "bytes": 26832
+    },
+    {
+      "name": "crown_aurora_crystal_lotus",
+      "category": "crowns",
+      "glb": "assets/creature/parts/curlet/crowns/crown_aurora_crystal_lotus.glb",
+      "blend": "assets/creature/parts/curlet/crowns/crown_aurora_crystal_lotus.blend",
+      "tris": 532,
+      "bytes": 54304
+    },
+    {
+      "name": "side_leaf_pair",
+      "category": "sides",
+      "glb": "assets/creature/parts/curlet/sides/side_leaf_pair.glb",
+      "blend": "assets/creature/parts/curlet/sides/side_leaf_pair.blend",
+      "tris": 968,
+      "bytes": 27976
+    },
+    {
+      "name": "side_petal_pair",
+      "category": "sides",
+      "glb": "assets/creature/parts/curlet/sides/side_petal_pair.glb",
+      "blend": "assets/creature/parts/curlet/sides/side_petal_pair.blend",
+      "tris": 968,
+      "bytes": 28048
+    },
+    {
+      "name": "side_droop_petals",
+      "category": "sides",
+      "glb": "assets/creature/parts/curlet/sides/side_droop_petals.glb",
+      "blend": "assets/creature/parts/curlet/sides/side_droop_petals.blend",
+      "tris": 504,
+      "bytes": 21216
+    },
+    {
+      "name": "side_crystal_buds",
+      "category": "sides",
+      "glb": "assets/creature/parts/curlet/sides/side_crystal_buds.glb",
+      "blend": "assets/creature/parts/curlet/sides/side_crystal_buds.blend",
+      "tris": 576,
+      "bytes": 42812
+    },
+    {
+      "name": "tail_mini_mushroom",
+      "category": "tails",
+      "glb": "assets/creature/parts/curlet/tails/tail_mini_mushroom.glb",
+      "blend": "assets/creature/parts/curlet/tails/tail_mini_mushroom.blend",
+      "tris": 820,
+      "bytes": 29280
+    },
+    {
+      "name": "tail_amber_curl",
+      "category": "tails",
+      "glb": "assets/creature/parts/curlet/tails/tail_amber_curl.glb",
+      "blend": "assets/creature/parts/curlet/tails/tail_amber_curl.blend",
+      "tris": 672,
+      "bytes": 21348
+    },
+    {
+      "name": "tail_aurora_crystal",
+      "category": "tails",
+      "glb": "assets/creature/parts/curlet/tails/tail_aurora_crystal.glb",
+      "blend": "assets/creature/parts/curlet/tails/tail_aurora_crystal.blend",
+      "tris": 228,
+      "bytes": 24296
+    }
+  ],
+  "variants": [
+    {
+      "id": "CUR-001",
+      "slug": "original-curlet",
+      "name": "Original Curlet",
+      "rarity": "common",
+      "palette": [
+        "#F3C5A5",
+        "#91B98A",
+        "#FFF0D5",
+        "#ECA4A0"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.glb",
+      "glb_bytes": 336988,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.3605,
+          0.7783
+        ],
+        "size_m": [
+          0.6067,
+          0.6517,
+          0.7783
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 65.2,
+        "height_cm": 77.8
+      },
+      "total_tris": 12832,
+      "mesh_count": 17,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-001_body: duplicate verts=134 loose verts=0",
+        "CUR-001_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-001_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-001_crown_bud1: duplicate verts=54 loose verts=0",
+        "CUR-001_crown_bud2: duplicate verts=54 loose verts=0",
+        "CUR-001_crown_curl: duplicate verts=139 loose verts=0",
+        "CUR-001_crown_leaf: duplicate verts=66 loose verts=0",
+        "CUR-001_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-001_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-001_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-001_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-001_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-001_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-001_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-001_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-001_mouth: duplicate verts=76 loose verts=0",
+        "CUR-001_tail: duplicate verts=75 loose verts=0",
+        "hidden back-to-back faces: CUR-001_crown_curl (2 pairs) - delete to save tris"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-001-original-curlet/previews/CUR-001-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-001-original-curlet/previews/CUR-001-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-001-original-curlet/previews/CUR-001-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-001-original-curlet/previews/CUR-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-001",
+        "slug": "original-curlet",
+        "name": "Original Curlet",
+        "family": "curlet",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#F3C5A5",
+          "#91B98A",
+          "#FFF0D5",
+          "#ECA4A0"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "crown": "fiddlehead",
+          "sides": null,
+          "tail": "puff",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-001-original-curlet/CUR-001-source.glb"
+      }
+    },
+    {
+      "id": "CUR-002",
+      "slug": "beanlet",
+      "name": "Beanlet",
+      "rarity": "common",
+      "palette": [
+        "#C7DDA8",
+        "#83AE78",
+        "#F6E7B0",
+        "#AFC78F"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.glb",
+      "glb_bytes": 326656,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2904,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.3605,
+          0.7141
+        ],
+        "size_m": [
+          0.6067,
+          0.6509,
+          0.7141
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 65.1,
+        "height_cm": 71.4
+      },
+      "total_tris": 12392,
+      "mesh_count": 16,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-002_body: duplicate verts=134 loose verts=0",
+        "CUR-002_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-002_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-002_crown_leaf_l: duplicate verts=72 loose verts=0",
+        "CUR-002_crown_leaf_r: duplicate verts=72 loose verts=0",
+        "CUR-002_crown_stem: duplicate verts=40 loose verts=0",
+        "CUR-002_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-002_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-002_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-002_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-002_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-002_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-002_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-002_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-002_mouth: duplicate verts=58 loose verts=0",
+        "CUR-002_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-002-beanlet/previews/CUR-002-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-002-beanlet/previews/CUR-002-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-002-beanlet/previews/CUR-002-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-002-beanlet/previews/CUR-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-002",
+        "slug": "beanlet",
+        "name": "Beanlet",
+        "family": "curlet",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#C7DDA8",
+          "#83AE78",
+          "#F6E7B0",
+          "#AFC78F"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-002_BaseColor.png",
+        "parts": {
+          "crown": "bean_sprout",
+          "sides": null,
+          "tail": "puff",
+          "expression": "open_o"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-002-beanlet/CUR-002-source.glb"
+      }
+    },
+    {
+      "id": "CUR-003",
+      "slug": "berrybud",
+      "name": "Berrybud",
+      "rarity": "common",
+      "palette": [
+        "#E9AFC0",
+        "#BD7898",
+        "#86B69A",
+        "#F9DDD8"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.glb",
+      "glb_bytes": 362976,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.3605,
+          0.65
+        ],
+        "size_m": [
+          0.6067,
+          0.6517,
+          0.65
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 65.2,
+        "height_cm": 65.0
+      },
+      "total_tris": 13640,
+      "mesh_count": 18,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-003_body: duplicate verts=134 loose verts=0",
+        "CUR-003_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-003_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-003_crown_b1: duplicate verts=72 loose verts=0",
+        "CUR-003_crown_b2: duplicate verts=72 loose verts=0",
+        "CUR-003_crown_b3: duplicate verts=72 loose verts=0",
+        "CUR-003_crown_calyx_l: duplicate verts=66 loose verts=0",
+        "CUR-003_crown_calyx_r: duplicate verts=69 loose verts=0",
+        "CUR-003_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-003_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-003_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-003_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-003_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-003_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-003_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-003_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-003_mouth: duplicate verts=76 loose verts=0",
+        "CUR-003_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-003-berrybud/previews/CUR-003-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-003-berrybud/previews/CUR-003-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-003-berrybud/previews/CUR-003-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-003-berrybud/previews/CUR-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-003",
+        "slug": "berrybud",
+        "name": "Berrybud",
+        "family": "curlet",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#E9AFC0",
+          "#BD7898",
+          "#86B69A",
+          "#F9DDD8"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-003_BaseColor.png",
+        "parts": {
+          "crown": "berry_cluster",
+          "sides": null,
+          "tail": "puff",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.glb"
+      }
+    },
+    {
+      "id": "CUR-004",
+      "slug": "cloverkin",
+      "name": "Cloverkin",
+      "rarity": "uncommon",
+      "palette": [
+        "#C4E2CE",
+        "#68A88C",
+        "#F5E3AD",
+        "#E8A9A7"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.glb",
+      "glb_bytes": 358156,
+      "bounds": {
+        "min": [
+          -0.327,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.327,
+          0.3605,
+          0.7731
+        ],
+        "size_m": [
+          0.6539,
+          0.6517,
+          0.7731
+        ],
+        "width_cm": 65.4,
+        "depth_cm": 65.2,
+        "height_cm": 77.3
+      },
+      "total_tris": 13188,
+      "mesh_count": 21,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-004_body: duplicate verts=134 loose verts=0",
+        "CUR-004_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-004_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-004_crown_heart0: duplicate verts=50 loose verts=0",
+        "CUR-004_crown_heart1: duplicate verts=48 loose verts=0",
+        "CUR-004_crown_heart2: duplicate verts=48 loose verts=0",
+        "CUR-004_crown_heart3: duplicate verts=50 loose verts=0",
+        "CUR-004_crown_hub: duplicate verts=42 loose verts=0",
+        "CUR-004_crown_stem: duplicate verts=39 loose verts=0",
+        "CUR-004_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-004_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-004_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-004_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-004_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-004_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-004_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-004_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-004_mouth: duplicate verts=76 loose verts=0",
+        "CUR-004_side_l: duplicate verts=74 loose verts=0",
+        "CUR-004_side_r: duplicate verts=74 loose verts=0",
+        "CUR-004_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-004-cloverkin/previews/CUR-004-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-004-cloverkin/previews/CUR-004-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-004-cloverkin/previews/CUR-004-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-004-cloverkin/previews/CUR-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-004",
+        "slug": "cloverkin",
+        "name": "Cloverkin",
+        "family": "curlet",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#C4E2CE",
+          "#68A88C",
+          "#F5E3AD",
+          "#E8A9A7"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-004_BaseColor.png",
+        "parts": {
+          "crown": "four_leaf_clover",
+          "sides": "leaf_pair",
+          "tail": "puff",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-004-cloverkin/CUR-004-source.glb"
+      }
+    },
+    {
+      "id": "CUR-005",
+      "slug": "bloomie",
+      "name": "Bloomie",
+      "rarity": "uncommon",
+      "palette": [
+        "#F8DFAC",
+        "#ECA7BE",
+        "#A6C59A",
+        "#FFF4DE"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.glb",
+      "glb_bytes": 356840,
+      "bounds": {
+        "min": [
+          -0.3755,
+          -0.2914,
+          0.0
+        ],
+        "max": [
+          0.3755,
+          0.3605,
+          0.726
+        ],
+        "size_m": [
+          0.751,
+          0.6519,
+          0.726
+        ],
+        "width_cm": 75.1,
+        "depth_cm": 65.2,
+        "height_cm": 72.6
+      },
+      "total_tris": 13340,
+      "mesh_count": 21,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-005_body: duplicate verts=134 loose verts=0",
+        "CUR-005_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-005_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-005_crown_center: duplicate verts=48 loose verts=0",
+        "CUR-005_crown_pet0: duplicate verts=51 loose verts=0",
+        "CUR-005_crown_pet1: duplicate verts=51 loose verts=0",
+        "CUR-005_crown_pet2: duplicate verts=51 loose verts=0",
+        "CUR-005_crown_pet3: duplicate verts=51 loose verts=0",
+        "CUR-005_crown_pet4: duplicate verts=51 loose verts=0",
+        "CUR-005_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-005_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-005_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-005_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-005_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-005_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-005_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-005_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-005_mouth: duplicate verts=58 loose verts=0",
+        "CUR-005_side_l: duplicate verts=73 loose verts=0",
+        "CUR-005_side_r: duplicate verts=73 loose verts=0",
+        "CUR-005_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-005-bloomie/previews/CUR-005-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-005-bloomie/previews/CUR-005-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-005-bloomie/previews/CUR-005-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-005-bloomie/previews/CUR-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-005",
+        "slug": "bloomie",
+        "name": "Bloomie",
+        "family": "curlet",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#F8DFAC",
+          "#ECA7BE",
+          "#A6C59A",
+          "#FFF4DE"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "crown": "five_petal_bloom",
+          "sides": "petal_pair",
+          "tail": "puff",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.glb"
+      }
+    },
+    {
+      "id": "CUR-006",
+      "slug": "frostbud",
+      "name": "Frostbud",
+      "rarity": "rare",
+      "palette": [
+        "#CCE7EF",
+        "#A7C3E4",
+        "#E1D5F5",
+        "#F8FFFF"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-006-frostbud/CUR-006-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-006-frostbud/CUR-006-source.glb",
+      "glb_bytes": 355600,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.3605,
+          0.7662
+        ],
+        "size_m": [
+          0.6067,
+          0.6517,
+          0.7662
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 65.2,
+        "height_cm": 76.6
+      },
+      "total_tris": 11828,
+      "mesh_count": 17,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-006_body: duplicate verts=134 loose verts=0",
+        "CUR-006_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-006_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-006_crown_c_b: duplicate verts=143 loose verts=0",
+        "CUR-006_crown_c_l: duplicate verts=143 loose verts=0",
+        "CUR-006_crown_c_main: duplicate verts=143 loose verts=0",
+        "CUR-006_crown_c_r: duplicate verts=143 loose verts=0",
+        "CUR-006_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-006_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-006_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-006_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-006_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-006_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-006_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-006_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-006_mouth: duplicate verts=76 loose verts=0",
+        "CUR-006_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-006-frostbud/previews/CUR-006-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-006-frostbud/previews/CUR-006-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-006-frostbud/previews/CUR-006-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-006-frostbud/previews/CUR-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-006",
+        "slug": "frostbud",
+        "name": "Frostbud",
+        "family": "curlet",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#CCE7EF",
+          "#A7C3E4",
+          "#E1D5F5",
+          "#F8FFFF"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-006_BaseColor.png",
+        "parts": {
+          "crown": "frost_crystals",
+          "sides": null,
+          "tail": "puff",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-006-frostbud/CUR-006-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-006-frostbud/CUR-006-source.glb"
+      }
+    },
+    {
+      "id": "CUR-007",
+      "slug": "sporelet",
+      "name": "Sporelet",
+      "rarity": "rare",
+      "palette": [
+        "#EAD8C3",
+        "#C99185",
+        "#FFF1DC",
+        "#A989AF"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-007-sporelet/CUR-007-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-007-sporelet/CUR-007-source.glb",
+      "glb_bytes": 300436,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.4559,
+          0.755
+        ],
+        "size_m": [
+          0.6067,
+          0.7471,
+          0.755
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 74.7,
+        "height_cm": 75.5
+      },
+      "total_tris": 10724,
+      "mesh_count": 20,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-007_body: duplicate verts=134 loose verts=0",
+        "CUR-007_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-007_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-007_crown_cap: duplicate verts=86 loose verts=0",
+        "CUR-007_crown_dot0: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_dot1: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_dot2: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_dot3: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_dot4: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_dot5: duplicate verts=12 loose verts=0",
+        "CUR-007_crown_stem: duplicate verts=54 loose verts=0",
+        "CUR-007_eye_l: duplicate verts=80 loose verts=0",
+        "CUR-007_eye_r: duplicate verts=80 loose verts=0",
+        "CUR-007_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-007_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-007_mouth: duplicate verts=76 loose verts=0",
+        "CUR-007_t_cap: duplicate verts=80 loose verts=0",
+        "CUR-007_t_d1: duplicate verts=48 loose verts=0",
+        "CUR-007_t_d2: duplicate verts=48 loose verts=0",
+        "CUR-007_t_stem: duplicate verts=40 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-007-sporelet/previews/CUR-007-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-007-sporelet/previews/CUR-007-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-007-sporelet/previews/CUR-007-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-007-sporelet/previews/CUR-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-007",
+        "slug": "sporelet",
+        "name": "Sporelet",
+        "family": "curlet",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#EAD8C3",
+          "#C99185",
+          "#FFF1DC",
+          "#A989AF"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-007_BaseColor.png",
+        "parts": {
+          "crown": "mushroom_cap",
+          "sides": null,
+          "tail": "mini_mushroom",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-007-sporelet/CUR-007-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-007-sporelet/CUR-007-source.glb"
+      }
+    },
+    {
+      "id": "CUR-008",
+      "slug": "amberhorn",
+      "name": "Amberhorn",
+      "rarity": "epic",
+      "palette": [
+        "#EBC39A",
+        "#CB916C",
+        "#E9B759",
+        "#F9E0B2"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.glb",
+      "glb_bytes": 328584,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.3896,
+          0.7249
+        ],
+        "size_m": [
+          0.6067,
+          0.6809,
+          0.7249
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 68.1,
+        "height_cm": 72.5
+      },
+      "total_tris": 11512,
+      "mesh_count": 19,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-008_body: duplicate verts=134 loose verts=0",
+        "CUR-008_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-008_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-008_crown_horn_l: duplicate verts=70 loose verts=0",
+        "CUR-008_crown_horn_r: duplicate verts=70 loose verts=0",
+        "CUR-008_crown_leaf_c: duplicate verts=70 loose verts=0",
+        "CUR-008_crown_leaf_l: duplicate verts=72 loose verts=0",
+        "CUR-008_crown_leaf_r: duplicate verts=72 loose verts=0",
+        "CUR-008_crown_lstem: duplicate verts=30 loose verts=0",
+        "CUR-008_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-008_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-008_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-008_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-008_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-008_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-008_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-008_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-008_mouth: duplicate verts=76 loose verts=0",
+        "CUR-008_tail: duplicate verts=144 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-008-amberhorn/previews/CUR-008-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-008-amberhorn/previews/CUR-008-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-008-amberhorn/previews/CUR-008-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-008-amberhorn/previews/CUR-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-008",
+        "slug": "amberhorn",
+        "name": "Amberhorn",
+        "family": "curlet",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#EBC39A",
+          "#CB916C",
+          "#E9B759",
+          "#F9E0B2"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-008_BaseColor.png",
+        "parts": {
+          "crown": "amber_horns_leaf",
+          "sides": null,
+          "tail": "amber_curl",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-008-amberhorn/CUR-008-source.glb"
+      }
+    },
+    {
+      "id": "CUR-009",
+      "slug": "moonpetal",
+      "name": "Moonpetal",
+      "rarity": "epic",
+      "palette": [
+        "#D4C9EA",
+        "#9EABD8",
+        "#F1E8CE",
+        "#EAE4F7"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.glb",
+      "glb_bytes": 339420,
+      "bounds": {
+        "min": [
+          -0.4241,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.4241,
+          0.3605,
+          0.7185
+        ],
+        "size_m": [
+          0.8482,
+          0.6517,
+          0.7185
+        ],
+        "width_cm": 84.8,
+        "depth_cm": 65.2,
+        "height_cm": 71.9
+      },
+      "total_tris": 12636,
+      "mesh_count": 16,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-009_body: duplicate verts=134 loose verts=0",
+        "CUR-009_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-009_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-009_crown_moon: duplicate verts=183 loose verts=0",
+        "CUR-009_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-009_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-009_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-009_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-009_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-009_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-009_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-009_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-009_mouth: duplicate verts=76 loose verts=0",
+        "CUR-009_side_l: duplicate verts=52 loose verts=0",
+        "CUR-009_side_r: duplicate verts=52 loose verts=0",
+        "CUR-009_tail: duplicate verts=75 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-009-moonpetal/previews/CUR-009-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-009-moonpetal/previews/CUR-009-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-009-moonpetal/previews/CUR-009-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-009-moonpetal/previews/CUR-009-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-009",
+        "slug": "moonpetal",
+        "name": "Moonpetal",
+        "family": "curlet",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#D4C9EA",
+          "#9EABD8",
+          "#F1E8CE",
+          "#EAE4F7"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-009_BaseColor.png",
+        "parts": {
+          "crown": "crescent_moon",
+          "sides": "droop_petals",
+          "tail": "puff",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-009-moonpetal/CUR-009-source.glb"
+      }
+    },
+    {
+      "id": "CUR-010",
+      "slug": "aurorabloom",
+      "name": "Aurorabloom",
+      "rarity": "legendary",
+      "palette": [
+        "#E0E9F3",
+        "#A8DCCB",
+        "#DDBCEB",
+        "#F7E5B6"
+      ],
+      "blend": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.blend",
+      "glb": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.glb",
+      "glb_bytes": 596560,
+      "bounds": {
+        "min": [
+          -0.3033,
+          -0.2913,
+          0.0
+        ],
+        "max": [
+          0.3034,
+          0.283,
+          0.7749
+        ],
+        "size_m": [
+          0.6067,
+          0.5743,
+          0.7749
+        ],
+        "width_cm": 60.7,
+        "depth_cm": 57.4,
+        "height_cm": 77.5
+      },
+      "total_tris": 10628,
+      "mesh_count": 24,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "qa_warnings": [
+        "CUR-010_body: duplicate verts=134 loose verts=0",
+        "CUR-010_cheek_l: duplicate verts=74 loose verts=0",
+        "CUR-010_cheek_r: duplicate verts=76 loose verts=0",
+        "CUR-010_crown_lot_bl: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_br: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_c: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_l1: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_l2: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_r1: duplicate verts=142 loose verts=0",
+        "CUR-010_crown_lot_r2: duplicate verts=142 loose verts=0",
+        "CUR-010_eye_hl1_l: duplicate verts=48 loose verts=0",
+        "CUR-010_eye_hl1_r: duplicate verts=48 loose verts=0",
+        "CUR-010_eye_hl2_l: duplicate verts=40 loose verts=0",
+        "CUR-010_eye_hl2_r: duplicate verts=40 loose verts=0",
+        "CUR-010_eye_l: duplicate verts=60 loose verts=0",
+        "CUR-010_eye_r: duplicate verts=60 loose verts=0",
+        "CUR-010_foot_l: duplicate verts=59 loose verts=0",
+        "CUR-010_foot_r: duplicate verts=59 loose verts=0",
+        "CUR-010_mouth: duplicate verts=76 loose verts=0",
+        "CUR-010_side_l: duplicate verts=294 loose verts=0",
+        "CUR-010_side_r: duplicate verts=294 loose verts=0",
+        "CUR-010_t_c1: duplicate verts=136 loose verts=0",
+        "CUR-010_t_c2: duplicate verts=136 loose verts=0",
+        "CUR-010_t_c3: duplicate verts=136 loose verts=0"
+      ],
+      "ground_z": 0.0,
+      "zfighting": [],
+      "floating": [],
+      "renders": {
+        "three-quarter": "assets/creature/variants/curlet/CUR-010-aurorabloom/previews/CUR-010-render-three-quarter.png",
+        "front": "assets/creature/variants/curlet/CUR-010-aurorabloom/previews/CUR-010-render-front.png",
+        "side": "assets/creature/variants/curlet/CUR-010-aurorabloom/previews/CUR-010-render-side.png",
+        "rear": "assets/creature/variants/curlet/CUR-010-aurorabloom/previews/CUR-010-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CUR-010",
+        "slug": "aurorabloom",
+        "name": "Aurorabloom",
+        "family": "curlet",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/curlet-hero.glb",
+        "baseScale": 0.72,
+        "palette": [
+          "#E0E9F3",
+          "#A8DCCB",
+          "#DDBCEB",
+          "#F7E5B6"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-010_BaseColor.png",
+        "parts": {
+          "crown": "aurora_crystal_lotus",
+          "sides": "crystal_buds",
+          "tail": "aurora_crystal",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.blend",
+        "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.glb"
+      }
+    }
+  ]
+}

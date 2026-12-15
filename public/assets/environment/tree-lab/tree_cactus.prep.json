@@ -1,0 +1,370 @@
+{
+ "id": "cactus",
+ "name": "cactus",
+ "source": "assets/models_mesh/trees/tree_cactus_v1.glb",
+ "sourceSha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+ "originalBytes": 80282864,
+ "runtime": "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+ "runtimeBytes": 10066428,
+ "trisBefore": 1500000,
+ "trisAfter": 119998,
+ "originalTriangles": 1500000,
+ "runtimeTriangles": 119998,
+ "vertsAfter": 110616,
+ "texSize": 2048,
+ "bounds": {
+  "min": [
+   -1.3911848068237305,
+   1.4217906476246133e-15,
+   -0.6648257970809937
+  ],
+  "max": [
+   1.3915408849716187,
+   3.3999128341674805,
+   0.6646289229393005
+  ]
+ },
+ "height": 3.4,
+ "rootFootprintRadius": 0.57826,
+ "rootBounds": {
+  "min": [
+   -0.45095667243003845,
+   1.4217906476246133e-15,
+   -0.4859602451324463
+  ],
+  "max": [
+   0.41565248370170593,
+   0.3499593138694763,
+   0.43092191219329834
+  ]
+ },
+ "rootVertexCount": 7455,
+ "materialNames": [
+  "Material.001"
+ ],
+ "scaleApplied": 2.894737512649647,
+ "metersPerSourceUnit": 2.894737512649647,
+ "trunkAxis": [
+  -0.015461424068474679,
+  0.017165671288824097
+ ],
+ "barkRef": [
+  0.3650623980352801,
+  0.4225565806742993,
+  0.22509441921955264
+ ],
+ "leafVertsFrac": 0,
+ "windChannelStats": [
+  {
+   "min": 0,
+   "max": 0.25,
+   "mean": 0.11107
+  },
+  {
+   "min": 0,
+   "max": 0.19048,
+   "mean": 0.11836
+  },
+  {
+   "min": 0,
+   "max": 0,
+   "mean": 0
+  },
+  {
+   "min": 0,
+   "max": 0.99998,
+   "mean": 0.45924
+  }
+ ],
+ "pivot": "ground-centre",
+ "bones": [
+  {
+   "name": "root",
+   "parent": -1,
+   "head": [
+    -0.01546,
+    0,
+    0.01717
+   ],
+   "tier": "root",
+   "tail": [
+    -0.01546,
+    0.68,
+    0.01717
+   ]
+  },
+  {
+   "name": "trunk_0",
+   "parent": 0,
+   "head": [
+    -0.01546,
+    0,
+    0.01717
+   ],
+   "tier": "trunk",
+   "tail": [
+    -0.01546,
+    0.68,
+    0.01717
+   ]
+  },
+  {
+   "name": "trunk_1",
+   "parent": 1,
+   "head": [
+    -0.01546,
+    0.68,
+    0.01717
+   ],
+   "tier": "trunk",
+   "tail": [
+    -0.01546,
+    1.36,
+    0.01717
+   ]
+  },
+  {
+   "name": "trunk_2",
+   "parent": 2,
+   "head": [
+    -0.01546,
+    1.36,
+    0.01717
+   ],
+   "tier": "trunk",
+   "tail": [
+    -0.01546,
+    2.04,
+    0.01717
+   ]
+  },
+  {
+   "name": "trunk_3",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    2.04,
+    0.01717
+   ],
+   "tier": "trunk",
+   "tail": [
+    -0.01546,
+    2.72,
+    0.01717
+   ]
+  },
+  {
+   "name": "trunk_4",
+   "parent": 4,
+   "head": [
+    -0.01546,
+    2.72,
+    0.01717
+   ],
+   "tier": "trunk",
+   "tail": [
+    -0.01546,
+    3.4,
+    0.01717
+   ]
+  },
+  {
+   "name": "branch_0",
+   "parent": 4,
+   "head": [
+    -0.01546,
+    2.34417,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    -0.10019,
+    2.77394,
+    -0.06496
+   ]
+  },
+  {
+   "name": "tip_0",
+   "parent": 6,
+   "head": [
+    -0.10019,
+    2.77394,
+    -0.06496
+   ],
+   "tier": "tip",
+   "tail": [
+    -0.21573,
+    3.35998,
+    -0.17694
+   ]
+  },
+  {
+   "name": "branch_1",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    1.36,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    0.50016,
+    1.56535,
+    0.04437
+   ]
+  },
+  {
+   "name": "tip_1",
+   "parent": 8,
+   "head": [
+    0.50016,
+    1.56535,
+    0.04437
+   ],
+   "tier": "tip",
+   "tail": [
+    1.20327,
+    1.84538,
+    0.08146
+   ]
+  },
+  {
+   "name": "branch_2",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    1.82604,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    -0.51727,
+    2.16081,
+    0.07949
+   ]
+  },
+  {
+   "name": "tip_2",
+   "parent": 10,
+   "head": [
+    -0.51727,
+    2.16081,
+    0.07949
+   ],
+   "tier": "tip",
+   "tail": [
+    -1.20155,
+    2.61732,
+    0.16448
+   ]
+  },
+  {
+   "name": "branch_3",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    1.66855,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    0.02947,
+    1.97445,
+    -0.26102
+   ]
+  },
+  {
+   "name": "tip_3",
+   "parent": 12,
+   "head": [
+    0.02947,
+    1.97445,
+    -0.26102
+   ],
+   "tier": "tip",
+   "tail": [
+    0.09073,
+    2.39159,
+    -0.64037
+   ]
+  },
+  {
+   "name": "branch_4",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    1.36,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    -0.25113,
+    1.57591,
+    0.10368
+   ]
+  },
+  {
+   "name": "tip_4",
+   "parent": 14,
+   "head": [
+    -0.25113,
+    1.57591,
+    0.10368
+   ],
+   "tier": "tip",
+   "tail": [
+    -0.57249,
+    1.87034,
+    0.22165
+   ]
+  },
+  {
+   "name": "branch_5",
+   "parent": 3,
+   "head": [
+    -0.01546,
+    2.03839,
+    0.01717
+   ],
+   "tier": "branch",
+   "tail": [
+    0.16699,
+    2.4121,
+    0.20934
+   ]
+  },
+  {
+   "name": "tip_5",
+   "parent": 16,
+   "head": [
+    0.16699,
+    2.4121,
+    0.20934
+   ],
+   "tier": "tip",
+   "tail": [
+    0.41579,
+    2.92169,
+    0.47139
+   ]
+  }
+ ],
+ "windChannels": [
+  "trunkBend",
+  "branchWeight",
+  "foliageFlutter",
+  "phase"
+ ],
+ "prep": {
+  "rootHold": 0.18,
+  "crownStart": 0.36,
+  "crownRadius": 0.55,
+  "leafColour": [
+   2,
+   3
+  ],
+  "trunkScale": 0.25,
+  "branchScale": 0.2,
+  "flutterScale": 0
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-002",
+  "slug": "duskie",
+  "name": "Duskie",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#E5B8C8",
+    "#C5ADD8",
+    "#F3D7C7",
+    "#BA8FAB"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-002_BaseColor.png",
+  "parts": {
+    "ears": "asym_fold",
+    "wings": "nub",
+    "tail": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.glb"
+}

@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-003",
+  "slug": "berrybud",
+  "name": "Berrybud",
+  "family": "curlet",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E9AFC0",
+    "#BD7898",
+    "#86B69A",
+    "#F9DDD8"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-003_BaseColor.png",
+  "parts": {
+    "crown": "berry_cluster",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-003-berrybud/CUR-003-source.glb"
+}

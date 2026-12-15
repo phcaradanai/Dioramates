@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-005",
+  "slug": "geodekin",
+  "name": "Geodekin",
+  "family": "grubbin",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#B9B1C9",
+    "#968BAD",
+    "#C9D8E9",
+    "#E6D7F3"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-005_BaseColor.png",
+  "parts": {
+    "nose": "crystal",
+    "top": "amethyst_ridge",
+    "expression": "no_mouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-005-geodekin/GRU-005-source.glb"
+}

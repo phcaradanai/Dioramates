@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-007",
+  "slug": "obsidian",
+  "name": "Obsidian",
+  "family": "cinderpuff",
+  "rarity": "epic",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-007-obsidian-q4-r01/CIN-007-q4-r01.runtime.glb",
+  "palette": [
+    "#595563",
+    "#81788F",
+    "#C89179",
+    "#D8B9AF"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": "curved_copper",
+    "crest": "rock_mane",
+    "tail": "copper_flame_tail",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-007-obsidian-q4-r01/CIN-007-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-007-obsidian-q4-r01/CIN-007-q4-r01.runtime.glb",
+  "recipeId": "CIN-007-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "dcbe593"
+}

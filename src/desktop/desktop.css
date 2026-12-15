@@ -1,0 +1,84 @@
+/* Desktop HUD (Bible 09): minimal, quiet, never covers the creature. Everything is pointer-events:none so
+   smart click-through only depends on the 3D hit test. */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font: 600 12px/1.2 ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  color: #4a3a35;
+}
+#hud .pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.86);
+  box-shadow: 0 2px 8px rgba(60, 40, 30, 0.16);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#hud .pill.show {
+  opacity: 1;
+  transform: none;
+}
+#hud .pill svg {
+  width: 14px;
+  height: 14px;
+  fill: #79c2d6;
+}
+#hud .pill b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#hud .pill small {
+  color: #8d7a72;
+  font-weight: 500;
+}
+#hud .toast {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translate(-50%, -6px);
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 250, 242, 0.92);
+  box-shadow: 0 2px 10px rgba(60, 40, 30, 0.18);
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  white-space: nowrap;
+}
+#hud .toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#hud .badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6b5a8a;
+  background: rgba(246, 240, 255, 0.82);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#hud .badge.show {
+  opacity: 0.9;
+}
+#hud .badge.show.dim {
+  opacity: 0.35;
+}
+#hud .badge.error {
+  color: #9b2c2c;
+  background: rgba(255, 236, 236, 0.95);
+  left: 10px;
+  white-space: normal;
+}

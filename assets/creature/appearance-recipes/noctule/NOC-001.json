@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-001",
+  "slug": "original-noctule",
+  "name": "Original Noctule",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#C8BCE8",
+    "#82C4C0",
+    "#A99BD4",
+    "#EDB5C9"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "ears": "cat",
+    "wings": "scallop",
+    "tail": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.glb"
+}

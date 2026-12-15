@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-001",
+  "slug": "original-cinderpuff",
+  "name": "Original Cinderpuff",
+  "family": "cinderpuff",
+  "rarity": "common",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff-q4-r01/CIN-001-q4-r01.runtime.glb",
+  "palette": [
+    "#F4B49A",
+    "#E98E78",
+    "#F9D6A5",
+    "#FFF0DC"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": "soft_coral",
+    "crest": null,
+    "tail": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff-q4-r01/CIN-001-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff-q4-r01/CIN-001-q4-r01.runtime.glb",
+  "recipeId": "CIN-001-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "dcbe593"
+}

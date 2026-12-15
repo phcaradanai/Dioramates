@@ -1,0 +1,90 @@
+{
+  "id": "CUR-007",
+  "name": "Sporelet",
+  "family": "curlet",
+  "rarity": "rare",
+  "revision": "q4",
+  "status": "provisional",
+  "approval_state": "human_visually_approved_q4",
+  "inherited_foundation": "e5fa897 (CUR-001-original-curlet-q4/CUR-001-q4-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-007-sporelet-q4/CUR-007-q4-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 13724,
+    "dims_cm": {
+      "width_x": 65.86,
+      "depth_y": 73.57,
+      "height_z": 75.35,
+      "min_z_m": 0.0
+    },
+    "qa_check_expected_pass": true,
+    "khronos_zero_err_warn": true,
+    "threejs_webgl2_verified": true
+  },
+  "inherited_locked_components": {
+    "count": 9,
+    "all_identical_sha256": true,
+    "objects_and_sockets": [
+      "CUR-010-Q2_body",
+      "CUR-010-Q2_mouth",
+      "CUR-010-Q2_foot_l",
+      "CUR-010-Q2_foot_r",
+      "socket_head_top",
+      "socket_crown_l",
+      "socket_crown_r",
+      "socket_face_center",
+      "socket_tail_root"
+    ],
+    "hashes_file": "assets/creature/variants/curlet/CUR-007-sporelet-q4/locked-component-hashes.json"
+  },
+  "replaced_and_sculpted_for_cur007": [
+    "T_Curlet_CUR-007-Q4_BaseColor.png: #EAD8C3 oatmeal cream body, #FFF1DC soft cream chin highlight, #D8C1AA lower beige, #E5A29B soft rosy cheeks, organic warm-taupe spore spot cluster (#C2A08D) on both flanks",
+    "T_Curlet_CUR-007-Q4_Cap.png: #C4877B / #AE7166 dusty rose-terracotta mushroom cap with crisp azimuthal-UV #FFF1DC cream spots",
+    "T_Curlet_CUR-007-Q4_ORM.png: Non-Color matte-to-satin vinyl roughness (~0.56-0.62)",
+    "Mat_CUR-010-Q2_Feet recolored to #CFAF9A muted oatmeal-tan with zero vertex edits",
+    "CUR-007_eye_l & CUR-007_eye_r: recovered actual smooth rounded U-shaped closed-eye meshes and Mat_CUR-007_Ink directly from Sporelet R2 (8d0739b) without regeneration, tuned -12.1% to 1.09x R2 scale (11.59 cm wide) and surface-aligned to Q4 body eye-line (z ~ 0.239 m)",
+    "CUR-007-Q4_cap_stem, cap_dome & cap_dome_gills: plump cream mushroom stem + thick rounded spotted cap with cream underside gills",
+    "CUR-007-Q4_tail_stem, tail_cap & tail_cap_gills: miniature mushroom tail peeking cleanly at the rear silhouette"
+  ],
+  "skills_activated": [
+    "blender-core",
+    "stylized-designer-toy-art",
+    "blender-organic-curves",
+    "blender-texture-masks",
+    "blender-pbr-materials",
+    "blender-lighting-lookdev",
+    "blender-asset-qa",
+    "threejs-materials"
+  ],
+  "remaining_discrepancies": [
+    "Total source tris sit at 14,180 (just above 14k runtime target due to subdivided spotted mushroom caps); LOD/decimation deferred to OMP.",
+    "Subtle sheen & subsurface scattering require Three.js MeshPhysicalMaterial parity in runtime.",
+    "Awaiting human visual approval; no numerical similarity score is claimed."
+  ],
+  "frozen_commit": "155bc67",
+  "frozen_artifacts": {
+    "source_blend_sha256": "8ad7f6d7d256566b2183d8114562d5b37d75c88eec6acf450f3f90d6ccb96904",
+    "source_blend_bytes": 3200568,
+    "source_glb_sha256": "294c12e768c17a75d8192cdc03af56081238de8e349eeb11ba212c68e66e51e1",
+    "source_glb_bytes": 3954984,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_BaseColor.png",
+        "sha256": "c9ea0f4a36b3bbe4605a86218b69dee38a7a0d5664aad953e1c4dce3bbd15fd5",
+        "bytes": 90999
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_Cap.png",
+        "sha256": "58b7fc1ff26f3e21b00b2223c3d4eabb923ece3c7d13b3b4ae8310bbbd5093bd",
+        "bytes": 76817
+      },
+      {
+        "path": "assets/creature/materials/textures/curlet/cur007-q4/T_Curlet_CUR-007-Q4_ORM.png",
+        "sha256": "42a48456b78c48c04d0461e8332c72c8b5f3720153bbd3dce960c5412d90ff6d",
+        "bytes": 2658203
+      }
+    ],
+    "approved_render": "assets/creature/collection-boards/curlet/cur007-q4/raw/cur007_q4_34.png"
+  }
+}

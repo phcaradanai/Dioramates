@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-007",
+  "slug": "eclipse",
+  "name": "Eclipse",
+  "family": "noctule",
+  "rarity": "epic",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-007-eclipse-q4-r01/NOC-007-q4-r01.runtime.glb",
+  "palette": [
+    "#555875",
+    "#8384AC",
+    "#D5B486",
+    "#C7B9DD"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "gold-crescent accented webbed bat wings, curled gold-tipped tail",
+    "markings": "gold eclipse ring on chest & tiny gold star flecks",
+    "expression": "sleepy closed U-eyes, gentle smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-007-eclipse-q4-r01/NOC-007-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-007-eclipse-q4-r01/NOC-007-q4-r01.runtime.glb",
+  "recipeId": "NOC-007-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

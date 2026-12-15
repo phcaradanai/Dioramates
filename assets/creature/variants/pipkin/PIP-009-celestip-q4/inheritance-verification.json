@@ -1,0 +1,35 @@
+{
+  "eye_inheritance": {
+    "source_blend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+    "imported_objects": [
+      "CUR-010-Q2_eye_l",
+      "CUR-010-Q2_eye_r"
+    ],
+    "imported_materials": [
+      "Mat_CUR-010-Q2_Eye",
+      "Mat_CUR-010-Q2_Ink"
+    ],
+    "eye_l_topology_uv_sha256_match": true,
+    "eye_r_topology_uv_sha256_match": true,
+    "eye_texture_sha256_match": true,
+    "eye_material_params_match": true,
+    "curlet_eye_mat_params": {
+      "Roughness": 0.08,
+      "Coat Weight": 0.92,
+      "Coat Roughness": 0.04
+    },
+    "pipkin_eye_mat_params": {
+      "Roughness": 0.08,
+      "Coat Weight": 0.92,
+      "Coat Roughness": 0.04
+    }
+  },
+  "preserved_components_identical_topology_uv": {
+    "PIP-009-Q4_tail_main": true,
+    "PIP-009-Q4_tail_top": true,
+    "PIP-009-Q4_tail_side": true,
+    "PIP-009-Q4_bud_l": true,
+    "PIP-009-Q4_bud_r": true
+  },
+  "pole_uv_polys_fixed": 20
+}

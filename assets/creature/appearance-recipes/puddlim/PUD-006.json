@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-006",
+  "slug": "coralfin",
+  "name": "Coralfin",
+  "family": "puddlim",
+  "rarity": "rare",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#F1BEAD",
+    "#DB9089",
+    "#FFF0DB",
+    "#B7D9CF"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-006_BaseColor.png",
+  "parts": {
+    "tail": "fan_tail",
+    "head": "coral_antlers",
+    "sides": "fan_fins",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.glb"
+}

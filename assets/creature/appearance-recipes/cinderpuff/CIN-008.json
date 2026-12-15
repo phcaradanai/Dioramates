@@ -1,0 +1,25 @@
+{
+  "boardId": "CIN-008",
+  "slug": "solstice",
+  "name": "Solstice",
+  "family": "cinderpuff",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+  "palette": [
+    "#FFF0D5",
+    "#EBC98C",
+    "#F6D5C1",
+    "#E5DDF2"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-008_BaseColor.png",
+  "parts": {
+    "horns": "curved_gold",
+    "crest": "aurora_mane",
+    "tail": "aurora_flame_tail",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.glb"
+}

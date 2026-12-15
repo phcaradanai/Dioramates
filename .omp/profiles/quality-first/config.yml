@@ -1,0 +1,303 @@
+# ============================================================
+# OMP - DIORAMATES PRODUCTION CONFIGURATION
+# Profile: QUALITY-FIRST / Subscription-only / Multi-agent
+# Installed OMP: 19.5.1. Every key below exists in `omp config list` for this version.
+# Switch profiles with .omp/profiles/switch-profile.ps1 (see .omp/profiles/README.md).
+# The Balanced original is kept byte-identical in .omp/profiles/balanced/.
+# ============================================================
+
+# ------------------------------------------------------------
+# 01. MODEL ROLES (subscription providers only:
+#     anthropic = Claude Pro OAuth, openai-codex = ChatGPT Plus OAuth,
+#     opencode-go = OpenCode Go plan). No API-key providers.
+# ------------------------------------------------------------
+
+defaultThinkingLevel: high
+modelRoleStorage: project
+enabledModels: []
+
+modelRoles:
+  # Project Manager / Lead (set explicitly: `null` in Balanced was a no-op,
+  # the global value applied).
+  default: openai-codex/gpt-6.2-sol:high
+
+  # Architecture and planning
+  plan: openai-codex/gpt-6.2-sol:xhigh
+
+  # Production recipes (clearly defined, briefed work). GLM-5.3 supports
+  # low|high|max only and has NO image input.
+  task: opencode-go/glm-5.3:high
+
+  # Custom role: technical research, novel rendering/shader/VFX implementation.
+  render: openai-codex/gpt-6.2-sol:xhigh
+
+  # Premium specialist: animation, physics, behaviour.
+  slow: anthropic/claude-sonnet-5-5:high
+
+  # Visual analysis and composition (image-capable).
+  vision: openai-codex/gpt-6.2-sol:high
+
+  # Custom role: repeatable QA runs (image-capable, cheap).
+  qa: opencode-go/deepseek-v4.1-flash:high
+
+  # Strong reviewer attached to GLM workers (task.agentAdvisor below).
+  advisor: anthropic/claude-sonnet-5-5:high
+
+  judge: openai-codex/gpt-6.2-sol:medium
+
+  # Lightweight utility roles (unchanged from Balanced)
+  smol: opencode-go/deepseek-v4.1-flash:low
+  commit: "@smol"
+  tiny: "@smol"
+  memory: "@smol"
+  widget: "@smol"
+
+  image: openai-codex/gpt-image-2
+  speech: local/phonon-31m
+  dictation: local/fluid-speech-pro
+
+cycleOrder:
+  - default
+  - slow
+  - smol
+
+# ------------------------------------------------------------
+# 02. SUBAGENT ORCHESTRATION
+# ------------------------------------------------------------
+
+task:
+  maxConcurrency: 2
+  maxRecursionDepth: 1
+
+  # Allow the xhigh efforts configured per specialist (Balanced capped at high).
+  maxEffort: xhigh
+
+  # OFF: the orchestrator's lo/med/hi hint would override each specialist's
+  # configured thinkingLevel at launch. Effort is fixed per specialist below.
+  enableEffort: false
+
+  softRequestBudget: 120
+  softRequestBudgetNotice: true
+  maxRuntimeMs: 0
+  batch: true
+  peerMessaging: true
+  agentIdleTtlMs: 300000
+  maxIdleAgents: 4
+
+  # Generic `task` agent never hands off to the smol model.
+  prewalk: false
+
+  # Show the model each subagent actually resolved to in the task widget.
+  showResolvedModelBadge: true
+
+  # Model AND effort per specialist. Highest-precedence routing in OMP 19.5.1
+  # (task.agentModelOverrides > frontmatter model > parent model).
+  agentModelOverrides:
+    technical-artist: "@render"
+    vfx-artist: "openai-codex/gpt-6.2-sol:high"
+    character-motion-artist: "@slow"
+    physics-navigation-engineer: "@slow"
+    visual-qa-reviewer: "@vision"
+    composition-artist: "@vision"
+    3d-artist: "@task"
+    environment-artist: "@task"
+    game-systems-developer: "@task"
+    technical-qa-engineer: "@qa"
+
+  # No unconditional prewalk (hand-off to a cheaper model at first edit) for anyone.
+  agentPrewalk:
+    technical-artist: "off"
+    vfx-artist: "off"
+    character-motion-artist: "off"
+    physics-navigation-engineer: "off"
+    visual-qa-reviewer: "off"
+    composition-artist: "off"
+    3d-artist: "off"
+    environment-artist: "off"
+    game-systems-developer: "off"
+    technical-qa-engineer: "off"
+
+  # No judged (automatic) prewalk either. Frontmatter `prewalk: false` alone does
+  # not stop this path; it is read whenever no unconditional prewalk resolves.
+  agentPrewalkAuto:
+    technical-artist: "off"
+    vfx-artist: "off"
+    character-motion-artist: "off"
+    physics-navigation-engineer: "off"
+    visual-qa-reviewer: "off"
+    composition-artist: "off"
+    3d-artist: "off"
+    environment-artist: "off"
+    game-systems-developer: "off"
+    technical-qa-engineer: "off"
+
+  # Selective strong-model advisor: only the GLM production workers get one.
+  # Strong-model specialists and QA run without (explicit "off").
+  agentAdvisor:
+    3d-artist: "on"
+    environment-artist: "on"
+    game-systems-developer: "on"
+    technical-artist: "off"
+    vfx-artist: "off"
+    character-motion-artist: "off"
+    physics-navigation-engineer: "off"
+    visual-qa-reviewer: "off"
+    composition-artist: "off"
+    technical-qa-engineer: "off"
+
+  # No MCP servers are configured for OMP in this project; keep specialists
+  # explicitly scoped to none so a later global MCP server is not inherited.
+  agentMcp:
+    technical-artist: none
+    vfx-artist: none
+    character-motion-artist: none
+    physics-navigation-engineer: none
+    visual-qa-reviewer: none
+    composition-artist: none
+    3d-artist: none
+    environment-artist: none
+    game-systems-developer: none
+    technical-qa-engineer: none
+
+# ------------------------------------------------------------
+# 03. RETRY - NO SILENT MODEL FALLBACK
+# ------------------------------------------------------------
+
+retry:
+  enabled: true
+  maxRetries: 2
+  baseDelayMs: 1000
+  maxDelayMs: 30000
+
+  # A failing model fails loudly; it is never swapped for another model.
+  # (Balanced evidence: the Composition subagent ran on a fallback after GLM stalled.)
+  modelFallback: false
+  usageAwareFallback: false
+  usageReservePct: 10
+  usageReservePolicy: auto
+  waitForUsageReset: false
+  fallbackRevertPolicy: cooldown-expiry
+
+# Prewalk stays off at session level as well.
+prewalk:
+  enabled: false
+  auto: "off"
+
+# ------------------------------------------------------------
+# 04. PROVIDER EFFICIENCY
+# ------------------------------------------------------------
+
+providers:
+  # Valid values are xhigh|max (Balanced's `high` was ignored with a warning).
+  autoThinkingMaxEffort: xhigh
+  cacheRetention: auto
+  cacheWarming: "off"
+  anthropic:
+    serverSideFallback: false
+
+tier:
+  openai: none
+  anthropic: none
+  google: none
+  devin: none
+  subagent: none
+  advisor: none
+
+# ------------------------------------------------------------
+# 05. ADVISOR (main session stays without one; subagent advisors are
+#     switched on per agent by task.agentAdvisor and inherit this cadence)
+# ------------------------------------------------------------
+
+advisor:
+  enabled: false
+  # Review only the worker's final yield, synchronously, so the worker can still
+  # fix what the advisor finds before it returns. Bounds Claude quota use.
+  reviewMode: agent-end
+  syncBacklog: strict
+
+# ------------------------------------------------------------
+# 06. CONTEXT MANAGEMENT (unchanged: normal compaction preserved)
+# ------------------------------------------------------------
+
+extendedContext: false
+
+contextPromotion:
+  enabled: false
+
+compaction:
+  enabled: true
+  asyncEnabled: false
+  midTurnEnabled: true
+  thresholdTokens: 120000
+  thresholdPercent: -1
+  keepRecentTokens: 16000
+  summaryMaxTokens: 6000
+  autoContinue: true
+
+# The orchestrator protocol (routing, briefs, acceptance gates). Entries must be
+# bare file names; OMP finds them walking from cwd to the repo root. The switch
+# script copies .omp/profiles/quality-first/OMP-QUALITY-PROTOCOL.md to the repo
+# root for this profile and removes it for Balanced. Extra context files also
+# reach task subagents (AGENTS.md does not).
+contextFiles:
+  extra:
+    - OMP-QUALITY-PROTOCOL.md
+
+# ------------------------------------------------------------
+# 07. AUTOMATIC LEARNING - OFF until production recipes are validated
+#     (Balanced only disabled autoContinue; the global layer kept
+#     autolearn.enabled: true, so learn/manage_skill stayed active)
+# ------------------------------------------------------------
+
+autolearn:
+  enabled: false
+  autoContinue: false
+
+# ------------------------------------------------------------
+# 08. SAVED QUOTA RESET CREDITS (unchanged)
+# ------------------------------------------------------------
+
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+  autoRedeemFable: "no"
+
+# ------------------------------------------------------------
+# 09. SECURITY, TOOLS, BROWSER
+# ------------------------------------------------------------
+
+secrets:
+  enabled: "on"
+
+# OMP's own headless Chromium, reached through the `eval` tool's browser prelude.
+browser:
+  enabled: true
+  headless: true
+
+# ------------------------------------------------------------
+# 10. TERMINAL AND MONITORING (unchanged)
+# ------------------------------------------------------------
+
+statusLine:
+  preset: full
+
+display:
+  pinnedAgents: full
+  subagentLivePreview: true
+  toolActivity: concise
+  stepSummaries: false
+
+terminal:
+  showImages: true
+
+images:
+  blockImages: false
+  noAutoResize: false
+
+# ============================================================
+# END OF CONFIGURATION
+# ============================================================

@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-004",
+  "slug": "mossbun",
+  "name": "Mossbun",
+  "family": "pipkin",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#C5D6AD",
+    "#8EA77A",
+    "#F0E7CE",
+    "#B6C68E"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-004_BaseColor.png",
+  "parts": {
+    "ears": "leaf",
+    "tail": "clover_tail",
+    "crown": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-004-mossbun/PIP-004-source.glb"
+}

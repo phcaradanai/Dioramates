@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-007",
+  "slug": "honeyhop",
+  "name": "Honeyhop",
+  "family": "pipkin",
+  "rarity": "rare",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#F3D397",
+    "#D7AA65",
+    "#FFF1C9",
+    "#BD9274"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-007_BaseColor.png",
+  "parts": {
+    "ears": "honey",
+    "tail": "honey_drop",
+    "crown": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-007-honeyhop/PIP-007-source.glb"
+}

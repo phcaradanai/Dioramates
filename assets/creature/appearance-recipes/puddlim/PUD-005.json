@@ -1,0 +1,25 @@
+{
+  "boardId": "PUD-005",
+  "slug": "blue-lagoon",
+  "name": "Blue Lagoon",
+  "family": "puddlim",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+  "palette": [
+    "#90D5D2",
+    "#65B6C3",
+    "#DDF3ED",
+    "#F2B0A8"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-005_BaseColor.png",
+  "parts": {
+    "tail": "whale_tail",
+    "head": "dorsal_fin",
+    "sides": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.glb"
+}

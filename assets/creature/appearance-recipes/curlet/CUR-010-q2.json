@@ -1,0 +1,25 @@
+{
+  "boardId": "CUR-010",
+  "revision": "Q2",
+  "slug": "aurorabloom-q2",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "status": "provisional",
+  "productionMethod": "curved-spine subdivision crystal modeling + crease weights (0.68) + organic mochi-orb body sculpt + UV-painted eyes + 4K->2K grayscale-mask aurora/blush + Non-Color ORM",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E0E9F3",
+    "#A8DCCB",
+    "#DDBCEB",
+    "#F7E5B6"
+  ],
+  "textures": {
+    "baseColor": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_BaseColor.png",
+    "orm": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_ORM.png",
+    "eye": "assets/creature/materials/textures/curlet/q2/T_Curlet_CUR-010-Q2_Eye.png"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/CUR-010-q2-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom-q2/CUR-010-q2-source.glb"
+}

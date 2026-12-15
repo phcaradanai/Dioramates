@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/animation.schema.json",
+  "title": "Pocket Biomes · animation",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "channels": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rest": {
+            "type": "number"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "rest",
+          "min",
+          "max"
+        ]
+      }
+    },
+    "procedural": {
+      "type": "object",
+      "properties": {
+        "breath": {
+          "type": "object",
+          "properties": {
+            "rate": {
+              "type": "number"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "variation": {
+              "default": 0,
+              "description": "How much the rate and the depth of the breathing drift: 0 = a metronome",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "skew": {
+              "default": 0,
+              "description": "Shape of one breath: 0 = even, + = quick in and slow out",
+              "type": "number",
+              "minimum": -0.8,
+              "maximum": 0.8
+            },
+            "sigh": {
+              "default": {
+                "every": [
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              "description": "An occasional deeper breath: how often (s, min and max; 0 = never) and how much deeper",
+              "type": "object",
+              "properties": {
+                "every": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "scale": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "every",
+                "scale"
+              ]
+            }
+          },
+          "required": [
+            "rate",
+            "amount"
+          ]
+        },
+        "blink": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "duration": {
+              "type": "number"
+            },
+            "doubleChance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "duration",
+            "doubleChance"
+          ]
+        },
+        "saccade": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "amount": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "amount"
+          ]
+        },
+        "curlSpring": {
+          "type": "object",
+          "properties": {
+            "stiffness": {
+              "type": "number"
+            },
+            "damping": {
+              "type": "number"
+            },
+            "response": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "stiffness",
+            "damping",
+            "response"
+          ]
+        },
+        "tailSpring": {
+          "type": "object",
+          "properties": {
+            "stiffness": {
+              "type": "number"
+            },
+            "damping": {
+              "type": "number"
+            },
+            "response": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "stiffness",
+            "damping",
+            "response"
+          ]
+        },
+        "leafSpring": {
+          "default": {
+            "stiffness": 70,
+            "damping": 6,
+            "response": 1
+          },
+          "type": "object",
+          "properties": {
+            "stiffness": {
+              "type": "number"
+            },
+            "damping": {
+              "type": "number"
+            },
+            "response": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "stiffness",
+            "damping",
+            "response"
+          ]
+        },
+        "lookAt": {
+          "type": "object",
+          "properties": {
+            "speed": {
+              "type": "number"
+            },
+            "maxYawDeg": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "speed",
+            "maxYawDeg"
+          ]
+        },
+        "gait": {
+          "default": {
+            "enabled": false,
+            "swing": [
+              [
+                0,
+                0.5
+              ],
+              [
+                0.5,
+                1
+              ]
+            ],
+            "maxReach": 0.24,
+            "startPhase": 0
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Planted feet stay planted while the body travels over them"
+            },
+            "swing": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "description": "Per foot (left, right): the part of the walk cycle it is in the air [start, end), as fractions. Must match the walk clip footL / footR tracks"
+            },
+            "maxReach": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Furthest a foot may travel from its home (u)"
+            },
+            "startPhase": {
+              "default": 0,
+              "description": "Where in the walk cycle it starts from rest. 0.25 = one foot mid-swing and the other mid-stance, so both are at home and nothing pops",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "enabled",
+            "swing",
+            "maxReach"
+          ]
+        },
+        "inertia": {
+          "default": {
+            "lean": {
+              "stiffness": 60,
+              "damping": 8,
+              "response": 0
+            },
+            "squash": {
+              "stiffness": 90,
+              "damping": 9,
+              "brake": 0,
+              "landing": 0,
+              "landingMin": 1
+            },
+            "anticipation": {
+              "time": 0,
+              "squash": 0,
+              "lean": 0,
+              "stiffness": 260,
+              "damping": 22
+            }
+          },
+          "type": "object",
+          "properties": {
+            "lean": {
+              "type": "object",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "damping": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "response": {
+                  "type": "number",
+                  "description": "Degrees of pitch per u/s² of acceleration: leans into a start, rocks back when braking, and settles with a little overshoot"
+                }
+              },
+              "required": [
+                "stiffness",
+                "damping",
+                "response"
+              ]
+            },
+            "squash": {
+              "type": "object",
+              "properties": {
+                "stiffness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "damping": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "brake": {
+                  "type": "number",
+                  "description": "Squash per u/s² of braking: weight pushes down when it stops"
+                },
+                "landing": {
+                  "type": "number",
+                  "description": "Squash impulse per u/s of landing speed: a hop absorbs its landing and rebounds"
+                },
+                "landingMin": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Slowest landing that counts (u/s): the little steps of a walk do not, a hop does"
+                }
+              },
+              "required": [
+                "stiffness",
+                "damping",
+                "brake",
+                "landing",
+                "landingMin"
+              ]
+            },
+            "anticipation": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Seconds it crouches before setting off from rest (0 = no wind-up)"
+                },
+                "squash": {
+                  "type": "number",
+                  "description": "How far it sinks while it crouches"
+                },
+                "lean": {
+                  "type": "number",
+                  "description": "Degrees it rocks back while it crouches"
+                },
+                "stiffness": {
+                  "default": 260,
+                  "description": "How quickly the crouch is reached; it springs back up past rest when it sets off",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "damping": {
+                  "default": 22,
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "time",
+                "squash",
+                "lean"
+              ]
+            }
+          },
+          "required": [
+            "lean",
+            "squash",
+            "anticipation"
+          ]
+        },
+        "posture": {
+          "default": {
+            "slump": 0,
+            "droop": 0
+          },
+          "type": "object",
+          "properties": {
+            "slump": {
+              "type": "number",
+              "description": "How much flatter a tired creature sits (squash at zero energy)"
+            },
+            "droop": {
+              "type": "number",
+              "description": "Degrees its leaf droops at zero energy"
+            }
+          },
+          "required": [
+            "slump",
+            "droop"
+          ]
+        },
+        "flight": {
+          "default": {
+            "curlPerVy": 0,
+            "leafPerVy": 0
+          },
+          "type": "object",
+          "properties": {
+            "curlPerVy": {
+              "type": "number",
+              "description": "Degrees of curlBend lagging each m/s of vertical speed in a hop: dragged back while it rises, flopping forward while it falls, settling past rest on touchdown. 0 = none"
+            },
+            "leafPerVy": {
+              "type": "number",
+              "description": "Degrees of leaf lift lagging each m/s of vertical speed in a hop. 0 = none"
+            }
+          },
+          "required": [
+            "curlPerVy",
+            "leafPerVy"
+          ]
+        },
+        "bank": {
+          "default": {
+            "damp": 6,
+            "response": 0,
+            "limit": 2
+          },
+          "type": "object",
+          "properties": {
+            "damp": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "How quickly the bank follows the turn rate (1/s): it eases in and out, never a jerk"
+            },
+            "response": {
+              "type": "number",
+              "description": "Degrees of roll per rad/s of turning: it tips into a turn. 0 = no banking"
+            },
+            "limit": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Fastest turn rate the bank responds to (rad/s)"
+            }
+          },
+          "required": [
+            "damp",
+            "response",
+            "limit"
+          ]
+        },
+        "fade": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "breath",
+        "blink",
+        "saccade",
+        "curlSpring",
+        "tailSpring",
+        "lookAt",
+        "fade"
+      ]
+    },
+    "clips": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "tracks": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                ]
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "t": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "t",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "duration",
+          "loop",
+          "tracks"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "channels",
+    "procedural",
+    "clips"
+  ]
+}

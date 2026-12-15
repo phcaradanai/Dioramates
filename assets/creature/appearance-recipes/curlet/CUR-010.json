@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-010",
+  "slug": "aurorabloom",
+  "name": "Aurorabloom",
+  "family": "curlet",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#E0E9F3",
+    "#A8DCCB",
+    "#DDBCEB",
+    "#F7E5B6"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/curlet/T_Curlet_CUR-010_BaseColor.png",
+  "parts": {
+    "crown": "aurora_crystal_lotus",
+    "sides": "crystal_buds",
+    "tail": "aurora_crystal",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-010-aurorabloom/CUR-010-source.glb"
+}

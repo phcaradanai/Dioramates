@@ -1,0 +1,62 @@
+{
+  "base_revision": "c706ba4 (CUR-004-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 11,
+  "hashes": {
+    "CUR-004_body": {
+      "before": "9b71153d7ea846fe03f29852ffd4cf0af131245c86b53d8e1732509b1c6473a4",
+      "after": "9b71153d7ea846fe03f29852ffd4cf0af131245c86b53d8e1732509b1c6473a4",
+      "match": true
+    },
+    "CUR-004_mouth": {
+      "before": "4bb8e2ff474ccccfe6f9033efacfff161d2a96d0972998c50c334ff222970d45",
+      "after": "4bb8e2ff474ccccfe6f9033efacfff161d2a96d0972998c50c334ff222970d45",
+      "match": true
+    },
+    "CUR-004_cheek_l": {
+      "before": "aeaab60cdffe437cf9e735e041f5eb963e8ab5caf01562a8e64f4404f9d64951",
+      "after": "aeaab60cdffe437cf9e735e041f5eb963e8ab5caf01562a8e64f4404f9d64951",
+      "match": true
+    },
+    "CUR-004_cheek_r": {
+      "before": "42beef08ff1fb5dc204215dbfdd8363ebc1e1cee12ae768b64960ffc89ad0b80",
+      "after": "42beef08ff1fb5dc204215dbfdd8363ebc1e1cee12ae768b64960ffc89ad0b80",
+      "match": true
+    },
+    "CUR-004_foot_l": {
+      "before": "8cbb4fe4973b0fc901d0c10543100ea32ed812d422db64962bbb429068760b6a",
+      "after": "8cbb4fe4973b0fc901d0c10543100ea32ed812d422db64962bbb429068760b6a",
+      "match": true
+    },
+    "CUR-004_foot_r": {
+      "before": "62b4f3cdf728d23c5161728e9cb66712dfa55eaa57046944b34d1c4bb5dc5a54",
+      "after": "62b4f3cdf728d23c5161728e9cb66712dfa55eaa57046944b34d1c4bb5dc5a54",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "20faf84356457eebdbf7df3f94d7adb2572eeb1b38c3d208aa3cd2f60fb9c262",
+      "after": "20faf84356457eebdbf7df3f94d7adb2572eeb1b38c3d208aa3cd2f60fb9c262",
+      "match": true
+    },
+    "socket_crown_l": {
+      "before": "301d8e804cd4d1ed4875af0f2c62dc85e7f9b9351bd76583808f36689b0dab61",
+      "after": "301d8e804cd4d1ed4875af0f2c62dc85e7f9b9351bd76583808f36689b0dab61",
+      "match": true
+    },
+    "socket_crown_r": {
+      "before": "117c4227af62cfe532a814c32da9546c7a59e5dd4f1d8a4d23c9ff302736736b",
+      "after": "117c4227af62cfe532a814c32da9546c7a59e5dd4f1d8a4d23c9ff302736736b",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "79c8c7dfaba5689e115a502b2dc45d6508255dbcc78d83a359570762066052de",
+      "after": "79c8c7dfaba5689e115a502b2dc45d6508255dbcc78d83a359570762066052de",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "98b8b9458b2ec240a8d38550524900984930c417f3e30c006108b40319e49f5d",
+      "after": "98b8b9458b2ec240a8d38550524900984930c417f3e30c006108b40319e49f5d",
+      "match": true
+    }
+  }
+}

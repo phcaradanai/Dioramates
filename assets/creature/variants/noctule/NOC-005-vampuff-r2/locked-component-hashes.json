@@ -1,0 +1,92 @@
+{
+  "base_revision": "c706ba4 (NOC-005-source.blend)",
+  "all_locked_components_identical": true,
+  "locked_count": 17,
+  "hashes": {
+    "NOC-005_body": {
+      "before": "4bcaec2d70ba4ece831f8b24510353320085949c3cfd8807e6c85294ccd883b8",
+      "after": "4bcaec2d70ba4ece831f8b24510353320085949c3cfd8807e6c85294ccd883b8",
+      "match": true
+    },
+    "NOC-005_mouth": {
+      "before": "e142eb275be0941bbfe4beb14e6ae62d01ef1ebd68611f3c547ab2939b80d78d",
+      "after": "e142eb275be0941bbfe4beb14e6ae62d01ef1ebd68611f3c547ab2939b80d78d",
+      "match": true
+    },
+    "NOC-005_cheek_l": {
+      "before": "c971692d7f1ae6a63e1b6da07e2e3a5d608eba5d86ee04c3e5130dc69f3d7f3b",
+      "after": "c971692d7f1ae6a63e1b6da07e2e3a5d608eba5d86ee04c3e5130dc69f3d7f3b",
+      "match": true
+    },
+    "NOC-005_cheek_r": {
+      "before": "ac2cc1127110213ac10688c0548aaaf57d5fac53408627523236c78e7a156284",
+      "after": "ac2cc1127110213ac10688c0548aaaf57d5fac53408627523236c78e7a156284",
+      "match": true
+    },
+    "NOC-005_foot_bl": {
+      "before": "ccd8b8e12b377f0b67c304371c6559ca766b1ff3393b4a07a9bf2cd6468dd1da",
+      "after": "ccd8b8e12b377f0b67c304371c6559ca766b1ff3393b4a07a9bf2cd6468dd1da",
+      "match": true
+    },
+    "NOC-005_foot_br": {
+      "before": "78aa2e5fbbe5feddf539e28884a7a548f6896ccbe5467fe728fa44592cf0b07b",
+      "after": "78aa2e5fbbe5feddf539e28884a7a548f6896ccbe5467fe728fa44592cf0b07b",
+      "match": true
+    },
+    "NOC-005_foot_fl": {
+      "before": "83aa016dea291939b0dc9ae19d396e0fafb7cb729bc0dc41dd160df156350091",
+      "after": "83aa016dea291939b0dc9ae19d396e0fafb7cb729bc0dc41dd160df156350091",
+      "match": true
+    },
+    "NOC-005_foot_fr": {
+      "before": "c086e506c35f1947e6d5a419c9fd5579372340471aefb3146240a6aab153a5f3",
+      "after": "c086e506c35f1947e6d5a419c9fd5579372340471aefb3146240a6aab153a5f3",
+      "match": true
+    },
+    "socket_ear_l": {
+      "before": "1dbae597c77d5dca4bea97777e8b253eaa1ae0e4981347b6d5f69c05d3d617ce",
+      "after": "1dbae597c77d5dca4bea97777e8b253eaa1ae0e4981347b6d5f69c05d3d617ce",
+      "match": true
+    },
+    "socket_ear_r": {
+      "before": "d9540e793302da526899a0f153a4e8b14ec21ebb81d1dc8545911f60412cb2c7",
+      "after": "d9540e793302da526899a0f153a4e8b14ec21ebb81d1dc8545911f60412cb2c7",
+      "match": true
+    },
+    "socket_face_center": {
+      "before": "38678bac3978765a8378573ead1cd952c3338c6fbe6250998410f941b8453296",
+      "after": "38678bac3978765a8378573ead1cd952c3338c6fbe6250998410f941b8453296",
+      "match": true
+    },
+    "socket_head_top": {
+      "before": "e721ed0b3e1e8b823e48c7098aa30a5c09e8854c27f26ddee7b94461e4e31d65",
+      "after": "e721ed0b3e1e8b823e48c7098aa30a5c09e8854c27f26ddee7b94461e4e31d65",
+      "match": true
+    },
+    "socket_tail_root": {
+      "before": "f7ec1a25a23a51b67b78d567351df45ff0cb0feb5cd30cb297a80387caea1f58",
+      "after": "f7ec1a25a23a51b67b78d567351df45ff0cb0feb5cd30cb297a80387caea1f58",
+      "match": true
+    },
+    "socket_wing_l": {
+      "before": "830cd5580fbb03030027e82ba4c3ad2fe0540d813d779633f3dd71d5bea519fd",
+      "after": "830cd5580fbb03030027e82ba4c3ad2fe0540d813d779633f3dd71d5bea519fd",
+      "match": true
+    },
+    "socket_wing_r": {
+      "before": "a37c16787d5bb9099c9b90f88109be9fbb7542e236df30e86273ca9d7af719a1",
+      "after": "a37c16787d5bb9099c9b90f88109be9fbb7542e236df30e86273ca9d7af719a1",
+      "match": true
+    },
+    "NOC-005_fang_-1": {
+      "before": "3147de304bb828ddc95147624002154050a84885467be470ed9d3ebd98664707",
+      "after": "3147de304bb828ddc95147624002154050a84885467be470ed9d3ebd98664707",
+      "match": true
+    },
+    "NOC-005_fang_1": {
+      "before": "bccf59d87b59ca3acd04157d1f93d2c7ed51948feaf983459c51729370f43b6b",
+      "after": "bccf59d87b59ca3acd04157d1f93d2c7ed51948feaf983459c51729370f43b6b",
+      "match": true
+    }
+  }
+}

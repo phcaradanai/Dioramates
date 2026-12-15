@@ -1,0 +1,95 @@
+{
+  "$schema": "../schemas/economy.schema.json",
+  "meta": {
+    "id": "economy",
+    "title": "Economy, Rarity & Gacha",
+    "version": 2,
+    "status": "provisional",
+    "bible": "08-economy-rarity-gacha.md",
+    "notes": "MVP pacing starts with a free familiar Curlet. Paid eggs roll the provisional 55/28/12/4/1 rarity curve including the legendary Aurora Veil. Offline accrual is capped at 8 h × 0.5 efficiency. Collection capsules and capacity costs live in collection.json."
+  },
+  "currency": { "id": "dew", "name": "Dewdrop", "plural": "Dewdrops", "icon": "droplet" },
+  "rarities": {
+    "common": { "label": "Common", "color": "rarity_common", "weight": 55, "pointsMultiplier": 1, "order": 0 },
+    "uncommon": { "label": "Uncommon", "color": "rarity_uncommon", "weight": 28, "pointsMultiplier": 1.25, "order": 1 },
+    "rare": { "label": "Rare", "color": "rarity_rare", "weight": 12, "pointsMultiplier": 1.6, "order": 2 },
+    "epic": { "label": "Epic", "color": "rarity_epic", "weight": 4, "pointsMultiplier": 2.2, "order": 3 },
+    "legendary": { "label": "Legendary", "color": "rarity_legendary", "weight": 1, "pointsMultiplier": 3, "order": 4 }
+  },
+  "passive": {
+    "moodBonus": 0.25,
+    "sleepMultiplier": 0.6,
+    "offlineEfficiency": 0.5,
+    "offlineCapHours": 8,
+    "popupEvery": [35, 70]
+  },
+  "eggs": {
+    "meadow_egg": {
+      "label": "Meadow Egg",
+      "cost": 40,
+      "hatchMinutes": 2.5,
+      "pool": [
+        { "species": "curlet", "weight": 1 },
+        { "species": "pipkin", "weight": 1 },
+        { "species": "puddlim", "weight": 1 },
+        { "species": "cinderpuff", "weight": 1 },
+        { "species": "nimbus", "weight": 1 },
+        { "species": "noctule", "weight": 1 }
+      ],
+      "rarityWeights": { "common": 55, "uncommon": 28, "rare": 12, "epic": 4, "legendary": 1 },
+      "status": "provisional"
+    },
+    "gilded_egg": {
+      "label": "Gilded Egg",
+      "cost": 120,
+      "hatchMinutes": 3,
+      "pool": [
+        { "species": "curlet", "weight": 1 },
+        { "species": "pipkin", "weight": 1 },
+        { "species": "puddlim", "weight": 1 },
+        { "species": "cinderpuff", "weight": 1 },
+        { "species": "nimbus", "weight": 1 },
+        { "species": "noctule", "weight": 1 }
+      ],
+      "rarityWeights": { "common": 55, "uncommon": 28, "rare": 12, "epic": 4, "legendary": 1 },
+      "status": "provisional"
+    }
+  },
+  "colorGacha": {
+    "cost": 80,
+    "rerollCost": 40,
+    "status": "provisional",
+    "note": "Rolls a creature colour variant using rarity weights; same silhouette guaranteed by construction."
+  },
+  "objectVariants": [
+    { "object": "tree_round", "variant": "autumn", "cost": 240, "status": "provisional" },
+    { "object": "tree_round", "variant": "sakura", "cost": 400, "status": "provisional" },
+    { "object": "mushroom_cluster", "variant": "glowcap", "cost": 160, "status": "provisional" },
+    { "object": "bush_round", "variant": "berry", "cost": 80, "status": "provisional" }
+  ],
+  "tileUnlocks": [
+    { "id": "expand_meadow", "label": "Extra meadow slab", "type": "meadow", "cost": 260, "status": "provisional" },
+    { "id": "expand_pond", "label": "Second pond", "type": "pond", "cost": 480, "status": "provisional" },
+    { "id": "expand_path", "label": "Path extension", "type": "path_straight", "cost": 120, "status": "provisional" }
+  ],
+  "incubator": { "startSlots": 1, "maxSlots": 3, "slotCost": 90 },
+  "onboarding": { "firstEgg": "meadow_egg", "firstEggHatchMinutes": 0.34 },
+  "hatchNames": [
+    "Pip",
+    "Bramble",
+    "Fern",
+    "Clove",
+    "Nettle",
+    "Wren",
+    "Sorrel",
+    "Tansy",
+    "Moss",
+    "Pebble",
+    "Dill",
+    "Poppy",
+    "Sage",
+    "Thistle",
+    "Juniper",
+    "Reed"
+  ]
+}

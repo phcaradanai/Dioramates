@@ -1,0 +1,28 @@
+{
+  "boardId": "NIM-003",
+  "slug": "peachsky",
+  "name": "Peachsky",
+  "family": "nimbus",
+  "rarity": "common",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/nimbus/NIM-003-peachsky-q4-r01/NIM-003-q4-r01.runtime.glb",
+  "palette": [
+    "#F4D1BB",
+    "#EAB4AC",
+    "#F9E5D1",
+    "#DDA2AE"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "crown": "swirl_bun",
+    "sides": null,
+    "tail": null,
+    "expression": "happy_arc"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-003-peachsky-q4-r01/NIM-003-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-003-peachsky-q4-r01/NIM-003-q4-r01.runtime.glb",
+  "recipeId": "NIM-003-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "9638e0b"
+}

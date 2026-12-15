@@ -1,0 +1,25 @@
+{
+  "boardId": "PIP-002",
+  "slug": "coco",
+  "name": "Coco",
+  "family": "pipkin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/pipkin/pipkin-source.glb",
+  "palette": [
+    "#BC947C",
+    "#F1DCC6",
+    "#926C5D",
+    "#E9B7B2"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/pipkin/T_Pipkin_PIP-002_BaseColor.png",
+  "parts": {
+    "ears": "asym_fold",
+    "tail": "bob",
+    "crown": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.blend",
+  "sourceGlb": "assets/creature/variants/pipkin/PIP-002-coco/PIP-002-source.glb"
+}

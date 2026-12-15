@@ -1,0 +1,213 @@
+{
+  "$schema": "../schemas/materials.schema.json",
+  "meta": {
+    "id": "materials",
+    "title": "Material Library",
+    "version": 1,
+    "status": "provisional",
+    "bible": "03-geometry-material-color.md",
+    "notes": "Soft matte 'painted vinyl / clay' look. Roughness >= 0.5 for everything except water and pearl finishes. Colours reference palette keys only."
+  },
+  "materials": {
+    "grass_cap": { "color": "grass_top", "roughness": 0.9, "envIntensity": 0.55, "groundBake": true },
+    "soil": { "color": "soil", "roughness": 0.92, "envIntensity": 0.4 },
+    "sand": { "color": "sand", "roughness": 0.9, "envIntensity": 0.45, "groundBake": true },
+    "path_stone": { "color": "path_stone", "roughness": 0.82, "envIntensity": 0.5, "groundBake": true },
+    "path_stone_alt": { "color": "path_stone_alt", "roughness": 0.85, "envIntensity": 0.5, "groundBake": true },
+    "stone": { "color": "stone", "roughness": 0.8, "envIntensity": 0.55 },
+    "stone_light": { "color": "stone_light", "roughness": 0.8, "envIntensity": 0.55 },
+    "stone_dark": { "color": "stone_dark", "roughness": 0.82, "envIntensity": 0.5 },
+    "moss": { "color": "moss", "roughness": 0.95, "envIntensity": 0.45 },
+    "bark": { "color": "bark", "roughness": 0.86, "envIntensity": 0.45 },
+    "bark_dark": { "color": "bark_dark", "roughness": 0.88, "envIntensity": 0.4 },
+    "bridge_wood": { "color": "bridge_wood", "roughness": 0.76, "envIntensity": 0.55 },
+    "bridge_wood_dark": { "color": "bridge_wood_dark", "roughness": 0.8, "envIntensity": 0.5 },
+    "lantern_globe": {
+      "color": "lantern_glow",
+      "roughness": 0.38,
+      "envIntensity": 0.7,
+      "emissive": "bud_glow",
+      "emissiveIntensity": 0.45,
+      "nightEmissive": 2.1
+    },
+    "nest_dome": { "color": "nest_dome", "roughness": 0.82, "envIntensity": 0.55 },
+    "nest_dome_shade": { "color": "nest_dome_shade", "roughness": 0.85, "envIntensity": 0.5 },
+    "nest_basket": { "color": "nest_basket", "roughness": 0.84, "envIntensity": 0.5 },
+    "nest_cushion": {
+      "color": "nest_cushion",
+      "type": "physical",
+      "roughness": 0.78,
+      "sheen": 0.55,
+      "sheenRoughness": 0.5,
+      "sheenColor": "highlight",
+      "envIntensity": 0.55
+    },
+    "moonbell_bark": { "color": "moonbell_bark", "roughness": 0.78, "envIntensity": 0.55 },
+    "moonbell_petal": {
+      "color": "moonbell_lavender",
+      "roughness": 0.62,
+      "envIntensity": 0.65,
+      "emissive": "moonbell_lavender",
+      "emissiveIntensity": 0.08,
+      "nightEmissive": 0.55
+    },
+    "leaf_moonbell_petal": { "extends": "moonbell_petal", "cutaway": true },
+    "leaf_moonbell_glow": {
+      "color": "lantern_glow",
+      "roughness": 0.45,
+      "envIntensity": 0.7,
+      "cutaway": true,
+      "emissive": "bud_glow",
+      "emissiveIntensity": 0.35,
+      "nightEmissive": 1.35
+    },
+    "lavender_sprout": { "color": "moonbell_lavender_deep", "roughness": 0.74, "envIntensity": 0.58, "snowCatch": true },
+    "mush_lavender": { "color": "moonbell_lavender", "roughness": 0.58, "envIntensity": 0.68 },
+    "mush_lavender_deep": { "color": "moonbell_lavender_deep", "roughness": 0.6, "envIntensity": 0.65 },
+    "mush_pink": { "color": "flower_pink", "roughness": 0.58, "envIntensity": 0.68 },
+    "waterfall_sheet": {
+      "color": "water_shallow",
+      "roughness": 0.24,
+      "envIntensity": 0.85,
+      "emissive": "water_shallow",
+      "emissiveIntensity": 0.1,
+      "waterFlow": [0, -1.6]
+    },
+    "waterfall_foam": {
+      "color": "water_foam",
+      "roughness": 0.52,
+      "envIntensity": 0.65,
+      "emissive": "water_foam",
+      "emissiveIntensity": 0.08
+    },
+    "wood_ring": { "color": "wood_ring", "roughness": 0.8, "envIntensity": 0.5 },
+    "leaf_a": { "color": "leaf_green_a", "roughness": 0.78, "envIntensity": 0.6, "cutaway": true },
+    "leaf_b": { "color": "leaf_green_b", "roughness": 0.78, "envIntensity": 0.6, "cutaway": true },
+    "leaf_c": { "color": "leaf_green_c", "roughness": 0.8, "envIntensity": 0.55, "cutaway": true },
+    "leaf_autumn_a": { "extends": "leaf_a", "color": "leaf_autumn_a", "cutaway": true },
+    "leaf_autumn_b": { "extends": "leaf_b", "color": "leaf_autumn_b", "cutaway": true },
+    "leaf_autumn_c": { "extends": "leaf_c", "color": "leaf_autumn_c", "cutaway": true },
+    "leaf_sakura_a": { "extends": "leaf_a", "color": "leaf_sakura_a", "cutaway": true },
+    "leaf_sakura_b": { "extends": "leaf_b", "color": "leaf_sakura_b", "cutaway": true },
+    "leaf_sakura_c": { "extends": "leaf_c", "color": "leaf_sakura_c", "cutaway": true },
+    "blossom": { "color": "flower_white", "roughness": 0.7, "envIntensity": 0.6, "snowCatch": true },
+    "pine_a": { "color": "pine_a", "roughness": 0.8, "envIntensity": 0.55, "cutaway": true },
+    "pine_b": { "color": "pine_b", "roughness": 0.8, "envIntensity": 0.55, "cutaway": true },
+    "bush_a": { "color": "bush_a", "roughness": 0.8, "envIntensity": 0.55, "snowCatch": true },
+    "bush_b": { "color": "bush_b", "roughness": 0.8, "envIntensity": 0.55, "snowCatch": true },
+    "berry": { "color": "berry", "roughness": 0.45, "envIntensity": 0.8 },
+    "mush_cap": { "color": "mush_cap", "roughness": 0.55, "envIntensity": 0.7 },
+    "mush_spot": {
+      "color": "mush_spot",
+      "roughness": 0.6,
+      "envIntensity": 0.6,
+      "emissive": "mush_spot",
+      "emissiveIntensity": 0,
+      "nightEmissive": 0.35
+    },
+    "mush_stem": { "color": "mush_stem", "roughness": 0.75, "envIntensity": 0.55 },
+    "glowcap": {
+      "color": "glowcap",
+      "roughness": 0.5,
+      "envIntensity": 0.7,
+      "emissive": "glowcap",
+      "emissiveIntensity": 0.05,
+      "nightEmissive": 1.1
+    },
+    "glowcap_spot": {
+      "color": "glowcap_spot",
+      "roughness": 0.5,
+      "emissive": "glowcap_spot",
+      "emissiveIntensity": 0.1,
+      "nightEmissive": 1.6
+    },
+    "petal": { "color": "flower_pink", "roughness": 0.7, "envIntensity": 0.6, "snowCatch": true },
+    "petal_white": { "extends": "petal", "color": "flower_white" },
+    "petal_yellow": { "extends": "petal", "color": "flower_yellow" },
+    "petal_lilac": { "extends": "petal", "color": "flower_lilac" },
+    "petal_coral": { "extends": "petal", "color": "flower_coral" },
+    "flower_center": { "color": "flower_center", "roughness": 0.65, "envIntensity": 0.6, "snowCatch": true },
+    "stem": { "color": "grass_shade", "roughness": 0.85, "envIntensity": 0.5, "snowCatch": true },
+    "reed": { "color": "reed", "roughness": 0.85, "envIntensity": 0.5, "snowCatch": true },
+    "reed_head": { "color": "reed_head", "roughness": 0.9, "envIntensity": 0.45, "snowCatch": true },
+    "lily_pad": { "color": "lily_pad", "roughness": 0.55, "envIntensity": 0.75 },
+    "lily_flower": { "color": "lily_flower", "roughness": 0.6, "envIntensity": 0.65 },
+    "grass_tuft_a": { "color": "grass_tuft_a", "roughness": 0.9, "envIntensity": 0.5, "wind": 1 },
+    "grass_tuft_b": { "color": "grass_tuft_b", "roughness": 0.9, "envIntensity": 0.5, "wind": 1 },
+    "face_ink": { "color": "face_ink", "roughness": 0.3, "envIntensity": 0.9 },
+    "highlight": {
+      "color": "highlight",
+      "roughness": 0.4,
+      "envIntensity": 0.5,
+      "emissive": "highlight",
+      "emissiveIntensity": 0.35
+    },
+    "cheek": { "color": "cheek", "roughness": 0.7, "envIntensity": 0.5 },
+    "mouth_inner": { "color": "mouth_inner", "roughness": 0.6, "envIntensity": 0.4 },
+    "cloud": { "color": "cloud", "roughness": 1, "envIntensity": 0.35, "emissive": "cloud", "emissiveIntensity": 0.12 },
+    "scatter_white": {
+      "color": "base_white",
+      "roughness": 0.85,
+      "envIntensity": 0.5,
+      "note": "Instanced scatter (grass, pebbles, stems): hue comes from palette-driven instance/vertex colours",
+      "groundBake": true
+    },
+    "scatter_blade": {
+      "color": "base_white",
+      "roughness": 0.85,
+      "envIntensity": 0.5,
+      "note": "Instanced grass tufts: scatter_white plus snow burying the blade bases and dusting the tips",
+      "groundBake": true,
+      "snowBlade": true
+    },
+    "scatter_petal": {
+      "color": "base_white",
+      "roughness": 0.7,
+      "envIntensity": 0.6,
+      "note": "Instanced flower heads: hue = palette flower colour per instance"
+    }
+  },
+  "finishes": {
+    "vinyl": {
+      "type": "physical",
+      "roughness": 0.55,
+      "sheen": 0.3,
+      "sheenRoughness": 0.65,
+      "sheenColor": "highlight",
+      "envIntensity": 0.85,
+      "note": "Default soft designer-toy vinyl"
+    },
+    "velvet": {
+      "type": "physical",
+      "roughness": 0.78,
+      "sheen": 0.75,
+      "sheenRoughness": 0.45,
+      "sheenColor": "highlight",
+      "envIntensity": 0.6,
+      "note": "Plush, flocked finish"
+    },
+    "pearl": {
+      "type": "physical",
+      "roughness": 0.36,
+      "sheen": 0.2,
+      "sheenRoughness": 0.5,
+      "sheenColor": "highlight",
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.35,
+      "iridescence": 0.55,
+      "envIntensity": 1.05,
+      "note": "Rare pearlescent finish"
+    },
+    "starlit": {
+      "type": "physical",
+      "roughness": 0.48,
+      "sheen": 0.45,
+      "sheenRoughness": 0.5,
+      "sheenColor": "curl_sky",
+      "clearcoat": 0.2,
+      "clearcoatRoughness": 0.4,
+      "envIntensity": 0.95,
+      "note": "Epic finish: cool sheen + brighter bud at night"
+    }
+  }
+}

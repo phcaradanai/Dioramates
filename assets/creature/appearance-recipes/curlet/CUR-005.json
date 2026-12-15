@@ -1,0 +1,26 @@
+{
+  "boardId": "CUR-005",
+  "slug": "bloomie",
+  "name": "Bloomie",
+  "family": "curlet",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/curlet-hero.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#F8DFAC",
+    "#ECA7BE",
+    "#A6C59A",
+    "#FFF4DE"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "crown": "five_petal_bloom",
+    "sides": "petal_pair",
+    "tail": "puff",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-005-bloomie/CUR-005-source.glb"
+}

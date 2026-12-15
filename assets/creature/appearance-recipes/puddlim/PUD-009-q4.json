@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-009",
+  "recipeId": "PUD-009-q4",
+  "slug": "pearlescent",
+  "name": "Pearlescent",
+  "family": "puddlim",
+  "rarity": "legendary",
+  "revision": "q4",
+  "approvedRevision": "q4-r03",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "b238c49",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#E7EEF2",
+    "#B6DED8",
+    "#D7C8EB",
+    "#F5E7CD"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud009-q4/T_Puddlim_PUD-009-Q4_ORM.png",
+  "parts": {
+    "tail": "shell_tail",
+    "head": "pearl_buds",
+    "sides": "pearl_fins",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "metrics": {
+    "total_tris": 13580,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

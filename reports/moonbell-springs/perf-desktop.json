@@ -1,0 +1,257 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T05:28:14.003Z",
+  "secondsPerTier": 8,
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = user interacting (fpsActive), idle = ambient after adaptive.idleAfterSeconds (fpsIdle), background = deep idle after 6× that (fpsBackground). A hidden window renders nothing and simulates at adaptive.hiddenSimHz.",
+  "firstFrameMs": 3414,
+  "results": [
+    {
+      "tier": "eco",
+      "phase": "active",
+      "fps": 21.95,
+      "frameMs": 124.14,
+      "frameP95Ms": 839.5,
+      "frameMaxMs": 3338.9,
+      "gpuMs": 0.926,
+      "gpuMaxMs": 1.25,
+      "simMs": 1.12,
+      "renderMs": 123.03,
+      "calls": 183.5,
+      "triangles": 181584,
+      "heapMB": 47.07,
+      "cpuPercent": 4.29,
+      "memMB": 926.7,
+      "byType": {
+        "Browser": {
+          "cpu": 0.04,
+          "memMB": 124.9
+        },
+        "GPU": {
+          "cpu": 3.03,
+          "memMB": 400.2
+        },
+        "Utility": {
+          "cpu": 0.03,
+          "memMB": 47.6
+        },
+        "Tab": {
+          "cpu": 1.19,
+          "memMB": 353.9
+        }
+      }
+    },
+    {
+      "tier": "eco",
+      "phase": "idle",
+      "fps": 14.75,
+      "frameMs": 4.98,
+      "frameP95Ms": 7,
+      "frameMaxMs": 8,
+      "gpuMs": 0.888,
+      "gpuMaxMs": 1.03,
+      "simMs": 1.54,
+      "renderMs": 3.44,
+      "calls": 185.75,
+      "triangles": 183494.5,
+      "heapMB": 39.63,
+      "cpuPercent": 1.51,
+      "memMB": 873,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 124.7
+        },
+        "GPU": {
+          "cpu": 0.69,
+          "memMB": 373.2
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 47.7
+        },
+        "Tab": {
+          "cpu": 0.81,
+          "memMB": 327.4
+        }
+      }
+    },
+    {
+      "tier": "medium",
+      "phase": "active",
+      "fps": 59.82,
+      "frameMs": 6,
+      "frameP95Ms": 7.42,
+      "frameMaxMs": 9.4,
+      "gpuMs": 8.362,
+      "gpuMaxMs": 14.87,
+      "simMs": 1.13,
+      "renderMs": 4.87,
+      "calls": 351,
+      "triangles": 347971.5,
+      "heapMB": 37.9,
+      "cpuPercent": 5.84,
+      "memMB": 902,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 124.8
+        },
+        "GPU": {
+          "cpu": 2.99,
+          "memMB": 398.2
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 47.7
+        },
+        "Tab": {
+          "cpu": 2.84,
+          "memMB": 331.3
+        }
+      }
+    },
+    {
+      "tier": "medium",
+      "phase": "idle",
+      "fps": 29.27,
+      "frameMs": 5.52,
+      "frameP95Ms": 7.63,
+      "frameMaxMs": 9.4,
+      "gpuMs": 3.277,
+      "gpuMaxMs": 7.4,
+      "simMs": 1.32,
+      "renderMs": 4.2,
+      "calls": 350.5,
+      "triangles": 356239,
+      "heapMB": 41.95,
+      "cpuPercent": 3.06,
+      "memMB": 903.6,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 125.7
+        },
+        "GPU": {
+          "cpu": 1.6,
+          "memMB": 398.2
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 47.7
+        },
+        "Tab": {
+          "cpu": 1.45,
+          "memMB": 332.1
+        }
+      }
+    },
+    {
+      "tier": "high",
+      "phase": "active",
+      "fps": 59.8,
+      "frameMs": 5.78,
+      "frameP95Ms": 7.4,
+      "frameMaxMs": 7.9,
+      "gpuMs": 3.095,
+      "gpuMaxMs": 4.53,
+      "simMs": 0.99,
+      "renderMs": 4.79,
+      "calls": 360,
+      "triangles": 375316,
+      "heapMB": 41.25,
+      "cpuPercent": 5.87,
+      "memMB": 882.6,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 104.2
+        },
+        "GPU": {
+          "cpu": 2.97,
+          "memMB": 397.2
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 47.6
+        },
+        "Tab": {
+          "cpu": 2.89,
+          "memMB": 333.6
+        }
+      }
+    },
+    {
+      "tier": "high",
+      "phase": "idle",
+      "fps": 29.9,
+      "frameMs": 7.74,
+      "frameP95Ms": 14.47,
+      "frameMaxMs": 21,
+      "gpuMs": 4.036,
+      "gpuMaxMs": 13.15,
+      "simMs": 1.12,
+      "renderMs": 6.62,
+      "calls": 369,
+      "triangles": 366522,
+      "heapMB": 38.35,
+      "cpuPercent": 4.22,
+      "memMB": 883.5,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 104.7
+        },
+        "GPU": {
+          "cpu": 2.21,
+          "memMB": 397.2
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 47.6
+        },
+        "Tab": {
+          "cpu": 2,
+          "memMB": 334
+        }
+      }
+    }
+  ]
+}

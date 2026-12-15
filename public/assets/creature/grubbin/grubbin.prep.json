@@ -1,0 +1,77 @@
+{
+  "id": "grubbin",
+  "sourceFile": "assets/creature/grubbin/grubbin-source.glb",
+  "sourceSha256": "70ca2e84c451b06ae7abebbe5df4dbef5bf5b0d395502ac03c46700e0e3f8088",
+  "tris": 7240,
+  "bboxMetres": {
+    "min": [
+      -0.3233,
+      0.0,
+      -0.2809
+    ],
+    "max": [
+      0.3233,
+      0.438,
+      0.293955
+    ]
+  },
+  "height": 0.438,
+  "footContacts": [
+    {
+      "name": "grubbin_foot_l",
+      "pos": [
+        -0.155,
+        0.0,
+        0.205
+      ]
+    },
+    {
+      "name": "grubbin_foot_r",
+      "pos": [
+        0.155,
+        0.0,
+        0.205
+      ]
+    }
+  ],
+  "sockets": {
+    "head_top": [
+      0.0,
+      0.438,
+      -0.0
+    ],
+    "snout": [
+      0.0,
+      0.258,
+      0.255
+    ],
+    "face_center": [
+      0.0,
+      0.258,
+      0.255
+    ],
+    "tail_root": [
+      0.0,
+      0.13,
+      -0.265
+    ]
+  },
+  "colliderRadius": 0.258685,
+  "colliderHeight": 0.438,
+  "meshes": [
+    "grubbin_body",
+    "grubbin_cheek_l",
+    "grubbin_cheek_r",
+    "grubbin_eye_l",
+    "grubbin_eye_r",
+    "grubbin_foot_l",
+    "grubbin_foot_r",
+    "grubbin_nose"
+  ],
+  "materialSlots": [
+    "Mat_Grubbin_Body",
+    "Mat_Grubbin_Cheek",
+    "Mat_Grubbin_Ink",
+    "Mat_Grubbin_Star"
+  ]
+}

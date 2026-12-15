@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-005",
+  "slug": "thunderbun",
+  "name": "Thunderbun",
+  "family": "nimbus",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#9290A9",
+    "#B7B5CB",
+    "#EAD69B",
+    "#DDB0C0"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-005_BaseColor.png",
+  "parts": {
+    "crown": "bolt_horns",
+    "sides": null,
+    "tail": null,
+    "expression": "cheeky_brows"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-005-thunderbun/NIM-005-source.glb"
+}

@@ -1,0 +1,606 @@
+{
+  "$schema": "../../schemas/behavior.schema.json",
+  "meta": {
+    "id": "curlet.behavior",
+    "title": "Curlet — needs, behaviours and reactions",
+    "version": 1,
+    "status": "candidate",
+    "bible": "05-creature-identity-behavior.md",
+    "notes": "Utility AI. Needs change per minute by mode; behaviours are scored from needs and time of day, then picked by softmax with a repeat penalty and per-behaviour cooldowns. Steps form a tiny DSL interpreted by src/core/brain.ts."
+  },
+  "needs": {
+    "energy": {
+      "label": "Energy",
+      "start": 0.85,
+      "active": -0.07,
+      "rest": 0.08,
+      "sleep": 0.3,
+      "play": -0.14,
+      "night": -0.04
+    },
+    "curiosity": {
+      "label": "Curiosity",
+      "start": 0.6,
+      "active": 0.06,
+      "rest": 0.08,
+      "sleep": 0.04,
+      "play": -0.02,
+      "night": 0
+    },
+    "joy": { "label": "Joy", "start": 0.7, "active": -0.025, "rest": 0.01, "sleep": 0, "play": 0.1, "night": 0 }
+  },
+  "selection": { "temperature": 0.32, "repeatPenalty": 0.6, "historySize": 3, "idleGap": [2, 6] },
+  "behaviors": {
+    "wander": {
+      "label": "Wander",
+      "description": "Toddles somewhere nearby and looks around.",
+      "weight": 1,
+      "cooldown": [4, 9],
+      "score": { "base": 0.5, "energy": 0.3, "curiosity": 0.2, "night": -0.7 },
+      "mode": "active",
+      "steps": [
+        { "do": "goto", "target": "explore", "radius": 2.6 },
+        { "do": "wait", "min": 1.5, "max": 4, "idle": "look" },
+        { "do": "chance", "p": 0.3, "then": [{ "do": "anim", "clip": "sniff" }] },
+        { "do": "chance", "p": 0.2, "then": [{ "do": "anim", "clip": "look_around" }] }
+      ]
+    },
+    "explore_object": {
+      "label": "Investigate something",
+      "description": "Walks up to a rock, bush, stump or mushroom, tilts its head and boops it.",
+      "weight": 1.2,
+      "cooldown": [10, 24],
+      "when": { "minCuriosity": 0.25 },
+      "score": { "base": 0.25, "curiosity": 0.95, "night": -0.6 },
+      "mode": "active",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "observe" },
+        { "do": "face", "target": "poi" },
+        { "do": "anim", "clip": "observe" },
+        { "do": "needs", "curiosity": -0.35, "joy": 0.08 },
+        { "do": "chance", "p": 0.25, "then": [{ "do": "anim", "clip": "happy_bounce" }] }
+      ]
+    },
+    "sniff_flowers": {
+      "label": "Sniff flowers",
+      "description": "Sniffs a flower patch — and sometimes sneezes petals.",
+      "weight": 0.9,
+      "cooldown": [15, 35],
+      "when": { "day": true },
+      "score": { "base": 0.3, "curiosity": 0.45, "day": 0.15, "night": -0.7 },
+      "mode": "active",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "flower" },
+        { "do": "face", "target": "poi" },
+        { "do": "anim", "clip": "sniff" },
+        {
+          "do": "pick",
+          "options": [
+            [{ "do": "anim", "clip": "sneeze" }],
+            [{ "do": "anim", "clip": "curl_wiggle" }],
+            [{ "do": "wait", "min": 0.5, "max": 1.2, "idle": "look" }]
+          ]
+        },
+        { "do": "needs", "curiosity": -0.15, "joy": 0.06 }
+      ]
+    },
+    "rest_in_shade": {
+      "label": "Rest in the shade",
+      "description": "Sits with its back to a tree or log and rests.",
+      "weight": 1.1,
+      "cooldown": [30, 60],
+      "when": { "maxEnergy": 0.65 },
+      "score": { "base": 0.1, "fatigue": 1.2 },
+      "mode": "rest",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "rest" },
+        { "do": "face", "target": "poi" },
+        { "do": "anim", "clip": "sit_rest" },
+        { "do": "wait", "min": 10, "max": 24, "idle": "rest" },
+        { "do": "chance", "p": 0.5, "then": [{ "do": "anim", "clip": "yawn" }] },
+        { "do": "needs", "energy": 0.1 }
+      ]
+    },
+    "nap": {
+      "label": "Nap",
+      "description": "Curls up for a nap when tired, especially at night.",
+      "weight": 1,
+      "cooldown": [120, 240],
+      "when": { "maxEnergy": 0.7, "day": true },
+      "score": { "base": 0, "fatigue": 1.4 },
+      "mode": "sleep",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "rest" },
+        { "do": "face", "target": "poi" },
+        { "do": "anim", "clip": "sit_rest" },
+        { "do": "wait", "min": 30, "max": 70, "idle": "sleep" },
+        { "do": "anim", "clip": "wake" },
+        { "do": "needs", "energy": 0.3 }
+      ]
+    },
+    "night_sleep": {
+      "label": "Sleep through the night",
+      "description": "Long sleep under a tree at night.",
+      "weight": 1.2,
+      "cooldown": [15, 35],
+      "when": { "night": true },
+      "score": { "base": 0.4, "night": 2.2, "fatigue": 0.6 },
+      "mode": "sleep",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "rest" },
+        { "do": "face", "target": "poi" },
+        { "do": "anim", "clip": "yawn" },
+        { "do": "anim", "clip": "sit_rest" },
+        { "do": "wait", "min": 90, "max": 200, "idle": "sleep" },
+        { "do": "anim", "clip": "wake" },
+        { "do": "needs", "energy": 0.45 }
+      ]
+    },
+    "pond_play": {
+      "label": "Play at the pond",
+      "description": "Paddles and splashes at the water's edge.",
+      "weight": 1,
+      "cooldown": [25, 60],
+      "when": { "minEnergy": 0.35 },
+      "score": { "base": 0.45, "energy": 0.35, "joy": -0.35, "day": 0.15, "night": -0.8 },
+      "mode": "play",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "pond" },
+        { "do": "face", "target": "water" },
+        { "do": "anim", "clip": "splash" },
+        { "do": "chance", "p": 0.6, "then": [{ "do": "anim", "clip": "splash" }] },
+        { "do": "anim", "clip": "happy_bounce" },
+        { "do": "needs", "joy": 0.25, "energy": -0.05 }
+      ]
+    },
+    "stargaze": {
+      "label": "Stargaze",
+      "description": "At night, looks up at the sky while its bud glows.",
+      "weight": 0.8,
+      "cooldown": [60, 140],
+      "when": { "night": true, "minEnergy": 0.2 },
+      "score": { "base": 0.3, "night": 0.8, "curiosity": 0.2 },
+      "mode": "rest",
+      "steps": [
+        { "do": "goto", "target": "random", "radius": 1.6 },
+        { "do": "face", "target": "camera" },
+        { "do": "anim", "clip": "stargaze" },
+        { "do": "wait", "min": 1.5, "max": 3.5, "idle": "look" },
+        { "do": "needs", "joy": 0.1 }
+      ]
+    },
+    "tail_chase": {
+      "label": "Chase own tail",
+      "description": "Rare quirk: spins after its cotton-puff tail, then gets dizzy.",
+      "weight": 0.35,
+      "cooldown": [90, 200],
+      "when": { "minEnergy": 0.5, "minJoy": 0.45 },
+      "score": { "base": 0.3, "joy": 0.3, "night": -0.9 },
+      "mode": "play",
+      "steps": [
+        { "do": "anim", "clip": "tail_chase" },
+        { "do": "anim", "clip": "dizzy" },
+        { "do": "needs", "joy": 0.1, "energy": -0.05 }
+      ]
+    },
+    "hiccups": {
+      "label": "Hiccups",
+      "description": "Rare quirk: a little bout of hiccups.",
+      "weight": 0.15,
+      "cooldown": [120, 300],
+      "score": { "base": 0.5, "night": -0.6 },
+      "mode": "active",
+      "steps": [
+        { "do": "anim", "clip": "hiccup" },
+        { "do": "wait", "min": 0.8, "max": 2, "idle": "still" },
+        { "do": "chance", "p": 0.6, "then": [{ "do": "anim", "clip": "hiccup" }] }
+      ]
+    },
+    "groom": {
+      "label": "Groom its curl",
+      "description": "Unfurls and re-curls its fiddlehead.",
+      "weight": 0.5,
+      "cooldown": [40, 90],
+      "score": { "base": 0.3, "joy": 0.3, "night": -0.3 },
+      "mode": "active",
+      "steps": [{ "do": "anim", "clip": "curl_wiggle" }, { "do": "wait", "min": 0.5, "max": 1.5, "idle": "look" }]
+    },
+    "watch_butterfly": {
+      "label": "Watch a butterfly",
+      "description": "Follows a butterfly with its eyes, then bounces after it.",
+      "weight": 0.8,
+      "cooldown": [20, 50],
+      "when": { "day": true, "minEnergy": 0.25 },
+      "score": { "base": 0.4, "curiosity": 0.5, "night": -0.9 },
+      "mode": "play",
+      "steps": [
+        { "do": "face", "target": "entity" },
+        { "do": "wait", "min": 1, "max": 2, "idle": "look" },
+        { "do": "goto", "target": "entity", "near": 0.3, "speed": 1.25 },
+        { "do": "anim", "clip": "happy_bounce" },
+        { "do": "needs", "joy": 0.12, "curiosity": -0.1 }
+      ]
+    },
+    "idle_sit": {
+      "label": "Just be",
+      "description": "Stands quietly and watches the world.",
+      "weight": 0.4,
+      "cooldown": [5, 15],
+      "score": { "base": 0.3, "fatigue": 0.3, "night": -0.2 },
+      "mode": "rest",
+      "steps": [
+        { "do": "wait", "min": 4, "max": 10, "idle": "look" },
+        { "do": "chance", "p": 0.3, "then": [{ "do": "anim", "clip": "look_around" }] }
+      ]
+    },
+    "greet_camera": {
+      "label": "Wave at you",
+      "description": "Turns to the player and waves its curl.",
+      "weight": 0.3,
+      "cooldown": [60, 120],
+      "score": { "base": 0.2, "joy": 0.4, "night": -0.4 },
+      "mode": "active",
+      "steps": [
+        { "do": "face", "target": "camera" },
+        { "do": "anim", "clip": "greet" },
+        { "do": "wait", "min": 1, "max": 2, "idle": "look" }
+      ]
+    },
+    "drink_at_pond": {
+      "label": "Drink at the pond",
+      "description": "Walks to the water, bends down and takes a few sips. Each sip rings the pond.",
+      "weight": 0.8,
+      "cooldown": [40, 90],
+      "when": { "minEnergy": 0.2 },
+      "score": { "base": 0.35, "energy": -0.25, "curiosity": 0.1, "day": 0.1, "night": -0.6 },
+      "mode": "rest",
+      "steps": [
+        { "do": "goto", "target": "poi", "tag": "pond" },
+        { "do": "face", "target": "water" },
+        { "do": "anim", "clip": "drink" },
+        { "do": "chance", "p": 0.35, "then": [{ "do": "anim", "clip": "drink" }] },
+        { "do": "needs", "energy": 0.04, "joy": 0.05 }
+      ]
+    }
+  },
+  "reactions": {
+    "poke": {
+      "description": "Clicked on Curlet.",
+      "cooldown": 1.1,
+      "priority": 3,
+      "steps": [
+        { "do": "face", "target": "camera" },
+        { "do": "pick", "options": [[{ "do": "anim", "clip": "startle" }], [{ "do": "anim", "clip": "giggle" }]] },
+        { "do": "needs", "joy": 0.05 }
+      ],
+      "sleeping": [{ "do": "anim", "clip": "peek" }]
+    },
+    "tickle": {
+      "description": "Poked three times in quick succession.",
+      "cooldown": 5,
+      "priority": 4,
+      "steps": [
+        { "do": "face", "target": "camera" },
+        { "do": "anim", "clip": "giggle" },
+        { "do": "anim", "clip": "happy_bounce" },
+        { "do": "needs", "joy": 0.15 }
+      ],
+      "sleeping": [{ "do": "anim", "clip": "peek" }]
+    },
+    "pet": {
+      "description": "The cursor rests on Curlet for a moment.",
+      "cooldown": 8,
+      "priority": 2,
+      "steps": [
+        { "do": "face", "target": "camera" },
+        { "do": "anim", "clip": "curl_wiggle" },
+        { "do": "needs", "joy": 0.1 }
+      ],
+      "sleeping": [{ "do": "emote", "kind": "heart" }]
+    },
+    "call": {
+      "description": "Clicked on the ground: Curlet comes to see.",
+      "cooldown": 2,
+      "priority": 2,
+      "steps": [
+        { "do": "emote", "kind": "exclaim" },
+        { "do": "goto", "target": "player", "near": 0.21, "speed": 1.35 },
+        { "do": "anim", "clip": "sniff" },
+        { "do": "emote", "kind": "question" }
+      ],
+      "sleeping": [{ "do": "anim", "clip": "peek" }]
+    },
+    "notice_leaf": {
+      "description": "A leaf or a petal lands close by: Curlet turns to look, and sometimes goes over to sniff it.",
+      "cooldown": 14,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["leaf", "petal"],
+        "radius": 1.1,
+        "chance": 0.6,
+        "curiosity": 0.8,
+        "falloff": 0.6,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "question" },
+        { "do": "wait", "min": 0.5, "max": 1.1, "idle": "look" },
+        {
+          "do": "chance",
+          "p": 0.65,
+          "then": [
+            { "do": "goto", "target": "stimulus", "near": 0.18, "speed": 0.85 },
+            { "do": "face", "target": "stimulus" },
+            { "do": "anim", "clip": "sniff" }
+          ]
+        },
+        { "do": "needs", "curiosity": -0.04, "joy": 0.03 }
+      ]
+    },
+    "shelter_from_rain": {
+      "description": "Rain sets in: the world points at the nearest reachable shelter and Curlet hurries under it to wait the shower out. The radius is the whole area on purpose — rain reaches everywhere; when no reachable shelter exists the world does not call this at all.",
+      "cooldown": 120,
+      "priority": 2,
+      "trigger": {
+        "stimuli": ["rain"],
+        "radius": 8,
+        "chance": 0.9,
+        "curiosity": 0.15,
+        "falloff": 0.25,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "exclaim" },
+        { "do": "goto", "target": "stimulus", "near": 0.35, "speed": 1.4 },
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 10, "max": 20, "idle": "rest" },
+        { "do": "needs", "curiosity": -0.04 }
+      ]
+    },
+    "splash_puddle": {
+      "description": "The world senses Curlet walking up to a puddle: if it feels like it, it steps in and splashes (the splash clip's own events ring the water).",
+      "cooldown": 40,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["puddle"],
+        "radius": 1.2,
+        "chance": 0.7,
+        "curiosity": 0.6,
+        "falloff": 0.5,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 0.4, "max": 0.9, "idle": "look" },
+        {
+          "do": "chance",
+          "p": 0.8,
+          "then": [
+            { "do": "goto", "target": "stimulus", "near": 0.2, "speed": 1.1 },
+            { "do": "face", "target": "stimulus" },
+            { "do": "anim", "clip": "splash" },
+            { "do": "anim", "clip": "happy_bounce" }
+          ]
+        },
+        { "do": "needs", "joy": 0.1, "curiosity": -0.05 }
+      ]
+    },
+    "play_in_leaves": {
+      "description": "The world senses Curlet walking up to a pile of leaves: it trots over and sniffs it, bounces or giggles — piles are for playing in.",
+      "cooldown": 45,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["leaf_pile"],
+        "radius": 1.4,
+        "chance": 0.75,
+        "curiosity": 0.7,
+        "falloff": 0.5,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "goto", "target": "stimulus", "near": 0.22, "speed": 1.05 },
+        { "do": "face", "target": "stimulus" },
+        {
+          "do": "pick",
+          "options": [
+            [{ "do": "anim", "clip": "sniff" }],
+            [{ "do": "anim", "clip": "happy_bounce" }],
+            [{ "do": "anim", "clip": "giggle" }]
+          ]
+        },
+        { "do": "needs", "joy": 0.12, "curiosity": -0.06 }
+      ]
+    },
+    "notice_snow": {
+      "description": "The world senses Curlet walking into a settling patch of snow: it looks around at the whitened world and often sniffs the surface.",
+      "cooldown": 90,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["snow"],
+        "radius": 2.5,
+        "chance": 0.8,
+        "curiosity": 0.4,
+        "falloff": 0.3,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "question" },
+        { "do": "anim", "clip": "look_around" },
+        {
+          "do": "chance",
+          "p": 0.7,
+          "then": [{ "do": "goto", "target": "stimulus", "near": 0.25, "speed": 1 }, { "do": "anim", "clip": "sniff" }]
+        },
+        { "do": "needs", "curiosity": -0.05, "joy": 0.04 }
+      ]
+    },
+    "notice_snow_release": {
+      "description": "Snow slides off a branch nearby: Curlet looks up at the little fall, and about half the time trots over to sniff where it landed.",
+      "cooldown": 24,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["snow_release"],
+        "radius": 2.6,
+        "chance": 0.8,
+        "curiosity": 0.5,
+        "falloff": 0.4,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "question" },
+        { "do": "wait", "min": 0.6, "max": 1.4, "idle": "look" },
+        {
+          "do": "chance",
+          "p": 0.5,
+          "then": [
+            { "do": "goto", "target": "stimulus", "near": 0.3, "speed": 0.9 },
+            { "do": "face", "target": "stimulus" },
+            { "do": "anim", "clip": "sniff" }
+          ]
+        },
+        { "do": "needs", "curiosity": -0.04, "joy": 0.03 }
+      ]
+    },
+    "settle_in_snow": {
+      "description": "Snow is settling on its coat out in the open: Curlet stops, sits down and watches the flakes come down while the load builds — until a good shake clears it.",
+      "cooldown": 110,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["snowfall"],
+        "radius": 2.5,
+        "chance": 0.85,
+        "curiosity": 0.3,
+        "falloff": 0.2,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "sniff_flowers",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups",
+          "pond_play",
+          "drink_at_pond",
+          "greet_camera",
+          "tail_chase"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "exclaim" },
+        { "do": "anim", "clip": "sit_rest" },
+        { "do": "wait", "min": 32, "max": 46, "idle": "rest" },
+        { "do": "anim", "clip": "look_around" },
+        { "do": "needs", "curiosity": -0.05, "joy": 0.06 }
+      ]
+    },
+    "notice_gust": {
+      "description": "A gust picks the fallen leaves off the ground and sends them drifting: Curlet turns to watch them scatter.",
+      "cooldown": 18,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["gust_leaf"],
+        "radius": 2.2,
+        "chance": 0.75,
+        "curiosity": 0.6,
+        "falloff": 0.45,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "anim", "clip": "look_around" },
+        { "do": "wait", "min": 0.8, "max": 1.8, "idle": "look" },
+        { "do": "needs", "curiosity": -0.05, "joy": 0.02 }
+      ]
+    },
+    "spot_butterfly": {
+      "description": "A butterfly drifts close by: Curlet watches it with a curious head-tilt — it treats every butterfly as a small mystery.",
+      "cooldown": 30,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["butterfly"],
+        "radius": 3,
+        "chance": 0.8,
+        "curiosity": 0.85,
+        "falloff": 0.4,
+        "interrupts": ["wander", "idle_sit", "explore_object", "groom", "stargaze", "rest_in_shade", "hiccups"]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "emote", "kind": "question" },
+        { "do": "anim", "clip": "observe" },
+        { "do": "needs", "curiosity": -0.06, "joy": 0.05 }
+      ]
+    }
+  }
+}

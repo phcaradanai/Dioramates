@@ -1,0 +1,79 @@
+{
+  "boardId": "CUR-001",
+  "recipeId": "CUR-001-q4",
+  "slug": "original-curlet",
+  "name": "Original Curlet",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "e5fa897",
+  "foundationLocked": true,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#F3C5A5",
+    "#91B98A",
+    "#FFF0D5",
+    "#ECA4A0"
+  ],
+  "materialPreset": "matte_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_BaseColor.png",
+      "sha256": "2662a931b4a93c1c7c95d757409ee75459fee90bf755522a6cd113907ce9af38",
+      "bytes": 43723
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur001-q4/T_Curlet_CUR-001-Q4_ORM.png",
+      "sha256": "2120e4ecb388ad796f3ebe5711eb2c2c31ffd633662b5fb9d3bfe9a2db03ec23",
+      "bytes": 2658197
+    }
+  ],
+  "parts": {
+    "crown": "fiddlehead",
+    "sides": null,
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-010-Q2_mouth",
+    "CUR-001-Q4_sprout_curl",
+    "CUR-001-Q4_bud_1",
+    "CUR-001-Q4_bud_2",
+    "CUR-001-Q4_sprout_leaf",
+    "CUR-001-Q4_tail_puff"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "sourceBlendSha256": "fd5477ef6117f540d3283a9e1baf9570a6387bc1160803ce3bb391d776f8ff72",
+  "sourceGlbSha256": "43fbc96987a8b2eadeb8381e4960c8d7963c5dbd0632511df84378545b94634e",
+  "metrics": {
+    "totalTris": 14596,
+    "dimsCm": {
+      "width_x": 65.86,
+      "depth_y": 70.72,
+      "height_z": 75.61,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

@@ -1,0 +1,31 @@
+# Dioramates — Remaining 59 Creatures Cumulative Recovery Plan
+
+**Date:** 2026-12-13  
+**Policy:** *Reference-Locked Cumulative Refinement — Preserve what works, combine the best existing components across revisions, refine only remaining discrepancies.*  
+**Status:** **PLAN ONLY — zero of these 59 creatures are regenerated yet.** Execution begins only after human review & approval of the `CUR-010` Aurorabloom Q3 hybrid workflow.
+
+---
+
+## Sequencing & Non-Regression Standard
+
+Every creature uses its best existing `.blend`/`.glb` from [visual-regression-best-candidate-inventory.json](file:///C:/Users/phcar/Projects/performance-idle/Dioramates/reports/art-production/visual-regression-best-candidate-inventory.json) as an immutable starting point, SHA-256 locks all approved/working components, renders side-by-side (`Ref | Best Existing | Modified`) under identical camera/lighting/color management, and rejects any edit that degrades a locked component.
+
+| Batch | Family | Count | Best Foundation Base | Locked Components (Do NOT Rebuild) | Signature Eye Rollout (44 Open / 16 Closed) | Targeted Refinements Only | External-Mesh Fallback Trigger |
+|---|---|---:|---|---|---|---|---|
+| 1 | **Curlet** (`CUR-001..009`) | 9 | `8daa085` (`CUR-001`), `c706ba4` (`002..009`) | Squat pear body, tiny feet, smile, blush | **Open (8):** `001..006, 008, 009` -> Signature Eye. **Closed (1):** `007` sleepy U (preserve). (`CUR-010` Q3 already compliant!) | `004` clover heart lobes, `005` fuller pink blossom petals, `006` faceted crystal crown (reuse Q3 method!) + sharper snowflake, `007` rounder spotted mushroom cap from `a20c77e`, `008` thicker curved amber horns, `009` softer drooping petal ears | Only if `CUR-007` cap or `CUR-009` petals still fall short |
+| 2 | **Pipkin** (`PIP-001..009`) | 9 | `c706ba4` (preserve `8daa085` base for `001`) | Spherical body, cream belly gradient, feet | **Open (6):** `001, 002, 004, 005, 007, 009` -> Signature Eye. **Closed (3):** `003` happy arc, `006, 008` sleepy U (preserve). | Thicken blade-like ears slightly in side view; `005` ruffle tulip ears, `006` faceted crystal ears (Q3 method), `007` amber honey drip tips, `008` curved spiral ears, `009` Celestip wide crystal ears + crystal tail (Q3 method) | None expected |
+| 3 | **Puddlim** (`PUD-001..009`) | 9 | `c706ba4` (preserve `8daa085` base for `001`) | Horizontal aqua capsule, stubby legs | **Open (6):** `001, 002, 004, 005, 006, 008` -> Signature Eye. **Closed (3):** `003` happy arc, `007, 009` sleepy U (preserve). | Sculpt teardrop paddle tail (`001`), `004` plump gill fronds, `005` ocean wave curve, `006` rounded coral antlers + scalloped fins, `008` coiled ram horns, `009` sculpted seashell fan tail + pearl buds | Only if `PUD-009` seashell ribbing needs sculpt import |
+| 4 | **Cinderpuff** (`CIN-001..008`) | 8 | `c706ba4` (preserve `8daa085` base for `001`) | Cheeks, feet, base color identity | **Open (6):** `001, 003, 005, 006, 007` -> Signature Eye; `004` -> Signature Eye + preserve angled brows. **Closed (2):** `002` happy arc, `008` sleepy U (preserve). | Soften pinched horn tips (beveled curved tips without stretching body height!); `003` plump smoke crest, `005` flame petals, `006` cyan flame mane, `007` obsidian crest + copper metallic horns, `008` golden-opal flame mane & tail | Only if `CIN-008` flowing flame mane needs external sculpt |
+| 5 | **Noctule** (`NOC-001..008`) | 8 | `c706ba4` (preserve `8daa085` base for `001`) | Rounded lavender cube, corner ears, compact feet | **Open (5):** `001, 002, 005, 006` -> Signature Eye; `008` -> Signature Eye depth + preserve heterochromatic pastel colors. **Closed (3):** `003` happy arc, `004, 007` sleepy U (preserve). | Thicken flat wing slabs into plump rounded cushion wings; `004` moth eyespots, `005` bat wing scallops, `006` sonar belly arcs, `007` crescent bat wings, `008` Nyxora iridescent butterfly wings + faceted crystal horns (Q3 method) | Only if `NOC-008` butterfly wing vein sculpt is needed |
+| 6 | **Grubbin** (`GRU-001..008`) | 8 | `c706ba4` (preserve `8daa085` base for `001`) | Grounded mochi dome, cheeks | **Open (7):** `001, 002, 004..008` -> Signature Eye. **Closed (1):** `003` happy arc (preserve). | Round sharp star-nose tips into marshmallow lobes; soften wedge paws; `004` clearer ammonite flank spiral, `005` faceted amethyst dorsal crystals (Q3 method), `007` jade leaf ears, `008` translucent golden amber dorsal plates | None expected |
+| 7 | **Nimbus** (`NIM-001..008`) — **ISOLATED** | 8 | `51408d6` (`001`), `c706ba4` (`002..006/008`), `a20c77e` (`007` rainbow gradient & 3-band tail) | 0-coplanar capsule mouth (`51408d6`), grounded feet | **Open (5):** `001, 002, 004, 007` -> Signature Eye; `005` -> Signature Eye + preserve angled brows. **Closed (3):** `003` happy arc, `006, 008` sleepy U (preserve). | Isolated Nimbus cloud body rebuild OR user-supplied external Image-to-3D 5-lobe cloud base; preserve `a20c77e` soft rainbow texture on `NIM-007` | **Primary candidate for external Image-to-3D 5-lobe cumulus base** |
+
+## Binding Signature Eye Standard Rollout
+
+All future component-level passes on the remaining 59 creatures MUST comply with the permanent **[Signature Eye Standard](file:///C:/Users/phcar/Projects/performance-idle/Dioramates/reports/art-production/signature-eye-standard.md)** anchored by `CUR-010` Aurorabloom Q2/Q3 (`T_Curlet_CUR-010-Q2_Eye.png`):
+- Soft rounded vertical-oval surface-conforming dome (zero detached catchlight balls), rich dark plum `#4A2C4D -> #7C5482` internal gradient, upper-left white oval + lower-right pearl catchlight, glossy enamel (`Roughness 0.08`, `Coat Weight 0.92`).
+- Adapt size/spacing/tilt per family; preserve `NOC-008` heterochromatic colors, `CIN-004`/`NIM-005` angled brows, and **all 16 closed/sleeping/happy expressions**.
+- **Do not** rebuild whole bodies just to upgrade eyes, and **do not** start bulk regeneration of the 59 creatures until human visual approval of `CUR-010` Aurorabloom Q3.
+
+**Total:** `9 + 9 + 9 + 8 + 8 + 8 + 8 = 59` remaining creatures (plus `CUR-010` Q3 = `60/60`).  
+**Equal quality rule:** Common (`CUR-001..003`, `PIP-001..003`, `PUD-001..003`, `CIN-001..003`, `NIM-001..003`, `NOC-001..003`, `GRU-001..003`) receive the exact same non-regression gate and artistic care as Epic/Legendary variants.

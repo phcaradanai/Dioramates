@@ -1,0 +1,24 @@
+{
+  "boardId": "GRU-003",
+  "slug": "truffle",
+  "name": "Truffle",
+  "family": "grubbin",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/grubbin/grubbin-source.glb",
+  "palette": [
+    "#DCC5AE",
+    "#B89780",
+    "#F4E7D5",
+    "#E7B2AA"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/grubbin/T_Grubbin_GRU-003_BaseColor.png",
+  "parts": {
+    "nose": "button",
+    "top": "bear_ears",
+    "expression": "happy_arc_nomouth"
+  },
+  "sourceBlend": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.blend",
+  "sourceGlb": "assets/creature/variants/grubbin/GRU-003-truffle/GRU-003-source.glb"
+}

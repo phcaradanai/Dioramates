@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/tiles.schema.json",
+  "title": "Pocket Biomes · tiles",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "surfaces": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "walkable": {
+            "type": "boolean"
+          },
+          "ground": {
+            "type": "boolean",
+            "description": "Solid ground (can meet other ground surfaces at a tile edge)"
+          },
+          "cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "scatter": {
+            "type": "object",
+            "properties": {
+              "grass": {
+                "type": "number"
+              },
+              "flowers": {
+                "type": "number"
+              },
+              "pebbles": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "grass",
+              "flowers",
+              "pebbles"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "walkable",
+          "ground",
+          "cost",
+          "scatter"
+        ]
+      },
+      "description": "Keyed by single-character cell code"
+    },
+    "edgeCompat": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Cell codes allowed to face each other across an edge"
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "stonesPerCell": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "radius": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "height": {
+          "type": "number"
+        },
+        "jitter": {
+          "type": "number"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "stonesPerCell",
+        "radius",
+        "height",
+        "jitter",
+        "materials"
+      ]
+    },
+    "scatter": {
+      "type": "object",
+      "properties": {
+        "grassPerCell": {
+          "type": "number"
+        },
+        "flowersPerCell": {
+          "type": "number"
+        },
+        "pebblesPerCell": {
+          "type": "number"
+        },
+        "grassMaterials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flowerColors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          }
+        },
+        "detail": {
+          "default": {
+            "grassBlade": [
+              12,
+              8
+            ],
+            "petal": [
+              10,
+              6
+            ],
+            "pebble": [
+              10,
+              7
+            ]
+          },
+          "description": "Tessellation of the scatter meshes: controlled polygon density. The defaults are the Milestone 01 values",
+          "type": "object",
+          "properties": {
+            "grassBlade": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 9007199254740991
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Segments around and along one grass blade (a tuft is four blades). Fewer segments = far fewer triangles; a blade is a few pixels wide on the desktop"
+            },
+            "petal": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 8,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "integer",
+                  "minimum": 6,
+                  "maximum": 9007199254740991
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Segments around and along one flower petal (five to a flower; the floor is 8 x 6)"
+            },
+            "pebble": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 8,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "integer",
+                  "minimum": 6,
+                  "maximum": 9007199254740991
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Segments of a pebble (the floor is 8 x 6)"
+            }
+          },
+          "required": [
+            "grassBlade",
+            "petal",
+            "pebble"
+          ]
+        },
+        "clumping": {
+          "default": {
+            "enabled": false,
+            "fieldScale": 0.9,
+            "grass": {
+              "spacing": 0.5,
+              "floor": 0.35,
+              "perClump": [
+                3,
+                8
+              ],
+              "radius": 0.1,
+              "singles": 0.5,
+              "lush": 0.5
+            },
+            "flowers": {
+              "spacing": 1.1,
+              "chance": 0.6,
+              "perDrift": [
+                3,
+                6
+              ],
+              "radius": 0.14,
+              "accent": 0.2
+            }
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Grass in clumps and flowers in drifts, placed from the world position, instead of an even scatter"
+            },
+            "fieldScale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Size of the lush and dry patches (u)"
+            },
+            "grass": {
+              "type": "object",
+              "properties": {
+                "spacing": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Grid spacing of the clump centres (u)"
+                },
+                "floor": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Chance that a clump grows in the driest ground (1 = everywhere)"
+                },
+                "perClump": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Tufts in one clump, fewest and most"
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Spread of a clump (u, one standard deviation)"
+                },
+                "singles": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Loose single tufts per cell between the clumps"
+                },
+                "lush": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "How much taller and deeper in colour the tufts grow in lush ground"
+                }
+              },
+              "required": [
+                "spacing",
+                "floor",
+                "perClump",
+                "radius",
+                "singles",
+                "lush"
+              ]
+            },
+            "flowers": {
+              "type": "object",
+              "properties": {
+                "spacing": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Grid spacing of the drift centres (u)"
+                },
+                "chance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Chance that a drift grows where the ground is lush"
+                },
+                "perDrift": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Flowers in one drift, fewest and most"
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Spread of a drift (u, one standard deviation)"
+                },
+                "accent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Share of a drift in a second colour"
+                }
+              },
+              "required": [
+                "spacing",
+                "chance",
+                "perDrift",
+                "radius",
+                "accent"
+              ]
+            }
+          },
+          "required": [
+            "enabled",
+            "fieldScale",
+            "grass",
+            "flowers"
+          ]
+        }
+      },
+      "required": [
+        "grassPerCell",
+        "flowersPerCell",
+        "pebblesPerCell",
+        "grassMaterials",
+        "flowerColors"
+      ]
+    },
+    "ground": {
+      "default": {
+        "enabled": false,
+        "resolution": 384,
+        "margin": 0.6,
+        "tint": {
+          "lightness": 0.06,
+          "warmth": 0.04,
+          "scale": 1.1
+        },
+        "contact": {
+          "color": "#4a3a63",
+          "radiusScale": 1.9,
+          "pad": 0.08
+        },
+        "canopy": {
+          "minHeight": 1.2,
+          "radiusPerHeight": 0.32,
+          "opacity": 0.18,
+          "softness": 0.9
+        }
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Bake the ground light into one world-space texture; props then draw no blob shadow of their own"
+        },
+        "resolution": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 2048,
+          "description": "Texels along the longer side of the diorama"
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Border around the tiles (u)"
+        },
+        "tint": {
+          "type": "object",
+          "properties": {
+            "lightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5,
+              "description": "Turf patchwork: lighter and darker (fraction of the colour)"
+            },
+            "warmth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5,
+              "description": "Turf patchwork: yellower and bluer (fraction of the colour)"
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Size of the patches (u)"
+            }
+          },
+          "required": [
+            "lightness",
+            "warmth",
+            "scale"
+          ]
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Colour the shadow multiplies toward at full strength: cool, never black"
+            },
+            "radiusScale": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pool radius = prop footprint radius x this + pad"
+            },
+            "pad": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Added to every contact pool radius (u)"
+            }
+          },
+          "required": [
+            "color",
+            "radiusScale",
+            "pad"
+          ]
+        },
+        "canopy": {
+          "type": "object",
+          "properties": {
+            "minHeight": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Props at least this tall also throw a broad shade pool (u)"
+            },
+            "radiusPerHeight": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Pool radius per unit of height (u)"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How dark the middle of a canopy pool gets"
+            },
+            "softness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "0 = flat disc, 1 = pure bell"
+            }
+          },
+          "required": [
+            "minHeight",
+            "radiusPerHeight",
+            "opacity",
+            "softness"
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "resolution",
+        "margin",
+        "tint",
+        "contact",
+        "canopy"
+      ]
+    },
+    "types": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Surface codes, rows north→south, columns west→east"
+          },
+          "cap": {
+            "type": "string",
+            "description": "Material for the top cap"
+          },
+          "body": {
+            "type": "string",
+            "description": "Material for the slab body"
+          },
+          "waterShape": {
+            "description": "Open-water shape profile: pond (closed), stream (channel), basin (inlet widening into a rounded pool)",
+            "type": "string",
+            "enum": [
+              "pond",
+              "stream",
+              "basin"
+            ]
+          },
+          "waterFlow": {
+            "description": "Water surface current [x, z] in tile-local space (rotates with the tile)",
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "cells",
+          "cap",
+          "body"
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "surfaces",
+    "edgeCompat",
+    "path",
+    "scatter",
+    "types"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "boardId": "PUD-004",
+  "recipeId": "PUD-004-q4",
+  "slug": "axolumi",
+  "name": "Axolumi",
+  "family": "puddlim",
+  "rarity": "uncommon",
+  "revision": "q4",
+  "approvedRevision": "q4-r01",
+  "status": "approved",
+  "humanVisualApproval": "Q4 \u2014 HUMAN APPROVED",
+  "frozenCommit": "4204ea3",
+  "baseModel": "assets/creature/variants/puddlim/PUD-009-pearlescent-q4/PUD-009-q4-source.glb",
+  "palette": [
+    "#F1C9D5",
+    "#D99EB5",
+    "#FBECE5",
+    "#F49CB0"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/puddlim/pud004-q4/T_Puddlim_PUD-004-Q4_ORM.png",
+  "parts": {
+    "tail": "frill_tail",
+    "head": null,
+    "sides": "axolotl_gills",
+    "expression": "happy_d"
+  },
+  "sourceBlend": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/puddlim/PUD-004-axolumi-q4/PUD-004-q4-source.glb",
+  "metrics": {
+    "total_tris": 10288,
+    "qa_pass": true,
+    "khronos_errors": 0,
+    "khronos_warnings": 0
+  }
+}

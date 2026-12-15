@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-001",
+  "slug": "original-noctule",
+  "name": "Original Noctule",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-001-original-noctule-q4-r01/NOC-001-q4-r01.runtime.glb",
+  "palette": [
+    "#C8BCE8",
+    "#82C4C0",
+    "#A99BD4",
+    "#EDB5C9"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "soft pointed cat ears, scalloped mint wings, 4 stubby feet",
+    "markings": "solid pastel lavender",
+    "expression": "open glossy eyes, tiny smile, blush cheeks"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-001-original-noctule-q4-r01/NOC-001-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-001-original-noctule-q4-r01/NOC-001-q4-r01.runtime.glb",
+  "recipeId": "NOC-001-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

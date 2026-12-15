@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/materials.schema.json",
+  "title": "Pocket Biomes · materials",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "materials": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "extends": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "physical"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "metalness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "envIntensity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sheen": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sheenRoughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sheenColor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "clearcoat": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clearcoatRoughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "iridescence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "emissive": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "emissiveIntensity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "nightEmissive": {
+            "description": "Extra emissive intensity at full night",
+            "type": "number",
+            "minimum": 0
+          },
+          "wind": {
+            "description": "Vertex wind sway weight (instanced foliage)",
+            "type": "number",
+            "minimum": 0
+          },
+          "groundBake": {
+            "description": "Multiplies its colour by the baked ground light (contact shadows, shade pools, turf patchwork) at its world position",
+            "type": "boolean"
+          },
+          "snowBlade": {
+            "description": "Grass blades: bases are buried by a thick snow sheet and the tips are dusted white (needs groundBake)",
+            "type": "boolean"
+          },
+          "snowCatch": {
+            "description": "Carries snow on its upward-facing parts, following the snow load of the crown or plant it belongs to (flowers, bushes, reeds); stone, moss, wood and cutaway foliage always do",
+            "type": "boolean"
+          },
+          "cutaway": {
+            "description": "Foliage that may be cut open (dithered) where it hangs between the camera and the creature, so a creature behind a tree crown stays visible",
+            "type": "boolean"
+          },
+          "waterFlow": {
+            "description": "Animated cascade flow speed [u, v] in the shared world shader (waterfalls and spring sheets)",
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "finishes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "extends": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "physical"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "metalness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "envIntensity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sheen": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sheenRoughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sheenColor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "clearcoat": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clearcoatRoughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "iridescence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "emissive": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "emissiveIntensity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "nightEmissive": {
+            "description": "Extra emissive intensity at full night",
+            "type": "number",
+            "minimum": 0
+          },
+          "wind": {
+            "description": "Vertex wind sway weight (instanced foliage)",
+            "type": "number",
+            "minimum": 0
+          },
+          "groundBake": {
+            "description": "Multiplies its colour by the baked ground light (contact shadows, shade pools, turf patchwork) at its world position",
+            "type": "boolean"
+          },
+          "snowBlade": {
+            "description": "Grass blades: bases are buried by a thick snow sheet and the tips are dusted white (needs groundBake)",
+            "type": "boolean"
+          },
+          "snowCatch": {
+            "description": "Carries snow on its upward-facing parts, following the snow load of the crown or plant it belongs to (flowers, bushes, reeds); stone, moss, wood and cutaway foliage always do",
+            "type": "boolean"
+          },
+          "cutaway": {
+            "description": "Foliage that may be cut open (dithered) where it hangs between the camera and the creature, so a creature behind a tree crown stays visible",
+            "type": "boolean"
+          },
+          "waterFlow": {
+            "description": "Animated cascade flow speed [u, v] in the shared world shader (waterfalls and spring sheets)",
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Creature surface finishes (rarity presentation)"
+    }
+  },
+  "required": [
+    "meta",
+    "materials",
+    "finishes"
+  ]
+}

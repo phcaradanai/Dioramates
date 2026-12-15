@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "family": "pipkin",
+  "status": "approved",
+  "humanVisualApproval": "complete_pipkin_q4_collection_approved",
+  "pipkinFamilyFoundation": {
+    "id": "PIP-009",
+    "name": "Celestip",
+    "revision": "q4",
+    "locked": true,
+    "sourceBlend": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend",
+    "sourceBlendSha256": "d4157c9de19f827bd4c7d9791413c989f50d30e052c927f8d6cf60f5a3f9d369",
+    "sourceBlendBytes": 1298411,
+    "sourceGlb": "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb",
+    "sourceGlbSha256": "f73b203bbdec59f0e23aec7ab7a7833ed8707ad5efe673d5b4f5063f436a83cd",
+    "sourceGlbBytes": 1496448,
+    "totalTris": 8888,
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0,
+    "textures": [
+      {
+        "path": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_BaseColor.png",
+        "sha256": "dc6be6cd3c1bbefbf5d35485332c51b70e16acc09174e6915bf0f205d4b86aa8",
+        "bytes": 269927
+      },
+      {
+        "path": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_Eye.png",
+        "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+        "bytes": 31663
+      },
+      {
+        "path": "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_ORM.png",
+        "sha256": "60ea8f93d68157488bd5836fdd362990cb336179d8ae1bd8357aa1e10518b6f5",
+        "bytes": 709491
+      }
+    ],
+    "inheritanceVerification": {
+      "eye_inheritance": {
+        "source_blend": "assets/creature/variants/curlet/CUR-010-aurorabloom-q4/CUR-010-q4-source.blend",
+        "imported_objects": [
+          "CUR-010-Q2_eye_l",
+          "CUR-010-Q2_eye_r"
+        ],
+        "imported_materials": [
+          "Mat_CUR-010-Q2_Eye",
+          "Mat_CUR-010-Q2_Ink"
+        ],
+        "eye_l_topology_uv_sha256_match": true,
+        "eye_r_topology_uv_sha256_match": true,
+        "eye_texture_sha256_match": true,
+        "eye_material_params_match": true,
+        "curlet_eye_mat_params": {
+          "Roughness": 0.08,
+          "Coat Weight": 0.92,
+          "Coat Roughness": 0.04
+        },
+        "pipkin_eye_mat_params": {
+          "Roughness": 0.08,
+          "Coat Weight": 0.92,
+          "Coat Roughness": 0.04
+        }
+      },
+      "preserved_components_identical_topology_uv": {
+        "PIP-009-Q4_tail_main": true,
+        "PIP-009-Q4_tail_top": true,
+        "PIP-009-Q4_tail_side": true,
+        "PIP-009-Q4_bud_l": true,
+        "PIP-009-Q4_bud_r": true
+      },
+      "pole_uv_polys_fixed": 20
+    },
+    "shapePolishLockReport": {
+      "locked_meshes_identical": {
+        "CUR-010-Q2_eye_l": true,
+        "CUR-010-Q2_eye_r": true,
+        "PIP-009_mouth": true,
+        "PIP-009-Q4_bud_l": true,
+        "PIP-009-Q4_bud_r": true,
+        "PIP-009-Q4_tail_main": true,
+        "PIP-009-Q4_tail_top": true,
+        "PIP-009-Q4_tail_side": true
+      },
+      "locked_textures_identical": {
+        "T_Pipkin_PIP-009-Q4_BaseColor.png": true,
+        "T_Pipkin_PIP-009-Q4_ORM.png": true,
+        "T_Pipkin_PIP-009-Q4_Eye.png": true
+      },
+      "polished_dims_world": {
+        "PIP-009_body": {
+          "w": 0.6527,
+          "d": 0.5981,
+          "h": 0.492,
+          "min_z": 0.022
+        },
+        "PIP-009-Q4_ear_l": {
+          "w": 0.3084,
+          "d": 0.1576,
+          "h": 0.3232,
+          "min_z": 0.3787
+        },
+        "PIP-009-Q4_ear_r": {
+          "w": 0.3084,
+          "d": 0.1576,
+          "h": 0.3232,
+          "min_z": 0.3787
+        },
+        "PIP-009_foot_l": {
+          "w": 0.1344,
+          "d": 0.1368,
+          "h": 0.0966,
+          "min_z": 0.0
+        },
+        "PIP-009_foot_r": {
+          "w": 0.1344,
+          "d": 0.1368,
+          "h": 0.0966,
+          "min_z": 0.0
+        }
+      }
+    }
+  },
+  "modelFreeze": {
+    "revision": "4ce90ab052b1ba8835b70f6a102feb8eac1ebab3",
+    "scope": "PIP-001 through PIP-009. Human approval covers all nine Q4 models. Subsequent optical changes require separate review.",
+    "sha256": {
+      "assets/creature/variants/pipkin/PIP-001-pipkin-q4/PIP-001-q4-source.blend": "6d67bb6453c5755b4672e83545c36b698b36cd719c31dcf6b2973d473139f6df",
+      "assets/creature/variants/pipkin/PIP-001-pipkin-q4/PIP-001-q4-source.glb": "8c95f51892ba93ce0bfa7d2db102b416aa38669312f8dac72d54bd9e97ff63f4",
+      "public/assets/creature/variants/pipkin/PIP-001.runtime.glb": "8c95f51892ba93ce0bfa7d2db102b416aa38669312f8dac72d54bd9e97ff63f4",
+      "assets/creature/materials/textures/pipkin/pip001-q4/Ear.png": "5d9348b9ab0be7328d380cda92ce5fb8eb5d06a357149a4e4070a8e0d349f94f",
+      "assets/creature/materials/textures/pipkin/pip001-q4/T_Pipkin_PIP-001-Q4_BaseColor.png": "08d4ff1dc27be4eb17da6a2a06d87e1e94ae511dbff30ed911777e847abfab6c",
+      "assets/creature/variants/pipkin/PIP-002-coco-q4/PIP-002-q4-source.blend": "9db630beb77aa1a83eb95374f77f0d0592c67fc43bcbff2e73d595cae6d64c9c",
+      "assets/creature/variants/pipkin/PIP-002-coco-q4/PIP-002-q4-source.glb": "9a502042a11268413a224e0dcf0a9212ffe0328ecf6c5a8e4761f828fbff76bd",
+      "public/assets/creature/variants/pipkin/PIP-002.runtime.glb": "9a502042a11268413a224e0dcf0a9212ffe0328ecf6c5a8e4761f828fbff76bd",
+      "assets/creature/materials/textures/pipkin/pip002-q4/Ear.png": "494dd30f680eb96ab87dec9ac2464eaa9b403c9a9e93b40521def9e568e8ced9",
+      "assets/creature/materials/textures/pipkin/pip002-q4/T_Pipkin_PIP-002-Q4_BaseColor.png": "aa38bc9c38399c92233f248bec9feca14b1dfc958864fc95a794c889977a9ceb",
+      "assets/creature/variants/pipkin/PIP-003-peachlop-q4/PIP-003-q4-source.blend": "0f415dbabb5d1995441d422934930bf42da91d533c45e37cc514dfb341f74f79",
+      "assets/creature/variants/pipkin/PIP-003-peachlop-q4/PIP-003-q4-source.glb": "edae657c574921bcd5a5985e1b04cebbfe5530c58aa10ffffdfe668f0b1415a2",
+      "public/assets/creature/variants/pipkin/PIP-003.runtime.glb": "edae657c574921bcd5a5985e1b04cebbfe5530c58aa10ffffdfe668f0b1415a2",
+      "assets/creature/materials/textures/pipkin/pip003-q4/T_Pipkin_PIP-003-Q4_BaseColor.png": "72bc99135451bd28c3f33b495a431aa09afc11bc05f9e0233e2c0b9b0c9bafd1",
+      "assets/creature/variants/pipkin/PIP-004-mossbun-q4/PIP-004-q4-source.blend": "6f6eb8cb6a914d2460ca43efe75f4117d4282215675237e7e55105dd8c7dd188",
+      "assets/creature/variants/pipkin/PIP-004-mossbun-q4/PIP-004-q4-source.glb": "35149c2fe8b6c6dde10146cf5dec227b220f352d1acaacc51499babb8b3973c8",
+      "public/assets/creature/variants/pipkin/PIP-004.runtime.glb": "35149c2fe8b6c6dde10146cf5dec227b220f352d1acaacc51499babb8b3973c8",
+      "assets/creature/materials/textures/pipkin/pip004-q4/Ear.png": "cdb6dc38614e2cce3f2c04be4b3b86c2537919f1bf86711523651d0e25bb7650",
+      "assets/creature/materials/textures/pipkin/pip004-q4/T_Pipkin_PIP-004-Q4_BaseColor.png": "14f95f282d6a0156f290071502e19bc95dab097e8dc711135c099ca20d721f3c",
+      "assets/creature/variants/pipkin/PIP-005-petalop-q4/PIP-005-q4-source.blend": "82a25532418a65dc421b9ac0d4311eefc43cae93056b8e1d6cb6fc000f3dc6f4",
+      "assets/creature/variants/pipkin/PIP-005-petalop-q4/PIP-005-q4-source.glb": "95cf64e58f1325925761ac698c70bf8a8142553739e104a65c2cdf4b29061082",
+      "public/assets/creature/variants/pipkin/PIP-005.runtime.glb": "95cf64e58f1325925761ac698c70bf8a8142553739e104a65c2cdf4b29061082",
+      "assets/creature/materials/textures/pipkin/pip005-q4/T_Pipkin_PIP-005-Q4_BaseColor.png": "f19bcd564dc2ac36c6d06934a5fbba60e1f7b225e6392abed1c945967e45dcca",
+      "assets/creature/variants/pipkin/PIP-006-snowdrop-q4/PIP-006-q4-source.blend": "53e61d9ef3b8c3c3f38e301f1cebad19aad8f9be37522b19093a789e35b9bd6e",
+      "assets/creature/variants/pipkin/PIP-006-snowdrop-q4/PIP-006-q4-source.glb": "fcbcce422703cae7762c0d2e46e12bf362efaec56abb559a41a6e2021cb63a89",
+      "public/assets/creature/variants/pipkin/PIP-006.runtime.glb": "fcbcce422703cae7762c0d2e46e12bf362efaec56abb559a41a6e2021cb63a89",
+      "assets/creature/materials/textures/pipkin/pip006-q4/T_Pipkin_PIP-006-Q4_BaseColor.png": "e016043e70cc086a2fa6a1eace109de5f673104c4aa74768640077b7fad88e32",
+      "assets/creature/variants/pipkin/PIP-007-honeyhop-q4/PIP-007-q4-source.blend": "e415964ef33d3f46bc6fb505a29b21229a2b19fd5e55e33cd66a77bbde1410a2",
+      "assets/creature/variants/pipkin/PIP-007-honeyhop-q4/PIP-007-q4-source.glb": "181df8c60f24ae3ab91ea1e855c24e5baa8cc00b1f8a0bc3b9c460fa231b9abe",
+      "public/assets/creature/variants/pipkin/PIP-007.runtime.glb": "181df8c60f24ae3ab91ea1e855c24e5baa8cc00b1f8a0bc3b9c460fa231b9abe",
+      "assets/creature/materials/textures/pipkin/pip007-q4/T_Pipkin_PIP-007-Q4_BaseColor.png": "bfa77231105f4305c1ed91d0bfd4a940a16e04cc84830ea7b5cb8b5a93238b6b",
+      "assets/creature/variants/pipkin/PIP-008-dreamlop-q4/PIP-008-q4-source.blend": "22d34cc4d5493d7c227c74b8a7e8987b3b1278cab49116c836b3b2fc44435909",
+      "assets/creature/variants/pipkin/PIP-008-dreamlop-q4/PIP-008-q4-source.glb": "54d953297dbe2906f90ba5793ef9a9dff6664016ecacd3aeae3de388003651ab",
+      "public/assets/creature/variants/pipkin/PIP-008.runtime.glb": "54d953297dbe2906f90ba5793ef9a9dff6664016ecacd3aeae3de388003651ab",
+      "assets/creature/materials/textures/pipkin/pip008-q4/T_Pipkin_PIP-008-Q4_BaseColor.png": "83b8ad1559dc3ba426f870c68908615d8cf5e74f555a8d3dd4e0a923155b5644",
+      "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.blend": "d4157c9de19f827bd4c7d9791413c989f50d30e052c927f8d6cf60f5a3f9d369",
+      "assets/creature/variants/pipkin/PIP-009-celestip-q4/PIP-009-q4-source.glb": "f73b203bbdec59f0e23aec7ab7a7833ed8707ad5efe673d5b4f5063f436a83cd",
+      "public/assets/creature/variants/pipkin/PIP-009.runtime.glb": "f73b203bbdec59f0e23aec7ab7a7833ed8707ad5efe673d5b4f5063f436a83cd",
+      "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_BaseColor.png": "dc6be6cd3c1bbefbf5d35485332c51b70e16acc09174e6915bf0f205d4b86aa8",
+      "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_Eye.png": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "assets/creature/materials/textures/pipkin/pip009-q4/T_Pipkin_PIP-009-Q4_ORM.png": "60ea8f93d68157488bd5836fdd362990cb336179d8ae1bd8357aa1e10518b6f5"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-008",
+  "slug": "nyxora",
+  "name": "Nyxora",
+  "family": "noctule",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#464561",
+    "#7772A2",
+    "#65A5AD",
+    "#D9C4E6"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-008_BaseColor.png",
+  "parts": {
+    "ears": "crystal_horns",
+    "wings": "fairy",
+    "tail": "crystal_drop",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.glb"
+}

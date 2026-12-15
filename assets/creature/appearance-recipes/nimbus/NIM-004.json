@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-004",
+  "slug": "breezy",
+  "name": "Breezy",
+  "family": "nimbus",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#C4E3DA",
+    "#B3D7CA",
+    "#EAF3E9",
+    "#D5E4EF"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-004_BaseColor.png",
+  "parts": {
+    "crown": "wind_crest",
+    "sides": null,
+    "tail": "swirl_tail",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-004-breezy/NIM-004-source.glb"
+}

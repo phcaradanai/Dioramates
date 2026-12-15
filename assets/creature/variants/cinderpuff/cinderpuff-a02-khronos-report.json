@@ -1,0 +1,190 @@
+{
+  "family": "cinderpuff",
+  "totalChecked": 18,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "CIN-001",
+      "path": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/CIN-001-source.glb",
+      "bytes": 240388,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-002",
+      "path": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.glb",
+      "bytes": 244244,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 17,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-003",
+      "path": "assets/creature/variants/cinderpuff/CIN-003-sootkin/CIN-003-source.glb",
+      "bytes": 296972,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 27,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-004",
+      "path": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.glb",
+      "bytes": 287188,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 23,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-005",
+      "path": "assets/creature/variants/cinderpuff/CIN-005-sunflare/CIN-005-source.glb",
+      "bytes": 272064,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 24,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-006",
+      "path": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/CIN-006-source.glb",
+      "bytes": 284360,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 23,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-007",
+      "path": "assets/creature/variants/cinderpuff/CIN-007-obsidian/CIN-007-source.glb",
+      "bytes": 307728,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 24,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "CIN-008",
+      "path": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.glb",
+      "bytes": 445416,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "horns_soft_coral",
+      "path": "assets/creature/parts/cinderpuff/horns/horns_soft_coral.glb",
+      "bytes": 12204,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "horns_rock_chunks",
+      "path": "assets/creature/parts/cinderpuff/horns/horns_rock_chunks.glb",
+      "bytes": 28924,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "horns_curved_copper",
+      "path": "assets/creature/parts/cinderpuff/horns/horns_curved_copper.glb",
+      "bytes": 18568,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "horns_curved_gold",
+      "path": "assets/creature/parts/cinderpuff/horns/horns_curved_gold.glb",
+      "bytes": 18660,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crest_smoke_swirl",
+      "path": "assets/creature/parts/cinderpuff/crests/crest_smoke_swirl.glb",
+      "bytes": 24780,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crest_flame_lobe3",
+      "path": "assets/creature/parts/cinderpuff/crests/crest_flame_lobe3.glb",
+      "bytes": 25904,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crest_rock_mane",
+      "path": "assets/creature/parts/cinderpuff/crests/crest_rock_mane.glb",
+      "bytes": 42028,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "crest_aurora_mane",
+      "path": "assets/creature/parts/cinderpuff/crests/crest_aurora_mane.glb",
+      "bytes": 34640,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_swirl",
+      "path": "assets/creature/parts/cinderpuff/tails/tail_swirl.glb",
+      "bytes": 17700,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_aurora_flame",
+      "path": "assets/creature/parts/cinderpuff/tails/tail_aurora_flame.glb",
+      "bytes": 13104,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

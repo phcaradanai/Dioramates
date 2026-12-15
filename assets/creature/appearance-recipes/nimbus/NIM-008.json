@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-008",
+  "slug": "nebuloom",
+  "name": "Nebuloom",
+  "family": "nimbus",
+  "rarity": "legendary",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#C8C8E8",
+    "#DFC4E8",
+    "#AEDBD9",
+    "#F4E7D6"
+  ],
+  "materialPreset": "iridescent_pearl",
+  "bodyTexture": "assets/creature/materials/textures/nimbus/T_Nimbus_NIM-008_BaseColor.png",
+  "parts": {
+    "crown": "nebula_swirl",
+    "sides": "crystal_buds",
+    "tail": "wisp_tail",
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-008-nebuloom/NIM-008-source.glb"
+}

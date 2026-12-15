@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/desktop.schema.json",
+  "title": "Pocket Biomes · desktop",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "minSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "maxSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "corner": {
+          "type": "string",
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ]
+        },
+        "margin": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "alwaysOnTop": {
+          "type": "boolean"
+        },
+        "clickThrough": {
+          "type": "string",
+          "enum": [
+            "smart",
+            "always",
+            "never"
+          ]
+        },
+        "showInTaskbar": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "minSize",
+        "maxSize",
+        "corner",
+        "margin",
+        "alwaysOnTop",
+        "clickThrough",
+        "showInTaskbar"
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "framing": {
+          "type": "string",
+          "enum": [
+            "diorama",
+            "cozy",
+            "creature"
+          ]
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "zoomRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "revision": {
+          "default": 1,
+          "description": "Raise it when the default camera changes materially (a new scale, say): a framing or zoom the user saved under an older revision is dropped once, so everyone sees the new default",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "framing",
+        "zoom",
+        "zoomRange"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string"
+        },
+        "tiers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "pixelRatio": {
+                "type": "number"
+              },
+              "shadows": {
+                "type": "boolean"
+              },
+              "shadowMapSize": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "ao": {
+                "type": "boolean"
+              },
+              "antialias": {
+                "type": "boolean"
+              },
+              "fpsActive": {
+                "type": "number"
+              },
+              "fpsIdle": {
+                "type": "number"
+              },
+              "fpsBackground": {
+                "type": "number"
+              },
+              "particleScale": {
+                "type": "number"
+              },
+              "grassScale": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "pixelRatio",
+              "shadows",
+              "shadowMapSize",
+              "ao",
+              "antialias",
+              "fpsActive",
+              "fpsIdle",
+              "fpsBackground",
+              "particleScale",
+              "grassScale"
+            ]
+          }
+        }
+      },
+      "required": [
+        "default",
+        "tiers"
+      ]
+    },
+    "adaptive": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sampleSeconds": {
+          "type": "number"
+        },
+        "downshiftFrameMs": {
+          "type": "number"
+        },
+        "upshiftFrameMs": {
+          "type": "number"
+        },
+        "hiddenSimHz": {
+          "type": "number"
+        },
+        "idleAfterSeconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "enabled",
+        "sampleSeconds",
+        "downshiftFrameMs",
+        "upshiftFrameMs",
+        "hiddenSimHz",
+        "idleAfterSeconds"
+      ]
+    },
+    "hud": {
+      "type": "object",
+      "properties": {
+        "showPoints": {
+          "type": "boolean"
+        },
+        "fadeAfterSeconds": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "showPoints",
+        "fadeAfterSeconds"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "working",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "window",
+    "camera",
+    "quality",
+    "adaptive",
+    "hud",
+    "channel"
+  ]
+}

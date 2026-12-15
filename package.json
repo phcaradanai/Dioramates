@@ -1,0 +1,97 @@
+{
+  "name": "pocket-biomes",
+  "private": true,
+  "version": "0.1.0-mvp2",
+  "description": "Pocket Biomes: a cozy living diorama for the desktop. Production foundation (Master Bible, Studio, runtime, desktop preview).",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "studio": "vite --open /",
+    "build": "vite build",
+    "desktop": "vite build && electron .",
+    "desktop:fast": "electron .",
+    "dist": "vite build && electron-builder --win portable",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "validate": "node tools/validate.ts",
+    "format": "node tools/format-content.ts",
+    "format:check": "node tools/format-content.ts --check",
+    "schemas:check": "node tools/gen-schemas.ts --check",
+    "check": "npm run typecheck && npm run validate && npm run format:check && npm run schemas:check && npm run bible:check && npm run skills:verify && npm test",
+    "schemas": "node tools/gen-schemas.ts",
+    "bible:sync": "node tools/bible-sync.ts",
+    "bible:check": "node tools/bible-sync.ts --check",
+    "scale:report": "node tools/scale-report.ts",
+    "skills:verify": "node tools/skills.ts verify",
+    "skills:list": "node tools/skills.ts list",
+    "skills:vendor": "node tools/skills.ts vendor",
+    "production:setup": "npm ci && npm run production:health",
+    "production:health": "node tools/production/health.mjs",
+    "production:assets": "node tools/production/assets.mjs",
+    "production:physics": "node tools/production/physics.ts",
+    "production:physical-world": "node tools/production/physical-world.mjs",
+    "production:compositions": "node tools/production/physical-world.mjs compositions",
+    "production:massing": "node tools/production/forest-massing.mjs",
+    "production:composition-desktop": "vite build && node tools/production/forest-composition-desktop.mjs",
+    "production:browser": "node tools/production/browser.mjs",
+    "production:desktop": "vite build && electron . --selftest=3 --tiers=medium --phases=active --weather=clear --out=reports/tmp/toolchain/desktop.json --shots=reports/tmp/toolchain",
+    "production:smoke": "npm run production:health && npm run production:assets && npm run production:physics",
+    "perf:desktop": "vite build && electron . --selftest=30",
+    "e2e:hotreload": "vite build && electron . --e2e=hotreload",
+    "e2e:playtest": "node tools/e2e-playtest.mjs",
+    "e2e:clickthrough": "vite build && electron . --e2e=clickthrough",
+    "assets:manifest": "node tools/repo/assets.ts manifest",
+    "assets:verify": "node tools/repo/assets.ts verify",
+    "assets:restore": "node tools/repo/assets.ts restore",
+    "assets:export": "node tools/repo/assets.ts export",
+    "repo:publish": "node tools/repo/publish.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "marked": "^18.4.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "build": {
+    "appId": "com.dioramates.pocketbiomes",
+    "productName": "Pocket Biomes",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "package.json"
+    ],
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "content",
+        "to": "content"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "PocketBiomes-${version}-${arch}.exe"
+    }
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "1.1.1",
+    "playwright-core": "^1.66.0",
+    "sharp": "0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

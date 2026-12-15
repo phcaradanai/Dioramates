@@ -1,0 +1,28 @@
+{
+  "boardId": "CIN-006",
+  "slug": "blue-ember",
+  "name": "Blue Ember",
+  "family": "cinderpuff",
+  "rarity": "rare",
+  "status": "Q4 \u2014 HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/cinderpuff/CIN-006-blue-ember-q4-r01/CIN-006-q4-r01.runtime.glb",
+  "palette": [
+    "#B5C8ED",
+    "#83BBD8",
+    "#D7CCEF",
+    "#E9F5FF"
+  ],
+  "materialPreset": "satin_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "horns": "flame_crystal",
+    "crest": "swept_mane",
+    "tail": "flame_crystal_tail",
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/cinderpuff/CIN-006-blue-ember-q4-r01/CIN-006-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/cinderpuff/CIN-006-blue-ember-q4-r01/CIN-006-q4-r01.runtime.glb",
+  "recipeId": "CIN-006-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "dcbe593"
+}

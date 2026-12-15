@@ -1,0 +1,746 @@
+{
+  "family": "puddlim",
+  "batch": "A02-Batch-03",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/puddlim/puddlim-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "tail_lilypad",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_lilypad.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_lilypad.blend",
+      "tris": 288,
+      "bytes": 10048
+    },
+    {
+      "name": "tail_frill",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_frill.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_frill.blend",
+      "tris": 840,
+      "bytes": 28356
+    },
+    {
+      "name": "tail_whale",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_whale.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_whale.blend",
+      "tris": 336,
+      "bytes": 12528
+    },
+    {
+      "name": "tail_fan",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_fan.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_fan.blend",
+      "tris": 1008,
+      "bytes": 33508
+    },
+    {
+      "name": "tail_bubble",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_bubble.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_bubble.blend",
+      "tris": 732,
+      "bytes": 23776
+    },
+    {
+      "name": "tail_wave_curl",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_wave_curl.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_wave_curl.blend",
+      "tris": 528,
+      "bytes": 17720
+    },
+    {
+      "name": "tail_shell",
+      "category": "tails",
+      "glb": "assets/creature/parts/puddlim/tails/tail_shell.glb",
+      "blend": "assets/creature/parts/puddlim/tails/tail_shell.blend",
+      "tris": 1344,
+      "bytes": 55476
+    },
+    {
+      "name": "head_coral_antlers",
+      "category": "heads",
+      "glb": "assets/creature/parts/puddlim/heads/head_coral_antlers.glb",
+      "blend": "assets/creature/parts/puddlim/heads/head_coral_antlers.blend",
+      "tris": 664,
+      "bytes": 23716
+    },
+    {
+      "name": "head_nautilus_horns",
+      "category": "heads",
+      "glb": "assets/creature/parts/puddlim/heads/head_nautilus_horns.glb",
+      "blend": "assets/creature/parts/puddlim/heads/head_nautilus_horns.blend",
+      "tris": 800,
+      "bytes": 27620
+    },
+    {
+      "name": "side_axolotl_gills",
+      "category": "sides",
+      "glb": "assets/creature/parts/puddlim/sides/side_axolotl_gills.glb",
+      "blend": "assets/creature/parts/puddlim/sides/side_axolotl_gills.blend",
+      "tris": 1680,
+      "bytes": 57288
+    },
+    {
+      "name": "side_pearl_fins",
+      "category": "sides",
+      "glb": "assets/creature/parts/puddlim/sides/side_pearl_fins.glb",
+      "blend": "assets/creature/parts/puddlim/sides/side_pearl_fins.blend",
+      "tris": 2016,
+      "bytes": 84120
+    }
+  ],
+  "variants": [
+    {
+      "id": "PUD-001",
+      "slug": "original-puddlim",
+      "name": "Original Puddlim",
+      "rarity": "common",
+      "palette": [
+        "#B5DFE6",
+        "#E1F3F1",
+        "#83BBCB",
+        "#ECA9B4"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.glb",
+      "glb_bytes": 229920,
+      "bounds": {
+        "min": [
+          -0.2462,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.2462,
+          0.4675,
+          0.414
+        ],
+        "size_m": [
+          0.4925,
+          0.8792,
+          0.414
+        ],
+        "width_cm": 49.2,
+        "depth_cm": 87.9,
+        "height_cm": 41.4
+      },
+      "total_tris": 8004,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-001-original-puddlim/previews/PUD-001-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-001-original-puddlim/previews/PUD-001-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-001-original-puddlim/previews/PUD-001-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-001-original-puddlim/previews/PUD-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-001",
+        "slug": "original-puddlim",
+        "name": "Original Puddlim",
+        "family": "puddlim",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#B5DFE6",
+          "#E1F3F1",
+          "#83BBCB",
+          "#ECA9B4"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "tail": "paddle",
+          "head": null,
+          "sides": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.glb"
+      }
+    },
+    {
+      "id": "PUD-002",
+      "slug": "pebble",
+      "name": "Pebble",
+      "rarity": "common",
+      "palette": [
+        "#D5D0C7",
+        "#B5B9BD",
+        "#F0E5D5",
+        "#DDAE9F"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.glb",
+      "glb_bytes": 249412,
+      "bounds": {
+        "min": [
+          -0.2462,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.2462,
+          0.4675,
+          0.4184
+        ],
+        "size_m": [
+          0.4925,
+          0.8792,
+          0.4184
+        ],
+        "width_cm": 49.2,
+        "depth_cm": 87.9,
+        "height_cm": 41.8
+      },
+      "total_tris": 8340,
+      "mesh_count": 17,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-002-pebble/previews/PUD-002-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-002-pebble/previews/PUD-002-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-002-pebble/previews/PUD-002-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-002-pebble/previews/PUD-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-002",
+        "slug": "pebble",
+        "name": "Pebble",
+        "family": "puddlim",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#D5D0C7",
+          "#B5B9BD",
+          "#F0E5D5",
+          "#DDAE9F"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-002_BaseColor.png",
+        "parts": {
+          "tail": "paddle",
+          "head": "stone_nubs",
+          "sides": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.glb"
+      }
+    },
+    {
+      "id": "PUD-003",
+      "slug": "lilypad",
+      "name": "Lilypad",
+      "rarity": "common",
+      "palette": [
+        "#BCD8AE",
+        "#87B59A",
+        "#E5F0D6",
+        "#E8B6BA"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.glb",
+      "glb_bytes": 242816,
+      "bounds": {
+        "min": [
+          -0.2462,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.2462,
+          0.33,
+          0.5708
+        ],
+        "size_m": [
+          0.4925,
+          0.7418,
+          0.5708
+        ],
+        "width_cm": 49.2,
+        "depth_cm": 74.2,
+        "height_cm": 57.1
+      },
+      "total_tris": 8004,
+      "mesh_count": 14,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-003-lilypad/previews/PUD-003-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-003-lilypad/previews/PUD-003-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-003-lilypad/previews/PUD-003-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-003-lilypad/previews/PUD-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-003",
+        "slug": "lilypad",
+        "name": "Lilypad",
+        "family": "puddlim",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#BCD8AE",
+          "#87B59A",
+          "#E5F0D6",
+          "#E8B6BA"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-003_BaseColor.png",
+        "parts": {
+          "tail": "lilypad",
+          "head": "sprout",
+          "sides": null,
+          "expression": "happy_arc"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.glb"
+      }
+    },
+    {
+      "id": "PUD-004",
+      "slug": "axolumi",
+      "name": "Axolumi",
+      "rarity": "uncommon",
+      "palette": [
+        "#F1C9D5",
+        "#D99EB5",
+        "#FFF0E9",
+        "#C9B7E5"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.glb",
+      "glb_bytes": 326212,
+      "bounds": {
+        "min": [
+          -0.3778,
+          -0.4117,
+          0.0
+        ],
+        "max": [
+          0.3778,
+          0.3351,
+          0.414
+        ],
+        "size_m": [
+          0.7557,
+          0.7468,
+          0.414
+        ],
+        "width_cm": 75.6,
+        "depth_cm": 74.7,
+        "height_cm": 41.4
+      },
+      "total_tris": 10160,
+      "mesh_count": 27,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-004-axolumi/previews/PUD-004-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-004-axolumi/previews/PUD-004-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-004-axolumi/previews/PUD-004-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-004-axolumi/previews/PUD-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-004",
+        "slug": "axolumi",
+        "name": "Axolumi",
+        "family": "puddlim",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#F1C9D5",
+          "#D99EB5",
+          "#FFF0E9",
+          "#C9B7E5"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-004_BaseColor.png",
+        "parts": {
+          "tail": "frill_tail",
+          "head": null,
+          "sides": "axolotl_gills",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.glb"
+      }
+    },
+    {
+      "id": "PUD-005",
+      "slug": "blue-lagoon",
+      "name": "Blue Lagoon",
+      "rarity": "uncommon",
+      "palette": [
+        "#90D5D2",
+        "#65B6C3",
+        "#DDF3ED",
+        "#F2B0A8"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.glb",
+      "glb_bytes": 254528,
+      "bounds": {
+        "min": [
+          -0.2462,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.2462,
+          0.3455,
+          0.5407
+        ],
+        "size_m": [
+          0.4925,
+          0.7572,
+          0.5407
+        ],
+        "width_cm": 49.2,
+        "depth_cm": 75.7,
+        "height_cm": 54.1
+      },
+      "total_tris": 8156,
+      "mesh_count": 17,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/previews/PUD-005-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/previews/PUD-005-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/previews/PUD-005-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/previews/PUD-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-005",
+        "slug": "blue-lagoon",
+        "name": "Blue Lagoon",
+        "family": "puddlim",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#90D5D2",
+          "#65B6C3",
+          "#DDF3ED",
+          "#F2B0A8"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-005_BaseColor.png",
+        "parts": {
+          "tail": "whale_tail",
+          "head": "dorsal_fin",
+          "sides": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.glb"
+      }
+    },
+    {
+      "id": "PUD-006",
+      "slug": "coralfin",
+      "name": "Coralfin",
+      "rarity": "rare",
+      "palette": [
+        "#F1BEAD",
+        "#DB9089",
+        "#FFF0DB",
+        "#B7D9CF"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.glb",
+      "glb_bytes": 359560,
+      "bounds": {
+        "min": [
+          -0.3607,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.3607,
+          0.3603,
+          0.5967
+        ],
+        "size_m": [
+          0.7214,
+          0.7721,
+          0.5967
+        ],
+        "width_cm": 72.1,
+        "depth_cm": 77.2,
+        "height_cm": 59.7
+      },
+      "total_tris": 11340,
+      "mesh_count": 23,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-006-coralfin/previews/PUD-006-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-006-coralfin/previews/PUD-006-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-006-coralfin/previews/PUD-006-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-006-coralfin/previews/PUD-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-006",
+        "slug": "coralfin",
+        "name": "Coralfin",
+        "family": "puddlim",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#F1BEAD",
+          "#DB9089",
+          "#FFF0DB",
+          "#B7D9CF"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-006_BaseColor.png",
+        "parts": {
+          "tail": "fan_tail",
+          "head": "coral_antlers",
+          "sides": "fan_fins",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.glb"
+      }
+    },
+    {
+      "id": "PUD-007",
+      "slug": "jellydrop",
+      "name": "Jellydrop",
+      "rarity": "rare",
+      "palette": [
+        "#D1D8EF",
+        "#B5BCE4",
+        "#E9D9EF",
+        "#EAF6F8"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-007-jellydrop/PUD-007-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-007-jellydrop/PUD-007-source.glb",
+      "glb_bytes": 240900,
+      "bounds": {
+        "min": [
+          -0.3552,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.3552,
+          0.56,
+          0.417
+        ],
+        "size_m": [
+          0.7104,
+          0.9718,
+          0.417
+        ],
+        "width_cm": 71.0,
+        "depth_cm": 97.2,
+        "height_cm": 41.7
+      },
+      "total_tris": 8088,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-007-jellydrop/previews/PUD-007-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-007-jellydrop/previews/PUD-007-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-007-jellydrop/previews/PUD-007-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-007-jellydrop/previews/PUD-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-007",
+        "slug": "jellydrop",
+        "name": "Jellydrop",
+        "family": "puddlim",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#D1D8EF",
+          "#B5BCE4",
+          "#E9D9EF",
+          "#EAF6F8"
+        ],
+        "materialPreset": "pearl_satin",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-007_BaseColor.png",
+        "parts": {
+          "tail": "bubble_tail",
+          "head": null,
+          "sides": "dewdrop_fins",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-007-jellydrop/PUD-007-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-007-jellydrop/PUD-007-source.glb"
+      }
+    },
+    {
+      "id": "PUD-008",
+      "slug": "tidehorn",
+      "name": "Tidehorn",
+      "rarity": "epic",
+      "palette": [
+        "#A4D3CB",
+        "#6CA9AB",
+        "#F2E8D2",
+        "#BDC9E5"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.glb",
+      "glb_bytes": 286036,
+      "bounds": {
+        "min": [
+          -0.2462,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.2462,
+          0.5198,
+          0.5312
+        ],
+        "size_m": [
+          0.4925,
+          0.9316,
+          0.5312
+        ],
+        "width_cm": 49.2,
+        "depth_cm": 93.2,
+        "height_cm": 53.1
+      },
+      "total_tris": 9148,
+      "mesh_count": 18,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-008-tidehorn/previews/PUD-008-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-008-tidehorn/previews/PUD-008-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-008-tidehorn/previews/PUD-008-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-008-tidehorn/previews/PUD-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-008",
+        "slug": "tidehorn",
+        "name": "Tidehorn",
+        "family": "puddlim",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#A4D3CB",
+          "#6CA9AB",
+          "#F2E8D2",
+          "#BDC9E5"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-008_BaseColor.png",
+        "parts": {
+          "tail": "wave_curl",
+          "head": "nautilus_horns",
+          "sides": "dorsal_ridge",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.glb"
+      }
+    },
+    {
+      "id": "PUD-009",
+      "slug": "pearlescent",
+      "name": "Pearlescent",
+      "rarity": "legendary",
+      "palette": [
+        "#E7EEF2",
+        "#B6DED8",
+        "#D7C8EB",
+        "#F5E7CD"
+      ],
+      "blend": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.blend",
+      "glb": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.glb",
+      "glb_bytes": 527404,
+      "bounds": {
+        "min": [
+          -0.3693,
+          -0.4118,
+          0.0
+        ],
+        "max": [
+          0.3693,
+          0.367,
+          0.482
+        ],
+        "size_m": [
+          0.7385,
+          0.7787,
+          0.482
+        ],
+        "width_cm": 73.9,
+        "depth_cm": 77.9,
+        "height_cm": 48.2
+      },
+      "total_tris": 10884,
+      "mesh_count": 15,
+      "socket_count": 4,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/puddlim/PUD-009-pearlescent/previews/PUD-009-render-three-quarter.png",
+        "front": "assets/creature/variants/puddlim/PUD-009-pearlescent/previews/PUD-009-render-front.png",
+        "side": "assets/creature/variants/puddlim/PUD-009-pearlescent/previews/PUD-009-render-side.png",
+        "rear": "assets/creature/variants/puddlim/PUD-009-pearlescent/previews/PUD-009-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "PUD-009",
+        "slug": "pearlescent",
+        "name": "Pearlescent",
+        "family": "puddlim",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/puddlim/puddlim-source.glb",
+        "palette": [
+          "#E7EEF2",
+          "#B6DED8",
+          "#D7C8EB",
+          "#F5E7CD"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/puddlim/T_Puddlim_PUD-009_BaseColor.png",
+        "parts": {
+          "tail": "shell_tail",
+          "head": "pearl_buds",
+          "sides": "pearl_fins",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.blend",
+        "sourceGlb": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.glb"
+      }
+    }
+  ]
+}

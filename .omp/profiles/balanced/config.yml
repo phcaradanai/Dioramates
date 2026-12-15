@@ -1,0 +1,295 @@
+# ============================================================
+# OMP - DIORAMATES PRODUCTION CONFIGURATION
+# Profile: Balanced / Subscription-first / Multi-agent
+# ============================================================
+
+# ------------------------------------------------------------
+# 01. MODEL SETTINGS
+# ------------------------------------------------------------
+
+defaultThinkingLevel: medium
+modelRoleStorage: project
+
+# Empty = discover all available models.
+# Avoid accidentally hiding Codex and Claude again.
+enabledModels: []
+
+modelRoles:
+  # Project Manager / Lead
+  default: null
+
+  # Architecture and Planning
+  plan: openai-codex/gpt-6.2-sol:high
+
+  # Main Implementation Worker
+  task: opencode-go/glm-5.3:high
+
+  # Premium Specialist
+  slow: anthropic/claude-sonnet-5-5:high
+
+  # Visual Analysis
+  vision: openai-codex/gpt-6.2-sol:medium
+
+  # Evaluation
+  judge: openai-codex/gpt-6.2-sol:medium
+
+  # Lightweight Workers
+  smol: opencode-go/deepseek-v4.1-flash:low
+  commit: "@smol"
+  tiny: "@smol"
+  memory: "@smol"
+  widget: "@smol"
+
+  # Advisor is disabled below
+  advisor: "@slow"
+
+  # Image Generation
+  image: openai-codex/gpt-image-2
+
+  # Local Audio
+  speech: local/phonon-31m
+  dictation: local/fluid-speech-pro
+
+cycleOrder:
+  - default
+  - smol
+  - slow
+
+# ------------------------------------------------------------
+# 02. SUBAGENT ORCHESTRATION
+# ------------------------------------------------------------
+
+task:
+  # Maximum concurrent subagents
+  maxConcurrency: 2
+
+  # Workers cannot spawn additional workers
+  maxRecursionDepth: 1
+
+  # Cap supported task effort overrides
+  maxEffort: high
+
+  # Allow PM to assign appropriate effort
+  enableEffort: true
+
+  # Prevent long-running repetitive reasoning
+  softRequestBudget: 80
+  softRequestBudgetNotice: true
+
+  # No additional hard time limit
+  maxRuntimeMs: 0
+
+  # Allow multiple independent tasks
+  batch: true
+
+  # Allow staged communication with existing agents
+  peerMessaging: true
+
+  # Park inactive agents after five minutes
+  agentIdleTtlMs: 300000
+
+  # Limit retained idle agents
+  maxIdleAgents: 4
+
+# ------------------------------------------------------------
+# 03. RETRY AND SUBSCRIPTION FALLBACK
+# ------------------------------------------------------------
+
+retry:
+  enabled: true
+
+  # Avoid excessive provider retries
+  maxRetries: 2
+  baseDelayMs: 1000
+  maxDelayMs: 30000
+
+  modelFallback: true
+  fallbackOn: any
+
+  # Monitor supported subscription quotas
+  usageAwareFallback: true
+
+  # Keep 10% quota in reserve
+  usageReservePct: 10
+  usageReservePolicy: auto
+
+  # Do not wait hours for quota resets
+  waitForUsageReset: false
+
+  # Return to the primary model when available
+  fallbackRevertPolicy: cooldown-expiry
+
+  fallbackChains:
+
+    # GPT PM -> GLM -> Claude
+    default:
+      - anthropic/claude-sonnet-5-5:high
+      - opencode-go/glm-5.3:high
+
+    # Architecture
+    plan:
+      - anthropic/claude-sonnet-5-5:high
+      - opencode-go/glm-5.3:high
+
+    # GLM Worker -> GPT -> Claude
+    task:
+      - openai-codex/gpt-6.2-sol:medium
+      - anthropic/claude-sonnet-5-5:high
+
+    # Claude Specialist -> GPT -> GLM
+    slow:
+      - openai-codex/gpt-6.2-sol:high
+      - opencode-go/glm-5.3:high
+
+    # Visual review requires image-capable models
+    vision:
+      - anthropic/claude-sonnet-5-5:high
+      - opencode-go/deepseek-v4.1-flash:low
+
+    # Quality evaluation
+    judge:
+      - opencode-go/glm-5.3:low
+
+    # Utility models must remain inexpensive
+    smol:
+      - opencode-go/glm-5.3:low
+
+    commit:
+      - opencode-go/glm-5.3:low
+
+    tiny:
+      - opencode-go/glm-5.3:low
+
+    memory:
+      - opencode-go/glm-5.3:low
+
+    widget:
+      - opencode-go/glm-5.3:low
+
+    # No unintended fallback for these services
+    advisor: []
+    image: []
+    speech: []
+    dictation: []
+
+# ------------------------------------------------------------
+# 04. PROVIDER EFFICIENCY
+# ------------------------------------------------------------
+
+providers:
+  autoThinkingMaxEffort: high
+
+  # Preserve normal provider prompt caching
+  cacheRetention: auto
+
+  # Avoid background cache-warming requests
+  cacheWarming: off
+
+  anthropic:
+    serverSideFallback: false
+
+# ------------------------------------------------------------
+# 05. STANDARD SERVICE TIERS
+# ------------------------------------------------------------
+
+tier:
+  openai: none
+  anthropic: none
+  google: none
+  devin: none
+  subagent: none
+  advisor: none
+
+# ------------------------------------------------------------
+# 06. DISABLE CONTINUOUS AI ADVISOR
+# ------------------------------------------------------------
+
+advisor:
+  enabled: false
+
+# ------------------------------------------------------------
+# 07. CONTEXT MANAGEMENT
+# ------------------------------------------------------------
+
+extendedContext: false
+
+contextPromotion:
+  enabled: false
+
+compaction:
+  enabled: true
+
+  # Avoid unnecessary speculative summary requests
+  asyncEnabled: false
+
+  # Compact during long-running tasks
+  midTurnEnabled: true
+
+  # Prevent unnecessarily large active contexts
+  thresholdTokens: 120000
+
+  # Fallback threshold policy
+  thresholdPercent: -1
+
+  # Preserve recent important context
+  keepRecentTokens: 16000
+
+  # Bound generated summaries
+  summaryMaxTokens: 6000
+
+  # Continue working after compaction
+  autoContinue: true
+
+# ------------------------------------------------------------
+# 08. AUTOMATIC LEARNING
+# ------------------------------------------------------------
+
+autolearn:
+  # Avoid additional hidden learning turns
+  autoContinue: false
+
+# ------------------------------------------------------------
+# 09. SAVED QUOTA RESET CREDITS
+# ------------------------------------------------------------
+
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+  autoRedeemFable: "no"
+
+# ------------------------------------------------------------
+# 10. SECURITY
+# ------------------------------------------------------------
+
+secrets:
+  enabled: "on"
+
+# ------------------------------------------------------------
+# 11. TERMINAL AND MONITORING
+# ------------------------------------------------------------
+
+statusLine:
+  preset: full
+
+display:
+  pinnedAgents: full
+  subagentLivePreview: true
+  toolActivity: concise
+
+  # Avoid extra AI requests for tool-step captions
+  stepSummaries: false
+
+terminal:
+  showImages: true
+
+images:
+  blockImages: false
+  noAutoResize: false
+
+# ============================================================
+# END OF CONFIGURATION
+# ============================================================

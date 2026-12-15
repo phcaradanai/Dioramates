@@ -1,0 +1,210 @@
+{
+  "family": "puddlim",
+  "totalChecked": 20,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "PUD-001",
+      "path": "assets/creature/variants/puddlim/PUD-001-original-puddlim/PUD-001-source.glb",
+      "bytes": 229920,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 19,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-002",
+      "path": "assets/creature/variants/puddlim/PUD-002-pebble/PUD-002-source.glb",
+      "bytes": 249412,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-003",
+      "path": "assets/creature/variants/puddlim/PUD-003-lilypad/PUD-003-source.glb",
+      "bytes": 242816,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 17,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-004",
+      "path": "assets/creature/variants/puddlim/PUD-004-axolumi/PUD-004-source.glb",
+      "bytes": 326212,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 30,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-005",
+      "path": "assets/creature/variants/puddlim/PUD-005-blue-lagoon/PUD-005-source.glb",
+      "bytes": 254528,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 20,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-006",
+      "path": "assets/creature/variants/puddlim/PUD-006-coralfin/PUD-006-source.glb",
+      "bytes": 359560,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 26,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-007",
+      "path": "assets/creature/variants/puddlim/PUD-007-jellydrop/PUD-007-source.glb",
+      "bytes": 240900,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-008",
+      "path": "assets/creature/variants/puddlim/PUD-008-tidehorn/PUD-008-source.glb",
+      "bytes": 286036,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "PUD-009",
+      "path": "assets/creature/variants/puddlim/PUD-009-pearlescent/PUD-009-source.glb",
+      "bytes": 527404,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 18,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "tail_lilypad",
+      "path": "assets/creature/parts/puddlim/tails/tail_lilypad.glb",
+      "bytes": 10048,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_frill",
+      "path": "assets/creature/parts/puddlim/tails/tail_frill.glb",
+      "bytes": 28356,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_whale",
+      "path": "assets/creature/parts/puddlim/tails/tail_whale.glb",
+      "bytes": 12528,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_fan",
+      "path": "assets/creature/parts/puddlim/tails/tail_fan.glb",
+      "bytes": 33508,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_bubble",
+      "path": "assets/creature/parts/puddlim/tails/tail_bubble.glb",
+      "bytes": 23776,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_wave_curl",
+      "path": "assets/creature/parts/puddlim/tails/tail_wave_curl.glb",
+      "bytes": 17720,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_shell",
+      "path": "assets/creature/parts/puddlim/tails/tail_shell.glb",
+      "bytes": 55476,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "head_coral_antlers",
+      "path": "assets/creature/parts/puddlim/heads/head_coral_antlers.glb",
+      "bytes": 23716,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "head_nautilus_horns",
+      "path": "assets/creature/parts/puddlim/heads/head_nautilus_horns.glb",
+      "bytes": 27620,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_axolotl_gills",
+      "path": "assets/creature/parts/puddlim/sides/side_axolotl_gills.glb",
+      "bytes": 57288,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "side_pearl_fins",
+      "path": "assets/creature/parts/puddlim/sides/side_pearl_fins.glb",
+      "bytes": 84120,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}

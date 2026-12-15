@@ -1,0 +1,25 @@
+{
+  "boardId": "NIM-001",
+  "slug": "original-nimbus",
+  "name": "Original Nimbus",
+  "family": "nimbus",
+  "rarity": "common",
+  "status": "provisional",
+  "baseModel": "assets/creature/nimbus/nimbus-source.glb",
+  "palette": [
+    "#F5F7FA",
+    "#D6EAF5",
+    "#A6CBE7",
+    "#EFB9C8"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": null,
+  "parts": {
+    "crown": null,
+    "sides": null,
+    "tail": null,
+    "expression": "open_smile"
+  },
+  "sourceBlend": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.blend",
+  "sourceGlb": "assets/creature/variants/nimbus/NIM-001-original-nimbus/NIM-001-source.glb"
+}

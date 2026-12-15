@@ -1,0 +1,95 @@
+{
+  "id": "puddlim",
+  "sourceFile": "assets/creature/puddlim/puddlim-source.glb",
+  "sourceSha256": "ed86ba06cbe45d99694b0fe8d00fa3e9cb4e3604c9e177e5dd8de4277e033409",
+  "tris": 8928,
+  "bboxMetres": {
+    "min": [
+      -0.24624,
+      0.0,
+      -0.486829
+    ],
+    "max": [
+      0.24624,
+      0.414,
+      0.409609
+    ]
+  },
+  "height": 0.414,
+  "footContacts": [
+    {
+      "name": "puddlim_foot_bl",
+      "pos": [
+        -0.118,
+        0.0,
+        -0.145
+      ]
+    },
+    {
+      "name": "puddlim_foot_br",
+      "pos": [
+        0.118,
+        0.0,
+        -0.145
+      ]
+    },
+    {
+      "name": "puddlim_foot_fl",
+      "pos": [
+        -0.118,
+        0.0,
+        0.225
+      ]
+    },
+    {
+      "name": "puddlim_foot_fr",
+      "pos": [
+        0.118,
+        0.0,
+        0.225
+      ]
+    }
+  ],
+  "sockets": {
+    "head_top": [
+      0.0,
+      0.414,
+      0.19
+    ],
+    "back_center": [
+      0.0,
+      0.414,
+      0.04
+    ],
+    "face_center": [
+      0.0,
+      0.214,
+      0.405
+    ],
+    "tail_root": [
+      0.0,
+      0.235,
+      -0.285
+    ]
+  },
+  "colliderRadius": 0.221616,
+  "colliderHeight": 0.414,
+  "meshes": [
+    "puddlim_body",
+    "puddlim_cheek_l",
+    "puddlim_cheek_r",
+    "puddlim_eye_l",
+    "puddlim_eye_r",
+    "puddlim_foot_bl",
+    "puddlim_foot_br",
+    "puddlim_foot_fl",
+    "puddlim_foot_fr",
+    "puddlim_mouth",
+    "puddlim_tail"
+  ],
+  "materialSlots": [
+    "Mat_Puddlim_Body",
+    "Mat_Puddlim_Ink",
+    "Mat_Puddlim_Pink"
+  ]
+}

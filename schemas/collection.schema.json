@@ -1,0 +1,799 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pocket-biomes/collection.schema.json",
+  "title": "Pocket Biomes · collection",
+  "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "provisional",
+            "candidate",
+            "approved",
+            "rejected",
+            "deprecated"
+          ],
+          "description": "Approval state of this content file. Only \"approved\" may be treated as a production standard."
+        },
+        "bible": {
+          "type": "string",
+          "description": "Bible document that governs this file"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "bible"
+      ]
+    },
+    "habitats": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "playable",
+              "provisional",
+              "planned"
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "description": "One-line theme statement"
+          },
+          "atmosphere": {
+            "type": "string",
+            "description": "Mood, light and colour intent"
+          },
+          "materials": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Existing material registry keys the theme draws from (validated against materials.materials)"
+          },
+          "landmarks": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Named landmark concepts"
+          },
+          "decor": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Decor and prop concepts"
+          },
+          "environment": {
+            "type": "string",
+            "description": "Weather, ambient and time-of-day intent"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ],
+            "description": "Capsule rarity of this habitat theme"
+          },
+          "interactions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Creature interaction hooks the theme wants"
+          },
+          "tiles": {
+            "minItems": 9,
+            "maxItems": 9,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+                  "description": "Stable logical tile id inside the habitat (tile rewards reuse these ids)"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "tile": {
+                  "description": "Registry tile type (tiles.types) this logical tile is bound to; required for every tile of a playable/provisional habitat, forbidden for planned ones",
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Role and look of this tile in the habitat"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "description"
+              ]
+            },
+            "description": "Exactly nine logical tile definitions — the diorama footprint"
+          }
+        },
+        "required": [
+          "label",
+          "status",
+          "theme",
+          "atmosphere",
+          "materials",
+          "landmarks",
+          "decor",
+          "environment",
+          "rarity",
+          "interactions",
+          "tiles"
+        ]
+      },
+      "description": "The eighteen habitat themes; nine logical tiles each"
+    },
+    "bodies": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "playable",
+              "provisional",
+              "planned"
+            ]
+          },
+          "concept": {
+            "type": "string",
+            "description": "Silhouette and character of the family in one or two sentences"
+          },
+          "anatomy": {
+            "type": "object",
+            "properties": {
+              "horns": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "tails": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "fur": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "whiskers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "ears": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "eyes": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "mouth": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "cheeks": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "noses": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "pattern": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              },
+              "accessory": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                },
+                "description": "Socket options this family allows; use \"none\" if absent"
+              }
+            },
+            "required": [
+              "horns",
+              "tails",
+              "fur",
+              "whiskers",
+              "ears",
+              "eyes",
+              "mouth",
+              "cheeks",
+              "noses",
+              "pattern",
+              "accessory"
+            ],
+            "description": "Socket restrictions for all eleven anatomy keys"
+          },
+          "sockets": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "allow": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+                  },
+                  "description": "Anatomy option ids that may attach at this anchor; each must exist in this family's anatomy"
+                }
+              },
+              "required": [
+                "label",
+                "allow"
+              ]
+            },
+            "description": "Semantic attachment anchors (head-top, crown-side, tail-root, ...): bound to authored nodes or measured surface points when a future mesh is integrated; the procedural Curlet rig resolves them by surface measurement"
+          }
+        },
+        "required": [
+          "label",
+          "status",
+          "concept",
+          "anatomy",
+          "sockets"
+        ]
+      },
+      "description": "The seven body families with their anatomy socket restrictions"
+    },
+    "skins": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "playable",
+              "provisional",
+              "planned"
+            ]
+          },
+          "bodies": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "description": "Body family ids the design fits; equipping requires the creature species to be one of them"
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "everyday",
+              "nature",
+              "food",
+              "animals",
+              "occupations",
+              "adventure",
+              "fantasy",
+              "ocean",
+              "technology",
+              "festival",
+              "celestial",
+              "mythical"
+            ],
+            "description": "Skin group the design belongs to (one of twelve; five skins each)"
+          },
+          "concept": {
+            "type": "string",
+            "description": "The named visually distinct design concept"
+          },
+          "presentation": {
+            "type": "object",
+            "properties": {
+              "finish": {
+                "type": "string",
+                "description": "materials.finishes key"
+              },
+              "pattern": {
+                "description": "Coat pattern identity the style system paints over the bound model (surface-only, no geometry); required on acquirable skins so a style is an identity, not a recolor",
+                "type": "string",
+                "enum": [
+                  "sunrise",
+                  "seed",
+                  "sprig",
+                  "lantern",
+                  "petal",
+                  "ribbon",
+                  "star",
+                  "arc"
+                ]
+              },
+              "colors": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "belly": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "feet": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "curl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "bud": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "cheek": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "eye": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  }
+                },
+                "required": [
+                  "body",
+                  "belly",
+                  "feet",
+                  "curl",
+                  "bud",
+                  "cheek",
+                  "eye"
+                ]
+              }
+            },
+            "required": [
+              "finish",
+              "colors"
+            ],
+            "description": "Same contract as CreatureVariant: finish plus the seven palette slots. For planned skins these are the design anchors (validated palette keys); for bound skins the acquired look"
+          },
+          "attachments": {
+            "description": "Accessory shape requirements for future bodies; forbidden on bound skins (the Curlet renders variants with surface-only patterns, so accessory geometry would intersect or float)",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "socket": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "description": "Semantic anchor this design requires (must exist on every listed body)"
+                },
+                "option": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+                  "description": "Anatomy option that attaches there (must be in that socket's allowlist on every listed body)"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "socket",
+                "option"
+              ]
+            }
+          },
+          "binding": {
+            "description": "Required when status is not \"planned\"; forbidden when it is",
+            "type": "object",
+            "properties": {
+              "species": {
+                "type": "string",
+                "description": "Creature species id the skin is acquired as"
+              },
+              "variant": {
+                "type": "string",
+                "description": "creature.variants key the skin unlocks"
+              }
+            },
+            "required": [
+              "species",
+              "variant"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "rarity",
+          "status",
+          "bodies",
+          "family",
+          "concept",
+          "presentation"
+        ]
+      },
+      "description": "Sixty named skin concepts, five per group; only bound ones are acquirable"
+    },
+    "tileRewards": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "habitat": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "habitat the tile belongs to (habitats key; must not be planned)"
+          },
+          "tile": {
+            "type": "string",
+            "description": "Registry tile type id (tiles.types) the reward places"
+          },
+          "materials": {
+            "description": "Material remap for the placed tile; topology is unchanged. Both materials must exist in the registry.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "playable",
+              "provisional",
+              "planned"
+            ],
+            "description": "playable/provisional rewards can be rolled; planned ones never"
+          }
+        },
+        "required": [
+          "label",
+          "rarity",
+          "habitat",
+          "tile",
+          "status"
+        ]
+      },
+      "description": "Capsule tile rewards; ids must match a logical tile of their habitat"
+    },
+    "objectRewards": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "object": {
+            "type": "string",
+            "description": "objects.objects key"
+          },
+          "variant": {
+            "type": "string",
+            "description": "Variant of that object the reward places"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "playable",
+              "provisional",
+              "planned"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "rarity",
+          "object",
+          "variant",
+          "status"
+        ]
+      },
+      "description": "Capsule object rewards bound to existing object variants"
+    },
+    "capsules": {
+      "type": "object",
+      "properties": {
+        "habitat": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "cost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Dew cost of one capsule"
+            },
+            "rarityWeights": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "Roll: pick a rarity tier by these weights (they must sum to exactly 100), then uniformly among the acquirable rewards of this capsule kind and tier; every weighted tier needs at least one acquirable entry"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "cost",
+            "rarityWeights"
+          ],
+          "description": "Habitat capsule: rolls a tile or decoration"
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "cost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Dew cost of one capsule"
+            },
+            "rarityWeights": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "Roll: pick a rarity tier by these weights (they must sum to exactly 100), then uniformly among the acquirable rewards of this capsule kind and tier; every weighted tier needs at least one acquirable entry"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "cost",
+            "rarityWeights"
+          ],
+          "description": "Style capsule: rolls a skin"
+        }
+      },
+      "required": [
+        "habitat",
+        "style"
+      ]
+    },
+    "capacities": {
+      "minItems": 4,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tiles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Tile capacity at this tier"
+          },
+          "creatures": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Creature roster capacity at this tier"
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Dew cost to reach this tier from the previous; the first tier must be 0"
+          }
+        },
+        "required": [
+          "tiles",
+          "creatures",
+          "cost"
+        ]
+      },
+      "description": "Starter and three expansion tiers, from 9 tiles / 3 creatures to 36 / 12"
+    },
+    "exchangeDew": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "description": "Dew granted for exchanging a duplicate, by rarity; one entry per economy.rarities key"
+    }
+  },
+  "required": [
+    "meta",
+    "habitats",
+    "bodies",
+    "skins",
+    "tileRewards",
+    "objectRewards",
+    "capsules",
+    "capacities",
+    "exchangeDew"
+  ]
+}

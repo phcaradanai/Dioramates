@@ -1,0 +1,5 @@
+Working...
+Ran all three specialists in one batch and saved their unedited reports to [reports.md](.omp/quality/smoke/reports.md).
+
+The Node and Git checks exited `0`, the fixture was present, and I confirmed the [browser screenshot](.omp/quality/smoke/technical-artist-browser.png) matched the report. Live thinking levels and some advisor attachment states could not be independently verified.
+exit=0

@@ -1,0 +1,42 @@
+{
+  "id": "CUR-002",
+  "name": "Beanlet",
+  "family": "curlet",
+  "rarity": "common",
+  "revision": "r2",
+  "status": "provisional",
+  "approval_state": "awaiting_human_visual_review",
+  "base_revision": "c706ba4 (CUR-002-source.blend)",
+  "source_blend": "assets/creature/variants/curlet/CUR-002-beanlet-r2/CUR-002-r2-source.blend",
+  "source_glb": "assets/creature/variants/curlet/CUR-002-beanlet-r2/CUR-002-r2-source.glb",
+  "reference_board": "assets/references/mons/Curlet/Curlet Botanical Collection Catalog.png",
+  "metrics": {
+    "total_tris": 16104,
+    "dims_cm": { "width_x": 60.67, "depth_y": 67.04, "height_z": 73.31, "min_z_m": 0.0 },
+    "qa_check": { "pass": true, "objects_checked": 12, "errors": 0, "zfighting": 0, "back_to_back": 0, "floating": 0, "ground_z": 0.0 },
+    "khronos_gltf_validator": { "errors": 0, "warnings": 0, "infos": 14 },
+    "threejs_webgl2_verified": true
+  },
+  "locked_components": {
+    "count": 11,
+    "all_identical_sha256": true,
+    "hashes_file": "assets/creature/variants/curlet/CUR-002-beanlet-r2/locked-component-hashes.json"
+  },
+  "targeted_refinements": [
+    "Signature Eye Standard applied: planar UV plum dome (#4A2C4D -> #7C5482) with dual catchlights; 4 detached catchlight spheres removed",
+    "Plump subdivided rounded-oval bean-sprout leaves arching outward (~68 deg) on soft curved green stem",
+    "Visible plump pastel-green tail puff peeking out at rear silhouette",
+    "Supersampled pistachio-sage body gradient with aspect-corrected circular cheek freckles"
+  ],
+  "signature_eye_standard": {
+    "compliant": true,
+    "eye_meshes": ["CUR-002_eye_l", "CUR-002_eye_r"],
+    "eye_texture": "assets/creature/materials/textures/curlet/r2/T_Curlet_Signature_Eye.png"
+  },
+  "skills_activated": ["blender-core", "stylized-designer-toy-art", "blender-organic-curves", "blender-texture-masks", "blender-pbr-materials", "blender-lighting-lookdev", "blender-asset-qa", "threejs-materials"],
+  "remaining_discrepancies": [
+    "Surprised 'o' mouth retained bit-for-bit from c706ba4; slightly smaller than catalog illustration.",
+    "Source tris sit at 16,104 (slightly above 14k runtime target); optimization deferred to OMP.",
+    "Awaiting human visual review; no numerical similarity score is claimed."
+  ]
+}

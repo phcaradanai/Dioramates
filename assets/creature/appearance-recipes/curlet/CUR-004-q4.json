@@ -1,0 +1,82 @@
+{
+  "boardId": "CUR-004",
+  "recipeId": "CUR-004-q4",
+  "slug": "cloverkin",
+  "name": "Cloverkin",
+  "family": "curlet",
+  "rarity": "uncommon",
+  "revision": "q4",
+  "status": "provisional",
+  "humanVisualApproval": "approved_q4",
+  "frozenCommit": "ae5e0cd",
+  "foundationLocked": false,
+  "curletFamilyFoundation": "assets/creature/variants/curlet/CUR-001-original-curlet-q4/CUR-001-q4-source.glb",
+  "baseModel": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.glb",
+  "baseScale": 0.72,
+  "palette": [
+    "#C4E2CE",
+    "#68A88C",
+    "#F5E3AD",
+    "#E8A9A7"
+  ],
+  "materialPreset": "satin_vinyl",
+  "crystalMaterialStandard": null,
+  "bodyTexture": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_BaseColor.png",
+  "ormTexture": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_ORM.png",
+  "eyeTexture": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_Eye.png",
+  "textures": [
+    {
+      "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_BaseColor.png",
+      "sha256": "91b7ba349f37456adc8e037e0acb19e587cae752cbb0e9f2c35d0291f652ced2",
+      "bytes": 92035
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_Eye.png",
+      "sha256": "a932305223c66d67033a35381d1694c9e33f0f50acde4207b932ea051ff96262",
+      "bytes": 31663
+    },
+    {
+      "path": "assets/creature/materials/textures/curlet/cur004-q4/T_Curlet_CUR-004-Q4_ORM.png",
+      "sha256": "90b41b741ba88a0ec8b300c8563ce77dccf390cadce6571837982c3d6c9297d6",
+      "bytes": 2656965
+    }
+  ],
+  "parts": {
+    "crown": "four_leaf_clover",
+    "sides": "leaf_pair",
+    "tail": "puff",
+    "expression": "open_smile"
+  },
+  "modularObjects": [
+    "CUR-010-Q2_body",
+    "CUR-010-Q2_eye_l",
+    "CUR-010-Q2_eye_r",
+    "CUR-010-Q2_mouth",
+    "CUR-010-Q2_foot_l",
+    "CUR-010-Q2_foot_r",
+    "CUR-004-Q4_stem",
+    "CUR-004-Q4_crown_hub",
+    "CUR-004-Q4_clover_tl",
+    "CUR-004-Q4_clover_tr",
+    "CUR-004-Q4_clover_bl",
+    "CUR-004-Q4_clover_br",
+    "CUR-004-Q4_side_leaf_l",
+    "CUR-004-Q4_side_leaf_r"
+  ],
+  "sourceBlend": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.blend",
+  "sourceGlb": "assets/creature/variants/curlet/CUR-004-cloverkin-q4/CUR-004-q4-source.glb",
+  "sourceBlendSha256": "988f8a7a41ceefab58993e922bc02da2c670359f1acb6a50b01c39562489b6a4",
+  "sourceGlbSha256": "04fe88c243634319ad66e820f4bed0e528bcaf55378d47993e98a54353e51248",
+  "metrics": {
+    "totalTris": 15424,
+    "dimsCm": {
+      "width_x": 84.56,
+      "depth_y": 59.11,
+      "height_z": 74.66,
+      "min_z_m": 0.0
+    },
+    "qaPass": true,
+    "khronosErrors": 0,
+    "khronosWarnings": 0
+  }
+}

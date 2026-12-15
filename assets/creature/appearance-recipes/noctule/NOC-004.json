@@ -1,0 +1,25 @@
+{
+  "boardId": "NOC-004",
+  "slug": "mothkin",
+  "name": "Mothkin",
+  "family": "noctule",
+  "rarity": "uncommon",
+  "status": "provisional",
+  "baseModel": "assets/creature/noctule/noctule-source.glb",
+  "palette": [
+    "#C5D4B6",
+    "#F0E5CB",
+    "#C8A47C",
+    "#E8A8AB"
+  ],
+  "materialPreset": "velvet_vinyl",
+  "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-004_BaseColor.png",
+  "parts": {
+    "ears": "antennae",
+    "wings": "moth",
+    "tail": null,
+    "expression": "sleepy_u"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.glb"
+}

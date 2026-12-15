@@ -1,0 +1,666 @@
+{
+  "family": "noctule",
+  "batch": "A02-Batch-06",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/noctule/noctule-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "ears_cat",
+      "category": "ears",
+      "glb": "assets/creature/parts/noctule/ears/ears_cat.glb",
+      "blend": "assets/creature/parts/noctule/ears/ears_cat.blend",
+      "tris": 616,
+      "bytes": 22440
+    },
+    {
+      "name": "ears_antennae",
+      "category": "ears",
+      "glb": "assets/creature/parts/noctule/ears/ears_antennae.glb",
+      "blend": "assets/creature/parts/noctule/ears/ears_antennae.blend",
+      "tris": 504,
+      "bytes": 19660
+    },
+    {
+      "name": "ears_sonar",
+      "category": "ears",
+      "glb": "assets/creature/parts/noctule/ears/ears_sonar.glb",
+      "blend": "assets/creature/parts/noctule/ears/ears_sonar.blend",
+      "tris": 616,
+      "bytes": 22320
+    },
+    {
+      "name": "ears_crystal_horns",
+      "category": "ears",
+      "glb": "assets/creature/parts/noctule/ears/ears_crystal_horns.glb",
+      "blend": "assets/creature/parts/noctule/ears/ears_crystal_horns.blend",
+      "tris": 256,
+      "bytes": 10688
+    },
+    {
+      "name": "wings_scallop",
+      "category": "wings",
+      "glb": "assets/creature/parts/noctule/wings/wings_scallop.glb",
+      "blend": "assets/creature/parts/noctule/wings/wings_scallop.blend",
+      "tris": 1328,
+      "bytes": 44784
+    },
+    {
+      "name": "wings_moth",
+      "category": "wings",
+      "glb": "assets/creature/parts/noctule/wings/wings_moth.glb",
+      "blend": "assets/creature/parts/noctule/wings/wings_moth.blend",
+      "tris": 1696,
+      "bytes": 54332
+    },
+    {
+      "name": "wings_bat_web",
+      "category": "wings",
+      "glb": "assets/creature/parts/noctule/wings/wings_bat_web.glb",
+      "blend": "assets/creature/parts/noctule/wings/wings_bat_web.blend",
+      "tris": 1328,
+      "bytes": 44916
+    },
+    {
+      "name": "wings_fairy",
+      "category": "wings",
+      "glb": "assets/creature/parts/noctule/wings/wings_fairy.glb",
+      "blend": "assets/creature/parts/noctule/wings/wings_fairy.blend",
+      "tris": 1080,
+      "bytes": 43108
+    },
+    {
+      "name": "tail_swirl",
+      "category": "tails",
+      "glb": "assets/creature/parts/noctule/tails/tail_swirl.glb",
+      "blend": "assets/creature/parts/noctule/tails/tail_swirl.blend",
+      "tris": 400,
+      "bytes": 14248
+    },
+    {
+      "name": "tail_crystal_drop",
+      "category": "tails",
+      "glb": "assets/creature/parts/noctule/tails/tail_crystal_drop.glb",
+      "blend": "assets/creature/parts/noctule/tails/tail_crystal_drop.blend",
+      "tris": 236,
+      "bytes": 19744
+    }
+  ],
+  "variants": [
+    {
+      "id": "NOC-001",
+      "slug": "original-noctule",
+      "name": "Original Noctule",
+      "rarity": "common",
+      "palette": [
+        "#C8BCE8",
+        "#82C4C0",
+        "#A99BD4",
+        "#EDB5C9"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.glb",
+      "glb_bytes": 239564,
+      "bounds": {
+        "min": [
+          -0.437,
+          -0.2368,
+          0.0
+        ],
+        "max": [
+          0.437,
+          0.2189,
+          0.5673
+        ],
+        "size_m": [
+          0.8741,
+          0.4557,
+          0.5673
+        ],
+        "width_cm": 87.4,
+        "depth_cm": 45.6,
+        "height_cm": 56.7
+      },
+      "total_tris": 7664,
+      "mesh_count": 20,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-001-original-noctule/previews/NOC-001-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-001-original-noctule/previews/NOC-001-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-001-original-noctule/previews/NOC-001-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-001-original-noctule/previews/NOC-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-001",
+        "slug": "original-noctule",
+        "name": "Original Noctule",
+        "family": "noctule",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#C8BCE8",
+          "#82C4C0",
+          "#A99BD4",
+          "#EDB5C9"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "ears": "cat",
+          "wings": "scallop",
+          "tail": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.glb"
+      }
+    },
+    {
+      "id": "NOC-002",
+      "slug": "duskie",
+      "name": "Duskie",
+      "rarity": "common",
+      "palette": [
+        "#E5B8C8",
+        "#C5ADD8",
+        "#F3D7C7",
+        "#BA8FAB"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.glb",
+      "glb_bytes": 219100,
+      "bounds": {
+        "min": [
+          -0.3678,
+          -0.2368,
+          0.0
+        ],
+        "max": [
+          0.3678,
+          0.2189,
+          0.5673
+        ],
+        "size_m": [
+          0.7356,
+          0.4557,
+          0.5673
+        ],
+        "width_cm": 73.6,
+        "depth_cm": 45.6,
+        "height_cm": 56.7
+      },
+      "total_tris": 6852,
+      "mesh_count": 19,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-002-duskie/previews/NOC-002-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-002-duskie/previews/NOC-002-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-002-duskie/previews/NOC-002-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-002-duskie/previews/NOC-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-002",
+        "slug": "duskie",
+        "name": "Duskie",
+        "family": "noctule",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#E5B8C8",
+          "#C5ADD8",
+          "#F3D7C7",
+          "#BA8FAB"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-002_BaseColor.png",
+        "parts": {
+          "ears": "asym_fold",
+          "wings": "nub",
+          "tail": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.glb"
+      }
+    },
+    {
+      "id": "NOC-003",
+      "slug": "mochibat",
+      "name": "Mochibat",
+      "rarity": "common",
+      "palette": [
+        "#F0DDC6",
+        "#BFA18D",
+        "#D8B8A4",
+        "#E9B5AC"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.glb",
+      "glb_bytes": 242192,
+      "bounds": {
+        "min": [
+          -0.453,
+          -0.2276,
+          0.0
+        ],
+        "max": [
+          0.453,
+          0.296,
+          0.5673
+        ],
+        "size_m": [
+          0.9061,
+          0.5236,
+          0.5673
+        ],
+        "width_cm": 90.6,
+        "depth_cm": 52.4,
+        "height_cm": 56.7
+      },
+      "total_tris": 7520,
+      "mesh_count": 17,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-003-mochibat/previews/NOC-003-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-003-mochibat/previews/NOC-003-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-003-mochibat/previews/NOC-003-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-003-mochibat/previews/NOC-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-003",
+        "slug": "mochibat",
+        "name": "Mochibat",
+        "family": "noctule",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#F0DDC6",
+          "#BFA18D",
+          "#D8B8A4",
+          "#E9B5AC"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-003_BaseColor.png",
+        "parts": {
+          "ears": "cat",
+          "wings": "scallop",
+          "tail": "bob",
+          "expression": "happy_arc"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.glb"
+      }
+    },
+    {
+      "id": "NOC-004",
+      "slug": "mothkin",
+      "name": "Mothkin",
+      "rarity": "uncommon",
+      "palette": [
+        "#C5D4B6",
+        "#F0E5CB",
+        "#C8A47C",
+        "#E8A8AB"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.glb",
+      "glb_bytes": 248100,
+      "bounds": {
+        "min": [
+          -0.4454,
+          -0.2276,
+          0.0
+        ],
+        "max": [
+          0.4454,
+          0.2189,
+          0.644
+        ],
+        "size_m": [
+          0.8909,
+          0.4465,
+          0.644
+        ],
+        "width_cm": 89.1,
+        "depth_cm": 44.6,
+        "height_cm": 64.4
+      },
+      "total_tris": 7608,
+      "mesh_count": 20,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-004-mothkin/previews/NOC-004-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-004-mothkin/previews/NOC-004-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-004-mothkin/previews/NOC-004-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-004-mothkin/previews/NOC-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-004",
+        "slug": "mothkin",
+        "name": "Mothkin",
+        "family": "noctule",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#C5D4B6",
+          "#F0E5CB",
+          "#C8A47C",
+          "#E8A8AB"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-004_BaseColor.png",
+        "parts": {
+          "ears": "antennae",
+          "wings": "moth",
+          "tail": null,
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.glb"
+      }
+    },
+    {
+      "id": "NOC-005",
+      "slug": "vampuff",
+      "name": "Vampuff",
+      "rarity": "uncommon",
+      "palette": [
+        "#947EAD",
+        "#B9829C",
+        "#694F82",
+        "#E4B1BA"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.glb",
+      "glb_bytes": 278376,
+      "bounds": {
+        "min": [
+          -0.5323,
+          -0.2368,
+          0.0
+        ],
+        "max": [
+          0.5323,
+          0.3213,
+          0.5966
+        ],
+        "size_m": [
+          1.0647,
+          0.5581,
+          0.5966
+        ],
+        "width_cm": 106.5,
+        "depth_cm": 55.8,
+        "height_cm": 59.7
+      },
+      "total_tris": 8544,
+      "mesh_count": 23,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-005-vampuff/previews/NOC-005-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-005-vampuff/previews/NOC-005-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-005-vampuff/previews/NOC-005-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-005-vampuff/previews/NOC-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-005",
+        "slug": "vampuff",
+        "name": "Vampuff",
+        "family": "noctule",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#947EAD",
+          "#B9829C",
+          "#694F82",
+          "#E4B1BA"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-005_BaseColor.png",
+        "parts": {
+          "ears": "bat",
+          "wings": "bat_web",
+          "tail": "swirl_tail",
+          "expression": "fang_smile"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.glb"
+      }
+    },
+    {
+      "id": "NOC-006",
+      "slug": "echowing",
+      "name": "Echowing",
+      "rarity": "rare",
+      "palette": [
+        "#AFC3E8",
+        "#8FCBCB",
+        "#789BBF",
+        "#DAD5F1"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.glb",
+      "glb_bytes": 251304,
+      "bounds": {
+        "min": [
+          -0.4198,
+          -0.2368,
+          0.0
+        ],
+        "max": [
+          0.4198,
+          0.3213,
+          0.6461
+        ],
+        "size_m": [
+          0.8396,
+          0.5581,
+          0.6461
+        ],
+        "width_cm": 84.0,
+        "depth_cm": 55.8,
+        "height_cm": 64.6
+      },
+      "total_tris": 7688,
+      "mesh_count": 23,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-006-echowing/previews/NOC-006-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-006-echowing/previews/NOC-006-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-006-echowing/previews/NOC-006-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-006-echowing/previews/NOC-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-006",
+        "slug": "echowing",
+        "name": "Echowing",
+        "family": "noctule",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#AFC3E8",
+          "#8FCBCB",
+          "#789BBF",
+          "#DAD5F1"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-006_BaseColor.png",
+        "parts": {
+          "ears": "sonar",
+          "wings": "wave",
+          "tail": "swirl_tail",
+          "expression": "open_o"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.glb"
+      }
+    },
+    {
+      "id": "NOC-007",
+      "slug": "eclipse",
+      "name": "Eclipse",
+      "rarity": "epic",
+      "palette": [
+        "#555875",
+        "#8384AC",
+        "#D5B486",
+        "#C7B9DD"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-007-eclipse/NOC-007-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-007-eclipse/NOC-007-source.glb",
+      "glb_bytes": 268044,
+      "bounds": {
+        "min": [
+          -0.5423,
+          -0.2276,
+          0.0
+        ],
+        "max": [
+          0.5423,
+          0.3213,
+          0.5966
+        ],
+        "size_m": [
+          1.0846,
+          0.5489,
+          0.5966
+        ],
+        "width_cm": 108.5,
+        "depth_cm": 54.9,
+        "height_cm": 59.7
+      },
+      "total_tris": 8192,
+      "mesh_count": 21,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-007-eclipse/previews/NOC-007-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-007-eclipse/previews/NOC-007-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-007-eclipse/previews/NOC-007-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-007-eclipse/previews/NOC-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-007",
+        "slug": "eclipse",
+        "name": "Eclipse",
+        "family": "noctule",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#555875",
+          "#8384AC",
+          "#D5B486",
+          "#C7B9DD"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-007_BaseColor.png",
+        "parts": {
+          "ears": "bat",
+          "wings": "eclipse_bat",
+          "tail": "swirl_tail",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-007-eclipse/NOC-007-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-007-eclipse/NOC-007-source.glb"
+      }
+    },
+    {
+      "id": "NOC-008",
+      "slug": "nyxora",
+      "name": "Nyxora",
+      "rarity": "legendary",
+      "palette": [
+        "#464561",
+        "#7772A2",
+        "#65A5AD",
+        "#D9C4E6"
+      ],
+      "blend": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.blend",
+      "glb": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.glb",
+      "glb_bytes": 262788,
+      "bounds": {
+        "min": [
+          -0.4753,
+          -0.2368,
+          0.0
+        ],
+        "max": [
+          0.4753,
+          0.3262,
+          0.6421
+        ],
+        "size_m": [
+          0.9505,
+          0.563,
+          0.6421
+        ],
+        "width_cm": 95.1,
+        "depth_cm": 56.3,
+        "height_cm": 64.2
+      },
+      "total_tris": 7612,
+      "mesh_count": 20,
+      "socket_count": 7,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/noctule/NOC-008-nyxora/previews/NOC-008-render-three-quarter.png",
+        "front": "assets/creature/variants/noctule/NOC-008-nyxora/previews/NOC-008-render-front.png",
+        "side": "assets/creature/variants/noctule/NOC-008-nyxora/previews/NOC-008-render-side.png",
+        "rear": "assets/creature/variants/noctule/NOC-008-nyxora/previews/NOC-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "NOC-008",
+        "slug": "nyxora",
+        "name": "Nyxora",
+        "family": "noctule",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/noctule/noctule-source.glb",
+        "palette": [
+          "#464561",
+          "#7772A2",
+          "#65A5AD",
+          "#D9C4E6"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/noctule/T_Noctule_NOC-008_BaseColor.png",
+        "parts": {
+          "ears": "crystal_horns",
+          "wings": "fairy",
+          "tail": "crystal_drop",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.blend",
+        "sourceGlb": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.glb"
+      }
+    }
+  ]
+}

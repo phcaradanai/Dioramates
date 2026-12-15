@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "tree": "v2",
+ "status": "provisional",
+ "mode": "B",
+ "preset": "gentleBreeze",
+ "params": null,
+ "regions": null,
+ "bones": {},
+ "anchors": [
+  {
+   "id": "leaf-fall_0",
+   "kind": "leaf-fall",
+   "position": [
+    0.0934,
+    2.8654,
+    -0.0322
+   ],
+   "bone": "branch_0",
+   "radius": 0.45,
+   "wind": [
+    0.7718,
+    0.0297,
+    0.2767,
+    0.9615
+   ]
+  },
+  {
+   "id": "leaf-fall_1",
+   "kind": "leaf-fall",
+   "position": [
+    0.9959,
+    2.6798,
+    0.2793
+   ],
+   "bone": "branch_4",
+   "radius": 0.45,
+   "wind": [
+    0.727,
+    0.6433,
+    0.6661,
+    0.409
+   ]
+  },
+  {
+   "id": "leaf-fall_2",
+   "kind": "leaf-fall",
+   "position": [
+    0.901,
+    2.587,
+    -0.6162
+   ],
+   "bone": "branch_9",
+   "radius": 0.45,
+   "wind": [
+    0.5916,
+    0.7379,
+    0.7961,
+    0.3177
+   ]
+  },
+  {
+   "id": "leaf-fall_3",
+   "kind": "leaf-fall",
+   "position": [
+    -0.976,
+    2.4883,
+    0.0792
+   ],
+   "bone": "branch_6",
+   "radius": 0.45,
+   "wind": [
+    0.5292,
+    0.6323,
+    0.6168,
+    0.9628
+   ]
+  },
+  {
+   "id": "rain-drip_0",
+   "kind": "rain-drip",
+   "position": [
+    0.5732,
+    1.5999,
+    -1.1656
+   ],
+   "bone": "tip_2",
+   "radius": 0.12,
+   "wind": [
+    0.1961,
+    0.6309,
+    0.7094,
+    0.1684
+   ]
+  },
+  {
+   "id": "rain-drip_1",
+   "kind": "rain-drip",
+   "position": [
+    1.0735,
+    1.7817,
+    1.1522
+   ],
+   "bone": "tip_1",
+   "radius": 0.12,
+   "wind": [
+    0.2332,
+    0.6679,
+    0.731,
+    0.4101
+   ]
+  },
+  {
+   "id": "rain-drip_2",
+   "kind": "rain-drip",
+   "position": [
+    -0.3003,
+    1.9904,
+    -1.0899
+   ],
+   "bone": "tip_7",
+   "radius": 0.12,
+   "wind": [
+    0.2945,
+    0.6978,
+    0.7642,
+    0.1146
+   ]
+  },
+  {
+   "id": "snow-cap_0",
+   "kind": "snow-accumulation",
+   "position": [
+    0.0934,
+    3.4654,
+    -0.0322
+   ],
+   "bone": "branch_0",
+   "radius": 0.6,
+   "wind": [
+    0.9906,
+    0.0326,
+    0.1764,
+    0.1483
+   ]
+  },
+  {
+   "id": "snow-cap_1",
+   "kind": "snow-accumulation",
+   "position": [
+    0.9959,
+    3.2798,
+    0.2793
+   ],
+   "bone": "branch_4",
+   "radius": 0.6,
+   "wind": [
+    0.9389,
+    0.6498,
+    0.3506,
+    0.5114
+   ]
+  },
+  {
+   "id": "snow-cap_2",
+   "kind": "snow-accumulation",
+   "position": [
+    0.901,
+    3.187,
+    -0.6162
+   ],
+   "bone": "branch_9",
+   "radius": 0.6,
+   "wind": [
+    0.9188,
+    0.8624,
+    0.3584,
+    0.4928
+   ]
+  },
+  {
+   "id": "insect-perch_0",
+   "kind": "insect-perch",
+   "position": [
+    0.4669,
+    2.0499,
+    -0.8956
+   ],
+   "bone": "tip_2",
+   "radius": 0.1,
+   "wind": [
+    0.354,
+    0.5691,
+    0.66,
+    0.0931
+   ]
+  },
+  {
+   "id": "creature-shelter_0",
+   "kind": "creature-shelter",
+   "position": [
+    0.9415,
+    0,
+    0.3843
+   ],
+   "bone": "root",
+   "radius": 0.9,
+   "wind": [
+    0,
+    0,
+    0,
+    0.5774
+   ]
+  }
+ ]
+}

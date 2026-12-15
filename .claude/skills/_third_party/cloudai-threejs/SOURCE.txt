@@ -1,0 +1,2 @@
+Skills in this folder's siblings that came from https://github.com/CloudAI-X/threejs-skills at commit 0e181866f095b5f06d005133876e926515390d95 (MIT).
+See content/skills.json (sources.cloudai-threejs) for what was inspected, copied and left out.

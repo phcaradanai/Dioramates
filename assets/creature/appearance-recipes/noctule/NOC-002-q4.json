@@ -1,0 +1,27 @@
+{
+  "boardId": "NOC-002",
+  "slug": "duskie",
+  "name": "Duskie",
+  "family": "noctule",
+  "rarity": "common",
+  "status": "Q4 — HUMAN APPROVED",
+  "baseModel": "assets/creature/variants/noctule/NOC-002-duskie-q4-r01/NOC-002-q4-r01.runtime.glb",
+  "palette": [
+    "#E5B8C8",
+    "#C5ADD8",
+    "#F3D7C7",
+    "#BA8FAB"
+  ],
+  "materialPreset": "matte_vinyl",
+  "bodyTexture": "embedded",
+  "parts": {
+    "anatomy": "one upright ear, one folded ear, compact lavender rounded wings",
+    "markings": "cream crescent moon cheek/flank mark",
+    "expression": "open glossy eyes, tiny smile"
+  },
+  "sourceBlend": "assets/creature/variants/noctule/NOC-002-duskie-q4-r01/NOC-002-q4-r01-source.blend",
+  "sourceGlb": "assets/creature/variants/noctule/NOC-002-duskie-q4-r01/NOC-002-q4-r01.runtime.glb",
+  "recipeId": "NOC-002-q4",
+  "revision": "q4-r01",
+  "frozenCommit": "ef2b530"
+}

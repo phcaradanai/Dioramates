@@ -1,0 +1,666 @@
+{
+  "family": "cinderpuff",
+  "batch": "A02-Batch-04",
+  "status": "provisional",
+  "parts_showcase_raw": "assets/creature/collection-boards/cinderpuff/cinderpuff-modular-parts-raw.png",
+  "parts": [
+    {
+      "name": "horns_soft_coral",
+      "category": "horns",
+      "glb": "assets/creature/parts/cinderpuff/horns/horns_soft_coral.glb",
+      "blend": "assets/creature/parts/cinderpuff/horns/horns_soft_coral.blend",
+      "tris": 336,
+      "bytes": 12204
+    },
+    {
+      "name": "horns_rock_chunks",
+      "category": "horns",
+      "glb": "assets/creature/parts/cinderpuff/horns/horns_rock_chunks.glb",
+      "blend": "assets/creature/parts/cinderpuff/horns/horns_rock_chunks.blend",
+      "tris": 284,
+      "bytes": 28924
+    },
+    {
+      "name": "horns_curved_copper",
+      "category": "horns",
+      "glb": "assets/creature/parts/cinderpuff/horns/horns_curved_copper.glb",
+      "blend": "assets/creature/parts/cinderpuff/horns/horns_curved_copper.blend",
+      "tris": 560,
+      "bytes": 18568
+    },
+    {
+      "name": "horns_curved_gold",
+      "category": "horns",
+      "glb": "assets/creature/parts/cinderpuff/horns/horns_curved_gold.glb",
+      "blend": "assets/creature/parts/cinderpuff/horns/horns_curved_gold.blend",
+      "tris": 560,
+      "bytes": 18660
+    },
+    {
+      "name": "crest_smoke_swirl",
+      "category": "crests",
+      "glb": "assets/creature/parts/cinderpuff/crests/crest_smoke_swirl.glb",
+      "blend": "assets/creature/parts/cinderpuff/crests/crest_smoke_swirl.blend",
+      "tris": 756,
+      "bytes": 24780
+    },
+    {
+      "name": "crest_flame_lobe3",
+      "category": "crests",
+      "glb": "assets/creature/parts/cinderpuff/crests/crest_flame_lobe3.glb",
+      "blend": "assets/creature/parts/cinderpuff/crests/crest_flame_lobe3.blend",
+      "tris": 728,
+      "bytes": 25904
+    },
+    {
+      "name": "crest_rock_mane",
+      "category": "crests",
+      "glb": "assets/creature/parts/cinderpuff/crests/crest_rock_mane.glb",
+      "blend": "assets/creature/parts/cinderpuff/crests/crest_rock_mane.blend",
+      "tris": 420,
+      "bytes": 42028
+    },
+    {
+      "name": "crest_aurora_mane",
+      "category": "crests",
+      "glb": "assets/creature/parts/cinderpuff/crests/crest_aurora_mane.glb",
+      "blend": "assets/creature/parts/cinderpuff/crests/crest_aurora_mane.blend",
+      "tris": 840,
+      "bytes": 34640
+    },
+    {
+      "name": "tail_swirl",
+      "category": "tails",
+      "glb": "assets/creature/parts/cinderpuff/tails/tail_swirl.glb",
+      "blend": "assets/creature/parts/cinderpuff/tails/tail_swirl.blend",
+      "tris": 528,
+      "bytes": 17700
+    },
+    {
+      "name": "tail_aurora_flame",
+      "category": "tails",
+      "glb": "assets/creature/parts/cinderpuff/tails/tail_aurora_flame.glb",
+      "blend": "assets/creature/parts/cinderpuff/tails/tail_aurora_flame.blend",
+      "tris": 280,
+      "bytes": 13104
+    }
+  ],
+  "variants": [
+    {
+      "id": "CIN-001",
+      "slug": "original-cinderpuff",
+      "name": "Original Cinderpuff",
+      "rarity": "common",
+      "palette": [
+        "#F4B49A",
+        "#E98E78",
+        "#F9D6A5",
+        "#FFF0DC"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/CIN-001-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/CIN-001-source.glb",
+      "glb_bytes": 240388,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.2833,
+          0.6034
+        ],
+        "size_m": [
+          0.6633,
+          0.5665,
+          0.6034
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 56.7,
+        "height_cm": 60.3
+      },
+      "total_tris": 8164,
+      "mesh_count": 16,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/previews/CIN-001-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/previews/CIN-001-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/previews/CIN-001-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/previews/CIN-001-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-001",
+        "slug": "original-cinderpuff",
+        "name": "Original Cinderpuff",
+        "family": "cinderpuff",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#F4B49A",
+          "#E98E78",
+          "#F9D6A5",
+          "#FFF0DC"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": null,
+        "parts": {
+          "horns": "soft_coral",
+          "crest": null,
+          "tail": null,
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/CIN-001-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-001-original-cinderpuff/CIN-001-source.glb"
+      }
+    },
+    {
+      "id": "CIN-002",
+      "slug": "toastie",
+      "name": "Toastie",
+      "rarity": "common",
+      "palette": [
+        "#E9C39C",
+        "#C99872",
+        "#F8E5C7",
+        "#DFA49B"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.glb",
+      "glb_bytes": 244244,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.3798,
+          0.5601
+        ],
+        "size_m": [
+          0.6633,
+          0.6631,
+          0.5601
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 66.3,
+        "height_cm": 56.0
+      },
+      "total_tris": 8060,
+      "mesh_count": 13,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-002-toastie/previews/CIN-002-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-002-toastie/previews/CIN-002-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-002-toastie/previews/CIN-002-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-002-toastie/previews/CIN-002-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-002",
+        "slug": "toastie",
+        "name": "Toastie",
+        "family": "cinderpuff",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#E9C39C",
+          "#C99872",
+          "#F8E5C7",
+          "#DFA49B"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-002_BaseColor.png",
+        "parts": {
+          "horns": "bun_nubs",
+          "crest": null,
+          "tail": "swirl",
+          "expression": "happy_arc"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-002-toastie/CIN-002-source.glb"
+      }
+    },
+    {
+      "id": "CIN-003",
+      "slug": "sootkin",
+      "name": "Sootkin",
+      "rarity": "common",
+      "palette": [
+        "#777783",
+        "#A5A3AE",
+        "#D1C8CE",
+        "#E5B4AA"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-003-sootkin/CIN-003-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-003-sootkin/CIN-003-source.glb",
+      "glb_bytes": 296972,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.397,
+          0.683
+        ],
+        "size_m": [
+          0.6633,
+          0.6803,
+          0.683
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 68.0,
+        "height_cm": 68.3
+      },
+      "total_tris": 9384,
+      "mesh_count": 23,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-003-sootkin/previews/CIN-003-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-003-sootkin/previews/CIN-003-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-003-sootkin/previews/CIN-003-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-003-sootkin/previews/CIN-003-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-003",
+        "slug": "sootkin",
+        "name": "Sootkin",
+        "family": "cinderpuff",
+        "rarity": "common",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#777783",
+          "#A5A3AE",
+          "#D1C8CE",
+          "#E5B4AA"
+        ],
+        "materialPreset": "velvet_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-003_BaseColor.png",
+        "parts": {
+          "horns": "tiny_nubs",
+          "crest": "smoke_swirl",
+          "tail": "puff_cloud",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-003-sootkin/CIN-003-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-003-sootkin/CIN-003-source.glb"
+      }
+    },
+    {
+      "id": "CIN-004",
+      "slug": "magmellow",
+      "name": "Magmellow",
+      "rarity": "uncommon",
+      "palette": [
+        "#D99D8B",
+        "#B77973",
+        "#F3C18C",
+        "#F8DEBC"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.glb",
+      "glb_bytes": 287188,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.4306,
+          0.5945
+        ],
+        "size_m": [
+          0.6633,
+          0.7138,
+          0.5945
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 71.4,
+        "height_cm": 59.5
+      },
+      "total_tris": 8680,
+      "mesh_count": 19,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-004-magmellow/previews/CIN-004-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-004-magmellow/previews/CIN-004-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-004-magmellow/previews/CIN-004-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-004-magmellow/previews/CIN-004-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-004",
+        "slug": "magmellow",
+        "name": "Magmellow",
+        "family": "cinderpuff",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#D99D8B",
+          "#B77973",
+          "#F3C18C",
+          "#F8DEBC"
+        ],
+        "materialPreset": "matte_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-004_BaseColor.png",
+        "parts": {
+          "horns": "rock_chunks",
+          "crest": null,
+          "tail": "ember_leaf",
+          "expression": "cheeky_brows"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-004-magmellow/CIN-004-source.glb"
+      }
+    },
+    {
+      "id": "CIN-005",
+      "slug": "sunflare",
+      "name": "Sunflare",
+      "rarity": "uncommon",
+      "palette": [
+        "#F4D58C",
+        "#E8B56B",
+        "#FFF0C8",
+        "#E9A89D"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-005-sunflare/CIN-005-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-005-sunflare/CIN-005-source.glb",
+      "glb_bytes": 272064,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.4306,
+          0.7089
+        ],
+        "size_m": [
+          0.6633,
+          0.7138,
+          0.7089
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 71.4,
+        "height_cm": 70.9
+      },
+      "total_tris": 8824,
+      "mesh_count": 20,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-005-sunflare/previews/CIN-005-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-005-sunflare/previews/CIN-005-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-005-sunflare/previews/CIN-005-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-005-sunflare/previews/CIN-005-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-005",
+        "slug": "sunflare",
+        "name": "Sunflare",
+        "family": "cinderpuff",
+        "rarity": "uncommon",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#F4D58C",
+          "#E8B56B",
+          "#FFF0C8",
+          "#E9A89D"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-005_BaseColor.png",
+        "parts": {
+          "horns": null,
+          "crest": "flame_lobe3",
+          "tail": "flame_tail",
+          "expression": "happy_d"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-005-sunflare/CIN-005-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-005-sunflare/CIN-005-source.glb"
+      }
+    },
+    {
+      "id": "CIN-006",
+      "slug": "blue-ember",
+      "name": "Blue Ember",
+      "rarity": "rare",
+      "palette": [
+        "#B5C8ED",
+        "#83BBD8",
+        "#D7CCEF",
+        "#E9F5FF"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/CIN-006-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/CIN-006-source.glb",
+      "glb_bytes": 284360,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.4306,
+          0.7092
+        ],
+        "size_m": [
+          0.6633,
+          0.7138,
+          0.7092
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 71.4,
+        "height_cm": 70.9
+      },
+      "total_tris": 9200,
+      "mesh_count": 19,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/previews/CIN-006-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/previews/CIN-006-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/previews/CIN-006-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/previews/CIN-006-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-006",
+        "slug": "blue-ember",
+        "name": "Blue Ember",
+        "family": "cinderpuff",
+        "rarity": "rare",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#B5C8ED",
+          "#83BBD8",
+          "#D7CCEF",
+          "#E9F5FF"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-006_BaseColor.png",
+        "parts": {
+          "horns": "flame_crystal",
+          "crest": "swept_mane",
+          "tail": "flame_crystal_tail",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/CIN-006-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-006-blue-ember/CIN-006-source.glb"
+      }
+    },
+    {
+      "id": "CIN-007",
+      "slug": "obsidian",
+      "name": "Obsidian",
+      "rarity": "epic",
+      "palette": [
+        "#595563",
+        "#81788F",
+        "#C89179",
+        "#D8B9AF"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-007-obsidian/CIN-007-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-007-obsidian/CIN-007-source.glb",
+      "glb_bytes": 307728,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.4306,
+          0.6646
+        ],
+        "size_m": [
+          0.6633,
+          0.7138,
+          0.6646
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 71.4,
+        "height_cm": 66.5
+      },
+      "total_tris": 9088,
+      "mesh_count": 20,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-007-obsidian/previews/CIN-007-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-007-obsidian/previews/CIN-007-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-007-obsidian/previews/CIN-007-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-007-obsidian/previews/CIN-007-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-007",
+        "slug": "obsidian",
+        "name": "Obsidian",
+        "family": "cinderpuff",
+        "rarity": "epic",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#595563",
+          "#81788F",
+          "#C89179",
+          "#D8B9AF"
+        ],
+        "materialPreset": "satin_vinyl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-007_BaseColor.png",
+        "parts": {
+          "horns": "curved_copper",
+          "crest": "rock_mane",
+          "tail": "copper_flame_tail",
+          "expression": "open_smile"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-007-obsidian/CIN-007-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-007-obsidian/CIN-007-source.glb"
+      }
+    },
+    {
+      "id": "CIN-008",
+      "slug": "solstice",
+      "name": "Solstice",
+      "rarity": "legendary",
+      "palette": [
+        "#FFF0D5",
+        "#EBC98C",
+        "#F6D5C1",
+        "#E5DDF2"
+      ],
+      "blend": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.blend",
+      "glb": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.glb",
+      "glb_bytes": 445416,
+      "bounds": {
+        "min": [
+          -0.3316,
+          -0.2833,
+          0.0
+        ],
+        "max": [
+          0.3316,
+          0.4478,
+          0.7427
+        ],
+        "size_m": [
+          0.6633,
+          0.7311,
+          0.7427
+        ],
+        "width_cm": 66.3,
+        "depth_cm": 73.1,
+        "height_cm": 74.3
+      },
+      "total_tris": 8876,
+      "mesh_count": 16,
+      "socket_count": 5,
+      "qa_pass": true,
+      "qa_errors": [],
+      "ground_z": 0.0,
+      "renders": {
+        "three-quarter": "assets/creature/variants/cinderpuff/CIN-008-solstice/previews/CIN-008-render-three-quarter.png",
+        "front": "assets/creature/variants/cinderpuff/CIN-008-solstice/previews/CIN-008-render-front.png",
+        "side": "assets/creature/variants/cinderpuff/CIN-008-solstice/previews/CIN-008-render-side.png",
+        "rear": "assets/creature/variants/cinderpuff/CIN-008-solstice/previews/CIN-008-render-rear.png"
+      },
+      "recipe": {
+        "boardId": "CIN-008",
+        "slug": "solstice",
+        "name": "Solstice",
+        "family": "cinderpuff",
+        "rarity": "legendary",
+        "status": "provisional",
+        "baseModel": "assets/creature/cinderpuff/cinderpuff-source.glb",
+        "palette": [
+          "#FFF0D5",
+          "#EBC98C",
+          "#F6D5C1",
+          "#E5DDF2"
+        ],
+        "materialPreset": "iridescent_pearl",
+        "bodyTexture": "assets/creature/materials/textures/cinderpuff/T_Cinderpuff_CIN-008_BaseColor.png",
+        "parts": {
+          "horns": "curved_gold",
+          "crest": "aurora_mane",
+          "tail": "aurora_flame_tail",
+          "expression": "sleepy_u"
+        },
+        "sourceBlend": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.blend",
+        "sourceGlb": "assets/creature/variants/cinderpuff/CIN-008-solstice/CIN-008-source.glb"
+      }
+    }
+  ]
+}

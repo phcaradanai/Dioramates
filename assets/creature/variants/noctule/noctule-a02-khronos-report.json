@@ -1,0 +1,190 @@
+{
+  "family": "noctule",
+  "totalChecked": 18,
+  "totalErrors": 0,
+  "totalWarnings": 0,
+  "variants": [
+    {
+      "id": "NOC-001",
+      "path": "assets/creature/variants/noctule/NOC-001-original-noctule/NOC-001-source.glb",
+      "bytes": 239564,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 27,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-002",
+      "path": "assets/creature/variants/noctule/NOC-002-duskie/NOC-002-source.glb",
+      "bytes": 219100,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 25,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-003",
+      "path": "assets/creature/variants/noctule/NOC-003-mochibat/NOC-003-source.glb",
+      "bytes": 242192,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 23,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-004",
+      "path": "assets/creature/variants/noctule/NOC-004-mothkin/NOC-004-source.glb",
+      "bytes": 248100,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 26,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-005",
+      "path": "assets/creature/variants/noctule/NOC-005-vampuff/NOC-005-source.glb",
+      "bytes": 278376,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 29,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-006",
+      "path": "assets/creature/variants/noctule/NOC-006-echowing/NOC-006-source.glb",
+      "bytes": 251304,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 29,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-007",
+      "path": "assets/creature/variants/noctule/NOC-007-eclipse/NOC-007-source.glb",
+      "bytes": 268044,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 27,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "id": "NOC-008",
+      "path": "assets/creature/variants/noctule/NOC-008-nyxora/NOC-008-source.glb",
+      "bytes": 262788,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 26,
+      "hints": 0,
+      "messages": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "ears_cat",
+      "path": "assets/creature/parts/noctule/ears/ears_cat.glb",
+      "bytes": 22440,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_antennae",
+      "path": "assets/creature/parts/noctule/ears/ears_antennae.glb",
+      "bytes": 19660,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_sonar",
+      "path": "assets/creature/parts/noctule/ears/ears_sonar.glb",
+      "bytes": 22320,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "ears_crystal_horns",
+      "path": "assets/creature/parts/noctule/ears/ears_crystal_horns.glb",
+      "bytes": 10688,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "wings_scallop",
+      "path": "assets/creature/parts/noctule/wings/wings_scallop.glb",
+      "bytes": 44784,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "wings_moth",
+      "path": "assets/creature/parts/noctule/wings/wings_moth.glb",
+      "bytes": 54332,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 2,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "wings_bat_web",
+      "path": "assets/creature/parts/noctule/wings/wings_bat_web.glb",
+      "bytes": 44916,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "wings_fairy",
+      "path": "assets/creature/parts/noctule/wings/wings_fairy.glb",
+      "bytes": 43108,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_swirl",
+      "path": "assets/creature/parts/noctule/tails/tail_swirl.glb",
+      "bytes": 14248,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    },
+    {
+      "name": "tail_crystal_drop",
+      "path": "assets/creature/parts/noctule/tails/tail_crystal_drop.glb",
+      "bytes": 19744,
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1,
+      "hints": 0,
+      "messages": []
+    }
+  ]
+}
