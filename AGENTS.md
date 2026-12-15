@@ -154,10 +154,14 @@ recorded in `docs/consolidation/INTEGRATION-STATUS.md`.
 - 2026-12-15 (later): **finalization & lightweight publishing** — pre-publishing recovery checkpoint
   `C:\Users\phcar\Dioramates-recovery\20261215-1325-pre-publishing` verified for `main` @ `a1f3722`; full-history
   push failure diagnosed (≈3.31 GiB pack > GitHub 2 GiB push limit and a 132.48 MiB historical MP4 > 100 MiB hard
-  limit). GitHub is public and empty; a lightweight snapshot is published through `tools/repo/publish.ts` from a
-  separate workspace only after owner authorization. See `docs/publishing/{STORAGE-POLICY,PUBLISHING,HISTORY-AUDIT-2026-12-15}.md`
-  and `docs/consolidation/2026-12-15-finalization.md`. Local `main` history, branches, approvals and candidates are
-  unchanged by publishing.
+  limit). The GitHub repository is public; after explicit owner confirmation the lightweight snapshot was published
+  through `tools/repo/publish.ts` from a separate workspace by non-force fast-forward publications P1→P2→P3→P4.
+  `origin/main` is the latest lightweight snapshot (source commit, tree and canonical digest in its
+  `PUBLISH-SOURCE.json`); local `main` remains the complete production source/history and intentionally has a
+  different SHA. Fresh clone at P3 verified **679/679 tests, smoke 16/16, build pass** after default asset restore;
+  portable exe selftest passed. See `docs/publishing/{STORAGE-POLICY,PUBLISHING,HISTORY-AUDIT-2026-12-15}.md`,
+  `docs/consolidation/2026-12-15-finalization.md`, and `C:\Users\phcar\Dioramates-recovery\20261215-final-postpublication-final\FINAL-STATE.txt`
+  for final hashes. Local history, branches, approvals and candidates are unchanged by publishing.
 - **52 human-approved native variants** are integrated in Studio and eligible for both Creature Eggs: Curlet
   CUR-001…010, Pipkin PIP-001…009, Puddlim PUD-001…009, Cinderpuff CIN-001…008, Nimbus NIM-001…008 and Noctule
   NOC-001…008 (see `approved/approvals.jsonl` and each family's approval registry). Keep all existing save IDs.

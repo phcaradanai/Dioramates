@@ -170,11 +170,13 @@ still present and untouched at `20261215-1155-pre-consolidation`.
 
 ## Final post-publication checkpoint
 
-After the final handoff commit (the docs/register commit following the verified code state `6949659`) and its
-lightweight publication, a compact final checkpoint is written to
-`C:\Users\phcar\Dioramates-recovery\20261215-final-postpublication`. It contains an all-refs Git bundle (including
-the final local `main` and every branch/recovery ref), a verified worktree copy of the final tracked tree, a
-SHA-256 manifest for that copy, a mirror-clone restore check and `FINAL-STATE.txt` with the final local main hash,
-remote main hash, workspace publication metadata and validation result. It is additive; neither earlier checkpoint
-is modified or deleted. The canonical file-level record of the final published source remains the remote
-`PUBLISH-SOURCE.json` and the final handoff answer.
+After the final handoff commits (the docs/register commits following the verified code state `6949659`) and their
+lightweight publications, the final compact checkpoint is written to
+`C:\Users\phcar\Dioramates-recovery\20261215-final-postpublication-final` (the earlier
+`20261215-final-postpublication` snapshot of the preceding docs commit is retained untouched). The final checkpoint
+contains an all-refs Git bundle (including the final local `main`, `origin/main` tracking ref and every
+branch/recovery ref), a verified worktree copy of the final tracked tree, a SHA-256 manifest for that copy, a
+mirror-clone restore check and `FINAL-STATE.txt` with the final local main hash, remote main hash, workspace
+publication metadata and validation results. It is additive; no earlier checkpoint is modified or deleted. The
+canonical file-level record of the final published source remains the remote `PUBLISH-SOURCE.json` and the final
+handoff answer.
