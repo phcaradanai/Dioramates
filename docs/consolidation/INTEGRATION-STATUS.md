@@ -115,6 +115,12 @@ Status vocabulary: `in-progress` · `candidate — pending human approval` · `i
 
 **Verdict:** functional implementation and real-runtime acceptance pass for the tested scope; **36-tile provisional performance budgets are NOT met** (real Electron on production dist, 460×430, medium active overview: 58.86 fps / 12.10 ms CPU frame / 11.64 ms GPU / 1,189.9 draw calls / 3,372,908 tris / 2,501.6 MB working set / 471.22 MB JS-side GPU-resource estimate). The measured bottleneck is single-mesh prop geometry; authored overview LOD proxies/impostors/instancing and orthographic AO are backlog. Final desktop evidence used Electron 45.7.0 against the built `dist/`, not a newly packaged portable `.exe`; only 460×430 DPR1 desktop and 1440×1080 DPR1 Studio were exercised. All art/framing remains provisional; `approved/` and `assets/golden/` untouched. See `KNOWN-LIMITATIONS.md` for the complete gap list before reusing any claim.
 
+## Register — 2026-12-15 User-Controlled Graphics, Frame Rate & Desktop Power (in progress)
+
+| Work / task | Owner / source | Branch / worktree | Commit(s) | Status | Recovery reference / evidence |
+|---|---|---|---|---|---|
+| Owner directive “User-Controlled Graphics, Frame Rate & Desktop Power Management”: independent Low/Medium/High graphics quality and focused/unfocused 15/22/30/60 FPS limits, Constant/Adaptive background policy, optional Adaptive Graphics, Eco/Balanced(default)/Beautiful/Performance/Custom presets, one persisted `performance` settings object, Graphics & Performance Settings page, shared runtime/policy, World Lab diagnostics and real-Electron evidence | lead (implementation/evidence); `docs-user-graphics` (documentation scaffold) | branch `feat/user-graphics-performance` @ worktree `C:\Users\phcar\Dioramates-worktrees\user-graphics`, base `main` `16ca436b` | to be recorded by lead after commit | **in-progress — implementation and evidence pending; all deliverables/acceptance criteria `pending verification`; numerical budgets, art and framing provisional** | `bible/16-world-architecture-camera-performance.md` (binding section), `bible/decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md`, `docs/ROADMAP.md` addendum, `docs/consolidation/2026-12-15-user-graphics.md` (scaffold); planned `reports/user-graphics/` and `tools/evidence/user-graphics-suite.mjs`; recovery reference to be recorded by lead after validation. **No test/gate/benchmark/visual PASS is claimed.** |
+
 ## Template for new work
 
 ```markdown

@@ -7,8 +7,8 @@
   "restoreCommand": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
   "note": "Every excluded tracked file is recorded here. Assets are local-only, never embedded in the lightweight GitHub snapshot. Selected lightweight evidence and all source/config files are published; see docs/publishing/STORAGE-POLICY.md. Counts cover excluded files only (the manifest itself is published metadata).",
   "summary": {
-    "excludedFiles": 6398,
-    "excludedBytes": 4164822396,
+    "excludedFiles": 6451,
+    "excludedBytes": 4175198173,
     "excludedByCategory": {
       "reference-asset": {
         "files": 50,
@@ -23,8 +23,8 @@
         "bytes": 216679551
       },
       "generated-evidence": {
-        "files": 4385,
-        "bytes": 1816552106
+        "files": 4438,
+        "bytes": 1826927883
       },
       "pending-review": {
         "files": 68,
@@ -144967,6 +144967,1172 @@
       "restoration": {
         "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
         "sourceRelativePath": "reports/tree-motion/original/tree_v4-top.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/adaptive-background-30/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/adaptive-background-30/report.json",
+      "bytes": 62135,
+      "sha256": "7fb638eee150d76fa1d61c9e984c500f7d7ce908ed8b34effddf3e4879347ed1",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/adaptive-background-30/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/adaptive-graphics-recovery/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/adaptive-graphics-recovery/report.json",
+      "bytes": 80643,
+      "sha256": "a454d0e837908d63b252b8221448ea4ba4e656c942df8da82c88ac598cb1d5c4",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/adaptive-graphics-recovery/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/constant-unfocused/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/constant-unfocused/report.json",
+      "bytes": 44761,
+      "sha256": "1277a494001026d843fa5431ad6228d63df6035a232e3cfb2527e29a1c2daf6c",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/constant-unfocused/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/focus-transitions/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/focus-transitions/report.json",
+      "bytes": 62307,
+      "sha256": "ee50892155392225a9108e18a595e0a53e9b496ac2b227096c01f8ee768da19c",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/focus-transitions/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/hidden-minimized/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/hidden-minimized/report.json",
+      "bytes": 66216,
+      "sha256": "eeccc4c6f0f81d4a6c3b6c28f3e090a399156e880622798ad552e72f9847d953",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/hidden-minimized/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-high-15/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-high-15/report.json",
+      "bytes": 25992,
+      "sha256": "9a2f2c5c1e92f1ad68b3f9c3bf34c3b62eef071ae3e9c1aeb0adaacd8679e569",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-high-15/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-high-22/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-high-22/report.json",
+      "bytes": 26018,
+      "sha256": "778bdee14c08d200b27daaaf8992c56a7360e3d823acd392160b9dc7f766002d",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-high-22/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-high-30/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-high-30/report.json",
+      "bytes": 25990,
+      "sha256": "7731e6c81d8d6fe7af2f463100a73a45eac87db21eddf777e7ce7e5df69bd82c",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-high-30/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-high-60/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-high-60/report.json",
+      "bytes": 26019,
+      "sha256": "f8105b9183e35e276984586d38622b2bb845c94342bdd762b4cff2ec658749a4",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-high-60/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-low-15/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-low-15/report.json",
+      "bytes": 26002,
+      "sha256": "3cefc270b8dc8e162773e635d8463d5a218e2bc27270f89909653109da4a698e",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-low-15/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-low-22/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-low-22/report.json",
+      "bytes": 26013,
+      "sha256": "65f754ddefb572bab123a91f4fe47ca19c4ca601dc8cae34d250fc1476b9e38a",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-low-22/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-low-30/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-low-30/report.json",
+      "bytes": 26021,
+      "sha256": "b123c3b4300cd61cf22721c2458d05c5b37c270e30adaa1c2229c0df21db4cea",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-low-30/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-low-60/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-low-60/report.json",
+      "bytes": 26006,
+      "sha256": "634d52095bda30241d9f39742474240fde451855a124cd6eef0e52fd41d3c78a",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-low-60/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-medium-15/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-medium-15/report.json",
+      "bytes": 26078,
+      "sha256": "d6c6c50b163b695a2b69d4d39cdf4e98a1ad444658422e86bd03cc141bbcf7aa",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-medium-15/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-medium-22/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-medium-22/report.json",
+      "bytes": 26040,
+      "sha256": "0b097a1c13da33d4dc46aaa4acf57aab62e4da4468cc9079c1492dbbeba3fe0b",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-medium-22/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-medium-30/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-medium-30/report.json",
+      "bytes": 26071,
+      "sha256": "85738627c47ff63ca36501d564aec5713f0ca569926c8f93e7a01427a9b47cec",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-medium-30/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/m-medium-60/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/m-medium-60/report.json",
+      "bytes": 26054,
+      "sha256": "96c69b7127f491482bddfa488ccb2178299a59f15755f83e79f71f919753ec7f",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/m-medium-60/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/persist-1-save/profile-settings.json",
+      "id": "generated-evidence:reports/user-graphics/raw/persist-1-save/profile-settings.json",
+      "bytes": 327,
+      "sha256": "6fbbacbfe87b4680977fa0bb7c57491df7428a5c580f4106f6cff01fb75fda68",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/persist-1-save/profile-settings.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/persist-1-save/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/persist-1-save/report.json",
+      "bytes": 23790,
+      "sha256": "28b92a1dcbb7070f7c9a07e942068cbc924a4670807d850f8a216717d1fe7629",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/persist-1-save/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/persist-2-reboot/profile-settings.json",
+      "id": "generated-evidence:reports/user-graphics/raw/persist-2-reboot/profile-settings.json",
+      "bytes": 327,
+      "sha256": "6fbbacbfe87b4680977fa0bb7c57491df7428a5c580f4106f6cff01fb75fda68",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/persist-2-reboot/profile-settings.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/persist-2-reboot/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/persist-2-reboot/report.json",
+      "bytes": 23656,
+      "sha256": "8fc478034244fd9ae50f036a1d056cad8a1f06f84817ae8dcdfc82470c5b0cf0",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/persist-2-reboot/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/preset-cycle/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/preset-cycle/report.json",
+      "bytes": 40403,
+      "sha256": "6814532a9e7876209b583551fd8fd7a358e11f980d3ccdb90bafb33a4dcf3f15",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/preset-cycle/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/ui-settings/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/ui-settings/report.json",
+      "bytes": 17785,
+      "sha256": "fef079e1066a37a5af68176d7915f9923df83c8ff05c7329a4b72342beee0fe4",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/ui-settings/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/weather-rain-30/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/weather-rain-30/report.json",
+      "bytes": 27150,
+      "sha256": "28b00e706fb11a9efec44764f1f3725eefa5956f9d68f9e58f9574c0bac773ea",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/weather-rain-30/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/raw/weather-snow-15/report.json",
+      "id": "generated-evidence:reports/user-graphics/raw/weather-snow-15/report.json",
+      "bytes": 27015,
+      "sha256": "d0eeae468e8e64a7450f648720a1befc2cc0ea54e6be567a9d70a648aaf9ad1c",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/raw/weather-snow-15/report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-01-open-solo.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-01-open-solo.png",
+      "bytes": 675688,
+      "sha256": "73ef9dbd1ef70117cd316a1d28d2907f57955bb91c328cb1490abaf537042ef6",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-01-open-solo.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-02-4hab-balanced.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-02-4hab-balanced.png",
+      "bytes": 573969,
+      "sha256": "efb5572411b2c45aa2efa6388222b05be3cb3e8d799cf7e5e83915e466488559",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-02-4hab-balanced.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-03-beautiful.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-03-beautiful.png",
+      "bytes": 572949,
+      "sha256": "0802e528a1ce014656d626f56d9fadb1e58f01351af6db8f6f5366d186f8d6c4",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-03-beautiful.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-04-custom-clamped.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-04-custom-clamped.png",
+      "bytes": 575995,
+      "sha256": "a134b9b46fa775a8e16db1023298ac6ee52f502bbd50986d6d3369b1a1b6208a",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-04-custom-clamped.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-05-custom-constant-adaptive-off.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-05-custom-constant-adaptive-off.png",
+      "bytes": 579921,
+      "sha256": "7f2710852098536707162808bf400d982f197d80b58c7a94ed9bba595f74704f",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-05-custom-constant-adaptive-off.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-06-policy-preview-hidden.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-06-policy-preview-hidden.png",
+      "bytes": 577414,
+      "sha256": "cc5511a0243e69ff63077e8cb3e4bba1a0b67b70cbd3d1f27f505269de2d58fc",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-06-policy-preview-hidden.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/lab-perf-07-restored-balanced.png",
+      "id": "generated-evidence:reports/user-graphics/studio/lab-perf-07-restored-balanced.png",
+      "bytes": 578542,
+      "sha256": "40a2c6b4728632e39084619a9dfad866346c50d4f73eef127bf480831fa3c166",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/lab-perf-07-restored-balanced.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/studio-export-perf.json",
+      "id": "generated-evidence:reports/user-graphics/studio/studio-export-perf.json",
+      "bytes": 35980,
+      "sha256": "a957c37a48c1c94a8ac31dee545941c11b096bcb0e8e2ff2ad97cd0edbdbb212",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/studio-export-perf.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/studio/studio-report.json",
+      "id": "generated-evidence:reports/user-graphics/studio/studio-report.json",
+      "bytes": 22605,
+      "sha256": "8e12d35d2cdd2d50bbcdcfbcc753c066992f358d4c04187c91b4f7422f7c18af",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/studio/studio-report.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary-ad2.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary-ad2.json",
+      "bytes": 658849,
+      "sha256": "5765a77127d1e0294b20273cce7cbf128e1333e374b546607c1d6281d53695a3",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary-ad2.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary-extra.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary-extra.json",
+      "bytes": 611394,
+      "sha256": "df0347d8d98fa99a54d4b8b567a7e471430d629d6c68751dc4d2033e8e18c175",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary-extra.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary-fix.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary-fix.json",
+      "bytes": 652560,
+      "sha256": "7d470ff24cba728058deacce5b42ca7676a6f691c644eca4cb673206bd6389b8",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary-fix.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary-matrix.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary-matrix.json",
+      "bytes": 263903,
+      "sha256": "f99fcc4159e6280055034c23379522b22f7c4e2715b29b9805b34c92ab67092b",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary-matrix.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary-ui.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary-ui.json",
+      "bytes": 679359,
+      "sha256": "0bf3ab0e8bf11f9a06db1956075f43a72101d9a0fe9e9674a3dcafec5edb56a2",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary-ui.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/user-graphics-summary.json",
+      "id": "generated-evidence:reports/user-graphics/user-graphics-summary.json",
+      "bytes": 679359,
+      "sha256": "0bf3ab0e8bf11f9a06db1956075f43a72101d9a0fe9e9674a3dcafec5edb56a2",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/user-graphics-summary.json",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-high-15.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-high-15.png",
+      "bytes": 137077,
+      "sha256": "5f67b7d37fb2bc23e5da502c72344fb9d9866f89d8aae650d3cb0a68ca078ac9",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-high-15.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-high-22.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-high-22.png",
+      "bytes": 136768,
+      "sha256": "67c2ad8068eac8de64a1c8a6328c0727adddbe5f3b76655332b8a49fc8a8c5b3",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-high-22.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-high-30.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-high-30.png",
+      "bytes": 137312,
+      "sha256": "efa8e044894a9403a68c39810b94367276a7d3456c41ae3feb9448974856703b",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-high-30.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-high-60.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-high-60.png",
+      "bytes": 137200,
+      "sha256": "730dbd8895bf8d5698def6562622e826829cd0b5af3dc2b8d509276f375e084f",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-high-60.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-low-15.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-low-15.png",
+      "bytes": 134584,
+      "sha256": "15d720ee93ca4c4b03ae47c41f0c393a3de8f28ecbb5af3f76717f95b75a3077",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-low-15.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-low-22.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-low-22.png",
+      "bytes": 134937,
+      "sha256": "8ed47b9f0b0b3398bb0e2126a5241b951f0d86075063340149ec8e5f26381db5",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-low-22.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-low-30.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-low-30.png",
+      "bytes": 134915,
+      "sha256": "ba1df07eb7b05c4f3f1a2d859f39f275bb29f3d906bbec0022c6d354bf882608",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-low-30.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-low-60.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-low-60.png",
+      "bytes": 136094,
+      "sha256": "e7bb95717b96064f31f30b3eff2743ca18ada7e7372745e00c9701b9ddd7b2a2",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-low-60.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-medium-15.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-medium-15.png",
+      "bytes": 137575,
+      "sha256": "263e9a3549c0ba37c91d02ea07cf695271202d896af87c0a431b8fd6d36dc1e0",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-medium-15.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-medium-22.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-medium-22.png",
+      "bytes": 137739,
+      "sha256": "7d12635fe785da30e4d763085b95f59583a92a60b21a300dff96a3eb6accf077",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-medium-22.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-medium-30.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-medium-30.png",
+      "bytes": 136799,
+      "sha256": "dbe75b33e9bc44b6c2e9d1e88713619164d73320d56fa7fa8128b9f04553c6dd",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-medium-30.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/matrix-m-medium-60.png",
+      "id": "generated-evidence:reports/user-graphics/visual/matrix-m-medium-60.png",
+      "bytes": 137409,
+      "sha256": "ac7c4a287e08c85b1224d5c9cc5db186323d5f1ffa2e85adaa9a41e7fd3daadb",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/matrix-m-medium-60.png",
+        "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
+      },
+      "dependencies": {
+        "requiredBy": [],
+        "derivedFrom": []
+      }
+    },
+    {
+      "path": "reports/user-graphics/visual/settings-ui.png",
+      "id": "generated-evidence:reports/user-graphics/visual/settings-ui.png",
+      "bytes": 210062,
+      "sha256": "2344e1be4fb247e006bdc3c08cd611d4333b965b3bb63d0e98ef4ecb25e47a46",
+      "category": "generated-evidence",
+      "kind": "evidence",
+      "classification": "evidence",
+      "requiredForRuntime": false,
+      "requiredForTests": false,
+      "requiredForStudio": false,
+      "restoreByDefault": false,
+      "restoration": {
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "sourceRelativePath": "reports/user-graphics/visual/settings-ui.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
       "dependencies": {

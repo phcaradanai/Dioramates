@@ -186,6 +186,10 @@ export class Animator {
   get actionTime(): number {
     return this.action?.time ?? 0;
   }
+  /** Visual animation clock (seconds within the current base clip loop); diagnostic only. */
+  get time(): number {
+    return this.base.time;
+  }
 
   setBase(clip: string): void {
     if (clip === this.base.clip || !this.def.clips[clip]) return;

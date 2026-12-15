@@ -161,3 +161,155 @@ evidence says so.
 - **Updating this file:** only the lead changes a phase or milestone status after validation. A status change
   should name the evidence (report path, test gate, capture set) and keep provisional targets and art approval
   distinct.
+
+---
+
+## Addendum — User-Controlled Graphics, Frame Rate & Desktop Power (owner directive, 2026-12-15)
+
+> **Final status (2026-12-15, lead evidence run): implemented provisionally with evidence recorded on
+> `feat/user-graphics-performance` (worktree `user-graphics`, from `main` `16ca436b`).** Functional/policy
+> acceptance is evidenced for the tested scope. **High@60 measured 58.10 fps (page mean 57.54; p99 33.4 ms), a
+> small shortfall against the 60 FPS target**, and the earlier milestone's provisional call/triangle/RAM budgets
+> remain unmet (unchanged prop-geometry bottleneck). **Art and framing remain provisional — no human art
+> approval.** Evidence environment: Electron 45.7.0 dev runtime on built `dist/` launched with `--no-sandbox`
+> (session workaround; Low-integrity staging), not a packaged portable `.exe`; 1920×1080 DPR1, one AMD iGPU.
+> Measured values and verdicts are in [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md),
+> [PERFORMANCE.md](../reports/user-graphics/PERFORMANCE.md), [USER-GRAPHICS-REPORT.md](../reports/user-graphics/USER-GRAPHICS-REPORT.md),
+> [VISUAL-REVIEW.md](../reports/user-graphics/VISUAL-REVIEW.md), [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md)
+> and the [integration record](consolidation/2026-12-15-user-graphics.md). Commits, recovery checkpoint and
+> publication remain for the lead to record; none is claimed here.
+
+### Directive summary
+
+The owner requires that a player can control graphics quality and frame-rate limits independently and can
+prioritise beauty, smoothness or efficiency. The desktop game offers Low / Medium / High quality, 15 / 22 / 30 /
+60 FPS render caps, independently configured focused and unfocused behaviour, both **Constant FPS** and
+**Adaptive Background FPS** policies, and optional **Adaptive Graphics** (distinct from the background policy).
+Eco / Balanced (default) / Beautiful / Performance presets are starting points; manual changes show Custom;
+Restore Defaults returns to Balanced. Every quality mode supports the full connected 36-tile world. Graphics and
+frame-rate settings never alter gameplay progression, reward rates or collectible outcomes; Low preserves
+creature identity and the designer-toy art direction; hidden/minimized windows avoid unnecessary rendering;
+every preference persists across restarts. The policy values and provisional budgets are in chapter 16, ADR 0040
+and the integration record; `content/desktop.json` is authoritative for machine values.
+
+### Measured outcome (2026-12-15)
+
+- **Matrix (12/12):** every quality × cap combination ran on the full connected 36-tile world with a continuous
+  camera tour, Adaptive Graphics Off, Adaptive background, fixed orthographic yaw 45° / pitch 33°, desktop
+  460×430 DPR1. All rows toured 0.717–0.718 m and kept all 36 tiles visible. Page-mean FPS: **14.88–14.90** at
+  15, **21.93–22.03** at 22, **29.83–29.98** at 30, **58.10–59.80** at 60. 15/22/30 rows are essentially on
+  target; the 60 rows fall slightly under 60, with **High@60 58.10 fps** (page 57.54; one 33.4 ms p99 sample) a
+  small shortfall vs target. Calls 1,131–1,188, triangles 3.28–3.39M and working set 2.44–2.54 GB remain
+  prop-geometry-bound; these presets do not meet the prior milestone's provisional call/triangle/RAM budgets.
+- **Window states and persistence:** real focus/blur produced Medium Adaptive 60/22: 59.63 → **21.87** → 59.63
+  fps; Constant Medium 60/15 (stored unfocused 15 inert): 59.73 → **59.75** at cap 60; High Adaptive 60/30:
+  59.67 → **29.67** → 59.67. Real `win.hide()` and `win.minimize()` each ran 3.0 s: presentation steps, particle
+  updates and animation evaluations froze; logic-only steps advanced 30/30 and 31→61; world time +3.0 s;
+  restore reconciled 0.0273 s / 0.0313 s in one bounded step with 0 dropped and resumed at 59.97 / 57.99 fps.
+  Two-launch persistence restored custom High/30/15/Constant/Adaptive Off and measured 29.50 fps at cap 30.
+- **Adaptive, UI, Studio and neutrality:** real external CPU contention drove Adaptive Graphics High→Medium→Low
+  then recovery Low→Medium→High (2 down/2 up; changes 11.74 s, 18.11 s and 8.14 s apart; final High = requested
+  ceiling). The real 11-click Settings UI, 23-scenario Electron suite (0 UI script errors) and real Studio run
+  (`ok:true`, 0 browser/console errors, 7 PNGs) exercised presets/Custom, disabled unfocused under Constant,
+  clamp, Adaptive Off, Restore Defaults and export. Across all 12 rows points rose by +5 over 5.003–5.070 s
+  (59.2–60.0 dew/min; ≤1.4 % spread on quantised ticks); rain Medium/30 (29.86 fps, wetness 0.4288, 1,488
+  impacts) and snow High/15 (14.93 fps, snow cover 0.1916) kept 36/36 tiles visible. Low retains all creatures,
+  habitats and landmarks in the agent visual review; **art/human approval remains pending**.
+- **Shortfalls and limitations (not softened):** High@60 shortfall as above; prior milestone budgets unmet;
+  Adaptive real test used external CPU workers and one 187 ms CPU / 80.7 ms GPU stall sample occurred at the
+  Medium→Low transition; preset-change leak evidence is a 17-change/~21 s stress only, not a multi-hour
+  qualification; weather covered two combinations ~7 s each, with snow-impact itemised counter unpopulated;
+  visual review is agent-only, lacks the full pixel-flicker/sweep protocol, and the onboarding card overlaps
+  desktop screenshots. See [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md) and
+  [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md).
+
+### Scope and deliverables
+
+Statuses are final for the evidence recorded on the branch; commits/publication and the primary-`main`
+post-merge manifest/assets-verify are recorded by the lead in the final-outcome table below.
+
+| # | Scope item | Deliverables / files | Status | Evidence / notes |
+|---|---|---|---|---|
+| U1 | Settings model, defaults and persistence | `src/core/performanceSettings.ts`; shared types/presets/defaults; validation/normalisation; one-time legacy migration; single Electron `userData/settings.json → performance` player store (browser-preview `localStorage` fallback only); no second player store. | `completed` | 19 tests in `tests/performanceSettings.test.ts` (settings/presets/migration/budgets); two-launch persistence `raw/persist-1-save`, `raw/persist-2-reboot`; real UI default/Custom/Restore; legacy migration unit-tested only (no old-save Electron launch). |
+| U2 | Shared runtime policy, frame scheduling and window states | `src/world/performanceRuntime.ts`, `src/core/performancePolicy.ts`; real focus/blur; Constant/Adaptive/clamp; hidden/minimized rendering suspension; rAF accumulator pacing including 22 FPS cadence. | `completed` | `raw/focus-transitions`, `raw/constant-unfocused`, `raw/adaptive-background-30`, `raw/hidden-minimized`; 22 FPS rows 21.93–22.03 fps with p50 49.9–50.0 ms; unit tests cover 60/120/144 Hz including 22 cadence. |
+| U3 | Low / Medium / High graphics budgets and full-world identity | `content/desktop.json → desktop.graphics`, `src/core/schema.ts`, `schemas/desktop.schema.json`; real budget application (render scale/shadows/density/effects/water/LOD/overview), fixed limits declared; Low preserves world. | `completed` | 12/12 matrix rows with budget-effective values and 36/36 tiles; `raw/m-*`, `visual/matrix-m-*.png`; agent visual review only, art/framing provisional; budgets remain provisional tuning. |
+| U4 | Optional Adaptive Graphics | Ceiling-bound steps High→Medium→Low/Medium→Low/Low stays Low; sustained-window pressure; hysteresis, cooldown, gradual recovery; Off semantics; stored preference unchanged; 10-field controller tuning in content. | `completed` | `raw/adaptive-graphics-recovery`: 2 downgrades/2 upgrades, final High; unit tests for Low floor, GPU/cadence pressure, Off, reset, oscillation guard; one transition hitch under load recorded. |
+| U5 | Normal-player desktop Settings surface | `src/desktop/player/index.ts`, `src/desktop/player/ui.css`; **Graphics & Performance** sheet with presets/Custom, quality, focused/unfocused limits, background behaviour, Adaptive Graphics, Restore Defaults, hints; Window & sound retained below. | `completed` | `raw/ui-settings`: 11 real clicks, 0 script errors, Balanced default, Custom, disabled unfocused inert under Constant, clamp note, Restore Defaults; [settings-ui.png](../reports/user-graphics/visual/settings-ui.png). |
+| U6 | Studio World Lab shared controls and diagnostics | `src/studio/panels/worldLab.ts`; shared `PerformanceRuntime`, settings/preset controls, activity preview, diagnostics readout, export; GPU memory only labelled estimate. | `completed` | `reports/user-graphics/studio/studio-report.json` (`ok:true`, 0 browser/console errors, 7 PNGs), `studio-export-perf.json` (`dioramates-world-scalability-lab/v1`, performance settings/policy/diagnostics, 36 tiles/4 habitats). Studio is uncapped authoring viewport; clamp covered there + tests, not desktop selftest. |
+| U7 | Evidence harness and reports | `tools/evidence/user-graphics-suite.mjs` (23 Electron scenarios), `tools/evidence/user-graphics-studio.mjs` (real Studio); reports [USER-GRAPHICS-REPORT.md](../reports/user-graphics/USER-GRAPHICS-REPORT.md), [PERFORMANCE.md](../reports/user-graphics/PERFORMANCE.md), [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md), [VISUAL-REVIEW.md](../reports/user-graphics/VISUAL-REVIEW.md), [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md); raw/captures under `reports/user-graphics/{raw,visual,studio}/`. | `completed` | 23/23 Electron scenarios exit 0 with report produced (`user-graphics-summary.json`); Studio `ok:true`, 7 captures; full matrix, focus/background, hidden/minimized, persistence, adaptive, cycle and weather evidence recorded; agent visual review only. |
+| U8 | Documentation and integration record | Bible chapter 16 binding section + final evidence links; ADR 0040 + generated ADR index row; this addendum; `docs/consolidation/2026-12-15-user-graphics.md`; additive `AGENTS.md`, `INTEGRATION-STATUS.md`, `RECOVERY.md` entries. | `completed` | Documentation evidence filled by `docs-user-graphics`; final commits/publication/recovery checkpoint recorded by lead; art/framing and budgets/tuning remain provisional. |
+| U9 | Lead-owned gates, validation and final status | Final-branch gates, real Electron/Studio evidence, measured performance/limitations, final scope statuses, final commits/integration/publication. | `completed — branch scope; primary-main assets verify and commits/publication by lead` | `npm run check` exit 0 — 63 files / 740 tests pass (validate 0 errors / 36 warnings; Bible/schemas/skills pass; new `tests/performanceSettings.test.ts` 19 tests); `npm run build` exit 0; `npm run production:smoke` exit 0 (physics 16/16). `assets:verify` on linked worktree reports 16 false invalid generated-evidence entries due worktree-vs-primary byte differences — not claimed green here; regenerate/verify on primary `main` after merge (lead). |
+
+### Binding acceptance criteria
+
+Status mirrors [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md). `PASS` means evidenced for the tested
+scope; qualifiers and `PARTIAL` remain; art/framing remain provisional and no human visual approval is claimed.
+
+| ID | Acceptance criterion | Evidence recorded | Status |
+|---|---|---|---|
+| AC-01 | **12-combination matrix:** every 3 graphics qualities × 4 FPS caps (15/22/30/60) combination is exercised and recorded on the full 36-tile world. | 12/12 scenarios exit 0, 36 tiles visible; page-mean FPS 14.88–14.90 @15, 21.93–22.03 @22, 29.83–29.98 @30, 58.10–59.80 @60; **High@60 58.10 fps** (page 57.54, p99 33.4 ms) shortfall recorded. Raw `raw/m-*`, full table [PERFORMANCE.md](../reports/user-graphics/PERFORMANCE.md). | `PASS (with measured shortfall at High@60)` |
+| AC-02 | **Constant unfocused:** visible unfocused window renders at focused limit; unfocused value unused. | `raw/constant-unfocused`: Medium 60/15 Constant focused 59.73 → unfocused 59.75 fps at effective cap 60, stored unfocused 15 ignored; real blur (`mode:unfocused`, Electron focus false, visible true); policy reason recorded. | `PASS` |
+| AC-03 | **Adaptive background:** visible unfocused uses unfocused limit clamped to focused; both policies selectable. | `raw/focus-transitions` Medium 60/22 unfocused 21.87 fps @ cap22; `raw/adaptive-background-30` High 60/30 unfocused 29.67 fps @ cap30; Constant → 60. Clamp focused 15 / unfocused 60 → effective background 15 (`clampedToForeground:true`) verified in shared runtime via real Studio + unit tests and UI clamp note; no separate clamped desktop scenario. | `PASS` |
+| AC-04 | **Focus/unfocus transitions:** correct policy switches under both policies, no hidden misclassification, world reset or visible flicker. | `raw/focus-transitions`: 59.63→21.87→59.63 fps; `raw/adaptive-background-30`: 59.67→29.67→59.67; `raw/constant-unfocused`: 59.73→59.75. Real OS focus moved to helper window; main visible, `activityElectron.focused` true/false/true; tour continued (36 visible); world/time not reset. Transition flicker not pixel-diff measured. | `PASS (functional)` |
+| AC-05 | **Minimize/restore:** presentation rendering/animation/particles suspended; logical-only progression continues; reconcile safely, no freeze, unbounded catch-up, duplicated rewards or unstable restore. | `raw/hidden-minimized`: real hide/minimize 3.0 s each. Steps 168→168 / 404→404; particles 168→168 / 404→404; per-agent animation 167→167 / 402→402; logic-only steps 0→30 / 31→61; world time +3.0 s each; restore plan missed 0.0273 s / 0.0313 s replayed 1 step, dropped 0; resumed 59.97 / 57.99 fps. | `PASS` |
+| AC-06 | **Restart persistence:** every preference survives app restart; Balanced default, Custom, Restore Defaults and legacy migration behave correctly. | `raw/persist-1-save` + `raw/persist-2-reboot`: custom High/30/15/Constant/Adaptive Off persisted exactly; second launch restored five fields, preset Custom, cap30, 29.50 fps. `raw/ui-settings`: Balanced default, Custom transitions, disabled unfocused inert, Restore Defaults → Balanced. Legacy migration unit-tested only (no old-save Electron fixture). | `PASS` |
+| AC-07 | **Full 36-tile overview at every preset/quality:** complete connected four-habitat world; no missing world/gameplay objects. | Every matrix row `tour.minVisible:36`, camera profile `world`, 36 tiles, 4 habitats, 4 creatures; captures `visual/matrix-m-*.png`; Low/Medium/High draw full world. Real Studio 4-habitat world 36/36 at Balanced/Beautiful/custom/Restored. Onboarding card partly covers desktop stills; no missing habitat observed around it. | `PASS` |
+| AC-08 | **Continuous camera movement at every FPS profile:** continuous tour at each cap without rebuilds/state resets/unacceptable stutter; pacing validated incl. 22 FPS on common refresh rates. | All 12 rows: continuous ground-target tour moved 0.717–0.718 m, view fixed at yaw45°/pitch33° orthographic, 36 visible; 22 rows 21.93–22.03 fps with p50 49.9–50.0 ms (unit tests cover 60/120/144 Hz incl. 22 cadence); High@60 58.10 shortfall noted. | `PASS` |
+| AC-09 | **Creature animation at 15 and 22 FPS:** evaluated on rendered frames and reads correctly; no separate animation-quality downgrade applied. | Animation evaluated once per rendered frame; cumulative per-agent evaluations Low 199@15, 284@22, 364@30, 659@60 (identical across all four agents); hidden phases froze animation. **Counters + stills only; no frame-by-frame motion or human smoothness review.** | `PASS (counters + stills; no human motion review)` |
+| AC-10 | **Equivalent logical progression across FPS:** same state/inputs advance equivalently; progression/rewards/collectibles not altered to meet caps. | Every row: points +5 over world time +5.003–5.070 s → **59.2–60.0 dew/min** (≤1.4 % spread, 1-dew ticks); needs in normal range (energy ≈0.836, joy 0.695–0.796, curiosity 0.21–0.61); world time/weather/surface advance by elapsed time. Tested on 4-creature fixture for 6 s per cap; no dedicated gacha/hatching A/B run. | `PASS (within tolerance; 6 s windows)` |
+| AC-11 | **Graphics never change gameplay outcomes:** quality/adaptive steps never alter progression, rewards, collectibles, physics, AI or authoritative state. | Budget resolver touches only presentation fields (tiles/nav/physics/agents/ledger untouched); equivalent progression across all qualities/caps; Adaptive sequence changed only effective visual budget with world time/points advancing. Not every collectible outcome was compared across presets in this run. | `PASS (architectural + measured progression)` |
+| AC-12 | **Weather/environment continuity:** weather, season, clock, surfaces, deposits/environment continue consistently across modes, caps, focus changes, adaptive steps and hidden/restore; settings changes do not reset. | `raw/weather-rain-30`: 29.86 fps, p50/p95/p99 33.4/33.5/33.5 ms, wetness 0.4288, 1,488 itemised rain impacts, land18, steps32; `raw/weather-snow-15`: 14.93 fps, 66.7/66.8/66.9 ms, snow cover 0.1916, land12, steps20; all 1 Hz reports at cap; tour 36/36. Snow-impact itemised counter read 0 while cover accumulated; only two combinations ~7 s each, not every quality×FPS. | `PASS (limited: two combinations, 7 s each)` |
+| AC-13 | **No visible quality flickering:** preset changes and adaptive transitions do not show visible flicker/pop/rapid oscillation; hysteresis/cooldown/recovery hold in trace and captures. | No rapid oscillation in real Adaptive run: changes spaced 11.74 s, 18.11 s, 8.14 s (cooldown 8 s); unit oscillation guard passes; manual changes reset cleanly. **One 187 ms CPU / 80.7 ms GPU stall sample occurred at Medium→Low under external load; no pixel-diff/0.3 px flicker sweep or video review; “no visible flickering” not fully evidenced beyond spacing/oscillation — pending human visual review.** | `PARTIAL` |
+| AC-14 | **No unacceptable Low degradation:** Low preserves creature body/silhouette/face, designer-toy direction, habitat identity, landmarks, readability and gameplay objects. | Agent review of Low row (and Medium/High): same four habitats, maple landmark, forest, sakura, water features, torii/gazebo silhouettes, creature placements identifiable; Low softer/flatter (0.75, no dynamic shadows) but not stripped/corrupted. **No clay/orbit/sub-pixel protocol; onboarding card covers centre; human art approval pending; art provisional.** | `PASS (agent visual review only; art provisional, no human approval)` |
+| AC-15 | **Adaptive Graphics hysteresis/cooldown/recovery/ceiling and Off semantics:** one step per cooldown, gradual recovery, ceiling never exceeded, stored settings unchanged, Off = no downgrade while visibility/overview/scheduling remain. | `raw/adaptive-graphics-recovery`: High→Medium→Low→Medium→High; 2 down/2 up; changes 11.74 s, 18.11 s, 8.14 s apart; final High = requested; reasons cite measured CPU/GPU/cadence. 19 unit tests cover Low floor, Medium→Low, GPU-only pressure, cadence-miss, Off, reset, oscillation guard. Off real Electron matrix/background runs: zero changes. One transition hitch noted; external CPU contention only (no GPU-saturation run). | `PASS` |
+| AC-16 | **No memory leak across repeated preset changes:** sustained cycling does not cause unbounded growth in process memory, JS heap or estimated GPU resources. | `raw/preset-cycle`: 17 changes in ~21 s; JS heap 130.7→176.3 MB peak with GC dips, final 169.6 MB; programs 35→68 then plateau 67–68; calls bounded 1,128–1,188; triangles follow budgets. No monotonic/unbounded growth in this short stress; **not multi-hour/long leak qualification.** | `PASS (short stress only — not multi-hour)` |
+| AC-17 | **No unnecessary rendering minimized/hidden:** presentation rendering/animation/particles suspended; logical work/rewards preserved; safe restore. | `raw/hidden-minimized`: see AC-05. Presentation steps 168→168 / 404→404; particle updates 168→168 / 404→404; per-agent animation 167→167 / 402→402; particle counts frozen (1→1, 96→96); logic-only steps and world time advanced; rewards continued without duplication; bounded reconcile; restore 59.97 / 57.99 fps. | `PASS` |
+| AC-18 | **Sustained resource usage and actual conditions recorded:** CPU/GPU frame cost, achieved FPS/frame-time, draw calls/triangles, memory, adaptive changes and simulation workload measured with hardware, resolution, DPI and runtime. | Conditions in [PERFORMANCE.md](../reports/user-graphics/PERFORMANCE.md): Windows 10.0.26300 x64, AMD Ryzen AI 7 350 w/ Radeon 860M, 16 logical CPUs, 31.1 GB RAM, Electron 45.7.0/Chromium 156.0.8078.129/Node 24.23.0, 1920×1080 DPR1, desktop 460×430. 6 s per matrix row; 56 s Adaptive run; 3 s hide + 3 s minimize; 7 s rain/snow; 17-change stress. **Bounded durations; not a multi-hour soak.** GPU memory only JS-side estimate. | `PASS (bounded duration)` |
+| AC-19 | **No PASS without evidence:** every verdict maps to raw data/tests/Studio run; measured misses recorded, not hidden; art/framing provisional. | This table and [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md) distinguish PASS / limited / PARTIAL and list shortfalls; every PASS maps to `raw/<id>/report.json`, `tests/performanceSettings.test.ts` or real `studio/studio-report.json`. Known gaps in [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md). Art/framing provisional; `approved/` untouched. | `PASS (process)` |
+
+### Evidence conditions and environment
+
+- **Runner and reports:** `tools/evidence/user-graphics-suite.mjs` ran 23 real-Electron scenarios (all exit 0,
+  report produced; `reports/user-graphics/user-graphics-summary.json` plus `raw/<id>/report.json` and
+  `visual/` captures); `tools/evidence/user-graphics-studio.mjs` ran real Studio via `ego-browser` against Vite
+  (0 browser/console errors, 7 PNGs, `studio/studio-report.json`, `studio-export-perf.json`). Reports:
+  [USER-GRAPHICS-REPORT.md](../reports/user-graphics/USER-GRAPHICS-REPORT.md),
+  [PERFORMANCE.md](../reports/user-graphics/PERFORMANCE.md),
+  [ACCEPTANCE.md](../reports/user-graphics/ACCEPTANCE.md),
+  [VISUAL-REVIEW.md](../reports/user-graphics/VISUAL-REVIEW.md),
+  [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md).
+- **Machine / runtime / display:** Windows 10.0.26300 x64; AMD Ryzen AI 7 350 w/ Radeon 860M (one AMD iGPU,
+  ANGLE/D3D11 path), 16 logical CPUs, 31.1 GB RAM; Electron **45.7.0 dev runtime** on built `dist/`
+  (Chromium 156.0.8078.129, Node 24.23.0; **not** a packaged portable executable); 1920×1080 display/work area
+  at DPR1; desktop window 460×430 CSS px; Studio 1440×1080 DPR1. Only this DPR1 display/hardware was exercised;
+  no HiDPI or 120/144 Hz Electron validation (scheduler covered by unit simulation on 60/120/144 Hz).
+- **`--no-sandbox` environment workaround:** Chromium's normal Electron sandbox failed in this Windows session
+  (`EXCEPTION_BREAKPOINT`). After the first successful sandboxed smoke, all matrix/extra runs launched Electron
+  with `--no-sandbox`, causing it to run at **Low mandatory integrity**. Write targets (isolated `PB_USER_DATA`
+  profiles plus raw report/screenshot staging) were placed under a dedicated Low-integrity directory
+  (`icacls <stage> /setintegritylevel (OI)(CI)Low`); the runner copied raw outputs into the repo as the normal
+  user. The real player profile was never used. This is an execution-environment workaround, not app code.
+- **Evidence timing:** matrix and extra evidence was collected on the built `dist/` before the final debug-log
+  removal/CSS polish; the `ui-settings` scenario was re-collected on the final build. The final hot path differs
+  only by removed temporary console debug logs (and a settings CSS top margin); no measured values changed.
+- **Limits to carry forward:** agent-only visual review on fixed stills (no human art motion review, onboarding
+  card overlaps desktop screenshots); Adaptive real test induced pressure with eight external CPU workers (not
+  GPU saturation) and recorded one brief stall at the Medium→Low transition; preset-cycle was a short stress,
+  not a soak; weather covered rain Medium@30 and snow High@15 for ~7 s each; Low/Medium/High screenshots are at
+  the end of a 6 s tour at 460×430; budgets/tuning/art/framing remain provisional. See
+  [KNOWN-LIMITATIONS.md](../reports/user-graphics/KNOWN-LIMITATIONS.md).
+- **Assets manifest caveat:** `npm run assets:verify` on the linked worktree reports 16 invalid
+  generated-evidence entries due to worktree-vs-primary byte differences (same manifest class as the prior
+  milestone). Regenerate/normalise and verify on primary `main` after merge; it is **not claimed green on this
+  worktree**. Final commits, recovery checkpoint, integration and any authorised lightweight publication are
+  recorded by the lead below and in the integration register.
+
+### Lead final-outcome record
+
+| Item | Final outcome / evidence |
+|---|---|
+| Gates (`check` / build / tests) | Final branch: `npm run check` **exit 0 — 63 files / 740 tests pass** (validate 0 errors / 36 warnings; format, schemas, Bible sync/check and skills pass; new `tests/performanceSettings.test.ts` **19 tests** pass); `npm run build` exit 0; `npm run production:smoke` exit 0 (**physics 16/16**). `assets:verify` on linked worktree: 16 false invalid generated-evidence entries (worktree-vs-primary bytes) — **not claimed green**; primary `main` normalisation/verification recorded by lead after merge. |
+| Electron evidence suite and reports | **23/23 scenarios exit 0**, report produced (`reports/user-graphics/user-graphics-summary.json`); real Studio `ok:true`, 0 browser/console errors, 7 PNGs; reports [main](../reports/user-graphics/USER-GRAPHICS-REPORT.md), [PERFORMANCE](../reports/user-graphics/PERFORMANCE.md), [ACCEPTANCE](../reports/user-graphics/ACCEPTANCE.md), [VISUAL-REVIEW](../reports/user-graphics/VISUAL-REVIEW.md), [KNOWN-LIMITATIONS](../reports/user-graphics/KNOWN-LIMITATIONS.md) recorded. |
+| Visual review and known limitations | Agent-only review of fixed stills; Low/Medium/High share the same world and Low retains creature/habitat/landmark identity, but art is provisional with no human art approval (`approved/`/`assets/golden/` untouched). Onboarding overlay covers centre of desktop stills; no flicker sweep/human motion review; adaptive transition hitch, short leak stress and bounded soak durations recorded in limitations. |
+| Final scope/acceptance statuses | **U1–U9 completed** for the tested branch scope (U9 primary-`main` assets verify and commits/publication by lead). **AC-01–AC-19:** PASS with the qualifiers above; **AC-13 PARTIAL**; limited PASS at AC-01/04/09/10/11/12/14/16/18; **High@60 58.10 fps shortfall** and unmet prior-milestone budgets are not waived. Art/framing and all budgets/tuning remain provisional. |
+| Commit(s), integration and publication outcome | to be recorded by lead after commit/integration; no commit, merge, recovery checkpoint or remote publication is claimed by this addendum. |

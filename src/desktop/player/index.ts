@@ -20,6 +20,9 @@
 import * as THREE from 'three';
 import type { CreatureEntry, OnboardingStep, OwnedRewardView, PlayerApi, PlayerEvent, PlayerResult, PlayerSettings, PlayerView } from '../../core/playerApi.ts';
 import type { PocketWorld } from '../../world/world.ts';
+import type { GraphicsBudgetT } from '../../core/schema.ts';
+import type { FramePolicy } from '../../core/performancePolicy.ts';
+import type { GraphicsQuality, PerformancePresetId, PerformanceSettings, RenderFPS } from '../../core/performanceSettings.ts';
 import { createFakeApi, type FakePlayerApi } from './fakeApi.ts';
 import {
   DOCK, type PanelId, affordState, collectionStats, eggProgress, eggSummary, emoteLine, fmtClock, fmtOffline,
@@ -34,6 +37,30 @@ interface DesktopBridge {
   onSettings(cb: (s: Record<string, unknown>) => void): () => void;
   onUiOpen(cb: (d: { panel: string }) => void): () => void;
 }
+
+/** Read/write surface for the shared PerformanceRuntime (window.pb.performance); it is a view, not a second store. */
+interface PlayerPerformanceSnapshot {
+  settings: PerformanceSettings;
+  defaults: PerformanceSettings;
+  presetId: PerformancePresetId;
+  presetLabel: string;
+  presets: { id: string; label: string; summary: string }[];
+  presetSettings: Record<'eco' | 'balanced' | 'beautiful' | 'performance', PerformanceSettings>;
+  graphics: Record<GraphicsQuality, GraphicsBudgetT>;
+  policy: FramePolicy;
+  effectiveQuality: GraphicsQuality;
+  adaptiveChanges: number;
+}
+interface PlayerPerformanceBridge {
+  get(): PlayerPerformanceSnapshot;
+  update(patch: Partial<PerformanceSettings>): unknown;
+  reset(): unknown;
+  subscribe(cb: () => void): () => void;
+}
+const playerPerf = (): PlayerPerformanceBridge | null => {
+  const p = (window as unknown as { pb?: { performance?: PlayerPerformanceBridge } }).pb?.performance;
+  return p ?? null;
+};
 
 /** The shipped API is WP-A's `PocketWorld.player`; the fake stub stays for dev preview and tests. */
 export function playerApiFor(world: PocketWorld): PlayerApi {
@@ -546,38 +573,144 @@ export function mountPlayerUi(world: PocketWorld, api: PlayerApi): void {
   }
 
   function renderSettings(v: PlayerView): void {
-    sheetTitle('Settings');
-    const h = el('div', 'pb-section');
-    h.textContent = 'Quality';
-    sheet.appendChild(h);
-    const row = el('div', 'pb-row');
-    const chips = el('div', 'pb-chips');
-    for (const q of qualityChoices()) {
-      const c = el('button');
-      c.textContent = q.label;
-      c.title = q.hint;
-      c.setAttribute('aria-pressed', v.settings.quality === q.value ? 'true' : 'false');
-      c.addEventListener('click', () => setSetting('quality', q.value));
-      chips.appendChild(c);
+    const bridge = playerPerf();
+    sheetTitle('Graphics & Performance');
+    if (!bridge) {
+      const note = el('p', 'pb-empty');
+      note.textContent = 'Graphics settings are available in the desktop window.';
+      sheet.appendChild(note);
+    } else {
+      const perf = bridge.get();
+      const s = perf.settings;
+      const apply = (patch: Partial<typeof s>) => {
+        bridge.update(patch);
+        tone(660, 0, 0.05, 'triangle', 0.022);
+      };
+      const section = (title: string, hint?: string) => {
+        const h = el('div', 'pb-section');
+        h.textContent = title;
+        sheet.appendChild(h);
+        if (hint) {
+          const p = el('p', 'pb-empty pb-perf-hint');
+          p.textContent = hint;
+          sheet.appendChild(p);
+        }
+      };
+      const options = (name: string, choices: { value: string; label: string; title?: string; active: boolean; disabled?: boolean }[], pick: (value: string) => void) => {
+        const row = el('div', 'pb-row');
+        const chips = el('div', 'pb-chips');
+        chips.dataset.control = name;
+        for (const c of choices) {
+          const b = el('button');
+          b.textContent = c.label;
+          b.dataset.value = c.value;
+          if (c.title) { b.title = c.title; b.setAttribute('aria-label', `${name}: ${c.label}${c.disabled ? ' (not used with this background policy)' : ''}`); }
+          b.setAttribute('aria-pressed', c.active ? 'true' : 'false');
+          if (c.disabled) { b.disabled = true; b.classList.add('is-disabled'); }
+          b.addEventListener('click', () => { if (!c.disabled) pick(c.value); });
+          chips.appendChild(b);
+        }
+        row.appendChild(chips);
+        sheet.appendChild(row);
+      };
+      const note = (text: string, cls = 'pb-empty pb-perf-hint') => {
+        const p = el('p', cls);
+        p.textContent = text;
+        sheet.appendChild(p);
+      };
+
+      // 1) Combined performance preset (Eco / Balanced / Beautiful / Performance, or Custom after any manual change).
+      section('Performance preset', 'One tap sets graphics quality, focused and unfocused limits, background policy and Adaptive Graphics. Change any value below to make it Custom. Balanced is the default.');
+      const presetChoices: { value: string; label: string; title: string; active: boolean; disabled?: boolean }[] = perf.presets.map((p) => ({ value: p.id, label: p.label, title: p.summary, active: perf.presetId === p.id }));
+      if (perf.presetId === 'custom') presetChoices.push({ value: 'custom', label: 'Custom', title: 'Your own combination of settings', active: true, disabled: true });
+      options('performancePreset', presetChoices, (id) => {
+        const p = perf.presetSettings[id as keyof typeof perf.presetSettings];
+        if (!p) return;
+        // Selecting a preset writes all five underlying settings; the label is derived, never stored as a sixth field.
+        bridge.update(p);
+        tone(660, 0, 0.05, 'triangle', 0.022);
+      });
+      const activePreset = perf.presets.find((p) => p.id === perf.presetId);
+      if (activePreset) note(activePreset.summary);
+      else note('Custom: your own combination. Pick a preset above or Restore Defaults to return to Balanced.');
+
+      // 2) Graphics quality (Low / Medium / High), independent of frame-rate limits.
+      section('Graphics quality', 'Visual richness only. Every quality renders the full connected world and all creatures, habitats, landmarks and gameplay; lower quality softens presentation to save GPU and memory.');
+      options('graphicsQuality', [
+        { value: 'low', label: 'Low', title: 'Softest resolution, no dynamic shadows, lighter foliage and effects', active: s.graphicsQuality === 'low' },
+        { value: 'medium', label: 'Medium', title: 'Balanced resolution, soft dynamic shadows, fuller foliage and effects', active: s.graphicsQuality === 'medium' },
+        { value: 'high', label: 'High', title: 'Native resolution, full shadow map and all prop shadow casters, full foliage and effects', active: s.graphicsQuality === 'high' },
+      ], (value) => apply({ graphicsQuality: value as typeof s.graphicsQuality }));
+      const gb = perf.graphics[s.graphicsQuality];
+      note(s.graphicsQuality === 'high'
+        ? 'High: native sharpness, full soft shadows, fullest foliage, particles and ambience. Ambient occlusion is not available with the fixed orthographic camera.'
+        : s.graphicsQuality === 'medium'
+          ? 'Medium: 90% render sharpness, soft 1024 px shadows with a prop-caster budget, 80% foliage and 75% effects.'
+          : 'Low: 75% render sharpness, baked contact shading with no dynamic shadows, 55% foliage and 50% effects. Creatures, faces, landmarks and habitats stay intact.');
+      void gb;
+
+      // 3) Independent foreground render limit.
+      section('Focused frame limit', 'The render cap while the window has focus. It is a target, not a guarantee — the hardware may render less. A lower cap uses less CPU/GPU; simulation and rewards keep real-time pace.');
+      options('focusedFps', [
+        { value: '15', label: '15', title: 'Maximum efficiency', active: s.focusedFps === 15 },
+        { value: '22', label: '22', title: 'Intermediate low-power mode', active: s.focusedFps === 22 },
+        { value: '30', label: '30', title: 'Balanced smoothness', active: s.focusedFps === 30 },
+        { value: '60', label: '60', title: 'High responsiveness', active: s.focusedFps === 60 },
+      ], (value) => apply({ focusedFps: Number(value) as RenderFPS }));
+      note('15 FPS is the most efficient, 22 FPS the intermediate low-power choice, 30 FPS balanced and 60 FPS the most responsive. Creature animation follows rendered frames; walking, weather, growth of rewards and progress do not slow down.');
+
+      // 4) Background policy: Adaptive or Constant. Unfocused is not hidden.
+      section('Background behaviour', 'While you work in another app the window stays visible and alive. Adaptive uses a lower background limit; Constant keeps the focused limit regardless of focus. Neither is the same as hiding or minimising the window.');
+      options('backgroundPolicy', [
+        { value: 'adaptive', label: 'Adaptive', title: 'Use a separate lower limit while unfocused', active: s.backgroundPolicy === 'adaptive' },
+        { value: 'constant', label: 'Constant', title: 'Keep the focused limit while unfocused', active: s.backgroundPolicy === 'constant' },
+      ], (value) => apply({ backgroundPolicy: value as typeof s.backgroundPolicy }));
+
+      // 5) Unfocused limit (irrelevant / disabled under Constant). Clamped to never exceed the focused limit.
+      const constant = s.backgroundPolicy === 'constant';
+      section('Unfocused frame limit', constant ? 'Not used with the Constant policy.' : 'The render cap while the window is visible but another app has focus. It never exceeds the focused limit.');
+      options('unfocusedFps', [15, 22, 30, 60].map((fps) => ({
+        value: String(fps), label: String(fps), title: fps === 15 ? 'Maximum efficiency' : fps === 22 ? 'Intermediate low-power mode' : fps === 30 ? 'Balanced smoothness' : 'High responsiveness',
+        active: !constant && s.unfocusedFps === fps, disabled: constant,
+      })), (value) => apply({ unfocusedFps: Number(value) as RenderFPS }));
+      if (constant) note(`Constant: the focused limit of ${s.focusedFps} FPS is also used while unfocused; the unfocused setting is disabled.`, 'pb-empty pb-perf-hint pb-perf-callout');
+      else if (s.unfocusedFps > s.focusedFps) note(`Unfocused ${s.unfocusedFps} FPS is limited to the focused ${s.focusedFps} FPS so background work never exceeds the foreground limit.`, 'pb-empty pb-perf-hint pb-perf-callout');
+      else note(`Focused ${s.focusedFps} FPS · unfocused ${s.unfocusedFps} FPS · background is still alive.`);
+
+      // 6) Optional Adaptive Graphics.
+      section('Adaptive Graphics', 'On: quietly lowers visual budgets within your selected quality when the device is under sustained frame-time pressure, with cooldowns so it does not flicker; restores quality gradually when resources free up. Off: keeps your chosen budgets fixed. Visibility culling and standard distance detail always stay on.');
+      options('adaptiveGraphics', [
+        { value: 'on', label: 'On', title: 'Automatically ease visual budgets under sustained load, never above the selected quality', active: s.adaptiveGraphics },
+        { value: 'off', label: 'Off', title: 'Keep the selected graphics budgets fixed', active: !s.adaptiveGraphics },
+      ], (value) => apply({ adaptiveGraphics: value === 'on' }));
+      note(s.adaptiveGraphics
+        ? `On: the ${perf.graphics[s.graphicsQuality].label} budget is your ceiling${s.graphicsQuality === 'low' ? ' (Low is already the lightest budget, so there is no lower visual step)' : '; under sustained pressure it may step down and later recover gradually'}. ${perf.adaptiveChanges ? `Adaptive changes since last selection: ${perf.adaptiveChanges}.` : 'No adaptive quality changes since your last selection.'}`
+        : 'Off: no performance-driven downgrade. Chunk visibility, distance-based prop detail and frame scheduling still run normally.');
+
+      // 7) Effective state + Restore Defaults.
+      const status = el('p', 'pb-empty pb-perf-status');
+      status.dataset.perfStatus = 'true';
+      const modeLabel = perf.policy.mode === 'hidden' ? 'Hidden — rendering paused' : perf.policy.mode === 'unfocused' ? `Unfocused · ${perf.policy.effectiveFps} FPS limit` : `Focused · ${perf.policy.effectiveFps} FPS limit`;
+      status.textContent = `Now: ${modeLabel} · preset ${perf.presetLabel} · graphics ${perf.graphics[perf.effectiveQuality].label}${perf.effectiveQuality !== s.graphicsQuality ? ' (eased by Adaptive Graphics)' : ''}`;
+      sheet.appendChild(status);
+      const restoreRow = el('div', 'pb-row');
+      const restore = el('button', 'pb-primary');
+      restore.dataset.action = 'restore-defaults';
+      restore.textContent = 'Restore Defaults';
+      restore.title = 'Return to Balanced: Medium graphics, 60 FPS focused, 22 FPS unfocused, Adaptive background, Adaptive Graphics on';
+      restore.addEventListener('click', () => {
+        bridge.reset();
+        tone(660, 0, 0.06, 'triangle', 0.025);
+        showToast('Graphics & performance restored to Balanced.');
+      });
+      restoreRow.appendChild(restore);
+      sheet.appendChild(restoreRow);
     }
-    row.appendChild(chips);
-    sheet.appendChild(row);
-    const fh = el('div', 'pb-section');
-    fh.textContent = 'Frame limit';
-    sheet.appendChild(fh);
-    const frow = el('div', 'pb-row');
-    const fchips = el('div', 'pb-chips');
-    const currentCap = v.settings.frameCap ?? 'auto';
-    for (const f of frameLimitChoices()) {
-      const c = el('button');
-      c.textContent = f.label;
-      c.title = f.hint;
-      c.setAttribute('aria-pressed', currentCap === f.value ? 'true' : 'false');
-      c.addEventListener('click', () => setSetting('frameCap', f.value));
-      fchips.appendChild(c);
-    }
-    frow.appendChild(fchips);
-    sheet.appendChild(frow);
+
+    // Window & sound preferences stay on the same player-facing page.
+    const wh = el('div', 'pb-section');
+    wh.textContent = 'Window & sound';
+    sheet.appendChild(wh);
     for (const [key, label] of [['sound', 'Sound'], ['clickThrough', 'Click-through'], ['alwaysOnTop', 'Always on top']] as const) {
       const r = el('div', 'pb-row');
       const grow = el('div', 'pb-grow');
@@ -585,6 +718,7 @@ export function mountPlayerUi(world: PocketWorld, api: PlayerApi): void {
       b.textContent = label;
       grow.appendChild(b);
       const t = el('button', 'pb-toggle');
+      t.dataset.setting = key;
       t.setAttribute('role', 'switch');
       t.setAttribute('aria-pressed', v.settings[key] ? 'true' : 'false');
       t.addEventListener('click', () => setSetting(key, !v.settings[key]));
@@ -990,6 +1124,10 @@ export function mountPlayerUi(world: PocketWorld, api: PlayerApi): void {
     if (p === 'collection' && panel !== 'collection') togglePanel('collection');
   });
   desktop?.onSettings?.(() => {
+    if (panel === 'settings') renderSheet();
+  });
+  // Shared PerformanceRuntime changes (manual controls, preset clicks, Adaptive Graphics) refresh the open sheet.
+  playerPerf()?.subscribe(() => {
     if (panel === 'settings') renderSheet();
   });
 

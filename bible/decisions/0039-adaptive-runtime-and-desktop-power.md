@@ -5,6 +5,16 @@ Date: 2026-12-15
 Branch: `feat/world-camera-scalability` (worktree `world-camera`, from `main` `e77c1ea4`)
 Directive: owner **World Architecture, Camera & Performance Philosophy**, 2026-12-15 (Bible chapter 16)
 
+> **Superseded in part by [ADR 0040](0040-user-controlled-quality-frame-rate-and-desktop-power.md) — owner
+> directive, 2026-12-15.** The player-facing controls recorded in this decision — the active/ambient/eco auto
+> schedule, the Auto/60/30/15 **Frame limit** and automatic quality-tier stepping — are legacy/authoring-only
+> and no longer drive the desktop player. The player runtime is now ADR 0040's user `PerformanceSettings` with
+> real window focus/blur handling and the hidden/minimized logical-only 2 Hz path. The shared adaptive
+> rendering, visibility culling, hidden bounded simulation/reconciliation and GPU-memory-estimate architecture
+> below remain in force; the historical Decision and Consequences text is kept intact for context and is not
+> the current player-control policy. See [Bible chapter 16](../16-world-architecture-camera-performance.md) →
+> USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT and `docs/ROADMAP.md`.
+
 ## Context
 
 Before this decision, adaptation lived in several separate places. `PocketWorld.setQuality` switched a

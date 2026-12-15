@@ -95,5 +95,134 @@
     "ecoAfterSeconds": 120,
     "hiddenSimHz": 2,
     "maxCatchUpSeconds": 20
+  },
+  "graphics": {
+    "default": "medium",
+    "notes": "User-controlled graphics quality budgets (ADR 0040). Provisional until measured. Adaptive Graphics may step down within this ceiling; it never steps above it. Render scale multiplies devicePixelRatio (capped at 2). Shadows are real-time sun shadow maps plus limited prop casters; contact shadows stay baked. AO is unavailable under the orthographic World Camera; MSAA is fixed at renderer creation; textures stay native (no runtime downscale). Animation evaluation follows render frames and is suspended while hidden.",
+    "presets": {
+      "low": {
+        "label": "Low",
+        "summary": "Softest render scale, no dynamic shadows, lighter foliage and effects. Keeps every creature, habitat and landmark.",
+        "renderScale": 0.75,
+        "shadows": false,
+        "shadowMapSize": 512,
+        "shadowCasterBudget": 0,
+        "overviewShadows": false,
+        "contactShadows": "baked",
+        "ambientOcclusion": false,
+        "antialias": true,
+        "postProcessing": false,
+        "textureResolution": "native",
+        "vegetationDensity": 0.55,
+        "waterComplexity": 0.5,
+        "particleDensity": 0.5,
+        "effectComplexity": 0.5,
+        "lod1BelowPx": 30,
+        "hideBelowPx": 18,
+        "hysteresisPx": 4,
+        "overviewVegetationScale": 0.14,
+        "overviewParticleScale": 0.25
+      },
+      "medium": {
+        "label": "Medium",
+        "summary": "Balanced resolution, soft dynamic shadows, fuller foliage and effects. The proposed default quality.",
+        "renderScale": 0.9,
+        "shadows": true,
+        "shadowMapSize": 1024,
+        "shadowCasterBudget": 160,
+        "overviewShadows": false,
+        "contactShadows": "baked",
+        "ambientOcclusion": false,
+        "antialias": true,
+        "postProcessing": false,
+        "textureResolution": "native",
+        "vegetationDensity": 0.8,
+        "waterComplexity": 0.8,
+        "particleDensity": 0.75,
+        "effectComplexity": 0.75,
+        "lod1BelowPx": 24,
+        "hideBelowPx": 14,
+        "hysteresisPx": 3,
+        "overviewVegetationScale": 0.18,
+        "overviewParticleScale": 0.3
+      },
+      "high": {
+        "label": "High",
+        "summary": "Native resolution and the full soft shadow map, all prop shadow casters, full foliage and effects.",
+        "renderScale": 1,
+        "shadows": true,
+        "shadowMapSize": 2048,
+        "shadowCasterBudget": 4096,
+        "overviewShadows": false,
+        "contactShadows": "baked",
+        "ambientOcclusion": false,
+        "antialias": true,
+        "postProcessing": false,
+        "textureResolution": "native",
+        "vegetationDensity": 1,
+        "waterComplexity": 1,
+        "particleDensity": 1,
+        "effectComplexity": 1,
+        "lod1BelowPx": 22,
+        "hideBelowPx": 12,
+        "hysteresisPx": 3,
+        "overviewVegetationScale": 0.22,
+        "overviewParticleScale": 0.35
+      }
+    }
+  },
+  "performance": {
+    "defaultPreset": "balanced",
+    "notes": "User-controlled performance presets and adaptive-graphics controller (ADR 0040). Initial product tuning; provisional until measured on real hardware. Presets are stored once in userData/settings.json under `performance`.",
+    "presets": {
+      "eco": {
+        "label": "Eco",
+        "summary": "Low graphics · 22 FPS focused · 15 FPS unfocused · adaptive background · adaptive graphics on",
+        "graphicsQuality": "low",
+        "focusedFps": 22,
+        "unfocusedFps": 15,
+        "backgroundPolicy": "adaptive",
+        "adaptiveGraphics": true
+      },
+      "balanced": {
+        "label": "Balanced",
+        "summary": "Medium graphics · 60 FPS focused · 22 FPS unfocused · adaptive background · adaptive graphics on",
+        "graphicsQuality": "medium",
+        "focusedFps": 60,
+        "unfocusedFps": 22,
+        "backgroundPolicy": "adaptive",
+        "adaptiveGraphics": true
+      },
+      "beautiful": {
+        "label": "Beautiful",
+        "summary": "High graphics · 30 FPS focused · 22 FPS unfocused · adaptive background · adaptive graphics on",
+        "graphicsQuality": "high",
+        "focusedFps": 30,
+        "unfocusedFps": 22,
+        "backgroundPolicy": "adaptive",
+        "adaptiveGraphics": true
+      },
+      "performance": {
+        "label": "Performance",
+        "summary": "High graphics · 60 FPS focused · constant frame rate · adaptive graphics on",
+        "graphicsQuality": "high",
+        "focusedFps": 60,
+        "unfocusedFps": 60,
+        "backgroundPolicy": "constant",
+        "adaptiveGraphics": true
+      }
+    },
+    "adaptive": {
+      "windowSeconds": 2,
+      "downshiftWindows": 2,
+      "downshiftLoadRatio": 0.74,
+      "gpuDownshiftRatio": 0.9,
+      "intervalDownshiftRatio": 1.12,
+      "intervalCalmRatio": 1.05,
+      "upshiftLoadRatio": 0.72,
+      "upshiftWindows": 3,
+      "cooldownSeconds": 8,
+      "historyLimit": 24
+    }
   }
 }

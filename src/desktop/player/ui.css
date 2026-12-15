@@ -681,3 +681,38 @@
     transition: none !important;
   }
 }
+
+/* ── Graphics & Performance settings page (ADR 0040) ─────────────────────────────────────────────── */
+#pb-ui .pb-sheet:has([data-perf-status]),
+#pb-ui .pb-sheet:has([data-action='restore-defaults']) {
+  width: min(360px, calc(100% - 16px));
+  max-height: min(352px, calc(100% - 62px));
+  padding-bottom: 14px;
+}
+#pb-ui .pb-perf-hint {
+  color: #7d6b63;
+  font-size: 10.5px;
+  line-height: 1.38;
+  margin: 3px 0 7px;
+}
+#pb-ui .pb-perf-callout {
+  background: rgba(111, 183, 214, 0.14);
+  color: #46616c;
+  border-radius: 8px;
+  padding: 5px 7px;
+}
+#pb-ui .pb-perf-status {
+  margin-top: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(60, 40, 30, 0.06);
+  color: #5f514b;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+#pb-ui .pb-chips button.is-disabled,
+#pb-ui .pb-chips button:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+#pb-ui .pb-sheet:has([data-perf-status]) .pb-section { margin-top: 11px; }

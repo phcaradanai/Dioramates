@@ -2,11 +2,14 @@
 
 **Status: provisional, binding owner directive (2026-12-15).** This chapter records the owner's
 **WORLD ARCHITECTURE, CAMERA & PERFORMANCE PHILOSOPHY** for Pocket Biomes. Its seven pillars bind every
-implementation of the world, camera, adaptive runtime and desktop frame policy. It is a technical and
-design standard, **not approval of any artwork**: all art, composition and camera framing remain provisional
-until a human approves them in the Studio, and no agent may mark anything approved. Where this chapter
-describes how the repository currently implements the directive, that description is marked provisional and
-implementation evidence is not art approval.
+implementation of the world, camera, adaptive runtime and desktop frame policy. A further binding owner
+directive of the same date, **User-Controlled Graphics, Frame Rate & Desktop Power Management**, is recorded
+in [USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](#user-controlled-quality--resource-management) below and
+binds the player-facing quality, frame-rate, persistence, Settings and diagnostic surfaces alongside the
+pillars. It is a technical and design standard, **not approval of any artwork**: all art, composition and
+camera framing remain provisional until a human approves them in the Studio, and no agent may mark anything
+approved. Where this chapter describes how the repository currently implements the directive, that
+description is marked provisional and implementation evidence is not art approval.
 
 Read it with [chapter 07](07-lighting-camera-environment.md) (lighting, camera presets and environment),
 [chapter 09](09-ux-ui-desktop.md) (the desktop window and its adaptive frame rate),
@@ -14,7 +17,9 @@ Read it with [chapter 07](07-lighting-camera-environment.md) (lighting, camera p
 [chapter 12](12-world-scale.md) (the metric standard and creature size limit),
 [chapter 15](15-physical-world.md) (shared collision, navigation and contact), and the two decisions that
 implement it: [ADR 0038](decisions/0038-orthographic-world-camera-and-chunked-world.md) and
-[ADR 0039](decisions/0039-adaptive-runtime-and-desktop-power.md).
+[ADR 0039](decisions/0039-adaptive-runtime-and-desktop-power.md). The binding user-controlled graphics,
+frame-rate and desktop-power requirements below are recorded as the provisional technical decision
+[ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md).
 
 > **Owner directive, 2026-12-15.** One persistent living world of up to four connected habitats, seen through
 > one fixed orthographic three-quarter camera, navigated freely by pan, zoom and focus, kept efficient by an
@@ -22,6 +27,18 @@ implement it: [ADR 0038](decisions/0038-orthographic-world-camera-and-chunked-wo
 > day. The seven pillars below are binding; performance targets are provisional. The first measured
 > scorecard (2026-12-15) is in `reports/world-scalability/PERFORMANCE.md`: the 36-tile world does **not**
 > meet the headline provisional budgets, and the gaps are recorded there rather than hidden here.
+
+> **Owner directive, 2026-12-15 — User-Controlled Graphics, Frame Rate & Desktop Power Management.** The
+> player controls graphics quality and frame-rate limits independently and can prioritise beauty, smoothness
+> or efficiency. Low / Medium / High quality and 15 / 22 / 30 / 60 FPS render caps are available; focused and
+> unfocused behaviour are configured independently; both **Constant FPS** and **Adaptive Background FPS**
+> policies exist; **Adaptive Graphics** is optional. Every quality mode supports the full connected 36-tile
+> world; graphics and frame-rate settings never alter gameplay progression, reward rates or collectible
+> outcomes; Low preserves creature identity and the designer-toy art direction; hidden/minimized windows avoid
+> unnecessary rendering; every preference persists across restarts. This is a **priority core product
+> requirement and approved design direction**. Implementation and real-Electron evidence are recorded
+> (2026-12-15); numerical budgets, adaptive tuning, art and framing remain provisional and human art
+> review is still pending.
 
 ## The seven binding pillars
 
@@ -139,6 +156,17 @@ doing — without touching what the world *is*.
 
 ### 6. Desktop-first Efficiency
 
+> **Superseded in part by [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md) — owner
+> directive, 2026-12-15.** The player-facing controls recorded in the historical bullets below — the
+> active/ambient/eco auto schedule, the Auto/60/30/15 **Frame limit** and automatic quality-tier stepping —
+> are legacy/authoring-only and no longer drive the desktop player. The player runtime is now ADR 0040's user
+> `PerformanceSettings` with real window focus/blur handling and the hidden/minimized logical-only 2 Hz path.
+> The remaining Pillar 6 principles — hidden means no rendering with bounded logical simulation and safe
+> reconciliation, desktop as the primary runtime and honest resource measurement — remain binding. Where the
+> historical active/ambient/eco or frame-cap bullets differ,
+> [USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](#user-controlled-quality--resource-management) below is the
+> current player-control standard.
+
 Pocket Biomes is a small, always-there desktop game first. It is judged by how little it costs to leave
 running all day, and its runtime policy is designed for that from the start.
 
@@ -184,7 +212,354 @@ When performance and navigation change what is drawn, the look wins.
   conditions and method. Known gaps are written down rather than hidden. Targets stay provisional until
   measured, and no target is declared met by prose, by a plan, or by an implementation existing.
 
+## USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT
+
+**Status: binding owner directive, 2026-12-15 — approved design direction and priority core product
+requirement; implemented provisionally with evidence recorded (2026-12-15).** This section is a binding standard alongside the
+seven pillars. It governs the player's graphics and performance controls, the effective policy, persistence,
+the Settings surface, Studio diagnostics and the evidence that may close the milestone. It is a technical and
+product standard, **not approval of any artwork**: numerical budgets and adaptive tuning remain provisional
+product tuning even after measurement, and all art and framing remain provisional. [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md)
+records the provisional technical decision; [docs/ROADMAP.md](../docs/ROADMAP.md) tracks deliverable statuses
+and the binding acceptance criteria.
+
+**Relationship to the seven pillars.** Pillars 5 (adaptive performance), 6 (desktop-first efficiency) and 7
+(visual integrity) remain in force. As player-facing policy, this section supersedes the earlier
+active/ambient/eco auto schedule, automatic quality-tier stepping and the Auto/60/30/15 **Frame limit** in
+Pillar 6, ADR 0039 and the implementation mapping below — all now legacy/authoring-only. The player runtime
+uses these user `PerformanceSettings` with real window focus/blur handling and the hidden/minimized
+logical-only 2 Hz path, and the player controls graphics quality and frame-rate limits explicitly. Hidden
+rendering suspension with bounded logical simulation and safe reconciliation, chunk visibility culling,
+effective-overview coverage/LOD, the one-runtime rule and gameplay neutrality continue. The implementation
+mapping below describes the world-scalability baseline and is read subject to this section; where they
+conflict, this section governs.
+
+### Binding product rules
+
+1. **Graphics quality and frame-rate limits are independent player controls.** Quality is always one of
+   **Low**, **Medium** or **High**. Render caps are always one of **15, 22, 30 or 60 FPS**, for focused and
+   unfocused behaviour independently. Any quality can be combined with any cap; focused and unfocused choices
+   do not have to match. A player can prioritise **beauty** (more visual richness), **smoothness** (a higher
+   focused cap at the chosen visual level) or **efficiency** (lower cap and/or quality, plus optional Adaptive
+   Graphics). Presets are shortcuts to common combinations, never locks; manual selections stay available.
+   Beyond the explicit Adaptive Graphics opt-in and physical limits, no automatic policy may silently
+   override or rewrite the stored player choice.
+2. **Focused, unfocused and hidden are distinct states.** Focused/unfocused here mean OS window focus for a
+   visible window; they are unrelated to the camera's focus-creature or focus-habitat operations.
+   - **Constant FPS** uses the focused limit while the window is visible, whether or not it has focus.
+   - **Adaptive Background FPS** uses the focused limit while visible and focused, and the unfocused limit
+     while visible and unfocused, clamped so it can never exceed the focused limit:
+     **effective = `min(unfocusedFps, focusedFps)`**.
+   - Both background policies are selectable and work with every quality and Adaptive Graphics setting.
+     Hidden or minimized is **not** merely unfocused: rendering is suspended rather than rendered at any
+     background rate (rule 6).
+3. **Adaptive Graphics is optional and separate from Adaptive Background FPS.** It is a player-controlled
+   on/off choice. **On:** the effective graphics budget may be lowered by performance pressure only within the
+   player's selected quality ceiling, one step at a time, under hysteresis, cooldown and gradual recovery;
+   the ceiling is never exceeded and the stored preference is never rewritten. **Off:** there is no
+   performance-driven graphics downgrade; visibility/chunk culling, effective-overview coverage/LOD and frame
+   scheduling remain. The two adaptive systems are independent: Adaptive Background FPS can be on while
+   Adaptive Graphics is off, and Constant background can be combined with Adaptive Graphics on.
+4. **Every quality level supports the whole world, and Low preserves the diorama's identity.** Low, Medium and
+   High all render the full connected **36-tile world** and support overview and continuous camera movement.
+   No quality mode or adaptive step removes a habitat, tile, creature, landmark, collectible-bearing or
+   gameplay-authoritative object, or changes world capacity. Low is a lighter presentation of the same art,
+   not a placeholder or a different style: it preserves every creature's body, silhouette and face, the
+   designer-toy art direction, habitat identity, major landmarks, essential readability and gameplay objects.
+   No visible quality flickering and no unacceptable Low degradation are binding acceptance criteria.
+5. **Graphics and frame rate are never a gameplay policy.** Quality, adaptive steps, FPS caps, background
+   policy and hidden/minimized state never alter gameplay progression, reward rates, collectible outcomes,
+   physics results, AI decisions, timers or authoritative world state. Logical progression advances on
+   elapsed world time independent of rendered frame count; rewards come from elapsed-time ledger ticks, never
+   from a frame count. Equivalent logical progression across FPS profiles, and continuity of weather,
+   surfaces, season and environment across modes, are binding requirements; any outcome drift is a defect
+   to fix, not an accepted trade-off.
+6. **Hidden/minimized windows avoid unnecessary rendering.** When the window is hidden, minimized or
+   tray-hidden, presentation rendering is suspended: no presentation frames, no presentation animation and no
+   presentation particles. The world still lives through the existing bounded hidden logical-only fixed-step
+   simulation (`desktop.power.hiddenSimHz`, provisional) and safe reconciliation on restore
+   (`maxCatchUpSeconds`; Pillar 6). Hidden mode is not governed by the Constant or Adaptive background FPS
+   target. Returning to visible restores rendering from reconciled world state without freezing or replaying an
+   unbounded backlog. This must be shown for both hiding and minimizing, not inferred from a flag alone.
+7. **Every preference persists across restarts.** Every field of the performance settings — graphics
+   quality, focused FPS, unfocused FPS, background policy and Adaptive Graphics — survives closing and
+   reopening the desktop app, as do the derived preset/Custom state and the restored effective policy.
+   Preferences are validated and normalised on load; malformed or missing values fall back safely rather than
+   blocking startup. Restore Defaults returns to **Balanced**, the default. Legacy quality/frame-cap
+   preferences migrate once into the new object; the new runtime does not read legacy player-save quality or
+   frame-cap fields to drive behaviour.
+8. **The controls live on a normal-player surface.** The desktop Settings sheet becomes the **Graphics &
+   Performance** page, accessible to every player rather than only Studio or a hidden flag. It exposes the
+   preset chips (Eco / Balanced / Beautiful / Performance plus a Custom indicator), Low/Medium/High quality,
+   Focused FPS, Constant/Adaptive background policy, Unfocused FPS, Adaptive Graphics On/Off, Restore Defaults
+   and human-readable impact hints. Existing sound, click-through and always-on-top controls remain below.
+9. **Claims require evidence.** Caps are targets, not guarantees. The GPU-memory figure is an estimate and is
+   never presented as measured GPU memory. Studio is an authoring viewport, not proof of desktop frame caps.
+   No deliverable or acceptance criterion is **PASS** without recorded evidence at the stated conditions and
+   hardware; nothing in this section or its tables is a measured result.
+
+### Presets and effective policy
+
+The initial values below mirror `content/desktop.json → desktop.performance` at documentation time. All
+values and tuning are **provisional until measured**; the content file is authoritative.
+
+| Preset | Graphics quality | Stored focused FPS | Stored unfocused FPS | Background policy | Adaptive Graphics | Intent |
+|---|---|---:|---:|---|---|---|
+| **Eco** | Low | 22 | 15 | Adaptive | On | Efficiency |
+| **Balanced** (default) | Medium | 60 | 22 | Adaptive | On | Balanced default |
+| **Beautiful** | High | 30 | 22 | Adaptive | On | Beauty over maximum smoothness |
+| **Performance** | High | 60 | 60 | Constant | On | Smoothness while visible |
+
+- Built-in presets are shipped starting points. A manual change to any performance field that no longer
+  matches a built-in combination shows **Custom**; manual changes do not lock the player into a preset.
+  **Restore Defaults** resets every performance field to Balanced. A new player, or missing/invalid stored
+  settings, starts at Balanced.
+- Performance's stored `unfocusedFps` is 60, but under `constant` the unfocused value is inert: the visible
+  window renders at the focused limit (60) regardless of focus. The Unfocused FPS control is disabled or
+  hidden under Constant with an explanation. Under Adaptive, an unfocused choice above the focused limit is
+  explained in the UI as clamped to that limit.
+
+| Window state | Rendering | Effective render limit |
+|---|---|---|
+| Visible + focused | Renders | `focusedFps` under either background policy |
+| Visible + unfocused, background `constant` | Renders | `focusedFps` (unfocused FPS not used) |
+| Visible + unfocused, background `adaptive` | Renders | `min(unfocusedFps, focusedFps)` |
+| Hidden / minimized / tray-hidden | Rendering suspended; no presentation animation or particles | Not governed by focused/unfocused FPS caps; logical-only fixed-step progression continues, with safe reconciliation on restore |
+
+### Frame scheduling and animation
+
+- **Accumulator, not busy-wait.** The shared frame scheduler integrates actual `requestAnimationFrame` deltas
+  and retains the remainder to decide when a presentation frame is due. It must not busy-wait or spin, and must
+  not slow, stretch or otherwise hack the simulation timescale to make a cap easier to hit.
+- **22 FPS is real, not rounded.** On a 60 Hz display a 22 FPS target is produced by alternating 2- and
+  3-vsync intervals according to the accumulator remainder. Frame pacing must be validated at every supported
+  cap, including 22 FPS on common display refresh rates, not only on the test host's default.
+- **Caps are targets, not guarantees.** The effective limit is a requested ceiling for presentation; achieved
+  FPS, frame-time distribution and any shortfall are measured and reported with hardware/runtime conditions.
+- **Logic and animation are separate.** Logical progression, physics and rewards advance on elapsed world
+  time independent of rendered frame count (with bounded fixed-step logical updates while hidden), so
+  changing FPS or quality cannot change gameplay outcomes; rewards accrue from elapsed-time ledger ticks,
+  never from rendered frames. Presentation animation is evaluated on render frames (15–60 Hz) and suspended
+  while hidden. There is no separate animation-quality downgrade lever; none is claimed.
+
+### Settings architecture and persistence
+
+The shared preference is one validated object:
+
+```ts
+type GraphicsQuality = 'low' | 'medium' | 'high';
+type RenderFPS = 15 | 22 | 30 | 60;
+interface PerformanceSettings {
+  graphicsQuality: GraphicsQuality;
+  focusedFps: RenderFPS;
+  unfocusedFps: RenderFPS;
+  backgroundPolicy: 'constant' | 'adaptive';
+  adaptiveGraphics: boolean;
+}
+```
+
+- **Pure settings module — `src/core/performanceSettings.ts`.** Owns the
+  types, content-backed preset definitions/defaults with a safe fallback, validation/normalisation, `Custom`
+  matching, human-readable hints and one-time legacy migration. It has no DOM, Electron, rendering or gameplay
+  dependency. The stored object has five fields; `Custom` is derived by matching them against built-in
+  presets, not a separate hidden mode.
+- **Shared runtime — `src/world/performanceRuntime.ts`.** One policy
+  and state layer for desktop and Studio: resolves the effective FPS cap from focus/visibility and background
+  policy, resolves selected quality and effective budget under Adaptive Graphics, owns frame pacing and
+  adaptive observation, and exposes read-only diagnostics. Hosts do not fork the policy; gameplay state never
+  reads it.
+- **Pure policy helpers — `src/core/performancePolicy.ts`.** The
+  window-activity → frame-policy resolver, accumulator `FrameScheduler` and adaptive-graphics controller
+  (hysteresis/cooldown/recovery, ceiling) live as pure, testable functions/classes; the shared runtime applies
+  them to the one world. They do not read or write gameplay state.
+- **One player store.** The player's preference is stored once in Electron `userData/settings.json` under
+  `performance`, written through the desktop shell. There is no second player performance store in the save,
+  a desktop renderer-local key or Studio; Studio World Lab may keep its own authoring-preview state
+  separately, but that is not a player preference and never feeds the desktop runtime. Browser preview uses a
+  `localStorage` fallback for that same single desktop object. Loads validate and normalise; missing/invalid
+  fields fall back safely; malformed data never blocks startup. A complete stored `performance` object wins
+  over legacy hints.
+- **Legacy migration.** Old `quality` / `frameCap` preferences are migrated once to the new object. Legacy
+  Player-save `quality` and `frameCap` fields are retained only for migration/back-compatibility; they never
+  drive the new runtime. The legacy `desktop.quality.tiers` list remains low-level authoring/selftest content;
+  the new desktop path applies the `desktop.graphics` budgets directly.
+- **Content ownership.** `desktop.performance` holds the default preset, preset values and adaptive
+  controller tuning; `desktop.graphics` holds the inspectable Low/Medium/High budgets. The machine values in
+  `content/desktop.json` are authoritative, with a safe fallback mirroring initial values in the pure module.
+  Tuning changes require updated evidence; they never change gameplay rules.
+
+### Graphics quality budgets (provisional)
+
+These are the content budgets in `content/desktop.json → desktop.graphics` (the file is authoritative),
+recorded here as tested on 2026-12-15. They remain **provisional product tuning**, are inspectable in the
+effective budget and World Lab diagnostics, and are not a claim that any budget delivers a target frame rate
+by itself. The existing
+`desktop.quality.tiers` low-level authoring presets are retained but are not the new player-facing quality
+levels.
+
+| Resolution, shadows and fixed systems | Low | Medium | High |
+|---|---|---|---|
+| Render scale (× `devicePixelRatio`; effective pixel ratio capped at 2) | 0.75 | 0.9 | 1.0 |
+| Dynamic directional sun shadows | Off | On | On |
+| Shadow map size | 512 | 1024 | 2048 |
+| Prop shadow-caster budget | 0 | 160 | 4,096 (effectively all) |
+| Dynamic shadows in effective overview (`overviewShadows`) | Off | Off | Off |
+| Contact shadows | Baked, kept | Baked, kept | Baked, kept |
+| Ambient occlusion / post-processing | Unavailable under orthographic camera; off | Unavailable; off | Unavailable; off |
+| Anti-aliasing | MSAA fixed at renderer creation | MSAA fixed at renderer creation | MSAA fixed at renderer creation |
+| Texture resolution | Native shared texture set | Native shared set | Native shared set |
+
+| Scene density, effects and overview/LOD tuning | Low | Medium | High |
+|---|---|---|---|
+| Scatter / vegetation density (`vegetationDensity`) | 0.55 | 0.8 | 1.0 |
+| Overview scatter fraction (`overviewVegetationScale`) | 0.14 | 0.18 | 0.22 |
+| Particle density (`particleDensity`) | 0.5 | 0.75 | 1.0 |
+| Effect complexity (`effectComplexity`) | 0.5 | 0.75 | 1.0 |
+| Overview particle fraction (`overviewParticleScale`) | 0.25 | 0.30 | 0.35 |
+| Water ripple/impact quality (`waterComplexity`) | 0.5 | 0.8 | 1.0 |
+| Projected-size LOD1 threshold (`lod1BelowPx`) | 30 px | 24 px | 22 px |
+| Projected-size hide threshold (`hideBelowPx`) | 18 px | 14 px | 12 px |
+| LOD hysteresis (`hysteresisPx`) | 4 px | 3 px | 3 px |
+
+**Unsupported or limited systems are stated in the inspectable budget, never faked.** Ambient occlusion and
+the post-processing path are unavailable under the orthographic World Camera because the pinned GTAO pass is
+perspective-only; every budget has them off and no orthographic AO is claimed. MSAA is fixed at renderer
+creation and is not a per-preset toggle; render scale changes effective sampling. Textures use one shared
+native set with no runtime texture-downscale lever. Contact shadows stay baked and are not an independent
+runtime lever. Prop LOD remains the projected-size visibility policy of Pillar 5: LOD1 is the real single-mesh
+GLB drawn without directional shadow casting, LOD2 hides low-importance decor; low-importance decor may hide
+below `hideBelowPx`, while hero/landmark and identity props keep their protections and are never hidden by
+the LOD rule. Low uses more aggressive thresholds; it is not geometric simplification. Dynamic sun shadows
+may be off at Low and are off in effective overview at every quality; baked contact shadows remain. Animation
+follows render frames and is suspended hidden; no separate animation-quality downgrade is claimed.
+
+### Adaptive Graphics (optional)
+
+Adaptive Graphics is a separate on/off control from the background frame-rate policy. Its changes are
+presentation-only, runtime state: the player's stored quality ceiling and preset are not rewritten.
+
+- **On — downgrade only inside the ceiling.** The selected quality is the ceiling. Under sustained frame-time
+  pressure the effective budget may step **High → Medium → Low**, **Medium → Low**, or stay at **Low**. At most
+  one step happens per cooldown. Pressure is indicated by sustained CPU frame work above its downshift ratio
+  or, where measurable, GPU timer time above its downshift ratio; calm requires sustained CPU load below the
+  upshift ratio and, where measurable, GPU time below it. Hysteresis requires multiple consecutive pressured
+  windows before a downshift; a cooldown prevents rapid oscillation; after a calm period recovery is gradual,
+  one step up at a time, and never above the player's ceiling. A manual setting change resets adaptation to
+  the newly selected ceiling.
+- **Off — no performance-driven downgrade.** With Adaptive Graphics off, the effective graphics budget stays
+  at the selected quality. Visibility/chunk culling, effective-overview coverage/LOD and frame scheduling
+  remain active because they are rendering policy, not a graphics downgrade. Both settings preserve full
+  world support and identical gameplay logic.
+- **Measured-scope provisional controller tuning** mirrors `desktop.performance.adaptive` (content
+  authoritative; all values remain provisional product tuning even after the recorded tests):
+
+| Parameter | Value | Role |
+|---|---:|---|
+| `windowSeconds` | 2 | Length of one observation window |
+| `downshiftWindows` | 2 | Consecutive pressured windows required before one step down |
+| `downshiftLoadRatio` | 0.74 | Sustained CPU frame work above this fraction of the frame interval is pressure |
+| `gpuDownshiftRatio` | 0.90 | Sustained GPU timer time above this fraction of the interval is pressure, where the timer is measurable |
+| `intervalDownshiftRatio` | 1.12 | Sustained average rendered-frame interval above this multiple of the target interval counts as missed-cadence pressure |
+| `intervalCalmRatio` | 1.05 | Average rendered-frame interval within this multiple of the target interval counts as calm cadence |
+| `upshiftWindows` | 3 | Consecutive calm windows required before one step up |
+| `upshiftLoadRatio` | 0.72 | Sustained CPU and measurable GPU work below this fraction of the interval counts as calm |
+| `cooldownSeconds` | 8 | Minimum time between adaptive graphics changes |
+| `historyLimit` | 24 | Observation history retained by the controller |
+
+Pressure is missed cadence (average rendered-frame interval above `intervalDownshiftRatio × target interval`),
+CPU work above `downshiftLoadRatio × interval`, **or** measurable GPU time above
+`gpuDownshiftRatio × interval`. Calm requires the average interval within `intervalCalmRatio × target interval`,
+CPU below `upshiftLoadRatio × interval`, and, where measurable, GPU below the same ratio. A manual setting
+change resets adaptation to the new ceiling.
+
+### Player interface and Studio diagnostics
+
+- **Desktop → Settings → Graphics & Performance (normal-player surface).** Preset chips for Eco / Balanced /
+  Beautiful / Performance with a **Custom** indicator; Graphics quality Low/Medium/High; **Focused frame
+  limit** (Focused FPS) 15/22/30/60; **Background behaviour** (Background policy) Constant/Adaptive;
+  **Unfocused frame limit** (Unfocused FPS) 15/22/30/60, disabled or hidden with an explanation under
+  Constant and with a clamped explanation when Adaptive's unfocused value exceeds the focused limit; Adaptive
+  Graphics On/Off; Restore Defaults; and human-readable impact hints. Existing sound, click-through and
+  always-on-top controls stay available below. Every change is persisted and reflected in the derived
+  preset/Custom indicator.
+- **Studio → World Lab.** Extended with the shared settings/preset controls and diagnostics: requested FPS
+  cap, effective FPS cap, actual measured FPS, frame-time distribution, focus/visibility state, selected
+  graphics preset, effective budget, adaptive quality changes, draw calls, triangles, CPU workload, GPU timing
+  where measurable, process memory in the desktop shell / JS heap in Studio, and simulation workload. The
+  GPU-memory figure remains a documented JS-side **estimate**, clearly labelled as an estimate and never
+  reported as measured GPU memory; unavailable timers or memory readings are shown as unavailable, not
+  invented.
+- **One policy, honest hosts.** Desktop and Studio use the shared runtime/settings; actual FPS caps are
+  validated in the real Electron desktop loop. Studio remains an authoring viewport: its diagnostics can
+  illustrate policy and pacing, but they cannot prove a desktop render cap or replace desktop acceptance.
+
+### Acceptance and evidence
+
+Acceptance was evidenced on 2026-12-15 in the real Electron 45.7.0 dev runtime on built `dist/` (Windows
+10.0.26300 x64, AMD Ryzen AI 7 350 w/ Radeon 860M, 16 logical CPUs, 31.1 GB RAM, DPR1, desktop window
+460×430). All **23/23** Electron scenarios exited 0 with a report produced; the real Studio run completed
+`ok:true` with 0 browser/console errors and 7 captures. Measured values, conditions and limitations are in the
+[main report](../reports/user-graphics/USER-GRAPHICS-REPORT.md),
+[PERFORMANCE](../reports/user-graphics/PERFORMANCE.md),
+[ACCEPTANCE](../reports/user-graphics/ACCEPTANCE.md),
+[VISUAL-REVIEW](../reports/user-graphics/VISUAL-REVIEW.md) and
+[KNOWN-LIMITATIONS](../reports/user-graphics/KNOWN-LIMITATIONS.md); per-criterion results/statuses are in the
+[roadmap addendum](../docs/ROADMAP.md#addendum--user-controlled-graphics-frame-rate--desktop-power-owner-directive-2026-12-15)
+and the [integration record](../docs/consolidation/2026-12-15-user-graphics.md). Functional/policy criteria are
+evidenced for the tested scope, with limited PASS where noted; art and framing remain provisional and no
+human art approval is implied.
+
+- **Matrix, pacing and coverage:** all 12 combinations (3 graphics qualities × 4 FPS caps: 15/22/30/60) ran
+  on the full 36-tile world with a continuous camera tour (min 36 visible tiles in every row). Page-mean FPS
+  was **14.88–14.90 at 15, 21.93–22.03 at 22, 29.83–29.98 at 30 and 58.10–59.80 at 60**. All 15/22/30 rows
+  are essentially on target; High@60 measured 58.10 fps, a small shortfall against the 60 target with one
+  33.4 ms p99 sample. Calls 1,131–1,188, triangles 3.28–3.39M and working set 2.44–2.54 GB remain dominated
+  by prop geometry. Creature animation was evaluated on rendered frames (15 and 22 FPS rows included; per-agent
+  evaluations rose with cap, e.g. Low 199/284/364/659 at 15/22/30/60).
+- **Window states, persistence and adaptation:** real focus/blur produced focused→unfocused→focused
+  Medium 59.63→21.87→59.63 fps (Adaptive 60/22), Constant Medium focused 59.73→unfocused 59.75 at the 60 cap
+  with stored unfocused 15 ignored, and High 59.67→29.67→59.67 (Adaptive 60/30). Hide and minimize each
+  froze presentation steps/particles/animations while logical-only steps advanced and world time rose 3.0 s;
+  restore reconciled 0.0273 s / 0.0313 s in one bounded step with 0 dropped seconds. Two-launch persistence
+  restored custom High/30/15/Constant/Adaptive Off and measured 29.50 fps (page 29.65) at cap 30. Adaptive
+  Graphics under real external CPU contention stepped High→Medium→Low then recovered Low→Medium→High within
+  cooldown, ending at the requested High ceiling; unit tests cover the Low floor, hysteresis, cooldown,
+  recovery, GPU/cadence pressure, Off and reset. The Settings UI and Studio controls were exercised by real
+  clicks; Studio remains an uncapped authoring viewport and its clamp case (focused 15 / unfocused 60 →
+  effective background 15) was covered there and in unit tests, not by a desktop selftest run.
+- **Neutrality, continuity and resources:** across all 12 rows, points rose by 5 over 5.003–5.070 s world time
+  (59.2–60.0 points/min; ≤1.4 % spread on quantised 1-Dew ticks), with the same 4 creatures, 36 tiles and 246
+  colliders; rain (Medium/30: 29.86 fps, wetness 0.4288, 1,488 itemised hits) and snow (High/15: 14.93 fps,
+  snow cover 0.1916) tours kept the full world visible. Repeated preset cycling (17 changes over ~21 s) showed
+  non-monotonic JS heap 130.7→176.3 MB peak, programs 35→68 then plateau, and bounded draw calls — a short
+  stress only, not a multi-hour leak qualification. Low keeps all creatures, habitats and landmarks; the
+  visual review was agent-only (with the pre-existing onboarding card overlapping desktop screenshots) and no
+  continuous flicker protocol or human art approval applies.
+- **Evidence conditions and limits:** the suite launched Electron with `--no-sandbox` after the first
+  successful sandboxed smoke because Chromium's normal sandbox was unavailable in this Windows session
+  (`EXCEPTION_BREAKPOINT`); Electron therefore ran at Low mandatory integrity, with isolated profiles and raw
+  staging in a dedicated Low-integrity directory (`icacls`) copied back by the runner. This is an
+  execution-environment workaround, not app code. Results describe the Electron dev runtime on built `dist/`
+  (not a packaged portable executable), one AMD iGPU at DPR1, and were collected before final debug-log
+  removal/CSS polish; the UI scenario was re-collected on the final build, whose hot path differs only by
+  removed temporary console debug logs and a settings CSS top margin. One brief CPU/GPU stall sample occurred
+  during the Medium→Low transition under CPU contention; no flicker-free guarantee, long soak or
+  multi-hardware qualification is claimed. Estimated GPU memory is never measured GPU memory, and Studio
+  authoring numbers are not desktop FPS proof.
+
 ## Implementation mapping (provisional, 2026-12-15)
+
+> **Superseded in part by [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md) — owner
+> directive, 2026-12-15.** This mapping records the world-scalability baseline as implemented on
+> `feat/world-camera-scalability`. The player-facing controls it describes — active/ambient/eco auto
+> scheduling, automatic quality-tier stepping and the Auto/60/30/15 **Frame limit** in the player save — are
+> legacy/authoring-only and no longer drive the desktop player. The player runtime is now ADR 0040's user
+> `PerformanceSettings` with real window focus/blur handling and the hidden/minimized logical-only 2 Hz path;
+> see [USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](#user-controlled-quality--resource-management) above for
+> the current player-control standard. Chunk visibility culling, effective-overview coverage/LOD, adaptive
+> shadow focus, hidden simulation and reconciliation, and the GPU-memory estimate continue as described; where
+> this mapping and the new section differ, the new section governs. The measured results below are for that
+> earlier baseline, not for the new controls or budgets.
 
 This section maps the pillars to the repository as provisionally implemented for the owner directive of
 2026-12-15. It is descriptive, not a second standard: source files and tests are authoritative, and if they
@@ -332,6 +707,14 @@ differ from this prose the prose is corrected. Nothing here is human art approva
     world state and continue to advance in overview and hidden modes.
 
 ### Desktop power and hidden behaviour — Pillar 6
+
+> **Legacy player-control description — superseded in part by [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md).**
+> The active/ambient/eco auto schedule, Auto/60/30/15 **Frame limit** and automatic quality-tier stepping
+> described in this subsection are historical/authoring-only and are not the desktop player runtime. The
+> player runtime is ADR 0040's user `PerformanceSettings` with real window focus/blur handling and the
+> hidden/minimized logical-only 2 Hz path; see
+> [USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](#user-controlled-quality--resource-management) above. The
+> hidden bounded simulation/reconciliation and adaptive rendering described here remain in force.
 
 - **Pure policy: `src/core/runtimePolicy.ts`.** `classifyPowerMode` maps hidden state and time since
   interaction to `active` / `ambient` / `eco` / `hidden`. `effectivePower` resolves the mode target against

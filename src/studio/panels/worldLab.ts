@@ -10,6 +10,8 @@ import { h, button, card } from '../ui.ts';
 import { fetchWorldContent } from '../../core/content.ts';
 import { preloadPropModels } from '../../render/propModels.ts';
 import type { WorldViewProfile } from '../../core/worldCameraMath.ts';
+import { PerformanceRuntime } from '../../world/performanceRuntime.ts';
+import { defaultPerformanceSettings, normalisePerformanceSettings, type BuiltInPresetId, type GraphicsQuality, type PerformanceDefs, type PerformanceSettings, type RenderFPS } from '../../core/performanceSettings.ts';
 
 type LabWeather = 'clear' | 'autumn' | 'rain' | 'snow';
 interface Sample { t: number; fps: number; frameMs: number; gpuMs: number | null; calls: number; tris: number; profile: WorldViewProfile; visible: number; powerMode: string }
@@ -24,10 +26,14 @@ interface LabState {
   captureA: string | null;
   captureB: string | null;
   keepWorldOnDispose: boolean;
+  /** Shared user Graphics/Performance settings for the Studio Lab (same schema/presets/policy as desktop; separate preview persistence). */
+  performance: PerformanceSettings | null;
+  activityPreview: 'focused' | 'unfocused' | 'hidden';
 }
 const state: LabState = {
   four: false, weather: 'autumn', overlay: { chunks: true, lod: true, ai: true }, savedCamera: null,
   lastProbe: null, lastTierSamples: [], captureA: null, captureB: null, keepWorldOnDispose: false,
+  performance: null, activityPreview: 'focused',
 };
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const pct = (arr: number[], p: number): number => {
@@ -58,10 +64,32 @@ export const worldLabWorkspace: Workspace = {
   render(ctx) {
     const vp = ctx.vp;
     const world = vp.world;
+    const studioOriginalTier = world.tierId;
+    // Shared performance runtime (ADR 0040): the Studio Lab uses the same settings schema, presets, graphics budgets
+    // and adaptive controller as the desktop window. Studio's own preview settings persist separately in localStorage
+    // (the desktop stores its single copy in Electron settings.json / pb.desktop.settings in browser preview).
+    if (!state.performance) {
+      let stored: unknown = null;
+      try { stored = JSON.parse(localStorage.getItem('pb.studio.performance') ?? 'null'); } catch { stored = null; }
+      state.performance = normalisePerformanceSettings(stored, ctx.store.content.desktop.performance as unknown as PerformanceDefs);
+    }
+    const perfRuntime = new PerformanceRuntime(world, ctx.store.content as never, state.performance, { hiddenSimHz: ctx.store.content.desktop.power.hiddenSimHz });
+    perfRuntime.setActivity({ hidden: state.activityPreview === 'hidden', focused: state.activityPreview === 'focused' });
+    world.gpu.enable(true);
+    const applyPerf = (patch: Partial<PerformanceSettings>): void => {
+      perfRuntime.updateSettings(patch);
+      state.performance = perfRuntime.settings;
+      try { localStorage.setItem('pb.studio.performance', JSON.stringify(state.performance)); } catch { /* private mode */ }
+      // A control change rerenders the Lab card but must keep the loaded 4-habitat world (only leaving the Lab restores solo).
+      state.keepWorldOnDispose = true;
+      ctx.rerender();
+    };
     const saveDisposers: (() => void)[] = [];
     ctx.own(() => {
       for (const d of saveDisposers.splice(0)) d();
       overlay.remove();
+      // Leaving the Lab restores the Studio's normal authoring quality tier; the user's Lab settings stay saved.
+      if (world.tierId !== studioOriginalTier) world.setQuality(studioOriginalTier);
       if (state.four && !state.keepWorldOnDispose) {
         state.four = false;
         world.setContent(ctx.store.content, ['scene']);
@@ -182,6 +210,10 @@ export const worldLabWorkspace: Workspace = {
       }
 
       // samples are taken from the live world stats each frame (even while the Studio simulation is paused)
+      // Feed the shared Adaptive Graphics controller with this real Studio frame. Studio is an uncapped authoring
+      // viewport: the effective FPS cap is policy diagnostics here; real cap enforcement is validated in Electron.
+      if (Number.isFinite(world.stats.gpuMs)) perfRuntime.setGpuSample(world.stats.gpuMs);
+      perfRuntime.observeFrame({ at: performance.now(), cpuMs: world.stats.frameMs, gpuMs: Number.isFinite(world.stats.gpuMs) ? world.stats.gpuMs : null, targetFps: perfRuntime.policy.effectiveFps || 60 });
       if (samples.length === 0 || performance.now() - (samples.at(-1)?.t ?? 0) > 90) {
         const ad = world.adaptive.probe();
         const s: Sample = { t: performance.now(), fps: world.stats.fps, frameMs: world.stats.frameMs, gpuMs: Number.isFinite(world.stats.gpuMs) ? world.stats.gpuMs : null, calls: world.stats.calls, tris: world.stats.triangles, profile: cam.profile, visible: ad.visibleChunks, powerMode: 'studio' };
@@ -194,6 +226,17 @@ export const worldLabWorkspace: Workspace = {
       const sum = summarize();
       lastStats = sum; state.lastProbe = sum.pr;
       if (readout) readout.textContent = formatReadout(sum);
+      if (perfReadout) {
+        const pd = perfRuntime.diagnostics();
+        perfReadout.textContent = formatPerfReadout(pd);
+        // Diagnostics are also exposed on the shared runtime bridge for the Studio evidence driver (read-only).
+        const pbGlobal = (window as unknown as { pb?: Record<string, unknown> }).pb;
+        if (pbGlobal) {
+          pbGlobal.performance = pd;
+          pbGlobal.performanceSettings = perfRuntime.settings; pbGlobal.performancePreset = perfRuntime.presetId; pbGlobal.performancePolicy = perfRuntime.policy;
+          pbGlobal.performanceBudget = perfRuntime.budgetView(); pbGlobal.performanceAdaptive = perfRuntime.adaptive;
+        }
+      }
       if (sparkCtx) {
         sparkCtx.clearRect(0, 0, spark.width, spark.height);
         const hist = frameHistory.slice(-280);
@@ -211,6 +254,7 @@ export const worldLabWorkspace: Workspace = {
 
     // ── DOM ──
     let readout: HTMLElement | null = null;
+    let perfReadout: HTMLElement | null = null;
     const sparkCtx = spark.getContext('2d');
     const statusLine = h('p', { class: 'muted small', style: { margin: '4px 0 0' } });
     const tierTable = h('div', { class: 'muted small' });
@@ -233,6 +277,24 @@ export const worldLabWorkspace: Workspace = {
         `sim      high ${ad.simulation.high} · reduced ${ad.simulation.reduced} · dormant ${ad.simulation.dormant} · physics ${work.physicalColliders} colliders @ ${work.physicsHz} Hz · agents ${work.agents}`,
         `agents   ${ad.agents.map((a: any) => `${a.name}:${a.level}${a.visible ? '' : '(off)'}@${a.aiInterval}s`).join('  ') || '—'}`,
         `memory   JS heap ${(performance as any).memory?.usedJSHeapSize ? ((performance as any).memory.usedJSHeapSize / 1048576).toFixed(1) : 'n/a'} MB · GPU resource ESTIMATE ${gpu.estimatedMB} MB (geometry ${gpu.geometryMB} + instances ${gpu.instanceMB} + textures ${gpu.textureMB} + env ${gpu.envMB} + shadow ${gpu.shadowMB}; JS-side, not VRAM query)`,
+      ].join('\n');
+    }
+
+    function formatPerfReadout(d: ReturnType<PerformanceRuntime['diagnostics']>): string {
+      const b = d.graphics.effectiveBudget, a = d.graphics.adaptive;
+      const n = (v: number | null | undefined, digits = 2): string => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(digits) : 'n/a');
+      const changes = d.adaptiveChanges.slice(-4).map((c) => `  ${((c.at - (d.adaptiveChanges[0]?.at ?? c.at)) / 1000).toFixed(1)}s ${c.direction === 'down' ? '↓' : '↑'} ${c.from}→${c.to}: ${c.reason}`);
+      return [
+        `settings  preset ${d.presetLabel} · quality ${d.settings.graphicsQuality}${a.effective !== d.settings.graphicsQuality ? `→${a.effective} (Adaptive Graphics)` : ''} · focused ${d.settings.focusedFps} FPS · unfocused ${d.settings.unfocusedFps} FPS · background ${d.backgroundPolicy} · adaptive graphics ${d.settings.adaptiveGraphics ? 'On' : 'Off'}`,
+        `caps      requested ${d.requestedFpsCap} FPS · effective ${d.effectiveFpsCap} FPS · activity ${d.activity.mode} (focused=${d.activity.focused}, hidden=${d.activity.hidden}) · Studio actual measured ${n(d.measuredFps, 1)} FPS (uncapped authoring viewport; desktop enforces the cap)`,
+        `frames    rendered interval p50/p95/p99/max ${n(d.frameIntervalMs.p50)}/${n(d.frameIntervalMs.p95)}/${n(d.frameIntervalMs.p99)}/${n(d.frameIntervalMs.max)} ms · CPU frame mean/p95/max ${n(d.cpuFrameMs.mean)}/${n(d.cpuFrameMs.p95)}/${n(d.cpuFrameMs.max)} ms · GPU timer mean ${n(d.gpu.meanMs, 3)} ms ${d.gpu.available ? '' : '(unavailable)'}`,
+        `budget    renderScale ${b.renderScale}× DPR ${d.renderer.dpr} → pixelRatio ${b.effectivePixelRatio} (${b.renderPixels.width}×${b.renderPixels.height} px) · shadows ${b.shadows ? `${b.shadowMapSize}px, prop caster budget ${b.shadowCasterBudget}` : 'off (baked contact shadows only)'} · vegetation ${b.vegetationDensity} · particles ${b.particleDensity} · effects ${b.effectComplexity} · water ${b.waterComplexity} · LOD1<${b.lod1BelowPx}px / hide<${b.hideBelowPx}px / hysteresis ${b.hysteresisPx}px · overview veg ${b.overviewVegetationScale} / particles ${b.overviewParticleScale}`,
+        `adaptive  enabled ${a.enabled} · step-down level ${a.level} · effective ${a.effective} · downgrades ${a.downgrades} · upgrades ${a.upgrades} · last window CPU ${n(a.lastWindowCpuMs, 1)} ms / GPU ${n(a.lastWindowGpuMs, 1)} ms · pressure ${a.lastPressure === null ? 'n/a' : a.lastPressure ? 'YES' : 'no'} · bad windows ${a.badWindows} · good windows ${a.goodWindows}${changes.length ? '\n' + changes.join('\n') : ''}`,
+        `render    draw calls ${d.renderer.calls} · triangles ${d.renderer.triangles} · CPU workload last/mean ${n(d.cpuFrameMs.last)}/${n(d.cpuFrameMs.mean)} ms · GPU timing last ${n(d.gpu.lastMs, 3)} ms`,
+        `memory    process working set ${d.memory.processWorkingSetMB === null ? 'n/a in Studio (desktop Electron shell only)' : d.memory.processWorkingSetMB + ' MB'} · JS heap ${n(d.memory.jsHeapMB, 1)} MB · GPU resource ESTIMATE ${n(d.memory.gpuResourceEstimateMB, 1)} MB — JS-side estimate, NOT measured GPU memory`,
+        `simulation world time ${d.simulation.worldTime}s · points ${d.simulation.points} (${d.simulation.ratePerMinute}/min) · presentation steps ${d.simulation.work.presentationSteps} · logic-only steps ${d.simulation.work.logicOnlySteps} · particle updates ${d.simulation.work.particleUpdates} · AI ${JSON.stringify((d.simulation as unknown as { ai?: unknown }).ai ?? '')}`,
+        `fixed/unavailable  ambient occlusion: unavailable (orthographic GTAO not implemented) · texture resolution: native fixed · MSAA: fixed at creation · contact shadows: baked · animation evaluation: ${d.settings.focusedFps} Hz ceiling, follows rendered frames`,
+        `policy    ${d.policy.reason}${d.policy.clampedToForeground ? ' · configured unfocused limit clamped to focused limit' : ''} · Studio preview activity: ${state.activityPreview} (use the activity button below to inspect the shared policy; rendering is not suspended in Studio)`,
       ].join('\n');
     }
 
@@ -328,6 +390,8 @@ export const worldLabWorkspace: Workspace = {
             camera: s.pr.camera, adaptive: s.pr.adaptive, renderer: s.pr.renderer, workload: s.pr.workload, gpuEstimate: s.pr.gpuEstimate, gpuEstimateNote: 'JS-side estimate only; not a measured VRAM value',
             window: { fpsMean: s.fps, frameP50Ms: s.frameP50Ms, frameP95Ms: s.frameP95Ms, frameP99Ms: s.frameP99Ms, frameMaxMs: s.frameMaxMs, gpuMs: s.gpuMs, samples: s.samples },
             rawLastProbe: s.pr, tierSamples: state.lastTierSamples, history: samples.slice(-240), savedCamera: state.savedCamera,
+            performanceSettings: perfRuntime.settings, performancePolicy: perfRuntime.policy, performance: perfRuntime.diagnostics(),
+            performanceNote: 'Shared PerformanceSettings schema/policy with desktop; Studio Lab is an uncapped authoring viewport, so requested/effective caps are policy diagnostics and actual measured FPS is the Studio viewport rate. Process working set is available in the desktop Electron shell only; gpuResourceEstimateMB is a JS-side estimate, not measured GPU memory.',
             captures: { a: state.captureA ? 'data-url-stored' : null, b: state.captureB ? 'data-url-stored' : null },
           };
           (window as unknown as Record<string, unknown>).__worldLabBenchmark = payload;
@@ -358,8 +422,29 @@ export const worldLabWorkspace: Workspace = {
       h('p', { class: 'muted small' }, 'Captures are real frames from the shared viewport at the current camera/profile; A/B PNGs and the benchmark JSON download from the Studio page (also available for automation as window.__worldLabBenchmark).')
     );
 
+    const pcur = perfRuntime.settings;
+    const pdefs = perfRuntime.defs;
+    const pid = perfRuntime.presetId;
+    const perfReadoutEl = h('pre', { class: 'muted small', style: { whiteSpace: 'pre-wrap', margin: '6px 0 0', fontSize: '10.5px', lineHeight: '1.45' } });
+    perfReadout = perfReadoutEl;
+    perfReadout.textContent = formatPerfReadout(perfRuntime.diagnostics());
+    const pick = (label: string, active: boolean, onclick: () => void, disabled = false) => button(`${label}${active ? ' ✓' : ''}`, () => { if (!disabled) onclick(); }, disabled ? { disabled: true, title: 'Not used with the current background policy' } : undefined);
+    const perfCard = card('Graphics & Performance — shared runtime (ADR 0040)',
+      h('p', { class: 'muted small' }, 'Same PerformanceSettings schema, presets, Low/Medium/High graphics budgets, frame policy and Adaptive Graphics controller as the actual desktop window (src/world/performanceRuntime.ts). Studio Lab persists its preview selection separately in localStorage; the desktop stores one validated copy in Electron settings.json. Studio is an uncapped authoring viewport, so requested/effective caps here are policy diagnostics — real cap enforcement is measured in Electron.'),
+      h('div', { class: 'actions' }, ...([['eco', pdefs.presets.eco.label], ['balanced', pdefs.presets.balanced.label], ['beautiful', pdefs.presets.beautiful.label], ['performance', pdefs.presets.performance.label]] as [BuiltInPresetId, string][]).map(([id, label]) =>
+        pick(label, pid === id, () => applyPerf({ ...pdefs.presets[id] })))),
+      h('p', { class: 'muted small' }, `Preset: ${pid === 'custom' ? 'Custom (manual combination)' : pdefs.presets[pid as BuiltInPresetId].label}. ${pid === 'custom' ? 'Any manual change below switches the label to Custom.' : pdefs.presets[pid as BuiltInPresetId].summary}`),
+      h('div', { class: 'actions' }, h('span', { class: 'muted small' }, 'Graphics:'), ...(['low', 'medium', 'high'] as GraphicsQuality[]).map((q) => pick(ctx.store.content.desktop.graphics.presets[q]?.label ?? q, pcur.graphicsQuality === q, () => applyPerf({ graphicsQuality: q })))),
+      h('div', { class: 'actions' }, h('span', { class: 'muted small' }, 'Focused FPS:'), ...[15, 22, 30, 60].map((fps) => pick(`${fps}`, pcur.focusedFps === fps, () => applyPerf({ focusedFps: fps as RenderFPS })))),
+      h('div', { class: 'actions' }, h('span', { class: 'muted small' }, 'Background:'), pick('Adaptive', pcur.backgroundPolicy === 'adaptive', () => applyPerf({ backgroundPolicy: 'adaptive' })), pick('Constant', pcur.backgroundPolicy === 'constant', () => applyPerf({ backgroundPolicy: 'constant' }))),
+      h('div', { class: 'actions' }, h('span', { class: 'muted small' }, 'Unfocused FPS:'), ...[15, 22, 30, 60].map((fps) => pick(`${fps}`, pcur.backgroundPolicy === 'adaptive' && pcur.unfocusedFps === fps, () => applyPerf({ unfocusedFps: fps as RenderFPS }), pcur.backgroundPolicy === 'constant'))),
+      h('div', { class: 'actions' }, h('span', { class: 'muted small' }, 'Adaptive Graphics:'), pick('On', pcur.adaptiveGraphics, () => applyPerf({ adaptiveGraphics: true })), pick('Off', !pcur.adaptiveGraphics, () => applyPerf({ adaptiveGraphics: false }))),
+      h('div', { class: 'actions' }, button('Restore Defaults (Balanced)', () => { perfRuntime.resetDefaults(); state.performance = perfRuntime.settings; try { localStorage.setItem('pb.studio.performance', JSON.stringify(state.performance)); } catch { /* ignore */ } state.keepWorldOnDispose = true; ctx.rerender(); }, { kind: 'primary' }),
+        button(`Policy activity preview: ${state.activityPreview} → next`, () => { state.activityPreview = state.activityPreview === 'focused' ? 'unfocused' : state.activityPreview === 'unfocused' ? 'hidden' : 'focused'; state.keepWorldOnDispose = true; ctx.rerender(); })),
+      perfReadoutEl,
+      h('p', { class: 'muted small', style: { margin: '6px 0 0' } }, 'Adaptive Graphics is fed real Studio frame timings (CPU + GPU timer when measurable) through the same controller: sustained pressure steps down within the selected ceiling (never below Low), calm windows recover one step after the cooldown. A policy-activity preview changes only the shared activity state for inspection; Studio rendering is not suspended, whereas desktop Electron selftests use real hide/minimize.'));
     readout = h('pre', { class: 'muted small', style: { whiteSpace: 'pre-wrap', margin: '0', fontSize: '11px', lineHeight: '1.45' } });
     const metricsCard = card('Live metrics — camera, chunks, LOD, simulation, resources', readout, h('p', { class: 'muted small', style: { margin: '6px 0 0' } }, 'All readouts come from window.pb.world probes on the one shared runtime. GPU ms is only populated when the GPU timer is enabled (Studio Performance panel or a selftest). GPU resource memory is an explicitly labelled JS-side estimate, not a driver VRAM query.'));
-    return h('div', { class: 'world-lab' }, worldCard, overlayCard, metricsCard);
+    return h('div', { class: 'world-lab' }, worldCard, perfCard, overlayCard, metricsCard);
   },
 };

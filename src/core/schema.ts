@@ -1132,6 +1132,56 @@ export const QualityTier = z.object({
   grassScale: z.number(),
 });
 export type QualityTierT = z.infer<typeof QualityTier>;
+/** User-controlled graphics quality (ADR 0040). Low/Medium/High are representation budgets only — never gameplay. */
+export const GRAPHICS_QUALITIES = ['low', 'medium', 'high'] as const;
+export const GraphicsQualitySchema = z.enum(GRAPHICS_QUALITIES);
+export type GraphicsQualityT = z.infer<typeof GraphicsQualitySchema>;
+/** Supported render FPS limits (caps/targets, not guarantees). */
+export const RENDER_FPS = [15, 22, 30, 60] as const;
+export const RenderFPSSchema = z.union([z.literal(15), z.literal(22), z.literal(30), z.literal(60)]);
+export type RenderFPST = z.infer<typeof RenderFPSSchema>;
+export const BackgroundPolicySchema = z.enum(['constant', 'adaptive']);
+export type BackgroundPolicyT = z.infer<typeof BackgroundPolicySchema>;
+
+/**
+ * Inspectable per-quality graphics budget. Every field is either a working renderer lever or an explicit statement
+ * that the system is fixed/unavailable in the current orthographic renderer (never a placeholder that pretends to work).
+ */
+export const GraphicsBudgetSchema = z.object({
+  label: z.string(),
+  summary: z.string(),
+  renderScale: z.number().min(0.5).max(2).describe('Multiplier on devicePixelRatio (effective pixel ratio capped at 2): the effective render scale'),
+  shadows: z.boolean().describe('Real-time directional shadow maps (non-essential presentation; never gameplay objects)'),
+  shadowMapSize: z.number().int().min(256).max(4096),
+  shadowCasterBudget: z.number().int().min(0).max(8192).describe('Maximum prop meshes allowed to cast real-time shadows; 0 = none. Tiles/landmarks keep their cast state'),
+  overviewShadows: z.boolean().describe('Whether dynamic shadows survive the full-world overview guard'),
+  contactShadows: z.literal('baked').describe('Baked ground/prop contact shading; not independently downgraded at runtime'),
+  ambientOcclusion: z.boolean().describe('Always false under the orthographic World Camera (GTAO is perspective-only and skipped, ADR 0038)'),
+  antialias: z.boolean().describe('MSAA is fixed at renderer creation (true); renderScale varies effective sampling'),
+  postProcessing: z.boolean().describe('Post pass availability; AO/post is unavailable under orthographic, so false'),
+  textureResolution: z.literal('native').describe('Shared native texture set; the renderer has no runtime texture-downscale lever'),
+  vegetationDensity: z.number().min(0.1).max(1.5).describe('Scatter density multiplier applied when the scatter geometry is built'),
+  waterComplexity: z.number().min(0.1).max(1.5).describe('Water ripple/impact quality scalar (existing WaterSurface.setQuality path); shader itself is unchanged'),
+  particleDensity: z.number().min(0.1).max(1.5).describe('Owner for rain/snow/mist/ambient particle budgets'),
+  effectComplexity: z.number().min(0.1).max(1.5).describe('Environmental effect scalar (ambient life/emote & effect budgets; see runtime documentation)'),
+  lod1BelowPx: z.number().min(1).max(200).describe('Projected prop size (px) below which shadow casting drops before the overview guard'),
+  hideBelowPx: z.number().min(1).max(200).describe('Projected prop size (px) below which the prop is hidden'),
+  hysteresisPx: z.number().min(0).max(50),
+  overviewVegetationScale: z.number().min(0).max(1).describe('Scatter density fraction retained while the effective overview guard is active'),
+  overviewParticleScale: z.number().min(0).max(1).describe('Particle fraction retained while the effective overview guard is active'),
+});
+export type GraphicsBudgetT = z.infer<typeof GraphicsBudgetSchema>;
+export const PerformanceSettingsSchema = z.object({
+  graphicsQuality: GraphicsQualitySchema,
+  focusedFps: RenderFPSSchema,
+  unfocusedFps: RenderFPSSchema,
+  backgroundPolicy: BackgroundPolicySchema,
+  adaptiveGraphics: z.boolean(),
+});
+export type PerformanceSettingsT = z.infer<typeof PerformanceSettingsSchema>;
+export const PerformancePresetSchema = PerformanceSettingsSchema.extend({ label: z.string(), summary: z.string() });
+export type PerformancePresetT = z.infer<typeof PerformancePresetSchema>;
+
 export const DesktopSchema = z.object({
   ...doc,
   window: z.object({
@@ -1152,6 +1202,41 @@ export const DesktopSchema = z.object({
     revision: z.number().int().min(1).default(1).describe('Raise it when the default camera changes materially (a new scale, say): a framing or zoom the user saved under an older revision is dropped once, so everyone sees the new default'),
   }),
   quality: z.object({ default: z.string(), tiers: z.record(z.string(), QualityTier) }),
+  graphics: z
+    .object({
+      default: z.enum(['low', 'medium', 'high']).describe('Default user-controlled graphics quality (ADR 0040)'),
+      notes: z.string(),
+      presets: z.object({
+        low: GraphicsBudgetSchema,
+        medium: GraphicsBudgetSchema,
+        high: GraphicsBudgetSchema,
+      }),
+    })
+    .describe('Inspectable user-controlled graphics budgets (Low / Medium / High). Numerical budgets are provisional until measured; unsupported systems are declared explicitly, never faked'),
+  performance: z
+    .object({
+      defaultPreset: z.enum(['eco', 'balanced', 'beautiful', 'performance']).describe('Initial combined performance preset; Balanced is the proposed default'),
+      notes: z.string(),
+      presets: z.object({
+        eco: PerformancePresetSchema,
+        balanced: PerformancePresetSchema,
+        beautiful: PerformancePresetSchema,
+        performance: PerformancePresetSchema,
+      }),
+      adaptive: z.object({
+        windowSeconds: z.number().min(0.25).max(30).describe('Length of one adaptive pressure observation window'),
+        downshiftWindows: z.number().int().min(1).max(20).describe('Consecutive pressured windows required before one step down (hysteresis)'),
+        downshiftLoadRatio: z.number().min(0.1).max(1.5).describe('Sustained CPU frame work above this fraction of the frame interval is pressure'),
+        gpuDownshiftRatio: z.number().min(0.1).max(2).describe('Sustained GPU timer time above this fraction of the frame interval is pressure (when the timer is measurable)'),
+        intervalDownshiftRatio: z.number().min(1).max(2).describe('Sustained rendered-frame interval above this multiple of the target interval is pressure (cadence not held)'),
+        intervalCalmRatio: z.number().min(1).max(2).describe('Rendered-frame interval must be at or below this multiple of the target interval to count as calm'),
+        upshiftLoadRatio: z.number().min(0.05).max(1).describe('Sustained CPU/GPU work below this fraction of the interval counts as calm'),
+        upshiftWindows: z.number().int().min(1).max(30).describe('Consecutive calm windows required before recovering one step'),
+        cooldownSeconds: z.number().min(0).max(120).describe('Minimum time between adaptive graphics changes (anti-oscillation)'),
+        historyLimit: z.number().int().min(1).max(200),
+      }),
+    })
+    .describe('User-controlled frame rate, background policy and optional adaptive graphics (ADR 0040)'),
   adaptive: z.object({
     enabled: z.boolean(),
     sampleSeconds: z.number(),

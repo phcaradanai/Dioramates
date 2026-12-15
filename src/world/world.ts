@@ -10,7 +10,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { AO_OUTPUT, PbGTAOPass, aoAudit } from '../render/ao.ts';
 import { buildStudioEnvMap } from '../render/studioEnv.ts';
-import type { Content, ObjectDefT, QualityTierT, RepresentationT, SectionKey } from '../core/schema.ts';
+import type { Content, GraphicsBudgetT, GraphicsQualityT, ObjectDefT, QualityTierT, RepresentationT, SectionKey } from '../core/schema.ts';
 import { checkConnections, resolveTiles, resolveSlots, type ResolvedSlot, type ResolvedTile } from '../core/tiles.ts';
 import { NavGrid, computePois, type NavCell, type Poi } from '../core/nav.ts';
 import { buildPhysicalLayout, physicalMotion } from '../core/physical.ts';
@@ -290,6 +290,15 @@ export class PocketWorld implements AgentWorld {
   private breakdownCache: { at: number; rows: { label: string; triangles: number; shadowTriangles: number; drawCalls: number; meshes: number; instances: number }[]; total: { triangles: number; shadowTriangles: number; drawCalls: number } } | null = null;
   tierId = 'medium';
   tier!: QualityTierT;
+  /**
+   * Effective user-controlled graphics budget (ADR 0040): the requested Low/Medium/High preset, possibly stepped down
+   * by Adaptive Graphics within that ceiling. Legacy tier fields above remain for Studio authoring panels only.
+   */
+  graphics!: GraphicsBudgetT;
+  graphicsQuality: GraphicsQualityT | 'legacy' = 'legacy';
+  graphicsSource: 'user' | 'legacy-tier' = 'legacy-tier';
+  /** Presentation work counters: proof that hidden windows advance logic without visual animation or particle passes. */
+  readonly work = { presentationSteps: 0, logicOnlySteps: 0, particleUpdates: 0, animationUpdates: 0 };
   backdropKey = 'sky';
   transparent: boolean;
   /** 'rig' = world drives the camera (desktop, presets); 'external' = Studio orbit controls own it */
@@ -319,8 +328,8 @@ export class PocketWorld implements AgentWorld {
   private resolveLeaves(c: Content): Content['environment']['vfx']['leaves'] {
     return atmosphereLeaves(c.environment.vfx.leaves, c.scene.atmosphere);
   }
-  private width = 1;
-  private height = 1;
+  width = 1;
+  height = 1;
   private overrideMat: THREE.Material | null = null;
   silhouette = false;
   stats = { fps: 0, frameMs: 0, simMs: 0, renderMs: 0, calls: 0, triangles: 0, gpuMs: Number.NaN };
@@ -386,6 +395,8 @@ export class PocketWorld implements AgentWorld {
     this.scene.add(this.sky.group, this.lights.group, this.dioramaGroup, this.agentGroup, this.particles.group, this.precipitation.group, this.surfaceView.group, this.emotes.group, this.ambient.group, this.overlayGroup);
     this.clock.configure(opts.content.environment.clock);
     this.clock.hour = atmosphereStartHour(opts.content.environment.clock.startHour, atmo);
+    this.graphics = { ...opts.content.desktop.graphics.presets[opts.content.desktop.graphics.default ?? 'medium'] };
+    this.graphicsQuality = opts.content.desktop.graphics.default ?? 'medium';
     this.setQuality(opts.tier ?? (opts.mode === 'studio' ? 'high' : 'medium'), false);
     this.rebuildAll();
     this.built = true;
@@ -664,7 +675,7 @@ export class PocketWorld implements AgentWorld {
     const vfx = c.environment.vfx;
     if (this.resolvedTiles.length && this.groundKey() !== this.groundSig) this.rebuildGround();
     this.clock.configure(c.environment.clock);
-    this.lights.configure(c, this.center, this.radius, { enabled: this.tier.shadows, mapSize: this.tier.shadowMapSize });
+    this.lights.configure(c, this.center, this.radius, { enabled: this.graphics.shadows, mapSize: this.graphics.shadowMapSize });
     const weather = c.environment.weather;
     this.weather.configure(weather);
     const draw = this.weatherRender;
@@ -697,7 +708,7 @@ export class PocketWorld implements AgentWorld {
     this.ambient.landChance = vfx.butterflies.landChance;
     this.ambient.fireflySpeed = vfx.fireflies.speed;
     this.ambient.budAttraction = vfx.fireflies.budAttraction;
-    const fireflies = Math.round(c.scene.ambient.fireflies * this.tier.particleScale);
+    const fireflies = Math.round(c.scene.ambient.fireflies * this.graphics.effectComplexity);
     const sig = JSON.stringify([c.scene.ambient, fireflies, vfx.butterflies.colors, vfx.birds.colors, this.bounds.min, this.bounds.max]);
     if (forceAmbient || sig !== this.ambientSig) {
       this.ambientSig = sig;
@@ -755,7 +766,7 @@ export class PocketWorld implements AgentWorld {
   }
 
   rebuildScatter(): void {
-    this.scatter.build(this.content, this.resolvedTiles, this.props, this.lib, this.content.scene.scatterDensity * this.tier.grassScale);
+    this.scatter.build(this.content, this.resolvedTiles, this.props, this.lib, this.content.scene.scatterDensity * this.graphics.vegetationDensity);
   }
 
   rebuildCreatures(): void {
@@ -889,24 +900,59 @@ export class PocketWorld implements AgentWorld {
   setQuality(tierId: string, rebuild = true): void {
     const tiers = this.content.desktop.quality.tiers;
     const id = tiers[tierId] ? tierId : tiers.medium ? 'medium' : Object.keys(tiers)[0];
-    const prevShadows = this.tier?.shadows;
     this.tierId = id;
     this.tier = tiers[id];
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.tier.pixelRatio));
-    this.renderer.shadowMap.enabled = this.tier.shadows;
-    this.particles.scale = this.tier.particleScale;
-    if (prevShadows !== undefined && prevShadows !== this.tier.shadows) this.scene.traverse((o) => {
-      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
-      if (m) m.needsUpdate = true;
-    });
+    // Legacy authoring tier name (Studio panels / old selftest flags): map to the nearest inspectable Low/Medium/High budget.
+    const q: GraphicsQualityT = id === 'eco' || id === 'low' ? 'low' : id === 'high' ? 'high' : 'medium';
+    const preset = this.content.desktop.graphics.presets[q];
+    const legacy: GraphicsBudgetT = {
+      ...preset,
+      label: `${this.tier.label} (legacy ${id})`,
+      summary: `Legacy quality tier '${id}' mapped to the ${preset.label} user graphics budget.`,
+      // The legacy low tier had soft dynamic shadows; keep that authoring look while using the Low budget's other levers.
+      ...(id === 'low' ? { shadows: true, shadowMapSize: 1024, shadowCasterBudget: 160 } : {}),
+      ...(id === 'eco' ? { shadows: false, shadowCasterBudget: 0 } : {}),
+    };
+    this.applyGraphicsBudget(legacy, q, { source: 'legacy-tier', rebuild, emitEvent: true });
+    this.emit('quality', id);
+  }
+
+  /**
+   * Apply an inspectable graphics budget at runtime (ADR 0040). Low/Medium/High change only visual representation:
+   * render scale, shadow map + caster budget, scatter density, particle/effect/water quality, LOD thresholds and
+   * overview fractions. No authoritative object, collider, nav cell, creature, reward or save field is touched.
+   */
+  applyGraphicsBudget(budget: GraphicsBudgetT, quality: GraphicsQualityT | 'legacy' = 'legacy', opts: { source?: 'user' | 'legacy-tier'; rebuild?: boolean; emitEvent?: boolean } = {}): void {
+    const prev = this.graphics;
+    const prevShadows = prev?.shadows;
+    const prevEffect = prev?.effectComplexity;
+    const next: GraphicsBudgetT = { ...budget };
+    this.graphics = next;
+    this.graphicsQuality = quality;
+    this.graphicsSource = opts.source ?? (quality === 'legacy' ? 'legacy-tier' : 'user');
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+    // renderScale multiplies the display DPR; capped at 2 so High never allocates unbounded supersampling buffers.
+    this.renderer.setPixelRatio(Math.max(0.5, Math.min(2, dpr * next.renderScale)));
+    this.renderer.shadowMap.enabled = next.shadows;
+    this.particles.scale = next.particleDensity;
+    if (prevShadows !== undefined && prevShadows !== next.shadows) {
+      this.scene.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+        if (m) m.needsUpdate = true;
+      });
+    }
     this.setupComposer();
-    if (rebuild && this.nav) {
-      this.lights.configure(this.content, this.center, this.radius, { enabled: this.tier.shadows, mapSize: this.tier.shadowMapSize });
+    const rebuild = opts.rebuild !== false;
+    if (this.nav) {
+      this.lights.configure(this.content, this.center, this.radius, { enabled: next.shadows, mapSize: next.shadowMapSize });
+      if (prevEffect !== undefined && prevEffect !== next.effectComplexity) this.applyEnvironment(false);
+    }
+    if (rebuild && this.nav && this.built) {
       this.rebuildScatter();
       this.adaptive.attach();
     }
     this.resize(this.width, this.height);
-    this.emit('quality', id);
+    if (opts.emitEvent) this.emit('graphics', { quality: this.graphicsQuality, budget: next });
   }
 
   private setupComposer(): void {
@@ -1334,7 +1380,7 @@ export class PocketWorld implements AgentWorld {
   /** Litter a foot displaced: kicked up visibly (1.5× the falling-leaf size), re-deposited where it lands. */
   private kickLitter(kind: 'leaf' | 'petal', amount: number, at: THREE.Vector3, yaw: number, power: number): void {
     if (amount <= 0) return;
-    const count = amount < 0.018 ? 0 : 1 + Math.ceil(amount * 8 * this.tier.particleScale);
+    const count = amount < 0.018 ? 0 : 1 + Math.ceil(amount * 8 * this.graphics.particleDensity);
     for (let i = 0; i < count; i++) {
       const a = yaw + this.rng.range(-1.9, 1.9);
       const speed = (0.34 + 0.77 * power) * this.rng.range(0.8, 1.4);
@@ -1457,11 +1503,19 @@ export class PocketWorld implements AgentWorld {
     this.uniforms.uHaze.value.set(this.light.skyBottom.r, this.light.skyBottom.g, this.light.skyBottom.b, c.environment.haze.density);
   }
 
-  update(dt: number): void {
+  /**
+   * Advance the world. `presentation: false` is the hidden/minimized logical-only path: authoritative time, weather,
+   * surface accumulation, physics, AI, rewards and player progression still advance, while camera presentation,
+   * visual animation evaluation, particles, weather visuals, water/mist visuals, ambience and emotes are skipped.
+   */
+  update(dt: number, opts: { presentation?: boolean } = {}): void {
+    const presentation = opts.presentation !== false;
+    if (presentation) this.work.presentationSteps++;
+    else this.work.logicOnlySteps++;
     dt = Math.min(dt, 0.1);
     this.time += dt;
     // Camera first: the adaptive runtime classifies chunks/agents from the view this frame renders.
-    if (this.cameraMode === 'rig') this.updateCamera(dt);
+    if (presentation && this.cameraMode === 'rig') this.updateCamera(dt);
     this.adaptive.beforeUpdate(dt);
     const c = this.content;
     this.clock.update(dt);
@@ -1490,13 +1544,17 @@ export class PocketWorld implements AgentWorld {
     this.physicsCarry += dt;
     while (this.physicsCarry + 1e-9 >= PHYSICS_DT) {
       this.physicsCarry -= PHYSICS_DT;
-      for (const a of this.agents) a.update(PHYSICS_DT);
+      // Animation evaluation follows rendered frames: only the last physics substep of a presented update poses the
+      // rig; hidden/logical-only updates evaluate no visual animation at all (physics/AI still run every substep).
+      const lastSubstep = this.physicsCarry + 1e-9 < PHYSICS_DT;
+      for (const a of this.agents) a.update(PHYSICS_DT, presentation && lastSubstep);
       this.physical.step();
     }
-    for (const a of this.agents) a.interpolate(Math.max(0, this.physicsCarry / PHYSICS_DT));
+    for (const a of this.agents) a.interpolate(Math.max(0, this.physicsCarry / PHYSICS_DT), presentation);
     // coats: exposure in, uniforms out; the shake, drips and powder it produces drain on this frame's bus
-    this.creatureWeather.update(dt);
+    if (presentation) this.creatureWeather.update(dt);
     const a0 = this.agents[0];
+    if (presentation) {
     this.updateCutaway(a0);
     const grass = c.environment.grass;
     const pushing = Math.min(this.agents.length, grass.spring.maxPushers);
@@ -1529,7 +1587,7 @@ export class PocketWorld implements AgentWorld {
     veg.rain = rain;
     veg.drying = this.weather.drying;
     veg.temperature = this.weather.temperature;
-    veg.quality = this.adaptive.particleScale;
+    veg.quality = this.adaptive.effectScale;
     veg.agents = this.agents;
     this.vegetation.update(veg);
     const fx = this.particles;
@@ -1547,6 +1605,7 @@ export class PocketWorld implements AgentWorld {
     fx.petalFlutter = petals.flutter;
     fx.petalLife = petals.life;
     fx.update(dt, this.time, this.fxEnv);
+    this.work.particleUpdates++;
     this.precipitation.update(dt, rain, snow, windVec, this.rainBounds, this.adaptive.particleScale, this.weatherRender, this.weatherHitAt, this.weatherImpact);
     this.envBus.drain(this.envHandlers);
     const waterEnv = this.waterEnv;
@@ -1555,7 +1614,7 @@ export class PocketWorld implements AgentWorld {
     waterEnv.windZ = windVec.z;
     waterEnv.gust = ws.gust;
     waterEnv.litter = Math.min(1, 0.15 + seasons.autumn + 0.8 * seasons.spring);
-    waterEnv.quality = this.adaptive.particleScale;
+    waterEnv.quality = this.adaptive.waterScale;
     for (const wa of this.waters) wa.update(dt, this.time, waterEnv);
     // Waterfall / spring mist emitters: pooled gentle spray droplets + splash-pool ripples.
     for (const me of this.mistEmitters) {
@@ -1599,6 +1658,7 @@ export class PocketWorld implements AgentWorld {
         if (prop && Math.hypot(prop.slot.pos[0] - pos.x, prop.slot.pos[2] - pos.z) < 0.8) this.touchProp(prop, 0.5);
       },
     }, this.height);
+    }
 
     // passive points
     const sp = c.creature;
@@ -1607,12 +1667,45 @@ export class PocketWorld implements AgentWorld {
       this.agents.map((a) => ({ basePerMinute: sp.economy.basePointsPerMinute, rarity: variantRarity(c, a.species, a.variant), joy: a.brain.needs.joy, sleeping: a.brain.sleeping })),
       Date.now(),
     );
-    if (popup > 0 && a0) {
+    if (popup > 0 && a0 && presentation) {
       this.emotes.spawn('dew', () => a0.rig.headWorld);
-      this.emit('points', { gained: popup, total: this.ledger.state.points });
     }
+    if (popup > 0) this.emit('points', { gained: popup, total: this.ledger.state.points });
     this.player.tick();
-    this.updateHybridLod();
+    if (presentation) this.updateHybridLod();
+  }
+
+  /**
+   * Read-only logical/presentation snapshot for acceptance evidence: world time, rewards, creature positions and
+   * animation clocks, environmental state and presentation work counters. Never mutates state.
+   */
+  logicalProbe(): Record<string, unknown> {
+    const s = this.surface.summary();
+    const weather = this.weather as unknown as { rain?: number; snow?: number; temperature?: number; wetness?: number; seasons?: Record<string, number> };
+    return {
+      at: Date.now(),
+      worldTime: +this.time.toFixed(4),
+      points: this.ledger.state.points,
+      lifetime: +(this.ledger.state.lifetime ?? 0).toFixed(4),
+      ratePerMinute: +(this.ledger.rate ?? 0).toFixed(4),
+      hour: +this.clock.hour.toFixed(4),
+      weather: {
+        rain: weather.rain ?? null, snow: weather.snow ?? null, temperature: weather.temperature ?? null,
+        wetness: weather.wetness ?? null,
+      },
+      surface: s,
+      surfaceEvents: { ...this.surfaceEvents },
+      agents: this.agents.map((a) => ({
+        id: a.id, name: a.name, species: a.species,
+        x: +a.pos.x.toFixed(4), y: +a.pos.y.toFixed(4), z: +a.pos.z.toFixed(4), yaw: +a.yaw.toFixed(4),
+        simLevel: a.simLevel, baseClip: a.anim.baseClip, animationTime: +a.anim.time.toFixed(4),
+        animEvaluations: a.animEvaluations, poseApplications: a.poseApplications,
+        brain: { energy: +(a.brain.needs.energy ?? 0).toFixed(4), curiosity: +(a.brain.needs.curiosity ?? 0).toFixed(4), joy: +(a.brain.needs.joy ?? 0).toFixed(4) },
+      })),
+      particles: { alive: this.particles.count() },
+      work: { ...this.work },
+      graphics: { quality: this.graphicsQuality, source: this.graphicsSource, renderScale: this.graphics.renderScale, pixelRatio: this.renderer.getPixelRatio(), shadows: this.graphics.shadows, shadowMapSize: this.graphics.shadowMapSize },
+    };
   }
 
   /**
@@ -1754,7 +1847,7 @@ export class PocketWorld implements AgentWorld {
         [this.sky.group, 'sky'],
         [this.overlayGroup, 'studio overlays'],
       ],
-      this.tier.shadows,
+      this.graphics.shadows,
     );
   }
 
@@ -1785,7 +1878,7 @@ export class PocketWorld implements AgentWorld {
   runtimeProbe(): Record<string, unknown> {
     const cam = this.worldCamera.probe();
     const adaptive = this.adaptive.probe();
-    const gpu = estimateGpuMemory(this.scene, this.tier.shadows ? this.tier.shadowMapSize : 0, this.scene.environment);
+    const gpu = estimateGpuMemory(this.scene, this.graphics.shadows ? this.graphics.shadowMapSize : 0, this.scene.environment);
     const now = typeof performance !== 'undefined' ? performance.now() : 0;
     if (!this.breakdownCache || now - this.breakdownCache.at > 4000) {
       const d = this.diagnostics();

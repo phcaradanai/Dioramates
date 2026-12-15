@@ -80,10 +80,15 @@ export class AdaptiveRuntime {
   /** Effective rendered particle/precipitation budget multiplier (authoritative weather/surfaces keep their state). */
   particleScale = 1;
   vegetationScale = 1;
+  /** Environmental effect scalar (vegetation sway / ambience) and water ripple quality scalar from the active graphics budget. */
+  effectScale = 1;
+  waterScale = 1;
   postEnabled = true;
   report!: AdaptiveReport;
 
   private props = new Map<PropView, PropState>();
+  /** Prop order for the finite dynamic shadow-caster budget: important / tall props first, deterministic. */
+  private casterOrder: PropView[] = [];
   private tiles = new Map<TileView, { mesh: THREE.Mesh; cast: boolean }[]>();
   private sim = new Map<string, SimState>();
   private scatterSignature = '';
@@ -117,6 +122,7 @@ export class AdaptiveRuntime {
   attach(): void {
     this.props.clear();
     this.tiles.clear();
+    this.casterOrder = [];
     this.scatterSignature = '';
     this.densitySignature = '';
     this.shadowMode = null;
@@ -132,6 +138,10 @@ export class AdaptiveRuntime {
       const height = Math.max(0.05, box.max.y - box.min.y);
       this.props.set(p, { lod: 0, changedAt: 0, importance: propImportance(p.def as never), height, meshes });
     }
+    this.casterOrder = [...this.props.keys()].sort((a, b) => {
+      const sa = this.props.get(a)!, sb = this.props.get(b)!;
+      return sb.importance - sa.importance || sb.height - sa.height || a.tileId.localeCompare(b.tileId) || a.slotId.localeCompare(b.slotId);
+    });
     for (const tile of this.host.tiles) {
       const meshes: { mesh: THREE.Mesh; cast: boolean }[] = [];
       tile.group.traverse((o) => {
@@ -152,7 +162,9 @@ export class AdaptiveRuntime {
     const cam = w.camera;
     const profile = w.worldCamera.profile;
     const ov = this.config.overview;
-    this.particleScale = effectiveParticleScale(w.tier.particleScale, profile, ov.particleScale);
+    this.particleScale = effectiveParticleScale(w.graphics.particleDensity, profile, w.graphics.overviewParticleScale);
+    this.effectScale = w.graphics.effectComplexity;
+    this.waterScale = w.graphics.waterComplexity;
     w.particles.scale = this.particleScale;
     const simCfg = this.config.simulation;
     const target = w.worldCamera.target;
@@ -184,7 +196,8 @@ export class AdaptiveRuntime {
     if (this.shadowMode === allowed) return;
     this.shadowMode = allowed;
     for (const [, list] of this.tiles) for (const m of list) m.mesh.castShadow = allowed && m.cast;
-    for (const [, st] of this.props) for (const m of st.meshes) m.mesh.castShadow = allowed && m.cast && st.lod === 0;
+    // Prop casters are assigned separately under the finite per-quality shadowCasterBudget.
+    for (const [, st] of this.props) for (const m of st.meshes) m.mesh.castShadow = false;
   }
 
   /** Called at the start of PocketWorld.render(): culls chunk groups, chooses prop LOD, budgets scatter/particles/shadows. */
@@ -196,7 +209,7 @@ export class AdaptiveRuntime {
     const now = performance.now();
     const ov = this.config.overview;
     const profile = w.worldCamera.profile;
-    this.vegetationScale = profile === 'world' ? ov.vegetationScale : 1;
+    this.vegetationScale = profile === 'world' ? w.graphics.overviewVegetationScale : 1;
 
     // Tile-chunk visibility: one oriented orthographic frustum test against chunk bounds expanded by cullMargin.
     const frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -220,11 +233,13 @@ export class AdaptiveRuntime {
     // Count without the culling margin for the budget decision: the margin exists to avoid popping chunks at the edge,
     // not to classify a close-up as an overview. This keeps the adaptive decision aligned with camera.visibleTiles.
     const overviewActive = profile === 'world' || tightVisibleChunks >= this.overviewTileThreshold;
-    this.particleScale = effectiveParticleScale(w.tier.particleScale, overviewActive ? 'world' : profile, ov.particleScale);
+    this.particleScale = effectiveParticleScale(w.graphics.particleDensity, overviewActive ? 'world' : profile, w.graphics.overviewParticleScale);
+    this.effectScale = w.graphics.effectComplexity * (overviewActive ? w.graphics.overviewParticleScale : 1);
+    this.waterScale = w.graphics.waterComplexity * (overviewActive ? w.graphics.overviewParticleScale : 1);
     w.particles.scale = this.particleScale;
-    this.vegetationScale = overviewActive ? ov.vegetationScale : 1;
-    this.postEnabled = !overviewActive || ov.post;
-    const shadowsAllowed = w.tier.shadows && (!overviewActive || ov.shadows);
+    this.vegetationScale = overviewActive ? w.graphics.overviewVegetationScale : 1;
+    this.postEnabled = !overviewActive || w.graphics.postProcessing;
+    const shadowsAllowed = w.graphics.shadows && (!overviewActive || w.graphics.overviewShadows);
     for (const [h, st] of this.props) {
       const ch = w.chunks.find((c) => c.tileId === h.tileId);
       const visible = !ch || ch.visible;
@@ -245,14 +260,11 @@ export class AdaptiveRuntime {
       const px = w.worldCamera.pixelHeight(st.height);
       const next = choosePropLod({
         projectedPx: px, importance: st.importance, profile: 'world', prev: st.changedAt ? st.lod : undefined, prevAt: st.changedAt, now,
-        lod1BelowPx: ov.lod1BelowPx, hideBelowPx: ov.hideBelowPx, hysteresisPx: ov.hysteresisPx, minDwellSeconds: ov.minDwellSeconds,
+        lod1BelowPx: w.graphics.lod1BelowPx, hideBelowPx: w.graphics.hideBelowPx, hysteresisPx: w.graphics.hysteresisPx, minDwellSeconds: ov.minDwellSeconds,
       });
       if (next !== st.lod || !st.changedAt) { st.lod = next; st.changedAt = now; }
       const draw = next < 2;
       if (h.group.visible !== draw) h.group.visible = draw;
-      // LOD1 is the cheaper tier: visible mesh, no directional shadow caster; LOD2 (hidden) casts nothing.
-      if (shadowsAllowed) for (const m of st.meshes) m.mesh.castShadow = m.cast && next === 0;
-      else for (const m of st.meshes) m.mesh.castShadow = false;
       if (next === 0) lod0++; else if (next === 1) lod1++; else lod2++;
     }
     if (!overviewActive) {
@@ -264,9 +276,18 @@ export class AdaptiveRuntime {
       }
     }
     this.setOverviewShadows(shadowsAllowed);
-    if (overviewActive && !ov.shadows) {
-      // overview: terrain tinted by the sun's directional shading; casters off keeps the shadow pass nearly empty.
-      for (const [, st] of this.props) for (const m of st.meshes) m.mesh.castShadow = false;
+    // Finite dynamic shadow-caster budget: assign prop casters in importance order up to the active budget.
+    // Tiles keep their own cast flags via setOverviewShadows; LOD1/LOD2, culled groups and everything when shadows
+    // are disabled cast nothing. In Low (shadows off) budget is 0; High's 4096 effectively includes every prop.
+    let budgetLeft = shadowsAllowed ? Math.max(0, w.graphics.shadowCasterBudget) : 0;
+    for (const p of this.casterOrder) {
+      const st = this.props.get(p)!;
+      for (const m of st.meshes) {
+        if (m.cast && st.lod === 0 && p.group.visible && budgetLeft > 0) {
+          m.mesh.castShadow = true;
+          budgetLeft--;
+        } else m.mesh.castShadow = false;
+      }
     }
 
     // Scatter clusters: cull by habitat visibility; overview draws an even subset per cluster.

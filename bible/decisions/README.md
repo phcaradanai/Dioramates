@@ -49,4 +49,5 @@ a `Date:` line and the sections Context, Decision, Consequences. The index below
 | [0037](0037-autumn-hollow-atmosphere-and-reflection.md) | Autumn Hollow (H03) — per-habitat atmosphere profile and efficient water sheen | proposed / provisional implementation evidence (no human approval implied) |
 | [0038](0038-orthographic-world-camera-and-chunked-world.md) | Orthographic fixed-perspective world camera and chunked 4-habitat world | proposed / implemented provisionally (no human art approval implied) |
 | [0039](0039-adaptive-runtime-and-desktop-power.md) | Centralised adaptive rendering/simulation policy and desktop power modes | proposed / implemented provisionally (no human art approval implied) |
+| [0040](0040-user-controlled-quality-frame-rate-and-desktop-power.md) | User-controlled graphics quality, frame-rate limits and desktop power management | proposed / implemented provisionally with evidence recorded (2026-12-15) — functional/policy acceptance evidenced for the tested scope; art, framing and numerical budgets remain provisional (no human art approval implied) |
 <!-- bible:end adr-index -->

@@ -190,6 +190,9 @@ export class CreatureAgent implements BrainHost {
   simLevel: 'high' | 'reduced' | 'dormant' = 'high';
   aiInterval = 0;
   private aiAccum = 0;
+  /** Diagnostic counters: visual animation evaluations and rig pose applications (should stop while hidden). */
+  animEvaluations = 0;
+  poseApplications = 0;
 
   constructor(opts: { id: string; name: string; species: string; variant: string; rig: CreatureRig; content: Content; world: AgentWorld; spawn: NavCell; seed: number }) {
     this.id = opts.id;
@@ -654,7 +657,7 @@ export class CreatureAgent implements BrainHost {
 
   // ───────────────────────────────────────────── per frame
 
-  update(dt: number): void {
+  update(dt: number, presentation = true): void {
     this.prevPos.copy(this.pos);
     const motion = this.motion;
     const jumping = this.jumpState !== 'grounded';
@@ -757,6 +760,9 @@ export class CreatureAgent implements BrainHost {
       if (safe) this.teleport(safe);
     }
 
+    // Visual presentation: animation evaluation, rig posing, shake, support settle. Logical-only hidden updates skip
+    // all of this; the brain, path following, steering, physics and contacts above still run every substep.
+    if (!presentation) return;
     // base clip from locomotion / idle state
     let base = 'idle';
     if (this.jumpState !== 'grounded') base = 'idle'; // the hop is the physical translation: no gait, no rest pose under it
@@ -792,6 +798,7 @@ export class CreatureAgent implements BrainHost {
     }
     // while hopping the animator sees a body at rest: the translation is the physical world's, the dressing is the jump layer's
     const hopping = this.jumpState !== 'grounded';
+    this.animEvaluations++;
     const pose = this.pose = this.anim.update(dt, {
       speed: hopping ? 0 : this.speed,
       accel: hopping ? 0 : this.accel,
@@ -810,6 +817,7 @@ export class CreatureAgent implements BrainHost {
     this.jumpLanding = 0;
     this.rig.root.position.copy(this.pos);
     this.rig.root.rotation.y = this.yaw;
+    this.poseApplications++;
     this.rig.applyPose(pose, this.world.night, this.anim.reach, dt);
     this.settleOnSupport(dt);
     if (this.shakeClock > 0) this.stepShake(dt);
@@ -927,7 +935,8 @@ export class CreatureAgent implements BrainHost {
     this.rig.pivot.rotation.z += roll;
   }
 
-  interpolate(alpha: number): void {
+  interpolate(alpha: number, presentation = true): void {
+    if (!presentation) return;
     this.rig.root.position.lerpVectors(this.prevPos, this.pos, alpha);
     this.rig.root.position.y -= this.groundDrop;
   }

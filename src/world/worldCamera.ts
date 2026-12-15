@@ -321,6 +321,19 @@ export class WorldCameraController {
     this.revision++;
   }
 
+  /**
+   * Move the desired ground target to a world point (clamped to the authored pan bounds) without changing yaw, pitch
+   * or height. Used by scripted camera paths/acceptance tours and deterministic captures; player pan/focus use their
+   * own pointer/keyboard paths and all clamp through the same bounds.
+   */
+  setDesiredTarget(x: number, z: number): void {
+    if (!this.worldReady) return;
+    this.followId = null;
+    this.desiredTarget.set(x, 0, z);
+    this.clampDesired();
+    this.revision++;
+  }
+
   /** NDC cursor position (-1..1, y up) → world point on the y = 0 plane. */
   screenToGround(ndcX: number, ndcY: number, out = new THREE.Vector3()): THREE.Vector3 {
     this.ray.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);

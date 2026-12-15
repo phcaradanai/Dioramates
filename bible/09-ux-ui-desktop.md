@@ -45,7 +45,20 @@ A small, transparent, frameless window that sits in a corner of the screen and k
 
 ### Quality and adaptive frame rate
 
-The window is meant to run all day. Frame rate follows what the player is doing:
+> **Superseded in part by [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md) (owner
+> directive, 2026-12-15).** The player-facing **Settings** sheet is now **Graphics & Performance**: players
+> choose Eco / Balanced / Beautiful / Performance presets (plus a Custom indicator), independent **Graphics
+> quality** (Low / Medium / High), **Focused** and **Unfocused frame limits** (15 / 22 / 30 / 60 FPS),
+> **Constant or Adaptive background behaviour**, **Adaptive Graphics** On/Off and **Restore Defaults**, with
+> sound, click-through and always-on-top retained below. The player runtime follows real window focus/blur and
+> uses the user's `PerformanceSettings`; a visible unfocused window renders at the selected background limit,
+> while a hidden/minimized window suspends rendering and continues logical progression on the bounded 2 Hz
+> hidden path. See [Graphics & Performance settings](#graphics--performance-settings-owner-directive-2026-12-15)
+> below, [chapter 16 → USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](16-world-architecture-camera-performance.md#user-controlled-quality--resource-management)
+> and [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md).
+
+**Historical description (legacy adaptive tiers — authoring/selftest only; not the player runtime).** The window
+is meant to run all day. Frame rate follows what the player is doing:
 
 - **Active** (recent interaction): the tier's top frame rate.
 - **Idle** (a while since interaction): a lower rate.
@@ -82,6 +95,24 @@ it has headroom. The player can pin a tier from the menu.
 | `hud.showPoints` | true |  |
 | `hud.fadeAfterSeconds` | 6 |  |
 <!-- bible:end adaptive-hud -->
+
+### Graphics & Performance settings (owner directive, 2026-12-15)
+
+The desktop **Settings** sheet becomes a **Graphics & Performance** page for normal players. It offers Eco /
+Balanced / Beautiful / Performance presets (plus a **Custom** indicator), with independent **Graphics
+quality** (Low/Medium/High), **Focused frame limit** (Focused FPS: 15/22/30/60), **Background behaviour**
+(Constant/Adaptive), **Unfocused frame limit** (Unfocused FPS: 15/22/30/60) and **Adaptive Graphics**
+(On/Off), plus **Restore Defaults** and plain-language impact hints; sound, click-through and always-on-top
+remain below. The binding rules, policy tables and architecture are in
+[chapter 16 → USER-CONTROLLED QUALITY & RESOURCE MANAGEMENT](16-world-architecture-camera-performance.md#user-controlled-quality--resource-management)
+and [ADR 0040](decisions/0040-user-controlled-quality-frame-rate-and-desktop-power.md). Implementation and
+real-Electron evidence are recorded (2026-12-15) in
+[reports/user-graphics](../reports/user-graphics/USER-GRAPHICS-REPORT.md); art, framing and numerical tuning
+remain provisional.
+
+The generated tier table above is the retained legacy `desktop.quality.tiers` authoring list, not the new
+player-facing Low/Medium/High budgets in `desktop.graphics`; the supersession note at the top of this section
+explains the legacy Auto/60/30/15 **Frame limit** and automatic-tier behaviour it belonged to.
 
 ### Live content
 

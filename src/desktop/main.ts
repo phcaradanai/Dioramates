@@ -14,17 +14,18 @@ import type { CreatureAgent } from '../world/agent.ts';
 import { initPhysics } from '../world/characterPhysics.ts';
 import { preloadPropModels } from '../render/propModels.ts';
 import { mountPlayerUi, playerApiFor } from './player/index.ts';
+import { planHiddenReconcile } from '../core/runtimePolicy.ts';
+import { PerformanceRuntime } from '../world/performanceRuntime.ts';
 import {
-  classifyPowerMode, effectivePower, frameDue, planHiddenReconcile, powerModeForPhase, parseFrameCap,
-  type LegacyPhase, type PowerMode,
-} from '../core/runtimePolicy.ts';
+  migratePerformanceSettings, type GraphicsQuality, type PerformanceDefs, type PerformancePresetId, type PerformanceSettings,
+} from '../core/performanceSettings.ts';
 import { parseCameraState } from '../core/worldCameraMath.ts';
 import type { WorldViewProfile } from '../core/worldCameraMath.ts';
 
-type Phase = LegacyPhase | PowerMode;
+type Phase = 'active' | 'unfocused' | 'hidden' | 'minimized' | 'legacy-ambient' | 'legacy-eco';
 type WeatherScenario = 'clear' | 'rain' | 'autumn' | 'snow';
 interface Channel { requested: string; active: 'working' | 'approved'; fallback: boolean }
-interface Settings { framing?: Framing; zoom?: number; cameraRev?: number; cameraState?: unknown; quality?: string; frameCap?: string | number; backdrop?: string; clock?: 'accelerated' | 'local'; scene?: string; [k: string]: unknown }
+interface Settings { framing?: Framing; zoom?: number; cameraRev?: number; cameraState?: unknown; quality?: string; frameCap?: string | number; performance?: Partial<PerformanceSettings>; backdrop?: string; clock?: 'accelerated' | 'local'; scene?: string; [k: string]: unknown }
 interface Init { settings: Settings; save: SaveState | null; channel: Channel; selftest: number; platform: string; version: string }
 interface DesktopApi {
   init(): Promise<Init>;
@@ -39,10 +40,15 @@ interface DesktopApi {
   onContentChanged(cb: (d: { files: string[]; channel: Channel }) => void): () => void;
   onSettings(cb: (s: Settings) => void): () => void;
   onWindowHidden?(cb: (hidden: boolean) => void): () => void;
-  onSelftest(cb: (d: { tier: string; phase: Phase; weather?: WeatherScenario; framing?: Framing; hour?: number; yaw?: number; view?: string; focus?: string; fpsCap?: string }) => void): () => void;
+  onWindowActivity?(cb: (a: { hidden: boolean; focused: boolean }) => void): () => void;
+  onSelftest(cb: (d: { tier: string; phase: string; weather?: WeatherScenario; framing?: Framing; hour?: number; yaw?: number; view?: string; focus?: string; fpsCap?: string; cameraTour?: boolean; performance?: Partial<PerformanceSettings> & { persist?: boolean; reset?: boolean }; [k: string]: unknown }) => void): () => void;
 }
 
 const api = (window as unknown as { pbDesktop?: DesktopApi }).pbDesktop;
+window.addEventListener('error', (ev) => {
+  const err = (ev as ErrorEvent).error as Error | undefined;
+  console.error('[page-error]', (ev as ErrorEvent).message, err?.stack ?? '');
+});
 const canvas = document.getElementById('world') as HTMLCanvasElement;
 const hud = document.getElementById('hud')!;
 hud.innerHTML = `
@@ -107,6 +113,38 @@ const world = new PocketWorld({ canvas, content, mode: 'desktop', transparent: t
 if (devRoster) console.info(`[pb] development roster: ${devRoster.length} families (${params.get('stress') === '12' ? '12-creature stress' : 'seven-family'})`);
 (window as unknown as Record<string, unknown>).pb = { world, worldMode, worldComposition, runtime: { power: null as unknown, adaptive: null as unknown } };
 
+// ── user-controlled graphics, frame rate & desktop power (ADR 0040) ─────────────────────────────────────────────
+// One persisted PerformanceSettings object lives in the shell's settings.json (`performance`). A player who only has
+// the old quality/frameCap preferences is migrated once; the legacy fields stay in the save for back-compat but no
+// longer drive rendering. PerformanceRuntime is the shared policy engine also used by the Studio World Lab.
+const perfDefs = content.desktop.performance as unknown as PerformanceDefs;
+const storedPerformance = settings.performance;
+const initialPerformance = migratePerformanceSettings(storedPerformance, {
+  playerQuality: world.ledger.state.settings?.quality,
+  shellQuality: settings.quality,
+  frameCap: settings.frameCap,
+}, perfDefs);
+const perf = new PerformanceRuntime(world, content, initialPerformance, { hiddenSimHz: content.desktop.power.hiddenSimHz });
+world.gpu.enable(true); // GPU timer queries power diagnostics/Adaptive Graphics wherever the driver supports them
+if (!storedPerformance) saveSettings({ performance: perf.settings });
+const performanceBridge = {
+  get: () => perf.playerSnapshot(),
+  update: (patch: Partial<PerformanceSettings>) => {
+    const d = perf.updateSettings(patch);
+    saveSettings({ performance: perf.settings });
+    return d;
+  },
+  reset: () => {
+    const d = perf.resetDefaults();
+    saveSettings({ performance: perf.settings });
+    return d;
+  },
+  /** Selftest harness hook: discard warm-up statistics and restart the adaptive window at a clean boundary. */
+  restartMeasurement: () => { perf.restartMeasurement(performance.now()); return true; },
+  subscribe: (cb: (d: unknown) => void) => perf.subscribe((d) => cb(d)),
+};
+(window as unknown as { pb: { performance?: typeof performanceBridge } }).pb.performance = performanceBridge;
+
 // An unreadable save never blocks play: the world started fresh, keep a copy of what could not be parsed.
 if (world.saveCorrupt) {
   const raw = api ? JSON.stringify(init.save) : localStorage.getItem('pb.desktop.save');
@@ -115,23 +153,17 @@ if (world.saveCorrupt) {
 }
 
 // ───────────────────────────────────────────── settings
-const TIER_ORDER = ['eco', 'low', 'medium', 'high'];
-let autoQuality = true;
-let forcedPhase: Phase | null = null;
-/** Selftest-only frame-cap override, kept separate from shell settings broadcasts (which do not know about it). */
-let forcedFrameCap: string | undefined;
+let forcedPhase: 'legacy-ambient' | 'legacy-eco' | null = null;
+/** Selftest-only target override (legacy fps-cap flags); normal runtime always uses the user policy. */
+let forcedTargetFps: number | null = null;
+/** Real window activity: updated from Electron focus/blur/hide/minimize signals and browser focus/visibility. */
+let windowFocused = typeof document !== 'undefined' ? document.hasFocus() : true;
 let cameraBooted = false;
 let lastCamRev = -1;
 let lastCamSaveAt = 0;
 
 function applySettings(): void {
   const d = content.desktop;
-  // The in-game quality setting (player save) wins over the shell profile default.
-  const pq = world.ledger.state.settings?.quality;
-  const playerQuality = pq ? ({ eco: 'eco', balanced: 'medium', high: 'high' } as const)[pq] : null;
-  const q = playerQuality ?? settings.quality ?? d.quality.default;
-  autoQuality = q === 'auto' || !d.quality.tiers[q];
-  if (!autoQuality && world.tierId !== q) world.setQuality(q);
   const backdrop = settings.backdrop ?? 'transparent';
   if (world.backdropKey !== backdrop) world.setBackdrop(backdrop);
   world.clock.mode = settings.clock === 'local' ? 'local' : content.environment.clock.mode;
@@ -424,40 +456,39 @@ addEventListener('keydown', (e) => {
   if (handled) { lastInteraction = performance.now(); e.preventDefault(); showHud(1.5); }
 });
 
-// ───────────────────────────────────────────── frame policy + adaptive quality
-function powerNow(now: number): { mode: PowerMode; fps: number; intervalMs: number; simulating: boolean } {
-  const mode: PowerMode = forcedPhase ? powerModeForPhase(forcedPhase) : classifyPowerMode(isHidden(), (now - lastInteraction) / 1000, content.desktop.power);
-  return effectivePower(mode, content.desktop.power, world.tier, forcedFrameCap ?? settings.frameCap);
+// ───────────────────────────────────────── user-controlled frame policy, activity & statistics (ADR 0040)
+let phase: Phase = 'active';
+// lastInteraction is declared with the input handlers above; frame rate is now governed only by PerformanceSettings + activity.
+const second = { frames: 0, sim: 0, render: 0, start: performance.now(), n: 0 };
+/** CPU ms of each frame of the current second, for p95 and worst-frame stability. Reused: no allocation per frame. */
+const frameTimes = new Float32Array(240);
+let lastFrameTime = performance.now();
+let cameraTour: { active: boolean; start: number; minVisible: number; moved: number; startTarget: [number, number]; range: { minX: number; maxX: number; minZ: number; maxZ: number } } = {
+  active: false, start: 0, minVisible: 999, moved: 0, startTarget: [0, 0], range: { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity },
+};
+
+function activeTargetFps(): number | null {
+  if (isHidden() || hiddenActive) return null;
+  if (forcedTargetFps !== null) return forcedTargetFps;
+  if (forcedPhase === 'legacy-ambient') return 30;
+  if (forcedPhase === 'legacy-eco') return 15;
+  return perf.policy.effectiveFps || null;
 }
 
-const win = { frames: 0, sim: 0, render: 0, start: performance.now(), calm: 0 };
-const second = { frames: 0, sim: 0, render: 0, start: performance.now(), n: 0 };
-/** CPU ms of each frame of the current second, for the p95 and the worst frame (frame-time stability, not just the mean). Reused: no allocation per frame. */
-const frameTimes = new Float32Array(240);
-let lastFrame = performance.now();
-let phase: PowerMode = 'active';
-
-function adapt(now: number): void {
-  const a = content.desktop.adaptive;
-  if (now - win.start < a.sampleSeconds * 1000) return;
-  const frameMs = (win.sim + win.render) / Math.max(1, win.frames);
-  const fps = (win.frames * 1000) / (now - win.start);
-  const target = powerNow(now).fps;
-  if (autoQuality && a.enabled && !forcedPhase) {
-    const i = TIER_ORDER.indexOf(world.tierId);
-    if ((frameMs > a.downshiftFrameMs || fps < target * 0.75) && i > 0) {
-      world.setQuality(TIER_ORDER[i - 1]);
-      win.calm = 0;
-      console.info(`[pb] quality ↓ ${TIER_ORDER[i - 1]} (frame ${frameMs.toFixed(1)} ms, ${fps.toFixed(0)}/${target} fps)`);
-    } else if (frameMs < a.upshiftFrameMs && fps > target * 0.92 && i < TIER_ORDER.indexOf('medium')) {
-      if (++win.calm >= 3) {
-        world.setQuality(TIER_ORDER[i + 1]);
-        win.calm = 0;
-      }
-    } else win.calm = 0;
-  }
-  win.frames = win.sim = win.render = 0;
-  win.start = now;
+/** Optional camera tour for acceptance evidence: a continuous ground-target orbit at the current overview height. */
+function stepCameraTour(now: number): void {
+  if (!cameraTour.active) return;
+  const wc = world.worldCamera;
+  const t = (now - cameraTour.start) / 1000;
+  const centerX = cameraTour.startTarget[0], centerZ = cameraTour.startTarget[1];
+  const dx = Math.sin(t * 1.55) * 0.48;
+  const dz = Math.sin(t * 1.05 + 0.8) * 0.34 - Math.sin(0.8) * 0.34;
+  wc.setDesiredTarget(centerX + dx, centerZ + dz);
+  cameraTour.range.minX = Math.min(cameraTour.range.minX, wc.target.x);
+  cameraTour.range.maxX = Math.max(cameraTour.range.maxX, wc.target.x);
+  cameraTour.range.minZ = Math.min(cameraTour.range.minZ, wc.target.z);
+  cameraTour.range.maxZ = Math.max(cameraTour.range.maxZ, wc.target.z);
+  cameraTour.moved = Math.max(cameraTour.moved, Math.hypot(wc.target.x - centerX, wc.target.z - centerZ));
 }
 
 function report(now: number): void {
@@ -467,9 +498,11 @@ function report(now: number): void {
   const n = Math.min(second.n, frameTimes.length);
   const sorted = frameTimes.subarray(0, n).sort();
   const gpu = world.gpu.drain();
-  const power = powerNow(now);
-  const adaptive = world.adaptive.probe();
+  perf.setGpuSample(Number.isFinite(gpu.meanMs) ? gpu.meanMs : null);
+  const diag = perf.diagnostics(now);
+  const policy = perf.policy;
   const camera = world.worldCamera.probe();
+  const probe = world.runtimeProbe();
   const stats = {
     gpuMs: Number.isFinite(gpu.meanMs) ? +gpu.meanMs.toFixed(3) : null,
     gpuMaxMs: Number.isFinite(gpu.maxMs) ? +gpu.maxMs.toFixed(3) : null,
@@ -485,23 +518,34 @@ function report(now: number): void {
     triangles: world.stats.triangles,
     heapMB: mem ? +(mem.usedJSHeapSize / 2 ** 20).toFixed(1) : 0,
     tier: world.tierId,
+    graphicsQuality: world.graphicsQuality,
     phase,
-    powerMode: phase,
-    powerTargetFps: power.fps,
-    frameCap: parseFrameCap(forcedFrameCap ?? settings.frameCap),
+    powerMode: policy.mode,
+    powerTargetFps: policy.effectiveFps,
+    frameCap: diag.effectiveFpsCap,
     viewport: [innerWidth, innerHeight],
     dpr: window.devicePixelRatio || 1,
     camera,
-    adaptive,
-    world: { mode: worldMode ? 'connected-4-habitat' : 'solo', habitats: world.habitats.length, tiles: world.chunks.length, creatures: world.agents.length },
+    adaptive: probe.adaptive,
+    performance: diag,
+    logical: world.logicalProbe(),
+    world: { mode: worldMode ? 'connected-4-habitat' : 'solo', habitats: world.habitats.length, tiles: world.chunks.length, creatures: world.agents.length, visibleChunks: (probe.adaptive as { visibleChunks?: number })?.visibleChunks ?? null },
     hiddenPlan: lastHiddenPlan,
+    hiddenState: { pageHidden: document.hidden, windowHidden, active: hiddenActive, timerRunning: hiddenTimer !== null, focused: windowFocused },
+    tour: cameraTour.active ? { active: true, elapsedSeconds: +((now - cameraTour.start) / 1000).toFixed(2), movedMetres: +cameraTour.moved.toFixed(3), minVisible: cameraTour.minVisible, rangeX: [+cameraTour.range.minX.toFixed(3), +cameraTour.range.maxX.toFixed(3)], rangeZ: [+cameraTour.range.minZ.toFixed(3), +cameraTour.range.maxZ.toFixed(3)] } : { active: false },
     points: world.ledger.state.points,
+    lastInteractionAgoMs: +(now - lastInteraction).toFixed(0),
     ...(init.selftest ? { surface: world.surface.summary(), surfaceEvents: world.surfaceEvents } : {}),
   };
   (window as unknown as Record<string, unknown>).pbStats = stats;
-  const pb = (window as unknown as { pb?: { runtime?: { camera?: unknown; adaptive?: unknown; power?: unknown; hiddenPlan?: unknown } } }).pb;
-  if (pb?.runtime) { pb.runtime.camera = camera; pb.runtime.adaptive = adaptive; pb.runtime.power = { mode: phase, fps: power.fps, frameCap: stats.frameCap, viewport: stats.viewport, dpr: stats.dpr }; }
-  if (pb?.runtime) pb.runtime.hiddenPlan = lastHiddenPlan;
+  const pb = (window as unknown as { pb?: { runtime?: Record<string, unknown> } }).pb;
+  if (pb?.runtime) {
+    pb.runtime.camera = camera;
+    pb.runtime.adaptive = probe.adaptive;
+    pb.runtime.power = { mode: policy.mode, fps: policy.effectiveFps, frameCap: diag.effectiveFpsCap, viewport: stats.viewport, dpr: stats.dpr, backgroundPolicy: policy.backgroundPolicy, hidden: policy.hidden, focused: policy.focused };
+    pb.runtime.performance = diag;
+    pb.runtime.hiddenPlan = lastHiddenPlan;
+  }
   api?.reportStats(stats);
   second.frames = second.sim = second.render = second.n = 0;
   second.start = now;
@@ -516,28 +560,30 @@ function updateHud(now: number): void {
 }
 
 function frame(now: number): void {
-  if (isHidden()) return; // the hidden-tick takes over
+  if (isHidden() || hiddenActive) return; // the hidden-tick takes over
   requestAnimationFrame(frame);
-  const power = powerNow(now);
-  phase = power.mode;
-  if (!frameDue(now, lastFrame, power.intervalMs)) return;
-  const gap = now - lastFrame;
-  lastFrame = now;
-  if (gap > 60000) catchUp(); // laptop sleep etc.
+  const target = activeTargetFps();
+  const tick = perf.tick(now, target);
+  if (!tick.render || target === null) return;
+  const rawGap = now - lastFrameTime;
+  lastFrameTime = now;
+  if (rawGap > 60000) catchUp(); // laptop sleep etc.
+  phase = forcedPhase ?? (perf.policy.mode === 'unfocused' ? 'unfocused' : perf.policy.mode === 'hidden' ? 'active' : 'active');
+  stepCameraTour(now);
+  const dtSec = Math.max(0.0001, Math.min(0.1, tick.simDtMs / 1000));
   const t0 = performance.now();
-  world.update(gap / 1000);
-  world.hover(hoverAgent, gap / 1000);
+  world.update(dtSec);
+  world.hover(hoverAgent, dtSec);
   const t1 = performance.now();
   world.render();
   const t2 = performance.now();
-  win.frames++;
-  win.sim += t1 - t0;
-  win.render += t2 - t1;
+  if (cameraTour.active) cameraTour.minVisible = Math.min(cameraTour.minVisible, world.adaptive.probe().visibleChunks);
+  // Adaptive Graphics sees the real CPU work of this frame and the current effective target; hidden frames never arrive.
+  perf.observeFrame({ at: now, cpuMs: t2 - t0, targetFps: target });
   second.frames++;
   second.sim += t1 - t0;
   second.render += t2 - t1;
   if (second.n < frameTimes.length) frameTimes[second.n++] = t2 - t0;
-  adapt(now);
   report(now);
   updateHud(now);
   persistCameraIfChanged(now);
@@ -545,11 +591,17 @@ function frame(now: number): void {
 requestAnimationFrame(frame);
 
 /**
- * Hidden / minimised / screen-locked: rendering is suspended and no rAF loop runs. Logical simulation continues at
- * `desktop.power.hiddenSimHz`. On restoration the hidden time already simulated is counted; any missed wall time is
- * replayed in bounded batches up to `maxCatchUpSeconds` (planHiddenReconcile), then the rAF loop resumes with
- * `lastFrame = now` so normal frames never see a huge gap. Rewards are never doubled: ledger ticks happened only
- * during hidden updates, and offline accrual uses its own lastSeen interval.
+ * Hidden / minimised: rendering is suspended and no rAF loop runs. Logical simulation continues at
+ * `desktop.power.hiddenSimHz` through world.update(step, { presentation: false }) — authoritative time, weather,
+ * surface accumulation, physics, AI, rewards and player progression advance, while visual animation evaluation,
+ * particles, precipitation, water/mist visuals, ambience and emotes are skipped (world.work.logicOnlySteps counts
+ * these steps; presentationSteps, animEvaluations and particleUpdates stay frozen).
+ *
+ * On restoration the hidden time already simulated is counted; any missed wall time is replayed in bounded logical
+ * steps up to maxCatchUpSeconds (planHiddenReconcile). Rewards are never doubled: ledger ticks happen only during the
+ * hidden updates and normal frames advance by the elapsed time since the last rendered frame. The frame scheduler
+ * resumes with no catch-up burst. Unfocused-but-visible is a different state: rendering and logical updates continue
+ * at the configured background FPS limit (Adaptive or Constant) using real Electron focus/blur signals.
  */
 let hiddenTimer: number | null = null;
 let hiddenStartedAt = 0;
@@ -567,11 +619,11 @@ function isHidden(): boolean {
   return document.hidden || windowHidden;
 }
 
-function advanceSimulation(seconds: number): void {
+function advanceSimulation(seconds: number, presentation = false): void {
   let left = Math.max(0, seconds);
   while (left > 1e-6) {
     const step = Math.min(0.1, left);
-    world.update(step);
+    world.update(step, { presentation });
     left -= step;
   }
 }
@@ -579,7 +631,7 @@ function hiddenTick(): void {
   if (!isHidden()) return;
   const hz = Math.max(0.5, content.desktop.power.hiddenSimHz);
   const dt = 1 / hz;
-  advanceSimulation(dt);
+  advanceSimulation(dt, false);
   hiddenSimulated += dt;
 }
 function startHiddenSim(): void {
@@ -594,42 +646,111 @@ function stopHiddenSim(): ReturnType<typeof planHiddenReconcile> {
   if (hiddenTimer !== null) { clearInterval(hiddenTimer); hiddenTimer = null; }
   const gap = (performance.now() - hiddenStartedAt) / 1000;
   const plan = planHiddenReconcile(gap, hiddenSimulated, content.desktop.power);
-  // Bounded reconciliation: replay at most plan.reconcileSeconds in small fixed steps, no unbounded catch-up spike.
-  if (plan.reconcileSeconds > 0) advanceSimulation(plan.reconcileSeconds);
+  // Bounded reconciliation: replay at most plan.reconcileSeconds in small fixed logical steps, no visual spike.
+  if (plan.reconcileSeconds > 0) advanceSimulation(plan.reconcileSeconds, false);
   lastHiddenPlan = plan;
   return plan;
 }
 function publishHiddenState(): void {
   const pb = (window as unknown as { pb?: { runtime?: Record<string, unknown> } }).pb;
-  if (pb?.runtime) pb.runtime.hiddenState = { pageHidden: document.hidden, windowHidden, active: hiddenActive, timerRunning: hiddenTimer !== null };
+  if (pb?.runtime) pb.runtime.hiddenState = { pageHidden: document.hidden, windowHidden, active: hiddenActive, timerRunning: hiddenTimer !== null, focused: windowFocused };
+}
+function publishActivity(): void {
+  perf.setActivity({ hidden: isHidden(), focused: windowFocused });
+  publishHiddenState();
+}
+function onWindowFocus(focused: boolean): void {
+  if (windowFocused === focused) return;
+  windowFocused = focused;
+  // Real focus/blur: the effective target changes immediately without touching simulation speed or the scheduler's
+  // hidden path. Unfocused stays visible and keeps rendering at the configured background limit.
+  perf.setActivity({ hidden: isHidden(), focused: windowFocused });
+  publishActivity();
 }
 function syncHiddenState(): void {
   const want = isHidden();
   if (want && !hiddenActive) {
     hiddenActive = true;
+    perf.scheduler.reset();
     startHiddenSim();
+    publishActivity();
     if (document.hidden) persist();
   } else if (!want && hiddenActive) {
     hiddenActive = false;
     stopHiddenSim();
-    lastFrame = performance.now();
-    lastInteraction = performance.now();
+    const t = performance.now();
+    perf.resumeAfterHidden(t);
+    lastFrameTime = t;
+    lastInteraction = t;
+    publishActivity();
     requestAnimationFrame(frame);
   }
   publishHiddenState();
 }
-document.addEventListener('visibilitychange', syncHiddenState);
+window.addEventListener('focus', () => onWindowFocus(true));
+window.addEventListener('blur', () => onWindowFocus(false));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) windowFocused = document.hasFocus();
+  syncHiddenState();
+});
 api?.onWindowHidden?.((h) => { windowHidden = !!h; syncHiddenState(); });
+api?.onWindowActivity?.((a) => {
+  windowHidden = !!a.hidden;
+  windowFocused = !!a.focused;
+  perf.setActivity({ hidden: isHidden(), focused: windowFocused });
+  syncHiddenState();
+});
 window.addEventListener('pagehide', () => { if (hiddenActive) { hiddenActive = false; stopHiddenSim(); } });
-publishHiddenState();
+publishActivity();
 
 // ───────────────────────────────────────────── self-test hooks (electron . --selftest)
-api?.onSelftest(({ tier, phase: ph, weather, framing, hour, yaw, view, focus, fpsCap }) => {
-  world.gpu.enable(true); // measurement runs time the GPU (timer query); the everyday window does not
-  autoQuality = false;
-  world.setQuality(tier);
-  forcedPhase = ph;
-  if (fpsCap !== undefined) forcedFrameCap = fpsCap; // selftest-only override of the user frame-cap setting (auto/60/30/15)
+api?.onSelftest((d) => {
+  world.gpu.enable(true); // diagnostics measure GPU via timer queries; adaptive graphics uses them when measurable
+  const { tier, phase: ph, weather, framing, hour, yaw, view, focus, fpsCap } = d as typeof d & { performance?: Partial<PerformanceSettings> & { persist?: boolean; reset?: boolean }; cameraTour?: boolean; phases?: string[] };
+  forcedPhase = null;
+  forcedTargetFps = null;
+  const perfPayload = d.performance;
+  // Stress scenario: repeatedly change the performance preset (and its graphics ceiling) to detect stale GPU resources.
+  const anyWin = window as unknown as { pb: { __presetCycle?: { at: number; preset: string; quality: string; heapMB: number | null; calls: number; programs: number }[]; __presetCycleTimer?: number } };
+  if (anyWin.pb.__presetCycleTimer !== undefined) { clearInterval(anyWin.pb.__presetCycleTimer); anyWin.pb.__presetCycleTimer = undefined; }
+  anyWin.pb.__presetCycle = [];
+  if (d.presetCycle) {
+    const seq = ['eco', 'balanced', 'beautiful', 'performance'] as const;
+    const started = performance.now();
+    let i = 0;
+    anyWin.pb.__presetCycleTimer = window.setInterval(() => {
+      const id = seq[i++ % seq.length];
+      const def = perf.defs.presets[id];
+      perf.updateSettings({ graphicsQuality: def.graphicsQuality, focusedFps: def.focusedFps, unfocusedFps: def.unfocusedFps, backgroundPolicy: def.backgroundPolicy, adaptiveGraphics: def.adaptiveGraphics });
+      saveSettings({ performance: perf.settings });
+      const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+      anyWin.pb.__presetCycle!.push({ at: Math.round(performance.now() - started), preset: id, quality: perf.adaptive.effective, heapMB: mem ? +(mem.usedJSHeapSize / 2 ** 20).toFixed(1) : null, calls: world.stats.calls, programs: world.renderer.info.programs?.length ?? 0 });
+    }, 1100);
+  }
+  if (perfPayload) {
+    // New user-controlled performance matrix: apply the requested settings as a real runtime user change.
+    const { persist, reset, ...patch } = perfPayload;
+    if (reset) perf.resetDefaults();
+    else perf.updateSettings(patch);
+    if (persist) saveSettings({ performance: perf.settings });
+  } else if (tier !== 'user') {
+    // Legacy tier/phase selftest flags map onto the nearest new user settings (kept so old evidence scripts still run).
+    const map: Record<string, Partial<PerformanceSettings>> = {
+      eco: { graphicsQuality: 'low', focusedFps: 30, unfocusedFps: 30, backgroundPolicy: 'constant', adaptiveGraphics: false },
+      low: { graphicsQuality: 'low', focusedFps: 30, unfocusedFps: 30, backgroundPolicy: 'constant', adaptiveGraphics: false },
+      medium: { graphicsQuality: 'medium', focusedFps: 60, unfocusedFps: 60, backgroundPolicy: 'constant', adaptiveGraphics: false },
+      high: { graphicsQuality: 'high', focusedFps: 60, unfocusedFps: 60, backgroundPolicy: 'constant', adaptiveGraphics: false },
+    };
+    const legacy = map[tier];
+    if (legacy) perf.updateSettings(legacy);
+    if (ph === 'ambient' || ph === 'idle') forcedPhase = 'legacy-ambient';
+    else if (ph === 'eco' || ph === 'background') forcedPhase = 'legacy-eco';
+  }
+  // Selftest-only numeric target override (legacy --fps-cap); normal runtime always uses the real activity policy.
+  if (fpsCap !== undefined && fpsCap !== 'auto') {
+    const n = Number(fpsCap);
+    if ([15, 22, 30, 60].includes(n)) forcedTargetFps = n;
+  }
   if (framing) cameraForFraming(framing);
   // World Camera inspection targets for benchmarks: close / habitat / world / creature (follows the first or named
   // creature). Only focus + zoom change; yaw/pitch remain the fixed content angles in every case.
@@ -641,7 +762,7 @@ api?.onSelftest(({ tier, phase: ph, weather, framing, hour, yaw, view, focus, fp
     const id = focus && !focus.startsWith('creature:') ? focus : world.worldCamera.activeHabitatId ?? world.habitats[0]?.id;
     if (id) world.worldCamera.focusHabitat(id, true);
     world.worldCamera.setProfile(view, true);
-  }
+  } else if (worldMode) world.worldCamera.focusWorld(true);
   // The orthographic World Camera has fixed yaw/pitch; the legacy --yaw selftest flag is intentionally ignored so a
   // benchmark can never exercise a perspective/orbit state that players do not have.
   void yaw;
@@ -651,10 +772,18 @@ api?.onSelftest(({ tier, phase: ph, weather, framing, hour, yaw, view, focus, fp
     world.clock.hour = hour;
   }
   world.snapCamera();
+  const wc = world.worldCamera;
+  if (d.cameraTour) {
+    cameraTour = { active: true, start: performance.now(), minVisible: 999, moved: 0, startTarget: [wc.target.x, wc.target.z], range: { minX: wc.target.x, maxX: wc.target.x, minZ: wc.target.z, maxZ: wc.target.z } };
+  } else {
+    cameraTour = { active: false, start: 0, minVisible: 999, moved: 0, startTarget: [wc.target.x, wc.target.z], range: { minX: wc.target.x, maxX: wc.target.x, minZ: wc.target.z, maxZ: wc.target.z } };
+  }
   if (weather) {
     world.setSeasonPreview(weather === 'snow' ? 'winter' : weather === 'autumn' ? 'autumn' : 'summer');
     world.setWeatherPreview(weather === 'autumn' ? 'clear' : weather);
-    // Establish deposits before sampling, without changing the measured frame or simulation rate.
-    for (let i = 0; i < 430; i++) world.update(0.1);
+    // Legacy weather/tier benchmarks establish deposits before sampling; new user-performance scenarios start clean
+    // and let weather accumulate during the measured window (no blocking warm-up loop, no stale GPU/measurement samples).
+    if (!perfPayload) for (let i = 0; i < 430; i++) world.update(0.1);
   }
+  if (perfPayload) perf.restartMeasurement(performance.now());
 });

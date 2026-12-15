@@ -244,6 +244,865 @@
         "tiers"
       ]
     },
+    "graphics": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Default user-controlled graphics quality (ADR 0040)"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "presets": {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "renderScale": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2,
+                  "description": "Multiplier on devicePixelRatio (effective pixel ratio capped at 2): the effective render scale"
+                },
+                "shadows": {
+                  "type": "boolean",
+                  "description": "Real-time directional shadow maps (non-essential presentation; never gameplay objects)"
+                },
+                "shadowMapSize": {
+                  "type": "integer",
+                  "minimum": 256,
+                  "maximum": 4096
+                },
+                "shadowCasterBudget": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192,
+                  "description": "Maximum prop meshes allowed to cast real-time shadows; 0 = none. Tiles/landmarks keep their cast state"
+                },
+                "overviewShadows": {
+                  "type": "boolean",
+                  "description": "Whether dynamic shadows survive the full-world overview guard"
+                },
+                "contactShadows": {
+                  "type": "string",
+                  "const": "baked",
+                  "description": "Baked ground/prop contact shading; not independently downgraded at runtime"
+                },
+                "ambientOcclusion": {
+                  "type": "boolean",
+                  "description": "Always false under the orthographic World Camera (GTAO is perspective-only and skipped, ADR 0038)"
+                },
+                "antialias": {
+                  "type": "boolean",
+                  "description": "MSAA is fixed at renderer creation (true); renderScale varies effective sampling"
+                },
+                "postProcessing": {
+                  "type": "boolean",
+                  "description": "Post pass availability; AO/post is unavailable under orthographic, so false"
+                },
+                "textureResolution": {
+                  "type": "string",
+                  "const": "native",
+                  "description": "Shared native texture set; the renderer has no runtime texture-downscale lever"
+                },
+                "vegetationDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Scatter density multiplier applied when the scatter geometry is built"
+                },
+                "waterComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Water ripple/impact quality scalar (existing WaterSurface.setQuality path); shader itself is unchanged"
+                },
+                "particleDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Owner for rain/snow/mist/ambient particle budgets"
+                },
+                "effectComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Environmental effect scalar (ambient life/emote & effect budgets; see runtime documentation)"
+                },
+                "lod1BelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which shadow casting drops before the overview guard"
+                },
+                "hideBelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which the prop is hidden"
+                },
+                "hysteresisPx": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "overviewVegetationScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Scatter density fraction retained while the effective overview guard is active"
+                },
+                "overviewParticleScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Particle fraction retained while the effective overview guard is active"
+                }
+              },
+              "required": [
+                "label",
+                "summary",
+                "renderScale",
+                "shadows",
+                "shadowMapSize",
+                "shadowCasterBudget",
+                "overviewShadows",
+                "contactShadows",
+                "ambientOcclusion",
+                "antialias",
+                "postProcessing",
+                "textureResolution",
+                "vegetationDensity",
+                "waterComplexity",
+                "particleDensity",
+                "effectComplexity",
+                "lod1BelowPx",
+                "hideBelowPx",
+                "hysteresisPx",
+                "overviewVegetationScale",
+                "overviewParticleScale"
+              ]
+            },
+            "medium": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "renderScale": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2,
+                  "description": "Multiplier on devicePixelRatio (effective pixel ratio capped at 2): the effective render scale"
+                },
+                "shadows": {
+                  "type": "boolean",
+                  "description": "Real-time directional shadow maps (non-essential presentation; never gameplay objects)"
+                },
+                "shadowMapSize": {
+                  "type": "integer",
+                  "minimum": 256,
+                  "maximum": 4096
+                },
+                "shadowCasterBudget": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192,
+                  "description": "Maximum prop meshes allowed to cast real-time shadows; 0 = none. Tiles/landmarks keep their cast state"
+                },
+                "overviewShadows": {
+                  "type": "boolean",
+                  "description": "Whether dynamic shadows survive the full-world overview guard"
+                },
+                "contactShadows": {
+                  "type": "string",
+                  "const": "baked",
+                  "description": "Baked ground/prop contact shading; not independently downgraded at runtime"
+                },
+                "ambientOcclusion": {
+                  "type": "boolean",
+                  "description": "Always false under the orthographic World Camera (GTAO is perspective-only and skipped, ADR 0038)"
+                },
+                "antialias": {
+                  "type": "boolean",
+                  "description": "MSAA is fixed at renderer creation (true); renderScale varies effective sampling"
+                },
+                "postProcessing": {
+                  "type": "boolean",
+                  "description": "Post pass availability; AO/post is unavailable under orthographic, so false"
+                },
+                "textureResolution": {
+                  "type": "string",
+                  "const": "native",
+                  "description": "Shared native texture set; the renderer has no runtime texture-downscale lever"
+                },
+                "vegetationDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Scatter density multiplier applied when the scatter geometry is built"
+                },
+                "waterComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Water ripple/impact quality scalar (existing WaterSurface.setQuality path); shader itself is unchanged"
+                },
+                "particleDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Owner for rain/snow/mist/ambient particle budgets"
+                },
+                "effectComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Environmental effect scalar (ambient life/emote & effect budgets; see runtime documentation)"
+                },
+                "lod1BelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which shadow casting drops before the overview guard"
+                },
+                "hideBelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which the prop is hidden"
+                },
+                "hysteresisPx": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "overviewVegetationScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Scatter density fraction retained while the effective overview guard is active"
+                },
+                "overviewParticleScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Particle fraction retained while the effective overview guard is active"
+                }
+              },
+              "required": [
+                "label",
+                "summary",
+                "renderScale",
+                "shadows",
+                "shadowMapSize",
+                "shadowCasterBudget",
+                "overviewShadows",
+                "contactShadows",
+                "ambientOcclusion",
+                "antialias",
+                "postProcessing",
+                "textureResolution",
+                "vegetationDensity",
+                "waterComplexity",
+                "particleDensity",
+                "effectComplexity",
+                "lod1BelowPx",
+                "hideBelowPx",
+                "hysteresisPx",
+                "overviewVegetationScale",
+                "overviewParticleScale"
+              ]
+            },
+            "high": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "renderScale": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 2,
+                  "description": "Multiplier on devicePixelRatio (effective pixel ratio capped at 2): the effective render scale"
+                },
+                "shadows": {
+                  "type": "boolean",
+                  "description": "Real-time directional shadow maps (non-essential presentation; never gameplay objects)"
+                },
+                "shadowMapSize": {
+                  "type": "integer",
+                  "minimum": 256,
+                  "maximum": 4096
+                },
+                "shadowCasterBudget": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192,
+                  "description": "Maximum prop meshes allowed to cast real-time shadows; 0 = none. Tiles/landmarks keep their cast state"
+                },
+                "overviewShadows": {
+                  "type": "boolean",
+                  "description": "Whether dynamic shadows survive the full-world overview guard"
+                },
+                "contactShadows": {
+                  "type": "string",
+                  "const": "baked",
+                  "description": "Baked ground/prop contact shading; not independently downgraded at runtime"
+                },
+                "ambientOcclusion": {
+                  "type": "boolean",
+                  "description": "Always false under the orthographic World Camera (GTAO is perspective-only and skipped, ADR 0038)"
+                },
+                "antialias": {
+                  "type": "boolean",
+                  "description": "MSAA is fixed at renderer creation (true); renderScale varies effective sampling"
+                },
+                "postProcessing": {
+                  "type": "boolean",
+                  "description": "Post pass availability; AO/post is unavailable under orthographic, so false"
+                },
+                "textureResolution": {
+                  "type": "string",
+                  "const": "native",
+                  "description": "Shared native texture set; the renderer has no runtime texture-downscale lever"
+                },
+                "vegetationDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Scatter density multiplier applied when the scatter geometry is built"
+                },
+                "waterComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Water ripple/impact quality scalar (existing WaterSurface.setQuality path); shader itself is unchanged"
+                },
+                "particleDensity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Owner for rain/snow/mist/ambient particle budgets"
+                },
+                "effectComplexity": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1.5,
+                  "description": "Environmental effect scalar (ambient life/emote & effect budgets; see runtime documentation)"
+                },
+                "lod1BelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which shadow casting drops before the overview guard"
+                },
+                "hideBelowPx": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 200,
+                  "description": "Projected prop size (px) below which the prop is hidden"
+                },
+                "hysteresisPx": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "overviewVegetationScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Scatter density fraction retained while the effective overview guard is active"
+                },
+                "overviewParticleScale": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Particle fraction retained while the effective overview guard is active"
+                }
+              },
+              "required": [
+                "label",
+                "summary",
+                "renderScale",
+                "shadows",
+                "shadowMapSize",
+                "shadowCasterBudget",
+                "overviewShadows",
+                "contactShadows",
+                "ambientOcclusion",
+                "antialias",
+                "postProcessing",
+                "textureResolution",
+                "vegetationDensity",
+                "waterComplexity",
+                "particleDensity",
+                "effectComplexity",
+                "lod1BelowPx",
+                "hideBelowPx",
+                "hysteresisPx",
+                "overviewVegetationScale",
+                "overviewParticleScale"
+              ]
+            }
+          },
+          "required": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "default",
+        "notes",
+        "presets"
+      ],
+      "description": "Inspectable user-controlled graphics budgets (Low / Medium / High). Numerical budgets are provisional until measured; unsupported systems are declared explicitly, never faked"
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "defaultPreset": {
+          "type": "string",
+          "enum": [
+            "eco",
+            "balanced",
+            "beautiful",
+            "performance"
+          ],
+          "description": "Initial combined performance preset; Balanced is the proposed default"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "presets": {
+          "type": "object",
+          "properties": {
+            "eco": {
+              "type": "object",
+              "properties": {
+                "graphicsQuality": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "focusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "unfocusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "backgroundPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "constant",
+                    "adaptive"
+                  ]
+                },
+                "adaptiveGraphics": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "graphicsQuality",
+                "focusedFps",
+                "unfocusedFps",
+                "backgroundPolicy",
+                "adaptiveGraphics",
+                "label",
+                "summary"
+              ]
+            },
+            "balanced": {
+              "type": "object",
+              "properties": {
+                "graphicsQuality": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "focusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "unfocusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "backgroundPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "constant",
+                    "adaptive"
+                  ]
+                },
+                "adaptiveGraphics": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "graphicsQuality",
+                "focusedFps",
+                "unfocusedFps",
+                "backgroundPolicy",
+                "adaptiveGraphics",
+                "label",
+                "summary"
+              ]
+            },
+            "beautiful": {
+              "type": "object",
+              "properties": {
+                "graphicsQuality": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "focusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "unfocusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "backgroundPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "constant",
+                    "adaptive"
+                  ]
+                },
+                "adaptiveGraphics": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "graphicsQuality",
+                "focusedFps",
+                "unfocusedFps",
+                "backgroundPolicy",
+                "adaptiveGraphics",
+                "label",
+                "summary"
+              ]
+            },
+            "performance": {
+              "type": "object",
+              "properties": {
+                "graphicsQuality": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "focusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "unfocusedFps": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 15
+                    },
+                    {
+                      "type": "number",
+                      "const": 22
+                    },
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 60
+                    }
+                  ]
+                },
+                "backgroundPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "constant",
+                    "adaptive"
+                  ]
+                },
+                "adaptiveGraphics": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "graphicsQuality",
+                "focusedFps",
+                "unfocusedFps",
+                "backgroundPolicy",
+                "adaptiveGraphics",
+                "label",
+                "summary"
+              ]
+            }
+          },
+          "required": [
+            "eco",
+            "balanced",
+            "beautiful",
+            "performance"
+          ]
+        },
+        "adaptive": {
+          "type": "object",
+          "properties": {
+            "windowSeconds": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 30,
+              "description": "Length of one adaptive pressure observation window"
+            },
+            "downshiftWindows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Consecutive pressured windows required before one step down (hysteresis)"
+            },
+            "downshiftLoadRatio": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1.5,
+              "description": "Sustained CPU frame work above this fraction of the frame interval is pressure"
+            },
+            "gpuDownshiftRatio": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2,
+              "description": "Sustained GPU timer time above this fraction of the frame interval is pressure (when the timer is measurable)"
+            },
+            "intervalDownshiftRatio": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2,
+              "description": "Sustained rendered-frame interval above this multiple of the target interval is pressure (cadence not held)"
+            },
+            "intervalCalmRatio": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2,
+              "description": "Rendered-frame interval must be at or below this multiple of the target interval to count as calm"
+            },
+            "upshiftLoadRatio": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1,
+              "description": "Sustained CPU/GPU work below this fraction of the interval counts as calm"
+            },
+            "upshiftWindows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Consecutive calm windows required before recovering one step"
+            },
+            "cooldownSeconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120,
+              "description": "Minimum time between adaptive graphics changes (anti-oscillation)"
+            },
+            "historyLimit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "windowSeconds",
+            "downshiftWindows",
+            "downshiftLoadRatio",
+            "gpuDownshiftRatio",
+            "intervalDownshiftRatio",
+            "intervalCalmRatio",
+            "upshiftLoadRatio",
+            "upshiftWindows",
+            "cooldownSeconds",
+            "historyLimit"
+          ]
+        }
+      },
+      "required": [
+        "defaultPreset",
+        "notes",
+        "presets",
+        "adaptive"
+      ],
+      "description": "User-controlled frame rate, background policy and optional adaptive graphics (ADR 0040)"
+    },
     "adaptive": {
       "type": "object",
       "properties": {
@@ -367,6 +1226,8 @@
     "window",
     "camera",
     "quality",
+    "graphics",
+    "performance",
     "adaptive",
     "hud",
     "channel"
