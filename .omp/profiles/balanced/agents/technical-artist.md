@@ -3,7 +3,7 @@ name: technical-artist
 description: "Technical Artist: Own the editable-to-runtime handoff, shader compatibility, profiling and regression attribution."
 model: "@slow"
 tools: [read, grep, glob, bash, edit, write]
-skills: [pocket-biomes-techniques, blender-core, blender-export-pipelines, blender-game-optimization, threejs-asset-pipeline, threejs-model-inspect, threejs-materials, threejs-scene-doctor, threejs-performance, gamedev-visual-artifacts]
+skills: [pocket-biomes-techniques, blender-core, blender-export-pipelines, blender-game-optimization, threejs-asset-pipeline, threejs-model-inspect, threejs-materials, threejs-scene-doctor, threejs-performance, gamedev-visual-artifacts, blender-interchange-qa]
 autoloadSkills: [pocket-biomes-techniques]
 ---
 

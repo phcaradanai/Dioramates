@@ -316,7 +316,58 @@
     "shelter": 0.88,
     "canopyRadius": 0.27,
     "contacts": { "carry": 0.66, "dry": 0.14, "deform": 0.44, "scatter": 0.55, "volume": 0.2, "mute": true },
-    "initial": [],
+    "initial": [
+      { "tile": "amber_maple_grove", "cell": 5, "kind": "leaves", "amount": 0.36 },
+      { "tile": "amber_maple_grove", "cell": 6, "kind": "leaves", "amount": 0.42 },
+      { "tile": "amber_maple_grove", "cell": 9, "kind": "leaves", "amount": 0.32 },
+      { "tile": "amber_maple_grove", "cell": 10, "kind": "leaves", "amount": 0.4 },
+      { "tile": "amber_maple_grove", "cell": 13, "kind": "leaves", "amount": 0.22 },
+      { "tile": "amber_maple_grove", "cell": 14, "kind": "leaves", "amount": 0.28 },
+      { "tile": "autumn_woodland", "cell": 5, "kind": "leaves", "amount": 0.34 },
+      { "tile": "autumn_woodland", "cell": 6, "kind": "leaves", "amount": 0.38 },
+      { "tile": "autumn_woodland", "cell": 9, "kind": "leaves", "amount": 0.3 },
+      { "tile": "autumn_woodland", "cell": 10, "kind": "leaves", "amount": 0.34 },
+      { "tile": "autumn_woodland", "cell": 13, "kind": "leaves", "amount": 0.24 },
+      { "tile": "autumn_woodland", "cell": 14, "kind": "leaves", "amount": 0.28 },
+      { "tile": "leaf_meadow", "cell": 5, "kind": "leaves", "amount": 0.24 },
+      { "tile": "leaf_meadow", "cell": 6, "kind": "leaves", "amount": 0.28 },
+      { "tile": "leaf_meadow", "cell": 9, "kind": "leaves", "amount": 0.26 },
+      { "tile": "leaf_meadow", "cell": 10, "kind": "leaves", "amount": 0.3 },
+      { "tile": "leaf_meadow", "cell": 13, "kind": "leaves", "amount": 0.2 },
+      { "tile": "leaf_meadow", "cell": 14, "kind": "leaves", "amount": 0.22 },
+      { "tile": "leaf_meadow", "cell": 1, "kind": "leaves", "amount": 0.18 },
+      { "tile": "leaf_meadow", "cell": 4, "kind": "leaves", "amount": 0.18 },
+      { "tile": "pumpkin_patch", "cell": 11, "kind": "leaves", "amount": 0.24 },
+      { "tile": "pumpkin_patch", "cell": 14, "kind": "leaves", "amount": 0.3 },
+      { "tile": "pumpkin_patch", "cell": 15, "kind": "leaves", "amount": 0.2 },
+      { "tile": "pumpkin_patch", "cell": 8, "kind": "leaves", "amount": 0.14 },
+      { "tile": "acorn_garden", "cell": 5, "kind": "leaves", "amount": 0.3 },
+      { "tile": "acorn_garden", "cell": 6, "kind": "leaves", "amount": 0.34 },
+      { "tile": "acorn_garden", "cell": 9, "kind": "leaves", "amount": 0.28 },
+      { "tile": "acorn_garden", "cell": 10, "kind": "leaves", "amount": 0.32 },
+      { "tile": "acorn_garden", "cell": 13, "kind": "leaves", "amount": 0.24 },
+      { "tile": "acorn_garden", "cell": 14, "kind": "leaves", "amount": 0.26 },
+      { "tile": "hollow_log_retreat", "cell": 9, "kind": "leaves", "amount": 0.34 },
+      { "tile": "hollow_log_retreat", "cell": 10, "kind": "leaves", "amount": 0.32 },
+      { "tile": "hollow_log_retreat", "cell": 13, "kind": "leaves", "amount": 0.28 },
+      { "tile": "hollow_log_retreat", "cell": 14, "kind": "leaves", "amount": 0.26 },
+      { "tile": "hollow_log_retreat", "cell": 6, "kind": "leaves", "amount": 0.2 },
+      { "tile": "woodland_crossing", "cell": 4, "kind": "leaves", "amount": 0.22 },
+      { "tile": "woodland_crossing", "cell": 8, "kind": "leaves", "amount": 0.2 },
+      { "tile": "woodland_crossing", "cell": 7, "kind": "leaves", "amount": 0.2 },
+      { "tile": "woodland_crossing", "cell": 11, "kind": "leaves", "amount": 0.18 },
+      { "tile": "woodland_crossing", "cell": 12, "kind": "leaves", "amount": 0.14 },
+      { "tile": "woodland_crossing", "cell": 0, "kind": "leaves", "amount": 0.14 },
+      { "tile": "golden_spring", "cell": 0, "kind": "leaves", "amount": 0.2 },
+      { "tile": "golden_spring", "cell": 3, "kind": "leaves", "amount": 0.22 },
+      { "tile": "golden_spring", "cell": 12, "kind": "leaves", "amount": 0.18 },
+      { "tile": "golden_spring", "cell": 15, "kind": "leaves", "amount": 0.2 },
+      { "tile": "golden_spring", "cell": 8, "kind": "leaves", "amount": 0.14 },
+      { "tile": "amber_pond", "cell": 12, "kind": "leaves", "amount": 0.2 },
+      { "tile": "amber_pond", "cell": 15, "kind": "leaves", "amount": 0.22 },
+      { "tile": "amber_pond", "cell": 0, "kind": "leaves", "amount": 0.14 },
+      { "tile": "amber_pond", "cell": 3, "kind": "leaves", "amount": 0.14 }
+    ],
     "profiles": {
       "g": { "kind": "grass", "retention": 0.35, "softness": 0.42, "snowGrip": 1, "porosity": 0.78 },
       "p": { "kind": "stone", "retention": 0.19, "softness": 0.08, "snowGrip": 0.66, "porosity": 0.22 },
@@ -404,7 +455,23 @@
       "cozy": { "zoom": 2, "follow": 0.6 },
       "creature": { "zoom": 3.2, "follow": 0.9 }
     },
-    "cutaway": { "enabled": true, "radius": 0.85, "softness": 0.45, "fadeDistance": 0.8, "backing": 0.4 }
+    "cutaway": { "enabled": true, "radius": 0.85, "softness": 0.45, "fadeDistance": 0.8, "backing": 0.4 },
+    "world": {
+      "projection": "orthographic",
+      "yaw": 45,
+      "pitch": 33,
+      "margin": 0.9,
+      "panMargin": 0.9,
+      "damping": 8.5,
+      "panDamping": 13,
+      "closeHeightFactor": 0.52,
+      "worldHeightFactor": 0.9,
+      "closeVisibleMax": 5,
+      "worldMinVisible": 22,
+      "hysteresisTiles": 2,
+      "zoomOutMax": 1.35,
+      "minZoomIn": 0.75
+    }
   },
   "backdrops": {
     "sky": { "label": "Sky (time of day)", "mode": "sky" },
@@ -499,5 +566,29 @@
     "emotes": { "scale": 0.2, "rise": 0.3, "life": 1.7 },
     "contactShadow": { "opacity": 0.3, "softness": 0.55 },
     "dust": { "enabled": true, "opacity": 0.35 }
+  },
+  "world": {
+    "capacity": { "maxHabitats": 4, "tilesPerHabitat": 9, "maxTiles": 36, "grid": [6, 6] },
+    "slots": [
+      { "scene": "forest-glade", "origin": [0, 0] },
+      { "scene": "moonbell-springs", "origin": [3, 0] },
+      { "scene": "sakura-retreat", "origin": [0, 3] },
+      { "scene": "autumn-hollow", "origin": [3, 3] }
+    ],
+    "atmosphereFrom": "autumn-hollow"
+  },
+  "adaptive": {
+    "overview": {
+      "cullMargin": 0.8,
+      "lod1BelowPx": 24,
+      "hideBelowPx": 14,
+      "hysteresisPx": 3,
+      "minDwellSeconds": 0.8,
+      "particleScale": 0.3,
+      "vegetationScale": 0.18,
+      "shadows": false,
+      "post": false
+    },
+    "simulation": { "activeRadius": 5.5, "reducedDecisionHz": 6, "dormantDecisionHz": 1, "keepPhysicsEveryTick": true }
   }
 }

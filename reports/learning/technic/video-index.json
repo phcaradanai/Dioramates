@@ -1,0 +1,5878 @@
+{
+  "meta": {
+    "id": "game-learning/technic",
+    "title": "Continuous technique-learning video index",
+    "version": 1,
+    "sourceLabel": "C:\\Users\\phcar\\game-learning\\technic",
+    "sourceDirectory": "C:\\Users\\phcar\\game-learning\\technic",
+    "generatedAt": "2026-12-15T08:45:32.318Z",
+    "generator": "tools/learning/technic-index.mjs",
+    "totalVideos": 48,
+    "totalBytes": 410153250,
+    "workDirectory": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning",
+    "extractionTool": "ffmpeg (local, read-only on sources) + sharp contact sheets",
+    "recognitionNote": "Automatic fields are metadata and filename-based routing only; content learning status is assigned after a human/agent inspects the timestamped frames.",
+    "previousTotal": 48,
+    "learningRun": {
+      "date": "2026-12-15",
+      "by": "lead (P0/P1) + dedicated vision analyst (P2/P3)",
+      "videosInspected": 48,
+      "contactSheetsInspected": 48,
+      "keyframesExtracted": 692,
+      "audioTracksExtractedLocally": 48,
+      "embeddedSubtitles": 0,
+      "transcriptionStatus": "blocked-no-authorised-local-asr",
+      "p0": 8,
+      "p1": 8,
+      "p2": 2,
+      "p3": 30,
+      "noiseFlagged": 7,
+      "misroutedValuable": [
+        "V02 economy maths (filename says AI disclosure)"
+      ],
+      "techniqueRecordsAdded": 5
+    }
+  },
+  "changes": {
+    "new": 0,
+    "modified": 0,
+    "unchanged": 48,
+    "duplicates": 0,
+    "extracted": 0,
+    "skipped": 48
+  },
+  "items": [
+    {
+      "id": "V01",
+      "filename": "(Check Reply) Six enemies, six ways to shoot at the player. Each one is code an AI wrote from a .mp4",
+      "relativePath": "(Check Reply) Six enemies, six ways to shoot at the player. Each one is code an AI wrote from a .mp4",
+      "sha256": "c3bf45ea222ed60205e65842cffa910bce415bd054fcc514fc538b9caec037e0",
+      "bytes": 1502325,
+      "mtime": "2026-12-12T01:58:11.167Z",
+      "durationSeconds": 36.31,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Ranged enemies: 6 ways to shoot — kiting, lead shot, burst fire, spread shot, charged shot, spiral turret — shown as AI-generated multi-engine prompt demos.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B21"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Not pure noise: six real, labelled behaviour patterns are demonstrated in a running top-down prototype. But the framing is promotional: 'Copy-paste AI prompts', 'Running in: Web/Unity/Godot' tags, 'See engine view' inset, 'ALL 6 AT A GLANCE · SAVE THIS'.",
+        "contentCategories": [
+          "combat",
+          "ranged-enemy-patterns",
+          "top-down-prototype",
+          "promo-framing"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V01\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V01\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V01\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.54,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.67,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.75,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.77,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.8,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V02",
+      "filename": "🎙️ AI disclosure- the subtitles and the English voice are AI. The voice is my own real voice, du.mp4",
+      "relativePath": "🎙️ AI disclosure- the subtitles and the English voice are AI. The voice is my own real voice, du.mp4",
+      "sha256": "ecbb1445e4745f34364a3a0309cf67327b38841f1e7eaa8042337b0b1ca65527",
+      "bytes": 1751209,
+      "mtime": "2026-12-14T08:13:42.229Z",
+      "durationSeconds": 40.72,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Idle-game upgrade curve math: cost grows ×1.12 per level, income grows ×1.15 per level; reads growth-since-level-0, payback time, milestone timing, prestige runs and per-upgrade bonuses from charts.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B12"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "MISROUTED BY FILENAME: the filename is an AI-disclosure line ('AI disclosure — the subtitles and the English voice are AI. The voice is my own real voice, du...'), but the visible content is an idle/incremental game economy math explainer with GDScript snippet and charts. No AI disclosure, workflow or promo content appears in the sampled frames. Not noise; high non-combat relevance to Dioramates' idle economy.",
+        "contentCategories": [
+          "idle-economy",
+          "incremental-game-math",
+          "upgrade-curves",
+          "ui-charts",
+          "misrouted-filename"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V02\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V02\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V02\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.09,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.48,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.66,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.84,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 35.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.02,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V03",
+      "filename": "6 waters, 1 shader ✨ Which one is your gameFull asset on Fab- link in bio 🔗#unrealengine #ue5 #g.mp4",
+      "relativePath": "6 waters, 1 shader ✨ Which one is your gameFull asset on Fab- link in bio 🔗#unrealengine #ue5 #g.mp4",
+      "sha256": "7a0c7eae41eab8050462734973d20153f7e8dbf32c1d79c0f429f9850bb80333",
+      "bytes": 2308041,
+      "mtime": "2026-12-14T08:13:42.469Z",
+      "durationSeconds": 13.68,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "shared-water-shader",
+      "categories": [
+        "water",
+        "shader",
+        "parameterization"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Stylized Water 2 showcase: six presets (Ocean/Tropical/Swamp/Muddy/Pond/River) on one diorama with one shader; no code shown.",
+        "techniqueIds": [],
+        "disposition": "already-implemented: shared water shader covers depth colour, foam, flow, rings",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V03\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V03\\frames",
+          "frameCount": 17,
+          "sceneCuts": [
+            1.67,
+            3.33,
+            5,
+            6.67,
+            8.33
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V03\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.67,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 1.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.85,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 3.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 5.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.67,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 8.55,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.97,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.11,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          1.67,
+          3.33,
+          5,
+          6.67,
+          8.33
+        ],
+        "frameCount": 17,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V04",
+      "filename": "A plain arrow pokes them, they dont even flinch, and they keep coming until youre done. Six up.mp4",
+      "relativePath": "A plain arrow pokes them, they dont even flinch, and they keep coming until youre done. Six up.mp4",
+      "sha256": "d7b9dbaecd816106452fbbd560aedd8f86635c5eb03ae3583f80900895578259",
+      "bytes": 5157415,
+      "mtime": "2026-12-12T01:58:12.627Z",
+      "durationSeconds": 62.44,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Level up a bow & arrow in 6 upgrades: plain arrow → golden glowing tip → sound + damage numbers → lingering hit state → knockback with skid → multi-shot → critical volley with big crit number and burst.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B17"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive progression demo with an end CTA ('WHICH ABILITY NEXT? COMMENT BELOW') and part-of-series framing; not mostly noise.",
+        "contentCategories": [
+          "combat",
+          "archery",
+          "upgrade-progression",
+          "hit-feedback",
+          "vfx",
+          "call-to-action"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V04\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V04\\frames",
+          "frameCount": 14,
+          "sceneCuts": [
+            33.6,
+            55.03
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V04\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.42,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.6,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 33.82,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.03,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 44.23,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 49.43,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 54.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 55.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 59.84,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          33.6,
+          55.03
+        ],
+        "frameCount": 14,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V05",
+      "filename": "arcane shield..mp4",
+      "relativePath": "arcane shield..mp4",
+      "sha256": "dda95b8cdf357b93d5fac452c663e48b2c2be8f23aa93785e599744c1d46532d",
+      "bytes": 12157284,
+      "mtime": "2026-12-14T08:13:46.288Z",
+      "durationSeconds": 19.19,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Arcane Shield stylised game VFX (Blender VFX 001, @BOOTMOSS_): grey-clay → wireframe → flat/UV stages → final translucent cyan dome built from Fresnel rim, hex lattice, internal swirling ribbons, red/orange accent arcs, base ring glow and sparks.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B16"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Process/final breakdown with IG branding at the end; no captions or spoken tutorial text visible, but the side-by-side process stages and final loop are substantive.",
+        "contentCategories": [
+          "vfx",
+          "shield",
+          "shader-breakdown",
+          "blender",
+          "study-only"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V05\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V05\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            15.17
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V05\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.2,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.39,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.17,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 15.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.39,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          15.17
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V06",
+      "filename": "Area Attack Part 1 — the same swarm and the same hit, six ways to clear the ring around your her.mp4",
+      "relativePath": "Area Attack Part 1 — the same swarm and the same hit, six ways to clear the ring around your her.mp4",
+      "sha256": "8530ef9e59cf2b37a3f9b9dec524e1f466a30bbc3e369a030bcaa10ccbe723ec",
+      "bytes": 2174934,
+      "mtime": "2026-12-14T08:13:42.515Z",
+      "durationSeconds": 12.12,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Area Attack Part 1 (survivor-like sweep presentation): 6-tile parameter sheet for Shockwave Ring, Spinning Blades, Aura Pulse, Ground Slam, Knockback Scatter and Damage Numbers with exact pixel/size/time values.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B20"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Six-tile poster montage (all 12 samples show the same montage; tiles appear to be short loops). Not noise: each tile prints concrete durations/distances. Silent dense reference sheet rather than a step-by-step video.",
+        "contentCategories": [
+          "combat",
+          "area-attack",
+          "vfx-timing",
+          "parameter-cheatsheet",
+          "poster-format"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V06\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V06\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V06\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.54,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.55,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.62,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V07",
+      "filename": "Boss Intro Combos — the stacks you commented, with slam + boss bar (2+4) in three of them. #6 is.mp4",
+      "relativePath": "Boss Intro Combos — the stacks you commented, with slam + boss bar (2+4) in three of them. #6 is.mp4",
+      "sha256": "a1fbbcd155e698317d7c76284417b78d6cea10b0e80427e5332d5c75e7f6f003",
+      "bytes": 1404789,
+      "mtime": "2026-12-14T08:13:42.127Z",
+      "durationSeconds": 12.12,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Boss Intro Combos Part 1: six ways to stack intro signals — Slam, Eyes, Bar, Name Plate, Zoom/letterbox, Roar — with printed magnitudes and bar chunk counts.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B20",
+          "P2P3-B11"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Six-tile poster montage; substantive presentation recipe, silent/short-loop format.",
+        "contentCategories": [
+          "combat",
+          "boss-intro",
+          "presentation",
+          "parameter-cheatsheet",
+          "poster-format"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V07\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V07\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V07\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.54,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.55,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.62,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V08",
+      "filename": "Comment BUILD and Ill send you all 10 game repos for free.10 GitHub repos that let Claude Code .mp4",
+      "relativePath": "Comment BUILD and Ill send you all 10 game repos for free.10 GitHub repos that let Claude Code .mp4",
+      "sha256": "152911f435b178eefccbadb5f82eab8428c924a6b8e0bf279bf04f38d030d3dd",
+      "bytes": 9016891,
+      "mtime": "2026-12-14T08:13:45.731Z",
+      "durationSeconds": 61.99,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Promo listicle of 10 GitHub repos for AI coding: Terrain3D landscapes, sculpt/paint, Effekseer particles/spells, godot_voxel caves, recastnavigation enemies/NPCs, crowd simulation, procedural repos 6–10; comment-BUILD CTA.",
+        "techniqueIds": [],
+        "backlogRefs": [],
+        "noiseFlag": true,
+        "noiseNote": "Mostly marketing/workflow listicle: 'Comment BUILD and I'll send you all 10 game repos for free — 10 GitHub repos that let Claude Code …'. Beige illustrated background with pixel heart/sword and repo cards; CTA to comment. No technique taught or demonstrated in depth.",
+        "contentCategories": [
+          "marketing",
+          "github-repos",
+          "ai-workflow",
+          "noise"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V08\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V08\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V08\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.75,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.08,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.25,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 38.74,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 49.08,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 54.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 59.41,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V09",
+      "filename": "Comment MOVE to get the guide and all 12 prompts. 🎬Turn your photo into a retro animated charac.mp4",
+      "relativePath": "Comment MOVE to get the guide and all 12 prompts. 🎬Turn your photo into a retro animated charac.mp4",
+      "sha256": "6ce17c0fbd1bdb6461f3264102158f75f97100861eee1835def6b911d52166eb",
+      "bytes": 1302800,
+      "mtime": "2026-12-12T01:58:11.024Z",
+      "durationSeconds": 5.13,
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Static promo poster 'AI Camera Moves & Shots — Reels that 2D Animation, 90s New York': grid of retro street stills labelled with shot names (Tracking Shot, Reverse Tracking, Tilt Up, Tilt Down, Dolly Zoom and others too small to read reliably), plus Character turnaround and Location sheets; comment-MOVE prompt CTA.",
+        "techniqueIds": [],
+        "backlogRefs": [],
+        "noiseFlag": true,
+        "noiseNote": "Promotional prompt-pack CTA: filename 'Comment MOVE to get the guide and all 12 prompts. Turn your photo into a retro animated character…'. Sampled frames are a single static poster of AI-generated 90s-New-York-style stills labelled with camera moves; the video does not teach how to execute them.",
+        "contentCategories": [
+          "promo",
+          "prompt-pack",
+          "camera-move-poster",
+          "ai-generated-art",
+          "noise"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V09\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V09\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V09\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 0.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.07,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.92,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.78,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.49,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.92,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V10",
+      "filename": "Comment prompt to get all my prompts, editable files & workflows.#ClaudeAI #fable5 #Opus5 #AIA.mp4",
+      "relativePath": "Comment prompt to get all my prompts, editable files & workflows.#ClaudeAI #fable5 #Opus5 #AIA.mp4",
+      "sha256": "4a73237ec4087915d16af70f95f8256c825b8cf334f1462097c6019aeec52019",
+      "bytes": 8825815,
+      "mtime": "2026-12-14T08:13:45.556Z",
+      "durationSeconds": 30.12,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Three-tier AI generation showcase (MEDIUM built in 7m19s / HIGH 17m04s / XHIGH 22m17s) of cosy stylised isometric town, cat-chef bakery, potion shop, tavern and dusk/night street scenes; comment-prompt CTA.",
+        "techniqueIds": [],
+        "backlogRefs": [],
+        "noiseFlag": true,
+        "noiseNote": "AI-art / prompt-pack marketing showcase: stacked comparison of three model effort tiers with build times, rotating cosy stylised game scenes; filename 'Comment prompt to get all my prompts, editable files & workflows'. No technique is explained; AI-generated art is not usable as an asset (original-IP rule).",
+        "contentCategories": [
+          "marketing",
+          "ai-art-showcase",
+          "prompt-pack",
+          "noise",
+          "visual-mood-only"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V10\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V10\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V10\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.25,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.77,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.28,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.3,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.31,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.85,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 26.36,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.87,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V11",
+      "filename": "Game dev secret- getting hit isn’t one effect. It’s 7 tricks stacked 🪓💥Which one surprised you.mp4",
+      "relativePath": "Game dev secret- getting hit isn’t one effect. It’s 7 tricks stacked 🪓💥Which one surprised you.mp4",
+      "sha256": "af89ebcc463a6c672c8c012666dd60b37dee55c259ac183200d7e507094fb409",
+      "bytes": 6433648,
+      "mtime": "2026-12-12T01:58:12.828Z",
+      "durationSeconds": 74.95,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Why getting hit feels painful: 7 stacked tricks — hitbox/hurtbox separation, freeze+white flash, 2-frame B/W impact frame, directional pushback, directional blood splat, health-bar juice (teased → own video), mercy frames — plus low-health red edge glow/heartbeat bonus and a slow-motion final-hit cinematic.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B09"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive step-by-step game-feel breakdown with 7 numbered tricks + low-health bonus + final-hit cinematic; demo is a stylised 3D clay-like scene. Ends with save/like CTA. Audio cues are described in captions only (not transcribed/verified).",
+        "contentCategories": [
+          "combat",
+          "hit-reaction",
+          "game-feel",
+          "vfx",
+          "impact-frame",
+          "hud",
+          "audio-cues-captioned"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V11\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V11\\frames",
+          "frameCount": 24,
+          "sceneCuts": [
+            27.17,
+            29.93,
+            32.33,
+            34.4,
+            37.03,
+            40,
+            43.13,
+            46.5,
+            50.07,
+            52.73,
+            56.3,
+            58.97
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V11\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.61,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.86,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.17,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 28.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29.93,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 32.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 34.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.4,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 37.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 40,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 40.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 46.5,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 46.84,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 50.07,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 52.73,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 53.09,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 56.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 58.97,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 59.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 65.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 71.83,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          27.17,
+          29.93,
+          32.33,
+          34.4,
+          37.03,
+          40,
+          43.13,
+          46.5,
+          50.07,
+          52.73,
+          56.3,
+          58.97
+        ],
+        "frameCount": 24,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V12",
+      "filename": "Game dev secret- the health bar is lying to you 👀 Here’s how games make every hit feel satisfyi.mp4",
+      "relativePath": "Game dev secret- the health bar is lying to you 👀 Here’s how games make every hit feel satisfyi.mp4",
+      "sha256": "5a120779ae80e6bae586ad01d40c8f29a86c5b1d5748999084397f5766604964",
+      "bytes": 8035960,
+      "mtime": "2026-12-12T01:58:12.927Z",
+      "durationSeconds": 76,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Why damage feels satisfying: health-bar & damage-number juice — smooth drain, lagging orange damage chunk that drains after a beat, colour states (red/green + white crit flash), numbers that pop/float/fade, stacking fast hits, size = damage, colour by type, crits, heal juice — with a bonus on smooth heal fill + sparkles.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B09",
+          "P2P3-B08"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 9-trick + bonus HUD breakdown (same series/arena as V11, @MOTIONBYKRIT). Save/like CTA at end. Trick 3 not captured by sampled frames (badge jumps 2→4); audio-only cues unverifiable.",
+        "contentCategories": [
+          "combat",
+          "health-bar",
+          "damage-numbers",
+          "hud",
+          "game-feel",
+          "audio-cues-captioned"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V12\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V12\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            68.87
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V12\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 41.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 47.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 60.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 66.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 68.87,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 72.83,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          68.87
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V13",
+      "filename": "How do games make a level up feel satisfying ⬆️✨This guy levels up_. and the bar just resets. T.mp4",
+      "relativePath": "How do games make a level up feel satisfying ⬆️✨This guy levels up_. and the bar just resets. T.mp4",
+      "sha256": "71c687600c21f369b7f9a69fc30cd38ed556d59edd8df1acafaeedb6b199d07b",
+      "bytes": 1983144,
+      "mtime": "2026-12-12T01:58:11.308Z",
+      "durationSeconds": 45,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "progression-feedback",
+      "categories": [
+        "progression",
+        "feedback",
+        "anticipation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Level-up in 5 steps: slow fill, bright flash, light pillar + outward rings, warm chime, stats tick/slam.",
+        "techniqueIds": [
+          "telegraphed-anticipation-hold-feedback"
+        ],
+        "disposition": "studied backlog; no progression changes",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V13\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V13\\frames",
+          "frameCount": 16,
+          "sceneCuts": [
+            13.7,
+            19.3,
+            28.03,
+            32.47
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V13\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 16.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 20.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 28.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 35.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.13,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          13.7,
+          19.3,
+          28.03,
+          32.47
+        ],
+        "frameCount": 16,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V14",
+      "filename": "How do games make dialogue feel alive 💬This shopkeepers got a lot to say, and it all lands on .mp4",
+      "relativePath": "How do games make dialogue feel alive 💬This shopkeepers got a lot to say, and it all lands on .mp4",
+      "sha256": "abdacb76531a37bdc7ad5215a0fb26bec570d86ed77b2d6dde43e8928017657c",
+      "bytes": 1343048,
+      "mtime": "2026-12-12T01:58:10.990Z",
+      "durationSeconds": 39.22,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "dialogue-presentation",
+      "categories": [
+        "dialogue",
+        "ui",
+        "timing"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Dialogue in 5 steps: typewriter, timed pauses, blip sounds, angry text effects/shake, speaker bob.",
+        "techniqueIds": [],
+        "disposition": "studied backlog (dialogue-beat-timing)",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V14\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V14\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            34.3
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V14\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.44,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.98,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.78,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.05,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 34.32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.59,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          34.3
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V15",
+      "filename": "How do games make In-App purchases feel worth it#gamefeel #gamedev #indiedev #gamedesign #gamede.mp4",
+      "relativePath": "How do games make In-App purchases feel worth it#gamefeel #gamedev #indiedev #gamedesign #gamede.mp4",
+      "sha256": "06552f3d2db1b0cc3c8fd9c9dd49435d739c9ea5f4e8ca3f2e4855da75abc961",
+      "bytes": 1929020,
+      "mtime": "2026-12-12T01:58:11.307Z",
+      "durationSeconds": 34.11,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "store-feedback",
+      "categories": [
+        "reward",
+        "presentation",
+        "ethics"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Store reveal: preview/try-on → purchase check → rarity-blue card reveal → equip → before/after payoff.",
+        "techniqueIds": [],
+        "disposition": "studied backlog (store-reveal-payoff); no paid store/dark patterns",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V15\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V15\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V15\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.42,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.26,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.48,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.16,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29.85,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.69,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V16",
+      "filename": "How do games make mining feel satisfying ⛏️The before and after waits at the end. Which step wou.mp4",
+      "relativePath": "How do games make mining feel satisfying ⛏️The before and after waits at the end. Which step wou.mp4",
+      "sha256": "2071fe67fc018c25c5758644afa5bc37314cd5ed2a17604152d4061271de7255",
+      "bytes": 2770148,
+      "mtime": "2026-12-12T01:58:11.628Z",
+      "durationSeconds": 41.24,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "interaction-feedback",
+      "categories": [
+        "interaction",
+        "feedback",
+        "weight"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Mining feel steps: cracks telegraph, chips/dust, crunch, pick bounce/shake, break into chunks + drops, bonus ore glint.",
+        "techniqueIds": [
+          "telegraphed-anticipation-hold-feedback"
+        ],
+        "disposition": "studied backlog; no mining feature added",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V16\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V16\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V16\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.16,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.03,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.47,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.78,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.09,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.52,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V17",
+      "filename": "how do games make you feel FAST 💾 Save this for your next game, send it to a friend who drives .mp4",
+      "relativePath": "how do games make you feel FAST 💾 Save this for your next game, send it to a friend who drives .mp4",
+      "sha256": "0d0c2dc9d9aca9f3e24a15198ada6441a4520e76f2527a7fe36d39ad3a1a3032",
+      "bytes": 6906686,
+      "mtime": "2026-12-12T01:58:12.884Z",
+      "durationSeconds": 73.4,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "How to make you feel FAST (driving feel): widen the view (FOV 50°→75°), add speed lines, add camera lag, put stuff near the road (lamp posts/signs/barriers) to fly past, add wind/whoosh sound — then show BEFORE at the same car/speed.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B05"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step speed-feel breakdown in a driving demo; ends with share CTA. Sound step asserted only via captions/tags ('WIND', 'WHOOSH'); audio not verified.",
+        "contentCategories": [
+          "racing",
+          "speed-feel",
+          "camera",
+          "fov",
+          "speed-lines",
+          "camera-lag",
+          "roadside-props",
+          "audio-cues-captioned"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V17\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V17\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V17\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.18,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.76,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 45.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 51.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 58.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 64.23,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 70.34,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V18",
+      "filename": "how to 2d game get dept..mp4",
+      "relativePath": "how to 2d game get dept..mp4",
+      "sha256": "6586efca45884b395bf50e3991767a98157ef8383b5a57a8ef06ff9cc26a0ad6",
+      "bytes": 17830867,
+      "mtime": "2026-12-14T08:13:46.839Z",
+      "durationSeconds": 27.76,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P2",
+      "track": "2d-to-3d-depth",
+      "categories": [
+        "depth",
+        "layering",
+        "hybrid-2.5d"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P2",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Coggly Town devlog: five labelled depth planes (sky/distant/near/village/foreground), relative parallax, counter-moving foreground, per-layer warm/cool light masks; depth by value/overlap/motion without DOF.",
+        "techniqueIds": [],
+        "disposition": "study-first; P2P3-B01 future hybrid depth composition recipe; true 3D diorama already gives real parallax",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V18\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V18\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V18\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.16,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.47,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.78,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.1,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.04,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.66,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.98,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 26.6,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V19",
+      "filename": "How to make 2d to 3d with layer face..mp4",
+      "relativePath": "How to make 2d to 3d with layer face..mp4",
+      "sha256": "dee98dcc3dc4fb58226eb8cce229575f21d1be9f693e3a8202933af8f4c52cd6",
+      "bytes": 20897087,
+      "mtime": "2026-11-28T03:14:05.366Z",
+      "durationSeconds": 31.92,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P2",
+      "track": "2d-to-3d-depth",
+      "categories": [
+        "depth",
+        "layering",
+        "hybrid-2.5d"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P2",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "@DADDUDEV card-layer foliage: overlapping leaf cards, inner blob cards, dark underside strata, trunk/base detail; reskin; not a 2D→3D conversion.",
+        "techniqueIds": [],
+        "disposition": "study-only (P2P3-B02); do NOT replace owner-supplied approved tree GLBs with card foliage",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V19\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V19\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            27.87
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V19\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.33,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.31,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.97,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.61,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.87,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 27.93,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.59,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          27.87
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V20",
+      "filename": "How to make a Gatling-style punch feel good (5 steps) #gamedev #indiedev #godot #gamedesign #ani.mp4",
+      "relativePath": "How to make a Gatling-style punch feel good (5 steps) #gamedev #indiedev #godot #gamedesign #ani.mp4",
+      "sha256": "74663ccc869d0f75eb373be50e11059399708c5e6b86e68b7af20713f13d1166",
+      "bytes": 4932579,
+      "mtime": "2026-12-12T01:55:32.505Z",
+      "durationSeconds": 44.84,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make a Gatling-style punch feel good in 5 steps: speed streaks → ghost-fist afterimage wall → per-hit shockwave rings + shake → tempo ramp-up → final blow with wind-up pullback + hit-stop freeze; bonus red-hot steam/double.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B19"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step + bonus breakdown (Gatling punch); ends with comment/subscribe CTA. Many flash transitions; sampled frames partly faded.",
+        "contentCategories": [
+          "combat",
+          "punch",
+          "multi-hit",
+          "game-feel",
+          "vfx",
+          "tempo"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V20\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V20\\frames",
+          "frameCount": 24,
+          "sceneCuts": [
+            1,
+            2.47,
+            4.2,
+            5.97,
+            7.7,
+            9.43,
+            11.73,
+            13.7,
+            15.67,
+            17.37,
+            19.03,
+            20.67
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V20\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 1.87,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 4.2,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 5.61,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.97,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 9.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.43,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 11.73,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 13.08,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 15.67,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 16.82,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.37,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 19.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 20.55,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.67,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 24.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.03,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.76,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 35.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 42.97,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          1,
+          2.47,
+          4.2,
+          5.97,
+          7.7,
+          9.43,
+          11.73,
+          13.7,
+          15.67,
+          17.37,
+          19.03,
+          20.67
+        ],
+        "frameCount": 24,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V21",
+      "filename": "How to make a Suiton-style water dragon feel good (5 steps) #gamedev #indiedev #godot #gamedesig.mp4",
+      "relativePath": "How to make a Suiton-style water dragon feel good (5 steps) #gamedev #indiedev #godot #gamedesig.mp4",
+      "sha256": "2f65f96f29c5dc398b1844e5ff5f3c0713f659d009a1525a20ae00a7f5545ddc",
+      "bytes": 6277079,
+      "mtime": "2026-12-12T01:55:32.646Z",
+      "durationSeconds": 61.63,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make a Suiton-style water dragon feel good: pull a vortex up from the ground → one long ribbon arcs to the target with loose drops → tendril climbs then dives → B/W impact freeze + crown of water bursts around target → droplets rain, splash, and leave puddles that slowly dry.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B10"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step Suiton-style water dragon VFX breakdown; ends with comment CTA. Audio-description fragments via captions only.",
+        "contentCategories": [
+          "combat",
+          "water-vfx",
+          "vfx-sequencing",
+          "impact-frame",
+          "game-feel",
+          "audio-cues-captioned"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V21\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V21\\frames",
+          "frameCount": 19,
+          "sceneCuts": [
+            1.47,
+            3.1,
+            34.63,
+            36.8,
+            39.13,
+            43.97,
+            53.03
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V21\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 2.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.1,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.84,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.98,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.25,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.63,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 36.8,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 38.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 43.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.97,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 48.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 53.93,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 59.06,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          1.47,
+          3.1,
+          34.63,
+          36.8,
+          39.13,
+          43.97,
+          53.03
+        ],
+        "frameCount": 19,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V22",
+      "filename": "How to make boomerangs feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #boom.mp4",
+      "relativePath": "How to make boomerangs feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #boom.mp4",
+      "sha256": "ca22eab3cecf72edc1d113c10833c0894e724252f7b9fe52176cd9f9c2389a03",
+      "bytes": 4167504,
+      "mtime": "2026-12-12T01:55:32.405Z",
+      "durationSeconds": 45.71,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make boomerangs juicy in 5 steps: wind-up anticipation → spinning throw with blur → wide curved trail → impact with 0.1 s freeze and big orange '40' → return and catch with a pop; payoff huge '999 / WHAM!' crit.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B22"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step boomerang breakdown, but last ~5 s are a third-party ad (Metube). Demo is a flat vector-style thrower vs target with health bar; ends with series CTA.",
+        "contentCategories": [
+          "combat",
+          "projectile",
+          "boomerang",
+          "game-feel",
+          "hit-stop",
+          "vfx"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V22\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V22\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            40.9
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V22\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.33,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.14,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.76,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.9,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 43.81,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          40.9
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V23",
+      "filename": "How to make chart immersive..mp4",
+      "relativePath": "How to make chart immersive..mp4",
+      "sha256": "3312e04aa67515b8b392411f77ad238ffa64aa131353073fe72cf1f12d41b93c",
+      "bytes": 3902058,
+      "mtime": "2026-12-12T01:58:12.092Z",
+      "durationSeconds": 25.15,
+      "width": 720,
+      "height": 986,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "unclassified",
+      "categories": [
+        "unclassified"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Product demo of 'GROKBOT + JEV', a gamified AI trading-desk dashboard: themed bot 'desks' as tiny isometric rooms with mascots, big rising balance chart, bot holdings with sparklines, JEV candlestick analysis and activity feed.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B14"
+        ],
+        "noiseFlag": true,
+        "noiseNote": "Product showcase, not a technique tutorial: a screen recording of a trading-bot dashboard ('GROKBOT + JEV') with no captions, steps, code or explanation. Filename 'How to make chart immersive..mp4' raised the question of P2 relevance — it is NOT layered-depth/parallax material. Finance/trading domain; at most distant UI mood reference.",
+        "contentCategories": [
+          "product-showcase",
+          "dashboard-ui",
+          "gamified-finance",
+          "noise",
+          "not-depth"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V23\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V23\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V23\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.05,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3.14,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.43,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.1,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V24",
+      "filename": "How to make damage numbers feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #.mp4",
+      "relativePath": "How to make damage numbers feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #.mp4",
+      "sha256": "8be2453e85d385f4f1cbcd9511d8dd381cbceb920387c8389df3153eebe8801f",
+      "bytes": 3922359,
+      "mtime": "2026-12-12T01:55:32.370Z",
+      "durationSeconds": 38.31,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make damage numbers juicy in 5 steps: POP! each number up scaled by damage → ARC! throw them up and out to the side so simultaneous numbers separate → SIZE! bigger hit = bigger number → CRITS! orange colour + 'CRIT!' tag + burst → FADE! numbers vanish cleanly.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B08"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step damage-number breakdown (@MOTIONBYKRIT); ends with comment/subscribe CTA. Captions are fragments; step-4 wording is partly cut, and a couple of badges are only glimpsed, but the visual states are clear.",
+        "contentCategories": [
+          "combat",
+          "damage-numbers",
+          "ui-game-feel",
+          "typography-motion"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V24\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V24\\frames",
+          "frameCount": 24,
+          "sceneCuts": [
+            1,
+            2.97,
+            4.93,
+            6.97,
+            7.5,
+            9.53,
+            10.1,
+            11.8,
+            13.7,
+            14.3,
+            16,
+            17.9
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V24\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 1.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.97,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 4.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.93,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 6.97,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.5,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.98,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.53,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 10.1,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 11.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.8,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 13.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 14.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 14.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 17.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.9,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 20.75,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.94,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.14,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.33,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.71,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          1,
+          2.97,
+          4.93,
+          6.97,
+          7.5,
+          9.53,
+          10.1,
+          11.8,
+          13.7,
+          14.3,
+          16,
+          17.9
+        ],
+        "frameCount": 24,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V25",
+      "filename": "How to make enemy spawns feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #en.mp4",
+      "relativePath": "How to make enemy spawns feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #en.mp4",
+      "sha256": "12abdfe99f53554883428e076897be1aa66e5a088cf395d63073d3cdeeda5d30",
+      "bytes": 3974595,
+      "mtime": "2026-11-28T03:12:29.260Z",
+      "durationSeconds": 46.4,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make enemy spawns juicy in 5 steps: warn the player → open a portal (swirl on the ground) → drop it in → shake the ground (dust, cracks) → wake it up (eyes glow red, '!', debris).",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B07"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step enemy-spawn breakdown; last ~5 s is a third-party travel ad; slightly faded captions at some samples. Audio cues via captions only.",
+        "contentCategories": [
+          "combat",
+          "enemy-spawn",
+          "telegraph",
+          "vfx",
+          "game-feel"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V25\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V25\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            41.6
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V25\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.93,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.67,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.87,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.73,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 41.6,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 44.47,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          41.6
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V26",
+      "filename": "how to make hatching egg..mp4",
+      "relativePath": "how to make hatching egg..mp4",
+      "sha256": "bd6fa242b7c60807a97acab749cdf1a51f1b410c9e75f196c3dd68087afd8e12",
+      "bytes": 32775428,
+      "mtime": "2026-12-14T08:13:47.602Z",
+      "durationSeconds": 50.99,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "collection-feedback",
+      "categories": [
+        "egg",
+        "hatching",
+        "collection-progression",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Hatch animation in 6 directed lines: wobble (3, bigger/closer), crack (4 frames, light leak), hold (15 frames), pop (3 frames, 30% stretch, shell arcs), look (eyes then head +3 frames), payoff (cap lands).",
+        "techniqueIds": [
+          "telegraphed-anticipation-hold-feedback"
+        ],
+        "disposition": "studied backlog (egg-hatch directed beats); existing hatch flow not modified",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V26\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V26\\frames",
+          "frameCount": 14,
+          "sceneCuts": [
+            2.53,
+            46.93
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V26\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.53,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 6.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.87,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.87,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 44.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 46.93,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 48.87,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          2.53,
+          46.93
+        ],
+        "frameCount": 14,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V27",
+      "filename": "How to make headshots feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #heads.mp4",
+      "relativePath": "How to make headshots feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #heads.mp4",
+      "sha256": "1a0ef7652521b99b37c5c32c998b2ba1946d3770ba9d386b99971cad6996d184",
+      "bytes": 4694680,
+      "mtime": "2026-12-12T01:55:32.505Z",
+      "durationSeconds": 45.18,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make headshots juicy in 5 steps: DING (ring/ping at helmet) → SNAP (head snaps back) → BIG NUMBER (huge orange '120' + 'HEADSHOT!' label) → HIT STOP (brief freeze) → HELMET OFF (helmet pops off, bounces, confetti, exposed wide-eyed target).",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B18"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step headshot breakdown (@MOTIONBYKRIT); last ~5 s third-party ad; captions often cut mid-sentence; audio cues (DING/SNAP) only captioned.",
+        "contentCategories": [
+          "combat",
+          "headshot",
+          "hit-reaction",
+          "game-feel",
+          "vfx",
+          "ui"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V27\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V27\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            40.4
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V27\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.18,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.94,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.47,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 35.77,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.4,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 43.3,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          40.4
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V28",
+      "filename": "How to make hit basic..mp4",
+      "relativePath": "How to make hit basic..mp4",
+      "sha256": "0324d9adb088c6ea99c23ceeb9cea4a502e42767b801f07b25592edf01e5972e",
+      "bytes": 582470,
+      "mtime": "2026-12-12T01:55:31.751Z",
+      "durationSeconds": 14.42,
+      "width": 360,
+      "height": 640,
+      "fps": 24,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "unclassified",
+      "categories": [
+        "unclassified"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Pixel-art animation comparison 'Animation Basic 3': the same hero punching a bag rendered as 1 Linear (uniform slide), 2 Ease + details (eased timing, small cape/hair/blink), 3 Ease + details + exaggeration (big wind-up, cape flare/follow-through, lunge with impact flash, bag flung).",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B04"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Silent labelled comparison demo ('Animation Basic 3'); no captions/tutorial beyond three panel labels. Not noise: a clear three-tier animation polish comparison.",
+        "contentCategories": [
+          "animation",
+          "pixel-art",
+          "easing",
+          "exaggeration",
+          "secondary-motion",
+          "comparison-demo"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V28\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V28\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V28\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 1.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.41,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.61,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.42,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.82,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V29",
+      "filename": "How to make level ups feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #level.mp4",
+      "relativePath": "How to make level ups feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #level.mp4",
+      "sha256": "b8e263abce0729cadc45409bff0c6127b4e6456c6d389bf03b26270bd8040d6b",
+      "bytes": 3547933,
+      "mtime": "2026-12-12T01:58:11.841Z",
+      "durationSeconds": 40.45,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "progression-feedback",
+      "categories": [
+        "progression",
+        "feedback",
+        "anticipation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Level-up juicy in 5 steps: fill bar with XP orbs, build-up/glow/convergence, burst beam, big contextual text, show reward/stat deltas.",
+        "techniqueIds": [
+          "telegraphed-anticipation-hold-feedback"
+        ],
+        "disposition": "studied backlog; no progression changes",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V29\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V29\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V29\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.43,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.54,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.28,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.02,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 35.39,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 38.76,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V30",
+      "filename": "How to make shield breaks feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #s.mp4",
+      "relativePath": "How to make shield breaks feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #s.mp4",
+      "sha256": "9c7320adeef8e5c09e90cfd0a0cc7fbec84129a53828cb12e3d65f31e96adcde",
+      "bytes": 4322251,
+      "mtime": "2026-12-12T01:58:12.076Z",
+      "durationSeconds": 38.87,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Make shield breaks juicy in 5 steps: RIPPLE on every hit across the shield → CRACKS accumulate per hit → WARNING tint right before break → SHATTER into shards → STAGGER with big 'BROKEN!' + broken target and confetti-like shards.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B06"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 5-step shield-break breakdown (@MOTIONBYKRIT); ends with comment/subscribe CTA. Captions are fragments, step names clear.",
+        "contentCategories": [
+          "combat",
+          "shield-break",
+          "game-feel",
+          "vfx",
+          "hud"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V30\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V30\\frames",
+          "frameCount": 24,
+          "sceneCuts": [
+            1.43,
+            3,
+            4.6,
+            5.63,
+            7.23,
+            8.47,
+            9.7,
+            11.27,
+            12.87,
+            14.13,
+            15.7,
+            17.3
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V30\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.43,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 1.62,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 4.6,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 4.86,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.63,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 7.23,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 8.1,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 9.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 11.27,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 11.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.87,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 14.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 14.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.7,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 17.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 17.82,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.05,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.77,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.25,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          1.43,
+          3,
+          4.6,
+          5.63,
+          7.23,
+          8.47,
+          9.7,
+          11.27,
+          12.87,
+          14.13,
+          15.7,
+          17.3
+        ],
+        "frameCount": 24,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V31",
+      "filename": "How to make spin wheels feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #spi.mp4",
+      "relativePath": "How to make spin wheels feel good (5 steps) #gamedev #indiedev #godot #gamedesign #gamefeel #spi.mp4",
+      "sha256": "484dbee64838222ed600e069316f920a3548f95fba4007eea54f84494c2a91b4",
+      "bytes": 6711585,
+      "mtime": "2026-12-12T01:55:32.692Z",
+      "durationSeconds": 45.62,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "reward-anticipation",
+      "categories": [
+        "reward",
+        "anticipation",
+        "collection-progression"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Spin wheel in 5 steps: wind-up reverse motion, eased deceleration, decelerating ticks, near-pointer suspense, jackpot burst payoff.",
+        "techniqueIds": [
+          "telegraphed-anticipation-hold-feedback"
+        ],
+        "disposition": "studied backlog (reward-anticipation-easing); no gacha UI change",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V31\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V31\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            40.8
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V31\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.31,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.31,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.92,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.8,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 43.72,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          40.8
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V32",
+      "filename": "how to move sword slash..mp4",
+      "relativePath": "how to move sword slash..mp4",
+      "sha256": "d283b7041d40e3525068a910b277ce796e98b012fd9fa946daefeb785a9ccb96",
+      "bytes": 21993524,
+      "mtime": "2026-12-14T08:13:47.081Z",
+      "durationSeconds": 34.7,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "How to make sword swipes: ① trace the tip path → ② shape an arc → ③ fill the arc with a mesh and put a texture on it → ④ fade the tail (alpha 0 at the start, blend in) → ⑤ tile a slash texture and pan a mask along it; result is layered glowing blue swirl slash arcs.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B03"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Clean 5-step sword-swipe VFX tutorial (@VASILEV.YEGOR); ends with share CTA. No code but clear method captions.",
+        "contentCategories": [
+          "combat",
+          "sword-slash",
+          "vfx",
+          "trail-mesh",
+          "tutorial",
+          "texture-mask"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V32\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V32\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V32\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.23,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.47,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.36,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.25,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V33",
+      "filename": "How we made the a Master Earth Elementalist look and feel  satisfying with a little behind the s.mp4",
+      "relativePath": "How we made the a Master Earth Elementalist look and feel  satisfying with a little behind the s.mp4",
+      "sha256": "84592702c7f3a78971a98d3f9a4c8b8ab21da69d70c854006ac5a062282e3e04",
+      "bytes": 5564950,
+      "mtime": "2026-12-14T08:13:43.333Z",
+      "durationSeconds": 55.59,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "In-video 'How to: Make lava attacks feel punchy!' — 8 steps: wind-up → crack the ground → raise the lava → the twist (coil around caster) → impact → glow + embers/explosion → sound → shake + freeze; out-of-health target is launched with smoke and debris. 3D characters on a dark navy isometric grid; names the ability 'Master Earth Elementalist' only in the filename.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B11",
+          "P2P3-B10"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Genuine 8-step technique breakdown despite the marketing-ish filename ('How we made the a Master Earth Elementalist look and feel satisfying with a little behind the scenes'). On-screen title renames it 'HOW TO: MAKE LAVA ATTACKS FEEL PUNCHY!'. No promo CTA in the sampled final frames; audio cues captioned only.",
+        "contentCategories": [
+          "combat",
+          "lava-vfx",
+          "3d",
+          "vfx-sequencing",
+          "game-feel",
+          "tutorial",
+          "behind-the-scenes"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V33\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V33\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V33\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.85,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.48,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.11,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.74,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 44.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 48.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.27,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V34",
+      "filename": "make easy texture ground..mp4",
+      "relativePath": "make easy texture ground..mp4",
+      "sha256": "f7da6805bbdcd389b9852882f25072421f025a4f6411d53adf8de5c977fd7e8a",
+      "bytes": 38866778,
+      "mtime": "2026-12-15T08:06:00.923Z",
+      "durationSeconds": 60.21,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "ground-materials",
+      "categories": [
+        "ground-texture",
+        "materials"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Pixel-art Wilderness Bundle showcase: patchy ground colour, borders, trees, weather overlays; no implementation tutorial.",
+        "techniqueIds": [],
+        "disposition": "already-implemented: ground shade bake/turf patchwork + shared weather",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V34\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V34\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V34\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.54,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.61,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 42.65,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 47.67,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 52.68,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 57.7,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V35",
+      "filename": "Make fireballs satisfying#gamedev #indiedev.mp4",
+      "relativePath": "Make fireballs satisfying#gamedev #indiedev.mp4",
+      "sha256": "ee84b714d29b7e37f4df0fd1598651cd05676f3755eaa24b6d6f54dd0d6cf9c8",
+      "bytes": 1322001,
+      "mtime": "2026-12-12T01:55:31.906Z",
+      "durationSeconds": 23.22,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-vfx-archive",
+      "categories": [
+        "vfx",
+        "projectile"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Build Better Games — Fireball edition: six cumulative tiles — Plain → + Charge & Runes → + Sound ♪ → + Recoil & Trail → + Scorch & Smoke → + Impact Burst — each highlighting one added layer on a pink cube with a launcher vs a wooden target in a snowy pine scene.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B10"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Silent carousel-style poster demo (branding 'Build Better Games — Fireball edition', Vibe Learning); no spoken steps/captions, but tiles visibly demonstrate a cumulative layer recipe. One highlighted tile at a time, then all-bright overview.",
+        "contentCategories": [
+          "combat",
+          "fireball",
+          "vfx-layering",
+          "carousel-demo"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V35\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V35\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V35\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.97,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.9,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.84,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.77,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.58,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.38,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.25,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V36",
+      "filename": "moving water lake..mp4",
+      "relativePath": "moving water lake..mp4",
+      "sha256": "e6da80516b109ca6b32a83bd5f2b856fa5672bab4f4771bcc203fa94e571df92",
+      "bytes": 12166795,
+      "mtime": "2026-12-14T08:13:46.260Z",
+      "durationSeconds": 19.19,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "water-simulation-reflection",
+      "categories": [
+        "water",
+        "reflection",
+        "animation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Pixel-art moving river showcase: scrolling flow streaks and foam over rocks/drops, day-to-dusk; no code shown.",
+        "techniqueIds": [],
+        "disposition": "already-implemented: PB_WATERFLOW streaks/splash/crest foam",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V36\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V36\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            15.17
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V36\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 0.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 7.2,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.39,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 11.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 13.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.17,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 15.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 16.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.39,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          15.17
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V37",
+      "filename": "Shrine procedural generative model in Niwa ⛩️#indiegames #buildinpublic #cozygames #niwa #pixelg.mp4",
+      "relativePath": "Shrine procedural generative model in Niwa ⛩️#indiegames #buildinpublic #cozygames #niwa #pixelg.mp4",
+      "sha256": "388b9f12929a1fed41bf262841bcb0ba4399f7f1d48c98d37d97aee71a9e1431",
+      "bytes": 18348085,
+      "mtime": "2026-12-14T08:13:46.855Z",
+      "durationSeconds": 67.5,
+      "width": 960,
+      "height": 720,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "procedural-architecture",
+      "categories": [
+        "procedural-model",
+        "architecture",
+        "vegetation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Niwa devlog: modular Japanese shrine kit (torii/teahouse/trees/sakura/pond) composed on a grid with Build/Spawn and time/weather/season controls.",
+        "techniqueIds": [
+          "modular-kit-diorama-composition"
+        ],
+        "disposition": "trial recipe recorded; Sakura 9-tile kit + shared environment applied",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V37\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V37\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V37\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.44,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.31,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 30.94,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 42.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 47.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.44,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 59.06,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 64.69,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V38",
+      "filename": "simple game pixel survival..mp4",
+      "relativePath": "simple game pixel survival..mp4",
+      "sha256": "530fd6193f4f7fd327a81534c1e03ec20136092b56b6a7e294644bcfe9bcce2a",
+      "bytes": 41127741,
+      "mtime": "2026-12-14T08:13:47.823Z",
+      "durationSeconds": 69.13,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "hevc",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Fawndell showcase: a painterly top-down/isometric forest clearing; collect, light a campfire, craft, build with grid placement, stack storage, recolour furniture; day→dusk→night relighting; orbit camera proves 'it all works in 3D too'; same world shown from a new overhead view; night campfire glow; Fawndell title reveal.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B15"
+        ],
+        "noiseFlag": true,
+        "noiseNote": "Mostly a game showcase/trailer for 'Fawndell' (@GOWER_GAMES), not a technique tutorial: gentle one-phrase captions narrate a player's first steps while the camera tours a lush painterly forest camp. Filename 'simple game pixel survival..mp4' is misleading — the art is painterly, not pixel art. Useful only as visual presentation/mood reference.",
+        "contentCategories": [
+          "game-showcase",
+          "cozy-survival",
+          "lighting",
+          "camera",
+          "ui",
+          "marketing",
+          "mood-reference"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V38\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V38\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V38\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.16,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.92,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.68,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 48.97,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 54.73,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 60.49,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 66.25,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V39",
+      "filename": "So many layers go into making good VFX. Great breakdown of waterfall vfx in Unreal by @JangaFX. .mp4",
+      "relativePath": "So many layers go into making good VFX. Great breakdown of waterfall vfx in Unreal by @JangaFX. .mp4",
+      "sha256": "cf5fc29475c36616aa3b0d542b4e1a69a75b60884d0aa03c5a51b72251e7da10",
+      "bytes": 3240171,
+      "mtime": "2026-12-14T08:13:42.701Z",
+      "durationSeconds": 28.23,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "layered-waterfall-vfx",
+      "categories": [
+        "vfx",
+        "water",
+        "layering"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Waterfall breakdown slides: bent plane → stretched UVs → noise2 → blend noise1 → add → opacity noise → displacement → deformed disk → foam2 → rainbow.",
+        "techniqueIds": [
+          "layered-waterfall-sheet"
+        ],
+        "disposition": "trial recipe recorded; shared waterfall_sheet + bamboo_spring basin/foam applied",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V39\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V39\\frames",
+          "frameCount": 13,
+          "sceneCuts": [
+            2.03
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V39\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.18,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 2.03,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 3.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.23,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.59,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.94,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 17.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 24.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.05,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          2.03
+        ],
+        "frameCount": 13,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V40",
+      "filename": "The basics of instanced rendering - Part 3 🧩.mp4",
+      "relativePath": "The basics of instanced rendering - Part 3 🧩.mp4",
+      "sha256": "af3eaf36b186619d40231cf1b74930154ec365b4409bc14b6a6f9e6e807d554a",
+      "bytes": 13142662,
+      "mtime": "2026-12-14T08:13:46.444Z",
+      "durationSeconds": 110.32,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "gpu-instancing",
+      "categories": [
+        "instancing",
+        "performance",
+        "repetition"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Instanced rendering explainer: one draw call for many flowers via per-instance data/type table and one shader with wind/palette branches.",
+        "techniqueIds": [],
+        "disposition": "already-implemented: instanced-vegetation-clusters/scatter + shared wind/palette",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V40\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V40\\frames",
+          "frameCount": 22,
+          "sceneCuts": [
+            5.1,
+            47.37,
+            51.83,
+            76.07,
+            80.13,
+            87.73,
+            96.33,
+            100.3,
+            106.3,
+            109.5
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V40\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 4.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.1,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 13.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.98,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 32.18,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 41.37,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 47.37,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 50.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 51.83,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 59.76,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 68.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 76.07,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 78.14,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 80.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 87.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 87.73,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 96.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 96.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 100.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 105.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 106.3,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 109.5,
+            "kind": "cut"
+          }
+        ],
+        "sceneCuts": [
+          5.1,
+          47.37,
+          51.83,
+          76.07,
+          80.13,
+          87.73,
+          96.33,
+          100.3,
+          106.3,
+          109.5
+        ],
+        "frameCount": 22,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V41",
+      "filename": "The water in my game mirrors the trees and the characters next to it. What should I explain next.mp4",
+      "relativePath": "The water in my game mirrors the trees and the characters next to it. What should I explain next.mp4",
+      "sha256": "2f3cf8746e29fe28c8f9032f4fa58370d67fa37f5177f8023f685991564b334a",
+      "bytes": 7146127,
+      "mtime": "2026-12-14T08:13:45.267Z",
+      "durationSeconds": 50.88,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "water-simulation-reflection",
+      "categories": [
+        "water",
+        "reflection",
+        "animation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Pixel-art devlog: planar mirrored reflection of trees/characters inverted in pond, weaker with depth, ripples move it and make rings.",
+        "techniqueIds": [
+          "stylized-planar-reflection"
+        ],
+        "disposition": "studied / backlog; not implemented (renderer pass risk)",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V41\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V41\\frames",
+          "frameCount": 14,
+          "sceneCuts": [
+            27.17,
+            35.13
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V41\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6.36,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 10.6,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.84,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.08,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.32,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.17,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 27.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 35.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 36.04,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.28,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 44.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 48.76,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          27.17,
+          35.13
+        ],
+        "frameCount": 14,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V42",
+      "filename": "What players see in our game vs. whats actually happening 👀#gamedev #indiegame #gameDont forg.mp4",
+      "relativePath": "What players see in our game vs. whats actually happening 👀#gamedev #indiegame #gameDont forg.mp4",
+      "sha256": "4b594dee73bdbf68c17679a051e1d79aca600815675aec2e18ccb1ca00755d3b",
+      "bytes": 5808138,
+      "mtime": "2026-12-12T01:55:32.622Z",
+      "durationSeconds": 41.92,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "What players see vs what's actually happening: split-screen of a third-person 3D grass meadow (player view) against wireframe/debug views of terrain and grass coverage, with clipped voiceover captions about rendering grass and not loading all of it; ends on a Steam store page + wishlist/follow prompt.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B23"
+        ],
+        "noiseFlag": true,
+        "noiseNote": "Promo/devlog hybrid that ends on a Steam wishlist CTA; captions are clipped fragments of a voiceover (audio untranscribed) so the technical explanation cannot be reconstructed. Technique hints only: grass system debug views and streaming/optimisation. Not combat, not P2/P3 depth. Flag as mostly promo for this archive.",
+        "contentCategories": [
+          "promo-devlog",
+          "grass-rendering",
+          "debug-visualization",
+          "steam-wishlist-cta"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V42\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V42\\frames",
+          "frameCount": 15,
+          "sceneCuts": [
+            18.47,
+            23.5,
+            37.23
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V42\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 1.75,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 5.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.73,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 12.23,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.72,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 19.21,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.71,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 23.5,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 26.2,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29.69,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 36.68,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.23,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 40.17,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          18.47,
+          23.5,
+          37.23
+        ],
+        "frameCount": 15,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V43",
+      "filename": "Winter in my game uses the same map and the same objects as summer. The snow comes from the rend.mp4",
+      "relativePath": "Winter in my game uses the same map and the same objects as summer. The snow comes from the rend.mp4",
+      "sha256": "5b5627152e6136e8f9377dcde38ece693ae06dcfb77e61350b48f168270e3658",
+      "bytes": 10791259,
+      "mtime": "2026-12-14T08:13:45.910Z",
+      "durationSeconds": 74.15,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P0",
+      "track": "seasonal-shared-map",
+      "categories": [
+        "weather",
+        "seasons",
+        "shared-materials"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P0",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Same map/objects in summer & winter: renderer-driven snow on roof planes/chimneys/gables/paving, snow depth, blizzard, dimmer/warmer lantern glow.",
+        "techniqueIds": [
+          "owner-material-snow-catch"
+        ],
+        "disposition": "trial applied: snowCatch on 14 new Sakura materials; Studio winter/snow verified",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V43\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V43\\frames",
+          "frameCount": 24,
+          "sceneCuts": [
+            6,
+            19.13,
+            25.47,
+            34.73,
+            35.33,
+            40.6,
+            45.53,
+            49.83,
+            53.63,
+            54.47,
+            59,
+            62.83
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V43\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.09,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 6,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 9.27,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 19.13,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 21.63,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 27.81,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.73,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 35.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 40.16,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 40.6,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 45.53,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 46.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 49.83,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 52.52,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.63,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 54.47,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 58.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 59,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 62.83,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 64.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 71.06,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          6,
+          19.13,
+          25.47,
+          34.73,
+          35.33,
+          40.6,
+          45.53,
+          49.83,
+          53.63,
+          54.47,
+          59,
+          62.83
+        ],
+        "frameCount": 24,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V44",
+      "filename": "Your AI game is boring. Heres the fix in 4 steps. 🎮1. Start prompt- Build a mobile-friendly th.mp4",
+      "relativePath": "Your AI game is boring. Heres the fix in 4 steps. 🎮1. Start prompt- Build a mobile-friendly th.mp4",
+      "sha256": "d22a1b5e49dd9295641ce9c1289661b2fde1b090b295e006ac7652cb1b4f8363",
+      "bytes": 8068431,
+      "mtime": "2026-12-14T08:13:45.317Z",
+      "durationSeconds": 72.64,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "workflow-marketing-archive",
+      "categories": [
+        "workflow",
+        "presentation"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive-noise",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Your AI game is boring — fix it in 4 steps: start prompt (idea card kept for later), fun + beauty pass, juice pass ('ask for each by name': screen shake on hits, particles on pickups, a sound for every action, a tight feedback loop), iterate ('make it a LOT more fun'); ends with prompt-pack X post and follow/comment CTA.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B13"
+        ],
+        "noiseFlag": true,
+        "noiseNote": "AI-game workflow/prompt-pack marketing ('vibecode'): 4-step prompting method wrapped around a promo for a free prompt pack; no manual technique is demonstrated (the model does the work). Flag as workflow/promo; only the explicit 'juice' checklist is a reusable nugget.",
+        "contentCategories": [
+          "ai-workflow",
+          "prompt-pack",
+          "marketing",
+          "juice-checklist-nugget"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V44\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V44\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V44\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.03,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 9.08,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 21.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 27.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 33.29,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 39.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 45.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 51.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 57.51,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 63.56,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 69.61,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V45",
+      "filename": "Your boss fight starts… but the entrance feels BORING 💀5 ways to make your boss entry feel EPIC.mp4",
+      "relativePath": "Your boss fight starts… but the entrance feels BORING 💀5 ways to make your boss entry feel EPIC.mp4",
+      "sha256": "cb180ea0d0a1c33c1eea6c5b62aa55afd9b9f7f5e3956c9f63fd52254cb672f8",
+      "bytes": 6911393,
+      "mtime": "2026-12-12T01:58:12.827Z",
+      "durationSeconds": 76,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Why boss fights feel epic — make the entrance count in 8 steps: lock the arena (no way back) → build-up wait → slow reveal → slam the name card on screen → boss bar → heavy/slow music → scale up with ground-shaking steps → roar that blasts dust and makes the whole arena react.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B11"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive 8-step boss-entrance presentation breakdown (@MOTIONBYKRIT) with BEFORE/AFTER recap; ends with 'PART TWO…' teaser. Music described by caption only.",
+        "contentCategories": [
+          "combat",
+          "boss-intro",
+          "presentation",
+          "game-feel",
+          "3d"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V45\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V45\\frames",
+          "frameCount": 15,
+          "sceneCuts": [
+            4.43,
+            62.93,
+            66.33
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V45\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.43,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 9.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 15.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 22.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 34.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 41.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 47.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.83,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 60.17,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 62.93,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 66.33,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 66.5,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 72.83,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          4.43,
+          62.93,
+          66.33
+        ],
+        "frameCount": 15,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V46",
+      "filename": "Your boss finally dies_. but the kill feels BORING 😴11 ways to make your boss kill feel SO GOO.mp4",
+      "relativePath": "Your boss finally dies_. but the kill feels BORING 😴11 ways to make your boss kill feel SO GOO.mp4",
+      "sha256": "3575fa9f553a904e4c88cd98369da4361ec15a11b9909f57e6ca0b6dcbf32f7d",
+      "bytes": 10492650,
+      "mtime": "2026-12-12T01:58:12.981Z",
+      "durationSeconds": 99.19,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "Why a boss kill feels good (filename: 11 ways): baseline plain kill → named boss bar with checkpoint/immune phase transition → new moves → minions → twist (fire left behind, throws in threes, delayed slam) → desperation (hit the core before it blows) → mercy → slow-motion frozen final hit ('24!') → death with lingering core glow → reward: core is yours and the way out opens.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B11"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Substantive boss-kill breakdown (@MOTIONBYKRIT; '11 ways' per filename). Sampled frames capture baseline + badges 2–10 + an 11th reward beat; badge for step 7 was not captured between 62.0 s and 70.3 s — flagged honestly, not invented.",
+        "contentCategories": [
+          "combat",
+          "boss-kill",
+          "presentation",
+          "game-feel",
+          "3d",
+          "hud"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V46\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V46\\frames",
+          "frameCount": 16,
+          "sceneCuts": [
+            4.43,
+            78.73,
+            90.93,
+            93.37
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V46\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 4.13,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.43,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 12.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.66,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 28.93,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.2,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 45.46,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 53.73,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 61.99,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 70.26,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 78.53,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 78.73,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 86.79,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 90.93,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 93.37,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 95.06,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          4.43,
+          78.73,
+          90.93,
+          93.37
+        ],
+        "frameCount": 16,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V47",
+      "filename": "Your dash works_. but it looks like sliding on ice 🧊 5 steps to make it feel FAST.Save this fo.mp4",
+      "relativePath": "Your dash works_. but it looks like sliding on ice 🧊 5 steps to make it feel FAST.Save this fo.mp4",
+      "sha256": "47d2af1d45e739e7a9b823f33d4dcf2a2baa02fb06460b07d6822e906b3302ca",
+      "bytes": 3008320,
+      "mtime": "2026-12-12T01:58:11.666Z",
+      "durationSeconds": 69.1,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P3",
+      "track": "combat-game-feel-archive",
+      "categories": [
+        "combat",
+        "game-feel",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed-archive",
+        "reportSection": "P3",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "reportDetail": "research/video-analysis-p2-p3.md (local recovery)",
+        "oneLiner": "How to make a dash feel fast (5 steps + bonus): wind-up lean-back → squash & stretch → whoosh + skid sound cues → fading ghost afterimages → screen streaks + dust kick at the start; bonus: let the camera lead.",
+        "techniqueIds": [],
+        "backlogRefs": [
+          "P2P3-B05"
+        ],
+        "noiseFlag": false,
+        "noiseNote": "Clean 5-step + bonus dash-feel breakdown (@MOTIONBYKRIT); reference-style labels; ends with save/like/comment CTA. Sound cues are on-screen comic labels and captions only (audio unverified).",
+        "contentCategories": [
+          "movement",
+          "dash",
+          "game-feel",
+          "vfx",
+          "animation",
+          "squash-and-stretch",
+          "afterimages",
+          "speed-lines"
+        ],
+        "transcription": "blocked: audio extracted locally; no authorised local ASR; visible captions/frames only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V47\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V47\\frames",
+          "frameCount": 12,
+          "sceneCuts": []
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V47\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 2.88,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 8.64,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 14.4,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 20.15,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 25.91,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 31.67,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 37.43,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 43.19,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 48.95,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 54.7,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 60.46,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 66.22,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [],
+        "frameCount": 12,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    },
+    {
+      "id": "V48",
+      "filename": "Your game’s rain is just grey lines. Here are 7 weather effects that make it feel alive 🌧️⛈️❄️🌫️.mp4",
+      "relativePath": "Your game’s rain is just grey lines. Here are 7 weather effects that make it feel alive 🌧️⛈️❄️🌫️.mp4",
+      "sha256": "1551ad77ed0093a3df7ad15d12a26d2b997936e609b7b65bcde81171a45e36ca",
+      "bytes": 8612593,
+      "mtime": "2026-12-12T01:55:32.792Z",
+      "durationSeconds": 90.69,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "codec": "h264",
+      "audioStreams": 1,
+      "subtitleStreams": 0,
+      "priority": "P1",
+      "track": "weather-feedback",
+      "categories": [
+        "weather",
+        "rain",
+        "particles",
+        "feedback"
+      ],
+      "existingLearningStatus": "new-not-studied",
+      "learning": {
+        "status": "analyzed",
+        "reportSection": "P1",
+        "report": "reports/learning/technic/ANALYSIS.md",
+        "oneLiner": "Seven weather effects: angled rain/splashes/ripples, thunderstorm flash/sound, hail, snow accumulation, layered fog, wind bend/leaf blow, heatwave sun, bonus rainbow.",
+        "techniqueIds": [
+          "owner-material-snow-catch"
+        ],
+        "disposition": "partially existing (rain/snow/wetness/wind); snowCatch trial applied to Sakura; hail/fog/heat/rainbow backlog",
+        "transcription": "blocked: audio track extracted locally, no authorised local ASR and no embedded subtitles; observations from visible frames/captions only",
+        "evidence": {
+          "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V48\\contact-sheet.jpg",
+          "localFramesDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V48\\frames",
+          "frameCount": 16,
+          "sceneCuts": [
+            4.27,
+            26.43,
+            29.53,
+            81.67
+          ]
+        }
+      },
+      "contentStatus": "unchanged",
+      "duplicateOf": null,
+      "analysis": {
+        "contactSheet": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-video-learning\\V48\\contact-sheet.jpg",
+        "frames": [
+          {
+            "timestamp": 3.78,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 4.27,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 11.34,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 18.89,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 26.43,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 26.45,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 29.53,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 34.01,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 41.57,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 49.12,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 56.68,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 64.24,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 71.8,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 79.35,
+            "kind": "uniform"
+          },
+          {
+            "timestamp": 81.67,
+            "kind": "cut"
+          },
+          {
+            "timestamp": 86.91,
+            "kind": "uniform"
+          }
+        ],
+        "sceneCuts": [
+          4.27,
+          26.43,
+          29.53,
+          81.67
+        ],
+        "frameCount": 16,
+        "audioExtracted": true,
+        "audioChannels": 1,
+        "embeddedSubtitleExtracted": false
+      }
+    }
+  ]
+}

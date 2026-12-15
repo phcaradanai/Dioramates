@@ -52,16 +52,20 @@ recorded implementation instead of writing a second one**.
 
 | Technique | Category | Status | v | Sources |
 |---|---|---|---|---|
+| `autumn-leaf-lifecycle` | behavior-environment | trial | 1 | Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only); Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s) (study-only); Dioramates reactive-surface-memory, shared wind field, leaf pool, floating-debris, ripples and water (first-party) |
 | `creature-weather-state` | behavior-environment | trial | 1 | P03 brief WP5: creature wetness/snow, shake-off, environment-driven reactions (first-party) |
+| `modular-kit-diorama-composition` | behavior-environment | trial | 2 | Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only); Dioramates scene schema, Sakura builders and owner-tree policy (first-party) |
 | `personality-and-sleep-hysteresis` | behavior-environment | studied | 1 | paulrobello/small-world (idea-only) |
-| `reactive-surface-memory` | behavior-environment | trial | 1 | Three.js compute rain (idea-only); Penev interactive grass (idea-only) |
+| `reactive-surface-memory` | behavior-environment | trial | 2 | Three.js compute rain (idea-only); Penev interactive grass (idea-only) |
+| `seasonal-habitat-atmosphere` | behavior-environment | trial | 1 | Dioramates PocketWorld, terrain waterParams, shared environment.vfx defaults (first-party); Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only) |
 | `snow-footprint-refill` | behavior-environment | trial | 1 | Pocket Biomes reactive surface memory (first-party) |
 | `stimulus-driven-reactions` | behavior-environment | trial | 2 | paulrobello/small-world (personality and sleepiness hysteresis, second-hand summary) (idea-only) |
 | `gait-foot-lock` | creature-expression-animation | validated | 1 | Milestone 02 gait and inertia design (first-party; the spring is the standard damped spring) (first-party) |
 | `spring-secondary-motion` | creature-expression-animation | trial | 3 | Classic animation principles (anticipation, follow-through, settle) (first-party) |
+| `telegraphed-anticipation-hold-feedback` | creature-expression-animation | studied | 1 | how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s) (study-only); How do games make a level up feel satisfying — V13 (45.0 s) & How to make level ups feel good (5 steps) — V29 (40.5 s) (study-only); How to make spin wheels feel good (5 steps) — V31 (45.6 s) & How do games make mining feel satisfying — V16 (41.2 s) (study-only) |
 | `ao-gbuffer-filter` | lighting-shadows-ao | validated | 2 | three.js GTAOPass (examples/jsm/postprocessing, r187) (adapted); scottstts/Threejs-Awesome-Graphics-Agent-Skills (idea-only); Milestone 02 isolation experiments (AO output switched to its normal buffer) (first-party) |
 | `ground-shade-bake` | lighting-shadows-ao | trial | 1 | three.js docs: DataTexture (idea-only); Milestone 02 static-shadow-bake study (see static-shadow-bake) (first-party) |
-| `baked-depth-impostor` | materials-gradients | trial | 1 | Octahedral and multi-view impostors, a widely used real-time technique (idea-only) |
+| `baked-depth-impostor` | materials-gradients | trial | 2 | Octahedral and multi-view impostors, a widely used real-time technique (idea-only) |
 | `creature-focus-cutaway` | materials-gradients | trial | 1 | Ordered (Bayer) dithering, a textbook technique (idea-only) |
 | `restrained-vertex-gradients` | materials-gradients | studied | 1 | three.js docs: color management (idea-only); Pocket Biomes geometry.bakeAO (first-party) |
 | `alternating-ab-desktop-perf` | performance-optimization | validated | 1 | Milestone 02 measurements (a stored baseline that was not reproducible, and a first A/B that did not reproduce) (first-party) |
@@ -74,11 +78,15 @@ recorded implementation instead of writing a second one**.
 | `nimbus-cloud-shell` | rounded-geometry | trial | 1 | Nimbus body form 05 and collection catalog (first-party) |
 | `noctule-rounded-cube` | rounded-geometry | trial | 1 | Noctule catalog and lavender cube reference (first-party) |
 | `instanced-vegetation-clusters` | vegetation-placement | trial | 3 | three.js docs: InstancedMesh (idea-only); paulrobello/small-world (idea-only); Milestone 02 scatter experiments (uniform vs clumped, same seed, same camera) (first-party) |
-| `object-local-accumulation` | vegetation-placement | trial | 1 | P03 local weather breakdown, video 17 (idea-only) |
-| `floating-debris` | water-wind-vfx | trial | 1 | Pocket Biomes pond and shared wind (first-party) |
+| `object-local-accumulation` | vegetation-placement | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
+| `floating-debris` | water-wind-vfx | trial | 2 | Pocket Biomes pond and shared wind (first-party) |
+| `layered-waterfall-sheet` | water-wind-vfx | trial | 2 | So many layers go into making good VFX — waterfall breakdown (Unreal, @JangaFX) — game-learning/technic V39 (2026-12-14, 28.2 s) (study-only); Dioramates waterfall_sheet shader path and water surface (first-party) |
+| `owner-material-snow-catch` | water-wind-vfx | trial | 2 | Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s) (study-only); Dioramates reactive-surface-memory, snowCatch materials and nightEmissive (first-party) |
 | `rain-ripple-field` | water-wind-vfx | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
-| `ripple-on-contact` | water-wind-vfx | trial | 3 | Pocket Biomes water shader (uRipples) (first-party) |
+| `ripple-on-contact` | water-wind-vfx | trial | 4 | Pocket Biomes water shader (uRipples) (first-party) |
 | `shared-wind-field` | water-wind-vfx | trial | 2 | Project vertex wind (materials.ts) before P03 (idea-only) |
+| `stylized-planar-reflection` | water-wind-vfx | studied | 2 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only) |
+| `stylized-water-reflection-sheen` | water-wind-vfx | trial | 1 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only); Dioramates water shader, terrain waterParams and shared ripples/debris (first-party) |
 <!-- bible:end technique-index -->
 
 ## Research log
@@ -112,6 +120,7 @@ skills are registered in `content/skills.json` (ADR 0021); the validator rejects
 | [three.quarks](https://github.com/Alchemist0823/three.quarks) | MIT | read | no | The batched WebGL particle engine is suitable for authoring effects. Retained the existing fixed pools: the essential weather requirement is surface-hit routing, rather than a different emitter. |
 | [three.quarks editor](https://github.com/Alchemist0823/three.quarks-editor) | MIT | read | no | The linked repository is archived. Kept parameter editing in Studio against the shared runtime instead of importing an editor asset format. |
 | [Playwright](https://github.com/microsoft/playwright) | Apache-2.0 | read | no | Browser automation is useful for visual and interaction checks; use the installed Chromium browser controller and the existing Electron self-test rather than adding another browser dependency. |
+| Dioramates local technique video library — game-learning/technic (48 MP4s, 410,153,250 bytes) | unknown (third-party short-form study material; no code copied) | read | no | Indexed by tools/learning/technic-index.mjs (48 unique SHA-256, 0 duplicates, 0 embedded subtitles, audio extracted but not transcribed — no local ASR). 692 keyframes/48 contact sheets inspected; P0/P1 by lead, P2/P3 by dedicated analyst. 3 Trial recipes + 3 Studied/backlog records added; existing water/instancing/ground/snow systems reused; no combat/progression features added. Reports: reports/learning/technic/. |
 <!-- bible:end research-log -->
 
 ## Validated techniques

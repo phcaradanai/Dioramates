@@ -1,0 +1,54 @@
+{
+  "id": "sakura_ornamental",
+  "label": "Owner Sakura — ornamental garden accent derivative",
+  "policy": "AGENTS.md Mandatory Tree Asset Reuse Policy: owner-supplied Sakura only; no generated tree geometry",
+  "sourceOwner": {
+    "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+    "runtimeMaster": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+    "runtimeId": "v3",
+    "recipe": "assets/environment/visuals/tree_v3/impostor.json"
+  },
+  "transformation": "uniform root-node scale only; meshes/materials/textures/animations untouched",
+  "targetHeightM": 1.16,
+  "scaleFactor": 0.3412725060441991,
+  "boundsBeforeM": {
+    "min": [
+      -1.8549946546554565,
+      0.0005324839730747044,
+      -1.8399032354354858
+    ],
+    "max": [
+      1.8559718132019043,
+      3.399575710296631,
+      1.8394067287445068
+    ],
+    "dimensions": [
+      3.710966467857361,
+      3.399043226323556,
+      3.6793099641799927
+    ]
+  },
+  "boundsAfterM": {
+    "min": [
+      -0.6330586744928614,
+      0.00018172213991957622,
+      -0.6279083880358983
+    ],
+    "max": [
+      0.63339215183881,
+      1.1601817221399195,
+      0.6277389439532003
+    ],
+    "dimensions": [
+      1.2664508263316714,
+      1.16,
+      1.2556473319890986
+    ]
+  },
+  "sourceSha256": "c6fa05af332fe48387fc0f4c894aaf2a258ae57ddc26258fe75214e389129cb1",
+  "derivedSha256": "10908100a65976217f3733c8f04403f1468eab84f00efcaf660a1647ce2ef8f0",
+  "sourceBytes": 12553532,
+  "derivedBytes": 12553668,
+  "generatedAt": "2026-12-15T08:41:19.615Z",
+  "tool": "tools/trees/sakura_ornamental.mjs"
+}

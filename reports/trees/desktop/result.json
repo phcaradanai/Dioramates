@@ -1,0 +1,525 @@
+{
+  "runtime": "Electron desktop.html (production Vite build)",
+  "sandbox": true,
+  "generatedAt": "2026-12-13T09:24:28.639Z",
+  "buildExitCode": 0,
+  "captureExitCode": 0,
+  "checks": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    "hybridTest": {
+      "command": "npx vitest run tests/hybrid.test.ts",
+      "exitCode": 0
+    }
+  },
+  "desktopBaseline": {
+    "trees": ["v1", "v2", "v3", "v4"],
+    "worldTreeMotionActive": false,
+    "renderPass": true,
+    "consoleErrors": 0,
+    "screenshots": ["v1.png", "v2.png", "v3.png", "v4.png"]
+  },
+  "studioTreeLab": {
+    "runtime": "Studio Vite page, existing TreeLabView.loadTree() processed runtime pane",
+    "frameIntervalMs": 700,
+    "trees": [
+      {
+        "id": "cactus",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7696000000014926,
+        "elapsedAfter": 1.4882000000029887,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 110616, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "6cb9cdd5b622f4ccd829dadb20e4cc3aa888a945718d34570f5d366da3c898c8",
+        "secondFrameSha256": "91e898c27a2c407120735f94be383c2d62c0cbcd213d84f89718d42ef6f9eaf6",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-cactus.png"
+      },
+      {
+        "id": "coconut",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7986000000089382,
+        "elapsedAfter": 1.5158000000119216,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 110175, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "d1cb0e48703fd57463c9b4e7148340de5652aa261a5c5a41fe821bf93249e733",
+        "secondFrameSha256": "d84b7851fc573f85b8c6929ef69c583a905def071264365a48e323844fe096c7",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-coconut.png"
+      },
+      {
+        "id": "dungeon",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7917000000029795,
+        "elapsedAfter": 1.5100000000000007,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 125303, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "4f9b45a31f96466c151827e4de8d4cff36dd08a0801260ddc588d9a57670b095",
+        "secondFrameSha256": "44f213f0c2b2ce4e2d9307590efa2ce1b4039c57de08465d1ce596c0e8e1accd",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-dungeon.png"
+      },
+      {
+        "id": "grape",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7812000000029808,
+        "elapsedAfter": 1.500900000005962,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 120619, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "08218a5d87d1ce4f029e404f5abca04c49433a34cc04f599d4af4680723c4ac1",
+        "secondFrameSha256": "8c31b293af082b65b8c903844d6366d41c250d659578fd275cae0440f7a705c",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-grape.png"
+      },
+      {
+        "id": "hollow",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7832999999970198,
+        "elapsedAfter": 1.5015,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 114760, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "c041a358d2977193d6686869b07b761d9d597ab8c7b220cdabd3b4b5b3dcb819",
+        "secondFrameSha256": "2cbf0440834fa940b8c6929ef69c583a905def071264365a48e323844fe096c7",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-hollow.png"
+      },
+      {
+        "id": "mushroom",
+        "treeMotionMode": "B",
+        "elapsedBefore": 0.7834999999925474,
+        "elapsedAfter": 1.5191999999955286,
+        "motionAdvanced": true,
+        "windAttribute": { "name": "_wind", "count": 111891, "itemSize": 4 },
+        "canvas": [940, 542],
+        "firstFrameSha256": "77873370bbf9224cfb692984fbddf9cf648dde5abc0ff3877012a5bbb3a75fb9",
+        "secondFrameSha256": "bd42150491460a0e429da436f5c5d45de054fab2bb61a4c987c9267b4fedc645",
+        "framesDiffer": true,
+        "screenshot": "reports/trees/desktop/tree-lab-mushroom.png"
+      }
+    ]
+  },
+  "trees": [
+    {
+      "capture": "v1",
+      "trees": [
+        "v1"
+      ],
+      "screenshot": "reports/trees/desktop/v1.png",
+      "sizeBytes": 67651,
+      "changedPixelCount": 378,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_v1",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v1/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v1.fidelity.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "v2",
+      "trees": [
+        "v2"
+      ],
+      "screenshot": "reports/trees/desktop/v2.png",
+      "sizeBytes": 62603,
+      "changedPixelCount": 699,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_v2",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v2.fidelity.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "v3",
+      "trees": [
+        "v3"
+      ],
+      "screenshot": "reports/trees/desktop/v3.png",
+      "sizeBytes": 65642,
+      "changedPixelCount": 583,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_v3",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v3/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v3.fidelity.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "v4",
+      "trees": [
+        "v4"
+      ],
+      "screenshot": "reports/trees/desktop/v4.png",
+      "sizeBytes": 58309,
+      "changedPixelCount": 703,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_v4",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v4/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v4.fidelity.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "cactus",
+      "trees": [
+        "cactus"
+      ],
+      "screenshot": "reports/trees/desktop/cactus.png",
+      "sizeBytes": 65227,
+      "changedPixelCount": 922,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_cactus",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_cactus.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "coconut",
+      "trees": [
+        "coconut"
+      ],
+      "screenshot": "reports/trees/desktop/coconut.png",
+      "sizeBytes": 60423,
+      "changedPixelCount": 5,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_coconut",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_coconut.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "dungeon",
+      "trees": [
+        "dungeon"
+      ],
+      "screenshot": "reports/trees/desktop/dungeon.png",
+      "sizeBytes": 66778,
+      "changedPixelCount": 10,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_dungeon",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_dungeon.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "grape",
+      "trees": [
+        "grape"
+      ],
+      "screenshot": "reports/trees/desktop/grape.png",
+      "sizeBytes": 62210,
+      "changedPixelCount": 29,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_grape",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_grape.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "hollow",
+      "trees": [
+        "hollow"
+      ],
+      "screenshot": "reports/trees/desktop/hollow.png",
+      "sizeBytes": 57247,
+      "changedPixelCount": 1,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_hollow",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_hollow.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "mushroom",
+      "trees": [
+        "mushroom"
+      ],
+      "screenshot": "reports/trees/desktop/mushroom.png",
+      "sizeBytes": 62218,
+      "changedPixelCount": 14,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_mushroom",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_mushroom.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    },
+    {
+      "capture": "lineup",
+      "trees": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "cactus",
+        "coconut",
+        "dungeon",
+        "grape",
+        "hollow",
+        "mushroom"
+      ],
+      "screenshot": "reports/trees/desktop/lineup.png",
+      "sizeBytes": 113394,
+      "changedPixelCount": 215,
+      "wholeWindowPixelDifferenceObserved": true,
+      "renderPass": true,
+      "treeMotionActive": false,
+      "windPass": false,
+      "consolePass": true,
+      "overallPass": false,
+      "render": {
+        "props": [
+          {
+            "id": "hybrid_tree_v1",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v1/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v1.fidelity.glb"
+          },
+          {
+            "id": "hybrid_tree_v2",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v2.fidelity.glb"
+          },
+          {
+            "id": "hybrid_tree_v3",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v3/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v3.fidelity.glb"
+          },
+          {
+            "id": "hybrid_tree_v4",
+            "representation": "mesh",
+            "recipe": "assets/environment/visuals/tree_v4/impostor.json",
+            "mesh": "assets/environment/tree-lab/tree_v4.fidelity.glb"
+          },
+          {
+            "id": "hybrid_tree_cactus",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_cactus.runtime.glb"
+          },
+          {
+            "id": "hybrid_tree_coconut",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_coconut.runtime.glb"
+          },
+          {
+            "id": "hybrid_tree_dungeon",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_dungeon.runtime.glb"
+          },
+          {
+            "id": "hybrid_tree_grape",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_grape.runtime.glb"
+          },
+          {
+            "id": "hybrid_tree_hollow",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_hollow.runtime.glb"
+          },
+          {
+            "id": "hybrid_tree_mushroom",
+            "representation": "mesh",
+            "recipe": null,
+            "mesh": "assets/environment/tree-lab/tree_mushroom.runtime.glb"
+          }
+        ],
+        "treeMotion": [],
+        "canvas": [
+          460,
+          430
+        ]
+      },
+      "consoleErrors": [],
+      "shellErrors": []
+    }
+  ]
+}

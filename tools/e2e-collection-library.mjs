@@ -311,7 +311,7 @@ try {
     await dialog.getByRole('button', { name: 'Close', exact: true }).click();
     return 'assembled habitat rendered; selected tile changed preview';
   });
-  await step('Ten tree runtime previews and all-tree metric group', async () => {
+await step('Fifteen tree runtime previews and all-tree metric group', async () => {
     await page.getByLabel('Search inventory').fill('');
     await navButton('Vegetation').click();
     const treeShots = [];

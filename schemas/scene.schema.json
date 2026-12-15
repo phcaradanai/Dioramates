@@ -209,6 +209,424 @@
       "minimum": 0,
       "maximum": 3
     },
+    "treeSelection": {
+      "description": "Selected owner tree asset(s) and their sources for this habitat (Mandatory Tree Asset Reuse Policy)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object id placed in this habitat scene"
+          },
+          "role": {
+            "type": "string",
+            "description": "Landmark, grove, ornamental accent, placeholder..."
+          },
+          "source": {
+            "type": "string",
+            "description": "Owner-supplied source file, or \"none\" with a reported-missing note"
+          },
+          "runtime": {
+            "description": "Runtime or derived mesh actually displayed, where applicable",
+            "type": "string"
+          },
+          "representation": {
+            "type": "string",
+            "description": "Display representation and recipe, if any"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "candidate",
+              "approved",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "role",
+          "source",
+          "representation",
+          "status"
+        ]
+      }
+    },
+    "atmosphere": {
+      "description": "Optional seasonal atmosphere profile (season/hour, shared leaf/floating/water overrides); omitted = shared world defaults",
+      "type": "object",
+      "properties": {
+        "defaultSeason": {
+          "description": "Season preview the habitat opens with; Studio/Desktop weather previews still override it and \"World cycle\" returns to the shared cycle",
+          "type": "string",
+          "enum": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
+        },
+        "startHour": {
+          "description": "Initial clock hour for this habitat (the shared clock still advances)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "leaves": {
+          "description": "Per-habitat overrides for the shared falling-leaf field (still pooled, instanced and quality-scaled)",
+          "type": "object",
+          "properties": {
+            "cap": {
+              "default": 90,
+              "description": "Most leaves in the air or resting on the ground as a particle at once (instanced, no physics bodies)",
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 256
+            },
+            "size": {
+              "default": 3.4,
+              "description": "Visual scale of a leaf particle at the diorama presentation; the physical falling model is untouched. 3.4 renders a ~0.2 m blade ≈ 7 px at the 460x430 desktop scale (35 px/m)",
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 6
+            },
+            "drag": {
+              "default": 2.4,
+              "description": "How fast (1/s) a leaf takes up the local wind: a kicked leaf loses its throw at this rate",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 10
+            },
+            "tumble": {
+              "default": 1,
+              "description": "How much the air slipping past a leaf spins it and swings it side to side",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "updraft": {
+              "default": 0.55,
+              "description": "Upward speed (m/s) a leaf gains in a full gust front",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "gustCarry": {
+              "default": 6,
+              "description": "How much a full gust adds to the calm drift of a falling leaf (multiples of the drift)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "detachThreshold": {
+              "default": 0.35,
+              "description": "Local gust strength at which a tree or a flower patch lets go of a burst of leaves or petals",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "detachBurst": {
+              "default": 14,
+              "description": "Leaves or petals one source releases per gust front, before the quality scale",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "liftThreshold": {
+              "default": 0.55,
+              "description": "Local gust strength above which a gust picks settled litter off the ground",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "liftPerSecond": {
+              "default": 6,
+              "description": "Most litter particles a gust lifts per second (they come out of the pool, so the cap still holds)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "liftTake": {
+              "default": 0.1,
+              "description": "Ground litter (0..1 of a tile cell) one lifted particle carries away and later puts back down",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "settledDark": {
+              "default": 0.22,
+              "description": "How much darker than the airborne palette a settled leaf renders: the ground-contact tone",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "settledDesat": {
+              "default": 0.35,
+              "description": "How much of its colour a settled leaf loses toward grey: damp resting litter, not fresh canopy",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rateScale": {
+              "description": "Multiplier on each plant's authored leaf emission rate (autumn leaf-fall)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "groundLife": {
+              "description": "Seconds a landed leaf rests visibly before it fades",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "fallSpeed": {
+              "description": "Terminal fall speed (m/s) of a leaf particle",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 2
+            },
+            "flutter": {
+              "description": "Side-to-side flutter of a falling leaf",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "life": {
+              "description": "Seconds a leaf particle lives in the air",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "landRipple": {
+              "description": "Ripple strength when a leaf lands on water",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          }
+        },
+        "floating": {
+          "description": "Per-habitat overrides for the shared floating-debris pool",
+          "type": "object",
+          "properties": {
+            "cap": {
+              "default": 48,
+              "description": "Pooled floating pieces per pond (one instanced draw call)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96
+            },
+            "ambientMax": {
+              "default": 10,
+              "description": "Most pieces the bank wind may add itself (landed leaves can use the rest of the cap)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "initial": {
+              "default": 5,
+              "description": "Pieces already floating on a pond when it first appears",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "shoreRate": {
+              "default": 3.6,
+              "description": "Pieces per minute the wind blows from the upwind bank onto the water at full litter",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "drag": {
+              "default": 0.55,
+              "description": "Share of the wind the water holds back: drift = current + wind x (1 - drag)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "windDrift": {
+              "default": 0.55,
+              "description": "World wind speed to surface drift speed",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "current": {
+              "default": {
+                "speed": 0.035,
+                "swirl": 0.8
+              },
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "default": 0.035,
+                  "description": "Peak speed (m/s) of the slow surface current",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.3
+                },
+                "swirl": {
+                  "default": 0.8,
+                  "description": "How much the current turns around the pond instead of running straight",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                }
+              }
+            },
+            "shoreRepel": {
+              "default": 0.2,
+              "description": "Peak speed (m/s) the surface pushes pieces off the bank, so wind never pins them to it",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.6
+            },
+            "shoreRange": {
+              "default": 0.4,
+              "description": "Distance from the bank (m) over which that push fades in",
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.8
+            },
+            "leeReturn": {
+              "default": 1.5,
+              "description": "How strongly the wind drift is cancelled near the lee bank (1 = none left there, >1 = a return flow), so pieces circulate",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "spin": {
+              "default": 0.45,
+              "description": "Peak yaw rate (rad/s)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "bob": {
+              "default": 0.045,
+              "description": "Bob height (m); the piece never dips below the surface. 0.045 reads as 1-2 px at the 460x430 desktop scale (36 px/m)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.08
+            },
+            "lifeOnWater": {
+              "default": 90,
+              "description": "Seconds a piece floats before it starts to fade",
+              "type": "number",
+              "minimum": 1
+            },
+            "fade": {
+              "default": 3,
+              "description": "Seconds the fade-out takes (it shrinks into the water)",
+              "type": "number",
+              "minimum": 0.1
+            },
+            "size": {
+              "default": 3.4,
+              "description": "Scale of a floating piece against a falling one; 3.4 keeps floaters legible next to vfx.leaves.size 3.4",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 6
+            },
+            "petalChance": {
+              "default": 0.35,
+              "description": "Chance a blown-on piece is a petal",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "wetShade": {
+              "default": 0.55,
+              "description": "Wet look of a floating piece: darkening and desaturation against the dry airborne palette",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "leafColors": {
+              "default": [
+                "leaf_autumn_a",
+                "leaf_autumn_b",
+                "leaf_green_a",
+                "leaf_green_b"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            },
+            "petalColors": {
+              "default": [
+                "leaf_sakura_a",
+                "leaf_sakura_b"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            }
+          }
+        },
+        "water": {
+          "description": "Per-habitat pond look overrides (palette colours + reflection sheen); global vfx.water remains the default",
+          "type": "object",
+          "properties": {
+            "shallow": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "deep": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "foam": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.5
+            },
+            "envIntensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2.5
+            },
+            "reflectionColor": {
+              "description": "Warm canopy/sky sheen colour layered over the water's IBL reflection",
+              "type": "string",
+              "minLength": 1
+            },
+            "reflectionStrength": {
+              "description": "Strength of the Fresnel-weighted stylized reflection sheen (0 = off, the default for older scenes)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
     "compositions": {
       "type": "object",
       "properties": {

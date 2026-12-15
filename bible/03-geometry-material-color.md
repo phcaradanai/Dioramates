@@ -90,6 +90,19 @@ Tile caps, soil, stones, paths
 | `nest_basket` | `#E6B87A` | 0.81 / 0.095 / 74 | Cozy Nest woven golden basket |  |
 | `nest_cushion` | `#F7D79E` | 0.89 / 0.081 / 82 | Cozy Nest tufted sleeping cushion |  |
 | `sand` | `#F1DCAA` | 0.9 / 0.069 / 88 | Pond bank |  |
+| `vermilion_wood` | `#D47A6C` | 0.67 / 0.115 / 30 | Vermilion painted wood (bridge, pavilion frames) |  |
+| `vermilion_wood_dark` | `#B85F54` | 0.59 / 0.117 / 28 | Vermilion shaded wood (rails, stringers, posts) |  |
+| `roof_slate` | `#948E99` | 0.66 / 0.017 / 310 | Warm slate roof tiles |  |
+| `roof_slate_dark` | `#78727E` | 0.56 / 0.02 / 308 | Slate roof ridges and shadow ribs |  |
+| `roof_coral` | `#DC9A84` | 0.75 / 0.086 / 39 | Dusty coral tea-hut roof planks |  |
+| `roof_coral_dark` | `#C57D6B` | 0.66 / 0.094 / 35 | Coral roof ribs and shaded underside |  |
+| `plaster_cream` | `#F4E7CE` | 0.93 / 0.036 / 84 | Warm cream plaster wall and paper panels |  |
+| `basin_stone` | `#CFC6B5` | 0.83 / 0.025 / 83 | Warm beige basin and lantern stone |  |
+| `basin_stone_dark` | `#B0A796` | 0.73 / 0.026 / 83 | Shaded basin stone and carving accents |  |
+| `zen_sand` | `#EFE0BF` | 0.91 / 0.046 / 86 | Raked zen garden sand |  |
+| `zen_sand_dark` | `#DCC9A5` | 0.84 / 0.053 / 83 | Raked sand furrows and shadow ridges |  |
+| `rope_tan` | `#D9B98A` | 0.8 / 0.072 / 77 | Bridge and lantern-post rope |  |
+| `hollow_bark_shadow` | `#5F4237` | 0.41 / 0.044 / 42 | Deep interior of hollow log and bark creases |  |
 
 #### flora
 
@@ -133,6 +146,17 @@ Trees, bushes, flowers, mushrooms
 | `reed_head` | `#B5805A` | 0.64 / 0.084 / 56 | Cattail heads |  |
 | `lily_pad` | `#73C27F` | 0.75 / 0.124 / 148 | Lily pads |  |
 | `lily_flower` | `#FFD0E2` | 0.9 / 0.057 / 353 | Water lily |  |
+| `bamboo_green` | `#9CB86A` | 0.74 / 0.108 / 125 | Bamboo culm green |  |
+| `bamboo_dark` | `#76924C` | 0.62 / 0.102 / 127 | Bamboo nodes, shaded culms |  |
+| `bamboo_leaf` | `#B5D181` | 0.82 / 0.109 / 124 | Bamboo leaf blades |  |
+| `koi_white` | `#FFF4E8` | 0.97 / 0.02 / 70 | Koi pearl-white body |  |
+| `koi_orange` | `#F28B62` | 0.74 / 0.137 / 42 | Koi orange-red patches and fins |  |
+| `koi_dark` | `#4A3D3C` | 0.37 / 0.018 / 23 | Koi eyes and mouth ink |  |
+| `pumpkin_orange` | `#F39A4E` | 0.76 / 0.14 / 59 | Pumpkin main body |  |
+| `pumpkin_orange_dark` | `#DD7E3A` | 0.69 / 0.143 / 53 | Pumpkin ribs and shaded lobes |  |
+| `pumpkin_stem` | `#86A05B` | 0.67 / 0.099 / 126 | Pumpkin/vine stems |  |
+| `acorn_nut` | `#D8A35D` | 0.75 / 0.108 / 73 | Acorn nut body |  |
+| `acorn_cap` | `#8E5E42` | 0.53 / 0.075 / 51 | Acorn cap and texture |  |
 
 #### water
 
@@ -143,6 +167,9 @@ Pond surface and shoreline
 | `water_shallow` | `#94DCEB` | 0.85 / 0.074 / 212 | Pond edge |  |
 | `water_deep` | `#5FB2DB` | 0.73 / 0.1 / 232 | Pond centre |  |
 | `water_foam` | `#EAF8FA` | 0.97 / 0.015 / 207 | Shoreline foam, ripples |  |
+| `autumn_water_shallow` | `#86D2D4` | 0.82 / 0.075 / 198 | Autumn pond edge / waterfall sheet |  |
+| `autumn_water_deep` | `#4B9FB4` | 0.66 / 0.087 / 217 | Autumn pond centre |  |
+| `autumn_water_foam` | `#FFF4DD` | 0.97 / 0.032 / 85 | Warm foam and ripple highlights |  |
 
 #### creature
 
@@ -368,6 +395,33 @@ Interface and rarity colours
 | `scatter_white` |  |  | base_white | 0.85 |  |  |  |  |  | Instanced scatter (grass, pebbles, stems): hue comes from palette-driven instance/vertex colours |
 | `scatter_blade` |  |  | base_white | 0.85 |  |  |  |  |  | Instanced grass tufts: scatter_white plus snow burying the blade bases and dusting the tips |
 | `scatter_petal` |  |  | base_white | 0.7 |  |  |  |  |  | Instanced flower heads: hue = palette flower colour per instance |
+| `vermilion_wood` |  |  | vermilion_wood | 0.72 |  |  |  |  |  |  |
+| `vermilion_wood_dark` |  |  | vermilion_wood_dark | 0.76 |  |  |  |  |  |  |
+| `roof_slate` |  |  | roof_slate | 0.8 |  |  |  |  |  |  |
+| `roof_slate_dark` |  |  | roof_slate_dark | 0.84 |  |  |  |  |  |  |
+| `roof_coral` |  |  | roof_coral | 0.78 |  |  |  |  |  |  |
+| `roof_coral_dark` |  |  | roof_coral_dark | 0.82 |  |  |  |  |  |  |
+| `plaster_cream` |  |  | plaster_cream | 0.88 |  |  |  |  |  |  |
+| `bamboo_green` |  |  | bamboo_green | 0.62 |  |  |  |  |  |  |
+| `bamboo_dark` |  |  | bamboo_dark | 0.68 |  |  |  |  |  |  |
+| `bamboo_leaf` |  |  | bamboo_leaf | 0.72 |  |  |  |  |  |  |
+| `basin_stone` |  |  | basin_stone | 0.86 |  |  |  |  |  |  |
+| `basin_stone_dark` |  |  | basin_stone_dark | 0.88 |  |  |  |  |  |  |
+| `zen_sand` |  |  | zen_sand | 0.92 |  |  |  |  |  |  |
+| `zen_sand_dark` |  |  | zen_sand_dark | 0.92 |  |  |  |  |  |  |
+| `koi_white` |  |  | koi_white | 0.36 |  |  |  |  |  |  |
+| `koi_orange` |  |  | koi_orange | 0.38 |  |  |  |  |  |  |
+| `koi_dark` |  |  | koi_dark | 0.3 |  |  |  |  |  |  |
+| `basin_water` |  |  | water_shallow | 0.16 |  |  |  | water_shallow × 0.1 |  |  |
+| `pumpkin_orange` |  |  | pumpkin_orange | 0.6 |  |  |  |  |  |  |
+| `pumpkin_orange_dark` |  |  | pumpkin_orange_dark | 0.68 |  |  |  |  |  |  |
+| `pumpkin_stem` |  |  | pumpkin_stem | 0.82 |  |  |  |  |  |  |
+| `rope_tan` |  |  | rope_tan | 0.88 |  |  |  |  |  |  |
+| `acorn_nut` |  |  | acorn_nut | 0.52 |  |  |  |  |  |  |
+| `acorn_cap` |  |  | acorn_cap | 0.84 |  |  |  |  |  |  |
+| `hollow_bark_shadow` |  |  | hollow_bark_shadow | 0.9 |  |  |  |  |  |  |
+| `autumn_waterfall_sheet` | waterfall_sheet |  | autumn_water_shallow |  |  |  |  | autumn_water_shallow × 1 |  |  |
+| `autumn_basin_water` | basin_water |  | autumn_water_shallow |  |  |  |  | autumn_water_shallow × 1 |  |  |
 <!-- bible:end materials-table -->
 
 ### Creature finishes

@@ -12,26 +12,25 @@
     "blender-skills": {
       "name": "EL4CTEO/blender-skills",
       "repo": "https://github.com/EL4CTEO/blender-skills",
-      "commit": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
-      "version": "1.4.3",
+      "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+      "version": "2.0.0",
       "license": "MIT",
       "licenseFiles": ["LICENSE"],
       "requires": "Blender 5.2 or newer (verified by its authors on 5.3; Blender 5.3 is installed here). Runs headless through `blender -b`; the Blender MCP add-on is optional and was not connected.",
       "group": "A",
       "inspection": {
-        "date": "2026-12-11",
-        "scan": "Every text file of the 14 selected skills was scanned (network, install, destructive, credential, global-config, prompt-injection and dynamic-exec patterns). 7 lines flagged, all benign: an importlib.reload usage example, subprocess.run of Blender and wslpath in run_in_blender.py, one Windows path note. The other 13 skills had no flagged line.",
+        "date": "2026-12-15",
+        "scan": "2026-12-15 admission re-scan: new skill blender-interchange-qa ships 2 Python files (check_export.py 292 lines, _bpyx.py 17 kB helper); both were read in full before execution. check_export.py only imports bpy/numpy/mathutils/stdlib and _bpyx; it resets the temporary Blender process, imports the delivered GLB read-only and never saves. No network, install, credential or destructive calls. The 14 already-installed skills were re-vendored from the v2.0.0 pin (all changed upstream); their existing uses/status are preserved and they were not all re-read in full during this bump.",
         "executables": [
-          "scripts/run_in_blender.py (blender-core): read in full. It only locates blender.exe and runs `blender -b --factory-startup -P <script>`; it is the one runner used.",
-          "scripts/_bpyx.py: the same 4.5 kB helper copied into every skill (hash-identical); imported by the other scripts.",
-          "Other scripts run inside Blender on our own meshes (qa_check, review_shots, turntable, export_asset, ...). Each is read in full before its first run and then listed in that skill's scriptsRead.",
-          "The repository's install/, cli/blender-skills.js, package.json and .claude-plugin/ (installers and a plugin manifest) are not copied and never run."
+          "scripts/check_export.py (new blender-interchange-qa): read in full and executed inside Blender 5.3 headless on Sakura Retreat GLBs; clean-process re-import only, no save.",
+          "scripts/_bpyx.py: read in full; shared parser/import helper imported by check_export.py.",
+          "Other scripts run inside Blender on our own meshes (qa_check, review_shots, run_in_blender, ...). Each is read in full before its first run and listed in that skill's scriptsRead."
         ],
-        "notes": "The repository's own AGENTS.md says \"run the scripts, do not read them\". That is not followed: a script is read before it is run."
+        "notes": "2026-12-15 admission: pin bumped from v1.4.3 (6a3a46f) to v2.0.0 (ab56338). All 14 previously selected skills re-vendored at the new pin; new skill blender-interchange-qa added. Only check_export.py and _bpyx.py were read in full and executed for this task. Old inspection note: the repository's own AGENTS.md says run scripts without reading them; that is not followed."
       },
       "excluded": [
         "install/, cli/, .claude-plugin/, package.json: installers and the plugin manifest",
-        "the 14 skills of the repository that the Milestone 03 brief does not name",
+        "the 17 skills of the repository not selected: blender-addon-development, blender-camera-framing, blender-clothing, blender-compositing, blender-gaussian-splats, blender-hair-grooming, blender-pipeline-automation, blender-rendering, blender-scene-setup, blender-simulation, blender-stylized-npr, blender-texture-baking, blender-texturing, blender-time-of-day, blender-video-editing, blender-weather-fx, blender-workflow-recipes",
         "agents/ manifests (other agent products)"
       ]
     },
@@ -187,9 +186,9 @@
       "exclude": [],
       "install": {
         "files": 6,
-        "bytes": 41941,
+        "bytes": 60570,
         "scripts": 3,
-        "treeHash": "b6965c11dcf69ad0e2660b94ee1957e9796cf54e317a3b84cd5ef23fc8d86945"
+        "treeHash": "c8da5afb15622afb090f15168d85a42697515c989c2c1a189b608ee7c9d8ba84"
       },
       "uses": [
         {
@@ -328,9 +327,9 @@
       "exclude": [],
       "install": {
         "files": 4,
-        "bytes": 18261,
+        "bytes": 29629,
         "scripts": 2,
-        "treeHash": "24dc2ffd06eb15f6a35b961c4adbaa420a67dfb3a5b23baca73deb233dc14fef"
+        "treeHash": "9915c61982a5dc34085708d60e6a2fd7d610251b3ff0ca1b48fedaa0bc3d3e18"
       },
       "uses": [
         {
@@ -357,9 +356,9 @@
       "exclude": [],
       "install": {
         "files": 3,
-        "bytes": 15556,
+        "bytes": 27373,
         "scripts": 2,
-        "treeHash": "0f08f54cc27afc654a41b231769cc9b5e2f275bb42853a654a11718b8fd5b01d"
+        "treeHash": "4df2f49d40a07e6967c9c74f69a6dce271d13019ed3bf81dc884bfae20dabbdc"
       },
       "uses": [
         {
@@ -388,9 +387,9 @@
       "exclude": [],
       "install": {
         "files": 4,
-        "bytes": 24359,
+        "bytes": 38209,
         "scripts": 2,
-        "treeHash": "22c0adbc5e463784f1b8884b09cd37ebab4971b9d751986deb9ecbd972b1a45d"
+        "treeHash": "ae5dff1389ddaab60fd71c3973f155e1b235b036f374eccf45f6a8a805c6a100"
       },
       "uses": [],
       "overlaps": [],
@@ -407,9 +406,9 @@
       "exclude": [],
       "install": {
         "files": 5,
-        "bytes": 39413,
+        "bytes": 54295,
         "scripts": 4,
-        "treeHash": "19b381d1f6fa5ad17b59d23a52dad34ae3b44a8679aa83738c666ee89abf7e1f"
+        "treeHash": "40a911d2eb8afb792afc924939139e0fc8709852270447ce0e7e15a1b83df19e"
       },
       "uses": [
         {
@@ -435,9 +434,9 @@
       "exclude": [],
       "install": {
         "files": 5,
-        "bytes": 24561,
+        "bytes": 38340,
         "scripts": 4,
-        "treeHash": "05b7d92c828ba12db51b3541790205fc48160f6dcafa11911d5fd36a80a0bf8d"
+        "treeHash": "4adc01a2ee213abb848624bd14c15e1df6837f895afbabe5e0177bd3ed17d119"
       },
       "uses": [],
       "overlaps": [],
@@ -454,9 +453,9 @@
       "exclude": [],
       "install": {
         "files": 4,
-        "bytes": 25369,
+        "bytes": 38156,
         "scripts": 2,
-        "treeHash": "2058d095352cdd8d6c2aa910b66a4e5774f65f08043b411fbb82c4411c63602b"
+        "treeHash": "d2277621fb64880fdbe057a60e40943ea7ee1a7c3ebd14a8e3fe7d67b8f2946e"
       },
       "uses": [
         {
@@ -519,9 +518,9 @@
       "exclude": [],
       "install": {
         "files": 3,
-        "bytes": 17728,
+        "bytes": 28950,
         "scripts": 2,
-        "treeHash": "03818dc7051011fcf662b9b21f86ecf8bee8b7afb155f9604112ef189a4b8cff"
+        "treeHash": "4c0d1951158981fdfd2b7277ae2f28801a4be64b0e8e065e728c9bd6000935b2"
       },
       "uses": [],
       "overlaps": ["threejs-lighting", "light-a-threejs-workspace"],
@@ -538,9 +537,9 @@
       "exclude": [],
       "install": {
         "files": 3,
-        "bytes": 15816,
+        "bytes": 28093,
         "scripts": 2,
-        "treeHash": "0f0a8506036c9e68e6ad82870f456e541018df0fafdf3ea1c7cd9f4222782a43"
+        "treeHash": "58c652c190644100641f37378750827c925039430e8084033224369051f11c9d"
       },
       "uses": [],
       "overlaps": [],
@@ -557,9 +556,9 @@
       "exclude": [],
       "install": {
         "files": 6,
-        "bytes": 39641,
+        "bytes": 53263,
         "scripts": 5,
-        "treeHash": "7e4206ea827c6ac72933df8b13048157f315a3bafa197ca9427e7372c0652365"
+        "treeHash": "c61661676e7e2e79af8846cab5308fb049bda97e949a344500d8a86fbe7d6eed"
       },
       "uses": [],
       "overlaps": [],
@@ -576,9 +575,9 @@
       "exclude": [],
       "install": {
         "files": 5,
-        "bytes": 34357,
+        "bytes": 47648,
         "scripts": 4,
-        "treeHash": "dc77c68d51509ef76d59fb7a0101d4ae3e74a87f13dcd16a859f9c37365d9613"
+        "treeHash": "2d0e0ea8fc44366e288fed825ec1bc9a4c7b2601d64e8ff63aba9dd148502782"
       },
       "uses": [
         {
@@ -608,9 +607,9 @@
       "exclude": [],
       "install": {
         "files": 4,
-        "bytes": 22234,
+        "bytes": 34800,
         "scripts": 3,
-        "treeHash": "d4898cffa34aadae41cffa083194c4ec1531ce21c352fc1488bd5c2155b7ab14"
+        "treeHash": "8cd0b818b5289edbc6c2238615e69d1ff691b42eca84475deb2bea23c5c95b9c"
       },
       "uses": [],
       "overlaps": ["gamedev-performance", "threejs-performance"],
@@ -627,9 +626,9 @@
       "exclude": [],
       "install": {
         "files": 7,
-        "bytes": 34744,
+        "bytes": 46934,
         "scripts": 2,
-        "treeHash": "dbcb6b5cac24d7addbf953be3a32efcd7e0b3769b64cc181dc80e8024d8512be"
+        "treeHash": "369979d824a8cb7e831e6b44a363c203fa69e6a0989c75c4fc20454462295011"
       },
       "uses": [],
       "overlaps": ["threejs-asset-pipeline", "threejs-loaders"],
@@ -649,9 +648,9 @@
       "exclude": [],
       "install": {
         "files": 4,
-        "bytes": 37401,
+        "bytes": 51071,
         "scripts": 3,
-        "treeHash": "a91e7078eefaa46c79acec4d4f99b24edf363b3cbaa16f8878d8f5e2e51a68a2"
+        "treeHash": "2389cdee725902c3cf60d31bb655dc264cdae4be49f865c88f88f0bb879c48a5"
       },
       "uses": [
         {
@@ -746,6 +745,23 @@
           "implementation": ["tools/assets/nimbus_q4/contact.py"],
           "evidence": ["reports/art-production/noctule-q4/collection/NOC-005/contact.json"],
           "result": "Adjusted tail paths after mesh checks. All eight assemblies connect through the body."
+        },
+        {
+          "task": "Build and QA Sakura Retreat modular props (11 reusable GLBs) with the Blender 5.3 builder + registered blender-asset-qa game profile and multi-angle review sheets.",
+          "implementation": [
+            "tools/assets/build_sakura_retreat_props.py",
+            "tools/assets/build_sakura_landmarks.py",
+            "public/assets/environment/sakura",
+            "assets/environment/sakura"
+          ],
+          "evidence": [
+            "reports/sakura-retreat/blender-qa/blender-build-report.json",
+            "reports/sakura-retreat/blender-qa/blender-build-report.landmarks.json",
+            "reports/sakura-retreat/blender-qa/sakura_pavilion-angles.png",
+            "reports/sakura-retreat/blender-qa/zen_sand_garden-angles.png",
+            "reports/sakura-retreat/blender-qa/cozy_tea_hut-angles.png"
+          ],
+          "result": "11/11 new Sakura props pass game-profile QA with 0 errors and 0 warnings after fixing coplanar overlaps (bridge/pavilion self-overlap, moss embed depth, petal duplicates) and roof underlay gaps. QA sheets were visually reviewed; generated Sakura tree was removed per owner tree policy."
         }
       ],
       "overlaps": ["threejs-model-inspect"],
@@ -2243,6 +2259,40 @@
       ],
       "overlaps": ["camera-systems"],
       "limitations": ["Used camera framing and ownership guidance; no upstream scripts were executed."]
+    },
+    "blender-interchange-qa": {
+      "source": "blender-skills",
+      "path": "skills/blender-interchange-qa",
+      "role": "Technical Artist",
+      "summary": "Clean-process re-import QA of delivered GLB/FBX/other interchange exports: fresh Blender import verifies mesh dimensions, triangle count, UVs, material assignments, optional textures/skin/morphs/animation, and (for rigs) per-frame vertex trajectories; used on Sakura Retreat prop GLBs as the export-side complement to in-process blender-asset-qa.",
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": ["scripts/check_export.py", "scripts/_bpyx.py"] },
+      "exclude": [],
+      "uses": [
+        {
+          "task": "Export-side verification of all 11 delivered Sakura Retreat prop GLBs in clean background Blender processes.",
+          "implementation": ["tools/evidence/sakura-interchange-qa.mjs", "public/assets/environment/sakura"],
+          "evidence": [
+            "reports/sakura-retreat/interchange-qa.json",
+            "reports/sakura-retreat/blender-qa/blender-build-report.json",
+            "reports/sakura-retreat/blender-qa/blender-build-report.landmarks.json"
+          ],
+          "result": "11/11 GLBs pass clean-process re-import: triangle counts exact, dimensions match authored bounds within 1.5% tolerance, every mesh has UVs and assigned materials, 0 errors. Static props only; no animated vertex-trajectory check requested."
+        }
+      ],
+      "overlaps": ["blender-asset-qa", "blender-export-pipelines", "threejs-asset-pipeline"],
+      "limitations": [
+        "Read-only measurement tool: it does not prove engine-side rendering, material wiring or gameplay behavior.",
+        "Animated vertex-trajectory checks need a .blend source plus sampled frames; not used on static prop GLBs in this task.",
+        "Upstream pin bump re-vendored 14 incumbent EL4 skills; their changed bodies/scripts were not all deep-read again in this task (historical uses remain valid, new behaviour not claimed)."
+      ],
+      "install": {
+        "files": 3,
+        "bytes": 37236,
+        "scripts": 2,
+        "treeHash": "d3da93090951a68223e91707ed3ead98274a3d9ebc747799a515dc36a6ed26b4"
+      }
     }
   },
   "skipped": [

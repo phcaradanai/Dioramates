@@ -112,6 +112,17 @@
   "creatures": [{ "id": "curlet-1", "species": "curlet", "variant": "peach", "name": "Sprig", "spawnTile": "log_rest" }],
   "ambient": { "butterflies": 2, "fireflies": 14, "birds": 1, "clouds": 3 },
   "scatterDensity": 1,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_v3",
+      "role": "Mature sakura landmark at the garden focus",
+      "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_v3.fidelity.glb",
+      "representation": "mesh (source-faithful 3D; tree_v3 recipe + runtime master tree_v3.runtime.glb available)",
+      "status": "provisional",
+      "note": "Owner-supplied Sakura; existing forest selection unchanged by H02."
+    }
+  ],
   "compositions": {
     "active": "secret-garden",
     "layouts": {

@@ -1,0 +1,293 @@
+{
+  "generatedAt": "2026-12-15T09:04:32.275Z",
+  "url": "http://127.0.0.1:5181/?scene=sakura-retreat#scene",
+  "browserErrors": [],
+  "info": {
+    "title": "Pocket Biomes Studio",
+    "url": "http://127.0.0.1:5181/?scene=sakura-retreat#weather",
+    "sceneHeaders": [
+      "1",
+      "",
+      "clear",
+      "spring",
+      "1",
+      "off",
+      "none",
+      "spring",
+      "clear",
+      "spring",
+      "clear",
+      "spring"
+    ],
+    "canvas": [
+      {
+        "width": 976,
+        "height": 1032,
+        "css": [
+          976,
+          1032
+        ]
+      }
+    ],
+    "statusText": [
+      "60 fps · 15.2 ms · 1521 calls · 4.03M tris"
+    ]
+  },
+  "weatherControls": [
+    {
+      "value": "1",
+      "options": [
+        "0.25",
+        "0.5",
+        "1",
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "value": "",
+      "options": [
+        "",
+        "hero",
+        "low",
+        "top",
+        "front",
+        "side"
+      ]
+    },
+    {
+      "value": "cycle",
+      "options": [
+        "cycle",
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "cycle",
+      "options": [
+        "cycle",
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "1",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "value": "off",
+      "options": [
+        "off",
+        "wetness",
+        "water",
+        "snow",
+        "leaves",
+        "deformation",
+        "shelter"
+      ]
+    },
+    {
+      "value": "none",
+      "options": [
+        "none",
+        "walk",
+        "puddle",
+        "leaves",
+        "snow"
+      ]
+    },
+    {
+      "value": "summer",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "clear",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "summer",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "rain",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "autumn",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "clear",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "winter",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "snow",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "winter",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "clear",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "spring",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "rain",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "spring",
+      "options": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "value": "clear",
+      "options": [
+        "clear",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "value": "water_shallow",
+      "options": [
+        "water_shallow"
+      ]
+    },
+    {
+      "value": "water_foam",
+      "options": [
+        "water_foam"
+      ]
+    },
+    {
+      "value": "fill_cool",
+      "options": [
+        "fill_cool"
+      ]
+    },
+    {
+      "value": "grass",
+      "options": [
+        "grass",
+        "soil",
+        "stone",
+        "water"
+      ]
+    },
+    {
+      "value": "stone",
+      "options": [
+        "grass",
+        "soil",
+        "stone",
+        "water"
+      ]
+    },
+    {
+      "value": "soil",
+      "options": [
+        "grass",
+        "soil",
+        "stone",
+        "water"
+      ]
+    },
+    {
+      "value": "water",
+      "options": [
+        "grass",
+        "soil",
+        "stone",
+        "water"
+      ]
+    }
+  ],
+  "weatherState": [
+    "Weather & SurfacesPreview seasons, place deposits and walk Curlet through them",
+    "Season",
+    "Winter",
+    "Snow depth",
+    "winter · rain 0% · snow 100% · wet 0% · pooled 0% · packed 9% · litter 0% · 35 steps",
+    "season",
+    "winter",
+    "season"
+  ]
+}

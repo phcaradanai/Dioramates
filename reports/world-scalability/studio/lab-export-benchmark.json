@@ -1,0 +1,3793 @@
+{
+  "schema": "dioramates-world-scalability-lab/v1",
+  "at": "2026-12-15T14:13:54.758Z",
+  "url": "http://127.0.0.1:5194/?scene=autumn-hollow#world-lab",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "viewport": [
+    1440,
+    1080
+  ],
+  "dpr": 1,
+  "world": "four-connected-production-habitats",
+  "weather": "autumn",
+  "overlay": {
+    "chunks": true,
+    "lod": true,
+    "ai": true
+  },
+  "quality": "high",
+  "camera": {
+    "projection": "orthographic",
+    "yawDeg": 45,
+    "pitchDeg": 33,
+    "target": [
+      3.8258851680302435,
+      0,
+      3.0728633891327215
+    ],
+    "viewHeight": 28.098780563649456,
+    "desiredViewHeight": 28.098780563649456,
+    "profile": "world",
+    "visibleTiles": 36,
+    "totalChunks": 36,
+    "activeHabitatId": "forest-glade",
+    "followId": null,
+    "zoom": 0.47,
+    "pixelsPerMetre": 36.728,
+    "habitatHeight": 13.22,
+    "worldHeight": 28.099,
+    "closeHeight": 6.874,
+    "minHeight": 5.156,
+    "maxHeight": 37.933,
+    "viewport": [
+      736,
+      1032
+    ],
+    "state": {
+      "version": 1,
+      "x": 3.826,
+      "z": 3.073,
+      "viewHeight": 28.099
+    }
+  },
+  "adaptive": {
+    "profile": "world",
+    "visibleChunks": 36,
+    "totalChunks": 36,
+    "visibleHabitats": 4,
+    "totalHabitats": 4,
+    "lod0": 36,
+    "lod1": 153,
+    "lod2": 0,
+    "culledChunks": 0,
+    "shadowCasters": 0,
+    "shadowsAllowed": false,
+    "postEnabled": false,
+    "particleScale": 0.3,
+    "vegetationScale": 0.18,
+    "activeHabitatId": "forest-glade",
+    "simulation": {
+      "high": 2,
+      "reduced": 2,
+      "dormant": 0
+    },
+    "agents": [
+      {
+        "id": "forest-glade:curlet-1",
+        "name": "Sprig",
+        "level": "high",
+        "visible": true,
+        "distance": 2.27,
+        "pending": false,
+        "aiInterval": 0
+      },
+      {
+        "id": "moonbell-springs:curlet-1",
+        "name": "Mochi",
+        "level": "reduced",
+        "visible": true,
+        "distance": 5.5,
+        "pending": false,
+        "aiInterval": 0.167
+      },
+      {
+        "id": "sakura-retreat:curlet-1",
+        "name": "Hana",
+        "level": "high",
+        "visible": true,
+        "distance": 2.89,
+        "pending": false,
+        "aiInterval": 0
+      },
+      {
+        "id": "autumn-hollow:curlet-1",
+        "name": "Cider",
+        "level": "reduced",
+        "visible": true,
+        "distance": 6.98,
+        "pending": false,
+        "aiInterval": 0.167
+      }
+    ],
+    "overviewActive": true,
+    "overviewReason": "world-profile"
+  },
+  "renderer": {
+    "calls": 1280,
+    "triangles": 3447538,
+    "fps": 57.19,
+    "frameMs": 11.711,
+    "gpuMs": null,
+    "pixelRatio": 1,
+    "geometries": 578,
+    "textures": 21,
+    "programs": 102
+  },
+  "workload": {
+    "agents": 4,
+    "physicalColliders": 246,
+    "physicsHz": 60,
+    "aiIntervals": [
+      {
+        "id": "forest-glade:curlet-1",
+        "name": "Sprig",
+        "level": "high",
+        "aiInterval": 0,
+        "pos": [
+          1.77,
+          4.02
+        ]
+      },
+      {
+        "id": "moonbell-springs:curlet-1",
+        "name": "Mochi",
+        "level": "reduced",
+        "aiInterval": 0.16666666666666666,
+        "pos": [
+          8.93,
+          1.02
+        ]
+      },
+      {
+        "id": "sakura-retreat:curlet-1",
+        "name": "Hana",
+        "level": "high",
+        "aiInterval": 0,
+        "pos": [
+          1.09,
+          2.13
+        ]
+      },
+      {
+        "id": "autumn-hollow:curlet-1",
+        "name": "Cider",
+        "level": "reduced",
+        "aiInterval": 0.16666666666666666,
+        "pos": [
+          8.65,
+          8.13
+        ]
+      }
+    ]
+  },
+  "gpuEstimate": {
+    "estimatedMB": 471.22,
+    "geometryMB": 130.69,
+    "instanceMB": 0.51,
+    "textureMB": 320.02,
+    "shadowMB": 16,
+    "envMB": 4,
+    "uniqueGeometries": 653,
+    "uniqueMaterials": 268,
+    "uniqueTextures": 6,
+    "instancedMeshes": 39,
+    "trianglesInScene": 3925052,
+    "method": "sum of unique BufferGeometry attribute/index bytes + InstancedMesh matrix/color buffers + material texture RGBA8 mip estimates + shadow depth map + PMREM env estimate (JS-side; no driver VRAM query)",
+    "caveats": [
+      "Not a measured VRAM value; renderer.info does not expose GPU memory and is not used for this figure.",
+      "Excludes driver overhead, padding/alignment, shader program storage, compressed/float texture differences and framebuffer aliasing.",
+      "Shadow map counted only while the tier enables shadows; environment PMREM size is three.js default 256² estimate."
+    ]
+  },
+  "gpuEstimateNote": "JS-side estimate only; not a measured VRAM value",
+  "window": {
+    "fpsMean": 60,
+    "frameP50Ms": 10.04,
+    "frameP95Ms": 12.2,
+    "frameP99Ms": 14.46,
+    "frameMaxMs": 15.54,
+    "gpuMs": null,
+    "samples": 120
+  },
+  "rawLastProbe": {
+    "at": 1797344034758,
+    "now": 65499.5,
+    "world": {
+      "mode": "connected",
+      "habitats": 4,
+      "tiles": 36,
+      "props": 189,
+      "waters": 10,
+      "creatures": 4
+    },
+    "camera": {
+      "projection": "orthographic",
+      "yawDeg": 45,
+      "pitchDeg": 33,
+      "target": [
+        3.8258851680302435,
+        0,
+        3.0728633891327215
+      ],
+      "viewHeight": 28.098780563649456,
+      "desiredViewHeight": 28.098780563649456,
+      "profile": "world",
+      "visibleTiles": 36,
+      "totalChunks": 36,
+      "activeHabitatId": "forest-glade",
+      "followId": null,
+      "zoom": 0.47,
+      "pixelsPerMetre": 36.728,
+      "habitatHeight": 13.22,
+      "worldHeight": 28.099,
+      "closeHeight": 6.874,
+      "minHeight": 5.156,
+      "maxHeight": 37.933,
+      "viewport": [
+        736,
+        1032
+      ],
+      "state": {
+        "version": 1,
+        "x": 3.826,
+        "z": 3.073,
+        "viewHeight": 28.099
+      }
+    },
+    "adaptive": {
+      "profile": "world",
+      "visibleChunks": 36,
+      "totalChunks": 36,
+      "visibleHabitats": 4,
+      "totalHabitats": 4,
+      "lod0": 36,
+      "lod1": 153,
+      "lod2": 0,
+      "culledChunks": 0,
+      "shadowCasters": 0,
+      "shadowsAllowed": false,
+      "postEnabled": false,
+      "particleScale": 0.3,
+      "vegetationScale": 0.18,
+      "activeHabitatId": "forest-glade",
+      "simulation": {
+        "high": 2,
+        "reduced": 2,
+        "dormant": 0
+      },
+      "agents": [
+        {
+          "id": "forest-glade:curlet-1",
+          "name": "Sprig",
+          "level": "high",
+          "visible": true,
+          "distance": 2.27,
+          "pending": false,
+          "aiInterval": 0
+        },
+        {
+          "id": "moonbell-springs:curlet-1",
+          "name": "Mochi",
+          "level": "reduced",
+          "visible": true,
+          "distance": 5.5,
+          "pending": false,
+          "aiInterval": 0.167
+        },
+        {
+          "id": "sakura-retreat:curlet-1",
+          "name": "Hana",
+          "level": "high",
+          "visible": true,
+          "distance": 2.89,
+          "pending": false,
+          "aiInterval": 0
+        },
+        {
+          "id": "autumn-hollow:curlet-1",
+          "name": "Cider",
+          "level": "reduced",
+          "visible": true,
+          "distance": 6.98,
+          "pending": false,
+          "aiInterval": 0.167
+        }
+      ],
+      "overviewActive": true,
+      "overviewReason": "world-profile"
+    },
+    "chunks": [
+      {
+        "id": "forest-glade:meadow_west",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          -1.0291799399369066,
+          -0.56,
+          -1,
+          1,
+          0.5905521917343141,
+          1
+        ],
+        "props": 2
+      },
+      {
+        "id": "forest-glade:pines",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          0.9144459494822808,
+          -0.56,
+          -1,
+          3,
+          0.660028920173645,
+          1
+        ],
+        "props": 3
+      },
+      {
+        "id": "forest-glade:trailhead",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          -1,
+          5,
+          0.5,
+          1
+        ],
+        "props": 2
+      },
+      {
+        "id": "forest-glade:sakura",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          -1.6520927803756358,
+          -0.56,
+          -0.36574802527719563,
+          2.2366617120881567,
+          3.3999999992572927,
+          3.541556849485393
+        ],
+        "props": 3
+      },
+      {
+        "id": "forest-glade:path_east",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          1,
+          3,
+          0.5,
+          3.04615791390124
+        ],
+        "props": 1
+      },
+      {
+        "id": "forest-glade:pond",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          1,
+          5.0023243377601165,
+          1.0985439032316207,
+          3
+        ],
+        "props": 3
+      },
+      {
+        "id": "forest-glade:mound",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          -1,
+          -0.31000000000000005,
+          3,
+          1,
+          0.771075463294983,
+          5.057629476144162
+        ],
+        "props": 1
+      },
+      {
+        "id": "forest-glade:log_rest",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          3,
+          3,
+          0.5,
+          5
+        ],
+        "props": 0
+      },
+      {
+        "id": "forest-glade:corner",
+        "habitatId": "forest-glade",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          3,
+          5.10279993057251,
+          0.5905521917343141,
+          5
+        ],
+        "props": 3
+      },
+      {
+        "id": "moonbell-springs:moonbell_grove",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          4.880811113592633,
+          -0.56,
+          -1.1731320092630626,
+          7,
+          3.3430886268615723,
+          1
+        ],
+        "props": 5
+      },
+      {
+        "id": "moonbell-springs:silver_spring",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          7,
+          -0.56,
+          -1,
+          9,
+          0.9013763666152954,
+          1
+        ],
+        "props": 3
+      },
+      {
+        "id": "moonbell-springs:whisperwood",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          8.724541134953153,
+          -0.56,
+          -1.8547970308528707,
+          11.71302177948299,
+          3.168,
+          1.0417337055121771
+        ],
+        "props": 7
+      },
+      {
+        "id": "moonbell-springs:mushroom_hollow",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          5,
+          -0.56,
+          0.9866308644950952,
+          7.014038814840851,
+          0.5,
+          3
+        ],
+        "props": 4
+      },
+      {
+        "id": "moonbell-springs:moonbell_crossing",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          7,
+          -0.56,
+          1,
+          9,
+          0.7412000298500061,
+          3
+        ],
+        "props": 4
+      },
+      {
+        "id": "moonbell-springs:pebble_meadow",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          9,
+          -0.56,
+          1,
+          11.01206327505977,
+          0.5,
+          3.005683207229678
+        ],
+        "props": 4
+      },
+      {
+        "id": "moonbell-springs:dream_garden",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          5,
+          -0.56,
+          3,
+          7,
+          0.5601532459259033,
+          5
+        ],
+        "props": 3
+      },
+      {
+        "id": "moonbell-springs:crescent_pond",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          6.999618507860628,
+          -0.56,
+          3,
+          9.002208352508351,
+          0.5,
+          5
+        ],
+        "props": 5
+      },
+      {
+        "id": "moonbell-springs:cozy_nest",
+        "habitatId": "moonbell-springs",
+        "visible": true,
+        "bounds": [
+          9,
+          -0.56,
+          3,
+          11,
+          0.9019766449928284,
+          5.004025569645471
+        ],
+        "props": 4
+      },
+      {
+        "id": "sakura-retreat:sakura_grove",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          -1.7413320730425808,
+          -0.56,
+          4.32136484798344,
+          1.4613320730425805,
+          3.06,
+          7.51863515201656
+        ],
+        "props": 7
+      },
+      {
+        "id": "sakura-retreat:bamboo_spring",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          5,
+          3,
+          1.6393625736236572,
+          7
+        ],
+        "props": 7
+      },
+      {
+        "id": "sakura-retreat:sakura_pavilion",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          2.9460960108772407,
+          -0.56,
+          5,
+          5,
+          1.6637999820709228,
+          7.243402660676885
+        ],
+        "props": 8
+      },
+      {
+        "id": "sakura-retreat:lantern_garden",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          -1,
+          -0.56,
+          6.768482185332326,
+          1.2627727349788316,
+          1.1087999939918518,
+          9
+        ],
+        "props": 7
+      },
+      {
+        "id": "sakura-retreat:vermilion_crossing",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          0.9978727383436958,
+          -0.56,
+          6.845843410663579,
+          3.087143648346043,
+          0.9977562810403308,
+          9
+        ],
+        "props": 7
+      },
+      {
+        "id": "sakura-retreat:peaceful_meadow",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          7,
+          5,
+          0.5,
+          9
+        ],
+        "props": 8
+      },
+      {
+        "id": "sakura-retreat:zen_garden",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          -1,
+          -0.56,
+          9,
+          1,
+          0.6014000046253204,
+          11
+        ],
+        "props": 5
+      },
+      {
+        "id": "sakura-retreat:koi_pond",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          9,
+          3,
+          0.5,
+          11
+        ],
+        "props": 6
+      },
+      {
+        "id": "sakura-retreat:cozy_retreat",
+        "habitatId": "sakura-retreat",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          9,
+          5,
+          1.149217529296875,
+          11
+        ],
+        "props": 8
+      },
+      {
+        "id": "autumn-hollow:amber_maple_grove",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          4.221120014577851,
+          -0.56,
+          4.2708329485739664,
+          7.538879985422149,
+          3.42,
+          7.609167051426034
+        ],
+        "props": 8
+      },
+      {
+        "id": "autumn-hollow:golden_spring",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          7,
+          -0.56,
+          5,
+          9,
+          1.3008983135223389,
+          7
+        ],
+        "props": 7
+      },
+      {
+        "id": "autumn-hollow:autumn_woodland",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          7.992295429941255,
+          -0.56,
+          3.9444986196027525,
+          11.983295883629827,
+          3.3839999999999995,
+          7.761988200460675
+        ],
+        "props": 8
+      },
+      {
+        "id": "autumn-hollow:pumpkin_patch",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          5,
+          -0.56,
+          7,
+          7,
+          1.101334571838379,
+          9
+        ],
+        "props": 9
+      },
+      {
+        "id": "autumn-hollow:woodland_crossing",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          7,
+          -0.56,
+          7,
+          9,
+          0.6200708150863647,
+          9
+        ],
+        "props": 7
+      },
+      {
+        "id": "autumn-hollow:leaf_meadow",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          9,
+          -0.56,
+          7,
+          11,
+          0.5595818138122558,
+          9
+        ],
+        "props": 7
+      },
+      {
+        "id": "autumn-hollow:acorn_garden",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          5,
+          -0.56,
+          9,
+          7,
+          0.5362659049034119,
+          11
+        ],
+        "props": 9
+      },
+      {
+        "id": "autumn-hollow:amber_pond",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          7,
+          -0.56,
+          9,
+          9,
+          0.6200708150863647,
+          11
+        ],
+        "props": 6
+      },
+      {
+        "id": "autumn-hollow:hollow_log_retreat",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          9,
+          -0.56,
+          9,
+          11,
+          0.983855128288269,
+          11
+        ],
+        "props": 8
+      }
+    ],
+    "habitats": [
+      {
+        "id": "forest-glade",
+        "label": "Curlet's Secret Garden",
+        "tiles": 9,
+        "spawns": 1,
+        "bounds": [
+          -1.6520927803756358,
+          -0.56,
+          -1,
+          5.10279993057251,
+          3.3999999992572927,
+          5.057629476144162
+        ]
+      },
+      {
+        "id": "moonbell-springs",
+        "label": "Moonbell Springs",
+        "tiles": 9,
+        "spawns": 1,
+        "bounds": [
+          4.880811113592633,
+          -0.56,
+          -1.8547970308528707,
+          11.71302177948299,
+          3.3430886268615723,
+          5.004025569645471
+        ]
+      },
+      {
+        "id": "sakura-retreat",
+        "label": "Sakura Retreat",
+        "tiles": 9,
+        "spawns": 1,
+        "bounds": [
+          -1.7413320730425808,
+          -0.56,
+          4.32136484798344,
+          5,
+          3.06,
+          11
+        ]
+      },
+      {
+        "id": "autumn-hollow",
+        "label": "Autumn Hollow",
+        "tiles": 9,
+        "spawns": 1,
+        "bounds": [
+          4.221120014577851,
+          -0.56,
+          3.9444986196027525,
+          11.983295883629827,
+          3.42,
+          11
+        ]
+      }
+    ],
+    "workload": {
+      "agents": 4,
+      "physicalColliders": 246,
+      "physicsHz": 60,
+      "aiIntervals": [
+        {
+          "id": "forest-glade:curlet-1",
+          "name": "Sprig",
+          "level": "high",
+          "aiInterval": 0,
+          "pos": [
+            1.77,
+            4.02
+          ]
+        },
+        {
+          "id": "moonbell-springs:curlet-1",
+          "name": "Mochi",
+          "level": "reduced",
+          "aiInterval": 0.16666666666666666,
+          "pos": [
+            8.93,
+            1.02
+          ]
+        },
+        {
+          "id": "sakura-retreat:curlet-1",
+          "name": "Hana",
+          "level": "high",
+          "aiInterval": 0,
+          "pos": [
+            1.09,
+            2.13
+          ]
+        },
+        {
+          "id": "autumn-hollow:curlet-1",
+          "name": "Cider",
+          "level": "reduced",
+          "aiInterval": 0.16666666666666666,
+          "pos": [
+            8.65,
+            8.13
+          ]
+        }
+      ]
+    },
+    "renderer": {
+      "calls": 1280,
+      "triangles": 3447538,
+      "fps": 57.19,
+      "frameMs": 11.711,
+      "gpuMs": null,
+      "pixelRatio": 1,
+      "geometries": 578,
+      "textures": 21,
+      "programs": 102
+    },
+    "gpuEstimate": {
+      "estimatedMB": 471.22,
+      "geometryMB": 130.69,
+      "instanceMB": 0.51,
+      "textureMB": 320.02,
+      "shadowMB": 16,
+      "envMB": 4,
+      "uniqueGeometries": 653,
+      "uniqueMaterials": 268,
+      "uniqueTextures": 6,
+      "instancedMeshes": 39,
+      "trianglesInScene": 3925052,
+      "method": "sum of unique BufferGeometry attribute/index bytes + InstancedMesh matrix/color buffers + material texture RGBA8 mip estimates + shadow depth map + PMREM env estimate (JS-side; no driver VRAM query)",
+      "caveats": [
+        "Not a measured VRAM value; renderer.info does not expose GPU memory and is not used for this figure.",
+        "Excludes driver overhead, padding/alignment, shader program storage, compressed/float texture differences and framebuffer aliasing.",
+        "Shadow map counted only while the tier enables shadows; environment PMREM size is three.js default 256² estimate."
+      ]
+    },
+    "renderBreakdown": {
+      "at": 62482.20000001788,
+      "rows": [
+        {
+          "label": "terrain (tiles, water, seams)",
+          "triangles": 108026,
+          "shadowTriangles": 0,
+          "drawCalls": 98,
+          "meshes": 98,
+          "instances": 106
+        },
+        {
+          "label": "props",
+          "triangles": 2976010,
+          "shadowTriangles": 0,
+          "drawCalls": 797,
+          "meshes": 797,
+          "instances": 0
+        },
+        {
+          "label": "ground scatter",
+          "triangles": 45320,
+          "shadowTriangles": 0,
+          "drawCalls": 13,
+          "meshes": 13,
+          "instances": 162
+        },
+        {
+          "label": "creatures",
+          "triangles": 48944,
+          "shadowTriangles": 39680,
+          "drawCalls": 66,
+          "meshes": 66,
+          "instances": 0
+        },
+        {
+          "label": "precipitation",
+          "triangles": 104,
+          "shadowTriangles": 0,
+          "drawCalls": 2,
+          "meshes": 2,
+          "instances": 0
+        },
+        {
+          "label": "surface responses",
+          "triangles": 38420,
+          "shadowTriangles": 0,
+          "drawCalls": 4,
+          "meshes": 4,
+          "instances": 468
+        },
+        {
+          "label": "particles",
+          "triangles": 22752,
+          "shadowTriangles": 22244,
+          "drawCalls": 7,
+          "meshes": 7,
+          "instances": 149
+        },
+        {
+          "label": "emotes",
+          "triangles": 0,
+          "shadowTriangles": 0,
+          "drawCalls": 0,
+          "meshes": 0,
+          "instances": 0
+        },
+        {
+          "label": "ambient life",
+          "triangles": 10344,
+          "shadowTriangles": 7176,
+          "drawCalls": 45,
+          "meshes": 45,
+          "instances": 0
+        },
+        {
+          "label": "sky",
+          "triangles": 23234,
+          "shadowTriangles": 0,
+          "drawCalls": 14,
+          "meshes": 14,
+          "instances": 0
+        },
+        {
+          "label": "studio overlays",
+          "triangles": 0,
+          "shadowTriangles": 0,
+          "drawCalls": 0,
+          "meshes": 0,
+          "instances": 0
+        },
+        {
+          "label": "other",
+          "triangles": 720,
+          "shadowTriangles": 0,
+          "drawCalls": 60,
+          "meshes": 60,
+          "instances": 0
+        }
+      ],
+      "total": {
+        "triangles": 3273874,
+        "shadowTriangles": 69100,
+        "drawCalls": 1106,
+        "meshes": 1106
+      }
+    },
+    "surface": {
+      "wetness": 0.0019487037570797838,
+      "leaves": 0.10007949507259406,
+      "snow": 0
+    },
+    "points": 54
+  },
+  "tierSamples": [
+    {
+      "tier": "eco",
+      "fps": 58.7,
+      "frameP50Ms": 10.79,
+      "frameP95Ms": 15.94,
+      "frameP99Ms": 15.94,
+      "frameMaxMs": 15.94,
+      "calls": 801,
+      "triangles": 2950955,
+      "gpuMs": null,
+      "memMB": 182.4,
+      "gpuEstimateMB": 455.2,
+      "profile": "habitat",
+      "visibleChunks": 30,
+      "lod0": 66,
+      "lod1": 96,
+      "lod2": 27,
+      "particleScale": 0.15,
+      "scatterDensity": 0.18
+    },
+    {
+      "tier": "low",
+      "fps": 60.4,
+      "frameP50Ms": 9.23,
+      "frameP95Ms": 10.21,
+      "frameP99Ms": 10.21,
+      "frameMaxMs": 10.21,
+      "calls": 863,
+      "triangles": 3002947,
+      "gpuMs": null,
+      "memMB": 185.9,
+      "gpuEstimateMB": 459.21,
+      "profile": "habitat",
+      "visibleChunks": 30,
+      "lod0": 66,
+      "lod1": 96,
+      "lod2": 27,
+      "particleScale": 0.225,
+      "scatterDensity": 0.18
+    },
+    {
+      "tier": "medium",
+      "fps": 60.3,
+      "frameP50Ms": 10.34,
+      "frameP95Ms": 11.54,
+      "frameP99Ms": 11.54,
+      "frameMaxMs": 11.54,
+      "calls": 867,
+      "triangles": 3042276,
+      "gpuMs": null,
+      "memMB": 183.6,
+      "gpuEstimateMB": 471.23,
+      "profile": "habitat",
+      "visibleChunks": 30,
+      "lod0": 66,
+      "lod1": 96,
+      "lod2": 27,
+      "particleScale": 0.3,
+      "scatterDensity": 0.18
+    },
+    {
+      "tier": "high",
+      "fps": 60.5,
+      "frameP50Ms": 10.11,
+      "frameP95Ms": 11.69,
+      "frameP99Ms": 11.69,
+      "frameMaxMs": 11.69,
+      "calls": 869,
+      "triangles": 3066410,
+      "gpuMs": null,
+      "memMB": 182,
+      "gpuEstimateMB": 471.23,
+      "profile": "habitat",
+      "visibleChunks": 30,
+      "lod0": 66,
+      "lod1": 96,
+      "lod2": 27,
+      "particleScale": 0.3,
+      "scatterDensity": 0.18
+    }
+  ],
+  "history": [
+    {
+      "t": 41041.5,
+      "fps": 60.03819192478708,
+      "frameMs": 9.647569631851072,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3010658,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41142.5,
+      "fps": 60.577060363700845,
+      "frameMs": 9.529916470035399,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3011952,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41248.70000001788,
+      "fps": 60.09465800799195,
+      "frameMs": 9.277816779486706,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3014670,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41344.60000002384,
+      "fps": 54.39391950290557,
+      "frameMs": 12.168127295025275,
+      "gpuMs": null,
+      "calls": 859,
+      "tris": 3017184,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41443,
+      "fps": 59.31268224823374,
+      "frameMs": 11.387455315559029,
+      "gpuMs": null,
+      "calls": 861,
+      "tris": 3017512,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41542.40000000596,
+      "fps": 59.55996037805376,
+      "frameMs": 11.450889114068634,
+      "gpuMs": null,
+      "calls": 859,
+      "tris": 3020072,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41642.80000001192,
+      "fps": 58.86652779388748,
+      "frameMs": 10.967613081804187,
+      "gpuMs": null,
+      "calls": 858,
+      "tris": 3021688,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41765.70000001788,
+      "fps": 60.63314599825776,
+      "frameMs": 12.2212419556968,
+      "gpuMs": null,
+      "calls": 861,
+      "tris": 3026218,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41867.20000001788,
+      "fps": 57.6250606205493,
+      "frameMs": 14.625888492571086,
+      "gpuMs": null,
+      "calls": 861,
+      "tris": 3028118,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 41960.30000001192,
+      "fps": 60.824908138691455,
+      "frameMs": 13.817077390858431,
+      "gpuMs": null,
+      "calls": 857,
+      "tris": 3028722,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42064,
+      "fps": 61.18571433604772,
+      "frameMs": 13.124163925062366,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3029586,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42161.20000001788,
+      "fps": 61.31815353607689,
+      "frameMs": 11.850662522680178,
+      "gpuMs": null,
+      "calls": 861,
+      "tris": 3030114,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42285.40000000596,
+      "fps": 58.03845385448255,
+      "frameMs": 14.664462332224655,
+      "gpuMs": null,
+      "calls": 858,
+      "tris": 3029990,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42377.80000001192,
+      "fps": 59.88414530460005,
+      "frameMs": 13.925954381360208,
+      "gpuMs": null,
+      "calls": 858,
+      "tris": 3031384,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42476.5,
+      "fps": 60.650102288014544,
+      "frameMs": 12.951922514097465,
+      "gpuMs": null,
+      "calls": 858,
+      "tris": 3032634,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42578.30000001192,
+      "fps": 61.02859112892169,
+      "frameMs": 11.771629686260471,
+      "gpuMs": null,
+      "calls": 857,
+      "tris": 3032334,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42677.60000002384,
+      "fps": 60.51155996778389,
+      "frameMs": 10.910920354514705,
+      "gpuMs": null,
+      "calls": 855,
+      "tris": 3032516,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42779.70000001788,
+      "fps": 60.348989112353394,
+      "frameMs": 9.990252025435215,
+      "gpuMs": null,
+      "calls": 859,
+      "tris": 3034266,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42879.10000002384,
+      "fps": 60.48212044759428,
+      "frameMs": 10.077904286094236,
+      "gpuMs": null,
+      "calls": 856,
+      "tris": 3032406,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 42978.90000000596,
+      "fps": 60.342188833721885,
+      "frameMs": 9.516525494878952,
+      "gpuMs": null,
+      "calls": 854,
+      "tris": 3032972,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43081.80000001192,
+      "fps": 59.74504077190023,
+      "frameMs": 10.01884613805987,
+      "gpuMs": null,
+      "calls": 854,
+      "tris": 3033292,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43177.80000001192,
+      "fps": 60.952458125191654,
+      "frameMs": 10.814663638487815,
+      "gpuMs": null,
+      "calls": 851,
+      "tris": 3032032,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43277.90000000596,
+      "fps": 60.287966729636295,
+      "frameMs": 10.210465578626287,
+      "gpuMs": null,
+      "calls": 853,
+      "tris": 3032276,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43379.80000001192,
+      "fps": 60.2702441144469,
+      "frameMs": 9.776105265758018,
+      "gpuMs": null,
+      "calls": 856,
+      "tris": 3033206,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43481.90000000596,
+      "fps": 60.05522743747799,
+      "frameMs": 10.019116384240665,
+      "gpuMs": null,
+      "calls": 856,
+      "tris": 3033448,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43579.70000001788,
+      "fps": 60.9333111310727,
+      "frameMs": 9.862146568708361,
+      "gpuMs": null,
+      "calls": 853,
+      "tris": 3033136,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43679.40000000596,
+      "fps": 60.609838259324775,
+      "frameMs": 9.476013887157517,
+      "gpuMs": null,
+      "calls": 853,
+      "tris": 3034330,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43778.70000001788,
+      "fps": 60.140369325548875,
+      "frameMs": 9.20030176397442,
+      "gpuMs": null,
+      "calls": 846,
+      "tris": 3033554,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43881.10000002384,
+      "fps": 60.59567210870959,
+      "frameMs": 9.488737382654076,
+      "gpuMs": null,
+      "calls": 847,
+      "tris": 3033674,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 43977.60000002384,
+      "fps": 60.546620188540935,
+      "frameMs": 9.642424638433052,
+      "gpuMs": null,
+      "calls": 850,
+      "tris": 3033328,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44079.40000000596,
+      "fps": 60.23555595907703,
+      "frameMs": 9.11466672179097,
+      "gpuMs": null,
+      "calls": 847,
+      "tris": 3033066,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44179.20000001788,
+      "fps": 60.73648428013399,
+      "frameMs": 9.00270844490424,
+      "gpuMs": null,
+      "calls": 848,
+      "tris": 3034000,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44281,
+      "fps": 60.2613594483974,
+      "frameMs": 9.055978446985938,
+      "gpuMs": null,
+      "calls": 850,
+      "tris": 3034596,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44381.80000001192,
+      "fps": 60.34540928363775,
+      "frameMs": 9.034038011383904,
+      "gpuMs": null,
+      "calls": 850,
+      "tris": 3035436,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44482.90000000596,
+      "fps": 59.316819833321674,
+      "frameMs": 9.497391575606754,
+      "gpuMs": null,
+      "calls": 846,
+      "tris": 3033952,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44579.70000001788,
+      "fps": 61.934705884581724,
+      "frameMs": 9.059560896848888,
+      "gpuMs": null,
+      "calls": 845,
+      "tris": 3033100,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44679.30000001192,
+      "fps": 60.93471720749179,
+      "frameMs": 9.16258851591918,
+      "gpuMs": null,
+      "calls": 840,
+      "tris": 3033636,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44781.90000000596,
+      "fps": 60.86660001237392,
+      "frameMs": 8.981354760195812,
+      "gpuMs": null,
+      "calls": 842,
+      "tris": 3033724,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44881.90000000596,
+      "fps": 61.334057768013366,
+      "frameMs": 9.121445097749518,
+      "gpuMs": null,
+      "calls": 838,
+      "tris": 3033038,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 44997.20000001788,
+      "fps": 60.69434427004132,
+      "frameMs": 8.97767247630182,
+      "gpuMs": null,
+      "calls": 836,
+      "tris": 3031852,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45097,
+      "fps": 59.435699413032005,
+      "frameMs": 9.946834119417003,
+      "gpuMs": null,
+      "calls": 834,
+      "tris": 3030534,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45196.90000000596,
+      "fps": 59.84833543558906,
+      "frameMs": 9.715601700193812,
+      "gpuMs": null,
+      "calls": 837,
+      "tris": 3031774,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45302.90000000596,
+      "fps": 59.964964466503055,
+      "frameMs": 10.037101835026995,
+      "gpuMs": null,
+      "calls": 838,
+      "tris": 3032954,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45397.90000000596,
+      "fps": 61.01209505853262,
+      "frameMs": 11.259300662961342,
+      "gpuMs": null,
+      "calls": 833,
+      "tris": 3029808,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45497.10000002384,
+      "fps": 60.28176489301923,
+      "frameMs": 10.907700058292646,
+      "gpuMs": null,
+      "calls": 840,
+      "tris": 3032682,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45597.40000000596,
+      "fps": 61.075237400712886,
+      "frameMs": 11.414568311043961,
+      "gpuMs": null,
+      "calls": 838,
+      "tris": 3032034,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45695.80000001192,
+      "fps": 60.534449275401826,
+      "frameMs": 10.752654387853784,
+      "gpuMs": null,
+      "calls": 838,
+      "tris": 3032636,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45794.80000001192,
+      "fps": 60.834864658111,
+      "frameMs": 10.223516012194334,
+      "gpuMs": null,
+      "calls": 838,
+      "tris": 3032942,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45887.10000002384,
+      "fps": 58.36301308260727,
+      "frameMs": 11.69509283137197,
+      "gpuMs": null,
+      "calls": 837,
+      "tris": 3032278,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 45980.80000001192,
+      "fps": 61.46951379006664,
+      "frameMs": 11.403825452220994,
+      "gpuMs": null,
+      "calls": 833,
+      "tris": 3031570,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46080.70000001788,
+      "fps": 61.23307298272644,
+      "frameMs": 10.804065202636524,
+      "gpuMs": null,
+      "calls": 833,
+      "tris": 3031732,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46180.40000000596,
+      "fps": 60.93649219305224,
+      "frameMs": 10.24911126498966,
+      "gpuMs": null,
+      "calls": 833,
+      "tris": 3031994,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46279.60000002384,
+      "fps": 60.54405838320772,
+      "frameMs": 9.868296377678803,
+      "gpuMs": null,
+      "calls": 831,
+      "tris": 3031290,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46383.40000000596,
+      "fps": 60.44876994828294,
+      "frameMs": 10.064086159822377,
+      "gpuMs": null,
+      "calls": 833,
+      "tris": 3031898,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46479.80000001192,
+      "fps": 60.975649995417875,
+      "frameMs": 9.668584780171376,
+      "gpuMs": null,
+      "calls": 830,
+      "tris": 3031530,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46579.80000001192,
+      "fps": 60.618325372776376,
+      "frameMs": 9.474188105483107,
+      "gpuMs": null,
+      "calls": 828,
+      "tris": 3031674,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46679.20000001788,
+      "fps": 60.02823481822236,
+      "frameMs": 9.283605936194924,
+      "gpuMs": null,
+      "calls": 828,
+      "tris": 3032274,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46771.20000001788,
+      "fps": 58.83194170728584,
+      "frameMs": 10.447734977724213,
+      "gpuMs": null,
+      "calls": 827,
+      "tris": 3032066,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46870.20000001788,
+      "fps": 58.295111543375555,
+      "frameMs": 12.375695205192516,
+      "gpuMs": null,
+      "calls": 825,
+      "tris": 3031410,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 46963.90000000596,
+      "fps": 62.60160091961595,
+      "frameMs": 11.630624308944927,
+      "gpuMs": null,
+      "calls": 825,
+      "tris": 3031378,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47065.10000002384,
+      "fps": 61.152399626427915,
+      "frameMs": 10.919473823344745,
+      "gpuMs": null,
+      "calls": 824,
+      "tris": 3031622,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47164,
+      "fps": 59.582439690952626,
+      "frameMs": 11.185740432198443,
+      "gpuMs": null,
+      "calls": 823,
+      "tris": 3031234,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47257.60000002384,
+      "fps": 60.29496350667872,
+      "frameMs": 11.516640574335476,
+      "gpuMs": null,
+      "calls": 823,
+      "tris": 3031088,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47348.40000000596,
+      "fps": 63.14779857984565,
+      "frameMs": 11.882620986451876,
+      "gpuMs": null,
+      "calls": 823,
+      "tris": 3030864,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47446.10000002384,
+      "fps": 63.075784715339545,
+      "frameMs": 11.12421500129391,
+      "gpuMs": null,
+      "calls": 823,
+      "tris": 3030978,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47549,
+      "fps": 62.13326367896485,
+      "frameMs": 10.103117987033892,
+      "gpuMs": null,
+      "calls": 823,
+      "tris": 3031090,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47646.70000001788,
+      "fps": 61.89022099720579,
+      "frameMs": 9.596914703536282,
+      "gpuMs": null,
+      "calls": 821,
+      "tris": 3030666,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47755.60000002384,
+      "fps": 57.58197703634129,
+      "frameMs": 10.962064073662845,
+      "gpuMs": null,
+      "calls": 821,
+      "tris": 3030734,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47848.60000002384,
+      "fps": 60.76473181137539,
+      "frameMs": 10.85942507260664,
+      "gpuMs": null,
+      "calls": 815,
+      "tris": 3030190,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 47949.10000002384,
+      "fps": 60.252467771727645,
+      "frameMs": 10.08275012575262,
+      "gpuMs": null,
+      "calls": 818,
+      "tris": 3030302,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48048.10000002384,
+      "fps": 60.343623976814186,
+      "frameMs": 10.019263936510994,
+      "gpuMs": null,
+      "calls": 815,
+      "tris": 3029898,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48151.60000002384,
+      "fps": 60.07165748879914,
+      "frameMs": 9.592199743091808,
+      "gpuMs": null,
+      "calls": 816,
+      "tris": 3030094,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48250.40000000596,
+      "fps": 60.26671670110189,
+      "frameMs": 9.653341145994622,
+      "gpuMs": null,
+      "calls": 818,
+      "tris": 3030628,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48349.40000000596,
+      "fps": 60.67264971729668,
+      "frameMs": 9.197499316821627,
+      "gpuMs": null,
+      "calls": 818,
+      "tris": 3030684,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48446.70000001788,
+      "fps": 60.46981923086021,
+      "frameMs": 9.370996716565587,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3031004,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48548.40000000596,
+      "fps": 60.02507165705024,
+      "frameMs": 9.733417433245046,
+      "gpuMs": null,
+      "calls": 816,
+      "tris": 3030564,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48648.5,
+      "fps": 60.02674143916605,
+      "frameMs": 9.519313171556684,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3030100,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48748.5,
+      "fps": 60.00895326035545,
+      "frameMs": 9.240077322639191,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3027872,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48847.20000001788,
+      "fps": 60.20292475852795,
+      "frameMs": 8.82446780375588,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3025952,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 48941.90000000596,
+      "fps": 58.28328317904832,
+      "frameMs": 10.697326874929637,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3024512,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49032.60000002384,
+      "fps": 62.21095631042676,
+      "frameMs": 9.990822916886723,
+      "gpuMs": null,
+      "calls": 818,
+      "tris": 3022408,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49131.10000002384,
+      "fps": 61.54986782026557,
+      "frameMs": 9.710875110495007,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3021528,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49232.30000001192,
+      "fps": 61.09238616644034,
+      "frameMs": 9.47559188084606,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3019592,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49332.70000001788,
+      "fps": 60.42004744390504,
+      "frameMs": 9.333400660073734,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3019210,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49438.5,
+      "fps": 58.68908716788088,
+      "frameMs": 12.162399967824676,
+      "gpuMs": null,
+      "calls": 822,
+      "tris": 3018246,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49532.60000002384,
+      "fps": 61.28198017007234,
+      "frameMs": 12.269049037478094,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3015974,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49631.60000002384,
+      "fps": 61.10564733708911,
+      "frameMs": 11.095454354093068,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3015174,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49731.90000000596,
+      "fps": 60.7638666482631,
+      "frameMs": 10.284508982908365,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3014534,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49831.90000000596,
+      "fps": 60.2903941966633,
+      "frameMs": 9.566724027159573,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3013514,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 49934.80000001192,
+      "fps": 60.10883068364866,
+      "frameMs": 9.605646004043441,
+      "gpuMs": null,
+      "calls": 822,
+      "tris": 3013194,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50035.70000001788,
+      "fps": 60.3938518844439,
+      "frameMs": 9.370116192203488,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3012354,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50131.5,
+      "fps": 60.55251409955914,
+      "frameMs": 9.14807484656261,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3011218,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50232.60000002384,
+      "fps": 60.25434804259435,
+      "frameMs": 8.952550002448332,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3010418,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50332.60000002384,
+      "fps": 60.49353032338534,
+      "frameMs": 8.664957263262894,
+      "gpuMs": null,
+      "calls": 820,
+      "tris": 3009256,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50433.20000001788,
+      "fps": 58.72734576102776,
+      "frameMs": 10.573066242807453,
+      "gpuMs": null,
+      "calls": 821,
+      "tris": 3009110,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50533.80000001192,
+      "fps": 63.10602709515759,
+      "frameMs": 10.21453219599666,
+      "gpuMs": null,
+      "calls": 815,
+      "tris": 3007580,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 50717,
+      "fps": 61.92072473923957,
+      "frameMs": 9.743081999934628,
+      "gpuMs": null,
+      "calls": 819,
+      "tris": 3007162,
+      "profile": "habitat",
+      "visible": 0,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51085.60000002384,
+      "fps": 57.79780403959007,
+      "frameMs": 38.179635441370365,
+      "gpuMs": null,
+      "calls": 803,
+      "tris": 2957706,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51181.60000002384,
+      "fps": 56.624119944773135,
+      "frameMs": 27.00056554839436,
+      "gpuMs": null,
+      "calls": 803,
+      "tris": 2956910,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51282.80000001192,
+      "fps": 58.234706578692304,
+      "frameMs": 19.239935281456752,
+      "gpuMs": null,
+      "calls": 803,
+      "tris": 2956126,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51382.30000001192,
+      "fps": 58.87411918945012,
+      "frameMs": 14.945792903836232,
+      "gpuMs": null,
+      "calls": 805,
+      "tris": 2956006,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51484.20000001788,
+      "fps": 59.16860509451949,
+      "frameMs": 12.495078297624579,
+      "gpuMs": null,
+      "calls": 803,
+      "tris": 2955132,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51690.90000000596,
+      "fps": 58.60292401516564,
+      "frameMs": 22.43096116387871,
+      "gpuMs": null,
+      "calls": 805,
+      "tris": 2956344,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51784.20000001788,
+      "fps": 59.149746131190554,
+      "frameMs": 17.405409889469322,
+      "gpuMs": null,
+      "calls": 802,
+      "tris": 2953428,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51882.70000001788,
+      "fps": 59.73155154956263,
+      "frameMs": 13.692045971644594,
+      "gpuMs": null,
+      "calls": 802,
+      "tris": 2952924,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 51984,
+      "fps": 59.599348210263216,
+      "frameMs": 11.725986688668012,
+      "gpuMs": null,
+      "calls": 800,
+      "tris": 2951970,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52105.10000002384,
+      "fps": 55.84203887201507,
+      "frameMs": 13.476781072229429,
+      "gpuMs": null,
+      "calls": 800,
+      "tris": 2951760,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52201.30000001192,
+      "fps": 56.803330487238696,
+      "frameMs": 11.637349386670822,
+      "gpuMs": null,
+      "calls": 797,
+      "tris": 2950708,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52302.60000002384,
+      "fps": 57.92291615252095,
+      "frameMs": 10.403298485698224,
+      "gpuMs": null,
+      "calls": 800,
+      "tris": 2950336,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52401.20000001788,
+      "fps": 58.73324047018879,
+      "frameMs": 9.68740538200287,
+      "gpuMs": null,
+      "calls": 802,
+      "tris": 2950496,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52501.30000001192,
+      "fps": 59.24580619767536,
+      "frameMs": 9.48797229066622,
+      "gpuMs": null,
+      "calls": 802,
+      "tris": 2949656,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52600.20000001788,
+      "fps": 59.688146039900396,
+      "frameMs": 9.384237382175222,
+      "gpuMs": null,
+      "calls": 803,
+      "tris": 2950394,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52702.20000001788,
+      "fps": 60.29453231616524,
+      "frameMs": 9.57288525953727,
+      "gpuMs": null,
+      "calls": 799,
+      "tris": 2948994,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52819.70000001788,
+      "fps": 59.86657412935552,
+      "frameMs": 9.767054438774288,
+      "gpuMs": null,
+      "calls": 799,
+      "tris": 2948994,
+      "profile": "habitat",
+      "visible": 0,
+      "powerMode": "studio"
+    },
+    {
+      "t": 52916.60000002384,
+      "fps": 55.196521511288935,
+      "frameMs": 12.24711240111748,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3007530,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53018.70000001788,
+      "fps": 56.980502447932146,
+      "frameMs": 11.018620083014314,
+      "gpuMs": null,
+      "calls": 860,
+      "tris": 3005274,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53117.70000001788,
+      "fps": 58.30609896363814,
+      "frameMs": 10.297587589890318,
+      "gpuMs": null,
+      "calls": 860,
+      "tris": 3004936,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53219.10000002384,
+      "fps": 58.64859473543987,
+      "frameMs": 10.456277439322754,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3004718,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53319.5,
+      "fps": 59.66634992892266,
+      "frameMs": 9.73119815245205,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3004718,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53417.80000001192,
+      "fps": 59.71952038958988,
+      "frameMs": 9.333876885898345,
+      "gpuMs": null,
+      "calls": 860,
+      "tris": 3004894,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53517.80000001192,
+      "fps": 59.75817231778626,
+      "frameMs": 9.027454456108893,
+      "gpuMs": null,
+      "calls": 860,
+      "tris": 3004558,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53623.90000000596,
+      "fps": 56.90118015576974,
+      "frameMs": 11.273145560738005,
+      "gpuMs": null,
+      "calls": 860,
+      "tris": 3004222,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53717.90000000596,
+      "fps": 58.537133778907,
+      "frameMs": 10.267038492753738,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3003710,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53821.80000001192,
+      "fps": 59.3985915581032,
+      "frameMs": 9.765667885815503,
+      "gpuMs": null,
+      "calls": 858,
+      "tris": 3003038,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 53918,
+      "fps": 60.15212636262061,
+      "frameMs": 9.149334040548172,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3003790,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54020,
+      "fps": 60.19237165822665,
+      "frameMs": 9.330035362253472,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3003910,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54123.30000001192,
+      "fps": 59.4044681458202,
+      "frameMs": 10.473948075008304,
+      "gpuMs": null,
+      "calls": 865,
+      "tris": 3004362,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54219.30000001192,
+      "fps": 61.84988037698461,
+      "frameMs": 9.522678349739811,
+      "gpuMs": null,
+      "calls": 865,
+      "tris": 3003312,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54319.20000001788,
+      "fps": 60.82112682129248,
+      "frameMs": 9.269347487352354,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3002416,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54417.10000002384,
+      "fps": 59.82129462527242,
+      "frameMs": 9.060474330992614,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3002414,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54517.80000001192,
+      "fps": 60.23367423889182,
+      "frameMs": 9.153745301687822,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3002238,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54621.30000001192,
+      "fps": 60.22798572923538,
+      "frameMs": 9.15203169910336,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3002152,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54718.90000000596,
+      "fps": 60.7052410547215,
+      "frameMs": 8.935023321310686,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3002152,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54811.40000000596,
+      "fps": 60.78709336983123,
+      "frameMs": 8.836221454652156,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3002152,
+      "profile": "habitat",
+      "visible": 0,
+      "powerMode": "studio"
+    },
+    {
+      "t": 54921.10000002384,
+      "fps": 61.67663461107503,
+      "frameMs": 9.422898292353883,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3009248,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55021.80000001192,
+      "fps": 60.7518844366123,
+      "frameMs": 9.152898222857823,
+      "gpuMs": null,
+      "calls": 864,
+      "tris": 3009584,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55118.90000000596,
+      "fps": 61.321495969686126,
+      "frameMs": 9.458323534448652,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3011244,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55219.70000001788,
+      "fps": 60.84917803066322,
+      "frameMs": 9.511882703199744,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3014870,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55319.90000000596,
+      "fps": 60.56585916638418,
+      "frameMs": 9.414230116359485,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3017142,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55413.40000000596,
+      "fps": 58.91047028095246,
+      "frameMs": 10.70615544112404,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3017390,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55506.10000002384,
+      "fps": 58.165157160676884,
+      "frameMs": 11.872640455075857,
+      "gpuMs": null,
+      "calls": 863,
+      "tris": 3018634,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55604.70000001788,
+      "fps": 59.65316313182165,
+      "frameMs": 11.172382506570063,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3023312,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55702.30000001192,
+      "fps": 59.92094924546411,
+      "frameMs": 11.017955154953329,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3026736,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55806.20000001788,
+      "fps": 59.651424096165634,
+      "frameMs": 10.537077510859456,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3028720,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 55908.80000001192,
+      "fps": 59.5714954241975,
+      "frameMs": 11.002442130972922,
+      "gpuMs": null,
+      "calls": 862,
+      "tris": 3032880,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56004.80000001192,
+      "fps": 60.88897088505879,
+      "frameMs": 11.499101616891496,
+      "gpuMs": null,
+      "calls": 866,
+      "tris": 3035368,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56106.90000000596,
+      "fps": 61.26291882664567,
+      "frameMs": 10.637290222781166,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3038888,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56204,
+      "fps": 60.96843597896172,
+      "frameMs": 10.51569181656664,
+      "gpuMs": null,
+      "calls": 866,
+      "tris": 3042488,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56307,
+      "fps": 60.69971859677013,
+      "frameMs": 10.109235493920966,
+      "gpuMs": null,
+      "calls": 866,
+      "tris": 3044506,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56404.20000001788,
+      "fps": 60.857366946260974,
+      "frameMs": 9.992820986522553,
+      "gpuMs": null,
+      "calls": 866,
+      "tris": 3045778,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56504.10000002384,
+      "fps": 60.38636098457955,
+      "frameMs": 9.64569353680747,
+      "gpuMs": null,
+      "calls": 866,
+      "tris": 3046368,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56603.60000002384,
+      "fps": 59.49643853752245,
+      "frameMs": 9.445146568595264,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3047348,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56704.30000001192,
+      "fps": 60.91982570575443,
+      "frameMs": 9.601766440903477,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3048518,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56808.80000001192,
+      "fps": 60.077455528785315,
+      "frameMs": 10.498582720535868,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3049598,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 56938.80000001192,
+      "fps": 59.66686347776823,
+      "frameMs": 11.146696102416161,
+      "gpuMs": null,
+      "calls": 869,
+      "tris": 3049862,
+      "profile": "habitat",
+      "visible": 0,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57040.30000001192,
+      "fps": 58.32436424092102,
+      "frameMs": 11.744936515313134,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3057410,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57138.20000001788,
+      "fps": 59.31016705094608,
+      "frameMs": 10.882775839933748,
+      "gpuMs": null,
+      "calls": 872,
+      "tris": 3058778,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57237.80000001192,
+      "fps": 59.63233022799346,
+      "frameMs": 10.217606193212555,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3058938,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57339.10000002384,
+      "fps": 59.80492283471163,
+      "frameMs": 9.835513559312234,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3060436,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57441.70000001788,
+      "fps": 58.88754926292721,
+      "frameMs": 9.676440942018822,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3060628,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57538.20000001788,
+      "fps": 60.3485050586059,
+      "frameMs": 9.625817759020167,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3061310,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57638.10000002384,
+      "fps": 59.782964106285284,
+      "frameMs": 9.298072636848273,
+      "gpuMs": null,
+      "calls": 872,
+      "tris": 3061524,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57737.70000001788,
+      "fps": 60.39085506534447,
+      "frameMs": 9.427397363784525,
+      "gpuMs": null,
+      "calls": 872,
+      "tris": 3063082,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57840.40000000596,
+      "fps": 59.95299766007063,
+      "frameMs": 10.666693994628364,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3063316,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 57941.10000002384,
+      "fps": 60.55385062524068,
+      "frameMs": 10.032488369901175,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3062496,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58037.30000001192,
+      "fps": 60.33799987632724,
+      "frameMs": 9.85999542697012,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3064586,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58138.20000001788,
+      "fps": 60.81970224576394,
+      "frameMs": 9.872505967022555,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3065346,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58239,
+      "fps": 60.20171349377379,
+      "frameMs": 9.516369552423114,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3065326,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58338.5,
+      "fps": 60.464901826269426,
+      "frameMs": 9.790315797074205,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3065520,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58439.10000002384,
+      "fps": 60.28362055451575,
+      "frameMs": 10.013233894446232,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3065372,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58538.80000001192,
+      "fps": 60.16752341541415,
+      "frameMs": 9.714556575515587,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3066762,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58630.70000001788,
+      "fps": 58.49731316607805,
+      "frameMs": 11.088552860343817,
+      "gpuMs": null,
+      "calls": 872,
+      "tris": 3068928,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58722.90000000596,
+      "fps": 62.66535955923732,
+      "frameMs": 11.273487257010046,
+      "gpuMs": null,
+      "calls": 872,
+      "tris": 3069170,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58822.20000001788,
+      "fps": 62.129375786647856,
+      "frameMs": 11.079792518767675,
+      "gpuMs": null,
+      "calls": 870,
+      "tris": 3068758,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 58954.70000001788,
+      "fps": 61.44680773327959,
+      "frameMs": 10.749339877363045,
+      "gpuMs": null,
+      "calls": 868,
+      "tris": 3068278,
+      "profile": "habitat",
+      "visible": 0,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59057.40000000596,
+      "fps": 58.07081003899902,
+      "frameMs": 10.793299594002344,
+      "gpuMs": null,
+      "calls": 873,
+      "tris": 3069954,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59155.5,
+      "fps": 58.88983092961654,
+      "frameMs": 10.696741374145404,
+      "gpuMs": null,
+      "calls": 875,
+      "tris": 3070954,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59257.10000002384,
+      "fps": 59.34553826566059,
+      "frameMs": 10.066175797895074,
+      "gpuMs": null,
+      "calls": 873,
+      "tris": 3070984,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59357,
+      "fps": 59.815367310527364,
+      "frameMs": 9.814488695879254,
+      "gpuMs": null,
+      "calls": 873,
+      "tris": 3071162,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59461.80000001192,
+      "fps": 59.90414195059363,
+      "frameMs": 9.7073340196675,
+      "gpuMs": null,
+      "calls": 873,
+      "tris": 3071162,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59572.10000002384,
+      "fps": 58.69899319485766,
+      "frameMs": 12.257039921389488,
+      "gpuMs": null,
+      "calls": 873,
+      "tris": 3071498,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59674.80000001192,
+      "fps": 62.90065852985075,
+      "frameMs": 11.497686660563497,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3072762,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59774.40000000596,
+      "fps": 61.0982340629725,
+      "frameMs": 10.256722828889355,
+      "gpuMs": null,
+      "calls": 880,
+      "tris": 3072754,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59873.80000001192,
+      "fps": 61.3775639388262,
+      "frameMs": 9.656810027070055,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3072594,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 59980.90000000596,
+      "fps": 60.94717408571397,
+      "frameMs": 9.897958933456163,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073120,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60075,
+      "fps": 61.16551037119504,
+      "frameMs": 9.893472089683378,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073120,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60174.60000002384,
+      "fps": 60.84059846004665,
+      "frameMs": 9.208462571247503,
+      "gpuMs": null,
+      "calls": 880,
+      "tris": 3073618,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60274.30000001192,
+      "fps": 60.5624955229445,
+      "frameMs": 8.796261687941366,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073458,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60374.5,
+      "fps": 60.164743068911434,
+      "frameMs": 8.782816878731053,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073858,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60475.30000001192,
+      "fps": 60.43188949612179,
+      "frameMs": 9.177260324975084,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073702,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60576.80000001192,
+      "fps": 60.48644423840027,
+      "frameMs": 9.1451741655824,
+      "gpuMs": null,
+      "calls": 874,
+      "tris": 3072830,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60673.80000001192,
+      "fps": 60.35159586118189,
+      "frameMs": 8.84920814761094,
+      "gpuMs": null,
+      "calls": 880,
+      "tris": 3073262,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60775.10000002384,
+      "fps": 60.521333417708995,
+      "frameMs": 8.674552496305065,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073100,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60877.20000001788,
+      "fps": 60.01351539242011,
+      "frameMs": 8.901399433260224,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073100,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 60975.30000001192,
+      "fps": 60.44261332545382,
+      "frameMs": 8.926002199492675,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3073100,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61073.5,
+      "fps": 61.08940095288605,
+      "frameMs": 9.4373601011967,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3073772,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61175.5,
+      "fps": 60.411638305192284,
+      "frameMs": 9.02861472144348,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3073408,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61274.70000001788,
+      "fps": 60.28212806137984,
+      "frameMs": 8.872476390471169,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3072724,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61375.30000001192,
+      "fps": 60.53295871502638,
+      "frameMs": 9.182025176143997,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3072168,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61475.40000000596,
+      "fps": 60.52712892304799,
+      "frameMs": 9.29473111901338,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3072010,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61575.20000001788,
+      "fps": 61.02352357217762,
+      "frameMs": 9.362183177678226,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3071610,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61676.90000000596,
+      "fps": 61.01561400457373,
+      "frameMs": 9.157659772843276,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3071370,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61774.5,
+      "fps": 60.23246360679731,
+      "frameMs": 8.96902237315728,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3071650,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61880.70000001788,
+      "fps": 60.68846490369384,
+      "frameMs": 8.651737414647883,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3071914,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 61974.90000000596,
+      "fps": 57.24208919692678,
+      "frameMs": 11.500987037785338,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3071914,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62076.20000001788,
+      "fps": 58.2841589052977,
+      "frameMs": 10.747095166400014,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3072072,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62176.10000002384,
+      "fps": 59.515061394426304,
+      "frameMs": 10.24139517161035,
+      "gpuMs": null,
+      "calls": 884,
+      "tris": 3072076,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62274.70000001788,
+      "fps": 59.995333323642534,
+      "frameMs": 9.591076541044625,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3071802,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62374.70000001788,
+      "fps": 60.23765864593916,
+      "frameMs": 9.704758002789733,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3071802,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62468.20000001788,
+      "fps": 58.49155892664089,
+      "frameMs": 11.693117626868649,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3071530,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62559.40000000596,
+      "fps": 61.21648089847127,
+      "frameMs": 11.185952348107651,
+      "gpuMs": null,
+      "calls": 877,
+      "tris": 3071090,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62658.60000002384,
+      "fps": 60.99209790520238,
+      "frameMs": 10.11645563601165,
+      "gpuMs": null,
+      "calls": 883,
+      "tris": 3071690,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62759,
+      "fps": 60.34997871443487,
+      "frameMs": 9.58162003872411,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3071174,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62857.70000001788,
+      "fps": 60.33802195894449,
+      "frameMs": 9.259747902938331,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3070974,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 62964.80000001192,
+      "fps": 55.60599820486857,
+      "frameMs": 13.30813673804842,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3070814,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63062,
+      "fps": 57.560688870697305,
+      "frameMs": 11.995593874209211,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3071974,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63161.90000000596,
+      "fps": 58.45561075104467,
+      "frameMs": 10.994454708535669,
+      "gpuMs": null,
+      "calls": 881,
+      "tris": 3071934,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63258.60000002384,
+      "fps": 59.15274870485319,
+      "frameMs": 10.509901431629608,
+      "gpuMs": null,
+      "calls": 882,
+      "tris": 3072286,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63359.40000000596,
+      "fps": 59.69186616134886,
+      "frameMs": 10.042300418932289,
+      "gpuMs": null,
+      "calls": 878,
+      "tris": 3071646,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63460.10000002384,
+      "fps": 59.709536585319164,
+      "frameMs": 9.946665496560408,
+      "gpuMs": null,
+      "calls": 876,
+      "tris": 3071056,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63560,
+      "fps": 60.25275983185783,
+      "frameMs": 10.22900781777006,
+      "gpuMs": null,
+      "calls": 876,
+      "tris": 3071056,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63658.60000002384,
+      "fps": 60.168434237555395,
+      "frameMs": 10.223527415019182,
+      "gpuMs": null,
+      "calls": 879,
+      "tris": 3072172,
+      "profile": "habitat",
+      "visible": 30,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63765.20000001788,
+      "fps": 58.84816320270193,
+      "frameMs": 12.005689579406804,
+      "gpuMs": null,
+      "calls": 1157,
+      "tris": 3357576,
+      "profile": "habitat",
+      "visible": 35,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63858,
+      "fps": 51.980253388448205,
+      "frameMs": 15.536577609300343,
+      "gpuMs": null,
+      "calls": 1273,
+      "tris": 3445696,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 63960.20000001788,
+      "fps": 58.517993791974135,
+      "frameMs": 14.458864771768472,
+      "gpuMs": null,
+      "calls": 1276,
+      "tris": 3445660,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64059.70000001788,
+      "fps": 59.51580066845419,
+      "frameMs": 13.190676033902506,
+      "gpuMs": null,
+      "calls": 1276,
+      "tris": 3445660,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64161.30000001192,
+      "fps": 60.082688949128716,
+      "frameMs": 12.203003101351355,
+      "gpuMs": null,
+      "calls": 1276,
+      "tris": 3445660,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64259.20000001788,
+      "fps": 60.55342556429781,
+      "frameMs": 11.329363455184497,
+      "gpuMs": null,
+      "calls": 1276,
+      "tris": 3445660,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64362.10000002384,
+      "fps": 60.91580004524204,
+      "frameMs": 10.889835981735104,
+      "gpuMs": null,
+      "calls": 1276,
+      "tris": 3445324,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64460.70000001788,
+      "fps": 60.08100883416931,
+      "frameMs": 10.752847463782617,
+      "gpuMs": null,
+      "calls": 1274,
+      "tris": 3444454,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64562.80000001192,
+      "fps": 60.56230356368262,
+      "frameMs": 11.024924260665324,
+      "gpuMs": null,
+      "calls": 1278,
+      "tris": 3445380,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64660,
+      "fps": 60.46150722492886,
+      "frameMs": 10.700338890231718,
+      "gpuMs": null,
+      "calls": 1282,
+      "tris": 3445820,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64760.70000001788,
+      "fps": 60.220816078133296,
+      "frameMs": 10.652135337891607,
+      "gpuMs": null,
+      "calls": 1281,
+      "tris": 3444754,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64861.20000001788,
+      "fps": 60.20391003179325,
+      "frameMs": 10.553163191364458,
+      "gpuMs": null,
+      "calls": 1283,
+      "tris": 3447466,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 64962.60000002384,
+      "fps": 59.81418390417739,
+      "frameMs": 10.968655332564726,
+      "gpuMs": null,
+      "calls": 1281,
+      "tris": 3448106,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 65061.90000000596,
+      "fps": 59.779983458262535,
+      "frameMs": 11.122333707421049,
+      "gpuMs": null,
+      "calls": 1281,
+      "tris": 3448326,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 65159.90000000596,
+      "fps": 60.386306467610666,
+      "frameMs": 10.87164128180324,
+      "gpuMs": null,
+      "calls": 1281,
+      "tris": 3448936,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 65263,
+      "fps": 60.92663453604862,
+      "frameMs": 10.503215608754314,
+      "gpuMs": null,
+      "calls": 1281,
+      "tris": 3448178,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 65361,
+      "fps": 60.90405150933067,
+      "frameMs": 10.921772551733097,
+      "gpuMs": null,
+      "calls": 1280,
+      "tris": 3447244,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    },
+    {
+      "t": 65475.90000000596,
+      "fps": 60.26052243515504,
+      "frameMs": 10.920587293935903,
+      "gpuMs": null,
+      "calls": 1280,
+      "tris": 3447380,
+      "profile": "world",
+      "visible": 36,
+      "powerMode": "studio"
+    }
+  ],
+  "savedCamera": null,
+  "captures": {
+    "a": null,
+    "b": null
+  }
+}

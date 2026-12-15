@@ -100,6 +100,8 @@ export interface PlayerView {
 
 export interface PlayerSettings {
   quality: 'eco' | 'balanced' | 'high';
+  /** User-configurable frame cap forwarded to the shell/runtime power policy: auto = policy target, or 60/30/15. */
+  frameCap?: 'auto' | '60' | '30' | '15';
   sound: boolean;
   clickThrough: boolean;
   alwaysOnTop: boolean;

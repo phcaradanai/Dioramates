@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-12-15T08:55:07.308Z",
+  "tool": "blender-interchange-qa/scripts/check_export.py",
+  "skillSource": "EL4CTEO/blender-skills @ ab56338e2c785a959d99fbaf31424e3dbae301fd (v2.0.0, MIT)",
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+  "mode": "clean-process re-import; background only; never saves",
+  "tolerance": 0.015,
+  "requirements": [
+    "uv",
+    "materials"
+  ],
+  "total": 11,
+  "passed": 11,
+  "results": [
+    {
+      "id": "sakura_pavilion",
+      "file": "public/assets/environment/sakura/sakura_pavilion.glb",
+      "bytes": 618648,
+      "expectedDimensionsM": [
+        1.6923,
+        1.549,
+        1.77
+      ],
+      "expectedTriangles": 17108,
+      "maxTriangles": 17451,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 17108,
+        "materials": 7,
+        "meshes": 7,
+        "dimensions_m": [
+          1.6922793,
+          1.5490062,
+          1.77
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "bamboo_spring",
+      "file": "public/assets/environment/sakura/bamboo_spring.glb",
+      "bytes": 593240,
+      "expectedDimensionsM": [
+        1.2089,
+        1.0539,
+        1.3853
+      ],
+      "expectedTriangles": 15168,
+      "maxTriangles": 15472,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 15168,
+        "materials": 8,
+        "meshes": 9,
+        "dimensions_m": [
+          1.2089118,
+          1.0538625,
+          1.3853348
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "bamboo_cluster",
+      "file": "public/assets/environment/sakura/bamboo_cluster.glb",
+      "bytes": 709484,
+      "expectedDimensionsM": [
+        0.6179,
+        0.5718,
+        1.6394
+      ],
+      "expectedTriangles": 17152,
+      "maxTriangles": 17496,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 17152,
+        "materials": 5,
+        "meshes": 5,
+        "dimensions_m": [
+          0.6179034,
+          0.5718259,
+          1.6393626
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "stone_lantern",
+      "file": "public/assets/environment/sakura/stone_lantern.glb",
+      "bytes": 365644,
+      "expectedDimensionsM": [
+        0.5265,
+        0.5114,
+        1.056
+      ],
+      "expectedTriangles": 9656,
+      "maxTriangles": 9850,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 9656,
+        "materials": 6,
+        "meshes": 6,
+        "dimensions_m": [
+          0.526496,
+          0.5113554,
+          1.056
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "vermilion_bridge",
+      "file": "public/assets/environment/sakura/vermilion_bridge.glb",
+      "bytes": 282592,
+      "expectedDimensionsM": [
+        1.305,
+        1.065,
+        0.4346
+      ],
+      "expectedTriangles": 7500,
+      "maxTriangles": 7650,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 7500,
+        "materials": 2,
+        "meshes": 2,
+        "dimensions_m": [
+          1.3049999,
+          1.0650001,
+          0.4346
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "koi_pond_life",
+      "file": "public/assets/environment/sakura/koi_pond_life.glb",
+      "bytes": 396048,
+      "expectedDimensionsM": [
+        1.1609,
+        0.8832,
+        0.0972
+      ],
+      "expectedTriangles": 10448,
+      "maxTriangles": 10657,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 10448,
+        "materials": 7,
+        "meshes": 7,
+        "dimensions_m": [
+          1.1608608,
+          0.8831843,
+          0.0972
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "sakura_blossom_cluster",
+      "file": "public/assets/environment/sakura/sakura_blossom_cluster.glb",
+      "bytes": 466096,
+      "expectedDimensionsM": [
+        0.5833,
+        0.4252,
+        0.355
+      ],
+      "expectedTriangles": 12040,
+      "maxTriangles": 12281,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 12040,
+        "materials": 8,
+        "meshes": 8,
+        "dimensions_m": [
+          0.5832587,
+          0.4252402,
+          0.3549712
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "sakura_moss_mound",
+      "file": "public/assets/environment/sakura/sakura_moss_mound.glb",
+      "bytes": 128492,
+      "expectedDimensionsM": [
+        0.4796,
+        0.3427,
+        0.2963
+      ],
+      "expectedTriangles": 3348,
+      "maxTriangles": 3415,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 3348,
+        "materials": 5,
+        "meshes": 5,
+        "dimensions_m": [
+          0.4796013,
+          0.3426614,
+          0.2963401
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "sakura_garden_rocks",
+      "file": "public/assets/environment/sakura/sakura_garden_rocks.glb",
+      "bytes": 82940,
+      "expectedDimensionsM": [
+        0.5478,
+        0.3678,
+        0.3189
+      ],
+      "expectedTriangles": 2416,
+      "maxTriangles": 2465,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 2416,
+        "materials": 3,
+        "meshes": 3,
+        "dimensions_m": [
+          0.5478075,
+          0.3677597,
+          0.3189299
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "zen_sand_garden",
+      "file": "public/assets/environment/sakura/zen_sand_garden.glb",
+      "bytes": 1305708,
+      "expectedDimensionsM": [
+        1.74,
+        1.74,
+        0.62
+      ],
+      "expectedTriangles": 34736,
+      "maxTriangles": 35431,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 34736,
+        "materials": 6,
+        "meshes": 6,
+        "dimensions_m": [
+          1.74,
+          1.74,
+          0.62
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "cozy_tea_hut",
+      "file": "public/assets/environment/sakura/cozy_tea_hut.glb",
+      "bytes": 726684,
+      "expectedDimensionsM": [
+        1.5629,
+        1.4,
+        1.1971
+      ],
+      "expectedTriangles": 20016,
+      "maxTriangles": 20417,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 20016,
+        "materials": 9,
+        "meshes": 15,
+        "dimensions_m": [
+          1.5629181,
+          1.4,
+          1.1971016
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    }
+  ]
+}

@@ -286,7 +286,7 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
   items.push({ key: 'family-lineup:all', id: 'family-lineup-all', name: 'Bodies · all seven', category: 'bodies', tags: ['body-family', 'group-preview'], status: 'Provisional',
     runtime: 'All seven registered body families at shared metric scale; frozen runtime models remain provisional', source: ['content/creatures/families.json'], requirements: Object.keys(content.families.families), preview: { kind: 'family-lineup', id: 'all' } });
   items.push({ key: 'tree-group:all', id: 'tree-group-all', name: 'Trees · all', category: 'vegetation', tags: ['tree', 'group-preview'], status: 'Provisional',
-    runtime: 'All ten runtime derivatives arranged side-by-side at true metric scale; source models are not loaded', preview: { kind: 'tree-group', id: 'all' } });
+    runtime: 'All fifteen runtime derivatives arranged side-by-side at true metric scale; source models are not loaded', preview: { kind: 'tree-group', id: 'all' } });
 
   const paletteColors = content.palette.colors;
   for (const [id, color] of entries(paletteColors)) {

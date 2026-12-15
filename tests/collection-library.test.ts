@@ -77,8 +77,8 @@ describe('Studio collection catalog', () => {
     expect(assetBrief(model)).toContain(`\`${path}\``);
   });
 
-  it('registers all ten source-to-runtime tree mappings once and preserves encoded original URLs', () => {
-    expect(collectionTreeSources).toHaveLength(10);
+  it('registers all fifteen source-to-runtime tree mappings once and preserves encoded original URLs', () => {
+    expect(collectionTreeSources).toHaveLength(15);
     const rows = collectionTreeSources.flatMap((tree) => [
       { path: tree.file, kind: 'glb' as const, size: tree.bytes },
       { path: `assets/environment/tree-lab/tree_${tree.runtimeId}.runtime.glb`, kind: 'glb' as const, size: 1 },
@@ -88,9 +88,9 @@ describe('Studio collection catalog', () => {
       v1: { bytes: 123, originalTriangles: 456, runtimeTriangles: 78, heightM: 3.6 },
     });
     const treeItems = items.filter((item) => /^object:hybrid_tree_[^:]+$/.test(item.key));
-    expect(treeItems).toHaveLength(10);
-    expect(new Set(treeItems.map((item) => item.id)).size).toBe(10);
-    expect(new Set(treeItems.map((item) => item.source?.find((path) => path.startsWith('assets/models_mesh/trees/')))).size).toBe(10);
+    expect(treeItems).toHaveLength(15);
+    expect(new Set(treeItems.map((item) => item.id)).size).toBe(15);
+    expect(new Set(treeItems.map((item) => item.source?.find((path) => path.startsWith('assets/models_mesh/trees/')))).size).toBe(15);
     for (const tree of collectionTreeSources) {
       const object = treeItems.find((item) => item.id === `hybrid_tree_${tree.runtimeId}`)!;
       expect(object.source).toContain(tree.file);

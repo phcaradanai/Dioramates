@@ -1,0 +1,108 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T10:37:21.457Z",
+  "secondsPerTier": 5,
+  "weather": "rain",
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = user interacting (fpsActive), idle = ambient after adaptive.idleAfterSeconds (fpsIdle), background = deep idle after 6× that (fpsBackground). A hidden window renders nothing and simulates at adaptive.hiddenSimHz.",
+  "firstFrameMs": 2886,
+  "results": [
+    {
+      "tier": "medium",
+      "phase": "active",
+      "fps": 59.82,
+      "frameMs": 5.65,
+      "frameP95Ms": 7.52,
+      "frameMaxMs": 11.2,
+      "gpuMs": 3.607,
+      "gpuMaxMs": 8.43,
+      "simMs": 1.09,
+      "renderMs": 4.56,
+      "calls": 775,
+      "triangles": 1037404.8,
+      "heapMB": 62.58,
+      "cpuPercent": 5.21,
+      "memMB": 917.8,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 143.5
+        },
+        "GPU": {
+          "cpu": 2.64,
+          "memMB": 379.7
+        },
+        "Utility": {
+          "cpu": 0.01,
+          "memMB": 45.7
+        },
+        "Tab": {
+          "cpu": 2.54,
+          "memMB": 348.9
+        }
+      },
+      "surface": {
+        "wetness": 0.5350482036867048,
+        "water": 0.17601622893444954,
+        "snow": 0,
+        "leaves": 0.32538867294551305,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 2129,
+          "grass": 6963,
+          "stone": 19150,
+          "water": 1778,
+          "foliage": 1610,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    }
+  ]
+}

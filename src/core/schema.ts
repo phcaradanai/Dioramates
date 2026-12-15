@@ -444,6 +444,49 @@ const Compositions = z.object({
   }
 });
 
+/** Owner-tree selection evidence required by the Mandatory Tree Asset Reuse Policy (AGENTS.md). */
+export const TreeSelection = z.object({
+  object: z.string().describe('Object id placed in this habitat scene'),
+  role: z.string().describe('Landmark, grove, ornamental accent, placeholder...'),
+  source: z.string().describe('Owner-supplied source file, or "none" with a reported-missing note'),
+  runtime: z.string().optional().describe('Runtime or derived mesh actually displayed, where applicable'),
+  representation: z.string().describe('Display representation and recipe, if any'),
+  status: Status,
+  note: z.string().optional(),
+});
+export type TreeSelectionT = z.infer<typeof TreeSelection>;
+
+/**
+ * Optional per-habitat atmosphere profile (H03+). Values live in the scene file so a seasonal habitat can open
+ * in its own season/hour and tune the shared leaf, water and floating-debris fields without changing other scenes.
+ * Omitted = the shared world cycle and the global `environment` values, exactly as before.
+ */
+const SceneLeafOverride = LeafLitterSchema.partial().extend({
+  rateScale: z.number().min(0).max(4).optional().describe('Multiplier on each plant\'s authored leaf emission rate (autumn leaf-fall)'),
+  groundLife: z.number().min(1).max(30).optional().describe('Seconds a landed leaf rests visibly before it fades'),
+  fallSpeed: z.number().min(0.02).max(2).optional().describe('Terminal fall speed (m/s) of a leaf particle'),
+  flutter: z.number().min(0).max(4).optional().describe('Side-to-side flutter of a falling leaf'),
+  life: z.number().min(1).max(60).optional().describe('Seconds a leaf particle lives in the air'),
+  landRipple: z.number().min(0).max(2).optional().describe('Ripple strength when a leaf lands on water'),
+});
+export const SceneAtmosphere = z.object({
+  defaultSeason: z.enum(['spring', 'summer', 'autumn', 'winter']).optional().describe('Season preview the habitat opens with; Studio/Desktop weather previews still override it and "World cycle" returns to the shared cycle'),
+  startHour: z.number().min(0).max(24).optional().describe('Initial clock hour for this habitat (the shared clock still advances)'),
+  leaves: SceneLeafOverride.optional().describe('Per-habitat overrides for the shared falling-leaf field (still pooled, instanced and quality-scaled)'),
+  floating: FloatingSchema.partial().optional().describe('Per-habitat overrides for the shared floating-debris pool'),
+  water: z.object({
+    shallow: ColorRef.optional(),
+    deep: ColorRef.optional(),
+    foam: ColorRef.optional(),
+    opacity: z.number().min(0.5).max(1).optional(),
+    roughness: z.number().min(0.02).max(0.5).optional(),
+    envIntensity: z.number().min(0).max(2.5).optional(),
+    reflectionColor: ColorRef.optional().describe('Warm canopy/sky sheen colour layered over the water\'s IBL reflection'),
+    reflectionStrength: z.number().min(0).max(1).optional().describe('Strength of the Fresnel-weighted stylized reflection sheen (0 = off, the default for older scenes)'),
+  }).optional().describe('Per-habitat pond look overrides (palette colours + reflection sheen); global vfx.water remains the default'),
+});
+export type SceneAtmosphereT = z.infer<typeof SceneAtmosphere>;
+
 export const SceneSchema = z.object({
   ...doc,
   label: z.string(),
@@ -454,6 +497,8 @@ export const SceneSchema = z.object({
   ),
   ambient: z.object({ butterflies: z.number().int(), fireflies: z.number().int(), birds: z.number().int(), clouds: z.number().int() }),
   scatterDensity: z.number().min(0).max(3),
+  treeSelection: z.array(TreeSelection).optional().describe('Selected owner tree asset(s) and their sources for this habitat (Mandatory Tree Asset Reuse Policy)'),
+  atmosphere: SceneAtmosphere.optional().describe('Optional seasonal atmosphere profile (season/hour, shared leaf/floating/water overrides); omitted = shared world defaults'),
   compositions: Compositions.optional(),
 });
 
@@ -924,11 +969,80 @@ export const EnvironmentSchema = z.object({
       })
       .default({ enabled: true, radius: 0.85, softness: 0.45, fadeDistance: 0.8, backing: 0.4 })
       .describe('Creature-focus cutaway: tall foliage between the camera and the creature gets a dithered hole, so a creature walking behind a crown never disappears (ADR 0022)'),
+    world: z
+      .object({
+        projection: z.literal('orthographic').describe('The gameplay camera is orthographic (Bible 16, ADR 0038)'),
+        yaw: z.number().describe('Fixed camera yaw in degrees. 45° is the approved Hero 3/4 composition, not strict isometric'),
+        pitch: z.number().min(8).max(80).describe('Fixed camera elevation in degrees. Player input never changes yaw or pitch'),
+        margin: z.number().min(0.5).max(0.995).describe('Share of the viewport the fit points may occupy when fitting a habitat or the world'),
+        panMargin: z.number().min(0).max(10).describe('Extra world metres the visible rectangle may overhang the outer world bounds when panning'),
+        damping: z.number().positive().describe('Exponential damping rate for zoom transitions (1/s)'),
+        panDamping: z.number().positive().describe('Exponential damping rate for pan/focus transitions (1/s)'),
+        closeHeightFactor: z.number().min(0.15).max(0.9).describe('Close-up orthographic height as a fraction of the default habitat-fit height'),
+        worldHeightFactor: z.number().min(0.7).max(1.2).describe('At or above this fraction of the whole-world fit height the view classifies as world overview'),
+        closeVisibleMax: z.number().int().min(1).max(8).describe('Maximum visible tile chunks that still count as close-up'),
+        worldMinVisible: z.number().int().min(1).max(64).describe('Minimum visible tile chunks that count as world overview'),
+        hysteresisTiles: z.number().int().min(0).max(8).describe('Extra visible tiles granted to the previous label before switching (prevents flicker)'),
+        zoomOutMax: z.number().min(1).max(3).describe('Maximum zoom-out as a multiple of the whole-world fit height'),
+        minZoomIn: z.number().min(0.2).max(1).describe('Closest zoom as a fraction of the close-up height'),
+      })
+      .default({ projection: 'orthographic', yaw: 45, pitch: 33, margin: 0.9, panMargin: 0.9, damping: 8.5, panDamping: 13, closeHeightFactor: 0.52, worldHeightFactor: 0.9, closeVisibleMax: 5, worldMinVisible: 22, hysteresisTiles: 2, zoomOutMax: 1.35, minZoomIn: 0.75 })
+      .describe('Orthographic fixed-perspective World Camera (Bible 16). Free pan/zoom/focus; yaw and pitch are never player-controlled')
   }),
   backdrops: z.record(
     z.string(),
     z.object({ label: z.string(), mode: z.enum(['sky', 'gradient', 'transparent']), top: ColorRef.optional(), bottom: ColorRef.optional() }),
   ),
+  world: z
+    .object({
+      capacity: z.object({
+        maxHabitats: z.number().int().min(1).max(8),
+        tilesPerHabitat: z.number().int().min(9).max(9),
+        maxTiles: z.number().int().min(9).max(72),
+        grid: z.tuple([z.number().int().min(3).max(12), z.number().int().min(3).max(12)]),
+      }).describe('Initial supported world capacity: 4 connected 3×3 habitats = 36 tiles in a 6×6 arrangement'),
+      slots: z.array(z.object({
+        scene: z.string().describe('Registered Habitat scene id used for this slot'),
+        origin: z.tuple([z.number().int().min(0).max(9), z.number().int().min(0).max(9)]).describe('Tile-grid origin of this habitat inside the 6×6 world (top-left tile coordinate)'),
+      })).describe('Connected-world slot layout. A solo habitat is a one-slot world; the Lab uses the four production habitats'),
+      atmosphereFrom: z.string().nullable().default(null).describe('Habitat scene whose optional atmosphere profile supplies the shared world season/hour/water/leaf tuning in multi-habitat worlds (one shared global season and weather)'),
+    })
+    .default({
+      capacity: { maxHabitats: 4, tilesPerHabitat: 9, maxTiles: 36, grid: [6, 6] as [number, number] },
+      slots: [
+        { scene: 'forest-glade', origin: [0, 0] as [number, number] },
+        { scene: 'moonbell-springs', origin: [3, 0] as [number, number] },
+        { scene: 'sakura-retreat', origin: [0, 3] as [number, number] },
+        { scene: 'autumn-hollow', origin: [3, 3] as [number, number] },
+      ],
+      atmosphereFrom: 'autumn-hollow',
+    })
+    .describe('Persistent-world layout and capacity (Bible 16 Pillar 2). Rendering chunks are separate from logical world ownership'),
+  adaptive: z
+    .object({
+      overview: z.object({
+        cullMargin: z.number().min(0).max(4).describe('Extra world metres a chunk may lie outside the frustum before it is culled'),
+        lod1BelowPx: z.number().min(1).max(120).describe('World overview: projected height below which ordinary props drop from LOD0 to LOD1'),
+        hideBelowPx: z.number().min(0.5).max(80).describe('World overview: projected height below which low-importance decor drops to LOD2 (culled)'),
+        hysteresisPx: z.number().min(0).max(20).describe('Screen-space LOD hysteresis in pixels'),
+        minDwellSeconds: z.number().min(0).max(10).describe('Minimum time a prop stays at a new LOD before changing again'),
+        particleScale: z.number().min(0.05).max(1).describe('Rendered particle/precipitation budget multiplier in world overview (weather state itself keeps running)'),
+        vegetationScale: z.number().min(0).max(1).describe('Scatter/grass instance draw fraction in world overview'),
+        shadows: z.boolean().describe('Keep directional shadow-map casters in world overview; false relies on shading/contact shadows there'),
+        post: z.boolean().describe('Keep post-processing (GTAO composer) in world overview'),
+      }),
+      simulation: z.object({
+        activeRadius: z.number().min(1).max(30).describe('Creatures within this ground radius of the camera target, visible and interacting, run high-activity AI'),
+        reducedDecisionHz: z.number().min(0.5).max(30).describe('Visible distant creatures: brain decision tick rate; motion/physics continue every tick'),
+        dormantDecisionHz: z.number().min(0.1).max(10).describe('Off-screen non-interacting creatures: brain decision tick rate; logical progression and path follow continue'),
+        keepPhysicsEveryTick: z.boolean().describe('Physics/motion stays every tick for all creatures so LOD never teleports a creature or breaks navigation'),
+      }),
+    })
+    .default({
+      overview: { cullMargin: 0.8, lod1BelowPx: 24, hideBelowPx: 14, hysteresisPx: 3, minDwellSeconds: 0.8, particleScale: 0.3, vegetationScale: 0.18, shadows: false, post: false },
+      simulation: { activeRadius: 5.5, reducedDecisionHz: 6, dormantDecisionHz: 1, keepPhysicsEveryTick: true },
+    })
+    .describe('Central adaptive rendering & simulation policy (Bible 16 Pillar 5, ADR 0039). Targets are provisional; measured results live in reports/world-scalability'),
   vfx: z.object({
     leaves: z.object({
       rateScale: z.number(),
@@ -1046,6 +1160,18 @@ export const DesktopSchema = z.object({
     hiddenSimHz: z.number(),
     idleAfterSeconds: z.number(),
   }),
+  power: z
+    .object({
+      activeFps: z.number().min(1).max(144).describe('Target frame rate while the player is interacting'),
+      ambientFps: z.number().min(1).max(120).describe('Target frame rate while the window is visible but idle (an unfocused window is NOT hidden)'),
+      ecoFps: z.number().min(1).max(60).describe('Target frame rate after a long idle period'),
+      ambientAfterSeconds: z.number().min(1).describe('Seconds without interaction before active → ambient'),
+      ecoAfterSeconds: z.number().min(2).describe('Seconds without interaction before ambient → eco'),
+      hiddenSimHz: z.number().min(0.5).max(30).describe('Simulation reconciliation rate while hidden/minimised; rendering is suspended'),
+      maxCatchUpSeconds: z.number().min(0).max(120).describe('Maximum hidden-time gap replayed in one restoration reconciliation batch (no unbounded catch-up spike)'),
+    })
+    .default({ activeFps: 60, ambientFps: 30, ecoFps: 15, ambientAfterSeconds: 20, ecoAfterSeconds: 120, hiddenSimHz: 2, maxCatchUpSeconds: 20 })
+    .describe('Central desktop power policy (Bible 16 Pillar 6): active / ambient / eco targets, gated by the active quality tier and any user frame cap; hidden stops rendering and only reconciles simulation'),
   hud: z.object({ showPoints: z.boolean(), fadeAfterSeconds: z.number() }),
   channel: z.enum(['working', 'approved']),
 });

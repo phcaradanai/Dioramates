@@ -88,5 +88,50 @@
   "reference": "assets/references/trees/Alien Mushroom Tree Sculptures.png",
   "sha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
   "bytes": 80434468
+ },
+ {
+  "id": "crystal",
+  "runtimeId": "crystal",
+  "name": "crystal",
+  "file": "assets/models_mesh/trees/tree_crystal_v1.glb",
+  "reference": "assets/references/trees/Glowing Crystal Tree in Indigo Bloom.png",
+  "sha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+  "bytes": 84037944
+ },
+ {
+  "id": "frozen",
+  "runtimeId": "frozen",
+  "name": "frozen",
+  "file": "assets/models_mesh/trees/tree_frozen_v1.glb",
+  "reference": "assets/references/trees/Frozen Crystal Weeping Willow.png",
+  "sha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+  "bytes": 80584896
+ },
+ {
+  "id": "molten",
+  "runtimeId": "molten",
+  "name": "molten",
+  "file": "assets/models_mesh/trees/tree_molten_v1.glb",
+  "reference": "assets/references/trees/Molten Crystal Tree.png",
+  "sha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+  "bytes": 81121028
+ },
+ {
+  "id": "streampunk",
+  "runtimeId": "streampunk",
+  "name": "streampunk",
+  "file": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+  "reference": "assets/references/trees/Steampunk Gear Tree with Amber Cores.png",
+  "sha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+  "bytes": 82054752
+ },
+ {
+  "id": "tropiary",
+  "runtimeId": "tropiary",
+  "name": "tropiary",
+  "file": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+  "reference": "assets/references/trees/Low-Poly Cubic Green Topiary Tree.png",
+  "sha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+  "bytes": 82132444
  }
 ]

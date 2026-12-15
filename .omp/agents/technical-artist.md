@@ -4,7 +4,7 @@ description: "Technical Artist: Rendering, shader, material and lighting researc
 model: "@render"
 thinkingLevel: xhigh
 tools: [read, grep, glob, bash, edit, write, eval]
-skills: [pocket-biomes-techniques, gamedev-verification, threejs-shaders, shader-programming, threejs-materials, threejs-lighting, threejs-postprocessing, threejs-textures, threejs-performance, threejs-scene-doctor, threejs-visual-validation, gamedev-visual-artifacts, threejs-asset-pipeline, threejs-model-inspect, blender-core, blender-export-pipelines, blender-game-optimization]
+skills: [pocket-biomes-techniques, gamedev-verification, threejs-shaders, shader-programming, threejs-materials, threejs-lighting, threejs-postprocessing, threejs-textures, threejs-performance, threejs-scene-doctor, threejs-visual-validation, gamedev-visual-artifacts, threejs-asset-pipeline, threejs-model-inspect, blender-core, blender-export-pipelines, blender-game-optimization, blender-interchange-qa]
 autoloadSkills: [pocket-biomes-techniques, gamedev-verification]
 readSummarize: false
 prewalk: false

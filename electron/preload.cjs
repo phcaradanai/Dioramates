@@ -20,6 +20,7 @@ contextBridge.exposeInMainWorld('pbDesktop', {
   openMenu: () => ipcRenderer.send('pb:menu'),
   onContentChanged: (cb) => listen('pb:content-changed', cb),
   onSettings: (cb) => listen('pb:settings', cb),
+  onWindowHidden: (cb) => listen('pb:window-hidden', cb),
   onUiOpen: (cb) => listen('pb:ui-open', cb),
   onSelftest: (cb) => listen('pb:selftest', cb),
 });

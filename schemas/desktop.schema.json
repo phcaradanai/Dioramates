@@ -275,6 +275,70 @@
         "idleAfterSeconds"
       ]
     },
+    "power": {
+      "default": {
+        "activeFps": 60,
+        "ambientFps": 30,
+        "ecoFps": 15,
+        "ambientAfterSeconds": 20,
+        "ecoAfterSeconds": 120,
+        "hiddenSimHz": 2,
+        "maxCatchUpSeconds": 20
+      },
+      "description": "Central desktop power policy (Bible 16 Pillar 6): active / ambient / eco targets, gated by the active quality tier and any user frame cap; hidden stops rendering and only reconciles simulation",
+      "type": "object",
+      "properties": {
+        "activeFps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 144,
+          "description": "Target frame rate while the player is interacting"
+        },
+        "ambientFps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Target frame rate while the window is visible but idle (an unfocused window is NOT hidden)"
+        },
+        "ecoFps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Target frame rate after a long idle period"
+        },
+        "ambientAfterSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Seconds without interaction before active → ambient"
+        },
+        "ecoAfterSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "description": "Seconds without interaction before ambient → eco"
+        },
+        "hiddenSimHz": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30,
+          "description": "Simulation reconciliation rate while hidden/minimised; rendering is suspended"
+        },
+        "maxCatchUpSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Maximum hidden-time gap replayed in one restoration reconciliation batch (no unbounded catch-up spike)"
+        }
+      },
+      "required": [
+        "activeFps",
+        "ambientFps",
+        "ecoFps",
+        "ambientAfterSeconds",
+        "ecoAfterSeconds",
+        "hiddenSimHz",
+        "maxCatchUpSeconds"
+      ]
+    },
     "hud": {
       "type": "object",
       "properties": {

@@ -1,0 +1,1896 @@
+{
+ "generatedAt": "2026-12-15T08:44:32.026Z",
+ "sourceRegistry": "tools/trees/sources.json",
+ "trees": {
+  "v1": {
+   "id": "v1",
+   "runtimeId": "v1",
+   "name": "broadleaf",
+   "file": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+   "reference": "assets/references/trees/Whimsical Broadleaf Tree Diorama-4.png",
+   "sha256": "4fe78046c755388981470822f1b41a659fd84a5c30a5994b1f78513c16ea3e82",
+   "bytes": 75110608,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5572680234909058,
+     -2.431572886919155e-8,
+     -0.48731097014149316
+    ],
+    "max": [
+     0.4697349965572357,
+     0.9059130833373086,
+     0.46604312256347985
+    ],
+    "size": [
+     1.027,
+     0.90591,
+     0.95335
+    ]
+   },
+   "triangles": 1498450,
+   "vertices": 957740,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1498450,
+     "vertices": 957740,
+     "indices": 4495350,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17477909,
+      "normalBytes": 2297178,
+      "metallicRoughnessBytes": 6704449,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 2297178,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17477909,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 6704449,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "id": "v2",
+   "runtimeId": "v2",
+   "name": "maple",
+   "file": "assets/models_mesh/trees/tree_maple_v1.glb",
+   "reference": "assets/references/trees/Stylized Autumn Maple Tree-3.png",
+   "sha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+   "bytes": 78138476,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.4989149868488312,
+     -2.6756088185241294e-8,
+     -0.44496197801724324
+    ],
+    "max": [
+     0.40525001287460327,
+     0.9027851179505769,
+     0.4770521366586864
+    ],
+    "size": [
+     0.90416,
+     0.90279,
+     0.92201
+    ]
+   },
+   "triangles": 1500092,
+   "vertices": 915850,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1500092,
+     "vertices": 915850,
+     "indices": 4500276,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 16188032,
+      "normalBytes": 4203155,
+      "metallicRoughnessBytes": 10436999,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 4203155,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 16188032,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 10436999,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "id": "v3",
+   "runtimeId": "v3",
+   "name": "sakura",
+   "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "reference": "assets/references/trees/Stylized Sakura Blossom Tree Asset-2.png",
+   "sha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "bytes": 76961984,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5041030049324036,
+     -1.6366387002244323e-8,
+     -0.46454499315662473
+    ],
+    "max": [
+     0.42338699102401733,
+     0.8491171000533162,
+     0.4544511205163518
+    ],
+    "size": [
+     0.92749,
+     0.84912,
+     0.919
+    ]
+   },
+   "triangles": 1482650,
+   "vertices": 1031118,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1482650,
+     "vertices": 1031118,
+     "indices": 4447950,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 15103594,
+      "normalBytes": 2705028,
+      "metallicRoughnessBytes": 8363793,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 2705028,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 15103594,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 8363793,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "v4": {
+   "id": "v4",
+   "runtimeId": "v4",
+   "name": "pine",
+   "file": "assets/models_mesh/trees/tree_pine _v1.glb",
+   "reference": "assets/references/trees/Stylized Layered Evergreen Tree Diorama-1.png",
+   "sha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+   "bytes": 78584644,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.45043399930000305,
+     -3.64621713062961e-8,
+     -0.39591899308373707
+    ],
+    "max": [
+     0.42207399010658264,
+     1.0447141099098556,
+     0.3661981143885858
+    ],
+    "size": [
+     0.87251,
+     1.04471,
+     0.76212
+    ]
+   },
+   "triangles": 1499902,
+   "vertices": 907496,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499902,
+     "vertices": 907496,
+     "indices": 4499706,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17533560,
+      "normalBytes": 5373874,
+      "metallicRoughnessBytes": 8636525,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 5373874,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17533560,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 8636525,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "cactus": {
+   "id": "cactus",
+   "runtimeId": "cactus",
+   "name": "cactus",
+   "file": "assets/models_mesh/trees/tree_cactus_v1.glb",
+   "reference": "assets/references/trees/Stylized Flowering Saguaro Cactus.png",
+   "sha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+   "bytes": 80282864,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.48827001452445984,
+     1.7312945252533215e-8,
+     -0.2505878992666728
+    ],
+    "max": [
+     0.4732620120048523,
+     1.1745451997836938,
+     0.2087461562342891
+    ],
+    "size": [
+     0.96153,
+     1.17455,
+     0.45933
+    ]
+   },
+   "triangles": 1500000,
+   "vertices": 874994,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1500000,
+     "vertices": 874994,
+     "indices": 4500000,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17601032,
+      "normalBytes": 7081161,
+      "metallicRoughnessBytes": 9598876,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 7081161,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17601032,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9598876,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "coconut": {
+   "id": "coconut",
+   "runtimeId": "coconut",
+   "name": "coconut",
+   "file": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "reference": "assets/references/trees/Stylized Tropical Palm Tree.png",
+   "sha256": "9053ec1d8e9132c263ccf353efd5fea7c759b9e912da43ea51161108a4b02714",
+   "bytes": 78613204,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.4582799971103668,
+     -2.5176296796562252e-8,
+     -0.4826129589088937
+    ],
+    "max": [
+     0.5172719955444336,
+     0.9147741267356339,
+     0.49250614580339763
+    ],
+    "size": [
+     0.97555,
+     0.91477,
+     0.97512
+    ]
+   },
+   "triangles": 1499686,
+   "vertices": 887837,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499686,
+     "vertices": 887837,
+     "indices": 4499058,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 16626352,
+      "normalBytes": 6072962,
+      "metallicRoughnessBytes": 9504892,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 6072962,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 16626352,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9504892,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "dungeon": {
+   "id": "dungeon",
+   "runtimeId": "dungeon",
+   "name": "dungeon",
+   "file": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+   "reference": "assets/references/trees/Enchanted Dungeon Crystal Tree V1.png",
+   "sha256": "6a9406c6d241ae8d17e73adc4cf0ca516eb4274b4bf26890336307f7fdeef7b5",
+   "bytes": 76546356,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5411530137062073,
+     -1.9555662968873645e-8,
+     -0.3763649795679489
+    ],
+    "max": [
+     0.4499259889125824,
+     0.9383401399173326,
+     0.4007641150520468
+    ],
+    "size": [
+     0.99108,
+     0.93834,
+     0.77713
+    ]
+   },
+   "triangles": 1483660,
+   "vertices": 933557,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1483660,
+     "vertices": 933557,
+     "indices": 4450980,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17719026,
+      "normalBytes": 3407811,
+      "metallicRoughnessBytes": 7739785,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 3407811,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17719026,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 7739785,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "grape": {
+   "id": "grape",
+   "runtimeId": "grape",
+   "name": "grape",
+   "file": "assets/models_mesh/trees/tree_grape_v1.glb",
+   "reference": "assets/references/trees/Low-Poly Sea Grape Tree.png",
+   "sha256": "f05313585c2bca699a09fadca40d6992db90d4303989faf5c0fdb1636e1be8d7",
+   "bytes": 80275412,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.537106990814209,
+     -1.5844536858846203e-8,
+     -0.22046695946222186
+    ],
+    "max": [
+     0.5355539917945862,
+     0.9890981426220118,
+     0.35896010547429713
+    ],
+    "size": [
+     1.07266,
+     0.9891,
+     0.57943
+    ]
+   },
+   "triangles": 1499872,
+   "vertices": 949755,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499872,
+     "vertices": 949755,
+     "indices": 4499616,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17779558,
+      "normalBytes": 4761075,
+      "metallicRoughnessBytes": 9342169,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 4761075,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17779558,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9342169,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "hollow": {
+   "id": "hollow",
+   "runtimeId": "hollow",
+   "name": "hollow",
+   "file": "assets/models_mesh/trees/tree_hollow_v1.glb",
+   "reference": "assets/references/trees/Enchanted Twisted Hollow Tree.png",
+   "sha256": "831fd1f2705dcd35920c9457d416ecda17e01d3c4c00bab87db4d442eb44297e",
+   "bytes": 76883740,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5064290165901184,
+     4.35844003866401e-8,
+     -0.32784704751780985
+    ],
+    "max": [
+     0.5221530199050903,
+     0.8617281368583873,
+     0.3724330575959828
+    ],
+    "size": [
+     1.02858,
+     0.86173,
+     0.70028
+    ]
+   },
+   "triangles": 1499952,
+   "vertices": 909869,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499952,
+     "vertices": 909869,
+     "indices": 4499856,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 14206466,
+      "normalBytes": 5424192,
+      "metallicRoughnessBytes": 10135864,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 5424192,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 14206466,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 10135864,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "mushroom": {
+   "id": "mushroom",
+   "runtimeId": "mushroom",
+   "name": "mushroom",
+   "file": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+   "reference": "assets/references/trees/Alien Mushroom Tree Sculptures.png",
+   "sha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
+   "bytes": 80434468,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5009070038795471,
+     -8.301899187757341e-9,
+     -0.45026897490881473
+    ],
+    "max": [
+     0.4977180063724518,
+     1.0209931260837408,
+     0.3677281493764232
+    ],
+    "size": [
+     0.99863,
+     1.02099,
+     0.818
+    ]
+   },
+   "triangles": 1498872,
+   "vertices": 892423,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1498872,
+     "vertices": 892423,
+     "indices": 4496616,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 18420318,
+      "normalBytes": 6499471,
+      "metallicRoughnessBytes": 8968690,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 6499471,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 18420318,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 8968690,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "crystal": {
+   "id": "crystal",
+   "runtimeId": "crystal",
+   "name": "crystal",
+   "file": "assets/models_mesh/trees/tree_crystal_v1.glb",
+   "reference": "assets/references/trees/Glowing Crystal Tree in Indigo Bloom.png",
+   "sha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+   "bytes": 84037944,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5418599843978882,
+     -6.429608562359884e-9,
+     -0.27885303621923585
+    ],
+    "max": [
+     0.5778679847717285,
+     0.9545111120348044,
+     0.2975390362055043
+    ],
+    "size": [
+     1.11973,
+     0.95451,
+     0.57639
+    ]
+   },
+   "triangles": 1500000,
+   "vertices": 923702,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1500000,
+     "vertices": 923702,
+     "indices": 4500000,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 20229500,
+      "normalBytes": 6509978,
+      "metallicRoughnessBytes": 9738016,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 6509978,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 20229500,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9738016,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "frozen": {
+   "id": "frozen",
+   "runtimeId": "frozen",
+   "name": "frozen",
+   "file": "assets/models_mesh/trees/tree_frozen_v1.glb",
+   "reference": "assets/references/trees/Frozen Crystal Weeping Willow.png",
+   "sha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+   "bytes": 80584896,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.4788239896297455,
+     -4.079403693160332e-9,
+     -0.3640149758601859
+    ],
+    "max": [
+     0.5229719877243042,
+     0.9980711411278076,
+     0.37611814340201144
+    ],
+    "size": [
+     1.0018,
+     0.99807,
+     0.74013
+    ]
+   },
+   "triangles": 1499680,
+   "vertices": 966688,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499680,
+     "vertices": 966688,
+     "indices": 4499040,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17410913,
+      "normalBytes": 4214658,
+      "metallicRoughnessBytes": 10027164,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 4214658,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17410913,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 10027164,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "molten": {
+   "id": "molten",
+   "runtimeId": "molten",
+   "name": "molten",
+   "file": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "reference": "assets/references/trees/Molten Crystal Tree.png",
+   "sha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+   "bytes": 81121028,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5028579831123352,
+     -4.283225834816247e-8,
+     -0.2798510270345653
+    ],
+    "max": [
+     0.48544400930404663,
+     1.005785126849103,
+     0.32573203691500613
+    ],
+    "size": [
+     0.9883,
+     1.00579,
+     0.60558
+    ]
+   },
+   "triangles": 1499964,
+   "vertices": 918086,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499964,
+     "vertices": 918086,
+     "indices": 4499892,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 18237402,
+      "normalBytes": 5402295,
+      "metallicRoughnessBytes": 10101023,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 5402295,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 18237402,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 10101023,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "streampunk": {
+   "id": "streampunk",
+   "runtimeId": "streampunk",
+   "name": "streampunk",
+   "file": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "reference": "assets/references/trees/Steampunk Gear Tree with Amber Cores.png",
+   "sha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+   "bytes": 82054752,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5322819948196411,
+     3.3961484623304074e-8,
+     -0.3627339696671458
+    ],
+    "max": [
+     0.5451419949531555,
+     0.9754541034440404,
+     0.2859840494905901
+    ],
+    "size": [
+     1.07742,
+     0.97545,
+     0.64872
+    ]
+   },
+   "triangles": 1499880,
+   "vertices": 917309,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1499880,
+     "vertices": 917309,
+     "indices": 4499640,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 19879473,
+      "normalBytes": 6754694,
+      "metallicRoughnessBytes": 8066145,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 6754694,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 19879473,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 8066145,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "tropiary": {
+   "id": "tropiary",
+   "runtimeId": "tropiary",
+   "name": "tropiary",
+   "file": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "reference": "assets/references/trees/Low-Poly Cubic Green Topiary Tree.png",
+   "sha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+   "bytes": 82132444,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.24779599905014038,
+     -2.2628718859715353e-9,
+     -0.2749269037949699
+    ],
+    "max": [
+     0.2835110127925873,
+     1.0569580908231315,
+     0.3360981281711149
+    ],
+    "size": [
+     0.53131,
+     1.05696,
+     0.61103
+    ]
+   },
+   "triangles": 1486459,
+   "vertices": 975271,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1486459,
+     "vertices": 975271,
+     "indices": 4459377,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 17501548,
+      "normalBytes": 6049117,
+      "metallicRoughnessBytes": 9533612,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 6049117,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 17501548,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9533612,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ }
+}

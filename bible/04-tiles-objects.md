@@ -165,6 +165,40 @@ The default variant is bold.
 | `stepping_stones` | decor | r 0.3 | 0.05 |  | **cream** | provisional |
 | `whisperwood_pine` | tree | r 0.25, blocks | 3.6 | rest_front, perch | **green** | provisional |
 | `placeholder_moonbell_tree` | tree | r 0.24, blocks | 3.35 | rest_front, perch | **lavender** | provisional |
+| `sakura_retreat_tree` | tree | r 0.25, blocks | 3.4 | rest_front, perch | **original** | provisional |
+| `bamboo_spring` | decor | r 0.46, blocks | 1.35 | observe | **classic** | provisional |
+| `bamboo_cluster` | bush | r 0.24 | 1.6 |  | **classic** | provisional |
+| `sakura_pavilion` | decor | r 0.58, blocks | 1.75 | observe | **classic** | provisional |
+| `stone_lantern` | decor | r 0.28, blocks | 1.05 | observe | **classic** | provisional |
+| `vermilion_bridge` | decor | r 0.12 | 0.44 |  | **classic** | provisional |
+| `zen_sand_garden` | decor | r 0.82 | 0.62 | observe | **classic** | provisional |
+| `koi_pond_life` | water | r 0.58 | 0.1 | observe | **classic** | provisional |
+| `cozy_tea_hut` | decor | r 0.64, blocks | 1.18 | rest, observe | **classic** | provisional |
+| `sakura_blossom_cluster` | flower | r 0.28 | 0.34 |  | **blush** | provisional |
+| `sakura_moss_mound` | flower | r 0.3 | 0.28 |  | **sage** | provisional |
+| `sakura_garden_rocks` | decor | r 0.22, blocks | 0.32 |  | **mossy** | provisional |
+| `sakura_ornamental_tree` | decor | r 0.12, blocks | 1.16 |  | **blossom** | provisional |
+| `hybrid_tree_crystal` | tree | r 1.26, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_frozen` | tree | r 0.999, blocks | 3.7 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_molten` | tree | r 1.226, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_streampunk` | tree | r 1.097, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_tropiary` | tree | r 0.277, blocks | 3.8 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `autumn_maple_tree` | tree | r 0.26, blocks | 3.6 | rest_front, rest_back, perch | **maple** | provisional |
+| `autumn_golden_tree` | tree | r 0.26, blocks | 3.6 | rest_front, rest_back, perch | **golden** | provisional |
+| `woodland_waterfall` | decor | r 0.56, blocks | 1.3 | observe | **classic** | provisional |
+| `woodland_bridge` | decor | r 0.12 | 0.44 |  | **classic** | provisional |
+| `hollow_log_retreat` | decor | r 0.68, blocks | 0.98 | rest, observe | **classic** | provisional |
+| `lantern_post` | decor | r 0.2, blocks | 1.1 | observe | **classic** | provisional |
+| `pumpkin_patch` | decor | r 0.4, blocks | 0.45 | observe | **classic** | provisional |
+| `rustic_fence` | decor | r 0.42 | 0.32 |  | **classic** | provisional |
+| `tree_stump` | decor | r 0.22, blocks | 0.37 |  | **classic** | provisional |
+| `fallen_branch` | decor | r 0.42 | 0.24 |  | **classic** | provisional |
+| `woodland_mushrooms` | decor | r 0.2 | 0.32 |  | **classic** | provisional |
+| `acorn_forage` | decor | r 0.22 | 0.24 |  | **classic** | provisional |
+| `autumn_rocks` | decor | r 0.34, blocks | 0.29 |  | **classic** | provisional |
+| `autumn_bush` | bush | r 0.28 | 0.58 |  | **classic** | provisional |
+| `autumn_leaf_pile` | decor | r 0.27 | 0.06 |  | **classic** | provisional |
+| `cattail_reeds` | bush | r 0.2 | 0.62 |  | **classic** | provisional |
 <!-- bible:end objects-table -->
 
 ### Tree variants
@@ -212,7 +246,7 @@ dragged, rotated and re-levelled in the Studio; seams and navigation re-validate
 | Points of interest | 28 |
 | Walk-to points reachable from spawn | 22 |
 | Variant swaps proven neutral | 15 |
-| Palette colours / outside limits | 144 / 0 |
+| Palette colours / outside limits | 171 / 0 |
 | Validator errors / warnings | 0 / 36 |
 <!-- bible:end scene-layout -->
 

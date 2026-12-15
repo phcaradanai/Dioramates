@@ -1,0 +1,4597 @@
+{
+ "id": "owner-tree-library-2026-12-15",
+ "generatedAt": "2026-12-15T08:56:23.273Z",
+ "status": "provisional",
+ "policy": "Owner-supplied raw tree GLBs are read-only primary assets. Agents never overwrite, rename, redesign or regenerate them; optimisation is written as derived runtime files beside the raw source and verified by SHA-256. Where no owner model exists (Moonbell Tree), the gap is recorded and remains a provisional placeholder rather than generated tree geometry.",
+ "location": {
+  "worktree": "C:\\Users\\phcar\\Dioramates-worktrees\\sakura-h02",
+  "branch": "feat/habitat-02-sakura-retreat",
+  "baseCommit": "e7bcc26ec6bd23d4ea3075c17905e50b3ff8e661",
+  "mainCheckoutUntouched": "C:\\Users\\phcar\\Projects\\performance-idle\\Dioramates",
+  "committed": false
+ },
+ "registry": {
+  "file": "tools/trees/sources.json",
+  "entries": 15
+ },
+ "inputs": {
+  "rawInspection": "reports/trees/source-inspection.json",
+  "integrationTable": "reports/trees/integration-table.json",
+  "prepParams": "tools/trees/trees.mjs",
+  "objects": "content/objects.json",
+  "contactSheetSidecar": "reports/trees/owner-tree-contact-sheet.json"
+ },
+ "contactSheet": {
+  "image": "reports/trees/owner-tree-contact-sheet.jpg",
+  "sha256": "25c6cbec331f70465149e4818d45340db0219c2a5b8c30000518d2ce7a63fedd",
+  "bytes": 978349,
+  "width": 2760,
+  "height": 2158,
+  "columns": 5,
+  "rows": 3,
+  "cells": 15,
+  "generator": "tools/trees/contact-sheet.mjs",
+  "renderProvenance": {
+   "renderer": "tools/trees/render_orig.py",
+   "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe (Blender 5.3, headless, --factory-startup --background)",
+   "engine": "BLENDER_WORKBENCH",
+   "shading": "STUDIO light, TEXTURE colour, world colour (0.85, 0.88, 0.92)",
+   "viewUsedInSheet": "three_quarter (orthographic; camera direction (1,-1,0.5) normalised, ortho_scale = max(bounds) x 1.25)",
+   "viewsRenderedPerModel": [
+    "front",
+    "side",
+    "back",
+    "top",
+    "three_quarter"
+   ],
+   "resolution": "900x900 PNG",
+   "totalRenderPngs": 75,
+   "totalRenderLogs": 15,
+   "modelsRendered": 15,
+   "modelsFailed": 0,
+   "rawImportsReadOnly": true,
+   "evidenceDir": "C:/Users/phcar/Dioramates-recovery/20261215-1520-tree-contact",
+   "rawRenderDir": "C:/Users/phcar/Dioramates-recovery/20261215-1520-tree-contact/raw",
+   "commandTemplate": "blender.exe -b --factory-startup --python <worktree>/tools/trees/render_orig.py -- <worktree>/assets/models_mesh/trees/<raw-file> <evidence>/raw <tag>",
+   "tagRule": "raw basename minus extension; spaces stripped (tree_broadleaf _v1.glb -> tree_broadleaf_v1, tree_pine _v1.glb -> tree_pine_v1)"
+  },
+  "cellOrder": [
+   {
+    "position": [
+     0,
+     0
+    ],
+    "identity": "Whimsical Broadleaf Tree",
+    "registryId": "v1",
+    "objectId": "hybrid_tree_v1",
+    "rawFile": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+    "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe"
+   },
+   {
+    "position": [
+     1,
+     0
+    ],
+    "identity": "Stylized Autumn Maple",
+    "registryId": "v2",
+    "objectId": "hybrid_tree_v2",
+    "rawFile": "assets/models_mesh/trees/tree_maple_v1.glb",
+    "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe"
+   },
+   {
+    "position": [
+     2,
+     0
+    ],
+    "identity": "Stylized Sakura Blossom Tree",
+    "registryId": "v3",
+    "objectId": "hybrid_tree_v3",
+    "rawFile": "assets/models_mesh/trees/tree_sakura_v1.glb",
+    "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe"
+   },
+   {
+    "position": [
+     3,
+     0
+    ],
+    "identity": "Stylized Layered Evergreen Pine",
+    "registryId": "v4",
+    "objectId": "hybrid_tree_v4",
+    "rawFile": "assets/models_mesh/trees/tree_pine _v1.glb",
+    "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe"
+   },
+   {
+    "position": [
+     4,
+     0
+    ],
+    "identity": "Flowering Saguaro Cactus",
+    "registryId": "cactus",
+    "objectId": "hybrid_tree_cactus",
+    "rawFile": "assets/models_mesh/trees/tree_cactus_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     0,
+     1
+    ],
+    "identity": "Tropical Palm Tree",
+    "registryId": "coconut",
+    "objectId": "hybrid_tree_coconut",
+    "rawFile": "assets/models_mesh/trees/tree_coconut_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     1,
+     1
+    ],
+    "identity": "Enchanted Dungeon Crystal Tree",
+    "registryId": "dungeon",
+    "objectId": "hybrid_tree_dungeon",
+    "rawFile": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     2,
+     1
+    ],
+    "identity": "Sea Grape Tree",
+    "registryId": "grape",
+    "objectId": "hybrid_tree_grape",
+    "rawFile": "assets/models_mesh/trees/tree_grape_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     3,
+     1
+    ],
+    "identity": "Enchanted Twisted Hollow Tree",
+    "registryId": "hollow",
+    "objectId": "hybrid_tree_hollow",
+    "rawFile": "assets/models_mesh/trees/tree_hollow_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     4,
+     1
+    ],
+    "identity": "Alien Mushroom Tree Sculptures",
+    "registryId": "mushroom",
+    "objectId": "hybrid_tree_mushroom",
+    "rawFile": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     0,
+     2
+    ],
+    "identity": "Glowing Crystal Tree in Indigo Bloom",
+    "registryId": "crystal",
+    "objectId": "hybrid_tree_crystal",
+    "rawFile": "assets/models_mesh/trees/tree_crystal_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     1,
+     2
+    ],
+    "identity": "Frozen Crystal Weeping Willow",
+    "registryId": "frozen",
+    "objectId": "hybrid_tree_frozen",
+    "rawFile": "assets/models_mesh/trees/tree_frozen_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     2,
+     2
+    ],
+    "identity": "Molten Crystal Tree",
+    "registryId": "molten",
+    "objectId": "hybrid_tree_molten",
+    "rawFile": "assets/models_mesh/trees/tree_molten_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     3,
+     2
+    ],
+    "identity": "Steampunk Gear Tree with Amber Cores",
+    "registryId": "streampunk",
+    "objectId": "hybrid_tree_streampunk",
+    "rawFile": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   },
+   {
+    "position": [
+     4,
+     2
+    ],
+    "identity": "Low-Poly Cubic Green Topiary Tree",
+    "registryId": "tropiary",
+    "objectId": "hybrid_tree_tropiary",
+    "rawFile": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+    "runtimeStatus": "runtime ready; mesh-only derivative"
+   }
+  ]
+ },
+ "summary": {
+  "rawModels": 15,
+  "newRawModels": 5,
+  "existingRawModels": 10,
+  "runtimeDerivatives": 15,
+  "newRuntimeDerivatives": 5,
+  "newRawBytes": 409931064,
+  "newRuntimeBytes": 55734000,
+  "newRuntimeTriangles": 599995,
+  "rawTotalBytes": 1191762820,
+  "runtimeTotalBytes": 162910364,
+  "meshOnlyDerivatives": 11,
+  "originalHybridsUntouched": [
+   "hybrid_tree_v1",
+   "hybrid_tree_v2",
+   "hybrid_tree_v3",
+   "hybrid_tree_v4"
+  ],
+  "existingMeasuredUntouched": [
+   "hybrid_tree_cactus",
+   "hybrid_tree_coconut",
+   "hybrid_tree_dungeon",
+   "hybrid_tree_grape",
+   "hybrid_tree_hollow",
+   "hybrid_tree_mushroom"
+  ],
+  "newObjects": [
+   "hybrid_tree_crystal",
+   "hybrid_tree_frozen",
+   "hybrid_tree_molten",
+   "hybrid_tree_streampunk",
+   "hybrid_tree_tropiary"
+  ],
+  "rawTreesFailedPrep": [],
+  "heightOutsideRange": [],
+  "heightRescaledBeyondPrep": []
+ },
+ "newRegistrations": [
+  {
+   "id": "crystal",
+   "runtimeId": "crystal",
+   "objectId": "hybrid_tree_crystal",
+   "rawFile": "assets/models_mesh/trees/tree_crystal_v1.glb",
+   "rawSha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+   "rawBytes": 84037944,
+   "mainCopyIdentical": true,
+   "reference": "assets/references/trees/Glowing Crystal Tree in Indigo Bloom.png",
+   "identity": "Glowing Crystal Tree in Indigo Bloom",
+   "identityEvidence": "Rendered raw `tree_crystal_v1-three_quarter.png` shows an indigo/violet faceted trunk carrying large cyan-teal crystal clusters; matches `Glowing Crystal Tree in Indigo Bloom.png` (indigo-trunk tree in cyan crystal bloom).",
+   "registeredIn": [
+    "tools/trees/sources.json",
+    "tools/trees/trees.mjs",
+    "content/objects.json"
+   ]
+  },
+  {
+   "id": "frozen",
+   "runtimeId": "frozen",
+   "objectId": "hybrid_tree_frozen",
+   "rawFile": "assets/models_mesh/trees/tree_frozen_v1.glb",
+   "rawSha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+   "rawBytes": 80584896,
+   "mainCopyIdentical": true,
+   "reference": "assets/references/trees/Frozen Crystal Weeping Willow.png",
+   "identity": "Frozen Crystal Weeping Willow",
+   "identityEvidence": "Rendered raw `tree_frozen_v1-three_quarter.png` shows a pale lilac/ice-blue weeping canopy of drooping fronds with hanging icicle crystals; matches `Frozen Crystal Weeping Willow.png`.",
+   "registeredIn": [
+    "tools/trees/sources.json",
+    "tools/trees/trees.mjs",
+    "content/objects.json"
+   ]
+  },
+  {
+   "id": "molten",
+   "runtimeId": "molten",
+   "objectId": "hybrid_tree_molten",
+   "rawFile": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "rawSha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+   "rawBytes": 81121028,
+   "mainCopyIdentical": true,
+   "reference": "assets/references/trees/Molten Crystal Tree.png",
+   "identity": "Molten Crystal Tree",
+   "identityEvidence": "Rendered raw `tree_molten_v1-three_quarter.png` shows a charcoal-brown faceted trunk with glowing orange molten veins and orange/amber crystal leaves; matches `Molten Crystal Tree.png`.",
+   "registeredIn": [
+    "tools/trees/sources.json",
+    "tools/trees/trees.mjs",
+    "content/objects.json"
+   ]
+  },
+  {
+   "id": "streampunk",
+   "runtimeId": "streampunk",
+   "objectId": "hybrid_tree_streampunk",
+   "rawFile": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "rawSha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+   "rawBytes": 82054752,
+   "mainCopyIdentical": true,
+   "reference": "assets/references/trees/Steampunk Gear Tree with Amber Cores.png",
+   "identity": "Steampunk Gear Tree with Amber Cores",
+   "identityEvidence": "Rendered raw `tree_streampunk_v1-three_quarter.png` shows brass/copper robotic limbs, visible gears, glowing amber cylinder cores and teal-green enamelled leaves; matches `Steampunk Gear Tree with Amber Cores.png`.",
+   "registeredIn": [
+    "tools/trees/sources.json",
+    "tools/trees/trees.mjs",
+    "content/objects.json"
+   ]
+  },
+  {
+   "id": "tropiary",
+   "runtimeId": "tropiary",
+   "objectId": "hybrid_tree_tropiary",
+   "rawFile": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "rawSha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+   "rawBytes": 82132444,
+   "mainCopyIdentical": true,
+   "reference": "assets/references/trees/Low-Poly Cubic Green Topiary Tree.png",
+   "identity": "Low-Poly Cubic Green Topiary Tree",
+   "identityEvidence": "Rendered raw `tree_tropiary_v1-three_quarter.png` and `tree_tropiary_v1-side.png` show a low-poly brown trunk carrying three clipped green leaf balls; matches `Low-Poly Cubic Green Topiary Tree.png` (three dense green leaf balls, clear trunk).",
+   "registeredIn": [
+    "tools/trees/sources.json",
+    "tools/trees/trees.mjs",
+    "content/objects.json"
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "id": "v1",
+   "runtimeId": "v1",
+   "objectId": "hybrid_tree_v1",
+   "identity": "Whimsical Broadleaf Tree",
+   "registryName": "broadleaf",
+   "reference": "assets/references/trees/Whimsical Broadleaf Tree Diorama-4.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+    "bytes": 75110608,
+    "sha256": "4fe78046c755388981470822f1b41a659fd84a5c30a5994b1f78513c16ea3e82",
+    "sha256OnDiskVerified": true,
+    "triangles": 1498450,
+    "vertices": 957740,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5572680234909058,
+      -2.431572886919155e-8,
+      -0.48731097014149316
+     ],
+     "max": [
+      0.4697349965572357,
+      0.9059130833373086,
+      0.46604312256347985
+     ],
+     "size": [
+      1.027,
+      0.90591,
+      0.95335
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.027,
+     0.90591,
+     0.95335
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17477909,
+       "normalBytes": 2297178,
+       "metallicRoughnessBytes": 6704449,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 2297178,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17477909,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 6704449,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_v1.runtime.glb",
+    "bytes": 11253784,
+    "triangles": 119998,
+    "sha256": "333502d0e640bdee9e64d3c3a255b6feb03c2c4d51cc3a62c543bccffcd9a5d3",
+    "heightM": 3.6,
+    "rootFootprintRadiusM": 0.5298,
+    "rootBounds": {
+     "min": [
+      -0.6484549558471411,
+      0.0023883196990936995,
+      -0.2929829879843654
+     ],
+     "max": [
+      0.41114504415285896,
+      0.3523883196990937,
+      0.7666170120156347
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.1187,
+      0.288,
+      0.2368
+     ],
+     "size": [
+      0.7418,
+      0.576,
+      0.7418
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.973891060398247,
+    "barkRef": [
+     0.619905705127535,
+     0.4161330421891394,
+     0.25274262398104125
+    ],
+    "leafVertsFrac": 0.900312793243666,
+    "meshOnly": false,
+    "recipe": "assets/environment/visuals/tree_v1/impostor.json",
+    "visualMesh": "assets/environment/tree-lab/tree_v1.fidelity.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_v1.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "rest_front",
+     "rest_back",
+     "perch"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Hybrid Tree 1",
+    "category": "tree",
+    "height": 3.6,
+    "scale": 1,
+    "footprintRadius": 0.25,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0,
+      0.8,
+      0
+     ],
+     "radius": 0.22,
+     "height": 1.6
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": {
+     "kind": "leaf",
+     "colors": [
+      "leaf_green_a",
+      "leaf_green_b"
+     ],
+     "rate": 1.4,
+     "emitHeight": [
+      2,
+      2.9
+     ],
+     "emitRadius": 1.1
+    },
+    "defaultVariant": "green",
+    "variants": {
+     "green": {
+      "label": "Original",
+      "rarity": "common"
+     }
+    },
+    "habitatThemes": null
+   },
+   "complexity": {
+    "rawTriangles": 1498450,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.49,
+    "rawBytes": 75110608,
+    "runtimeBytes": 11253784,
+    "byteReductionFactor": 6.67,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": null,
+    "suitableThemes": [
+     "forest"
+    ],
+    "basis": "report suggestion from owner reference title/appearance; original hybrid objects author no habitatThemes",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "v2",
+   "runtimeId": "v2",
+   "objectId": "hybrid_tree_v2",
+   "identity": "Stylized Autumn Maple",
+   "registryName": "maple",
+   "reference": "assets/references/trees/Stylized Autumn Maple Tree-3.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_maple_v1.glb",
+    "bytes": 78138476,
+    "sha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+    "sha256OnDiskVerified": true,
+    "triangles": 1500092,
+    "vertices": 915850,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.4989149868488312,
+      -2.6756088185241294e-8,
+      -0.44496197801724324
+     ],
+     "max": [
+      0.40525001287460327,
+      0.9027851179505769,
+      0.4770521366586864
+     ],
+     "size": [
+      0.90416,
+      0.90279,
+      0.92201
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.90416,
+     0.90279,
+     0.92201
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 16188032,
+       "normalBytes": 4203155,
+       "metallicRoughnessBytes": 10436999,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 4203155,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 16188032,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 10436999,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_v2.runtime.glb",
+    "bytes": 10667028,
+    "triangles": 120000,
+    "sha256": "17924d5965f976e816c2faaede672c100a6201384a6dcb8c52d9bef111b0ee85",
+    "heightM": 3.6,
+    "rootFootprintRadiusM": 0.5047,
+    "rootBounds": {
+     "min": [
+      -0.4631613162207099,
+      0.00018745368288364261,
+      -0.3203851008701023
+     ],
+     "max": [
+      0.5462386837792902,
+      0.3501874536828836,
+      0.6890148991298978
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0415,
+      0.288,
+      0.1843
+     ],
+     "size": [
+      0.7066,
+      0.576,
+      0.7066
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.987659767230352,
+    "barkRef": [
+     0.8171336473966775,
+     0.5120043203123192,
+     0.27157597102577846
+    ],
+    "leafVertsFrac": 0.7257324361599866,
+    "meshOnly": false,
+    "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+    "visualMesh": "assets/environment/tree-lab/tree_v2.fidelity.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_v2.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "rest_front",
+     "rest_back",
+     "perch"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Hybrid Tree 2",
+    "category": "tree",
+    "height": 3.6,
+    "scale": 1,
+    "footprintRadius": 0.25,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0,
+      0.8,
+      0
+     ],
+     "radius": 0.22,
+     "height": 1.6
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": {
+     "kind": "leaf",
+     "colors": [
+      "leaf_green_a",
+      "leaf_green_b"
+     ],
+     "rate": 1.4,
+     "emitHeight": [
+      2,
+      2.9
+     ],
+     "emitRadius": 1.1
+    },
+    "defaultVariant": "green",
+    "variants": {
+     "green": {
+      "label": "Original",
+      "rarity": "common"
+     }
+    },
+    "habitatThemes": null
+   },
+   "complexity": {
+    "rawTriangles": 1500092,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 78138476,
+    "runtimeBytes": 10667028,
+    "byteReductionFactor": 7.33,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": null,
+    "suitableThemes": [
+     "forest",
+     "park"
+    ],
+    "basis": "report suggestion from owner reference title/appearance; original hybrid objects author no habitatThemes",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "v3",
+   "runtimeId": "v3",
+   "objectId": "hybrid_tree_v3",
+   "identity": "Stylized Sakura Blossom Tree",
+   "registryName": "sakura",
+   "reference": "assets/references/trees/Stylized Sakura Blossom Tree Asset-2.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+    "bytes": 76961984,
+    "sha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+    "sha256OnDiskVerified": true,
+    "triangles": 1482650,
+    "vertices": 1031118,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5041030049324036,
+      -1.6366387002244323e-8,
+      -0.46454499315662473
+     ],
+     "max": [
+      0.42338699102401733,
+      0.8491171000533162,
+      0.4544511205163518
+     ],
+     "size": [
+      0.92749,
+      0.84912,
+      0.919
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.92749,
+     0.84912,
+     0.919
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 15103594,
+       "normalBytes": 2705028,
+       "metallicRoughnessBytes": 8363793,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 2705028,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 15103594,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 8363793,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+    "bytes": 12553532,
+    "triangles": 119998,
+    "sha256": "c6fa05af332fe48387fc0f4c894aaf2a258ae57ddc26258fe75214e389129cb1",
+    "heightM": 3.4,
+    "rootFootprintRadiusM": 0.5151,
+    "rootBounds": {
+     "min": [
+      -0.4797735678737362,
+      0.0005324839730747044,
+      -0.3052509590088748
+     ],
+     "max": [
+      0.5504264321262637,
+      0.3505324839730747,
+      0.7249490409911252
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0353,
+      0.272,
+      0.2098
+     ],
+     "size": [
+      0.7212,
+      0.544,
+      0.7212
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 4.004159066226433,
+    "barkRef": [
+     0.630936841169993,
+     0.48896152443355984,
+     0.3696441625555356
+    ],
+    "leafVertsFrac": 0.9193410616229408,
+    "meshOnly": false,
+    "recipe": "assets/environment/visuals/tree_v3/impostor.json",
+    "visualMesh": "assets/environment/tree-lab/tree_v3.fidelity.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_v3.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "perch"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Hybrid Tree 3",
+    "category": "tree",
+    "height": 3.4,
+    "scale": 1,
+    "footprintRadius": 0.25,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0,
+      0.8,
+      0
+     ],
+     "radius": 0.22,
+     "height": 1.6
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": {
+     "kind": "leaf",
+     "colors": [
+      "leaf_green_a",
+      "leaf_green_b"
+     ],
+     "rate": 1.4,
+     "emitHeight": [
+      2,
+      2.9
+     ],
+     "emitRadius": 1.1
+    },
+    "defaultVariant": "green",
+    "variants": {
+     "green": {
+      "label": "Original",
+      "rarity": "common"
+     }
+    },
+    "habitatThemes": null
+   },
+   "complexity": {
+    "rawTriangles": 1482650,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.36,
+    "rawBytes": 76961984,
+    "runtimeBytes": 12553532,
+    "byteReductionFactor": 6.13,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": null,
+    "suitableThemes": [
+     "forest",
+     "park"
+    ],
+    "basis": "report suggestion from owner reference title/appearance; original hybrid objects author no habitatThemes",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "v4",
+   "runtimeId": "v4",
+   "objectId": "hybrid_tree_v4",
+   "identity": "Stylized Layered Evergreen Pine",
+   "registryName": "pine",
+   "reference": "assets/references/trees/Stylized Layered Evergreen Tree Diorama-1.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_pine _v1.glb",
+    "bytes": 78584644,
+    "sha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+    "sha256OnDiskVerified": true,
+    "triangles": 1499902,
+    "vertices": 907496,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.45043399930000305,
+      -3.64621713062961e-8,
+      -0.39591899308373707
+     ],
+     "max": [
+      0.42207399010658264,
+      1.0447141099098556,
+      0.3661981143885858
+     ],
+     "size": [
+      0.87251,
+      1.04471,
+      0.76212
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.87251,
+     1.04471,
+     0.76212
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17533560,
+       "normalBytes": 5373874,
+       "metallicRoughnessBytes": 8636525,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 5373874,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17533560,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 8636525,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_v4.runtime.glb",
+    "bytes": 10414728,
+    "triangles": 120000,
+    "sha256": "7afb4824f9a264b138c9ae5f755239a3bccef9497a7671b24d3270da14d92e46",
+    "heightM": 3.6,
+    "rootFootprintRadiusM": 0.3676,
+    "rootBounds": {
+     "min": [
+      -0.40371999367396927,
+      0.00034459095331840217,
+      -0.2023945468118957
+     ],
+     "max": [
+      0.3314800063260307,
+      0.3503445909533184,
+      0.5328054531881042
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.0361,
+      0.288,
+      0.1652
+     ],
+     "size": [
+      0.5146,
+      0.576,
+      0.5146
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.4459186874244025,
+    "barkRef": [
+     0.4272359648155785,
+     0.32009300793826867,
+     0.15949146468460437
+    ],
+    "leafVertsFrac": 0.7710706937985167,
+    "meshOnly": false,
+    "recipe": "assets/environment/visuals/tree_v4/impostor.json",
+    "visualMesh": "assets/environment/tree-lab/tree_v4.fidelity.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_v4.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "rest_front",
+     "rest_back",
+     "perch"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Hybrid Tree 4",
+    "category": "tree",
+    "height": 3.6,
+    "scale": 1,
+    "footprintRadius": 0.25,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0,
+      0.8,
+      0
+     ],
+     "radius": 0.22,
+     "height": 1.6
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": {
+     "kind": "leaf",
+     "colors": [
+      "leaf_green_a",
+      "leaf_green_b"
+     ],
+     "rate": 1.4,
+     "emitHeight": [
+      2,
+      2.9
+     ],
+     "emitRadius": 1.1
+    },
+    "defaultVariant": "green",
+    "variants": {
+     "green": {
+      "label": "Original",
+      "rarity": "common"
+     }
+    },
+    "habitatThemes": null
+   },
+   "complexity": {
+    "rawTriangles": 1499902,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 78584644,
+    "runtimeBytes": 10414728,
+    "byteReductionFactor": 7.55,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": null,
+    "suitableThemes": [
+     "forest",
+     "winter"
+    ],
+    "basis": "report suggestion from owner reference title/appearance; original hybrid objects author no habitatThemes",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "cactus",
+   "runtimeId": "cactus",
+   "objectId": "hybrid_tree_cactus",
+   "identity": "Flowering Saguaro Cactus",
+   "registryName": "cactus",
+   "reference": "assets/references/trees/Stylized Flowering Saguaro Cactus.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_cactus_v1.glb",
+    "bytes": 80282864,
+    "sha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+    "sha256OnDiskVerified": true,
+    "triangles": 1500000,
+    "vertices": 874994,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.48827001452445984,
+      1.7312945252533215e-8,
+      -0.2505878992666728
+     ],
+     "max": [
+      0.4732620120048523,
+      1.1745451997836938,
+      0.2087461562342891
+     ],
+     "size": [
+      0.96153,
+      1.17455,
+      0.45933
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.96153,
+     1.17455,
+     0.45933
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17601032,
+       "normalBytes": 7081161,
+       "metallicRoughnessBytes": 9598876,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 7081161,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17601032,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 9598876,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+    "bytes": 10066428,
+    "triangles": 119998,
+    "sha256": "be8fcbe8fc819bb189a2f8bdfd56ba663f954a21e0d9f9d7aa1d93a40f04a9ab",
+    "heightM": 3.4,
+    "rootFootprintRadiusM": 0.57826,
+    "rootBounds": {
+     "min": [
+      -0.45095667243003845,
+      1.4217906476246133e-15,
+      -0.4859602451324463
+     ],
+     "max": [
+      0.41565248370170593,
+      0.3499593138694763,
+      0.43092191219329834
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.0155,
+      0.272,
+      0.0172
+     ],
+     "size": [
+      0.8096,
+      0.544,
+      0.8096
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 2.894737512649647,
+    "barkRef": [
+     0.3650623980352801,
+     0.4225565806742993,
+     0.22509441921955264
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_cactus.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_cactus.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Flowering Saguaro Cactus",
+    "category": "tree",
+    "height": 3.4,
+    "scale": 1,
+    "footprintRadius": 0.57826,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.0155,
+      0.272,
+      0.0172
+     ],
+     "radius": 0.4048,
+     "height": 0.544
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "desert"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1500000,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 80282864,
+    "runtimeBytes": 10066428,
+    "byteReductionFactor": 7.98,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "desert"
+    ],
+    "suitableThemes": [
+     "desert"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "coconut",
+   "runtimeId": "coconut",
+   "objectId": "hybrid_tree_coconut",
+   "identity": "Tropical Palm Tree",
+   "registryName": "coconut",
+   "reference": "assets/references/trees/Stylized Tropical Palm Tree.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_coconut_v1.glb",
+    "bytes": 78613204,
+    "sha256": "9053ec1d8e9132c263ccf353efd5fea7c759b9e912da43ea51161108a4b02714",
+    "sha256OnDiskVerified": true,
+    "triangles": 1499686,
+    "vertices": 887837,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.4582799971103668,
+      -2.5176296796562252e-8,
+      -0.4826129589088937
+     ],
+     "max": [
+      0.5172719955444336,
+      0.9147741267356339,
+      0.49250614580339763
+     ],
+     "size": [
+      0.97555,
+      0.91477,
+      0.97512
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.97555,
+     0.91477,
+     0.97512
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 16626352,
+       "normalBytes": 6072962,
+       "metallicRoughnessBytes": 9504892,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 6072962,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 16626352,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 9504892,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_coconut.runtime.glb",
+    "bytes": 9989440,
+    "triangles": 120000,
+    "sha256": "cdf3aaecf61f3bf8b486b4fa4e44dd6e1dd53ad125cf362cd8cbf18584969060",
+    "heightM": 3.8,
+    "rootFootprintRadiusM": 2.13052,
+    "rootBounds": {
+     "min": [
+      -2.927474823479719,
+      0.000037414640246424824,
+      -1.2902019781566558
+     ],
+     "max": [
+      1.3335651765202814,
+      0.3500374146402464,
+      2.9708380218433446
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.797,
+      0.304,
+      0.8403
+     ],
+     "size": [
+      2.9828,
+      0.608,
+      2.9828
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 4.154030797719613,
+    "barkRef": [
+     0.7114043985708725,
+     0.473778114713972,
+     0.2564847439006727
+    ],
+    "leafVertsFrac": 0.904188790560472,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_coconut.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_coconut.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Tropical Palm Tree",
+    "category": "tree",
+    "height": 3.8,
+    "scale": 1,
+    "footprintRadius": 2.13052,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.797,
+      0.304,
+      0.8403
+     ],
+     "radius": 1.4914,
+     "height": 0.608
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "tropical-island",
+      "beach"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499686,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 78613204,
+    "runtimeBytes": 9989440,
+    "byteReductionFactor": 7.87,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "tropical-island",
+     "beach"
+    ],
+    "suitableThemes": [
+     "tropical-island",
+     "beach"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "dungeon",
+   "runtimeId": "dungeon",
+   "objectId": "hybrid_tree_dungeon",
+   "identity": "Enchanted Dungeon Crystal Tree",
+   "registryName": "dungeon",
+   "reference": "assets/references/trees/Enchanted Dungeon Crystal Tree V1.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+    "bytes": 76546356,
+    "sha256": "6a9406c6d241ae8d17e73adc4cf0ca516eb4274b4bf26890336307f7fdeef7b5",
+    "sha256OnDiskVerified": true,
+    "triangles": 1483660,
+    "vertices": 933557,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5411530137062073,
+      -1.9555662968873645e-8,
+      -0.3763649795679489
+     ],
+     "max": [
+      0.4499259889125824,
+      0.9383401399173326,
+      0.4007641150520468
+     ],
+     "size": [
+      0.99108,
+      0.93834,
+      0.77713
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.99108,
+     0.93834,
+     0.77713
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17719026,
+       "normalBytes": 3407811,
+       "metallicRoughnessBytes": 7739785,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 3407811,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17719026,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 7739785,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_dungeon.runtime.glb",
+    "bytes": 11042232,
+    "triangles": 120000,
+    "sha256": "61dc78ec16d06ed6a1e6168f0788b548422e4cc95ba900b1470a5f634c66482b",
+    "heightM": 3.5,
+    "rootFootprintRadiusM": 2.20512,
+    "rootBounds": {
+     "min": [
+      -2.150448935172446,
+      0.0006975083379074931,
+      -2.113675654297948
+     ],
+     "max": [
+      2.259791064827554,
+      0.35069750833790747,
+      2.296564345702052
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0547,
+      0.28,
+      0.0914
+     ],
+     "size": [
+      3.0872,
+      0.56,
+      3.0872
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.7299906272430263,
+    "barkRef": [
+     0.4261835149068873,
+     0.1162505203441477,
+     0.2784115232370071
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_dungeon.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_dungeon.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Enchanted Dungeon Crystal Tree",
+    "category": "tree",
+    "height": 3.5,
+    "scale": 1,
+    "footprintRadius": 2.20512,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0547,
+      0.28,
+      0.0914
+     ],
+     "radius": 1.5436,
+     "height": 0.56
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "dungeon"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1483660,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.36,
+    "rawBytes": 76546356,
+    "runtimeBytes": 11042232,
+    "byteReductionFactor": 6.93,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "dungeon"
+    ],
+    "suitableThemes": [
+     "dungeon"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "grape",
+   "runtimeId": "grape",
+   "objectId": "hybrid_tree_grape",
+   "identity": "Sea Grape Tree",
+   "registryName": "grape",
+   "reference": "assets/references/trees/Low-Poly Sea Grape Tree.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_grape_v1.glb",
+    "bytes": 80275412,
+    "sha256": "f05313585c2bca699a09fadca40d6992db90d4303989faf5c0fdb1636e1be8d7",
+    "sha256OnDiskVerified": true,
+    "triangles": 1499872,
+    "vertices": 949755,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.537106990814209,
+      -1.5844536858846203e-8,
+      -0.22046695946222186
+     ],
+     "max": [
+      0.5355539917945862,
+      0.9890981426220118,
+      0.35896010547429713
+     ],
+     "size": [
+      1.07266,
+      0.9891,
+      0.57943
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.07266,
+     0.9891,
+     0.57943
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17779558,
+       "normalBytes": 4761075,
+       "metallicRoughnessBytes": 9342169,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 4761075,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17779558,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 9342169,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_grape.runtime.glb",
+    "bytes": 10780412,
+    "triangles": 119998,
+    "sha256": "d6a4e71bf9d4b39dd86cdb0354dec8814f0274562389ba8574cc9af4b400c3a7",
+    "heightM": 3.4,
+    "rootFootprintRadiusM": 1.92398,
+    "rootBounds": {
+     "min": [
+      -2.629556767616965,
+      0.00008590892684878781,
+      -1.6318216780538726
+     ],
+     "max": [
+      1.218403232383035,
+      0.35008590892684877,
+      2.2161383219461275
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.7056,
+      0.272,
+      0.2922
+     ],
+     "size": [
+      2.6936,
+      0.544,
+      2.6936
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.437474805605947,
+    "barkRef": [
+     0.7168624871622539,
+     0.5687511406875442,
+     0.4833409068316284
+    ],
+    "leafVertsFrac": 0.8588282111441813,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_grape.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_grape.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Sea Grape Tree",
+    "category": "tree",
+    "height": 3.4,
+    "scale": 1,
+    "footprintRadius": 1.92398,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.7056,
+      0.272,
+      0.2922
+     ],
+     "radius": 1.3468,
+     "height": 0.544
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "tropical-island",
+      "beach"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499872,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 80275412,
+    "runtimeBytes": 10780412,
+    "byteReductionFactor": 7.45,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "tropical-island",
+     "beach"
+    ],
+    "suitableThemes": [
+     "tropical-island",
+     "beach"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "hollow",
+   "runtimeId": "hollow",
+   "objectId": "hybrid_tree_hollow",
+   "identity": "Enchanted Twisted Hollow Tree",
+   "registryName": "hollow",
+   "reference": "assets/references/trees/Enchanted Twisted Hollow Tree.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_hollow_v1.glb",
+    "bytes": 76883740,
+    "sha256": "831fd1f2705dcd35920c9457d416ecda17e01d3c4c00bab87db4d442eb44297e",
+    "sha256OnDiskVerified": true,
+    "triangles": 1499952,
+    "vertices": 909869,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5064290165901184,
+      4.35844003866401e-8,
+      -0.32784704751780985
+     ],
+     "max": [
+      0.5221530199050903,
+      0.8617281368583873,
+      0.3724330575959828
+     ],
+     "size": [
+      1.02858,
+      0.86173,
+      0.70028
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.02858,
+     0.86173,
+     0.70028
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 14206466,
+       "normalBytes": 5424192,
+       "metallicRoughnessBytes": 10135864,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 5424192,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 14206466,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 10135864,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_hollow.runtime.glb",
+    "bytes": 10219212,
+    "triangles": 119998,
+    "sha256": "c45b2a4e6076e73fc8598133f47c2586d4c936f5926343135222f2af3a92b9bf",
+    "heightM": 3.7,
+    "rootFootprintRadiusM": 2.22627,
+    "rootBounds": {
+     "min": [
+      -2.1990894218496346,
+      0.00027479667915031314,
+      -2.1734273128948245
+     ],
+     "max": [
+      2.2534505781503653,
+      0.3502747966791503,
+      2.2791126871051754
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0272,
+      0.296,
+      0.0528
+     ],
+     "size": [
+      3.1168,
+      0.592,
+      3.1168
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 4.293697778776702,
+    "barkRef": [
+     0.34146999568610736,
+     0.19334262459211782,
+     0.2482036766276136
+    ],
+    "leafVertsFrac": 0.17964447542697803,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_hollow.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_hollow.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Enchanted Twisted Hollow Tree",
+    "category": "tree",
+    "height": 3.7,
+    "scale": 1,
+    "footprintRadius": 2.22627,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      0.0272,
+      0.296,
+      0.0528
+     ],
+     "radius": 1.5584,
+     "height": 0.592
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "graveyard",
+      "forest"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499952,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 76883740,
+    "runtimeBytes": 10219212,
+    "byteReductionFactor": 7.52,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "graveyard",
+     "forest"
+    ],
+    "suitableThemes": [
+     "graveyard",
+     "forest"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "mushroom",
+   "runtimeId": "mushroom",
+   "objectId": "hybrid_tree_mushroom",
+   "identity": "Alien Mushroom Tree Sculptures",
+   "registryName": "mushroom",
+   "reference": "assets/references/trees/Alien Mushroom Tree Sculptures.png",
+   "isNew": false,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+    "bytes": 80434468,
+    "sha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
+    "sha256OnDiskVerified": true,
+    "triangles": 1498872,
+    "vertices": 892423,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5009070038795471,
+      -8.301899187757341e-9,
+      -0.45026897490881473
+     ],
+     "max": [
+      0.4977180063724518,
+      1.0209931260837408,
+      0.3677281493764232
+     ],
+     "size": [
+      0.99863,
+      1.02099,
+      0.818
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.99863,
+     1.02099,
+     0.818
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 18420318,
+       "normalBytes": 6499471,
+       "metallicRoughnessBytes": 8968690,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 6499471,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 18420318,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 8968690,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_mushroom.runtime.glb",
+    "bytes": 10189568,
+    "triangles": 119998,
+    "sha256": "cffebf91de34bca2bed1579588de1d9e0572c0cd11892fd00cf65fcd5f6b66de",
+    "heightM": 3.4,
+    "rootFootprintRadiusM": 1.69833,
+    "rootBounds": {
+     "min": [
+      -1.7783147395142789,
+      -1.4134539375994996e-15,
+      -1.2862910881142673
+     ],
+     "max": [
+      1.618345260485721,
+      0.3499999999999986,
+      2.1103689118857325
+     ],
+     "method": "lower-trunk estimate; legacy prep did not record root vertex bounds"
+    },
+    "rootBoundsMethod": "legacy lower-trunk estimate; prep predates rootBounds and footprint stored in registry",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.08,
+      0.272,
+      0.412
+     ],
+     "size": [
+      2.3776,
+      0.544,
+      2.3776
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.3300909531050613,
+    "barkRef": [
+     0.5975477532268091,
+     0.47708709015791595,
+     0.7830953121836008
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_mushroom.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_mushroom.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": null
+   },
+   "object": {
+    "label": "Alien Mushroom Tree Sculptures",
+    "category": "tree",
+    "height": 3.4,
+    "scale": 1,
+    "footprintRadius": 1.69833,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.08,
+      0.272,
+      0.412
+     ],
+     "radius": 1.1888,
+     "height": 0.544
+    },
+    "parts": [],
+    "interact": null,
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "laboratory",
+      "forest"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1498872,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.49,
+    "rawBytes": 80434468,
+    "runtimeBytes": 10189568,
+    "byteReductionFactor": 7.89,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "laboratory",
+     "forest"
+    ],
+    "suitableThemes": [
+     "laboratory",
+     "forest"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "crystal",
+   "runtimeId": "crystal",
+   "objectId": "hybrid_tree_crystal",
+   "identity": "Glowing Crystal Tree in Indigo Bloom",
+   "registryName": "crystal",
+   "reference": "assets/references/trees/Glowing Crystal Tree in Indigo Bloom.png",
+   "isNew": true,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_crystal_v1.glb",
+    "bytes": 84037944,
+    "sha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+    "sha256OnDiskVerified": true,
+    "mainCopySha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+    "mainCopyIdentical": true,
+    "triangles": 1500000,
+    "vertices": 923702,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5418599843978882,
+      -6.429608562359884e-9,
+      -0.27885303621923585
+     ],
+     "max": [
+      0.5778679847717285,
+      0.9545111120348044,
+      0.2975390362055043
+     ],
+     "size": [
+      1.11973,
+      0.95451,
+      0.57639
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.11973,
+     0.95451,
+     0.57639
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 20229500,
+       "normalBytes": 6509978,
+       "metallicRoughnessBytes": 9738016,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 6509978,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 20229500,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 9738016,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_crystal.runtime.glb",
+    "bytes": 10771576,
+    "triangles": 120000,
+    "sha256": "6de42ca2a60b0cbf46b948766e8ab08c09691c55a91c4e72c3ff6ae36ddaa830",
+    "heightM": 3.5,
+    "rootFootprintRadiusM": 1.25994,
+    "rootBounds": {
+     "min": [
+      -1.333343267440796,
+      0.00028600991936400533,
+      -1.0565330982208252
+     ],
+     "max": [
+      0.8363417387008667,
+      0.3499116003513336,
+      1.0566871166229248
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.2933,
+      0.28,
+      0.162
+     ],
+     "size": [
+      1.764,
+      0.56,
+      1.764
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.666798565563792,
+    "barkRef": [
+     0.3282059570194102,
+     0.23605602924110128,
+     0.5422190321627117
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_crystal.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_crystal.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": {
+     "height": 3.5,
+     "rootHold": 0.1,
+     "crownStart": 0.3,
+     "crownRadius": 1.15,
+     "leafColour": [
+      2,
+      3
+     ],
+     "trunkScale": 0,
+     "branchScale": 0,
+     "flutterScale": 0,
+     "branches": 8
+    }
+   },
+   "object": {
+    "label": "Glowing Crystal Tree in Indigo Bloom",
+    "category": "tree",
+    "height": 3.5,
+    "scale": 1,
+    "footprintRadius": 1.25994,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.2933,
+      0.28,
+      0.162
+     ],
+     "radius": 0.882,
+     "height": 0.56
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "cave",
+      "forest"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1500000,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 84037944,
+    "runtimeBytes": 10771576,
+    "byteReductionFactor": 7.8,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "cave",
+     "forest"
+    ],
+    "suitableThemes": [
+     "cave",
+     "forest"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "frozen",
+   "runtimeId": "frozen",
+   "objectId": "hybrid_tree_frozen",
+   "identity": "Frozen Crystal Weeping Willow",
+   "registryName": "frozen",
+   "reference": "assets/references/trees/Frozen Crystal Weeping Willow.png",
+   "isNew": true,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_frozen_v1.glb",
+    "bytes": 80584896,
+    "sha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+    "sha256OnDiskVerified": true,
+    "mainCopySha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+    "mainCopyIdentical": true,
+    "triangles": 1499680,
+    "vertices": 966688,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.4788239896297455,
+      -4.079403693160332e-9,
+      -0.3640149758601859
+     ],
+     "max": [
+      0.5229719877243042,
+      0.9980711411278076,
+      0.37611814340201144
+     ],
+     "size": [
+      1.0018,
+      0.99807,
+      0.74013
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.0018,
+     0.99807,
+     0.74013
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17410913,
+       "normalBytes": 4214658,
+       "metallicRoughnessBytes": 10027164,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 4214658,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17410913,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 10027164,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_frozen.runtime.glb",
+    "bytes": 11699524,
+    "triangles": 119998,
+    "sha256": "52c424a1a2af30b76810b8851aba50c9267ac07b9f1e037c2b382943e46fe095",
+    "heightM": 3.7,
+    "rootFootprintRadiusM": 0.99915,
+    "rootBounds": {
+     "min": [
+      -1.0851348638534546,
+      0.0004485656099859625,
+      -0.5753816366195679
+     ],
+     "max": [
+      0.6263638734817505,
+      0.3494137227535248,
+      1.0086654424667358
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.1974,
+      0.296,
+      0.3148
+     ],
+     "size": [
+      1.3988,
+      0.592,
+      1.3988
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.707150555115825,
+    "barkRef": [
+     0.5724690006529972,
+     0.6401017743540227,
+     0.9009318071968702
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_frozen.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_frozen.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": {
+     "height": 3.7,
+     "rootHold": 0.12,
+     "crownStart": 0.3,
+     "crownRadius": 1.65,
+     "leafColour": [
+      2,
+      3
+     ],
+     "trunkScale": 0.25,
+     "branchScale": 0.3,
+     "flutterScale": 0,
+     "branches": 12
+    }
+   },
+   "object": {
+    "label": "Frozen Crystal Weeping Willow",
+    "category": "tree",
+    "height": 3.7,
+    "scale": 1,
+    "footprintRadius": 0.99915,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.1974,
+      0.296,
+      0.3148
+     ],
+     "radius": 0.6994,
+     "height": 0.592
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "winter"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499680,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 80584896,
+    "runtimeBytes": 11699524,
+    "byteReductionFactor": 6.89,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "winter"
+    ],
+    "suitableThemes": [
+     "winter"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "molten",
+   "runtimeId": "molten",
+   "objectId": "hybrid_tree_molten",
+   "identity": "Molten Crystal Tree",
+   "registryName": "molten",
+   "reference": "assets/references/trees/Molten Crystal Tree.png",
+   "isNew": true,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_molten_v1.glb",
+    "bytes": 81121028,
+    "sha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+    "sha256OnDiskVerified": true,
+    "mainCopySha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+    "mainCopyIdentical": true,
+    "triangles": 1499964,
+    "vertices": 918086,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5028579831123352,
+      -4.283225834816247e-8,
+      -0.2798510270345653
+     ],
+     "max": [
+      0.48544400930404663,
+      1.005785126849103,
+      0.32573203691500613
+     ],
+     "size": [
+      0.9883,
+      1.00579,
+      0.60558
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.9883,
+     1.00579,
+     0.60558
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 18237402,
+       "normalBytes": 5402295,
+       "metallicRoughnessBytes": 10101023,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 5402295,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 18237402,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 10101023,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_molten.runtime.glb",
+    "bytes": 10638992,
+    "triangles": 120000,
+    "sha256": "363060637579623227115d4ddb161296116b45f491c22f0c00a449af12e9653f",
+    "heightM": 3.5,
+    "rootFootprintRadiusM": 1.22624,
+    "rootBounds": {
+     "min": [
+      -1.1083067655563354,
+      -9.765040508244883e-16,
+      -1.0535633563995361
+     ],
+     "max": [
+      1.0240869522094727,
+      0.3498173654079437,
+      1.053674578666687
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.0483,
+      0.28,
+      0.0778
+     ],
+     "size": [
+      1.7168,
+      0.56,
+      1.7168
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.479868371004934,
+    "barkRef": [
+     0.8092439588304242,
+     0.5627208791502689,
+     0.06979584692970975
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_molten.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_molten.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": {
+     "height": 3.5,
+     "rootHold": 0.13,
+     "crownStart": 0.34,
+     "crownRadius": 1.3,
+     "leafColour": [
+      2,
+      3
+     ],
+     "trunkScale": 0.25,
+     "branchScale": 0.25,
+     "flutterScale": 0,
+     "branches": 10
+    }
+   },
+   "object": {
+    "label": "Molten Crystal Tree",
+    "category": "tree",
+    "height": 3.5,
+    "scale": 1,
+    "footprintRadius": 1.22624,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.0483,
+      0.28,
+      0.0778
+     ],
+     "radius": 0.8584,
+     "height": 0.56
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "volcano",
+      "lava"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499964,
+    "runtimeTriangles": 120000,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 81121028,
+    "runtimeBytes": 10638992,
+    "byteReductionFactor": 7.62,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "volcano",
+     "lava"
+    ],
+    "suitableThemes": [
+     "volcano",
+     "lava"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "streampunk",
+   "runtimeId": "streampunk",
+   "objectId": "hybrid_tree_streampunk",
+   "identity": "Steampunk Gear Tree with Amber Cores",
+   "registryName": "streampunk",
+   "reference": "assets/references/trees/Steampunk Gear Tree with Amber Cores.png",
+   "isNew": true,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+    "bytes": 82054752,
+    "sha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+    "sha256OnDiskVerified": true,
+    "mainCopySha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+    "mainCopyIdentical": true,
+    "triangles": 1499880,
+    "vertices": 917309,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.5322819948196411,
+      3.3961484623304074e-8,
+      -0.3627339696671458
+     ],
+     "max": [
+      0.5451419949531555,
+      0.9754541034440404,
+      0.2859840494905901
+     ],
+     "size": [
+      1.07742,
+      0.97545,
+      0.64872
+     ]
+    },
+    "dimensionsSourceUnits": [
+     1.07742,
+     0.97545,
+     0.64872
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 19879473,
+       "normalBytes": 6754694,
+       "metallicRoughnessBytes": 8066145,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 6754694,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 19879473,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 8066145,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_streampunk.runtime.glb",
+    "bytes": 10822276,
+    "triangles": 119998,
+    "sha256": "d8397d6b858e46821f905235aea8d884ba978238bc9e118d428a294d86eb1438",
+    "heightM": 3.4,
+    "rootFootprintRadiusM": 1.09698,
+    "rootBounds": {
+     "min": [
+      -1.1406971216201782,
+      0.0008086494635790586,
+      -0.7658222317695618
+     ],
+     "max": [
+      0.6690106987953186,
+      0.34985223412513733,
+      1.1305714845657349
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.2957,
+      0.272,
+      0.322
+     ],
+     "size": [
+      1.5358,
+      0.544,
+      1.5358
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.485556220810664,
+    "barkRef": [
+     0.539444586447227,
+     0.36905547436077674,
+     0.17907410639331128
+    ],
+    "leafVertsFrac": 0,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_streampunk.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_streampunk.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": {
+     "height": 3.4,
+     "rootHold": 0.12,
+     "crownStart": 0.4,
+     "crownRadius": 1.3,
+     "leafColour": [
+      2,
+      3
+     ],
+     "trunkScale": 0,
+     "branchScale": 0,
+     "flutterScale": 0,
+     "branches": 10
+    }
+   },
+   "object": {
+    "label": "Steampunk Gear Tree with Amber Cores",
+    "category": "tree",
+    "height": 3.4,
+    "scale": 1,
+    "footprintRadius": 1.09698,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.2957,
+      0.272,
+      0.322
+     ],
+     "radius": 0.7679,
+     "height": 0.544
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "laboratory",
+      "factory"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1499880,
+    "runtimeTriangles": 119998,
+    "triangleReductionFactor": 12.5,
+    "rawBytes": 82054752,
+    "runtimeBytes": 10822276,
+    "byteReductionFactor": 7.58,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "laboratory",
+     "factory"
+    ],
+    "suitableThemes": [
+     "laboratory",
+     "factory"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  },
+  {
+   "id": "tropiary",
+   "runtimeId": "tropiary",
+   "objectId": "hybrid_tree_tropiary",
+   "identity": "Low-Poly Cubic Green Topiary Tree",
+   "registryName": "tropiary",
+   "reference": "assets/references/trees/Low-Poly Cubic Green Topiary Tree.png",
+   "isNew": true,
+   "status": "provisional",
+   "raw": {
+    "file": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+    "bytes": 82132444,
+    "sha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+    "sha256OnDiskVerified": true,
+    "mainCopySha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+    "mainCopyIdentical": true,
+    "triangles": 1486459,
+    "vertices": 975271,
+    "nodes": 1,
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "bounds": {
+     "min": [
+      -0.24779599905014038,
+      -2.2628718859715353e-9,
+      -0.2749269037949699
+     ],
+     "max": [
+      0.2835110127925873,
+      1.0569580908231315,
+      0.3360981281711149
+     ],
+     "size": [
+      0.53131,
+      1.05696,
+      0.61103
+     ]
+    },
+    "dimensionsSourceUnits": [
+     0.53131,
+     1.05696,
+     0.61103
+    ],
+    "materials": [
+     {
+      "name": "Material.001",
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+       "baseColorBytes": 17501548,
+       "normalBytes": 6049117,
+       "metallicRoughnessBytes": 9533612,
+       "occlusionBytes": null,
+       "emissiveBytes": null
+      }
+     }
+    ],
+    "textures": [
+     {
+      "name": "texture_pbr_20250901_normal",
+      "mimeType": "image/png",
+      "bytes": 6049117,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901",
+      "mimeType": "image/png",
+      "bytes": 17501548,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     },
+     {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "mimeType": "image/png",
+      "bytes": 9533612,
+      "width": 4096,
+      "height": 4096,
+      "channels": 3,
+      "format": "png"
+     }
+    ],
+    "extensionsUsed": [
+     "KHR_materials_specular"
+    ],
+    "extensionsRequired": []
+   },
+   "derivedRuntime": {
+    "file": "public/assets/environment/tree-lab/tree_tropiary.runtime.glb",
+    "bytes": 11801632,
+    "triangles": 119999,
+    "sha256": "9d1210392924266987f5ff109e0e2892380b74a4664af1aaca9cc6f0651d4708",
+    "heightM": 3.8,
+    "rootFootprintRadiusM": 0.27669,
+    "rootBounds": {
+     "min": [
+      -0.3389270603656769,
+      0.00037027543294243515,
+      -0.2732607424259186
+     ],
+     "max": [
+      0.16882625222206116,
+      0.34994828701019287,
+      0.20533901453018188
+     ]
+    },
+    "rootBoundsMethod": "measured lower-root vertex bounds (vertices <= min(0.35 m, 0.12 x height))",
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.065,
+      0.304,
+      -0.053
+     ],
+     "size": [
+      0.3874,
+      0.608,
+      0.3874
+     ]
+    },
+    "texSize": 2048,
+    "materialNames": [
+     "Material.001"
+    ],
+    "scaleApplied": 3.5952229561960487,
+    "barkRef": [
+     0.8144127464530492,
+     0.5741370861483093,
+     0.36186760674313745
+    ],
+    "leafVertsFrac": 0.9295148868119517,
+    "meshOnly": true,
+    "recipe": null,
+    "visualMesh": "assets/environment/tree-lab/tree_tropiary.runtime.glb",
+    "representation": "mesh",
+    "motionFile": "public/assets/environment/tree-lab/tree_tropiary.motion.json",
+    "motionAnchors": 12,
+    "objectAnchors": [
+     "leaf-fall_0",
+     "rain-drip_0",
+     "snow-cap_0",
+     "insect-perch_0",
+     "creature-shelter_0"
+    ],
+    "prepParams": {
+     "height": 3.8,
+     "rootHold": 0.12,
+     "crownStart": 0.34,
+     "crownRadius": 1.15,
+     "leafColour": [
+      0.12,
+      0.3
+     ],
+     "trunkScale": 0.35,
+     "branchScale": 0.4,
+     "flutterScale": 0.6,
+     "branches": 10
+    }
+   },
+   "object": {
+    "label": "Cubic Green Topiary Tree",
+    "category": "tree",
+    "height": 3.8,
+    "scale": 1,
+    "footprintRadius": 0.27669,
+    "footprintBlocks": true,
+    "collider": {
+     "shape": "cylinder",
+     "offset": [
+      -0.065,
+      0.304,
+      -0.053
+     ],
+     "radius": 0.1937,
+     "height": 0.608
+    },
+    "parts": [],
+    "interact": {
+     "observe": false,
+     "shake": false
+    },
+    "particles": null,
+    "defaultVariant": "original",
+    "variants": {
+     "original": {
+      "label": "Original"
+     }
+    },
+    "habitatThemes": {
+     "habitats": [
+      "park",
+      "golf"
+     ],
+     "basis": "reference-image theme; not a rarity or placement assignment",
+     "status": "provisional"
+    },
+    "status": "provisional"
+   },
+   "complexity": {
+    "rawTriangles": 1486459,
+    "runtimeTriangles": 119999,
+    "triangleReductionFactor": 12.39,
+    "rawBytes": 82132444,
+    "runtimeBytes": 11801632,
+    "byteReductionFactor": 6.96,
+    "rating": "very high (raw ~1.5M-triangle single mesh) -> runtime-budgeted meshopt derivative"
+   },
+   "habitat": {
+    "authoredThemes": [
+     "park",
+     "golf"
+    ],
+    "suitableThemes": [
+     "park",
+     "golf"
+    ],
+    "basis": "reference-image theme; not a rarity or placement assignment",
+    "status": "provisional"
+   }
+  }
+ ],
+ "derivativesProduced": [
+  {
+   "id": "crystal",
+   "runtimeId": "crystal",
+   "runtime": "public/assets/environment/tree-lab/tree_crystal.runtime.glb",
+   "bytes": 10771576,
+   "triangles": 120000,
+   "sha256": "6de42ca2a60b0cbf46b948766e8ab08c09691c55a91c4e72c3ff6ae36ddaa830",
+   "heightM": 3.5,
+   "scaleApplied": 3.666798565563792,
+   "rootFootprintRadiusM": 1.25994,
+   "rootBounds": {
+    "min": [
+     -1.333343267440796,
+     0.00028600991936400533,
+     -1.0565330982208252
+    ],
+    "max": [
+     0.8363417387008667,
+     0.3499116003513336,
+     1.0566871166229248
+    ]
+   },
+   "collider": {
+    "shape": "cylinder",
+    "offset": [
+     -0.2933,
+     0.28,
+     0.162
+    ],
+    "size": [
+     1.764,
+     0.56,
+     1.764
+    ]
+   },
+   "materialNames": [
+    "Material.001"
+   ],
+   "textureFormat": "3 x 2048x2048 image/webp (base colour, normal, metallic-roughness)",
+   "extensionsRequired": [
+    "EXT_texture_webp"
+   ],
+   "skin": "1 skin (root + 5 trunk + 2 x branches) + 1 prim with JOINTS_0/WEIGHTS_0/_WIND",
+   "motionFile": "public/assets/environment/tree-lab/tree_crystal.motion.json",
+   "motionAnchors": 12,
+   "prepFile": "public/assets/environment/tree-lab/tree_crystal.prep.json",
+   "prepParams": {
+    "height": 3.5,
+    "rootHold": 0.1,
+    "crownStart": 0.3,
+    "crownRadius": 1.15,
+    "leafColour": [
+     2,
+     3
+    ],
+    "trunkScale": 0,
+    "branchScale": 0,
+    "flutterScale": 0,
+    "branches": 8
+   },
+   "rawUntouchedSha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+   "rawOnDiskVerified": true
+  },
+  {
+   "id": "frozen",
+   "runtimeId": "frozen",
+   "runtime": "public/assets/environment/tree-lab/tree_frozen.runtime.glb",
+   "bytes": 11699524,
+   "triangles": 119998,
+   "sha256": "52c424a1a2af30b76810b8851aba50c9267ac07b9f1e037c2b382943e46fe095",
+   "heightM": 3.7,
+   "scaleApplied": 3.707150555115825,
+   "rootFootprintRadiusM": 0.99915,
+   "rootBounds": {
+    "min": [
+     -1.0851348638534546,
+     0.0004485656099859625,
+     -0.5753816366195679
+    ],
+    "max": [
+     0.6263638734817505,
+     0.3494137227535248,
+     1.0086654424667358
+    ]
+   },
+   "collider": {
+    "shape": "cylinder",
+    "offset": [
+     -0.1974,
+     0.296,
+     0.3148
+    ],
+    "size": [
+     1.3988,
+     0.592,
+     1.3988
+    ]
+   },
+   "materialNames": [
+    "Material.001"
+   ],
+   "textureFormat": "3 x 2048x2048 image/webp (base colour, normal, metallic-roughness)",
+   "extensionsRequired": [
+    "EXT_texture_webp"
+   ],
+   "skin": "1 skin (root + 5 trunk + 2 x branches) + 1 prim with JOINTS_0/WEIGHTS_0/_WIND",
+   "motionFile": "public/assets/environment/tree-lab/tree_frozen.motion.json",
+   "motionAnchors": 12,
+   "prepFile": "public/assets/environment/tree-lab/tree_frozen.prep.json",
+   "prepParams": {
+    "height": 3.7,
+    "rootHold": 0.12,
+    "crownStart": 0.3,
+    "crownRadius": 1.65,
+    "leafColour": [
+     2,
+     3
+    ],
+    "trunkScale": 0.25,
+    "branchScale": 0.3,
+    "flutterScale": 0,
+    "branches": 12
+   },
+   "rawUntouchedSha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+   "rawOnDiskVerified": true
+  },
+  {
+   "id": "molten",
+   "runtimeId": "molten",
+   "runtime": "public/assets/environment/tree-lab/tree_molten.runtime.glb",
+   "bytes": 10638992,
+   "triangles": 120000,
+   "sha256": "363060637579623227115d4ddb161296116b45f491c22f0c00a449af12e9653f",
+   "heightM": 3.5,
+   "scaleApplied": 3.479868371004934,
+   "rootFootprintRadiusM": 1.22624,
+   "rootBounds": {
+    "min": [
+     -1.1083067655563354,
+     -9.765040508244883e-16,
+     -1.0535633563995361
+    ],
+    "max": [
+     1.0240869522094727,
+     0.3498173654079437,
+     1.053674578666687
+    ]
+   },
+   "collider": {
+    "shape": "cylinder",
+    "offset": [
+     -0.0483,
+     0.28,
+     0.0778
+    ],
+    "size": [
+     1.7168,
+     0.56,
+     1.7168
+    ]
+   },
+   "materialNames": [
+    "Material.001"
+   ],
+   "textureFormat": "3 x 2048x2048 image/webp (base colour, normal, metallic-roughness)",
+   "extensionsRequired": [
+    "EXT_texture_webp"
+   ],
+   "skin": "1 skin (root + 5 trunk + 2 x branches) + 1 prim with JOINTS_0/WEIGHTS_0/_WIND",
+   "motionFile": "public/assets/environment/tree-lab/tree_molten.motion.json",
+   "motionAnchors": 12,
+   "prepFile": "public/assets/environment/tree-lab/tree_molten.prep.json",
+   "prepParams": {
+    "height": 3.5,
+    "rootHold": 0.13,
+    "crownStart": 0.34,
+    "crownRadius": 1.3,
+    "leafColour": [
+     2,
+     3
+    ],
+    "trunkScale": 0.25,
+    "branchScale": 0.25,
+    "flutterScale": 0,
+    "branches": 10
+   },
+   "rawUntouchedSha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+   "rawOnDiskVerified": true
+  },
+  {
+   "id": "streampunk",
+   "runtimeId": "streampunk",
+   "runtime": "public/assets/environment/tree-lab/tree_streampunk.runtime.glb",
+   "bytes": 10822276,
+   "triangles": 119998,
+   "sha256": "d8397d6b858e46821f905235aea8d884ba978238bc9e118d428a294d86eb1438",
+   "heightM": 3.4,
+   "scaleApplied": 3.485556220810664,
+   "rootFootprintRadiusM": 1.09698,
+   "rootBounds": {
+    "min": [
+     -1.1406971216201782,
+     0.0008086494635790586,
+     -0.7658222317695618
+    ],
+    "max": [
+     0.6690106987953186,
+     0.34985223412513733,
+     1.1305714845657349
+    ]
+   },
+   "collider": {
+    "shape": "cylinder",
+    "offset": [
+     -0.2957,
+     0.272,
+     0.322
+    ],
+    "size": [
+     1.5358,
+     0.544,
+     1.5358
+    ]
+   },
+   "materialNames": [
+    "Material.001"
+   ],
+   "textureFormat": "3 x 2048x2048 image/webp (base colour, normal, metallic-roughness)",
+   "extensionsRequired": [
+    "EXT_texture_webp"
+   ],
+   "skin": "1 skin (root + 5 trunk + 2 x branches) + 1 prim with JOINTS_0/WEIGHTS_0/_WIND",
+   "motionFile": "public/assets/environment/tree-lab/tree_streampunk.motion.json",
+   "motionAnchors": 12,
+   "prepFile": "public/assets/environment/tree-lab/tree_streampunk.prep.json",
+   "prepParams": {
+    "height": 3.4,
+    "rootHold": 0.12,
+    "crownStart": 0.4,
+    "crownRadius": 1.3,
+    "leafColour": [
+     2,
+     3
+    ],
+    "trunkScale": 0,
+    "branchScale": 0,
+    "flutterScale": 0,
+    "branches": 10
+   },
+   "rawUntouchedSha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+   "rawOnDiskVerified": true
+  },
+  {
+   "id": "tropiary",
+   "runtimeId": "tropiary",
+   "runtime": "public/assets/environment/tree-lab/tree_tropiary.runtime.glb",
+   "bytes": 11801632,
+   "triangles": 119999,
+   "sha256": "9d1210392924266987f5ff109e0e2892380b74a4664af1aaca9cc6f0651d4708",
+   "heightM": 3.8,
+   "scaleApplied": 3.5952229561960487,
+   "rootFootprintRadiusM": 0.27669,
+   "rootBounds": {
+    "min": [
+     -0.3389270603656769,
+     0.00037027543294243515,
+     -0.2732607424259186
+    ],
+    "max": [
+     0.16882625222206116,
+     0.34994828701019287,
+     0.20533901453018188
+    ]
+   },
+   "collider": {
+    "shape": "cylinder",
+    "offset": [
+     -0.065,
+     0.304,
+     -0.053
+    ],
+    "size": [
+     0.3874,
+     0.608,
+     0.3874
+    ]
+   },
+   "materialNames": [
+    "Material.001"
+   ],
+   "textureFormat": "3 x 2048x2048 image/webp (base colour, normal, metallic-roughness)",
+   "extensionsRequired": [
+    "EXT_texture_webp"
+   ],
+   "skin": "1 skin (root + 5 trunk + 2 x branches) + 1 prim with JOINTS_0/WEIGHTS_0/_WIND",
+   "motionFile": "public/assets/environment/tree-lab/tree_tropiary.motion.json",
+   "motionAnchors": 12,
+   "prepFile": "public/assets/environment/tree-lab/tree_tropiary.prep.json",
+   "prepParams": {
+    "height": 3.8,
+    "rootHold": 0.12,
+    "crownStart": 0.34,
+    "crownRadius": 1.15,
+    "leafColour": [
+     0.12,
+     0.3
+    ],
+    "trunkScale": 0.35,
+    "branchScale": 0.4,
+    "flutterScale": 0.6,
+    "branches": 10
+   },
+   "rawUntouchedSha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+   "rawOnDiskVerified": true
+  }
+ ],
+ "ornamentalDerivative": {
+  "allowed": true,
+  "object": "sakura_ornamental_tree",
+  "label": "Owner Sakura — Ornamental Accent",
+  "category": "decor",
+  "heightM": 1.16,
+  "sourceOwner": {
+   "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "runtimeMaster": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+   "runtimeId": "v3",
+   "recipe": "assets/environment/visuals/tree_v3/impostor.json"
+  },
+  "transformation": "uniform root-node scale only; meshes/materials/textures/animations untouched",
+  "scaleFactor": 0.3412725060441991,
+  "sourceFile": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+  "sourceSha256": "c6fa05af332fe48387fc0f4c894aaf2a258ae57ddc26258fe75214e389129cb1",
+  "sourceBytes": 12553532,
+  "derivedFile": "public/assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+  "derivedSha256": "10908100a65976217f3733c8f04403f1468eab84f00efcaf660a1647ce2ef8f0",
+  "derivedBytes": 12553668,
+  "metaFile": "assets/environment/tree-lab/tree_sakura_ornamental.derivative.json",
+  "tool": "tools/trees/sakura_ornamental.mjs",
+  "boundsBeforeM": {
+   "min": [
+    -1.8549946546554565,
+    0.0005324839730747044,
+    -1.8399032354354858
+   ],
+   "max": [
+    1.8559718132019043,
+    3.399575710296631,
+    1.8394067287445068
+   ],
+   "dimensions": [
+    3.710966467857361,
+    3.399043226323556,
+    3.6793099641799927
+   ]
+  },
+  "boundsAfterM": {
+   "min": [
+    -0.6330586744928614,
+    0.00018172213991957622,
+    -0.6279083880358983
+   ],
+   "max": [
+    0.63339215183881,
+    1.1601817221399195,
+    0.6277389439532003
+   ],
+   "dimensions": [
+    1.2664508263316714,
+    1.16,
+    1.2556473319890986
+   ]
+  },
+  "generatedAt": "2026-12-15T08:41:19.615Z",
+  "recommendation": "Recommended and already implemented: uniform root-node scale of the owner-derived tree_v3 runtime (from owner tree_sakura_v1.glb) to a 1.16 m garden accent; retains every owner mesh/material/texture/channel, no generated Sakura geometry. Replaces the removed generated sakura_blossom_tree in sakura-retreat (7 placements)."
+ },
+ "habitatSelections": [
+  {
+   "habitatScene": "forest-glade",
+   "title": "Curlet's Secret Garden",
+   "file": "content/scenes/forest-glade.json",
+   "status": "live / provisional asset",
+   "selectedAsset": "hybrid_tree_v3",
+   "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "runtimeUsed": "assets/environment/tree-lab/tree_v3.fidelity.glb (mesh default); tree_v3 recipe + tree_v3.runtime.glb available",
+   "placement": [
+    ".tiles[3].slots.c",
+    ".treeSelection[0]",
+    ".compositions.layouts.hybrid-grove.tiles[1].slots.ne"
+   ],
+   "treeSelection": [
+    {
+     "object": "hybrid_tree_v3",
+     "role": "Mature sakura landmark at the garden focus",
+     "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+     "runtime": "assets/environment/tree-lab/tree_v3.fidelity.glb",
+     "representation": "mesh (source-faithful 3D; tree_v3 recipe + runtime master tree_v3.runtime.glb available)",
+     "status": "provisional",
+     "note": "Owner-supplied Sakura; existing forest selection unchanged by H02."
+    }
+   ],
+   "note": "Owner-supplied sakura is the mature landmark at the garden focus; existing original hybrid selection unchanged by H02. hybrid-grove layout also parks hybrid_tree_v1, v2, v3, v4."
+  },
+  {
+   "habitatScene": "moonbell-springs",
+   "title": "Moonbell Springs",
+   "file": "content/scenes/moonbell-springs.json",
+   "status": "provisional",
+   "selectedAssets": [
+    "placeholder_moonbell_tree",
+    "whisperwood_pine"
+   ],
+   "limitation": "No owner Moonbell Tree exists among the 15 raw models. The Moonbell landmark remains the procedural `placeholder_moonbell_tree` (provisional placeholder; parts-based, no visual.mesh) awaiting an owner-supplied GLB; it is not filled with generated tree geometry.",
+   "secondAsset": {
+    "object": "whisperwood_pine",
+    "source": "assets/models_mesh/trees/tree_pine _v1.glb",
+    "rawSha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+    "runtime": "assets/environment/tree-lab/tree_v4.runtime.glb rendered as blend (baked tree_v4 impostor + owner runtime 3D mesh)",
+    "placements": 3
+   },
+   "placement": [
+    ".tiles[0].slots.nw -> placeholder_moonbell_tree",
+    ".tiles[2].slots.ne -> whisperwood_pine",
+    ".tiles[2].slots.n -> whisperwood_pine",
+    ".treeSelection[0] -> placeholder_moonbell_tree",
+    ".treeSelection[1] -> whisperwood_pine"
+   ],
+   "treeSelection": [
+    {
+     "object": "placeholder_moonbell_tree",
+     "role": "Moonbell grove landmark (provisional placeholder)",
+     "source": "none — no Moonbell tree exists among the 15 owner-supplied tree models",
+     "runtime": "procedural primitive placeholder in content/objects.json",
+     "representation": "parts placeholder",
+     "status": "provisional",
+     "note": "Missing owner asset reported to the project owner; not replaced with generated tree geometry (Mandatory Tree Asset Reuse Policy)."
+    },
+    {
+     "object": "whisperwood_pine",
+     "role": "Two wind-swept cliff pines",
+     "source": "assets/models_mesh/trees/tree_pine _v1.glb",
+     "runtime": "assets/environment/tree-lab/tree_v4.runtime.glb",
+     "representation": "blend (baked tree_v4 impostor + owner runtime 3D mesh)",
+     "status": "provisional",
+     "note": "Owner pine reused through the tree_v4 recipe."
+    }
+   ],
+   "note": "Owner pine reused through the existing tree_v4 recipe (whisperwood_pine); no owner assets were removed or replaced."
+  },
+  {
+   "habitatScene": "sakura-retreat",
+   "title": "Sakura Retreat",
+   "file": "content/scenes/sakura-retreat.json",
+   "status": "provisional",
+   "hero": {
+    "object": "sakura_retreat_tree",
+    "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+    "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+    "runtime": "assets/environment/tree-lab/tree_v3.runtime.glb via tree_v3 runtime/blend recipe (baked tree_v3 impostor + runtime 3D mesh)",
+    "placements": 2
+   },
+   "smallOrnamental": {
+    "object": "sakura_ornamental_tree",
+    "derivative": "public/assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+    "meta": "assets/environment/tree-lab/tree_sakura_ornamental.derivative.json",
+    "tool": "tools/trees/sakura_ornamental.mjs",
+    "sourceOwner": {
+     "file": "assets/models_mesh/trees/tree_sakura_v1.glb",
+     "runtimeMaster": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+     "runtimeId": "v3",
+     "recipe": "assets/environment/visuals/tree_v3/impostor.json"
+    },
+    "transformation": "uniform root-node scale only; meshes/materials/textures/animations untouched",
+    "targetHeightM": 1.16,
+    "scaleFactor": 0.3412725060441991,
+    "sourceBytes": 12553532,
+    "derivedBytes": 12553668,
+    "sourceSha256": "c6fa05af332fe48387fc0f4c894aaf2a258ae57ddc26258fe75214e389129cb1",
+    "derivedSha256": "10908100a65976217f3733c8f04403f1468eab84f00efcaf660a1647ce2ef8f0",
+    "placements": 6
+   },
+   "placement": [
+    ".tiles[0].slots.c -> sakura_retreat_tree",
+    ".tiles[2].slots.sw -> sakura_ornamental_tree",
+    ".tiles[3].slots.ne -> sakura_ornamental_tree",
+    ".tiles[4].slots.nw -> sakura_ornamental_tree",
+    ".tiles[4].slots.ne -> sakura_ornamental_tree",
+    ".tiles[5].slots.ne -> sakura_ornamental_tree",
+    ".treeSelection[0] -> sakura_retreat_tree",
+    ".treeSelection[1] -> sakura_ornamental_tree"
+   ],
+   "treeSelection": [
+    {
+     "object": "sakura_retreat_tree",
+     "role": "Single hero Sakura landmark in Sakura Grove",
+     "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+     "runtime": "assets/environment/tree-lab/tree_v3.runtime.glb",
+     "representation": "blend (baked tree_v3 impostor + owner runtime 3D mesh)",
+     "status": "provisional",
+     "note": "Owner-supplied Sakura reused through the existing tree_v3 recipe/runtime; no replacement tree generated."
+    },
+    {
+     "object": "sakura_ornamental_tree",
+     "role": "Five small ornamental blossom accents (Sakura Pavilion, Lantern Garden, Vermilion Crossing ×2, Peaceful Meadow)",
+     "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+     "runtime": "assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+     "representation": "mesh (uniform root-scale derivative of owner tree_v3 runtime; meshes/materials/textures untouched)",
+     "status": "provisional",
+     "note": "Allowed optimized derivative created by tools/trees/sakura_ornamental.mjs at 1.16 m accent height; trees were intentionally kept out of Zen Garden and Cozy Retreat so the raked sand and tea-hut roof stay legible; no Sakura tree geometry authored in Blender or img2threejs."
+    }
+   ],
+   "note": "Generated `sakura_blossom_tree` was removed by the lead and replaced with the owner-derived ornamental accent; no Sakura tree geometry was generated. The hero reuses owner tree_sakura_v1 via the existing tree_v3 runtime/blend recipe."
+  }
+ ],
+ "futureHabitatMapping": [
+  {
+   "shorthand": "desert",
+   "asset": "hybrid_tree_cactus",
+   "source": "tree_cactus_v1.glb",
+   "collectionHabitats": [
+    "desert"
+   ],
+   "status": "existing owner derivative (measured six)"
+  },
+  {
+   "shorthand": "tropical",
+   "asset": "hybrid_tree_coconut",
+   "source": "tree_coconut_v1.glb",
+   "collectionHabitats": [
+    "tropical-island",
+    "beach"
+   ],
+   "status": "existing owner derivative (measured six)"
+  },
+  {
+   "shorthand": "dungeon",
+   "asset": "hybrid_tree_dungeon",
+   "source": "tree_dungeon_v1.glb",
+   "collectionHabitats": [
+    "dungeon"
+   ],
+   "status": "existing owner derivative (measured six)"
+  },
+  {
+   "shorthand": "grape / meadow",
+   "asset": "hybrid_tree_grape",
+   "source": "tree_grape_v1.glb",
+   "collectionHabitats": [
+    "tropical-island",
+    "beach"
+   ],
+   "status": "existing owner derivative; \"meadow\" is not a collection habitat id and grape authors no meadow theme, but its broad sea-grape canopy is a lawn/meadow candidate (park/golf are the lawn ids)"
+  },
+  {
+   "shorthand": "hollow",
+   "asset": "hybrid_tree_hollow",
+   "source": "tree_hollow_v1.glb",
+   "collectionHabitats": [
+    "graveyard",
+    "forest"
+   ],
+   "status": "existing owner derivative (measured six)"
+  },
+  {
+   "shorthand": "mushroom",
+   "asset": "hybrid_tree_mushroom",
+   "source": "tree_mushroom_v1.glb",
+   "collectionHabitats": [
+    "laboratory",
+    "forest"
+   ],
+   "status": "existing owner derivative (measured six)"
+  },
+  {
+   "shorthand": "winter",
+   "asset": "hybrid_tree_frozen",
+   "source": "tree_frozen_v1.glb",
+   "collectionHabitats": [
+    "winter"
+   ],
+   "status": "NEW owner derivative; alternate hybrid_tree_v4 (owner pine) / whisperwood_pine"
+  },
+  {
+   "shorthand": "volcano / lava",
+   "asset": "hybrid_tree_molten",
+   "source": "tree_molten_v1.glb",
+   "collectionHabitats": [
+    "volcano",
+    "lava"
+   ],
+   "status": "NEW owner derivative"
+  },
+  {
+   "shorthand": "laboratory / streampunk",
+   "asset": "hybrid_tree_streampunk",
+   "source": "tree_streampunk_v1.glb",
+   "collectionHabitats": [
+    "laboratory",
+    "factory"
+   ],
+   "status": "NEW owner derivative; laboratory already fits the existing hybrid_tree_mushroom (forest/laboratory)"
+  },
+  {
+   "shorthand": "topiary",
+   "asset": "hybrid_tree_tropiary",
+   "source": "tree_tropiary_v1.glb",
+   "collectionHabitats": [
+    "park",
+    "golf"
+   ],
+   "status": "NEW owner derivative; no \"topiary\" collection habitat id exists (planned ids nearest: park, golf)"
+  },
+  {
+   "shorthand": "crystal",
+   "asset": "hybrid_tree_crystal",
+   "source": "tree_crystal_v1.glb",
+   "collectionHabitats": [
+    "cave",
+    "forest"
+   ],
+   "status": "NEW owner derivative; no \"crystal\" collection habitat id exists (nearest: cave, whose Crystal Hollow tile is the match; forest for enchanted groves)"
+  }
+ ],
+ "collectionHabitatCoverage": [
+  {
+   "habitat": "forest",
+   "status": "playable",
+   "asset": "hybrid_tree_v1",
+   "ownerSource": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+   "alternates": "hybrid_tree_v2, hybrid_tree_v3, hybrid_tree_hollow, hybrid_tree_crystal (all theme forest)"
+  },
+  {
+   "habitat": "park",
+   "status": "provisional",
+   "asset": "hybrid_tree_tropiary (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "alternates": "hybrid_tree_v2, hybrid_tree_v3, hybrid_tree_grape"
+  },
+  {
+   "habitat": "tropical-island",
+   "status": "planned",
+   "asset": "hybrid_tree_coconut",
+   "ownerSource": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "alternates": "hybrid_tree_grape"
+  },
+  {
+   "habitat": "desert",
+   "status": "planned",
+   "asset": "hybrid_tree_cactus",
+   "ownerSource": "assets/models_mesh/trees/tree_cactus_v1.glb",
+   "alternates": "none dedicated"
+  },
+  {
+   "habitat": "beach",
+   "status": "planned",
+   "asset": "hybrid_tree_coconut",
+   "ownerSource": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "alternates": "hybrid_tree_grape"
+  },
+  {
+   "habitat": "graveyard",
+   "status": "planned",
+   "asset": "hybrid_tree_hollow",
+   "ownerSource": "assets/models_mesh/trees/tree_hollow_v1.glb",
+   "alternates": "none dedicated"
+  },
+  {
+   "habitat": "laboratory",
+   "status": "planned",
+   "asset": "hybrid_tree_streampunk (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "alternates": "hybrid_tree_mushroom"
+  },
+  {
+   "habitat": "dungeon",
+   "status": "planned",
+   "asset": "hybrid_tree_dungeon",
+   "ownerSource": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+   "alternates": "hybrid_tree_crystal, hybrid_tree_mushroom"
+  },
+  {
+   "habitat": "jungle",
+   "status": "planned",
+   "asset": "hybrid_tree_coconut (nearest)",
+   "ownerSource": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "alternates": "hybrid_tree_grape; GAP - no dedicated owner jungle tree or reference"
+  },
+  {
+   "habitat": "golf",
+   "status": "planned",
+   "asset": "hybrid_tree_tropiary (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "alternates": "hybrid_tree_grape"
+  },
+  {
+   "habitat": "lava",
+   "status": "planned",
+   "asset": "hybrid_tree_molten (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "alternates": "none dedicated"
+  },
+  {
+   "habitat": "volcano",
+   "status": "planned",
+   "asset": "hybrid_tree_molten (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "alternates": "none dedicated"
+  },
+  {
+   "habitat": "pirate-ship",
+   "status": "planned",
+   "asset": "hybrid_tree_coconut (nearest)",
+   "ownerSource": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "alternates": "GAP - no dedicated owner pirate-ship tree"
+  },
+  {
+   "habitat": "cave",
+   "status": "planned",
+   "asset": "hybrid_tree_crystal (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_crystal_v1.glb",
+   "alternates": "hybrid_tree_dungeon, hybrid_tree_frozen (ice crystals), hybrid_tree_mushroom (Glowcap Gallery)"
+  },
+  {
+   "habitat": "winter",
+   "status": "planned",
+   "asset": "hybrid_tree_frozen (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_frozen_v1.glb",
+   "alternates": "hybrid_tree_v4 / whisperwood_pine (owner pine)"
+  },
+  {
+   "habitat": "wild-west",
+   "status": "planned",
+   "asset": "hybrid_tree_cactus (nearest)",
+   "ownerSource": "assets/models_mesh/trees/tree_cactus_v1.glb",
+   "alternates": "GAP - no raw GLB among the 15 for the unused owner references Joshua Tree in Bloom, Low-Poly Acacia or Majestic Banyan"
+  },
+  {
+   "habitat": "factory",
+   "status": "planned",
+   "asset": "hybrid_tree_streampunk (new)",
+   "ownerSource": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "alternates": "hybrid_tree_mushroom"
+  },
+  {
+   "habitat": "moon",
+   "status": "planned",
+   "asset": "hybrid_tree_crystal (nearest) or hybrid_tree_frozen",
+   "ownerSource": "assets/models_mesh/trees/tree_crystal_v1.glb / tree_frozen_v1.glb",
+   "alternates": "GAP - no dedicated owner moon tree or reference"
+  }
+ ],
+ "ownerObjectMap": [
+  {
+   "object": "hybrid_tree_v1",
+   "ownerSource": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+   "rawSha256": "4fe78046c755388981470822f1b41a659fd84a5c30a5994b1f78513c16ea3e82",
+   "runtime": "public/assets/environment/tree-lab/tree_v1.runtime.glb",
+   "representation": "mesh",
+   "note": "original hybrid; mesh default (fidelity copy) + baked impostor recipe"
+  },
+  {
+   "object": "hybrid_tree_v2",
+   "ownerSource": "assets/models_mesh/trees/tree_maple_v1.glb",
+   "rawSha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+   "runtime": "public/assets/environment/tree-lab/tree_v2.runtime.glb",
+   "representation": "mesh",
+   "note": "original hybrid; mesh default (fidelity copy) + baked impostor recipe"
+  },
+  {
+   "object": "hybrid_tree_v3",
+   "ownerSource": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "runtime": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+   "representation": "mesh",
+   "note": "original hybrid; mesh default (fidelity copy) + baked impostor recipe"
+  },
+  {
+   "object": "hybrid_tree_v4",
+   "ownerSource": "assets/models_mesh/trees/tree_pine _v1.glb",
+   "rawSha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+   "runtime": "public/assets/environment/tree-lab/tree_v4.runtime.glb",
+   "representation": "mesh",
+   "note": "original hybrid; mesh default (fidelity copy) + baked impostor recipe"
+  },
+  {
+   "object": "hybrid_tree_cactus",
+   "ownerSource": "assets/models_mesh/trees/tree_cactus_v1.glb",
+   "rawSha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+   "runtime": "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_coconut",
+   "ownerSource": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "rawSha256": "9053ec1d8e9132c263ccf353efd5fea7c759b9e912da43ea51161108a4b02714",
+   "runtime": "public/assets/environment/tree-lab/tree_coconut.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_dungeon",
+   "ownerSource": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+   "rawSha256": "6a9406c6d241ae8d17e73adc4cf0ca516eb4274b4bf26890336307f7fdeef7b5",
+   "runtime": "public/assets/environment/tree-lab/tree_dungeon.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_grape",
+   "ownerSource": "assets/models_mesh/trees/tree_grape_v1.glb",
+   "rawSha256": "f05313585c2bca699a09fadca40d6992db90d4303989faf5c0fdb1636e1be8d7",
+   "runtime": "public/assets/environment/tree-lab/tree_grape.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_hollow",
+   "ownerSource": "assets/models_mesh/trees/tree_hollow_v1.glb",
+   "rawSha256": "831fd1f2705dcd35920c9457d416ecda17e01d3c4c00bab87db4d442eb44297e",
+   "runtime": "public/assets/environment/tree-lab/tree_hollow.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_mushroom",
+   "ownerSource": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+   "rawSha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
+   "runtime": "public/assets/environment/tree-lab/tree_mushroom.runtime.glb",
+   "representation": "mesh",
+   "note": "measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_crystal",
+   "ownerSource": "assets/models_mesh/trees/tree_crystal_v1.glb",
+   "rawSha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+   "runtime": "public/assets/environment/tree-lab/tree_crystal.runtime.glb",
+   "representation": "mesh",
+   "note": "new measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_frozen",
+   "ownerSource": "assets/models_mesh/trees/tree_frozen_v1.glb",
+   "rawSha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+   "runtime": "public/assets/environment/tree-lab/tree_frozen.runtime.glb",
+   "representation": "mesh",
+   "note": "new measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_molten",
+   "ownerSource": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "rawSha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+   "runtime": "public/assets/environment/tree-lab/tree_molten.runtime.glb",
+   "representation": "mesh",
+   "note": "new measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_streampunk",
+   "ownerSource": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "rawSha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+   "runtime": "public/assets/environment/tree-lab/tree_streampunk.runtime.glb",
+   "representation": "mesh",
+   "note": "new measured derivative; mesh only"
+  },
+  {
+   "object": "hybrid_tree_tropiary",
+   "ownerSource": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "rawSha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+   "runtime": "public/assets/environment/tree-lab/tree_tropiary.runtime.glb",
+   "representation": "mesh",
+   "note": "new measured derivative; mesh only"
+  },
+  {
+   "object": "whisperwood_pine",
+   "ownerSource": "assets/models_mesh/trees/tree_pine _v1.glb",
+   "rawSha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+   "runtime": "public/assets/environment/tree-lab/tree_v4.runtime.glb",
+   "representation": "blend (tree_v4 recipe + runtime mesh)",
+   "note": "reuses owner pine via tree_v4 recipe; placed twice in moonbell-springs"
+  },
+  {
+   "object": "sakura_retreat_tree",
+   "ownerSource": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "runtime": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+   "representation": "blend (tree_v3 recipe + runtime mesh)",
+   "note": "hero Sakura landmark in sakura-retreat; owner sakura via tree_v3 runtime/blend"
+  },
+  {
+   "object": "sakura_ornamental_tree",
+   "ownerSource": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "runtime": "public/assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+   "representation": "mesh (uniform root-scale derivative of tree_v3.runtime.glb; 1.16 m; meshes/materials/textures untouched)",
+   "note": "allowed owner-derived small accent; category decor; 7 placements in sakura-retreat"
+  },
+  {
+   "object": "placeholder_moonbell_tree",
+   "ownerSource": null,
+   "rawSha256": null,
+   "runtime": "procedural parts placeholder (no visual.mesh)",
+   "representation": "parts placeholder",
+   "note": "LIMITATION: no owner Moonbell Tree among the 15; remains provisional placeholder awaiting owner GLB"
+  },
+  {
+   "object": "tree_round / tree_pine (legacy procedural props)",
+   "ownerSource": null,
+   "rawSha256": null,
+   "runtime": "procedural parts in content/objects.json",
+   "representation": "procedural",
+   "note": "NOT owner GLBs; legacy procedural objects. Original hybrid-grove layout still uses some of them for dressing; owner-keyed layouts use hybrid_tree_v1-v4."
+  }
+ ],
+ "verification": {
+  "rawSha256AllMatchRegistry": true,
+  "newRawCopiesIdenticalToMain": true,
+  "rawRenders": "75 PNGs (15 models x 5 views), 15 Blender logs, all 15 render invocations exit 0",
+  "contactSheetPath": "reports/trees/owner-tree-contact-sheet.jpg",
+  "parallelWorkCaveat": "Other agents were editing scenes/skills during this task. bible:sync was run at ~15:50 (8 blocks in 5 chapters) and tree/collection/content/bible tests passed 54/54 at 15:50:22; by 15:56 other edits (content/scenes/sakura-retreat.json at 15:52:56 and the skill registry) made 4 non-tree blocks stale again (04-tiles-objects.md#scene-layout; 13-hybrid-pipeline-and-skills.md#skill-sources/#skill-registry/#skill-uses). Re-run `npm run bible:sync` after parallel work settles."
+ }
+}

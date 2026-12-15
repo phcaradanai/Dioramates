@@ -182,6 +182,14 @@ export class CreatureAgent implements BrainHost {
   pose: Pose;
   /** extra visual offsets from world reactions (e.g. ripples) */
   paused = false;
+  /**
+   * Adaptive simulation activity (Bible 16, ADR 0039): the world's AdaptiveRuntime sets the level and the minimum
+   * interval between brain decisions. Motion, physics, animation and passive ledger ticks are never skipped — only
+   * the non-urgent AI decision cadence changes, so a creature cannot teleport or lose its path when the camera moves.
+   */
+  simLevel: 'high' | 'reduced' | 'dormant' = 'high';
+  aiInterval = 0;
+  private aiAccum = 0;
 
   constructor(opts: { id: string; name: string; species: string; variant: string; rig: CreatureRig; content: Content; world: AgentWorld; spawn: NavCell; seed: number }) {
     this.id = opts.id;
@@ -650,7 +658,13 @@ export class CreatureAgent implements BrainHost {
     this.prevPos.copy(this.pos);
     const motion = this.motion;
     const jumping = this.jumpState !== 'grounded';
-    if (!this.paused && !jumping) this.brain.update(dt, this);
+    let aiDt = dt;
+    if (this.aiInterval > 0) {
+      this.aiAccum += dt;
+      if (this.aiAccum + 1e-9 < this.aiInterval) aiDt = 0;
+      else { aiDt = this.aiAccum; this.aiAccum = 0; }
+    } else this.aiAccum = 0;
+    if (!this.paused && !jumping && aiDt > 0) this.brain.update(aiDt, this);
 
     // follow path
     let wantSpeed = 0;

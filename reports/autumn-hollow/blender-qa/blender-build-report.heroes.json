@@ -1,0 +1,2197 @@
+{
+  "woodland_waterfall": {
+    "blend": "assets/environment/autumn/woodland_waterfall.blend",
+    "glb": "public/assets/environment/autumn/woodland_waterfall.glb",
+    "glbBytes": 1058260,
+    "sha256": "ba7f275056f717354000e8b6ded7a1fa856b953b1aeed983a26691ad1c1db200",
+    "blendSha256": "cc57a1c5a1e79c011d06c8e05b08cfa51ddfdef5bcc856af8339090078541330",
+    "objects": [
+      "Waterfall_Pillars",
+      "Waterfall_LightStone",
+      "Waterfall_DarkStone",
+      "Waterfall_Sheet",
+      "Waterfall_Pool",
+      "Waterfall_Foam",
+      "Waterfall_LeavesOrange",
+      "Waterfall_LeavesGold",
+      "Waterfall_LeavesCoral",
+      "Waterfall_Moss",
+      "Waterfall_BlossomPetals",
+      "Waterfall_BlossomCenters"
+    ],
+    "materials": [
+      "stone",
+      "stone_light",
+      "stone_dark",
+      "autumn_waterfall_sheet",
+      "autumn_basin_water",
+      "waterfall_foam",
+      "leaf_autumn_a",
+      "leaf_autumn_b",
+      "leaf_autumn_c",
+      "moss",
+      "petal_yellow",
+      "flower_center"
+    ],
+    "triangles": 31796,
+    "boundsM": {
+      "min": [
+        -0.5569,
+        -0.4449,
+        0.0
+      ],
+      "max": [
+        0.5681,
+        0.445,
+        1.3009
+      ],
+      "dimensions": [
+        1.1249,
+        0.8899,
+        1.3009
+      ]
+    },
+    "comparison": {
+      "targetBoundsM": [
+        1.1,
+        0.9,
+        1.3
+      ],
+      "measuredBoundsM": [
+        1.1249,
+        0.8899,
+        1.3009
+      ],
+      "deltaM": [
+        0.0249,
+        -0.0101,
+        0.0009
+      ],
+      "toleranceM": 0.065,
+      "withinTolerance": [
+        true,
+        true,
+        true
+      ],
+      "allWithinTolerance": true,
+      "triangleBudget": {
+        "min": 8000,
+        "max": 45000,
+        "ok": true
+      },
+      "glbByteBudget": {
+        "max": 2500000,
+        "ok": true
+      },
+      "runtimeBoundsGlTF_XYZ": [
+        1.1249,
+        1.3009,
+        0.8899
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZM": 0.0,
+    "qaProfile": {
+      "profile": "game",
+      "eps": 0.001,
+      "tol": 0.04
+    },
+    "perObject": [
+      {
+        "name": "Waterfall_Pillars",
+        "material": "stone",
+        "triangles": 3312,
+        "verts": 1660,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.54,
+            -0.27,
+            0.0009
+          ],
+          "max": [
+            0.535,
+            0.375,
+            1.0359
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_LightStone",
+        "material": "stone_light",
+        "triangles": 6364,
+        "verts": 3192,
+        "islands": 6,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.55,
+            -0.427,
+            0.0009
+          ],
+          "max": [
+            0.54,
+            0.445,
+            1.3009
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_DarkStone",
+        "material": "stone_dark",
+        "triangles": 3076,
+        "verts": 1544,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.51,
+            -0.37,
+            0.0079
+          ],
+          "max": [
+            0.5575,
+            0.44,
+            1.0469
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_Sheet",
+        "material": "autumn_waterfall_sheet",
+        "triangles": 2036,
+        "verts": 1020,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.175,
+            -0.264,
+            0.0669
+          ],
+          "max": [
+            0.195,
+            0.004,
+            1.0889
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_Pool",
+        "material": "autumn_basin_water",
+        "triangles": 1496,
+        "verts": 750,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.315,
+            -0.373,
+            0.0249
+          ],
+          "max": [
+            0.335,
+            -0.121,
+            0.0809
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_Foam",
+        "material": "waterfall_foam",
+        "triangles": 4000,
+        "verts": 2016,
+        "islands": 9,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.192,
+            -0.338,
+            0.0491
+          ],
+          "max": [
+            0.212,
+            -0.154,
+            0.1419
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_LeavesOrange",
+        "material": "leaf_autumn_a",
+        "triangles": 1652,
+        "verts": 840,
+        "islands": 7,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.532,
+            -0.3595,
+            0.186
+          ],
+          "max": [
+            0.5681,
+            -0.0058,
+            1.0858
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_LeavesGold",
+        "material": "leaf_autumn_b",
+        "triangles": 2584,
+        "verts": 1312,
+        "islands": 10,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.5569,
+            -0.3497,
+            0.1908
+          ],
+          "max": [
+            0.4848,
+            -0.0266,
+            1.1439
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_LeavesCoral",
+        "material": "leaf_autumn_c",
+        "triangles": 1292,
+        "verts": 656,
+        "islands": 5,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.4496,
+            -0.3529,
+            0.1415
+          ],
+          "max": [
+            0.5638,
+            -0.0189,
+            1.0068
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_Moss",
+        "material": "moss",
+        "triangles": 2708,
+        "verts": 1366,
+        "islands": 6,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.53,
+            -0.4407,
+            0.0
+          ],
+          "max": [
+            0.2916,
+            0.0151,
+            1.2532
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_BlossomPetals",
+        "material": "petal_yellow",
+        "triangles": 2520,
+        "verts": 1290,
+        "islands": 15,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.4869,
+            -0.4449,
+            0.0568
+          ],
+          "max": [
+            0.2609,
+            -0.07,
+            0.7888
+          ]
+        }
+      },
+      {
+        "name": "Waterfall_BlossomCenters",
+        "material": "flower_center",
+        "triangles": 756,
+        "verts": 384,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.4666,
+            -0.4229,
+            0.0626
+          ],
+          "max": [
+            0.2426,
+            -0.0841,
+            0.7768
+          ]
+        }
+      }
+    ],
+    "glbInspection": {
+      "glbVersion": 2,
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "nodes": 12,
+      "meshes": 12,
+      "materials": [
+        "flower_center",
+        "petal_yellow",
+        "stone_dark",
+        "waterfall_foam",
+        "leaf_autumn_c",
+        "leaf_autumn_b",
+        "leaf_autumn_a",
+        "stone_light",
+        "moss",
+        "stone",
+        "autumn_basin_water",
+        "autumn_waterfall_sheet"
+      ],
+      "primitives": [
+        {
+          "node": "Waterfall_BlossomCenters",
+          "material": "flower_center",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 756,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_BlossomPetals",
+          "material": "petal_yellow",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 2520,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_DarkStone",
+          "material": "stone_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 3076,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_Foam",
+          "material": "waterfall_foam",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 4000,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_LeavesCoral",
+          "material": "leaf_autumn_c",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1292,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_LeavesGold",
+          "material": "leaf_autumn_b",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 2584,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_LeavesOrange",
+          "material": "leaf_autumn_a",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1652,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_LightStone",
+          "material": "stone_light",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 6364,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_Moss",
+          "material": "moss",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 2708,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_Pillars",
+          "material": "stone",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 3312,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_Pool",
+          "material": "autumn_basin_water",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1496,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Waterfall_Sheet",
+          "material": "autumn_waterfall_sheet",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 2036,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true,
+          "waterfallUv": {
+            "uvOf": "glTF TEXCOORD_0 (exported as stored; Blender V is flipped by the exporter)",
+            "uRange": [
+              0.01,
+              0.94
+            ],
+            "vRange": [
+              0.002,
+              0.998
+            ],
+            "vNearTopGlb": [
+              0.002,
+              0.0438
+            ],
+            "vNearBottomGlb": [
+              0.99,
+              0.998
+            ],
+            "corrHeightVsV": -0.9885
+          }
+        }
+      ],
+      "waterfallUv": {
+        "uvOf": "glTF TEXCOORD_0 (exported as stored; Blender V is flipped by the exporter)",
+        "uRange": [
+          0.01,
+          0.94
+        ],
+        "vRange": [
+          0.002,
+          0.998
+        ],
+        "vNearTopGlb": [
+          0.002,
+          0.0438
+        ],
+        "vNearBottomGlb": [
+          0.99,
+          0.998
+        ],
+        "corrHeightVsV": -0.9885
+      },
+      "allPrimitivesHaveColor0": true,
+      "allPrimitivesHaveTexcoord0": true,
+      "allPrimitivesHaveNormals": true,
+      "allPrimitivesSingleMaterial": true
+    }
+  },
+  "woodland_bridge": {
+    "blend": "assets/environment/autumn/woodland_bridge.blend",
+    "glb": "public/assets/environment/autumn/woodland_bridge.glb",
+    "glbBytes": 577808,
+    "sha256": "cb061076e32ad38d05020c72c3713a74d5fda4a68ed11113579a54961075b7aa",
+    "blendSha256": "e45c86656bac677a918e578d85bb38913b598324fff9c819e06ee25ec73f41fa",
+    "objects": [
+      "Bridge_Planks_Light",
+      "Bridge_Planks_Dark",
+      "Bridge_Stringers",
+      "Bridge_Posts",
+      "Bridge_PostCaps",
+      "Bridge_PostCollars",
+      "Bridge_Ropes"
+    ],
+    "materials": [
+      "bridge_wood",
+      "bridge_wood_dark",
+      "bark",
+      "bridge_wood_dark",
+      "bark",
+      "bark_dark",
+      "rope_tan"
+    ],
+    "triangles": 15436,
+    "boundsM": {
+      "min": [
+        -0.6525,
+        -0.5325,
+        0.0
+      ],
+      "max": [
+        0.6525,
+        0.5325,
+        0.4346
+      ],
+      "dimensions": [
+        1.305,
+        1.065,
+        0.4346
+      ]
+    },
+    "comparison": {
+      "targetBoundsM": [
+        1.31,
+        1.065,
+        0.435
+      ],
+      "measuredBoundsM": [
+        1.305,
+        1.065,
+        0.4346
+      ],
+      "deltaM": [
+        -0.005,
+        0.0,
+        -0.0004
+      ],
+      "toleranceM": 0.02,
+      "withinTolerance": [
+        true,
+        true,
+        true
+      ],
+      "allWithinTolerance": true,
+      "triangleBudget": {
+        "min": 8000,
+        "max": 45000,
+        "ok": true
+      },
+      "glbByteBudget": {
+        "max": 2500000,
+        "ok": true
+      },
+      "runtimeBoundsGlTF_XYZ": [
+        1.305,
+        0.4346,
+        1.065
+      ],
+      "reference": "reports/sakura-retreat/blender-qa/blender-build-report.json#vermilion_bridge",
+      "referenceNote": "Deck planks/stringer stations and arch heights are copied from H02 build_vermilion_bridge; overall envelope 1.305 x 1.065 x 0.4346 m is preserved."
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZM": 0.0,
+    "qaProfile": {
+      "profile": "game",
+      "eps": 0.001,
+      "tol": 0.04
+    },
+    "perObject": [
+      {
+        "name": "Bridge_Planks_Light",
+        "material": "bridge_wood",
+        "triangles": 940,
+        "verts": 480,
+        "islands": 5,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.6229,
+            -0.42,
+            0.0024
+          ],
+          "max": [
+            0.6229,
+            0.42,
+            0.125
+          ]
+        }
+      },
+      {
+        "name": "Bridge_Planks_Dark",
+        "material": "bridge_wood_dark",
+        "triangles": 752,
+        "verts": 384,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.483,
+            -0.42,
+            0.0348
+          ],
+          "max": [
+            0.483,
+            0.42,
+            0.1236
+          ]
+        }
+      },
+      {
+        "name": "Bridge_Stringers",
+        "material": "bark",
+        "triangles": 952,
+        "verts": 480,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.6187,
+            -0.4689,
+            0.0018
+          ],
+          "max": [
+            0.6187,
+            0.4689,
+            0.1275
+          ]
+        }
+      },
+      {
+        "name": "Bridge_Posts",
+        "material": "bridge_wood_dark",
+        "triangles": 1200,
+        "verts": 608,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.635,
+            -0.515,
+            0.0
+          ],
+          "max": [
+            0.635,
+            0.515,
+            0.3906
+          ]
+        }
+      },
+      {
+        "name": "Bridge_PostCaps",
+        "material": "bark",
+        "triangles": 1760,
+        "verts": 888,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.648,
+            -0.528,
+            0.3706
+          ],
+          "max": [
+            0.648,
+            0.528,
+            0.4346
+          ]
+        }
+      },
+      {
+        "name": "Bridge_PostCollars",
+        "material": "bark_dark",
+        "triangles": 1536,
+        "verts": 768,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.6525,
+            -0.5325,
+            0.3081
+          ],
+          "max": [
+            0.6525,
+            0.5325,
+            0.3331
+          ]
+        }
+      },
+      {
+        "name": "Bridge_Ropes",
+        "material": "rope_tan",
+        "triangles": 8296,
+        "verts": 4156,
+        "islands": 20,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.65,
+            -0.53,
+            0.1895
+          ],
+          "max": [
+            0.65,
+            0.53,
+            0.4053
+          ]
+        }
+      }
+    ],
+    "glbInspection": {
+      "glbVersion": 2,
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "nodes": 7,
+      "meshes": 7,
+      "materials": [
+        "bridge_wood_dark",
+        "bridge_wood",
+        "bark",
+        "bark_dark",
+        "rope_tan"
+      ],
+      "primitives": [
+        {
+          "node": "Bridge_Planks_Dark",
+          "material": "bridge_wood_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 752,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_Planks_Light",
+          "material": "bridge_wood",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 940,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_PostCaps",
+          "material": "bark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1760,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_PostCollars",
+          "material": "bark_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1536,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_Posts",
+          "material": "bridge_wood_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1200,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_Ropes",
+          "material": "rope_tan",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 8296,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bridge_Stringers",
+          "material": "bark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 952,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        }
+      ],
+      "waterfallUv": null,
+      "allPrimitivesHaveColor0": true,
+      "allPrimitivesHaveTexcoord0": true,
+      "allPrimitivesHaveNormals": true,
+      "allPrimitivesSingleMaterial": true
+    }
+  },
+  "hollow_log_retreat": {
+    "blend": "assets/environment/autumn/hollow_log_retreat.blend",
+    "glb": "public/assets/environment/autumn/hollow_log_retreat.glb",
+    "glbBytes": 877712,
+    "sha256": "3e2663e42c330d09b1c779811d25e8e6d8fcecb33332dedb1447d2bed8de9525",
+    "blendSha256": "19c767847d949e3055aa4e96fe3410c5cce46e96057f55a9c8fe6d3d89c6e0dd",
+    "objects": [
+      "Hollow_Log",
+      "Hollow_BarkRidges",
+      "Hollow_Interior",
+      "Bed_Cushion",
+      "Blanket_Cream",
+      "Blanket_CoralChecks",
+      "Bed_Bolster",
+      "Lantern_Globe",
+      "Lantern_Frame",
+      "Lantern_Rings",
+      "Lantern_Rope",
+      "Log_Moss",
+      "Log_LeavesGold",
+      "Log_LeavesCoral",
+      "Mushroom_Caps",
+      "Mushroom_Spots",
+      "Mushroom_Stems"
+    ],
+    "materials": [
+      "bark",
+      "bark_dark",
+      "hollow_bark_shadow",
+      "nest_cushion",
+      "nest_dome",
+      "roof_coral",
+      "nest_dome",
+      "lantern_globe",
+      "bridge_wood_dark",
+      "wood_ring",
+      "rope_tan",
+      "moss",
+      "leaf_autumn_b",
+      "leaf_autumn_c",
+      "mush_cap",
+      "mush_spot",
+      "mush_stem"
+    ],
+    "triangles": 25636,
+    "boundsM": {
+      "min": [
+        -0.6632,
+        -0.4856,
+        0.0
+      ],
+      "max": [
+        0.6766,
+        0.483,
+        0.9839
+      ],
+      "dimensions": [
+        1.3399,
+        0.9686,
+        0.9839
+      ]
+    },
+    "comparison": {
+      "targetBoundsM": [
+        1.32,
+        0.95,
+        0.98
+      ],
+      "measuredBoundsM": [
+        1.3399,
+        0.9686,
+        0.9839
+      ],
+      "deltaM": [
+        0.0199,
+        0.0186,
+        0.0039
+      ],
+      "toleranceM": 0.065,
+      "withinTolerance": [
+        true,
+        true,
+        true
+      ],
+      "allWithinTolerance": true,
+      "triangleBudget": {
+        "min": 8000,
+        "max": 45000,
+        "ok": true
+      },
+      "glbByteBudget": {
+        "max": 2500000,
+        "ok": true
+      },
+      "runtimeBoundsGlTF_XYZ": [
+        1.3399,
+        0.9839,
+        0.9686
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZM": 0.0,
+    "qaProfile": {
+      "profile": "game",
+      "eps": 0.001,
+      "tol": 0.04
+    },
+    "perObject": [
+      {
+        "name": "Hollow_Log",
+        "material": "bark",
+        "triangles": 5332,
+        "verts": 2670,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.66,
+            -0.47,
+            0.0
+          ],
+          "max": [
+            0.66,
+            0.483,
+            0.9789
+          ]
+        }
+      },
+      {
+        "name": "Hollow_BarkRidges",
+        "material": "bark_dark",
+        "triangles": 4100,
+        "verts": 2060,
+        "islands": 5,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.6632,
+            -0.3425,
+            0.0689
+          ],
+          "max": [
+            0.6632,
+            0.41,
+            0.962
+          ]
+        }
+      },
+      {
+        "name": "Hollow_Interior",
+        "material": "hollow_bark_shadow",
+        "triangles": 1480,
+        "verts": 742,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.41,
+            -0.435,
+            0.045
+          ],
+          "max": [
+            0.41,
+            0.213,
+            0.855
+          ]
+        }
+      },
+      {
+        "name": "Bed_Cushion",
+        "material": "nest_cushion",
+        "triangles": 428,
+        "verts": 216,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.285,
+            -0.35,
+            0.07
+          ],
+          "max": [
+            0.275,
+            0.11,
+            0.24
+          ]
+        }
+      },
+      {
+        "name": "Blanket_Cream",
+        "material": "nest_dome",
+        "triangles": 588,
+        "verts": 298,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.235,
+            -0.351,
+            0.22
+          ],
+          "max": [
+            0.165,
+            -0.08,
+            0.266
+          ]
+        }
+      },
+      {
+        "name": "Blanket_CoralChecks",
+        "material": "roof_coral",
+        "triangles": 864,
+        "verts": 448,
+        "islands": 8,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.205,
+            -0.305,
+            0.262
+          ],
+          "max": [
+            0.127,
+            -0.101,
+            0.274
+          ]
+        }
+      },
+      {
+        "name": "Bed_Bolster",
+        "material": "nest_dome",
+        "triangles": 484,
+        "verts": 244,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.2163,
+            -0.066,
+            0.241
+          ],
+          "max": [
+            0.1893,
+            0.0996,
+            0.3973
+          ]
+        }
+      },
+      {
+        "name": "Lantern_Globe",
+        "material": "lantern_globe",
+        "triangles": 748,
+        "verts": 376,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.1353,
+            -0.3849,
+            0.4315
+          ],
+          "max": [
+            0.0653,
+            -0.1851,
+            0.6585
+          ]
+        }
+      },
+      {
+        "name": "Lantern_Frame",
+        "material": "bridge_wood_dark",
+        "triangles": 1616,
+        "verts": 816,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0924,
+            -0.343,
+            0.3885
+          ],
+          "max": [
+            0.0224,
+            -0.227,
+            0.7035
+          ]
+        }
+      },
+      {
+        "name": "Lantern_Rings",
+        "material": "wood_ring",
+        "triangles": 1392,
+        "verts": 696,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.1159,
+            -0.3659,
+            0.4566
+          ],
+          "max": [
+            0.0459,
+            -0.2041,
+            0.741
+          ]
+        }
+      },
+      {
+        "name": "Lantern_Rope",
+        "material": "rope_tan",
+        "triangles": 528,
+        "verts": 268,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0495,
+            -0.2995,
+            0.6933
+          ],
+          "max": [
+            -0.0205,
+            -0.2705,
+            0.809
+          ]
+        }
+      },
+      {
+        "name": "Log_Moss",
+        "material": "moss",
+        "triangles": 1504,
+        "verts": 758,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.3593,
+            -0.044,
+            0.8856
+          ],
+          "max": [
+            0.007,
+            0.2211,
+            0.9801
+          ]
+        }
+      },
+      {
+        "name": "Log_LeavesGold",
+        "material": "leaf_autumn_b",
+        "triangles": 360,
+        "verts": 184,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0644,
+            -0.1304,
+            0.9355
+          ],
+          "max": [
+            0.1459,
+            0.0542,
+            0.9839
+          ]
+        }
+      },
+      {
+        "name": "Log_LeavesCoral",
+        "material": "leaf_autumn_c",
+        "triangles": 180,
+        "verts": 92,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            0.0694,
+            0.0107,
+            0.9354
+          ],
+          "max": [
+            0.1273,
+            0.1497,
+            0.9723
+          ]
+        }
+      },
+      {
+        "name": "Mushroom_Caps",
+        "material": "mush_cap",
+        "triangles": 1904,
+        "verts": 956,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            0.4806,
+            -0.4856,
+            0.0662
+          ],
+          "max": [
+            0.6766,
+            -0.3006,
+            0.201
+          ]
+        }
+      },
+      {
+        "name": "Mushroom_Spots",
+        "material": "mush_spot",
+        "triangles": 3456,
+        "verts": 1752,
+        "islands": 12,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            0.5163,
+            -0.4658,
+            0.1116
+          ],
+          "max": [
+            0.6574,
+            -0.3401,
+            0.2045
+          ]
+        }
+      },
+      {
+        "name": "Mushroom_Stems",
+        "material": "mush_stem",
+        "triangles": 672,
+        "verts": 340,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            0.521,
+            -0.461,
+            0.0
+          ],
+          "max": [
+            0.652,
+            -0.341,
+            0.135
+          ]
+        }
+      }
+    ],
+    "glbInspection": {
+      "glbVersion": 2,
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "nodes": 17,
+      "meshes": 17,
+      "materials": [
+        "nest_dome",
+        "nest_cushion",
+        "roof_coral",
+        "bark_dark",
+        "hollow_bark_shadow",
+        "bark",
+        "bridge_wood_dark",
+        "lantern_globe",
+        "wood_ring",
+        "rope_tan",
+        "leaf_autumn_c",
+        "leaf_autumn_b",
+        "moss",
+        "mush_cap",
+        "mush_spot",
+        "mush_stem"
+      ],
+      "primitives": [
+        {
+          "node": "Bed_Bolster",
+          "material": "nest_dome",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 484,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Bed_Cushion",
+          "material": "nest_cushion",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 428,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Blanket_CoralChecks",
+          "material": "roof_coral",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 864,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Blanket_Cream",
+          "material": "nest_dome",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 588,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Hollow_BarkRidges",
+          "material": "bark_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 4100,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Hollow_Interior",
+          "material": "hollow_bark_shadow",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1480,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Hollow_Log",
+          "material": "bark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 5332,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Lantern_Frame",
+          "material": "bridge_wood_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1616,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Lantern_Globe",
+          "material": "lantern_globe",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 748,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Lantern_Rings",
+          "material": "wood_ring",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1392,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Lantern_Rope",
+          "material": "rope_tan",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 528,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Log_LeavesCoral",
+          "material": "leaf_autumn_c",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 180,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Log_LeavesGold",
+          "material": "leaf_autumn_b",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 360,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Log_Moss",
+          "material": "moss",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1504,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Mushroom_Caps",
+          "material": "mush_cap",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1904,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Mushroom_Spots",
+          "material": "mush_spot",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 3456,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Mushroom_Stems",
+          "material": "mush_stem",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 672,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        }
+      ],
+      "waterfallUv": null,
+      "allPrimitivesHaveColor0": true,
+      "allPrimitivesHaveTexcoord0": true,
+      "allPrimitivesHaveNormals": true,
+      "allPrimitivesSingleMaterial": true
+    }
+  },
+  "lantern_post": {
+    "blend": "assets/environment/autumn/lantern_post.blend",
+    "glb": "public/assets/environment/autumn/lantern_post.glb",
+    "glbBytes": 379680,
+    "sha256": "31d8a2874604e71d85bc6cacdb0bee2420aac52fe9659a4a0d1b075ef967c1d7",
+    "blendSha256": "38750ad6e09614fc09087f849165b00e2604d39015a90cc1047e81fb03547151",
+    "objects": [
+      "Post_StoneFoot",
+      "Post_Pebbles",
+      "Post_Shaft",
+      "Post_BarkTrim",
+      "Post_Arm",
+      "Post_LanternGlobe",
+      "Post_LanternCaps",
+      "Post_LanternRings",
+      "Post_Rope",
+      "Post_Moss",
+      "Post_Leaves"
+    ],
+    "materials": [
+      "stone",
+      "stone_light",
+      "bridge_wood_dark",
+      "bark",
+      "bridge_wood",
+      "lantern_globe",
+      "bridge_wood_dark",
+      "wood_ring",
+      "rope_tan",
+      "moss",
+      "leaf_autumn_b"
+    ],
+    "triangles": 10888,
+    "boundsM": {
+      "min": [
+        -0.2227,
+        -0.257,
+        0.0
+      ],
+      "max": [
+        0.2248,
+        0.1425,
+        1.1013
+      ],
+      "dimensions": [
+        0.4475,
+        0.3995,
+        1.1013
+      ]
+    },
+    "comparison": {
+      "targetBoundsM": [
+        0.44,
+        0.4,
+        1.1
+      ],
+      "measuredBoundsM": [
+        0.4475,
+        0.3995,
+        1.1013
+      ],
+      "deltaM": [
+        0.0075,
+        -0.0005,
+        0.0013
+      ],
+      "toleranceM": 0.04,
+      "withinTolerance": [
+        true,
+        true,
+        true
+      ],
+      "allWithinTolerance": true,
+      "triangleBudget": {
+        "min": 8000,
+        "max": 45000,
+        "ok": true
+      },
+      "glbByteBudget": {
+        "max": 2500000,
+        "ok": true
+      },
+      "runtimeBoundsGlTF_XYZ": [
+        0.4475,
+        1.1013,
+        0.3995
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZM": 0.0,
+    "qaProfile": {
+      "profile": "game",
+      "eps": 0.001,
+      "tol": 0.04
+    },
+    "perObject": [
+      {
+        "name": "Post_StoneFoot",
+        "material": "stone",
+        "triangles": 1140,
+        "verts": 572,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.165,
+            -0.1325,
+            0.0013
+          ],
+          "max": [
+            0.165,
+            0.1425,
+            0.1593
+          ]
+        }
+      },
+      {
+        "name": "Post_Pebbles",
+        "material": "stone_light",
+        "triangles": 880,
+        "verts": 444,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.2227,
+            -0.08,
+            0.0
+          ],
+          "max": [
+            0.2248,
+            0.0439,
+            0.0814
+          ]
+        }
+      },
+      {
+        "name": "Post_Shaft",
+        "material": "bridge_wood_dark",
+        "triangles": 528,
+        "verts": 266,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.076,
+            -0.041,
+            0.0067
+          ],
+          "max": [
+            0.076,
+            0.111,
+            1.0655
+          ]
+        }
+      },
+      {
+        "name": "Post_BarkTrim",
+        "material": "bark",
+        "triangles": 1500,
+        "verts": 756,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0916,
+            -0.1549,
+            0.1079
+          ],
+          "max": [
+            0.0933,
+            0.1229,
+            1.1013
+          ]
+        }
+      },
+      {
+        "name": "Post_Arm",
+        "material": "bridge_wood",
+        "triangles": 924,
+        "verts": 466,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.052,
+            -0.248,
+            0.9103
+          ],
+          "max": [
+            0.052,
+            0.11,
+            1.0023
+          ]
+        }
+      },
+      {
+        "name": "Post_LanternGlobe",
+        "material": "lantern_globe",
+        "triangles": 864,
+        "verts": 434,
+        "islands": 1,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.097,
+            -0.257,
+            0.5853
+          ],
+          "max": [
+            0.097,
+            -0.063,
+            0.7963
+          ]
+        }
+      },
+      {
+        "name": "Post_LanternCaps",
+        "material": "bridge_wood_dark",
+        "triangles": 1616,
+        "verts": 816,
+        "islands": 4,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0554,
+            -0.216,
+            0.5403
+          ],
+          "max": [
+            0.0554,
+            -0.104,
+            0.8453
+          ]
+        }
+      },
+      {
+        "name": "Post_LanternRings",
+        "material": "wood_ring",
+        "triangles": 1392,
+        "verts": 696,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.069,
+            -0.229,
+            0.596
+          ],
+          "max": [
+            0.069,
+            -0.091,
+            0.8761
+          ]
+        }
+      },
+      {
+        "name": "Post_Rope",
+        "material": "rope_tan",
+        "triangles": 920,
+        "verts": 464,
+        "islands": 3,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.0553,
+            -0.175,
+            0.8539
+          ],
+          "max": [
+            0.0553,
+            -0.145,
+            1.0053
+          ]
+        }
+      },
+      {
+        "name": "Post_Moss",
+        "material": "moss",
+        "triangles": 764,
+        "verts": 386,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.1811,
+            -0.1438,
+            0.0006
+          ],
+          "max": [
+            0.0009,
+            -0.001,
+            0.0686
+          ]
+        }
+      },
+      {
+        "name": "Post_Leaves",
+        "material": "leaf_autumn_b",
+        "triangles": 360,
+        "verts": 184,
+        "islands": 2,
+        "uvOverlapPct": 0.0,
+        "boundsM": {
+          "min": [
+            -0.1846,
+            -0.2038,
+            0.0514
+          ],
+          "max": [
+            -0.0631,
+            -0.0634,
+            0.1273
+          ]
+        }
+      }
+    ],
+    "glbInspection": {
+      "glbVersion": 2,
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "nodes": 11,
+      "meshes": 11,
+      "materials": [
+        "bridge_wood",
+        "bark",
+        "bridge_wood_dark",
+        "lantern_globe",
+        "wood_ring",
+        "leaf_autumn_b",
+        "moss",
+        "stone_light",
+        "rope_tan",
+        "stone"
+      ],
+      "primitives": [
+        {
+          "node": "Post_Arm",
+          "material": "bridge_wood",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 924,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_BarkTrim",
+          "material": "bark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1500,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_LanternCaps",
+          "material": "bridge_wood_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1616,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_LanternGlobe",
+          "material": "lantern_globe",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 864,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_LanternRings",
+          "material": "wood_ring",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1392,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_Leaves",
+          "material": "leaf_autumn_b",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 360,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_Moss",
+          "material": "moss",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 764,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_Pebbles",
+          "material": "stone_light",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 880,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_Rope",
+          "material": "rope_tan",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 920,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_Shaft",
+          "material": "bridge_wood_dark",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 528,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        },
+        {
+          "node": "Post_StoneFoot",
+          "material": "stone",
+          "attributes": [
+            "COLOR_0",
+            "NORMAL",
+            "POSITION",
+            "TEXCOORD_0"
+          ],
+          "triangles": 1140,
+          "hasPosition": true,
+          "hasNormal": true,
+          "hasColor0": true,
+          "hasTexcoord0": true
+        }
+      ],
+      "waterfallUv": null,
+      "allPrimitivesHaveColor0": true,
+      "allPrimitivesHaveTexcoord0": true,
+      "allPrimitivesHaveNormals": true,
+      "allPrimitivesSingleMaterial": true
+    }
+  }
+}

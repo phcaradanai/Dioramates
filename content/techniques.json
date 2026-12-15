@@ -13,8 +13,8 @@
       "title": "Tile-local environmental memory on a shared surface field",
       "category": "behavior-environment",
       "status": "trial",
-      "version": 1,
-      "updated": "2026-12-11",
+      "version": 2,
+      "updated": "2026-12-15",
       "summary": "A fixed-rate surface field resolves accumulation, shelter, foot contact and recovery independently of decorative precipitation. A bounded GPU field and instanced overlays visualize the same ground state.",
       "tags": ["weather", "contact", "surfaces", "seams", "persistence"],
       "sources": [
@@ -51,7 +51,10 @@
         "reports/m03/studio-acceptance.json",
         "reports/m03/surface-soak.json",
         "reports/screenshots/m03-rain-contact.png",
-        "reports/screenshots/m03-snow-contact.png"
+        "reports/screenshots/m03-snow-contact.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-creature-leaves.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
       ],
       "measured": [
         {
@@ -59,6 +62,12 @@
           "before": "No shared accumulation or saved traces",
           "after": "At most 120 ground marks and a 3,208-byte surface save during the run",
           "method": "720 simulated seconds in Chromium with alternating weather and repeated contacts; see reports/m03/surface-soak.json"
+        },
+        {
+          "metric": "H03 autumn leaf channel & rain wetness through the shared field",
+          "before": "Global surfaces with no H03 leaf patches; dry opening leaf summary from ambient only",
+          "after": "50 initial H03 leaf patches (0.14–0.42) on H03 tiles; dry opening litter 30–37% in captures; autumn rain 0.8 → wetness 0→0.1999, pooled 0.005, litter 29–30%; walking the seeded pile lowers cell leaf while displaced contacts read 49→62; wetness decays again after rain stops",
+          "method": "content/environment.json surfaces.initial; studio-report.json interactions.leavesFalling/rain/creatureLeaves; tests/autumnHollow.test.ts; no change to src/core/surfaces.ts required"
         }
       ],
       "limitations": [
@@ -345,8 +354,8 @@
       "title": "Water ripples caused by the creature",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 3,
-      "updated": "2026-12-12",
+      "version": 4,
+      "updated": "2026-12-15",
       "summary": "A ripple is spawned at the exact spot the creature's foot or muzzle meets the water, with strength from the action (drink, splash, play), so behaviour, animation and VFX are one causal chain. In rain the landing ripple is keyed up by contact.rain so a puddle-step contact reads on the same ring field.",
       "tags": ["water", "ripple", "causality"],
       "sources": [
@@ -367,7 +376,11 @@
       "evidence": [
         "reports/p03_1/B/before-after-pond-rings.png",
         "reports/p03_1/B/before-after-contact-splash.png",
-        "reports/p03_1/B/after-staged/contact-0.json"
+        "reports/p03_1/B/after-staged/contact-0.json",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond-floating.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
       ],
       "measured": [
         {
@@ -375,6 +388,12 @@
           "before": "Rings sub-2 px and splashes unmeasurable at 460x430",
           "after": "Landing rings read as 2.7-5.4 px travelling lines; splash is a compact 8-12 px bright cluster peaking +0.6 s after contact, gone by +2.0 s",
           "method": "Staged contact run at world (2.365, 2.6), water depth 0.2845 (reports/p03_1/B/after-staged/); creature-masked bright-blob extents over a 30-px neighbourhood; see reports/p03_1/B/measure-after.py"
+        },
+        {
+          "metric": "H03 leaf landing & rain rings after water-shader fix",
+          "before": "First capture: water program invalid (missing GLSL uniforms) → no visible water/rings; Behavior pond drops landed on the bridge",
+          "after": "Fixed: 3 water programs → one healthy pb-water-v4; 3 manual leaf drops onto amber_pond → causal.rippled +3 at capture (+9 later incl. natural); Studio rain 0.8 → 201 water rain impacts; 0 WebGL/console errors",
+          "method": "studio-report.json waterProbe + interactions.pondLeaf + interactions.rain; ab/AB-REPORT.md; screenshots studio-autumn-leaf-pond.png / studio-autumn-rain.png"
         }
       ],
       "limitations": [
@@ -988,8 +1007,8 @@
       "decision": "0022-metric-world-scale.md"
     },
     "baked-depth-impostor": {
-      "version": 1,
-      "updated": "2026-12-12",
+      "version": 2,
+      "updated": "2026-12-15",
       "title": "Baked depth impostor: user-supplied 3D tree presented as a view-blended sprite",
       "category": "materials-gradients",
       "status": "trial",
@@ -1024,7 +1043,9 @@
         "reports/hybrid/sheet_desktop.png",
         "reports/hybrid/sheet_camera.png",
         "reports/hybrid/sheet_light_weather.png",
-        "reports/hybrid/measurements.json"
+        "reports/hybrid/measurements.json",
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-evening.png"
       ],
       "measured": [
         {
@@ -1062,6 +1083,12 @@
           "before": "765 MB (mesh)",
           "after": "652 MB (auto)",
           "method": "same runs; CPU frame time, CPU percent, draw calls and first-frame time were equal within noise"
+        },
+        {
+          "metric": "H03 owner-maple reuse and desktop triangle budget",
+          "before": "H02 medium desktop: 2,004,744 tris / 6.186 ms GPU / 59.80 fps",
+          "after": "H03 uses 1 hero maple (A1, scale .95) + 3 golden maples (A3, .94/.88/.86) from the existing owner tree_v2 runtime derivative; zero generated tree GLBs; H03 medium desktop 1,051,066 tris / 3.561 ms GPU / 59.80 fps in the same packaged build",
+          "method": "content/scenes/autumn-hollow.json treeSelection + tests/autumnHollow.test.ts; desktop selftest h03 vs h02; whole-habitat comparison, not an isolated tree benchmark"
         }
       ],
       "limitations": [
@@ -1069,7 +1096,8 @@
         "Historical performance runs used 256 px frames and a decimated mesh. Production trees now use source-faithful 3D; opt-in auto uses a nearest view and hands off to that mesh by projected pixels per texel and camera pitch. See ADR 0030.",
         "A hybrid tree has no seasonal tint (seasonal: false), the supplied colours are the art.",
         "Falling-leaf emission uses authored rest anchors when present, with def.particles as the fallback; anchor edits do not rebake the impostor cache hot.",
-        "The artistic look is provisional until a human reviews it."
+        "The artistic look is provisional until a human reviews it.",
+        "H03 reuses one owner maple species for both hero and golden grove; the concept’s lighter yellow trees are approximated by placement/scale only (allowed uniform scale), not a new species or tint."
       ],
       "implementation": {
         "files": [
@@ -1269,8 +1297,8 @@
       "title": "Bounded floating litter with a wind-driven return flow",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 1,
-      "updated": "2026-12-12",
+      "version": 2,
+      "updated": "2026-12-15",
       "summary": "Leaves and petals that land on water transfer to an instanced pool. Surface drift, shore repulsion and a lee-side return flow circulate the pieces without a fluid solver.",
       "tags": ["water", "litter", "instancing"],
       "sources": [{ "name": "Pocket Biomes pond and shared wind", "license": "n/a", "use": "first-party" }],
@@ -1285,9 +1313,24 @@
           "note": "Keeps downwind pieces from settling at the same shoreline equilibrium."
         }
       ],
-      "evidence": ["reports/p03/wp2/after-debris-spread-30s.png"],
-      "measured": [],
-      "limitations": ["The current is stylised and does not model obstacles such as lily pads."]
+      "evidence": [
+        "reports/p03/wp2/after-debris-spread-30s.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
+      ],
+      "measured": [
+        {
+          "metric": "H03 autumn pond debris & landing rings",
+          "before": "Shared defaults: initial 5 per water, shoreRate 3.6, petalChance .35, mixed green/autumn leaf colours + sakura petals",
+          "after": "H03 override: initial 11 requested / 10 surviving at opening per pond, cap 48, shoreRate 5.5, petalChance 0, four amber/gold/coral leaf colours; 3 manual drops → causal.rippled +3 at capture; amber_pond debris 10→11 at capture (later world [10,10,10]→[14,13,11])",
+          "method": "content/scenes/autumn-hollow.json atmosphere.floating; Studio waterProbe in studio-report.json; interactions.pondLeaf/steps[\"leaf-pond\"]; screenshots studio-autumn-day.png / studio-autumn-leaf-pond.png"
+        }
+      ],
+      "limitations": [
+        "The current is stylised and does not model obstacles such as lily pads.",
+        "H03 evidence is a Studio capture plus read-only pool counters, not a per-leaf tracking benchmark; some droplets/leaves expire or drift naturally between samples."
+      ]
     },
     "snow-footprint-refill": {
       "title": "Grounded snow footprints that refill during snowfall",
@@ -1318,8 +1361,8 @@
       "title": "Local snow loads and litter release on vegetation",
       "category": "vegetation-placement",
       "status": "trial",
-      "version": 1,
-      "updated": "2026-12-12",
+      "version": 2,
+      "updated": "2026-12-15",
       "summary": "Plant sources carry separate snow loads; a height-aware mask and upward normal select where snow shows. Contact or gusts can release a bounded part of the load.",
       "tags": ["snow", "vegetation", "canopy", "gust"],
       "sources": [{ "name": "P03 local weather breakdown, video 17", "license": "unknown", "use": "idea-only" }],
@@ -1334,9 +1377,26 @@
           "note": "Controls accumulation, limited release and post-rain dripping."
         }
       ],
-      "evidence": ["reports/p03/wp4/snow-default.png", "reports/p03/wp4/snow-close.png"],
-      "measured": [],
-      "limitations": ["The canopy load is transient. Close views can expose thin edges of the shading mask."]
+      "evidence": [
+        "reports/p03/wp4/snow-default.png",
+        "reports/p03/wp4/snow-close.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-evening.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaves-falling.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-creature-leaves.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
+      ],
+      "measured": [
+        {
+          "metric": "H03 autumn emitters and ground-litter interaction",
+          "before": "Shared emitters only (no autumn maple/bush emitters or H03 initial leaf patches)",
+          "after": "4 owner maples (rate 6.2 / 5.4) + 13 autumn_bush emitters (1.8) + 50 H03 initial leaf patches; leaf pool 4 → 89/110 live at falling capture (peak 110); Cider walking the seeded pile displaced 13 contacts and lowered target cells from ~0.79 to .533/.444 while re-depositing .971 on a neighbour; litter 38%→42%",
+          "method": "content/objects.json + content/scenes/autumn-hollow.json + studio-report.json interactions.leavesFalling/creatureLeaves; tests/autumnHollow.test.ts"
+        }
+      ],
+      "limitations": [
+        "The canopy load is transient. Close views can expose thin edges of the shading mask.",
+        "H03 leaves that become floating debris leave the surface field; the transient leaf pool is bounded at 110 and airborne particles can drift outside the diorama."
+      ]
     },
     "nimbus-cloud-shell": {
       "title": "Continuous cloud lobes on one radial mesh",
@@ -1409,6 +1469,635 @@
         "files": ["tools/assets/noctule_q4/night.py", "tools/assets/noctule_q4/build_family.py"],
         "usage": "Sample position() for both surface rings and paint masks. Check both lower scallops in profile and test the face against the actual mesh."
       }
+    },
+    "layered-waterfall-sheet": {
+      "title": "Layered waterfall sheet: stretched flow, dual noise, foam pool and splash",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-15",
+      "summary": "A falling-water sheet reads as layers rather than a flat blue ribbon: a bent and UV-stretched sheet with two scrolling noises and opacity/foam breakup over a turquoise impact pool, plus bright foam puffs. Sakura Retreat maps this onto the existing shared `waterfall_sheet` (PB_WATERFLOW) at the bamboo spout, a `basin_water` pool disc and `waterfall_foam` blobs.",
+      "tags": ["water", "waterfall", "foam", "flow", "sakura", "bamboo-spring", "layered-vfx"],
+      "sources": [
+        {
+          "name": "So many layers go into making good VFX — waterfall breakdown (Unreal, @JangaFX) — game-learning/technic V39 (2026-12-14, 28.2 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 1.2–29.0 s slides: reference; bent plane; stretch UVs; noise 2; blend with noise 1; add; opacity noise; displacement; deformed disk; composite; foam 2; rainbow. No code copied."
+        },
+        { "name": "Dioramates waterfall_sheet shader path and water surface", "license": "n/a", "use": "first-party" }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/materials.ts",
+          "public/assets/environment/sakura/bamboo_spring.glb",
+          "tools/assets/build_sakura_retreat_props.py"
+        ],
+        "usage": "Use material `waterfall_sheet` (color water_shallow, waterFlow [0,-1.6]) on a bent thin sheet pouring from the bamboo spout into a `basin_water` disc; place `waterfall_foam` blobs at the impact point; the shared water tile beneath supplies ripple rings. Keep foam/water volumes separated vertically so coplanar faces do not z-fight."
+      },
+      "parameters": [
+        {
+          "name": "Flow direction and speed",
+          "where": "content/materials.json → materials.waterfall_sheet.waterFlow",
+          "note": "[0,-1.6] scrolls two noise layers down the sheet; rotates with the tile."
+        },
+        {
+          "name": "Impact pool and foam",
+          "where": "public/assets/environment/sakura/bamboo_spring.glb objects Spring_Water / Spring_Foam",
+          "note": "Basin water disc at the basin rim; foam puffs lifted above the surface; generated by the Sakura builder."
+        },
+        {
+          "name": "Waterfall geometry",
+          "where": "tools/assets/build_sakura_retreat_props.py → build_bamboo_spring",
+          "note": "Bent tapered water column from spout to basin; uses waterfall_sheet material."
+        }
+      ],
+      "evidence": [
+        "reports/sakura-retreat/blender-qa/bamboo_spring-angles.png",
+        "reports/sakura-retreat/studio-shots/studio-sakura-day.png",
+        "reports/autumn-hollow/blender-qa/woodland_waterfall-angles.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-front.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png"
+      ],
+      "measured": [
+        {
+          "metric": "Bamboo spring asset budget",
+          "before": "not present in Dioramates before H02",
+          "after": "bamboo_spring 15,168 tris / 593,240 B; 11/11 clean-process interchange QA pass",
+          "method": "reports/sakura-retreat/blender-qa/blender-build-report.json + reports/sakura-retreat/interchange-qa.json"
+        },
+        {
+          "metric": "Autumn woodland waterfall asset",
+          "before": "No autumn waterfall asset",
+          "after": "woodland_waterfall 31,796 tris / 1,058,260 B / dims 1.125×0.890×1.301 m, QA 0e/0w and clean-process interchange PASS; new autumn_waterfall_sheet extends waterfall_sheet (waterFlow [0,-1.6], colour autumn_water_shallow) and autumn_basin_water extends basin_water; 16 water/rock/leaf primitives",
+          "method": "reports/autumn-hollow/blender-qa/blender-build-report.heroes.json, reports/autumn-hollow/interchange-qa.json, studio-autumn-front.png"
+        }
+      ],
+      "limitations": [
+        "V39 is a teaching breakdown with no downloadable code; the project uses its existing single-material flow shader rather than a multi-pass Unreal material.",
+        "No per-layer pixel/performance benchmark against V39; rainbow and refraction passes were not added.",
+        "Splash foam is static geometry with scrolling shader flow, not a simulated fluid.",
+        "H03 waterfall foam still binds shared waterfall_foam (cool white); warm autumn_water_foam is used by reflecting water/tonal palette, not bound to foam geometry. UV sheet exists in the GLB but the current prop runtime animates flow from world position."
+      ],
+      "decision": "0034-sakura-retreat-habitat-02.md"
+    },
+    "modular-kit-diorama-composition": {
+      "title": "Modular kit diorama composition: nine tile blueprints, a prop kit and shared environment parameters",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-15",
+      "summary": "A diorama is authored as nine reusable tile blueprints from a shared prop kit plus owner trees on existing 2 m tile bases, with one scene/palette and shared time/weather/season state. Sakura Retreat uses 11 authored GLBs, the owner Sakura hero tree, a uniform-scale owner accent derivative and passable scatter; the Niwa video shows the same modular Japanese-garden composition pattern at a larger procedural scale.",
+      "tags": ["modular", "diorama", "composition", "kitbash", "sakura", "niwa", "season", "reuse"],
+      "sources": [
+        {
+          "name": "Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 2.8–64.7 s: modular Japanese pieces (torii, shrine, teahouse, fence, trees, pink sakura, pond) placed on a grid; Build/Spawn/Processing panel; time/weather/season controls on the same map. No code shown or copied."
+        },
+        {
+          "name": "Dioramates scene schema, Sakura builders and owner-tree policy",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "content/scenes/sakura-retreat.json",
+          "tools/assets/build_sakura_retreat_props.py",
+          "tools/assets/build_sakura_landmarks.py",
+          "tools/trees/sakura_ornamental.mjs",
+          "content/objects.json",
+          "content/tiles.json",
+          "content/palette.json",
+          "content/materials.json",
+          "src/core/schema.ts"
+        ],
+        "usage": "Nine tile placements in `content/scenes/sakura-retreat.json` reuse existing `meadow`/`spring_source`/`stream_straight`/`pond_inlet` base types; props are registered reusable objects with authored colliders/anchors; `treeSelection` records the selected owner trees and sources; environment weather/season stays global."
+      },
+      "parameters": [
+        {
+          "name": "Tile grid and water chain",
+          "where": "content/scenes/sakura-retreat.json → tiles",
+          "note": "3×3 row-major; 12 valid seams; spring_source→stream_straight→pond_inlet on A2→B2→C2."
+        },
+        {
+          "name": "Slot composition",
+          "where": "tile.slots",
+          "note": "Hero props keep authored colliders/anchors at c; corner decor uses passable anchorless Sakura flora/rocks and stepping stones so every rest/observe POI stays reachable."
+        },
+        {
+          "name": "Owner tree selection",
+          "where": "scene.treeSelection[]",
+          "note": "Records object, role, owner source, runtime mesh/representation and provisional status per habitat."
+        },
+        {
+          "name": "Shared environment",
+          "where": "content/environment.json",
+          "note": "No per-scene lighting/weather overrides; Studio Winter/Snow previews reuse the same tiles and props."
+        }
+      ],
+      "evidence": [
+        "reports/sakura-retreat/studio-shots/studio-sakura-day.png",
+        "reports/sakura-retreat/blender-qa/sakura_pavilion-angles.png",
+        "reports/sakura-retreat/blender-qa/cozy_tea_hut-angles.png",
+        "reports/sakura-retreat/blender-qa/zen_sand_garden-angles.png",
+        "reports/autumn-hollow/visual/concept-vs-studio-day.jpg",
+        "reports/autumn-hollow/blender-qa/woodland_bridge-angles.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-top.png"
+      ],
+      "measured": [
+        {
+          "metric": "Tiles / seams / navigation / warnings",
+          "before": "not present (new habitat)",
+          "after": "9 tiles, 12/12 seams valid, 1 navigation component, 0 validation errors, 0 scene/nav/palette/scale warnings; 22 reachable POIs by validate stats (Sakura scene)",
+          "method": "npm run validate + tests/sakuraRetreat.test.ts"
+        },
+        {
+          "metric": "H03 nine-tile autumn habitat",
+          "before": "Not present (H02 had 9 tiles / 11 new props / 22 reachable POIs)",
+          "after": "9 tiles, 12/12 seams valid, 1 nav component, 339 walkable cells, 37/41 POIs reachable (4 tree perches off-grid by design), 0 validation errors, 0 scene/nav/palette/scale warnings; 14 new reusable GLBs (158,478 tris / 5.44 MiB) + 4 owner-maple placements + zero generated trees; Studio day 60–61 fps / ~1.61k calls / ~1.98M tris",
+          "method": "npm run validate + direct H03 validation + tests/autumnHollow.test.ts; blender reports; Studio studio-report.json; visual sheet concept-vs-studio-day.jpg"
+        }
+      ],
+      "limitations": [
+        "The source video is a pixel-art game devlog; no generator code is visible and none was copied. Dioramates uses hand-authored JSON blueprints + deterministic Blender builders, not a runtime procedural generator.",
+        "Per-scene lighting/palette overrides do not exist; all habitats share the global environment.",
+        "Only five small ornamental accents reuse the owner Sakura derivative; other tiles rely on blossom clusters/moss to keep hero props legible.",
+        "H03 uses an optional atmosphere profile for season/hour/leaf/water tuning (see seasonal-habitat-atmosphere), but per-scene lighting/timeKeys/palette and terrain cap colours still do not exist; tile caps remain shared green, unlike the concept’s golden-olive ground."
+      ],
+      "decision": "0034-sakura-retreat-habitat-02.md"
+    },
+    "owner-material-snow-catch": {
+      "title": "Opt-in snow catch for new outdoor materials on shared reactive surfaces",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-15",
+      "summary": "Snow in Dioramates is driven by the renderer on unchanged geometry. New outdoor materials opt into the shared accumulation with `snowCatch: true`, while warm lantern parts reuse emissive `lantern_globe`. Sakura Retreat enabled 14 new architectural, stone, bamboo and sand materials and verified winter/snow accumulation on the same tiles and props in Studio.",
+      "tags": ["weather", "snow", "materials", "shared-surfaces", "sakura", "seasonal"],
+      "sources": [
+        {
+          "name": "Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 3.1–67.5 s: snow on roof planes, chimneys, gables and paving; shielded regions excluded; snow amount; blizzard; at night dimmer and warmer lantern glow."
+        },
+        {
+          "name": "Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 18.9–41.6 s: rain splashes/ripples, thunderstorm, hail, snow accumulation on ground/trees."
+        },
+        {
+          "name": "Dioramates reactive-surface-memory, snowCatch materials and nightEmissive",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "content/materials.json",
+          "content/environment.json",
+          "public/assets/environment/sakura/sakura_pavilion.glb",
+          "public/assets/environment/sakura/cozy_tea_hut.glb",
+          "public/assets/environment/sakura/stone_lantern.glb"
+        ],
+        "usage": "Set `snowCatch: true` on the new outdoor material family (vermilion/coral/slate/plaster/bamboo/basin stone/zen sand); use existing emissive `lantern_globe` on lanterns. Preview Winter + Snow in Studio → Weather & Surfaces (shared world cycle)."
+      },
+      "parameters": [
+        {
+          "name": "Snow catch opt-in",
+          "where": "content/materials.json → materials.<name>.snowCatch",
+          "note": "14 new Sakura materials enabled; water/koi materials not enabled."
+        },
+        {
+          "name": "Snow depth and season",
+          "where": "content/environment.json → weather.cycle / surfaces.snowDepth",
+          "note": "Shared world cycle; Studio Snow preview at snowfall intensity 0.8."
+        },
+        {
+          "name": "Warm night lantern",
+          "where": "content/materials.json → lantern_globe (emissive/nightEmissive)",
+          "note": "Reused by stone lantern, pavilion and tea hut; no new light source added."
+        }
+      ],
+      "evidence": [
+        "reports/sakura-retreat/studio-shots/studio-sakura-snow.png",
+        "reports/sakura-retreat/studio-shots/studio-sakura-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-dusk.png",
+        "reports/autumn-hollow/desktop/h03-snow/desktop-medium-snow.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
+      ],
+      "measured": [
+        {
+          "metric": "Sakura outdoor materials opted into snowCatch",
+          "before": "0 of 14 new materials (only 8 legacy foliage/soil materials carried the flag)",
+          "after": "14 of 14 enabled; Studio Winter/Snow status: winter · snow 100%, packed 7% at capture; screenshot shows white accumulation on roofs, stone, sand and bamboo",
+          "method": "content/materials.json before/after + Studio Weather & Surfaces state in reports/sakura-retreat/studio-shots/studio-report.json + visual inspection"
+        },
+        {
+          "metric": "H03 autumn materials under rain / snow / dusk",
+          "before": "No autumn materials; H02 had 14/14 new materials opted into snowCatch",
+          "after": "4 new autumn materials explicit snowCatch (pumpkin_orange, pumpkin_orange_dark, rope_tan, hollow_bark_shadow) on top of existing auto-weather stone/wood/moss/mushroom/bark materials and the two inherited water extends; Studio autumn rain intensity 0.8: wetness 0→0.1999, pooled 0.005, rainHits stone 2092 / grass 732 / water 201 / soil 218 / foliage 173; Studio 19.2 h dusk shows warm lantern/log glow; Desktop snow medium 59.80 fps / 4.372 ms GPU",
+          "method": "content/materials.json diff; studio-report.json interactions.rain/states; studio-autumn-rain.png, studio-autumn-dusk.png; desktop/selftest-h03-snow-medium.json + h03-snow screenshot"
+        }
+      ],
+      "limitations": [
+        "Evidence is a Studio visual capture plus status reading, not an automated per-material snow-coverage metric, and no Desktop snow run was captured.",
+        "V43-style explicit roof-plane/gable exclusion masks are approximated by existing snowCatch plus geometry normals.",
+        "Hail, layered fog, heatwave and rainbow from V48 are not implemented (see BACKLOG).",
+        "H03 Desktop snow/rain runs use the existing selftest preview mapping (snow→winter, rain→summer) and first-run onboarding overlay; no per-material snow-coverage metric was computed. Autumn foam uses shared cool-white waterfall_foam material."
+      ],
+      "decision": "0034-sakura-retreat-habitat-02.md"
+    },
+    "stylized-planar-reflection": {
+      "title": "Stylized planar water reflection with depth fade and ripple distortion",
+      "category": "water-wind-vfx",
+      "status": "studied",
+      "version": 2,
+      "updated": "2026-12-15",
+      "summary": "A mirrored render of nearby trees/characters is inverted under the waterline, fades with depth, is distorted by moving ripples and meets fore-edge geometry with small rings. Recorded as a future shared-water candidate; not implemented in H02 because it needs an extra render pass and risks the single WebGL pipeline. H03 applied only a lightweight IBL/Fresnel sheen approximation; the true mirror pass remains deferred.",
+      "tags": ["water", "reflection", "render-target", "backlog", "study"],
+      "sources": [
+        {
+          "name": "The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 14.8–48.8 s captions: extra picture of a tree; under the feet; the weaker it gets; so it moves; makes a ring / its own small rings. Pixel-art game; engine/API not shown."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Mirror render pass",
+          "where": "not implemented",
+          "note": "Future: mirrored camera or planar reflection target, vertical blur, depth fade, ripple UV distortion, per-world-ring integration."
+        }
+      ],
+      "evidence": [],
+      "measured": [],
+      "limitations": [
+        "Mechanism inferred from visual result and captions; no code or parameter values shown.",
+        "Still not implemented: no mirrored render target/second pass, no reflected geometry, no SSR/blur. H03 (2026-12-15) added only stylized-water-reflection-sheen as a trial — a subtle Fresnel/IBL warm additive term in the existing water fragment shader; its A/B shows a measurable warm shift but few perceptually changed pixels at day. Full planar reflection stays deferred/backlog.",
+        "Do not migrate renderer or add blur to hybrid 2.5D to mimic this."
+      ]
+    },
+    "telegraphed-anticipation-hold-feedback": {
+      "title": "Anticipation → hold → payoff timing for reward, hatch and impact feedback",
+      "category": "creature-expression-animation",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-15",
+      "summary": "Short game-feel breakdowns converge on the same timing grammar: telegraph the coming beat, build with accelerating/converging motion, hold briefly before release, land a fast payoff, then show concrete reward/stat feedback. Preserved for future interaction polish; H02 does not modify progression, hatch, dialogue or combat systems.",
+      "tags": ["game-feel", "anticipation", "timing", "feedback", "backlog", "study"],
+      "sources": [
+        {
+          "name": "how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed 14.9–44.6 s six lines: Wobble 3 wobbles bigger/closer; Crack rises over 4 frames with light leak; Hold freeze 15 frames; Pop 3 frames stretch 30% + shell arcs; Look eyes first then head 3 frames later; Payoff cap lands on head."
+        },
+        {
+          "name": "How do games make a level up feel satisfying — V13 (45.0 s) & How to make level ups feel good (5 steps) — V29 (40.5 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed slow fill/XP orbs, build-up glow, short flash, light pillar + expanding rings, warm chime, big LEVEL UP text, stat numbers tick/slam."
+        },
+        {
+          "name": "How to make spin wheels feel good (5 steps) — V31 (45.6 s) & How do games make mining feel satisfying — V16 (41.2 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed wind-up reverse motion, eased deceleration, decelerating ticks, near-pointer suspense, jackpot burst; mining cracks telegraph, chips/dust, crunch, pick bounce/shake, break into chunks, drops + ore glint."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Feedback timing channels",
+          "where": "not implemented in H02",
+          "note": "Future: anticipation motion, hold frames, squash/stretch, rings/light, decelerating ticks, stat tick-in, reward reveal."
+        }
+      ],
+      "evidence": [],
+      "measured": [],
+      "limitations": [
+        "Observed from social-media breakdown reels; frame counts mentioned in captions are the author’s recommendations, not verified universal values.",
+        "Audio narration not transcribed; only visible captions/visuals reported.",
+        "Deliberately not integrated: unrelated to Habitat 02 production; existing Dioramates egg/collection flows were not regressed or redesigned."
+      ]
+    },
+    "seasonal-habitat-atmosphere": {
+      "title": "Content-driven per-habitat seasonal atmosphere profile",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-15",
+      "summary": "An optional SceneSchema.atmosphere block lets one habitat open in its own season and hour and tune the existing leaf, floating-debris and water parameters, through pure merge helpers read by PocketWorld and terrain.ts. Other scenes and the shared content defaults are never mutated; no new particle pool, weather engine or renderer is introduced.",
+      "tags": ["season", "autumn", "atmosphere", "content-driven", "leaves", "water", "reuse"],
+      "sources": [
+        {
+          "name": "Dioramates PocketWorld, terrain waterParams, shared environment.vfx defaults",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: one world map/objects re-dressed by season; night lamps dimmer/warmer. No code copied."
+        },
+        {
+          "name": "Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: per-season atmosphere states and time/light controls. Only the content-profile idea was applied to the existing clock/season preview."
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/atmosphere.ts",
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/render/terrain.ts",
+          "content/scenes/autumn-hollow.json",
+          "schemas/scene.schema.json",
+          "tests/autumnHollow.test.ts"
+        ],
+        "usage": "Add an optional `atmosphere` object to a scene JSON: defaultSeason, startHour, leaves (partial vfx.leaves), floating (partial vfx.floating), water (shallow/deep/foam palette refs + opacity/roughness/envIntensity/reflectionColor/reflectionStrength). atmosphereLeaves(base, atmosphere), atmosphereFloating(base, atmosphere) and atmosphereStartHour(environment, atmosphere) return copies; PocketWorld resolves the effective leaf config and opening season/hour, terrain.ts waterParams merges the floating/water overrides per world. No atmosphere = previous behaviour."
+      },
+      "parameters": [
+        {
+          "name": "defaultSeason = autumn, startHour = 16.2",
+          "where": "content/scenes/autumn-hollow.json → atmosphere",
+          "note": "Studio opening read-back: 16.3035 h, autumn clear, seasons.autumn ≈ 0.996. Shared environment.cycle/timeKeys untouched."
+        },
+        {
+          "name": "Atmosphere leaves",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.leaves",
+          "note": "cap 110, rateScale 1.3, fallSpeed 0.27, flutter 1.15, tumble 1.2, groundLife 9, detachBurst 16, landRipple 0.34, etc. Applied to the existing leaf field in World; other scenes still read global vfx.leaves."
+        },
+        {
+          "name": "Atmosphere floating",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.floating",
+          "note": "initial 11, shoreRate 5.5, petalChance 0, windDrift .65, current speed .06/swirl 2.8, 4 autumn leaf colours. Merged into waterParams per world."
+        },
+        {
+          "name": "Atmosphere water",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.water",
+          "note": "autumn_water_shallow/deep/foam, opacity .92, roughness .11, envIntensity 1.35, reflectionColor autumn_water_foam, reflectionStrength .30."
+        }
+      ],
+      "evidence": [
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-evening.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-dusk.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json",
+        "reports/autumn-hollow/desktop/selftest-h03-autumn-tiers.json",
+        "reports/autumn-hollow/SKILL-AND-TECHNIQUE-TRACE.md"
+      ],
+      "measured": [
+        {
+          "metric": "Leaf-field opening parameters, H03 effective vs shared default",
+          "before": "cap 90, rateScale 1.0, fallSpeed 0.30, flutter 1.0, tumble 1.0, groundLife 6 s, detachBurst 14, landRipple 0.28",
+          "after": "cap 110, rateScale 1.3, fallSpeed 0.27, flutter 1.15, tumble 1.2, groundLife 9 s, detachBurst 16, landRipple 0.34",
+          "method": "content/environment.json vfx.leaves vs content/scenes/autumn-hollow.json atmosphere.leaves; tests/autumnHollow.test.ts checks the merge, effective values, and that the base config is not mutated."
+        },
+        {
+          "metric": "Floating-debris opening parameters, H03 effective vs shared default",
+          "before": "initial 5, shoreRate 3.6, petalChance 0.35, windDrift 0.55, current speed 0.05 / swirl 2.4, leaf colours include greens + sakura petals",
+          "after": "initial 11, shoreRate 5.5, petalChance 0, windDrift 0.65, current speed 0.06 / swirl 2.8, four amber/gold/coral leaf colours",
+          "method": "same content comparison + atmosphereFloating unit tests; Studio waterProbe shows every pond carries 10 surviving debris at opening."
+        },
+        {
+          "metric": "Opening state in the real Studio",
+          "before": "H03 would open on the shared global season/time and default leaf/water look",
+          "after": "autumn clear, 16.3035 h, seasons.autumn 0.996; 9 tiles, 69 props, 3 water meshes; 0 browser/WebGL errors",
+          "method": "reports/autumn-hollow/studio-shots/studio-report.json → states.opening/info; final capture count 14 files."
+        },
+        {
+          "metric": "Isolation of other habitats",
+          "before": "Moonbell/Forest/H02 rely on shared environment defaults",
+          "after": "Scenes without atmosphere keep global defaults and reflectionStrength 0; H02 test suite and full npm run check pass (61 files / 705 tests)",
+          "method": "tests/autumnHollow.test.ts atmosphere isolation test; tests/sakuraRetreat.test.ts; npm run check log."
+        }
+      ],
+      "limitations": [
+        "Only season label, opening hour and the existing leaf / floating / water parameters are overridable per scene. Per-scene timeKeys, sun/sky, palette remap, grass-cap colour or terrain art are NOT supported.",
+        "defaultSeason/startHour set the opening preview state; they do not replace the global weather cycle or saved environment.",
+        "No controlled with/without benchmark: the trial label stands; evidence is read-back state, tests and visual captures."
+      ],
+      "decision": "0037-autumn-hollow-atmosphere-and-reflection.md"
+    },
+    "stylized-water-reflection-sheen": {
+      "title": "Fresnel-weighted warm canopy sheen on IBL water (no extra pass)",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-15",
+      "summary": "A small additive term in the existing MeshStandardMaterial water fragment path mixes a warm colour by Fresnel and animated ripple normals over the already-present IBL reflection. Per-habitat water roughness/environment intensity and autumn colours make the pond read warmer and glossier without a mirrored render target, extra draw call or extra shader program.",
+      "tags": ["water", "reflection", "fresnel", "autumn", "performance", "trial"],
+      "sources": [
+        {
+          "name": "The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: mirrored tree/character reflections, ripple movement and reflection strength. Only a lightweight sheen was re-implemented; no planar pass copied."
+        },
+        {
+          "name": "Dioramates water shader, terrain waterParams and shared ripples/debris",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/water.ts",
+          "src/render/terrain.ts",
+          "content/scenes/autumn-hollow.json",
+          "src/core/schema.ts",
+          "tests/autumnHollow.test.ts"
+        ],
+        "usage": "Set scene.atmosphere.water.{roughness, envIntensity, reflectionColor, reflectionStrength, shallow, deep, foam}. WaterSurface.setParams writes material roughness/envMapIntensity and uReflect/uReflectStrength; the fragment injection blends `uReflect * uReflectStrength * (0.28 + 0.72 * Fresnel) * (0.68 + 0.32 * ripple-normal term)` into outgoingLight before opaque_fragment. Declare uReflect and uReflectStrength in the GLSL COMMON (they are not auto-declared). Program cache key is pb-water-v4; no atmosphere → strength 0."
+      },
+      "parameters": [
+        {
+          "name": "reflectionStrength 0.30, reflectionColor autumn_water_foam (#FFF4DD)",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.water",
+          "note": "Additive warm sheen; 0 when absent. A/B toggled 0 ↔ 0.30."
+        },
+        {
+          "name": "roughness 0.11, envMapIntensity 1.35, opacity 0.92",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.water",
+          "note": "Applied to the existing water material; live probe matches these values."
+        },
+        {
+          "name": "shallow #86D2D4, deep #4B9FB4, foam #FFF4DD",
+          "where": "content/palette.json → autumn_water_*; scene atmosphere.water",
+          "note": "Uniforms read back as linear [0.238,0.644,0.658] and [0.070,0.347,0.456]."
+        }
+      ],
+      "evidence": [
+        "reports/autumn-hollow/ab/AB-REPORT.md",
+        "reports/autumn-hollow/ab/reflection-off-vs-on-pond.png",
+        "reports/autumn-hollow/ab/reflection-pond-diff.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-evening.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-front.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json"
+      ],
+      "measured": [
+        {
+          "metric": "Live wiring & shader health (reflectionStrength 0 vs 0.30)",
+          "before": "0.0: no warm additive sheen",
+          "after": "0.30: uReflect #fff4dd, 3/3 water meshes visible in scene, one water program (pb-water-v4) healthy, 0 WebGL/console/browser errors; both frames 1,615 calls / 1,983,859 tris / 38 programs",
+          "method": "tools/evidence/autumn-ab.mjs real Studio, 1440×1080, paused via toolbar; reports/autumn-hollow/ab/reflection-off.json / reflection-on.json; Studio capture waterProbe."
+        },
+        {
+          "metric": "Pixel effect at default day (evidence only)",
+          "before": "reflectionStrength 0.0 pond ROI mean RGB [140.89,155.16,108.58]; pixelmatch 0 vs itself",
+          "after": "on: ROI mean RGB [144.53,157.20,110.20] (+3.64 R, +2.04 G, +1.62 B); pixelmatch thr 0.1: 51/53,200 ROI px (0.0959%), 154/1,555,200 full-frame px (0.0099%) mismatched with AA included",
+          "method": "Two real paused Studio frames at displayed hour 16.316; ROI (360,540)–(640,730); ab/pixelmatch-pond-default.json, pixelmatch-full-include-aa.json. ROI includes props/foliage and leaf/ripple phase differs slightly between sessions, so not a pure reflection-only measurement."
+        },
+        {
+          "metric": "Whole-habitat desktop cost, same packaged build & flags (not sheen-only)",
+          "before": "H02 medium: 59.80 fps, 5.87 ms frame, 6.186 ms GPU, 767.5 calls, 2,004,744 tris, 1,222.5 MB memory",
+          "after": "H03 medium: 59.80 fps, 5.95 ms frame, 3.561 ms GPU, 786 calls, 1,051,066 tris, 936.8 MB memory",
+          "method": "reports/autumn-hollow/desktop/selftest-h02-autumn-tiers.json vs selftest-h03-autumn-tiers.json; --tiers=eco,low,medium,high --phases=active --weather=autumn --hour=16.2 --framing=diorama. Confounded by lighter owner-tree sets and props; not a with/without sheen benchmark."
+        }
+      ],
+      "limitations": [
+        "Subtle at the blue-sky day hour: only ~0.1% of pond-ROI pixels change perceptually under pixelmatch threshold .1; it is an accent, not a mirror. Warm bias is measurable in raw RGB.",
+        "No planar render target, no reflected trees/characters/sky geometry, no SSR, no blur pass; full stylized-planar-reflection stays studied/deferred.",
+        "A/B frames are two real browser sessions, not tick-locked; leaf/ripple motion accounts for part of the diff. The warm term is a stylised shader approximation, not physically based.",
+        "Adding uniforms only in JS without GLSL declarations caused a silent shader failure during development; runtime program probes/shader-warning checks are mandatory."
+      ],
+      "decision": "0037-autumn-hollow-atmosphere-and-reflection.md"
+    },
+    "autumn-leaf-lifecycle": {
+      "title": "Autumn leaf lifecycle recipe on the shared wind, surface and water pools",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-15",
+      "summary": "A config-first recipe for a readable autumn leaf story in H03: autumn maples/bushes emit pooled leaves that flutter, tumble and drift on the shared wind; 50 authored initial leaf patches warm the ground; footfalls displace accumulated litter; rain wets it; leaves landing on water become floating debris and ring ripples. It composes existing shared systems and adds no per-leaf rigid bodies or new particle pool.",
+      "tags": ["autumn", "leaves", "litter", "floating", "wind", "contact", "recipe", "trial"],
+      "sources": [
+        {
+          "name": "Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: one world map/objects re-dressed by season; night lamps dimmer/warmer. No code copied."
+        },
+        {
+          "name": "The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: mirrored tree/character reflections, ripple movement and reflection strength. Only a lightweight sheen was re-implemented; no planar pass copied."
+        },
+        {
+          "name": "Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: rain splashes/ripples, wet surfaces, snow accumulation. H03 reuses the project’s existing weather/surface coupling."
+        },
+        {
+          "name": "Dioramates reactive-surface-memory, shared wind field, leaf pool, floating-debris, ripples and water",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "content/scenes/autumn-hollow.json",
+          "content/environment.json",
+          "content/objects.json",
+          "src/core/atmosphere.ts",
+          "src/world/world.ts",
+          "src/world/vegetationSystem.ts",
+          "src/render/terrain.ts",
+          "src/render/water.ts",
+          "tests/autumnHollow.test.ts"
+        ],
+        "usage": "Recipe lives mostly in content: scene.atmosphere.leaves/floating, environment.surfaces.initial entries for H03 tile ids, objects.autumn_maple_tree / autumn_golden_tree particles + autumn_bush emitters/sway + cattail swayMaterials, plus the existing PocketWorld contact → surface kickLitter and WaterSurface.land → DebrisPool/ripple paths. The only new code is the atmosphere merge (see seasonal-habitat-atmosphere) and the Studio pond-drop target fix."
+      },
+      "parameters": [
+        {
+          "name": "50 initial leaf patches on H03 tiles only",
+          "where": "content/environment.json → surfaces.initial",
+          "note": "Amounts 0.14–0.42 on H03 tile ids; A1/A3/B3/B2/C1/C2/C3; other scenes ignore nonexistent tile ids."
+        },
+        {
+          "name": "Owners of leaf emission: 4 owner maples + 13 autumn_bush + reeds sway",
+          "where": "content/objects.json + scene slots",
+          "note": "autumn_maple_tree leaf rate 6.2, autumn_golden_tree 5.4, autumn_bush 1.8; shake true on trees/bush; all particle colour refs are autumn palette."
+        },
+        {
+          "name": "Effective leaf field: cap 110, rateScale 1.3, fallSpeed .27, flutter 1.15, tumble 1.2, groundLife 9, detachBurst 16",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.leaves",
+          "note": "Plus formal / hidden lifecycle edge cases are covered by tests: deposit raises litter, wind moves east, rain raises wetness without erasing litter."
+        },
+        {
+          "name": "Floating leaves: initial 11, cap 48, shoreRate 5.5, petalChance 0, windDrift .65, current .06/2.8, landRipple .34",
+          "where": "content/scenes/autumn-hollow.json → atmosphere.{leaves,floating}",
+          "note": "Petal emission disabled in H03; all floating debris uses amber/gold/coral leaves."
+        }
+      ],
+      "evidence": [
+        "reports/autumn-hollow/studio-shots/studio-autumn-evening.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaves-falling.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pile.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-creature-leaves.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-after-walk.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond-floating.png",
+        "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
+        "reports/autumn-hollow/studio-shots/studio-report.json",
+        "reports/autumn-hollow/visual/leaves-interaction-strip.jpg",
+        "tests/autumnHollow.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Authored initial leaf ground cover",
+          "before": "No H03 leaf patches seeded",
+          "after": "50 initial patches across the 9 H03 tile ids only, leaves 0.14–0.42; leaf_meadow summary > 0.05; other tiles/scenes unchanged",
+          "method": "content/environment.json surfaces.initial + tests/autumnHollow.test.ts"
+        },
+        {
+          "metric": "Falling & drifting leaves in the real Studio (clear autumn)",
+          "before": "Opening pool 4/110 shortly after boot",
+          "after": "Leaves-falling capture 89/110 live (peak 110 seen); evening/dusk/front captures show amber/gold leaves airborne across and around the diorama without any poke; rain capture continues shedding",
+          "method": "reports/autumn-hollow/studio-shots/studio-report.json → interactions.leavesFalling, states; studio-autumn-evening.png / leaves-falling.png"
+        },
+        {
+          "metric": "Curlet walking through a seeded leaf pile (real Contact test + mouse walk)",
+          "before": "Cider started at (1.156,0,2.183), leaf_meadow target cells (canonical 12/8/13) leaf 0.791/0.792/0.797, surfaceEvents.displaced 49, litter 38%, 49 steps",
+          "after": "Walk accepted on walkable cell 12 (3.25,2.75); Cider walked in; displaced 49→62 (Δ13, 10 steps); cell 12 leaf .791→.533, cell 8 .792→.444, neighbour cell 13 .797→.971 (kicked leaves redeposit); litter 38%→42%, steps 49→59",
+          "method": "Studio Weather & Surfaces → Contact test: Place leaf pile, then Walk Curlet here on the seeded cell; read-only world sampling reported in studio-report.json → interactions.creatureLeaves and steps[\"creature-leaves\"]. The arrow text \"3 leaf contacts\" refers to the short screenshot window (displaced 52→?); overall walk deltas are 49→62 / 10 steps. Captured in studio-autumn-leaf-pile.png, creature-leaves.png, creature-leaves-2.png, after-walk.png."
+        },
+        {
+          "metric": "Dropping a leaf on the pond (Behavior → cause/effect)",
+          "before": "Behavior helper averaged ALL water cells (spring+stream+pond) → drop landed on the bridge; no manual pond drops; amber_pond debris 10, world debris [10,10,10], causal.rippled 0",
+          "after": "Target resolves amber_pond center (2,0,3.75) inside water (pondCells 24); 3 UI drops → causal.rippled 0→3 at capture (→9 later incl. natural landings), amber_pond debris 10→11 at capture, world [10,10,10]→[14,13,11] later; cause/effect card shows leaves landed/rang pond; screenshots refreshed at 17:35 after fix",
+          "method": "reports/autumn-hollow/studio-shots/studio-report.json → interactions.pondLeaf, steps[\"leaf-pond\"], pondRerun (17:35:19); source fix src/studio/panels/behavior.ts. Water-shader uniforms were also fixed before this run (first capture had no water at all)."
+        },
+        {
+          "metric": "Rain on autumn litter and water",
+          "before": "Dry opening: wetness 0, 0 rain impacts",
+          "after": "Studio Weather & Surfaces autumn / rain 0.8: wetness 0→0.1999, pooled 0.005, litter 29–30%, 24→36 steps; rainHits water 201, stone 2092, grass 732, soil 218, foliage 173; Desktop rain medium 59.82 fps / 3.607 ms GPU (desktop selftest maps rain preview to summer)",
+          "method": "studio-report.json → interactions.rain / states; desktop/selftest-h03-rain-medium.json; studio-autumn-rain.png"
+        }
+      ],
+      "limitations": [
+        "This is an application/configuration recipe over existing shared systems (surfaces.ts, vegetationSystem, fx leaf pool, waterLayers DebrisPool, water shader), not a new leaf-physics engine. Leaf count is bounded (110); leaves do not collide with each other or rest individually as rigid bodies.",
+        "Airborne leaves drift outside the tile footprint under wind; the pool reached its 110 cap during capture. Density can be tuned in scene atmosphere after human review.",
+        "Scatter screenshots caught a short window of the walk; the 13-contact displacement is the overall before/after step reading, while the report observation mentions 3 contacts during the screenshot window.",
+        "Desktop rain/snow selftest weather uses the existing preview→season mapping (rain maps to summer) and first-run onboarding overlays the screenshot; clean autumn rain evidence is the Studio capture.",
+        "No controlled with/without benchmark or human visual approval; trial only."
+      ],
+      "decision": "0037-autumn-hollow-atmosphere-and-reflection.md"
     }
   },
   "research": {
@@ -1565,6 +2254,13 @@
       "review": "read",
       "installed": false,
       "outcome": "Browser automation is useful for visual and interaction checks; use the installed Chromium browser controller and the existing Electron self-test rather than adding another browser dependency."
+    },
+    "game-learning-technic-2026-12-15": {
+      "name": "Dioramates local technique video library — game-learning/technic (48 MP4s, 410,153,250 bytes)",
+      "license": "unknown (third-party short-form study material; no code copied)",
+      "review": "read",
+      "installed": false,
+      "outcome": "Indexed by tools/learning/technic-index.mjs (48 unique SHA-256, 0 duplicates, 0 embedded subtitles, audio extracted but not transcribed — no local ASR). 692 keyframes/48 contact sheets inspected; P0/P1 by lead, P2/P3 by dedicated analyst. 3 Trial recipes + 3 Studied/backlog records added; existing water/instancing/ground/snow systems reused; no combat/progression features added. Reports: reports/learning/technic/."
     }
   }
 }

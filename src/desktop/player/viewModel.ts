@@ -217,3 +217,13 @@ export function qualityChoices(): { value: 'eco' | 'balanced' | 'high'; label: s
     { value: 'high', label: 'High', hint: 'All the frills' },
   ];
 }
+
+/** User-configurable frame caps (Bible 16 §8): auto follows the adaptive power policy; otherwise a hard ceiling. */
+export function frameLimitChoices(): { value: 'auto' | '60' | '30' | '15'; label: string; hint: string }[] {
+  return [
+    { value: 'auto', label: 'Auto', hint: 'Active 60 · ambient 30 · eco 15, within the quality tier' },
+    { value: '60', label: '60', hint: 'Cap at 60 frames per second' },
+    { value: '30', label: '30', hint: 'Cap active and ambient at 30 frames per second' },
+    { value: '15', label: '15', hint: 'Cap at 15 frames per second; lightest on the battery' },
+  ];
+}

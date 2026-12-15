@@ -45,6 +45,7 @@ export const CHAPTERS: { file: string; title: string }[] = [
   { file: '13-hybrid-pipeline-and-skills.md', title: 'Hybrid Asset Pipeline and Specialist Skills' },
   { file: '14-production-toolchain.md', title: 'Production Toolchain' },
   { file: '15-physical-world.md', title: 'Physical World' },
+  { file: '16-world-architecture-camera-performance.md', title: 'World Architecture, Camera and Performance Philosophy' },
   { file: 'decisions/README.md', title: 'Decisions (ADRs)' },
 ];
 

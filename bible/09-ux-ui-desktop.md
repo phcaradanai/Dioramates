@@ -39,7 +39,7 @@ A small, transparent, frameless window that sits in a corner of the screen and k
 | `camera.framing` | diorama |  |
 | `camera.zoom` | 1 |  |
 | `camera.zoomRange` | [0.6, 6] |  |
-| `camera.revision` | 3 | Raise it when the default camera changes materially (a new scale, say): a framing or zoom the user saved under an older revision is dropped once, so everyone sees the new default |
+| `camera.revision` | 4 | Raise it when the default camera changes materially (a new scale, say): a framing or zoom the user saved under an older revision is dropped once, so everyone sees the new default |
 | `channel` | working |  |
 <!-- bible:end desktop-window -->
 

@@ -103,6 +103,14 @@ export class Scatter {
   readonly group = new THREE.Group();
   private meshes: THREE.InstancedMesh[] = [];
   private geos: THREE.BufferGeometry[] = [];
+  /**
+   * Spatially grouped instance sets (one per habitat chunk group: the solo habitat or each of the four 3×3 habitats).
+   * Grouping preserves effective culling and lets the adaptive runtime lower grass/flower/pebble density in world
+   * overview without rebuilding geometry or touching logical surface state. Each mesh's instances are shuffled before
+   * upload so reducing `count` draws an even subset, not only the northern tiles.
+   */
+  clusters: { habitatId: string; bounds: THREE.Box3; meshes: { im: THREE.InstancedMesh; kind: 'grass' | 'flowers' | 'pebbles'; baseCount: number }[] }[] = [];
+  densityScale = 1;
   counts = { grass: 0, flowers: 0, pebbles: 0 };
 
   constructor() {
@@ -252,32 +260,90 @@ export class Scatter {
         }
       }
     }
-    const mk = (geo: THREE.BufferGeometry, mat: THREE.Material, mats: THREE.Matrix4[], cols: THREE.Color[] | null, name: string, cast = false) => {
+    const tileHabitat = new Map<string, string>();
+    for (const t of tiles) {
+      const sep = t.id.indexOf(':');
+      tileHabitat.set(`${t.placement.x},${t.placement.z}`, sep > 0 ? t.id.slice(0, sep) : (content.scene.meta.id || 'primary'));
+    }
+    const habitatOf = (mm: THREE.Matrix4): string => {
+      const x = mm.elements[12], z = mm.elements[14];
+      return tileHabitat.get(`${Math.floor(x / std.size + 0.5)},${Math.floor(z / std.size + 0.5)}`) ?? (content.scene.meta.id || 'primary');
+    };
+    const mk = (geo: THREE.BufferGeometry, mat: THREE.Material, mats: THREE.Matrix4[], cols: THREE.Color[] | null, name: string, kind: 'grass' | 'flowers' | 'pebbles', cast = false) => {
       if (!mats.length) return;
-      const im = new THREE.InstancedMesh(geo, mat, mats.length);
-      mats.forEach((mm, i) => im.setMatrixAt(i, mm));
-      if (cols) cols.forEach((cc, i) => im.setColorAt(i, cc));
-      im.instanceMatrix.needsUpdate = true;
-      if (im.instanceColor) im.instanceColor.needsUpdate = true;
-      im.castShadow = cast;
-      im.receiveShadow = true;
-      // grass, flowers and pebbles are a few centimetres tall: not occluders. Drawing them into the AO G-buffer re-submits
-      // a third of the scene's triangles for no visible occlusion; the baked ground light already darkens their roots.
-      setAoRole(im, 'skip');
-      im.name = name;
-      im.computeBoundingSphere();
-      this.group.add(im);
-      this.meshes.push(im);
+      // Group by habitat, then deterministically shuffle within each group so a partial draw is spatially even.
+      const groups = new Map<string, { m: THREE.Matrix4; c: THREE.Color | null }[]>();
+      mats.forEach((mm, i) => {
+        const id = habitatOf(mm);
+        const list = groups.get(id) ?? [];
+        list.push({ m: mm, c: cols ? cols[i] : null });
+        groups.set(id, list);
+      });
+      for (const [habitatId, list] of groups) {
+        const seed = hashString(`scatter:${content.scene.seed}:${habitatId}:${name}`);
+        const order = list.map((_, i) => i);
+        const rng = new Rng(seed);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = rng.int(0, i);
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        const im = new THREE.InstancedMesh(geo, mat, list.length);
+        const bounds = new THREE.Box3();
+        order.forEach((src, i) => {
+          const item = list[src];
+          im.setMatrixAt(i, item.m);
+          if (item.c) im.setColorAt(i, item.c);
+          const x = item.m.elements[12], y = item.m.elements[13], z = item.m.elements[14];
+          bounds.expandByPoint(new THREE.Vector3(x - 0.35, Math.min(0, y - 0.05), z - 0.35));
+          bounds.expandByPoint(new THREE.Vector3(x + 0.35, y + 0.55, z + 0.35));
+        });
+        im.instanceMatrix.needsUpdate = true;
+        if (im.instanceColor) im.instanceColor.needsUpdate = true;
+        im.castShadow = cast;
+        im.receiveShadow = true;
+        // grass, flowers and pebbles are a few centimetres tall: not occluders. Drawing them into the AO G-buffer re-submits
+        // a third of the scene's triangles for no visible occlusion; the baked ground light already darkens their roots.
+        setAoRole(im, 'skip');
+        im.name = `${name}:${habitatId}`;
+        im.computeBoundingSphere();
+        this.group.add(im);
+        this.meshes.push(im);
+        let cluster = this.clusters.find((c) => c.habitatId === habitatId);
+        if (!cluster) { cluster = { habitatId, bounds: new THREE.Box3(), meshes: [] }; this.clusters.push(cluster); }
+        cluster.bounds.union(bounds);
+        cluster.meshes.push({ im, kind, baseCount: list.length });
+      }
     };
     const tuft = grassTuft(sc.detail.grassBlade), head = flowerHead(sc.detail.petal), peb = pebble(sc.detail.pebble);
     const stem = flowerStem(lib.color(lib.resolveDef('stem').color), lib.color('flower_center'));
     this.geos.push(tuft, head, stem, peb);
     // White base materials: palette tints arrive as instance colours (grass, flowers, pebbles).
-    mk(tuft, lib.get('scatter_blade'), grass, grassCol, 'grass');
-    mk(head, lib.get('scatter_petal'), flowers, flowerCol, 'flower-heads');
-    mk(stem, lib.get('scatter_white'), flowers, null, 'flower-stems');
-    mk(peb, lib.get('scatter_white'), pebbles, pebbleCol, 'pebbles');
+    mk(tuft, lib.get('scatter_blade'), grass, grassCol, 'grass', 'grass');
+    mk(head, lib.get('scatter_petal'), flowers, flowerCol, 'flower-heads', 'flowers');
+    mk(stem, lib.get('scatter_white'), flowers, null, 'flower-stems', 'flowers');
+    mk(peb, lib.get('scatter_white'), pebbles, pebbleCol, 'pebbles', 'pebbles');
     this.counts = { grass: grass.length, flowers: flowers.length, pebbles: pebbles.length };
+    this.applyDensity();
+  }
+
+  /** Hide clusters whose habitat is outside the camera (adaptive runtime); logical scatter state is untouched. */
+  setVisibility(isVisible: (habitatId: string) => boolean): void {
+    for (const c of this.clusters) {
+      const v = isVisible(c.habitatId);
+      for (const m of c.meshes) m.im.visible = v;
+    }
+  }
+
+  /** Draw fraction for instanced scatter (1 = full; overview uses the adaptive vegetation budget). */
+  setDensity(scale: number): void {
+    this.densityScale = Math.max(0, Math.min(1, scale));
+    this.applyDensity();
+  }
+
+  private applyDensity(): void {
+    for (const c of this.clusters) {
+      for (const m of c.meshes) m.im.count = Math.max(0, Math.min(m.baseCount, Math.round(m.baseCount * this.densityScale)));
+    }
   }
 
   clear(): void {
@@ -288,5 +354,7 @@ export class Scatter {
     this.geos.forEach((g) => g.dispose());
     this.meshes = [];
     this.geos = [];
+    this.clusters = [];
+    this.densityScale = 1;
   }
 }

@@ -81,12 +81,63 @@ export function parseContent(raw: Partial<Record<SectionKey, unknown>>): {
 export const HABITAT_SCENES = {
   'forest-glade': { label: "Curlet's Secret Garden", file: 'scenes/forest-glade.json' },
   'moonbell-springs': { label: 'Moonbell Springs', file: 'scenes/moonbell-springs.json' },
+  'sakura-retreat': { label: 'Sakura Retreat', file: 'scenes/sakura-retreat.json' },
+  'autumn-hollow': { label: 'Autumn Hollow', file: 'scenes/autumn-hollow.json' },
 } as const;
 export type HabitatSceneId = keyof typeof HABITAT_SCENES;
 
 export function sceneFileFor(sceneId: string | null | undefined): string {
   if (sceneId && Object.hasOwn(HABITAT_SCENES, sceneId)) return HABITAT_SCENES[sceneId as HabitatSceneId].file;
   return CONTENT_FILES.scene;
+}
+
+/**
+ * Load a connected-world fixture: the base content plus every habitat scene named by `environment.world.slots`
+ * (or the optional `wanted` subset), composed into one persistent Scene by `composeWorldContent`. The single-habitat
+ * game path keeps using `fetchContent` with the selected scene and never touches this.
+ */
+export async function fetchWorldContent(
+  baseUrl: string,
+  fetcher: (url: string) => Promise<Response> = (u) => fetch(u, { cache: 'no-store' }),
+  wanted?: readonly string[],
+): Promise<{
+  content: Content | null;
+  issues: SectionIssue[];
+  raw: Partial<Record<SectionKey, unknown>>;
+  composition?: { habitats: { id: string; label: string; sceneId: string; tiles: number }[]; totalTiles: number; missing: string[]; issues: string[] };
+}> {
+  const base = await fetchContent(baseUrl, fetcher);
+  if (!base.content) return base;
+  const { worldLayoutConfig, habitatsFromSlots, composeWorldContent } = await import('./worldLayout.ts');
+  const { scenes: sceneDefs, slots, atmosphereFrom } = { scenes: {} as Record<string, Content['scene']>, ...worldLayoutConfig(base.content) };
+  const baseUrlSlash = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
+  const ids = wanted ?? slots.map((s) => s.scene);
+  for (const id of ids) {
+    const meta = (HABITAT_SCENES as Record<string, { label: string; file: string }>)[id];
+    if (!meta) continue;
+    try {
+      const res = await fetcher(baseUrlSlash + meta.file);
+      if (!res.ok) continue;
+      const parsed = parseSection('scene', await res.json());
+      if (parsed.ok) sceneDefs[id] = parsed.value;
+    } catch { /* reported as missing below */ }
+  }
+  const { habitats, missing } = habitatsFromSlots(base.content, sceneDefs, ids);
+  if (!habitats.length) {
+    return { ...base, composition: { habitats: [], totalTiles: 0, missing, issues: ['no habitat scene could be loaded'] } };
+  }
+  const { content: composed, composition } = composeWorldContent(base.content, habitats, { atmosphereFrom, title: 'World Lab — connected habitats' });
+  const parsedScene = parseSection('scene', composed.scene);
+  if (!parsedScene.ok) {
+    return { ...base, issues: [...base.issues, { section: 'scene', message: parsedScene.error }], composition: { habitats: [], totalTiles: 0, missing, issues: composition.issues } };
+  }
+  const raw = { ...base.raw, scene: composed.scene };
+  return {
+    content: { ...base.content, scene: parsedScene.value },
+    issues: base.issues,
+    raw,
+    composition: { habitats: composition.habitats.map((h) => ({ id: h.id, label: h.label, sceneId: h.sceneId, tiles: h.tiles })), totalTiles: composition.totalTiles, missing, issues: composition.issues },
+  };
 }
 
 /** Load all sections from a base URL (Vite dev server, pb:// protocol, or any static host). */

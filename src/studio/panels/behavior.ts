@@ -93,8 +93,14 @@ export const behaviorWorkspace: Workspace = {
         const ang = Math.random() * Math.PI * 2;
         w.dropLeaf(a.pos.x + Math.cos(ang) * 0.6, a.pos.z + Math.sin(ang) * 0.6, { height: 0.5, color: 'leaf_autumn_a' });
       } else {
-        // low and over the middle of the water, so the breeze cannot carry it onto the sand
-        const pond = [...w.nav.cells.values()].filter((c) => c.code === 'w');
+        // low and over the middle of a still basin, so the breeze cannot carry it onto the sand.
+        // A habitat can hold several water tiles (H03: spring + stream + pond); averaging every water cell across
+        // them lands between the tiles (on the bridge!). Prefer a basin/pond tile (pond_inlet / pond), then any water tile.
+        // `ResolvedTile.cells` is the list of row strings (e.g. ["swws","swws","swws","gssg"]), not single chars.
+        const waterTiles = w.resolvedTiles.filter((t) => t.cells.some((row) => row.includes('w')));
+        const basin = waterTiles.find((t) => t.typeId === 'pond_inlet' || t.typeId === 'pond') ?? waterTiles[0];
+        let pond = basin ? [...w.nav.cells.values()].filter((c) => c.code === 'w' && c.tileId === basin.id) : [];
+        if (!pond.length) pond = [...w.nav.cells.values()].filter((c) => c.code === 'w');
         if (!pond.length) return;
         const mx = pond.reduce((s, c) => s + c.x, 0) / pond.length, mz = pond.reduce((s, c) => s + c.z, 0) / pond.length;
         w.dropLeaf(mx + (Math.random() - 0.5) * 0.3, mz + (Math.random() - 0.5) * 0.3, { height: 0.2, color: 'leaf_autumn_a' });

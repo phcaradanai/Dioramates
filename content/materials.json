@@ -165,6 +165,58 @@
       "roughness": 0.7,
       "envIntensity": 0.6,
       "note": "Instanced flower heads: hue = palette flower colour per instance"
+    },
+    "vermilion_wood": { "color": "vermilion_wood", "roughness": 0.72, "envIntensity": 0.55, "snowCatch": true },
+    "vermilion_wood_dark": { "color": "vermilion_wood_dark", "roughness": 0.76, "envIntensity": 0.5, "snowCatch": true },
+    "roof_slate": { "color": "roof_slate", "roughness": 0.8, "envIntensity": 0.5, "snowCatch": true },
+    "roof_slate_dark": { "color": "roof_slate_dark", "roughness": 0.84, "envIntensity": 0.45, "snowCatch": true },
+    "roof_coral": { "color": "roof_coral", "roughness": 0.78, "envIntensity": 0.55, "snowCatch": true },
+    "roof_coral_dark": { "color": "roof_coral_dark", "roughness": 0.82, "envIntensity": 0.5, "snowCatch": true },
+    "plaster_cream": { "color": "plaster_cream", "roughness": 0.88, "envIntensity": 0.5, "snowCatch": true },
+    "bamboo_green": { "color": "bamboo_green", "roughness": 0.62, "envIntensity": 0.6, "snowCatch": true },
+    "bamboo_dark": { "color": "bamboo_dark", "roughness": 0.68, "envIntensity": 0.55, "snowCatch": true },
+    "bamboo_leaf": { "color": "bamboo_leaf", "roughness": 0.72, "envIntensity": 0.6, "snowCatch": true },
+    "basin_stone": { "color": "basin_stone", "roughness": 0.86, "envIntensity": 0.5, "snowCatch": true },
+    "basin_stone_dark": { "color": "basin_stone_dark", "roughness": 0.88, "envIntensity": 0.45, "snowCatch": true },
+    "zen_sand": { "color": "zen_sand", "roughness": 0.92, "envIntensity": 0.45, "groundBake": true, "snowCatch": true },
+    "zen_sand_dark": {
+      "color": "zen_sand_dark",
+      "roughness": 0.92,
+      "envIntensity": 0.45,
+      "groundBake": true,
+      "snowCatch": true
+    },
+    "koi_white": { "color": "koi_white", "roughness": 0.36, "envIntensity": 0.8 },
+    "koi_orange": { "color": "koi_orange", "roughness": 0.38, "envIntensity": 0.8 },
+    "koi_dark": { "color": "koi_dark", "roughness": 0.3, "envIntensity": 0.8 },
+    "basin_water": {
+      "color": "water_shallow",
+      "roughness": 0.16,
+      "envIntensity": 0.9,
+      "emissive": "water_shallow",
+      "emissiveIntensity": 0.1
+    },
+    "pumpkin_orange": { "color": "pumpkin_orange", "roughness": 0.6, "envIntensity": 0.62, "snowCatch": true },
+    "pumpkin_orange_dark": {
+      "color": "pumpkin_orange_dark",
+      "roughness": 0.68,
+      "envIntensity": 0.56,
+      "snowCatch": true
+    },
+    "pumpkin_stem": { "color": "pumpkin_stem", "roughness": 0.82, "envIntensity": 0.5 },
+    "rope_tan": { "color": "rope_tan", "roughness": 0.88, "envIntensity": 0.45, "snowCatch": true },
+    "acorn_nut": { "color": "acorn_nut", "roughness": 0.52, "envIntensity": 0.68 },
+    "acorn_cap": { "color": "acorn_cap", "roughness": 0.84, "envIntensity": 0.48 },
+    "hollow_bark_shadow": { "color": "hollow_bark_shadow", "roughness": 0.9, "envIntensity": 0.38, "snowCatch": true },
+    "autumn_waterfall_sheet": {
+      "extends": "waterfall_sheet",
+      "color": "autumn_water_shallow",
+      "emissive": "autumn_water_shallow"
+    },
+    "autumn_basin_water": {
+      "extends": "basin_water",
+      "color": "autumn_water_shallow",
+      "emissive": "autumn_water_shallow"
     }
   },
   "finishes": {

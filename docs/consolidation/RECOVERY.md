@@ -168,6 +168,36 @@ and are also exported in the public lightweight snapshot. The complete new bundl
 ref, candidate branch and hidden checkpoint exactly as they existed at capture time. The older 11:55 checkpoint is
 still present and untouched at `20261215-1155-pre-consolidation`.
 
+## Sakura Retreat / owner-tree / learning checkpoint (2026-12-15 pre-merge)
+
+Before integrating task branch `feat/habitat-02-sakura-retreat` (worktree `C:\Users\phcar\Dioramates-worktrees\sakura-h02`,
+base local `main` `e7bcc26ec6bd23d4ea3075c17905e50b3ff8e661`) into local `main`, an additive checkpoint is written to:
+
+`C:\Users\phcar\Dioramates-recovery\20261215-premerge-sakura\`
+
+| Part | Contents |
+|---|---|
+| `git/sakura-retreat.branch.bundle` | Git bundle of the complete task branch history with prerequisite `e7bcc26e` (fast-forward range `main..feat/habitat-02-sakura-retreat`, including the five new raw owner GLBs, 11 Sakura GLBs, blends, reports, docs and tools). SHA-256 in `FINAL-STATE.txt`. |
+| `git/` metadata | `branch-tip.txt` (branch tip + merge-base + parent), `log.txt`, `show-ref.txt`, `worktree-status.txt`, `diff-stat.txt`, `bundle-verify.txt`, `worktree-list.txt`. |
+| `reports/` | Copy of `reports/sakura-retreat/`, `reports/trees/`, `reports/learning/`, `reports/tools/` (review reports, QA renders, Studio captures, desktop selftests, contact sheet, learning docs/index; raw evidence larger than these stays in the dedicated local dirs below). |
+| `research/` | Key local research docs copied for convenience: admission research, P2/P3 analyst report, build/check logs index (full research remains in `20261215-1500-sakura-research`). |
+| `FINAL-STATE.txt` | Date, task branch/worktree, branch tip SHA, base SHA, bundle SHA-256/filesize, checkpoint manifest verification, recovery dirs and validation results. |
+
+Restore/inspect the branch without touching production:
+
+```powershell
+$ck = 'C:\Users\phcar\Dioramates-recovery\20261215-premerge-sakura'
+git bundle verify "$ck\git\sakura-retreat.branch.bundle"   # prerequisites: e7bcc26e must exist in the target repo
+git clone --no-checkout C:\Users\phcar\Projects\performance-idle\Dioramates C:\Temp\Dioramates-sakura-inspect
+git -C C:\Temp\Dioramates-sakura-inspect fetch "$ck\git\sakura-retreat.branch.bundle" `
+  'refs/heads/feat/habitat-02-sakura-retreat:refs/remotes/checkpoints/sakura-retreat'
+git -C C:\Temp\Dioramates-sakura-inspect show --stat checkpoints/sakura-retreat
+```
+
+The checkpoint is additive: the older `20261215-final-postpublication-final`, `20261215-1325-pre-publishing` and all
+other recovery directories are untouched. Related local evidence kept outside the repo:
+`20261215-1500-sakura-research\` (research reports, clones, logs, isolated desktop profiles, `dist-*.log`, `check-*.log`, `manifest-1.log`, publish dry-run logs), `20261215-1520-tree-contact\` (75 raw tree renders + logs), `20261215-1600-tool-selftest\` (pixelmatch selftest evidence), `20261215-1600-video-learning\` (48 contact sheets 12.77 MB, 48 audio tracks 17.85 MB, 692 keyframes). No original video/source asset was modified. Real player saves/settings were never written; all Desktop runs used isolated `PB_USER_DATA` copies.
+
 ## Final post-publication checkpoint
 
 After the final handoff commits (the docs/register commits following the verified code state `6949659`) and their
@@ -180,3 +210,25 @@ mirror-clone restore check and `FINAL-STATE.txt` with the final local main hash,
 publication metadata and validation results. It is additive; no earlier checkpoint is modified or deleted. The
 canonical file-level record of the final published source remains the remote `PUBLISH-SOURCE.json` and the final
 handoff answer.
+
+## Autumn Hollow / H03 checkpoint (2026-12-15 pre-merge, integrated locally)
+
+- **Location:** `C:\Users\phcar\Dioramates-recovery\20261215-premerge-autumn`
+- **Task/branch:** `feat/habitat-03-autumn-hollow` @ worktree `C:\Users\phcar\Dioramates-worktrees\autumn-h03`, base `main` `8b3becf53cfc4a30a5328478d5b8dfc449cd67cf`; feature commit `90862e0d1f5fd8705fc7721befa4efca659aee50` (fast-forward merged into local `main`; follow-up docs/manifest commits on `main`).
+- **Bundle:** `git\autumn-h03.branch.bundle` — **60.94 MB**, SHA-256 `BA3F52F3E1D50A3D6E06C38078DFBC1CC3D90EEB4633DFCEB755FE23D7A51E5F`; created with `main..feat/habitat-03-autumn-hollow`; `git bundle verify` recorded OK in `git\bundle-verify.txt`; branch tip/log/diff-stat/worktree state in `git\`. Contains commit `90862e0` and its full tree including H03 `.blend` sources and local evidence. (60.94 MB because it carries the new GLBs, 14 `.blend` sources and 53 MB of H03 report evidence; raw owner GLBs are not changed in this range.)
+- **Reports copy:** `reports\autumn-hollow\` — complete copy of the H03 report directory at checkpoint time (Studio shots/report, visual sheets, Blender QA sheets/reports, interchange QA, Desktop JSON/PNGs, A/B artifacts, Markdown reports).
+- **Research/logs:** `research\` — H03 build/check/dist/smoke/manifest/Studio/AB logs and helper scripts from `C:\Users\phcar\Dioramates-recovery\20261215-1500-sakura-research\research\`.
+- **FINAL-STATE.txt / MAIN-FINAL-STATE.txt:** branch tip, bundle hash, commit list and (after integration) local `main` final tip, manifest hash, dry-run and save-hash verification.
+- **Restore/inspect:** `git clone C:\Users\phcar\Dioramates-worktrees\autumn-h03 <dir>` then `git fetch <checkpoint>\git\autumn-h03.branch.bundle feat/habitat-03-autumn-hollow` and `git checkout FETCH_HEAD` (or `git bundle unbundle`); or simply read the full copy under `reports\autumn-hollow\` without Git. The working branch/worktree are still on disk and integrated; they are preserved for review, not deleted. No stash was created; no public push was performed.
+- **Related logs:** `C:\Users\phcar\Dioramates-recovery\20261215-1500-sakura-research\research\main-{check,build,smoke,assets-manifest,assets-verify,publish-dryrun}.log`.
+
+
+## World scalability / World Camera checkpoint (2026-12-15, before integration to main)
+
+- **Location (external, private, not committed):** `C:\Users\phcar\Dioramates-recovery\20261215-2145-world-scalability\` — created after commits A/B/C on `feat/world-camera-scalability` and before merging to `main`. Bundle and evidence copy are verified there; `FINAL-STATE.txt` records the branch tip, main final tip, bundle/evidence SHA-256, real-save hashes and dry-run/push outcome.
+- **Task/branch:** `feat/world-camera-scalability` @ `C:\Users\phcar\Dioramates-worktrees\world-camera`, base `main` `e77c1ea4` (H03 final); commits `153ad98b` (runtime/content/tests/tools), `0feacb3a` (Bible ch.16, ADR 0038/0039, roadmap, measured reports), publishing/integration chore and post-publication record (hashes in `FINAL-STATE.txt` and git log).
+- **Bundle:** `git\world-camera-scalability.branch.bundle` created with `main..feat/world-camera-scalability` (contains commits A, B, C and all tracked reports/evidence; `git bundle verify` checked before merge). Restore inspect: `git fetch <checkpoint>\git\world-camera-scalability.branch.bundle feat/world-camera-scalability`.
+- **Evidence copy:** `reports-snapshot\world-scalability\` — full `reports/world-scalability/` (reports md, desktop raw JSONs/logs/screenshots/summary, studio report/export/14 PNGs, 12 review JPGs, 180 s soak). `logs\` — final check/build/smoke/schemas/manifest/assets-verify logs, Studio Lab log, desktop suite + verification + soak logs, this record's helper/patch scripts. `state\` — `git-status.txt`, `git-log.txt`, `worktree-list.txt`, `bundle-verify.txt`, `evidence-sha256.txt`, `save-hashes.txt`, `source-hashes.txt`.
+- **Real player data:** untouched. Only isolated `PB_USER_DATA` profiles under `C:\Users\phcar\Dioramates-recovery\20261215-1500-sakura-research\world-desktop-perf\` and `world-camera-persist` were used by the evidence suite; no real save/settings file was read for benchmarks. `save.json` / `settings.json` SHA-256 and mtimes are recorded before/after in `FINAL-STATE.txt`; the only writes to the primary checkout `main` are the fast-forward merge commits and regenerated manifest.
+- **Worktree hygiene after merge:** branch commits are ancestors of `main` (fast-forward, no rewrite); `feat/world-camera-scalability` may remain as a local merged branch/remote-tracking-free branch or be deleted only after verifying it is fully contained in `main`; the worktree `C:\Users\phcar\Dioramates-worktrees\world-camera` is kept until the external checkpoint is verified and the owner no longer needs it. No stashes, no detached HEAD, no force-push, no LFS, no direct local-history push.
+- **Recovery of this record's own files:** the patch scripts used to update ROADMAP/Electron/integration docs are in `C:\Users\phcar\Dioramates-recovery\20261215-1500-sakura-research\research\` (local-only helpers, not part of the repo); they are reproducible from the committed diffs and are not needed at runtime.

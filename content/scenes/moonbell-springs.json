@@ -163,5 +163,25 @@
     { "id": "curlet-1", "species": "curlet", "variant": "lilac", "name": "Mochi", "spawnTile": "pebble_meadow" }
   ],
   "ambient": { "butterflies": 3, "fireflies": 16, "birds": 1, "clouds": 3 },
-  "scatterDensity": 0.55
+  "scatterDensity": 0.55,
+  "treeSelection": [
+    {
+      "object": "placeholder_moonbell_tree",
+      "role": "Moonbell grove landmark (provisional placeholder)",
+      "source": "none — no Moonbell tree exists among the 15 owner-supplied tree models",
+      "runtime": "procedural primitive placeholder in content/objects.json",
+      "representation": "parts placeholder",
+      "status": "provisional",
+      "note": "Missing owner asset reported to the project owner; not replaced with generated tree geometry (Mandatory Tree Asset Reuse Policy)."
+    },
+    {
+      "object": "whisperwood_pine",
+      "role": "Two wind-swept cliff pines",
+      "source": "assets/models_mesh/trees/tree_pine _v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_v4.runtime.glb",
+      "representation": "blend (baked tree_v4 impostor + owner runtime 3D mesh)",
+      "status": "provisional",
+      "note": "Owner pine reused through the tree_v4 recipe."
+    }
+  ]
 }

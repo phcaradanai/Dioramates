@@ -133,3 +133,30 @@ history, including excluded assets and history). For the lightweight workflow th
 - Never move large binaries into Git/LFS/cloud to make them publishable; they belong in the local asset store and
   manifest. Do not lower the 10 MiB threshold or raise the 200 MiB target silently; propose changes to the owner.
 - Asset verification/restoration commands are documented in [STORAGE-POLICY.md](STORAGE-POLICY.md).
+
+## 2026-12-15 selected evidence additions (Sakura / tree library / learning)
+
+- Markdown reports under `reports/sakura-retreat/`, `reports/trees/`, `reports/learning/` and `reports/tools/` are
+  included by `reportIncludePrefixes`; selected lightweight JSON/JPG evidence is listed explicitly in
+  `reportIncludeFiles` (Sakura concept-vs-Studio comparison and multi-angle/weather review sheets, Studio error/status
+  report, interchange QA, Desktop selftest metrics, tree contact sheet, video index, pixelmatch selftest). These are
+  review evidence only — never art approval. The eight full-resolution Studio PNG captures, individual 6-view prop QA
+  sheet and Desktop screenshots stay **local-only** (see the workspace `reports/` directory and recovery checkpoint),
+  keeping the lightweight snapshot under its 200 MiB target.
+- New Sakura runtime GLBs (11 under `public/assets/environment/sakura/`, each ≤10 MiB), the owner-tree contact sheet,
+  selected Studio/review sheets and the vendored `tools/visual/pixelmatch/` text files are lightweight-publishable.
+- **Local-only / restored, never pushed:** all raw owner tree GLBs (now 15) and owner references under `assets/`,
+  Sakura `.blend` sources and Blender QA renders, the large owner-tree runtime derivatives and the 12.5 MiB ornamental
+  derivative, the five new raw owner GLBs (tracked locally), the recovered video library frames/audio/contact sheets
+  (12.77 MB sheets + 17.85 MB audio + 692 frames), recovery checkpoints, candidate/rejected branches and release
+  artifacts. `npm run assets:manifest` records them with SHA-256 and restore instructions.
+- Publication remains a separate owner-authorized action (`repo:publish --push --authorized --confirm-public`); this
+  task refreshed policy/manifest and ran dry-run audits only — **no public push**. Final-state dry run on `main`:
+  **PASS**, 1,761 project files / **185.52 MiB** (target <200 MiB; max file 9.93 MiB), secret scan PASS 0 blockers
+  (369 pre-existing local-path/email warnings), 0 forbidden paths/LFS filters/unclassified excluded files.
+
+## 2026-12-15 selected evidence additions (Autumn Hollow / H03)
+
+- All Markdown under `reports/autumn-hollow/` (main report, skill/technique trace, visual review, Desktop/perf, A/B report) is included by the global `.md` report rule. Selected lightweight evidence was added explicitly to `reportIncludeFiles`: the four review JPG sheets (`concept-vs-studio-day`, `multi-angle-weather`, `tiles-3x3-crops`, `leaves-interaction-strip`), three key Studio captures (`studio-autumn-day`, `studio-autumn-dusk`, `studio-autumn-rain`), the Studio error/status report, interchange QA, hero/props Blender build reports, A/B side-by-side + pixelmatch metrics, Desktop H02/H03 selftest JSONs (incl. final-package sanity) and two 460×430 desktop screenshots. These are review evidence only, never art approval.
+- New H03 runtime GLBs (14 under `public/assets/environment/autumn/`, each ≤1.06 MiB, total 5.44 MiB) are lightweight-publishable. H03 `.blend` sources (`assets/environment/autumn/`, 4.46 MiB), the concept copy under `assets/concepts/habitats/h03-autumn-hollow/` (excluded `reference-asset`), full-resolution Studio PNGs/tiles, individual QA sheets/single views, raw desktop captures/artifacts and recovery archives stay **local-only / restored** via `assets:manifest`. H03 publishes **no** owner raw GLB or runtime derivative change (the existing owner maple runtime is reused unchanged).
+- Publication remains a separate owner-authorized action; H03 refreshed the manifest on local `main` and ran dry-run audits only — **no public push**. Final H03 dry-run result is recorded in `docs/consolidation/2026-12-15-autumn-hollow.md` and `INTEGRATION-STATUS.md`.

@@ -72,6 +72,7 @@ export class LightRig {
   readonly group = new THREE.Group();
   readonly center = new THREE.Vector3();
   private extent = 6;
+  private shadowBase = 6;
   state!: LightState;
 
   constructor() {
@@ -83,6 +84,7 @@ export class LightRig {
 
   configure(content: Content, center: THREE.Vector3, radius: number, shadows: { enabled: boolean; mapSize: number }): void {
     const sh = content.environment.shadows;
+    this.shadowBase = sh.extent * 0.5;
     this.center.copy(center);
     this.extent = Math.max(sh.extent * 0.5, radius + 0.6);
     const cam = this.sun.shadow.camera;
@@ -105,6 +107,24 @@ export class LightRig {
     const f = content.environment.fill;
     this.fill.position.copy(dirFromAzEl(f.azimuth, f.elevation)).multiplyScalar(15).add(center);
     this.fill.target.position.copy(center);
+  }
+
+  /**
+   * Adaptive local shadow focus (Bible 16 §6.5): keep the same shadow map/tier but centre its orthographic extent
+   * on the view the player is actually looking at, so a 6×6 world gets crisp habitat/close-up shadows instead of one
+   * low-resolution 36-tile shadow map. World overview disables casters in the adaptive runtime instead.
+   */
+  setShadowFocus(center: THREE.Vector3, radius: number): void {
+    this.center.set(center.x, center.y, center.z);
+    this.extent = Math.max(this.shadowBase, radius + 0.6);
+    const cam = this.sun.shadow.camera;
+    cam.left = -this.extent;
+    cam.right = this.extent;
+    cam.top = this.extent;
+    cam.bottom = -this.extent;
+    cam.near = 0.5;
+    cam.far = 40;
+    cam.updateProjectionMatrix();
   }
 
   apply(state: LightState, content: Content, lib: MaterialLibrary, scene: THREE.Scene, renderer: THREE.WebGLRenderer): void {

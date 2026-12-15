@@ -44,9 +44,17 @@ const ONLY_TIERS = typeof flag('tiers') === 'string' ? flag('tiers').split(',') 
 const ONLY_PHASES = typeof flag('phases') === 'string' ? flag('phases').split(',') : null;
 const ONLY_WEATHER = flag('weather');
 const SCENE_FLAG = typeof flag('scene') === 'string' ? flag('scene') : null;
+const WORLD_FLAG = typeof flag('world') === 'string' ? flag('world') : null;
+/** `--world=lab` opens the four-habitat / 36-tile connected stress world (World Scalability Lab fixture). */
+const WORLD_LAB = WORLD_FLAG === 'lab' || WORLD_FLAG === '4' || WORLD_FLAG === 'stress' || flag('world') === true;
 const SELFTEST_FRAMING = typeof flag('framing') === 'string' ? flag('framing') : null;
 const SELFTEST_HOUR = flag('hour') !== undefined ? Number(flag('hour')) : null;
 const SELFTEST_YAW = flag('yaw') !== undefined ? Number(flag('yaw')) : null;
+const VIEW_FLAG = typeof flag('view') === 'string' ? flag('view') : null;
+const FOCUS_FLAG = typeof flag('focus') === 'string' ? flag('focus') : null;
+const FPS_CAP_FLAG = flag('fps-cap') !== undefined ? String(flag('fps-cap')) : null;
+if (FPS_CAP_FLAG && !['auto', '60', '30', '15'].includes(FPS_CAP_FLAG)) throw new Error('--fps-cap must be auto, 60, 30 or 15');
+if (VIEW_FLAG && !['close', 'habitat', 'world', 'creature'].includes(VIEW_FLAG)) throw new Error('--view must be one of close, habitat, world, creature');
 if (ONLY_WEATHER && (!SELFTEST || !['clear', 'rain', 'autumn', 'snow'].includes(ONLY_WEATHER))) {
   throw new Error('--weather requires --selftest and one of clear, rain, autumn or snow');
 }
@@ -107,7 +115,9 @@ function setting(key, fallback) {
 }
 function saveSettings(patch) {
   settings = { ...settings, ...patch };
-  if (!SELFTEST) writeJSON(userFile('settings.json'), settings);
+  // Benchmarks use isolated PB_USER_DATA and normally must not persist settings. The explicit camera-persistence
+  // scenario adds --persist-settings so it can verify save/restore across two real launches on that isolated profile.
+  if (!SELFTEST || flag('persist-settings')) writeJSON(userFile('settings.json'), settings);
 }
 
 // ─────────────────────────────────────────────────────────── content channel
@@ -287,10 +297,16 @@ function createWindow() {
       spellcheck: false,
     },
   });
+  // Explicit window-state signals: with backgroundThrottling:false a hidden BrowserWindow can keep document.hidden
+  // false, so tray-hide/minimise must tell the page to stop rendering and run the hidden simulation tick instead.
+  win.on('hide', () => { if (!win.isDestroyed()) send('pb:window-hidden', true); });
+  win.on('show', () => { if (!win.isDestroyed()) send('pb:window-hidden', false); });
+  win.on('minimize', () => { if (!win.isDestroyed()) send('pb:window-hidden', true); });
+  win.on('restore', () => { if (!win.isDestroyed()) send('pb:window-hidden', false); });
   applyOnTop();
   applyClickThrough();
   const activeScene = SCENE_FLAG || setting('scene', 'forest-glade');
-  const q = activeScene && activeScene !== 'forest-glade' ? `?scene=${encodeURIComponent(activeScene)}` : '';
+  const q = WORLD_LAB ? '?world=lab' : activeScene && activeScene !== 'forest-glade' ? `?scene=${encodeURIComponent(activeScene)}` : '';
   win.loadURL((DEV ? 'http://localhost:5173/desktop.html' : 'pb://app/desktop.html') + q);
   win.once('ready-to-show', () => win.showInactive());
   let t = null;
@@ -386,6 +402,8 @@ function buildMenu() {
       submenu: [
         ['forest-glade', "Curlet's Secret Garden"],
         ['moonbell-springs', 'Moonbell Springs'],
+        ['sakura-retreat', 'Sakura Retreat'],
+        ['autumn-hollow', 'Autumn Hollow'],
       ].map(([id, label]) =>
         radio(label, 'scene', id, SCENE_FLAG || 'forest-glade', () => {
           send('pb:content-changed', { files: ['scenes/*'], channel });
@@ -510,11 +528,45 @@ function sampleMetrics() {
 async function selftest(seconds) {
   for (let i = 0; i < 100 && !latestStats; i++) await sleep(100);
   const tiers = Object.keys(desktopDef.quality.tiers).filter((t) => !ONLY_TIERS || ONLY_TIERS.includes(t));
-  const phases = ['active', 'idle', 'background'].filter((ph) => !ONLY_PHASES || ONLY_PHASES.includes(ph));
+  // Legacy phase names map onto the runtime power policy: idle → ambient (30 fps), background → eco (15 fps).
+  const phaseMap = { active: 'active', idle: 'ambient', background: 'eco', ambient: 'ambient', eco: 'eco', hidden: 'hidden' };
+  const phases = [];
+  for (const req of ONLY_PHASES?.length ? ONLY_PHASES : ['active']) {
+    const mapped = phaseMap[req];
+    if (mapped && !phases.includes(mapped)) phases.push(mapped);
+  }
+  if (!phases.length) throw new Error(`no valid --phases value in ${JSON.stringify(ONLY_PHASES)} (use active, ambient/idle, eco/background, hidden)`);
   const results = [];
   if (phases.includes('active')) fs.mkdirSync(SELFTEST_SHOTS, { recursive: true });
   for (const tier of tiers) {
     for (const phase of phases) {
+      if (phase === 'hidden') {
+        // Real Electron window-state test: hide the window (no rendering; hidden tick runs), then restore and read the
+        // page's bounded reconciliation plan, logical points and world time. No screenshot while hidden.
+        send('pb:selftest', { tier, phase: 'active', weather: ONLY_WEATHER, framing: SELFTEST_FRAMING, hour: Number.isFinite(SELFTEST_HOUR) ? SELFTEST_HOUR : undefined });
+        await sleep(1400);
+        const probe = () => win.webContents.executeJavaScript('(() => { const w = window.pb?.world; const r = window.pb?.runtime; return { points: w?.ledger?.state?.points ?? null, time: w?.time ?? null, visibility: document.visibilityState, hiddenState: r?.hiddenState ?? null, hiddenPlan: r?.hiddenPlan ?? null, fps: window.pbStats?.fps ?? null, powerMode: window.pbStats?.powerMode ?? null }; })()');
+        const before = await probe();
+        win.hide();
+        send('pb:window-hidden', true);
+        await sleep(1000);
+        const during1 = await probe().catch(() => null);
+        await sleep(2000);
+        const during2 = await probe().catch(() => null);
+        win.showInactive();
+        send('pb:window-hidden', false);
+        await sleep(1800);
+        const after = await probe().catch(() => null);
+        results.push({
+          tier, phase: 'hidden', hiddenWallSeconds: 3.0, visibilityBefore: before.visibility, visibilityDuring: during2?.visibility ?? during1?.visibility ?? null, visibilityAfter: after?.visibility ?? null,
+          pointsBefore: before.points, pointsDuring: during1?.points ?? null, pointsDuring2: during2?.points ?? null, pointsAfter: after?.points ?? null,
+          worldTimeBefore: before.time, worldTimeDuring: during1?.time ?? null, worldTimeDuring2: during2?.time ?? null, worldTimeAfter: after?.time ?? null,
+          hiddenSimHz: desktopDef.power?.hiddenSimHz ?? null, maxCatchUpSeconds: desktopDef.power?.maxCatchUpSeconds ?? null, hiddenPlan: after?.hiddenPlan ?? null, hiddenStateDuring: during2?.hiddenState ?? during1?.hiddenState ?? null, hiddenStateAfter: after?.hiddenState ?? null,
+          note: 'win.hide() → no rAF render; page hidden tick simulates at power.hiddenSimHz; win.showInactive() → bounded planHiddenReconcile restored; points/world time read from the live page.',
+        });
+        console.log(`[selftest] ${tier}/${phase}: ${JSON.stringify(results[results.length - 1])}`);
+        continue;
+      }
       send('pb:selftest', {
         tier,
         phase,
@@ -522,6 +574,9 @@ async function selftest(seconds) {
         framing: SELFTEST_FRAMING,
         hour: Number.isFinite(SELFTEST_HOUR) ? SELFTEST_HOUR : undefined,
         yaw: Number.isFinite(SELFTEST_YAW) ? SELFTEST_YAW : undefined,
+        view: VIEW_FLAG,
+        focus: FOCUS_FLAG,
+        fpsCap: FPS_CAP_FLAG ?? undefined,
       });
       await sleep(2500);
       sampleMetrics(); // primes the per-process CPU counters
@@ -537,7 +592,12 @@ async function selftest(seconds) {
       const gpuFrames = frames.filter((f) => typeof f.gpuMs === 'number');
       const gpuMs = gpuFrames.length ? +(gpuFrames.reduce((s, f) => s + f.gpuMs, 0) / gpuFrames.length).toFixed(3) : null;
       const gpuMaxMs = gpuFrames.length ? +Math.max(...gpuFrames.map((f) => f.gpuMaxMs ?? 0)).toFixed(2) : null;
-      results.push({ tier, phase, fps: avg('fps'), frameMs: avg('frameMs'), frameP95Ms: avg('frameP95Ms'), frameMaxMs: +worst.toFixed(2), gpuMs, gpuMaxMs, simMs: avg('simMs'), renderMs: avg('renderMs'), calls: avg('calls'), triangles: avg('triangles'), heapMB: avg('heapMB'), ...m });
+      const lastFrame = frames.at(-1);
+      results.push({
+        tier, phase, fps: avg('fps'), frameMs: avg('frameMs'), frameP50Ms: avg('frameP50Ms'), frameP95Ms: avg('frameP95Ms'), frameP99Ms: avg('frameP99Ms'), frameMaxMs: +worst.toFixed(2), gpuMs, gpuMaxMs, simMs: avg('simMs'), renderMs: avg('renderMs'), calls: avg('calls'), triangles: avg('triangles'), heapMB: avg('heapMB'), ...m,
+        frameCap: lastFrame?.frameCap ?? null, powerMode: lastFrame?.powerMode ?? null,
+        camera: lastFrame?.camera ?? null, adaptive: lastFrame?.adaptive ?? null, world: lastFrame?.world ?? null, viewport: lastFrame?.viewport ?? null, dpr: lastFrame?.dpr ?? null, powerTargetFps: lastFrame?.powerTargetFps ?? null,
+      });
       const last = frames.at(-1);
       if (ONLY_WEATHER && last) Object.assign(results.at(-1), { surface: last.surface, surfaceEvents: last.surfaceEvents });
       if (phase === 'active') {
@@ -554,11 +614,15 @@ async function selftest(seconds) {
     at: new Date().toISOString(),
     secondsPerTier: seconds,
     ...(ONLY_WEATHER ? { weather: ONLY_WEATHER } : {}),
+    ...(WORLD_LAB ? { worldMode: 'connected-4-habitat' } : {}),
+    ...(VIEW_FLAG ? { view: VIEW_FLAG } : {}),
+    ...(FOCUS_FLAG ? { focus: FOCUS_FLAG } : {}),
+    ...(FPS_CAP_FLAG ? { fpsCap: FPS_CAP_FLAG } : {}),
     machine: { platform: process.platform, cpus: os.cpus().length, cpuModel: os.cpus()[0]?.model, totalMemGB: +(os.totalmem() / 2 ** 30).toFixed(1), electron: process.versions.electron, chrome: process.versions.chrome },
     gpu: gpu?.gpuDevice?.map((g) => ({ vendorId: g.vendorId, deviceId: g.deviceId, active: g.active })) ?? null,
     display: { size: d.size, scaleFactor: d.scaleFactor },
     window: win.getBounds(),
-    note: 'cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = user interacting (fpsActive), idle = ambient after adaptive.idleAfterSeconds (fpsIdle), background = deep idle after 6× that (fpsBackground). A hidden window renders nothing and simulates at adaptive.hiddenSimHz.',
+    note: 'cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.',
     firstFrameMs: firstStatsMs,
     results,
   };
@@ -655,7 +719,7 @@ async function e2eClickThrough() {
 
 // ─────────────────────────────────────────────────────────── boot
 app.whenReady().then(() => {
-  settings = SELFTEST ? {} : readJSON(userFile('settings.json'), {});
+  settings = SELFTEST && !flag('persist-settings') ? {} : readJSON(userFile('settings.json'), {});
   channel = resolveChannel();
   registerProtocol();
   ipc();

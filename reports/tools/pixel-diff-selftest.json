@@ -1,0 +1,10 @@
+{
+  "a": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-tool-selftest\\a.png",
+  "b": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-tool-selftest\\b.png",
+  "width": 64,
+  "height": 64,
+  "mismatchedPixels": 100,
+  "totalPixels": 4096,
+  "mismatchRatio": 0.0244140625,
+  "diffPath": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1600-tool-selftest\\diff.png"
+}

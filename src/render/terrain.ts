@@ -8,6 +8,7 @@
  */
 import * as THREE from 'three';
 import type { Content } from '../core/schema.ts';
+import { atmosphereFloating } from '../core/atmosphere.ts';
 import { type ResolvedTile, cellCenterLocal, cellSize, rotateLocal, waterOpenEdges, waterRect } from '../core/tiles.ts';
 import { pondProfile, tileWaterLayout, type Rect2D, type TileWaterLayout } from '../core/physical.ts';
 import { Rng, hashString } from '../core/rng.ts';
@@ -137,12 +138,20 @@ function shelfSlabsForRect(
 
 export function waterParams(content: Content, lib: MaterialLibrary): WaterParams {
   const w = content.environment.vfx.water;
-  const floating = content.environment.vfx.floating;
+  // A habitat may carry its own atmosphere profile (H03 Autumn Hollow): season look and water/debris values live in
+  // the scene file and override only this world's copy, leaving the shared environment content untouched.
+  const atmo = content.scene.atmosphere;
+  const floating = atmosphereFloating(content.environment.vfx.floating, atmo);
+  const ow = atmo?.water;
   return {
-    shallow: lib.color(w.shallow),
-    deep: lib.color(w.deep),
-    foam: lib.color(w.foam),
-    opacity: w.opacity,
+    shallow: lib.color(ow?.shallow ?? w.shallow),
+    deep: lib.color(ow?.deep ?? w.deep),
+    foam: lib.color(ow?.foam ?? w.foam),
+    opacity: ow?.opacity ?? w.opacity,
+    roughness: ow?.roughness ?? 0.18,
+    envMapIntensity: ow?.envIntensity ?? 0.9,
+    reflection: lib.color(ow?.reflectionColor ?? 'leaf_autumn_a'),
+    reflectionStrength: ow?.reflectionStrength ?? 0,
     waveSpeed: w.waveSpeed,
     waveScale: w.waveScale,
     rippleStrength: w.rippleStrength,

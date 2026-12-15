@@ -155,6 +155,40 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `stepping_stones` | decor | 0.05 | 1 | 5 | 5 to 200 | – | ok |
 | `whisperwood_pine` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
 | `placeholder_moonbell_tree` | tree | 3.35 | 1 | 335 | 300 to 700 | – | ok |
+| `sakura_retreat_tree` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
+| `bamboo_spring` | decor | 1.35 | 1 | 135 | 5 to 200 | – | ok |
+| `bamboo_cluster` | bush | 1.6 | 1 | 160 | 50 to 160 | – | ok |
+| `sakura_pavilion` | decor | 1.75 | 1 | 175 | 5 to 200 | – | ok |
+| `stone_lantern` | decor | 1.05 | 1 | 105 | 5 to 200 | – | ok |
+| `vermilion_bridge` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
+| `zen_sand_garden` | decor | 0.62 | 1 | 62 | 5 to 200 | – | ok |
+| `koi_pond_life` | water | 0.1 | 1 | 10 | 0 to 15 | – | ok |
+| `cozy_tea_hut` | decor | 1.18 | 1 | 118 | 5 to 200 | – | ok |
+| `sakura_blossom_cluster` | flower | 0.34 | 1 | 34 | 15 to 150 | – | ok |
+| `sakura_moss_mound` | flower | 0.28 | 1 | 28 | 15 to 150 | – | ok |
+| `sakura_garden_rocks` | decor | 0.32 | 1 | 32 | 5 to 200 | – | ok |
+| `sakura_ornamental_tree` | decor | 1.16 | 1 | 116 | 5 to 200 | – | ok |
+| `hybrid_tree_crystal` | tree | 3.5 | 1 | 350 | 300 to 700 | – | ok |
+| `hybrid_tree_frozen` | tree | 3.7 | 1 | 370 | 300 to 700 | – | ok |
+| `hybrid_tree_molten` | tree | 3.5 | 1 | 350 | 300 to 700 | – | ok |
+| `hybrid_tree_streampunk` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
+| `hybrid_tree_tropiary` | tree | 3.8 | 1 | 380 | 300 to 700 | – | ok |
+| `autumn_maple_tree` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
+| `autumn_golden_tree` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
+| `woodland_waterfall` | decor | 1.3 | 1 | 130 | 5 to 200 | – | ok |
+| `woodland_bridge` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
+| `hollow_log_retreat` | decor | 0.98 | 1 | 98 | 5 to 200 | – | ok |
+| `lantern_post` | decor | 1.1 | 1 | 110 | 5 to 200 | – | ok |
+| `pumpkin_patch` | decor | 0.45 | 1 | 45 | 5 to 200 | – | ok |
+| `rustic_fence` | decor | 0.32 | 1 | 32 | 5 to 200 | – | ok |
+| `tree_stump` | decor | 0.37 | 1 | 37 | 5 to 200 | – | ok |
+| `fallen_branch` | decor | 0.24 | 1 | 24 | 5 to 200 | – | ok |
+| `woodland_mushrooms` | decor | 0.32 | 1 | 32 | 5 to 200 | – | ok |
+| `acorn_forage` | decor | 0.24 | 1 | 24 | 5 to 200 | – | ok |
+| `autumn_rocks` | decor | 0.29 | 1 | 29 | 5 to 200 | – | ok |
+| `autumn_bush` | bush | 0.58 | 1 | 58 | 50 to 160 | – | ok |
+| `autumn_leaf_pile` | decor | 0.06 | 1 | 6 | 5 to 200 | – | ok |
+| `cattail_reeds` | bush | 0.62 | 1 | 62 | 50 to 160 | – | ok |
 <!-- bible:end object-scale-table -->
 
 Slot positions, footprints, anchors and particles of an object all scale with it, because the metric scale is folded into
@@ -178,7 +212,7 @@ framings, their zoom and their follow strength are content:
 | `cozy` | 2 | 0.6 |  |
 | `creature` | 3.2 | 0.9 |  |
 
-The desktop zoom range is [0.6, 6]; its camera revision is 3 (a framing saved under an older revision is dropped once).
+The desktop zoom range is [0.6, 6]; its camera revision is 4 (a framing saved under an older revision is dropped once).
 <!-- bible:end framing-table -->
 
 **Behind foliage: the creature-focus cutaway.** A creature under 1 m tall among trees 3 to 4 m tall is hidden by a crown

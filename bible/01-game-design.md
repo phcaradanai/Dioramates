@@ -50,8 +50,8 @@ The generated inventory below is the honest picture of how much content exists.
 |---|---|---|
 | Tile types | 9 | Modular, rotatable ground tiles |
 | Placed tiles (Golden Scene) | 9 | Curlet's Secret Garden |
-| Objects | 31 | Trees, bushes, rocks, flowers, mushrooms, log, water, decor |
-| Object variants | 40 | Cosmetic only (colour, finish, petals); never change footprint |
+| Objects | 65 | Trees, bushes, rocks, flowers, mushrooms, log, water, decor |
+| Object variants | 74 | Cosmetic only (colour, finish, petals); never change footprint |
 | Creature species | 1 | Curlet, the Fiddlehead Dumpling |
 | Creature colour variants | 8 | common 2, uncommon 2, rare 2, epic 1, legendary 1 |
 | Behaviours | 15 | Needs-driven utility AI |

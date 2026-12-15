@@ -729,6 +729,7 @@ export class GamePlayer implements PlayerApi {
     else if (key === 'sound') st.settings.sound = value as boolean;
     else if (key === 'clickThrough') st.settings.clickThrough = value as boolean;
     else if (key === 'alwaysOnTop') st.settings.alwaysOnTop = value as boolean;
+    else if (key === 'frameCap') st.settings.frameCap = value as PlayerSettings['frameCap'];
     if (key === 'quality') this.world.setQuality(QUALITY_TIER[value as PlayerSettings['quality']]);
     this.changed();
   }
@@ -983,6 +984,7 @@ export class GamePlayer implements PlayerApi {
       offline: this.offlineReport,
       settings: {
         quality: st.settings.quality ?? 'balanced',
+        frameCap: st.settings.frameCap ?? 'auto',
         sound: st.settings.sound,
         clickThrough: st.settings.clickThrough,
         alwaysOnTop: st.settings.alwaysOnTop,

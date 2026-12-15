@@ -1,0 +1,288 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T10:34:25.869Z",
+  "secondsPerTier": 4,
+  "weather": "autumn",
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = user interacting (fpsActive), idle = ambient after adaptive.idleAfterSeconds (fpsIdle), background = deep idle after 6× that (fpsBackground). A hidden window renders nothing and simulates at adaptive.hiddenSimHz.",
+  "firstFrameMs": 3065,
+  "results": [
+    {
+      "tier": "eco",
+      "phase": "active",
+      "fps": 22.73,
+      "frameMs": 196.82,
+      "frameP95Ms": 776.15,
+      "frameMaxMs": 3090.3,
+      "gpuMs": 38.537,
+      "gpuMaxMs": 145.61,
+      "simMs": 0.42,
+      "renderMs": 196.39,
+      "calls": 388.5,
+      "triangles": 1009182,
+      "heapMB": 87.38,
+      "cpuPercent": 2.9,
+      "memMB": 1276.3,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 142.8
+        },
+        "GPU": {
+          "cpu": 2,
+          "memMB": 599.9
+        },
+        "Utility": {
+          "cpu": 0.01,
+          "memMB": 45.8
+        },
+        "Tab": {
+          "cpu": 0.89,
+          "memMB": 487.9
+        }
+      },
+      "surface": {
+        "wetness": 0,
+        "water": 0,
+        "snow": 0,
+        "leaves": 0,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 0,
+          "grass": 0,
+          "stone": 0,
+          "water": 0,
+          "foliage": 0,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    },
+    {
+      "tier": "low",
+      "phase": "active",
+      "fps": 29.9,
+      "frameMs": 5.88,
+      "frameP95Ms": 7.85,
+      "frameMaxMs": 13,
+      "gpuMs": 6.05,
+      "gpuMaxMs": 12.84,
+      "simMs": 0.53,
+      "renderMs": 5.35,
+      "calls": 752.5,
+      "triangles": 1998294,
+      "heapMB": 85.47,
+      "cpuPercent": 3.1,
+      "memMB": 1186.6,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 145.1
+        },
+        "GPU": {
+          "cpu": 1.55,
+          "memMB": 565.5
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 45.8
+        },
+        "Tab": {
+          "cpu": 1.53,
+          "memMB": 430.2
+        }
+      },
+      "surface": {
+        "wetness": 0,
+        "water": 0,
+        "snow": 0,
+        "leaves": 0.0037265349271159895,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 0,
+          "grass": 0,
+          "stone": 0,
+          "water": 0,
+          "foliage": 0,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    },
+    {
+      "tier": "medium",
+      "phase": "active",
+      "fps": 59.8,
+      "frameMs": 5.87,
+      "frameP95Ms": 8.45,
+      "frameMaxMs": 10,
+      "gpuMs": 6.186,
+      "gpuMaxMs": 11.6,
+      "simMs": 0.41,
+      "renderMs": 5.46,
+      "calls": 767.5,
+      "triangles": 2004744,
+      "heapMB": 87.35,
+      "cpuPercent": 5.55,
+      "memMB": 1222.5,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 143.1
+        },
+        "GPU": {
+          "cpu": 2.87,
+          "memMB": 597.3
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 45.8
+        },
+        "Tab": {
+          "cpu": 2.67,
+          "memMB": 436.3
+        }
+      },
+      "surface": {
+        "wetness": 0,
+        "water": 0,
+        "snow": 0,
+        "leaves": 0.001271775994609925,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 0,
+          "grass": 0,
+          "stone": 0,
+          "water": 0,
+          "foliage": 0,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    },
+    {
+      "tier": "high",
+      "phase": "active",
+      "fps": 59.82,
+      "frameMs": 5.69,
+      "frameP95Ms": 7.55,
+      "frameMaxMs": 9.1,
+      "gpuMs": 6.124,
+      "gpuMaxMs": 11.37,
+      "simMs": 0.41,
+      "renderMs": 5.28,
+      "calls": 753,
+      "triangles": 2004658,
+      "heapMB": 88.75,
+      "cpuPercent": 5.4,
+      "memMB": 1228.7,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 144.2
+        },
+        "GPU": {
+          "cpu": 2.8,
+          "memMB": 600.7
+        },
+        "Utility": {
+          "cpu": 0,
+          "memMB": 45.8
+        },
+        "Tab": {
+          "cpu": 2.59,
+          "memMB": 437.9
+        }
+      },
+      "surface": {
+        "wetness": 0,
+        "water": 0,
+        "snow": 0,
+        "leaves": 0,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 0,
+          "grass": 0,
+          "stone": 0,
+          "water": 0,
+          "foliage": 0,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    }
+  ]
+}

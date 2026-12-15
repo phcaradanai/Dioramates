@@ -1,0 +1,89 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T14:18:22.710Z",
+  "secondsPerTier": 5,
+  "weather": "autumn",
+  "worldMode": "connected-4-habitat",
+  "view": "world",
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+  "firstFrameMs": 5763,
+  "results": [
+    {
+      "tier": "medium",
+      "phase": "hidden",
+      "hiddenWallSeconds": 3,
+      "visibilityBefore": "visible",
+      "visibilityDuring": "visible",
+      "visibilityAfter": "visible",
+      "pointsBefore": 48,
+      "pointsDuring": 49,
+      "pointsDuring2": 51,
+      "pointsAfter": 53,
+      "worldTimeBefore": 44.06619999998247,
+      "worldTimeDuring": 44.66619999998248,
+      "worldTimeDuring2": 47.16619999998252,
+      "worldTimeAfter": 49.05359999998244,
+      "hiddenSimHz": 2,
+      "maxCatchUpSeconds": 20,
+      "hiddenPlan": {
+        "simulatedSeconds": 3,
+        "missedSeconds": 0.0924000000059606,
+        "reconcileSeconds": 0.0924000000059606,
+        "droppedSeconds": 0,
+        "batchSeconds": 0.5,
+        "steps": 1
+      },
+      "hiddenStateDuring": {
+        "pageHidden": false,
+        "windowHidden": true,
+        "active": true,
+        "timerRunning": true
+      },
+      "hiddenStateAfter": {
+        "pageHidden": false,
+        "windowHidden": false,
+        "active": false,
+        "timerRunning": false
+      },
+      "note": "win.hide() → no rAF render; page hidden tick simulates at power.hiddenSimHz; win.showInactive() → bounded planHiddenReconcile restored; points/world time read from the live page."
+    }
+  ]
+}

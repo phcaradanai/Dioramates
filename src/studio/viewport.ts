@@ -92,6 +92,7 @@ export class Viewport {
   private stage: THREE.Mesh | null = null;
   private last = performance.now();
   private down: { x: number; y: number; onGizmo: boolean } | null = null;
+  private panDrag: { x: number; y: number; lx: number; ly: number; moved: boolean; button: number } | null = null;
   private hovering: PickResult = { kind: 'none' };
   private lastHover = 0;
   private raf = 0;
@@ -112,18 +113,21 @@ export class Viewport {
     const w = this.world;
 
     this.controls = new OrbitControls(w.camera, this.canvas);
+    // Fixed-perspective gameplay camera is the default. The orbit rig is an explicit Studio authoring tool only
+    // (legacy preset/capture/framing helpers call takeCamera()); it is never bound to normal viewport drag/zoom.
+    this.controls.enabled = false;
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.12;
     this.controls.maxPolarAngle = Math.PI * 0.495;
     this.controls.minDistance = 1.5;
     this.controls.maxDistance = 80;
-    this.controls.addEventListener('start', () => this.takeCamera());
+    this.controls.addEventListener('start', () => { if (this.world.cameraMode !== 'external') this.takeCamera(); });
 
     this.gizmo = new TransformControls(w.camera, this.canvas);
     this.gizmo.setSize(0.75);
     this.gizmo.addEventListener('dragging-changed', (e) => {
       const dragging = (e as unknown as { value: boolean }).value;
-      this.controls.enabled = !dragging;
+      this.controls.enabled = !dragging && this.world.cameraMode === 'external';
       if (!dragging) this.commitGizmo();
     });
     this.gizmo.addEventListener('objectChange', () => this.previewGizmo());
@@ -163,6 +167,13 @@ export class Viewport {
     this.canvas.addEventListener('pointerup', (e) => this.onUp(e));
     this.canvas.addEventListener('pointermove', (e) => this.onMove(e));
     this.canvas.addEventListener('pointerleave', () => (this.hovering = { kind: 'none' }));
+    this.canvas.addEventListener('wheel', (e) => {
+      if (this.world.cameraMode !== 'rig') return;
+      e.preventDefault();
+      const [x, y] = this.ndc(e);
+      this.world.worldCamera.zoomBy(Math.exp(e.deltaY * 0.0012), x, y);
+    }, { passive: false });
+    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     new ResizeObserver(() => this.resize()).observe(host);
     this.resize();
     this.rebuildOverlays();
@@ -173,13 +184,23 @@ export class Viewport {
   /** Hand the camera from the world's rig to the orbit controls (first user drag). */
   takeCamera(): void {
     if (this.world.cameraMode === 'external') return;
+    this.world.worldCamera.snap();
     this.controls.target.copy(this.world.cameraTarget);
     this.world.cameraMode = 'external';
+    this.controls.enabled = true;
     this.controls.update();
+  }
+
+  /** Leave Studio authoring orbit and return to the fixed-perspective World Camera (gameplay camera). */
+  releaseCamera(): void {
+    this.controls.enabled = false;
+    this.world.cameraMode = 'rig';
+    this.world.worldCamera.reset(true);
   }
 
   applyPreset(id: string): void {
     if (this.lineupOn) this.setLineup(false);
+    this.controls.enabled = false;
     this.world.rig.framing = 'diorama';
     this.world.cameraMode = 'rig';
     this.world.applyCameraPreset(id);
@@ -188,10 +209,12 @@ export class Viewport {
   /** Camera framing like the desktop's: follow the creature at a closer zoom. */
   setFraming(f: 'diorama' | 'cozy' | 'creature'): void {
     const w = this.world;
-    const preset = w.content.environment.camera.presets[w.content.environment.camera.default];
-    w.rig.framing = f;
-    w.rig.zoom = f === 'diorama' ? (preset?.zoom ?? 1) : (w.content.environment.camera.framings[f]?.zoom ?? 2);
+    this.controls.enabled = false;
     w.cameraMode = 'rig';
+    w.rig.framing = f;
+    if (f === 'creature' && w.agents[0]) w.worldCamera.focusCreature(w.agents[0].id, true, true);
+    else if (f === 'cozy') { w.worldCamera.reset(true); w.worldCamera.zoomTo(w.worldCamera.habitatHeight * 0.68, true); }
+    else w.worldCamera.reset(true);
   }
 
   frameSelection(): void {
@@ -269,17 +292,34 @@ export class Viewport {
 
   // ───────────────────────────────────────────── input
 
-  private ndc(e: PointerEvent): [number, number] {
+  private ndc(e: { clientX: number; clientY: number }): [number, number] {
     const r = this.canvas.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1];
   }
 
   private onDown(e: PointerEvent): void {
-    if (e.button !== 0) return;
-    this.down = { x: e.clientX, y: e.clientY, onGizmo: this.gizmo.axis !== null };
+    const onGizmo = this.gizmo.axis !== null;
+    if (e.button === 0) this.down = { x: e.clientX, y: e.clientY, onGizmo };
+    // In World Camera mode left/right drag pans the world (fixed yaw/pitch). OrbitControls stay disabled until an
+    // authoring tool explicitly calls takeCamera().
+    if (this.world.cameraMode === 'rig' && !onGizmo && (e.button === 0 || e.button === 2)) {
+      this.panDrag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, button: e.button };
+      this.canvas.setPointerCapture(e.pointerId);
+    }
   }
 
   private onMove(e: PointerEvent): void {
+    if (this.panDrag && e.buttons) {
+      const d = this.panDrag;
+      const dx = e.clientX - d.lx, dy = e.clientY - d.ly;
+      d.lx = e.clientX; d.ly = e.clientY;
+      if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) d.moved = true;
+      if (d.moved) {
+        this.world.worldCamera.panByPixels(dx, dy);
+        this.canvas.style.cursor = 'grabbing';
+      }
+      return;
+    }
     if (e.buttons) return;
     const [x, y] = this.ndc(e);
     this.hovering = this.world.pick(x, y);
@@ -287,6 +327,13 @@ export class Viewport {
   }
 
   private onUp(e: PointerEvent): void {
+    if (this.panDrag) {
+      const p = this.panDrag;
+      this.panDrag = null;
+      if (this.canvas.hasPointerCapture(e.pointerId)) this.canvas.releasePointerCapture(e.pointerId);
+      this.canvas.style.cursor = '';
+      if (p.moved) { this.down = null; return; }
+    }
     const d = this.down;
     this.down = null;
     if (!d || d.onGizmo || e.button !== 0) return;

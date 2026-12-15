@@ -172,6 +172,45 @@
       "group": "ui",
       "role": "Neutral base for materials whose hue comes from vertex/instance colours"
     },
-    "night_grade": { "hex": "#8E9EFF", "group": "light", "role": "Moonlight grade tint (environment.nightGrade)" }
+    "night_grade": { "hex": "#8E9EFF", "group": "light", "role": "Moonlight grade tint (environment.nightGrade)" },
+    "vermilion_wood": {
+      "hex": "#D47A6C",
+      "group": "terrain",
+      "role": "Vermilion painted wood (bridge, pavilion frames)"
+    },
+    "vermilion_wood_dark": {
+      "hex": "#B85F54",
+      "group": "terrain",
+      "role": "Vermilion shaded wood (rails, stringers, posts)"
+    },
+    "roof_slate": { "hex": "#948E99", "group": "terrain", "role": "Warm slate roof tiles" },
+    "roof_slate_dark": { "hex": "#78727E", "group": "terrain", "role": "Slate roof ridges and shadow ribs" },
+    "roof_coral": { "hex": "#DC9A84", "group": "terrain", "role": "Dusty coral tea-hut roof planks" },
+    "roof_coral_dark": { "hex": "#C57D6B", "group": "terrain", "role": "Coral roof ribs and shaded underside" },
+    "plaster_cream": { "hex": "#F4E7CE", "group": "terrain", "role": "Warm cream plaster wall and paper panels" },
+    "bamboo_green": { "hex": "#9CB86A", "group": "flora", "role": "Bamboo culm green" },
+    "bamboo_dark": { "hex": "#76924C", "group": "flora", "role": "Bamboo nodes, shaded culms" },
+    "bamboo_leaf": { "hex": "#B5D181", "group": "flora", "role": "Bamboo leaf blades" },
+    "basin_stone": { "hex": "#CFC6B5", "group": "terrain", "role": "Warm beige basin and lantern stone" },
+    "basin_stone_dark": { "hex": "#B0A796", "group": "terrain", "role": "Shaded basin stone and carving accents" },
+    "zen_sand": { "hex": "#EFE0BF", "group": "terrain", "role": "Raked zen garden sand" },
+    "zen_sand_dark": { "hex": "#DCC9A5", "group": "terrain", "role": "Raked sand furrows and shadow ridges" },
+    "koi_white": { "hex": "#FFF4E8", "group": "flora", "role": "Koi pearl-white body" },
+    "koi_orange": { "hex": "#F28B62", "group": "flora", "role": "Koi orange-red patches and fins" },
+    "koi_dark": { "hex": "#4A3D3C", "group": "flora", "role": "Koi eyes and mouth ink" },
+    "pumpkin_orange": { "hex": "#F39A4E", "group": "flora", "role": "Pumpkin main body" },
+    "pumpkin_orange_dark": { "hex": "#DD7E3A", "group": "flora", "role": "Pumpkin ribs and shaded lobes" },
+    "pumpkin_stem": { "hex": "#86A05B", "group": "flora", "role": "Pumpkin/vine stems" },
+    "rope_tan": { "hex": "#D9B98A", "group": "terrain", "role": "Bridge and lantern-post rope" },
+    "acorn_nut": { "hex": "#D8A35D", "group": "flora", "role": "Acorn nut body" },
+    "acorn_cap": { "hex": "#8E5E42", "group": "flora", "role": "Acorn cap and texture" },
+    "hollow_bark_shadow": {
+      "hex": "#5F4237",
+      "group": "terrain",
+      "role": "Deep interior of hollow log and bark creases"
+    },
+    "autumn_water_shallow": { "hex": "#86D2D4", "group": "water", "role": "Autumn pond edge / waterfall sheet" },
+    "autumn_water_deep": { "hex": "#4B9FB4", "group": "water", "role": "Autumn pond centre" },
+    "autumn_water_foam": { "hex": "#FFF4DD", "group": "water", "role": "Warm foam and ripple highlights" }
   }
 }

@@ -23,7 +23,7 @@ import type { PocketWorld } from '../../world/world.ts';
 import { createFakeApi, type FakePlayerApi } from './fakeApi.ts';
 import {
   DOCK, type PanelId, affordState, collectionStats, eggProgress, eggSummary, emoteLine, fmtClock, fmtOffline,
-  fmtPoints, fmtRate, hatchCard, namedGreeting, onboardingCard, placementCellKey, qualityChoices, rarityRank,
+  fmtPoints, fmtRate, frameLimitChoices, hatchCard, namedGreeting, onboardingCard, placementCellKey, qualityChoices, rarityRank,
   shopSections, sortCollectionSlots,
 } from './viewModel.ts';
 import './ui.css';
@@ -562,6 +562,22 @@ export function mountPlayerUi(world: PocketWorld, api: PlayerApi): void {
     }
     row.appendChild(chips);
     sheet.appendChild(row);
+    const fh = el('div', 'pb-section');
+    fh.textContent = 'Frame limit';
+    sheet.appendChild(fh);
+    const frow = el('div', 'pb-row');
+    const fchips = el('div', 'pb-chips');
+    const currentCap = v.settings.frameCap ?? 'auto';
+    for (const f of frameLimitChoices()) {
+      const c = el('button');
+      c.textContent = f.label;
+      c.title = f.hint;
+      c.setAttribute('aria-pressed', currentCap === f.value ? 'true' : 'false');
+      c.addEventListener('click', () => setSetting('frameCap', f.value));
+      fchips.appendChild(c);
+    }
+    frow.appendChild(fchips);
+    sheet.appendChild(frow);
     for (const [key, label] of [['sound', 'Sound'], ['clickThrough', 'Click-through'], ['alwaysOnTop', 'Always on top']] as const) {
       const r = el('div', 'pb-row');
       const grow = el('div', 'pb-grow');
@@ -605,6 +621,7 @@ export function mountPlayerUi(world: PocketWorld, api: PlayerApi): void {
     if (key === 'quality') desktop?.saveSettings({ quality: value === 'eco' ? 'eco' : value === 'high' ? 'high' : 'medium' });
     if (key === 'clickThrough') desktop?.saveSettings({ clickThrough: value ? 'smart' : 'never' });
     if (key === 'alwaysOnTop') desktop?.saveSettings({ alwaysOnTop: !!value });
+    if (key === 'frameCap') desktop?.saveSettings({ frameCap: value });
     tone(660, 0, 0.06, 'triangle', 0.025);
   }
 

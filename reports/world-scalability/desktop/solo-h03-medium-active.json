@@ -1,0 +1,183 @@
+{
+  "kind": "perf-desktop",
+  "at": "2026-12-15T14:14:55.361Z",
+  "secondsPerTier": 8,
+  "weather": "clear",
+  "machine": {
+    "platform": "win32",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+    "totalMemGB": 31.1,
+    "electron": "45.7.0",
+    "chrome": "156.0.8078.129"
+  },
+  "gpu": [
+    {
+      "vendorId": 4098,
+      "deviceId": 4372,
+      "active": false
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "active": false
+    },
+    {
+      "vendorId": 4130,
+      "deviceId": 6128,
+      "active": false
+    }
+  ],
+  "display": {
+    "size": {
+      "width": 1920,
+      "height": 1200
+    },
+    "scaleFactor": 1
+  },
+  "window": {
+    "x": 1442,
+    "y": 704,
+    "width": 460,
+    "height": 430
+  },
+  "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+  "firstFrameMs": 3354,
+  "results": [
+    {
+      "tier": "medium",
+      "phase": "active",
+      "fps": 59.95,
+      "frameMs": 7.82,
+      "frameP50Ms": 7.98,
+      "frameP95Ms": 10.06,
+      "frameP99Ms": 11.14,
+      "frameMaxMs": 13.1,
+      "gpuMs": 4.69,
+      "gpuMaxMs": 9.03,
+      "simMs": 1.05,
+      "renderMs": 6.77,
+      "calls": 802,
+      "triangles": 1038724,
+      "heapMB": 53.13,
+      "cpuPercent": 6.85,
+      "memMB": 892.4,
+      "byType": {
+        "Browser": {
+          "cpu": 0.01,
+          "memMB": 134.9
+        },
+        "GPU": {
+          "cpu": 3.45,
+          "memMB": 367.1
+        },
+        "Utility": {
+          "cpu": 0.01,
+          "memMB": 47.6
+        },
+        "Tab": {
+          "cpu": 3.37,
+          "memMB": 342.8
+        }
+      },
+      "frameCap": null,
+      "powerMode": "active",
+      "camera": {
+        "projection": "orthographic",
+        "yawDeg": 45,
+        "pitchDeg": 33,
+        "target": [
+          0.5635618788420673,
+          0,
+          -0.4316934172172844
+        ],
+        "viewHeight": 10.275114763618896,
+        "desiredViewHeight": 10.275114763618896,
+        "profile": "habitat",
+        "visibleTiles": 9,
+        "totalChunks": 9,
+        "activeHabitatId": "autumn-hollow",
+        "followId": null,
+        "zoom": 1,
+        "pixelsPerMetre": 41.849,
+        "habitatHeight": 10.275,
+        "worldHeight": 10.275,
+        "closeHeight": 5.343,
+        "minHeight": 4.007,
+        "maxHeight": 16.44,
+        "viewport": [
+          460,
+          430
+        ],
+        "state": {
+          "version": 1,
+          "x": 0.564,
+          "z": -0.432,
+          "viewHeight": 10.275
+        }
+      },
+      "adaptive": {
+        "profile": "habitat",
+        "visibleChunks": 9,
+        "totalChunks": 9,
+        "visibleHabitats": 1,
+        "totalHabitats": 1,
+        "lod0": 69,
+        "lod1": 0,
+        "lod2": 0,
+        "culledChunks": 0,
+        "shadowCasters": 376,
+        "shadowsAllowed": true,
+        "postEnabled": true,
+        "particleScale": 1,
+        "vegetationScale": 1,
+        "activeHabitatId": "autumn-hollow",
+        "simulation": {
+          "high": 0,
+          "reduced": 0,
+          "dormant": 0
+        },
+        "agents": [],
+        "overviewActive": false,
+        "overviewReason": "none"
+      },
+      "world": {
+        "mode": "solo",
+        "habitats": 1,
+        "tiles": 9,
+        "creatures": 0
+      },
+      "viewport": [
+        460,
+        430
+      ],
+      "dpr": 1,
+      "powerTargetFps": 60,
+      "surface": {
+        "wetness": 0,
+        "water": 0,
+        "snow": 0,
+        "leaves": 0.3230004843265071,
+        "deformation": 0
+      },
+      "surfaceEvents": {
+        "rainHits": {
+          "soil": 0,
+          "grass": 0,
+          "stone": 0,
+          "water": 0,
+          "foliage": 0,
+          "roof": 0,
+          "creature": 0
+        },
+        "step": 0,
+        "land": 0,
+        "rest": 0,
+        "splashes": 0,
+        "powder": 0,
+        "grass": 0,
+        "displaced": 0
+      }
+    }
+  ]
+}

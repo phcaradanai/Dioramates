@@ -43,4 +43,10 @@ a `Date:` line and the sections Context, Decision, Consequences. The index below
 | [0031](0031-creature-base-capabilities.md) | Keep creature motion, anatomy, and presentation separate | provisional (C01 only) |
 | [0032](0032-collection-ownership-and-placement.md) | Catalog designs, owned copies, and active placements are separate | provisional (playtest rules; no production artwork approval) |
 | [0033](0033-egg-rolls-approved-native-variants.md) | Creature Egg rolls approved native variants only; the registry is the single source | accepted (technical; no artwork approval is implied by this decision) |
+| [0034](0034-sakura-retreat-habitat-02.md) | Sakura Retreat (Habitat 02) — modular pastel Japanese garden on the shared runtime | accepted (technical); artistic direction provisional pending owner review. |
+| [0035](0035-owner-tree-library-mandatory-reuse.md) | Owner tree library is primary; inspect, reuse and optimize before creating vegetation | accepted (owner directive, 2026-12-15). |
+| [0036](0036-continuous-video-learning-and-admission-gate.md) | Incremental video learning, evidence-based skill/tool admission, and the first admitted additions | accepted (workflow and technical controls); art/prototypes remain provisional. |
+| [0037](0037-autumn-hollow-atmosphere-and-reflection.md) | Autumn Hollow (H03) — per-habitat atmosphere profile and efficient water sheen | proposed / provisional implementation evidence (no human approval implied) |
+| [0038](0038-orthographic-world-camera-and-chunked-world.md) | Orthographic fixed-perspective world camera and chunked 4-habitat world | proposed / implemented provisionally (no human art approval implied) |
+| [0039](0039-adaptive-runtime-and-desktop-power.md) | Centralised adaptive rendering/simulation policy and desktop power modes | proposed / implemented provisionally (no human art approval implied) |
 <!-- bible:end adr-index -->

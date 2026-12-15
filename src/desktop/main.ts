@@ -4,7 +4,7 @@
  * Same PocketWorld as the Studio; this file only adds the desktop policy: frame limiting, adaptive
  * quality, smart click-through hit testing, gentle input, the dewdrop HUD and live content reload.
  */
-import { fetchContent, SECTION_KEYS } from '../core/content.ts';
+import { fetchContent, fetchWorldContent, SECTION_KEYS } from '../core/content.ts';
 import type { Content, SectionKey } from '../core/schema.ts';
 import type { SaveState } from '../core/economy.ts';
 import { clamp } from '../core/rng.ts';
@@ -14,11 +14,17 @@ import type { CreatureAgent } from '../world/agent.ts';
 import { initPhysics } from '../world/characterPhysics.ts';
 import { preloadPropModels } from '../render/propModels.ts';
 import { mountPlayerUi, playerApiFor } from './player/index.ts';
+import {
+  classifyPowerMode, effectivePower, frameDue, planHiddenReconcile, powerModeForPhase, parseFrameCap,
+  type LegacyPhase, type PowerMode,
+} from '../core/runtimePolicy.ts';
+import { parseCameraState } from '../core/worldCameraMath.ts';
+import type { WorldViewProfile } from '../core/worldCameraMath.ts';
 
-type Phase = 'active' | 'idle' | 'background';
+type Phase = LegacyPhase | PowerMode;
 type WeatherScenario = 'clear' | 'rain' | 'autumn' | 'snow';
 interface Channel { requested: string; active: 'working' | 'approved'; fallback: boolean }
-interface Settings { framing?: Framing; zoom?: number; cameraRev?: number; quality?: string; backdrop?: string; clock?: 'accelerated' | 'local'; scene?: string; [k: string]: unknown }
+interface Settings { framing?: Framing; zoom?: number; cameraRev?: number; cameraState?: unknown; quality?: string; frameCap?: string | number; backdrop?: string; clock?: 'accelerated' | 'local'; scene?: string; [k: string]: unknown }
 interface Init { settings: Settings; save: SaveState | null; channel: Channel; selftest: number; platform: string; version: string }
 interface DesktopApi {
   init(): Promise<Init>;
@@ -32,7 +38,8 @@ interface DesktopApi {
   openMenu(): void;
   onContentChanged(cb: (d: { files: string[]; channel: Channel }) => void): () => void;
   onSettings(cb: (s: Settings) => void): () => void;
-  onSelftest(cb: (d: { tier: string; phase: Phase; weather?: WeatherScenario; framing?: Framing; hour?: number; yaw?: number }) => void): () => void;
+  onWindowHidden?(cb: (hidden: boolean) => void): () => void;
+  onSelftest(cb: (d: { tier: string; phase: Phase; weather?: WeatherScenario; framing?: Framing; hour?: number; yaw?: number; view?: string; focus?: string; fpsCap?: string }) => void): () => void;
 }
 
 const api = (window as unknown as { pbDesktop?: DesktopApi }).pbDesktop;
@@ -71,7 +78,9 @@ let channel = init.channel;
 const contentBase = () => (location.protocol === 'pb:' ? 'pb://app/content/' : channel.active === 'approved' ? '/approved/' : '/content/');
 
 const activeSceneId = () => params.get('scene') ?? (typeof settings.scene === 'string' ? settings.scene : undefined);
-const first = await fetchContent(contentBase(), undefined, activeSceneId());
+/** `?world=lab` (or `--world=lab` in the packaged shell) loads the four-habitat, 36-tile connected stress world. */
+const worldMode = params.get('world') === 'lab' || params.get('world') === '4' || params.get('world') === 'stress';
+const first = worldMode ? await fetchWorldContent(contentBase()) : await fetchContent(contentBase(), undefined, activeSceneId());
 if (!first.content) {
   $badge.textContent = 'Content invalid: ' + first.issues.map((i) => `${i.section}: ${i.message}`).join(' · ');
   $badge.classList.add('show', 'error');
@@ -79,6 +88,7 @@ if (!first.content) {
 }
 let content: Content = first.content;
 let lastRaw = first.raw;
+const worldComposition = 'composition' in first ? first.composition ?? null : null;
 await Promise.all([initPhysics(), preloadPropModels(content)]);
 
 const devRoster = import.meta.env.DEV && !api && (params.get('families') === 'seven' || params.get('stress') === '12')
@@ -95,7 +105,7 @@ const devRoster = import.meta.env.DEV && !api && (params.get('families') === 'se
   : undefined;
 const world = new PocketWorld({ canvas, content, mode: 'desktop', transparent: true, tier: 'medium', save: init.save ?? undefined, devCreatureRoster: devRoster });
 if (devRoster) console.info(`[pb] development roster: ${devRoster.length} families (${params.get('stress') === '12' ? '12-creature stress' : 'seven-family'})`);
-(window as unknown as Record<string, unknown>).pb = { world };
+(window as unknown as Record<string, unknown>).pb = { world, worldMode, worldComposition, runtime: { power: null as unknown, adaptive: null as unknown } };
 
 // An unreadable save never blocks play: the world started fresh, keep a copy of what could not be parsed.
 if (world.saveCorrupt) {
@@ -108,17 +118,17 @@ if (world.saveCorrupt) {
 const TIER_ORDER = ['eco', 'low', 'medium', 'high'];
 let autoQuality = true;
 let forcedPhase: Phase | null = null;
+/** Selftest-only frame-cap override, kept separate from shell settings broadcasts (which do not know about it). */
+let forcedFrameCap: string | undefined;
+let cameraBooted = false;
+let lastCamRev = -1;
+let lastCamSaveAt = 0;
 
 function applySettings(): void {
   const d = content.desktop;
   // The in-game quality setting (player save) wins over the shell profile default.
   const pq = world.ledger.state.settings?.quality;
   const playerQuality = pq ? ({ eco: 'eco', balanced: 'medium', high: 'high' } as const)[pq] : null;
-  // A saved camera from an older framing default is reset once; later choices carry the revision.
-  const mine = settings.cameraRev === d.camera.revision;
-  world.rig.framing = (mine ? settings.framing : undefined) ?? d.camera.framing;
-  world.rig.zoom = clamp((mine ? settings.zoom : undefined) ?? d.camera.zoom, d.camera.zoomRange[0], d.camera.zoomRange[1]);
-  if (!mine) saveSettings({ cameraRev: d.camera.revision, framing: world.rig.framing, zoom: +world.rig.zoom.toFixed(3) });
   const q = playerQuality ?? settings.quality ?? d.quality.default;
   autoQuality = q === 'auto' || !d.quality.tiers[q];
   if (!autoQuality && world.tierId !== q) world.setQuality(q);
@@ -126,6 +136,47 @@ function applySettings(): void {
   if (world.backdropKey !== backdrop) world.setBackdrop(backdrop);
   world.clock.mode = settings.clock === 'local' ? 'local' : content.environment.clock.mode;
   updateBadge();
+}
+
+/** Camera framing presets are now World Camera focus targets: diorama → habitat view, cozy → closer habitat, creature → follow. */
+function cameraForFraming(f: Framing | undefined): void {
+  const wc = world.worldCamera;
+  if (f === 'creature' && world.agents[0]) wc.focusCreature(world.agents[0].id, true, true);
+  else if (f === 'cozy') { wc.reset(true); wc.zoomTo(wc.habitatHeight * 0.68, true); }
+  else wc.reset(true);
+  world.rig.framing = f ?? 'diorama';
+  world.rig.zoom = wc.zoom;
+}
+
+/**
+ * Restore the saved World Camera state (Bible 16 §4 save/restore) or open at the approved default framing. A saved
+ * state from an older camera revision is dropped once; the orthographic revision therefore invalidates perspective
+ * framing/zoom values from before this milestone.
+ */
+function bootCamera(): void {
+  const d = content.desktop;
+  const mine = settings.cameraRev === d.camera.revision;
+  const saved = mine ? parseCameraState(settings.cameraState) : null;
+  if (saved) {
+    world.worldCamera.restoreState(saved, true);
+    world.rig.framing = (mine ? settings.framing : undefined) ?? d.camera.framing;
+  } else {
+    cameraForFraming((mine ? settings.framing : undefined) ?? d.camera.framing);
+    saveSettings({ cameraRev: d.camera.revision, framing: world.rig.framing, zoom: +world.worldCamera.zoom.toFixed(3), cameraState: world.worldCamera.saveState() });
+  }
+  cameraBooted = true;
+  lastCamRev = world.worldCamera.revision;
+}
+
+function persistCameraIfChanged(now: number): void {
+  if (!cameraBooted) return;
+  const wc = world.worldCamera;
+  if (wc.revision === lastCamRev || now - lastCamSaveAt < 160) return;
+  lastCamRev = wc.revision;
+  lastCamSaveAt = now;
+  saveSettings({ cameraRev: content.desktop.camera.revision, cameraState: wc.saveState(), zoom: +wc.zoom.toFixed(3) });
+  const pb = (window as unknown as { pb?: { runtime?: { camera?: unknown } } }).pb;
+  if (pb?.runtime) pb.runtime.camera = wc.probe();
 }
 
 function updateBadge(): void {
@@ -142,7 +193,7 @@ function saveSettings(patch: Settings): void {
 
 applySettings();
 world.resize(innerWidth, innerHeight);
-world.snapCamera();
+bootCamera();
 world.prewarm(); // every shader the day and night need, compiled now rather than at the first dusk
 addEventListener('resize', () => world.resize(innerWidth, innerHeight));
 
@@ -249,7 +300,8 @@ let lastInteraction = performance.now();
 let hit = false;
 let hoverAgent: CreatureAgent | null = null;
 let lastPick = 0;
-let drag: { sx: number; sy: number; lx: number; ly: number; moved: boolean; id: number } | null = null;
+let drag: { sx: number; sy: number; lx: number; ly: number; moved: boolean; id: number; button: number; windowDrag: boolean } | null = null;
+let suppressContextMenuUntil = 0;
 const ndc = (e: PointerEvent | MouseEvent) => [(e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1] as const;
 
 function setHit(v: boolean): void {
@@ -266,8 +318,10 @@ canvas.addEventListener('pointermove', (e) => {
     drag.ly = e.screenY;
     if (!drag.moved && Math.hypot(e.screenX - drag.sx, e.screenY - drag.sy) > 5) drag.moved = true;
     if (drag.moved) {
-      if (api) api.moveBy(dx, dy);
-      else world.rig.yaw -= dx * 0.4; // browser preview: drag orbits instead of moving a window
+      // Free world pan with the fixed World Camera. Moving the companion window stays available on Alt+drag (and on
+      // the HUD grip) so panning the world never fights window placement. There is no rotation gesture.
+      if (drag.windowDrag) { if (api) api.moveBy(dx, dy); }
+      else world.worldCamera.panByPixels(dx, dy);
       canvas.style.cursor = 'grabbing';
     }
     lastInteraction = performance.now();
@@ -292,14 +346,15 @@ canvas.addEventListener('pointerleave', () => {
   setHit(false);
 });
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 && e.button !== 2) return;
   // a fresh pick on the press: the creature may have walked under a cursor that has not moved since the last hover test
   const [x, y] = ndc(e);
   const p = world.pick(x, y);
   hoverAgent = p.kind === 'creature' ? p.agent : null;
   setHit(p.kind !== 'none' || world.backdropKey !== 'transparent');
   if (!hit) return;
-  drag = { sx: e.screenX, sy: e.screenY, lx: e.screenX, ly: e.screenY, moved: false, id: e.pointerId };
+  // Left drag pans the world; Alt+left drag moves the desktop window; right drag also pans (menu opens on right click).
+  drag = { sx: e.screenX, sy: e.screenY, lx: e.screenX, ly: e.screenY, moved: false, id: e.pointerId, button: e.button, windowDrag: e.button === 0 && !!api && e.altKey };
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointercancel', () => {
@@ -312,7 +367,8 @@ canvas.addEventListener('pointerup', (e) => {
   if (!d) return;
   if (canvas.hasPointerCapture(d.id)) canvas.releasePointerCapture(d.id);
   lastInteraction = performance.now();
-  if (d.moved) return;
+  if (d.moved) { if (d.button === 2) suppressContextMenuUntil = performance.now() + 300; return; }
+  if (d.button !== 0) return;
   const [x, y] = ndc(e);
   const p = world.pick(x, y);
   if (p.kind === 'creature') world.poke(p.agent);
@@ -328,33 +384,50 @@ canvas.addEventListener('wheel', (e) => {
     api.resizeBy(e.deltaY < 0 ? 1.06 : 1 / 1.06);
     return;
   }
-  const r = content.desktop.camera.zoomRange;
-  world.rig.zoom = clamp(world.rig.zoom * Math.exp(-e.deltaY * 0.0012), r[0], r[1]);
-  saveSettings({ zoom: +world.rig.zoom.toFixed(3) });
+  const [nx, ny] = ndc(e);
+  // Cursor-centred orthographic zoom: the world point under the pointer stays under the pointer.
+  world.worldCamera.zoomBy(Math.exp(e.deltaY * 0.0012), nx, ny);
 }, { passive: false });
 canvas.addEventListener('dblclick', () => {
-  const order: Framing[] = ['diorama', 'cozy', 'creature'];
-  const next = order[(order.indexOf(world.rig.framing) + 1) % order.length];
-  world.rig.framing = next;
-  const r = content.desktop.camera.zoomRange;
-  world.rig.zoom = clamp(content.environment.camera.framings[next]?.zoom ?? world.rig.zoom, r[0], r[1]);
-  saveSettings({ framing: next, zoom: +world.rig.zoom.toFixed(3) });
+  lastInteraction = performance.now();
+  cameraForFraming('diorama');
 });
 canvas.addEventListener('contextmenu', (e) => {
   e.preventDefault();
+  if (performance.now() < suppressContextMenuUntil) return;
   api?.openMenu();
 });
 
+// Keyboard navigation: Home/0 reset, 1 close-up, 2 habitat view, 3 world overview, Tab/Shift+Tab focus creatures,
+// arrows or WASD pan. No key or gesture rotates or tilts the camera.
+addEventListener('keydown', (e) => {
+  const t = e.target as HTMLElement | null;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  const wc = world.worldCamera;
+  const k = e.key.toLowerCase();
+  const step = Math.max(26, Math.min(innerWidth, innerHeight) * 0.08);
+  let handled = true;
+  if (k === 'home' || k === '0') wc.reset();
+  else if (k === '1') wc.setProfile('close');
+  else if (k === '2') wc.setProfile('habitat');
+  else if (k === '3' || k === 'w' && e.shiftKey) wc.setProfile('world');
+  else if (k === 'tab' && world.agents.length) {
+    const ids = world.agents.map((a) => a.id);
+    const i = wc.followId ? ids.indexOf(wc.followId) : -1;
+    const next = ids[(i + (e.shiftKey ? -1 + ids.length : 1)) % ids.length];
+    wc.focusCreature(next, true); world.rig.framing = 'creature';
+  } else if (k === 'arrowleft' || k === 'a') wc.panByPixels(step, 0);
+  else if (k === 'arrowright' || k === 'd') wc.panByPixels(-step, 0);
+  else if (k === 'arrowup' || k === 'w') wc.panByPixels(0, step);
+  else if (k === 'arrowdown' || k === 's') wc.panByPixels(0, -step);
+  else handled = false;
+  if (handled) { lastInteraction = performance.now(); e.preventDefault(); showHud(1.5); }
+});
+
 // ───────────────────────────────────────────── frame policy + adaptive quality
-function phaseNow(now: number): Phase {
-  if (forcedPhase) return forcedPhase;
-  const idleAfter = content.desktop.adaptive.idleAfterSeconds * 1000;
-  const since = now - lastInteraction;
-  return since < idleAfter ? 'active' : since < idleAfter * 6 ? 'idle' : 'background';
-}
-function fpsFor(phase: Phase): number {
-  const t = world.tier;
-  return phase === 'active' ? t.fpsActive : phase === 'idle' ? t.fpsIdle : t.fpsBackground;
+function powerNow(now: number): { mode: PowerMode; fps: number; intervalMs: number; simulating: boolean } {
+  const mode: PowerMode = forcedPhase ? powerModeForPhase(forcedPhase) : classifyPowerMode(isHidden(), (now - lastInteraction) / 1000, content.desktop.power);
+  return effectivePower(mode, content.desktop.power, world.tier, forcedFrameCap ?? settings.frameCap);
 }
 
 const win = { frames: 0, sim: 0, render: 0, start: performance.now(), calm: 0 };
@@ -362,14 +435,14 @@ const second = { frames: 0, sim: 0, render: 0, start: performance.now(), n: 0 };
 /** CPU ms of each frame of the current second, for the p95 and the worst frame (frame-time stability, not just the mean). Reused: no allocation per frame. */
 const frameTimes = new Float32Array(240);
 let lastFrame = performance.now();
-let phase: Phase = 'active';
+let phase: PowerMode = 'active';
 
 function adapt(now: number): void {
   const a = content.desktop.adaptive;
   if (now - win.start < a.sampleSeconds * 1000) return;
   const frameMs = (win.sim + win.render) / Math.max(1, win.frames);
   const fps = (win.frames * 1000) / (now - win.start);
-  const target = fpsFor(phase);
+  const target = powerNow(now).fps;
   if (autoQuality && a.enabled && !forcedPhase) {
     const i = TIER_ORDER.indexOf(world.tierId);
     if ((frameMs > a.downshiftFrameMs || fps < target * 0.75) && i > 0) {
@@ -394,10 +467,15 @@ function report(now: number): void {
   const n = Math.min(second.n, frameTimes.length);
   const sorted = frameTimes.subarray(0, n).sort();
   const gpu = world.gpu.drain();
+  const power = powerNow(now);
+  const adaptive = world.adaptive.probe();
+  const camera = world.worldCamera.probe();
   const stats = {
     gpuMs: Number.isFinite(gpu.meanMs) ? +gpu.meanMs.toFixed(3) : null,
     gpuMaxMs: Number.isFinite(gpu.maxMs) ? +gpu.maxMs.toFixed(3) : null,
+    frameP50Ms: n ? +sorted[Math.min(n - 1, Math.floor(n * 0.5))].toFixed(3) : 0,
     frameP95Ms: n ? +sorted[Math.min(n - 1, Math.floor(n * 0.95))].toFixed(3) : 0,
+    frameP99Ms: n ? +sorted[Math.min(n - 1, Math.floor(n * 0.99))].toFixed(3) : 0,
     frameMaxMs: n ? +sorted[n - 1].toFixed(3) : 0,
     fps: +((frames * 1000) / (now - second.start)).toFixed(1),
     frameMs: +((second.sim + second.render) / Math.max(1, frames)).toFixed(3),
@@ -408,10 +486,22 @@ function report(now: number): void {
     heapMB: mem ? +(mem.usedJSHeapSize / 2 ** 20).toFixed(1) : 0,
     tier: world.tierId,
     phase,
+    powerMode: phase,
+    powerTargetFps: power.fps,
+    frameCap: parseFrameCap(forcedFrameCap ?? settings.frameCap),
+    viewport: [innerWidth, innerHeight],
+    dpr: window.devicePixelRatio || 1,
+    camera,
+    adaptive,
+    world: { mode: worldMode ? 'connected-4-habitat' : 'solo', habitats: world.habitats.length, tiles: world.chunks.length, creatures: world.agents.length },
+    hiddenPlan: lastHiddenPlan,
     points: world.ledger.state.points,
     ...(init.selftest ? { surface: world.surface.summary(), surfaceEvents: world.surfaceEvents } : {}),
   };
   (window as unknown as Record<string, unknown>).pbStats = stats;
+  const pb = (window as unknown as { pb?: { runtime?: { camera?: unknown; adaptive?: unknown; power?: unknown; hiddenPlan?: unknown } } }).pb;
+  if (pb?.runtime) { pb.runtime.camera = camera; pb.runtime.adaptive = adaptive; pb.runtime.power = { mode: phase, fps: power.fps, frameCap: stats.frameCap, viewport: stats.viewport, dpr: stats.dpr }; }
+  if (pb?.runtime) pb.runtime.hiddenPlan = lastHiddenPlan;
   api?.reportStats(stats);
   second.frames = second.sim = second.render = second.n = 0;
   second.start = now;
@@ -426,11 +516,11 @@ function updateHud(now: number): void {
 }
 
 function frame(now: number): void {
-  if (document.hidden) return; // the hidden-tick takes over
+  if (isHidden()) return; // the hidden-tick takes over
   requestAnimationFrame(frame);
-  phase = phaseNow(now);
-  const minDt = 1000 / fpsFor(phase);
-  if (now - lastFrame < minDt - 1.5) return;
+  const power = powerNow(now);
+  phase = power.mode;
+  if (!frameDue(now, lastFrame, power.intervalMs)) return;
   const gap = now - lastFrame;
   lastFrame = now;
   if (gap > 60000) catchUp(); // laptop sleep etc.
@@ -450,35 +540,111 @@ function frame(now: number): void {
   adapt(now);
   report(now);
   updateHud(now);
+  persistCameraIfChanged(now);
 }
 requestAnimationFrame(frame);
 
-// Hidden (tray-hidden, minimised, screen locked): no rendering, the world keeps living at hiddenSimHz.
-setInterval(() => {
-  if (!document.hidden) return;
-  const hz = Math.max(0.5, content.desktop.adaptive.hiddenSimHz);
-  const total = 1 / hz;
-  for (let t = 0; t < total - 1e-6; t += 0.1) world.update(Math.min(0.1, total - t));
-  lastFrame = performance.now();
-}, 1000 / Math.max(0.5, content.desktop.adaptive.hiddenSimHz));
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
+/**
+ * Hidden / minimised / screen-locked: rendering is suspended and no rAF loop runs. Logical simulation continues at
+ * `desktop.power.hiddenSimHz`. On restoration the hidden time already simulated is counted; any missed wall time is
+ * replayed in bounded batches up to `maxCatchUpSeconds` (planHiddenReconcile), then the rAF loop resumes with
+ * `lastFrame = now` so normal frames never see a huge gap. Rewards are never doubled: ledger ticks happened only
+ * during hidden updates, and offline accrual uses its own lastSeen interval.
+ */
+let hiddenTimer: number | null = null;
+let hiddenStartedAt = 0;
+let hiddenSimulated = 0;
+let lastHiddenPlan: ReturnType<typeof planHiddenReconcile> | null = null;
+/**
+ * Hidden is signalled by the page (`document.hidden`) and/or by the Electron shell (`win.on('hide'|'minimize')`).
+ * The shell sets `backgroundThrottling: false` so the world can keep living while unfocused, which means a hidden
+ * BrowserWindow does NOT flip document.hidden. The explicit window-state signal is therefore required for tray-hide
+ * and minimise to stop rendering and run the hidden tick; in a normal browser only document.hidden fires.
+ */
+let windowHidden = false;
+let hiddenActive = false;
+function isHidden(): boolean {
+  return document.hidden || windowHidden;
+}
+
+function advanceSimulation(seconds: number): void {
+  let left = Math.max(0, seconds);
+  while (left > 1e-6) {
+    const step = Math.min(0.1, left);
+    world.update(step);
+    left -= step;
+  }
+}
+function hiddenTick(): void {
+  if (!isHidden()) return;
+  const hz = Math.max(0.5, content.desktop.power.hiddenSimHz);
+  const dt = 1 / hz;
+  advanceSimulation(dt);
+  hiddenSimulated += dt;
+}
+function startHiddenSim(): void {
+  hiddenStartedAt = performance.now();
+  hiddenSimulated = 0;
+  lastHiddenPlan = null;
+  if (hiddenTimer !== null) clearInterval(hiddenTimer);
+  hiddenTimer = window.setInterval(hiddenTick, 1000 / Math.max(0.5, content.desktop.power.hiddenSimHz));
+  hiddenTimer = Number(hiddenTimer);
+}
+function stopHiddenSim(): ReturnType<typeof planHiddenReconcile> {
+  if (hiddenTimer !== null) { clearInterval(hiddenTimer); hiddenTimer = null; }
+  const gap = (performance.now() - hiddenStartedAt) / 1000;
+  const plan = planHiddenReconcile(gap, hiddenSimulated, content.desktop.power);
+  // Bounded reconciliation: replay at most plan.reconcileSeconds in small fixed steps, no unbounded catch-up spike.
+  if (plan.reconcileSeconds > 0) advanceSimulation(plan.reconcileSeconds);
+  lastHiddenPlan = plan;
+  return plan;
+}
+function publishHiddenState(): void {
+  const pb = (window as unknown as { pb?: { runtime?: Record<string, unknown> } }).pb;
+  if (pb?.runtime) pb.runtime.hiddenState = { pageHidden: document.hidden, windowHidden, active: hiddenActive, timerRunning: hiddenTimer !== null };
+}
+function syncHiddenState(): void {
+  const want = isHidden();
+  if (want && !hiddenActive) {
+    hiddenActive = true;
+    startHiddenSim();
+    if (document.hidden) persist();
+  } else if (!want && hiddenActive) {
+    hiddenActive = false;
+    stopHiddenSim();
     lastFrame = performance.now();
+    lastInteraction = performance.now();
     requestAnimationFrame(frame);
-  } else persist();
-});
+  }
+  publishHiddenState();
+}
+document.addEventListener('visibilitychange', syncHiddenState);
+api?.onWindowHidden?.((h) => { windowHidden = !!h; syncHiddenState(); });
+window.addEventListener('pagehide', () => { if (hiddenActive) { hiddenActive = false; stopHiddenSim(); } });
+publishHiddenState();
 
 // ───────────────────────────────────────────── self-test hooks (electron . --selftest)
-api?.onSelftest(({ tier, phase: ph, weather, framing, hour, yaw }) => {
+api?.onSelftest(({ tier, phase: ph, weather, framing, hour, yaw, view, focus, fpsCap }) => {
   world.gpu.enable(true); // measurement runs time the GPU (timer query); the everyday window does not
   autoQuality = false;
   world.setQuality(tier);
   forcedPhase = ph;
-  if (framing) {
-    world.rig.framing = framing;
-    world.rig.zoom = 1;
+  if (fpsCap !== undefined) forcedFrameCap = fpsCap; // selftest-only override of the user frame-cap setting (auto/60/30/15)
+  if (framing) cameraForFraming(framing);
+  // World Camera inspection targets for benchmarks: close / habitat / world / creature (follows the first or named
+  // creature). Only focus + zoom change; yaw/pitch remain the fixed content angles in every case.
+  if (view === 'creature') {
+    const id = focus && focus.startsWith('creature:') ? focus.slice(9) : focus ?? world.agents[0]?.id;
+    if (id) world.worldCamera.focusCreature(id, true, true);
+  } else if (view === 'world') world.worldCamera.focusWorld(true);
+  else if (view === 'close' || view === 'habitat') {
+    const id = focus && !focus.startsWith('creature:') ? focus : world.worldCamera.activeHabitatId ?? world.habitats[0]?.id;
+    if (id) world.worldCamera.focusHabitat(id, true);
+    world.worldCamera.setProfile(view, true);
   }
-  if (typeof yaw === 'number' && Number.isFinite(yaw)) world.rig.yaw = yaw;
+  // The orthographic World Camera has fixed yaw/pitch; the legacy --yaw selftest flag is intentionally ignored so a
+  // benchmark can never exercise a perspective/orbit state that players do not have.
+  void yaw;
   if (typeof hour === 'number' && Number.isFinite(hour)) {
     world.clock.mode = 'fixed';
     world.clock.fixedHour = hour;

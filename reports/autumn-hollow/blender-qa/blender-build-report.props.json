@@ -1,0 +1,1778 @@
+{
+  "pumpkin_patch": {
+    "blend": "assets/environment/autumn/pumpkin_patch.blend",
+    "glb": "public/assets/environment/autumn/pumpkin_patch.glb",
+    "glbBytes": 465172,
+    "objects": [
+      "Pumpkin_Patch_Bodies",
+      "Pumpkin_Patch_RibGrooves",
+      "Pumpkin_Patch_StemsVines",
+      "Pumpkin_Patch_LeavesOrange",
+      "Pumpkin_Patch_LeavesGold",
+      "Pumpkin_Patch_LeavesCoral",
+      "Pumpkin_Patch_LeavesGreen"
+    ],
+    "materials": [
+      "pumpkin_orange",
+      "pumpkin_orange_dark",
+      "pumpkin_stem",
+      "leaf_autumn_a",
+      "leaf_autumn_b",
+      "leaf_autumn_c",
+      "leaf_a"
+    ],
+    "triangles": 11628,
+    "boundsM": {
+      "min": [
+        -0.4087,
+        -0.306,
+        0.0
+      ],
+      "max": [
+        0.4087,
+        0.306,
+        0.4387
+      ],
+      "dimensions": [
+        0.8174,
+        0.6121,
+        0.4387
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "Pumpkin_Patch_Bodies": {
+        "min": [
+          -0.2567,
+          -0.2231,
+          0.0011
+        ],
+        "max": [
+          0.3793,
+          0.2613,
+          0.2443
+        ]
+      },
+      "Pumpkin_Patch_RibGrooves": {
+        "min": [
+          -0.228,
+          -0.2223,
+          0.0
+        ],
+        "max": [
+          0.3653,
+          0.234,
+          0.2467
+        ]
+      },
+      "Pumpkin_Patch_StemsVines": {
+        "min": [
+          -0.2688,
+          -0.1745,
+          0.0016
+        ],
+        "max": [
+          0.3597,
+          0.112,
+          0.4387
+        ]
+      },
+      "Pumpkin_Patch_LeavesOrange": {
+        "min": [
+          0.0736,
+          -0.2569,
+          0.0182
+        ],
+        "max": [
+          0.4073,
+          -0.0448,
+          0.0779
+        ]
+      },
+      "Pumpkin_Patch_LeavesGold": {
+        "min": [
+          -0.0293,
+          -0.306,
+          0.0096
+        ],
+        "max": [
+          0.4087,
+          0.306,
+          0.0815
+        ]
+      },
+      "Pumpkin_Patch_LeavesCoral": {
+        "min": [
+          -0.1758,
+          -0.2418,
+          0.0182
+        ],
+        "max": [
+          -0.0767,
+          -0.1054,
+          0.069
+        ]
+      },
+      "Pumpkin_Patch_LeavesGreen": {
+        "min": [
+          -0.4087,
+          -0.22,
+          0.0109
+        ],
+        "max": [
+          -0.1657,
+          0.162,
+          0.0894
+        ]
+      }
+    },
+    "qaPerObject": {
+      "Pumpkin_Patch_Bodies": {
+        "tris": 4824,
+        "verts": 2418,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_RibGrooves": {
+        "tris": 3068,
+        "verts": 1582,
+        "islands": 24,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_StemsVines": {
+        "tris": 1656,
+        "verts": 840,
+        "islands": 6,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_LeavesOrange": {
+        "tris": 440,
+        "verts": 224,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_LeavesGold": {
+        "tris": 600,
+        "verts": 306,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_LeavesCoral": {
+        "tris": 220,
+        "verts": 112,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Pumpkin_Patch_LeavesGreen": {
+        "tris": 820,
+        "verts": 418,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "rustic_fence": {
+    "blend": "assets/environment/autumn/rustic_fence.blend",
+    "glb": "public/assets/environment/autumn/rustic_fence.glb",
+    "glbBytes": 244156,
+    "objects": [
+      "RusticFence_Posts",
+      "RusticFence_PostCaps",
+      "RusticFence_TopRail",
+      "RusticFence_LowerRail",
+      "RusticFence_CutEnds",
+      "RusticFence_RailRings",
+      "RusticFence_Moss",
+      "RusticFence_LeafOrange",
+      "RusticFence_LeafGold"
+    ],
+    "materials": [
+      "bark",
+      "bark_dark",
+      "bridge_wood",
+      "bridge_wood_dark",
+      "wood_ring",
+      "bridge_wood_dark",
+      "moss",
+      "leaf_autumn_a",
+      "leaf_autumn_b"
+    ],
+    "triangles": 6660,
+    "boundsM": {
+      "min": [
+        -0.4206,
+        -0.067,
+        0.0
+      ],
+      "max": [
+        0.4206,
+        0.067,
+        0.3055
+      ],
+      "dimensions": [
+        0.8411,
+        0.134,
+        0.3055
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "RusticFence_Posts": {
+        "min": [
+          -0.3752,
+          -0.052,
+          0.0013
+        ],
+        "max": [
+          0.3853,
+          0.0516,
+          0.3054
+        ]
+      },
+      "RusticFence_PostCaps": {
+        "min": [
+          -0.3878,
+          -0.0566,
+          0.2295
+        ],
+        "max": [
+          0.398,
+          0.0601,
+          0.3055
+        ]
+      },
+      "RusticFence_TopRail": {
+        "min": [
+          -0.4081,
+          0.0169,
+          0.1961
+        ],
+        "max": [
+          0.4169,
+          0.067,
+          0.2769
+        ]
+      },
+      "RusticFence_LowerRail": {
+        "min": [
+          -0.403,
+          0.0195,
+          0.078
+        ],
+        "max": [
+          0.4119,
+          0.0661,
+          0.1466
+        ]
+      },
+      "RusticFence_CutEnds": {
+        "min": [
+          -0.41,
+          0.0238,
+          0.0998
+        ],
+        "max": [
+          0.4186,
+          0.0595,
+          0.2489
+        ]
+      },
+      "RusticFence_RailRings": {
+        "min": [
+          -0.4122,
+          0.026,
+          0.1048
+        ],
+        "max": [
+          0.4206,
+          0.0576,
+          0.2427
+        ]
+      },
+      "RusticFence_Moss": {
+        "min": [
+          -0.4206,
+          -0.0592,
+          0.0
+        ],
+        "max": [
+          -0.2672,
+          0.0353,
+          0.0535
+        ]
+      },
+      "RusticFence_LeafOrange": {
+        "min": [
+          0.2219,
+          -0.067,
+          0.0011
+        ],
+        "max": [
+          0.2909,
+          -0.0092,
+          0.0169
+        ]
+      },
+      "RusticFence_LeafGold": {
+        "min": [
+          0.0358,
+          -0.0659,
+          0.001
+        ],
+        "max": [
+          0.1112,
+          -0.0029,
+          0.0174
+        ]
+      }
+    },
+    "qaPerObject": {
+      "RusticFence_Posts": {
+        "tris": 768,
+        "verts": 390,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_PostCaps": {
+        "tris": 2004,
+        "verts": 1008,
+        "islands": 6,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_TopRail": {
+        "tris": 308,
+        "verts": 156,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_LowerRail": {
+        "tris": 308,
+        "verts": 156,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_CutEnds": {
+        "tris": 1024,
+        "verts": 520,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_RailRings": {
+        "tris": 1056,
+        "verts": 528,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_Moss": {
+        "tris": 680,
+        "verts": 346,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_LeafOrange": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "RusticFence_LeafGold": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "tree_stump": {
+    "blend": "assets/environment/autumn/tree_stump.blend",
+    "glb": "public/assets/environment/autumn/tree_stump.glb",
+    "glbBytes": 338232,
+    "objects": [
+      "TreeStump_Bark",
+      "TreeStump_RootsAndBarkDetail",
+      "TreeStump_CutFace",
+      "TreeStump_GrowthRings",
+      "TreeStump_TinyMushCaps",
+      "TreeStump_TinyMushSpots",
+      "TreeStump_TinyMushStems",
+      "TreeStump_Sprout"
+    ],
+    "materials": [
+      "bark",
+      "bark_dark",
+      "wood_ring",
+      "bridge_wood_dark",
+      "mush_cap",
+      "mush_spot",
+      "mush_stem",
+      "leaf_a"
+    ],
+    "triangles": 9188,
+    "boundsM": {
+      "min": [
+        -0.2276,
+        -0.2068,
+        0.0
+      ],
+      "max": [
+        0.2276,
+        0.2068,
+        0.3723
+      ],
+      "dimensions": [
+        0.4551,
+        0.4136,
+        0.3723
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "TreeStump_Bark": {
+        "min": [
+          -0.174,
+          -0.1628,
+          0.0127
+        ],
+        "max": [
+          0.2029,
+          0.1998,
+          0.3627
+        ]
+      },
+      "TreeStump_RootsAndBarkDetail": {
+        "min": [
+          -0.1945,
+          -0.1614,
+          0.0066
+        ],
+        "max": [
+          0.2276,
+          0.2068,
+          0.3723
+        ]
+      },
+      "TreeStump_CutFace": {
+        "min": [
+          -0.1219,
+          -0.1245,
+          0.3467
+        ],
+        "max": [
+          0.1551,
+          0.1525,
+          0.3667
+        ]
+      },
+      "TreeStump_GrowthRings": {
+        "min": [
+          -0.0547,
+          -0.0508,
+          0.362
+        ],
+        "max": [
+          0.0879,
+          0.0788,
+          0.3705
+        ]
+      },
+      "TreeStump_TinyMushCaps": {
+        "min": [
+          -0.033,
+          -0.2068,
+          0.051
+        ],
+        "max": [
+          0.0902,
+          -0.123,
+          0.1077
+        ]
+      },
+      "TreeStump_TinyMushSpots": {
+        "min": [
+          -0.0233,
+          -0.1998,
+          0.0709
+        ],
+        "max": [
+          0.0742,
+          -0.1314,
+          0.1115
+        ]
+      },
+      "TreeStump_TinyMushStems": {
+        "min": [
+          -0.021,
+          -0.1788,
+          0.0105
+        ],
+        "max": [
+          0.0689,
+          -0.14,
+          0.0877
+        ]
+      },
+      "TreeStump_Sprout": {
+        "min": [
+          -0.2276,
+          -0.0087,
+          0.0
+        ],
+        "max": [
+          -0.1496,
+          0.1022,
+          0.0619
+        ]
+      }
+    },
+    "qaPerObject": {
+      "TreeStump_Bark": {
+        "tris": 2040,
+        "verts": 1022,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_RootsAndBarkDetail": {
+        "tris": 2792,
+        "verts": 1426,
+        "islands": 16,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_CutFace": {
+        "tris": 880,
+        "verts": 442,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_GrowthRings": {
+        "tris": 788,
+        "verts": 394,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_TinyMushCaps": {
+        "tris": 816,
+        "verts": 412,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_TinyMushSpots": {
+        "tris": 1152,
+        "verts": 592,
+        "islands": 8,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_TinyMushStems": {
+        "tris": 280,
+        "verts": 144,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "TreeStump_Sprout": {
+        "tris": 440,
+        "verts": 224,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "fallen_branch": {
+    "blend": "assets/environment/autumn/fallen_branch.blend",
+    "glb": "public/assets/environment/autumn/fallen_branch.glb",
+    "glbBytes": 241392,
+    "objects": [
+      "FallenBranch_Log",
+      "FallenBranch_ForksAndKnots",
+      "FallenBranch_CutEnds",
+      "FallenBranch_CutRings",
+      "FallenBranch_KnotHollow",
+      "FallenBranch_LeavesOrange",
+      "FallenBranch_LeavesGold",
+      "FallenBranch_LeavesCoral"
+    ],
+    "materials": [
+      "bark",
+      "bark_dark",
+      "wood_ring",
+      "bridge_wood_dark",
+      "hollow_bark_shadow",
+      "leaf_autumn_a",
+      "leaf_autumn_b",
+      "leaf_autumn_c"
+    ],
+    "triangles": 6298,
+    "boundsM": {
+      "min": [
+        -0.4149,
+        -0.15,
+        0.0
+      ],
+      "max": [
+        0.4149,
+        0.15,
+        0.2344
+      ],
+      "dimensions": [
+        0.8297,
+        0.3,
+        0.2344
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "FallenBranch_Log": {
+        "min": [
+          -0.4065,
+          -0.072,
+          0.0
+        ],
+        "max": [
+          0.4058,
+          0.1117,
+          0.1521
+        ]
+      },
+      "FallenBranch_ForksAndKnots": {
+        "min": [
+          -0.2754,
+          -0.0814,
+          0.0217
+        ],
+        "max": [
+          0.2808,
+          0.1161,
+          0.2064
+        ]
+      },
+      "FallenBranch_CutEnds": {
+        "min": [
+          -0.4118,
+          -0.0059,
+          0.0132
+        ],
+        "max": [
+          0.4123,
+          0.1137,
+          0.2084
+        ]
+      },
+      "FallenBranch_CutRings": {
+        "min": [
+          -0.4149,
+          0.0055,
+          0.0247
+        ],
+        "max": [
+          0.4149,
+          0.1098,
+          0.2058
+        ]
+      },
+      "FallenBranch_KnotHollow": {
+        "min": [
+          -0.0722,
+          -0.066,
+          0.1037
+        ],
+        "max": [
+          -0.0072,
+          0.0027,
+          0.1626
+        ]
+      },
+      "FallenBranch_LeavesOrange": {
+        "min": [
+          -0.3227,
+          -0.15,
+          0.0106
+        ],
+        "max": [
+          0.3303,
+          0.1429,
+          0.2344
+        ]
+      },
+      "FallenBranch_LeavesGold": {
+        "min": [
+          -0.2755,
+          -0.1298,
+          0.0106
+        ],
+        "max": [
+          0.2792,
+          0.15,
+          0.2318
+        ]
+      },
+      "FallenBranch_LeavesCoral": {
+        "min": [
+          -0.3191,
+          -0.1231,
+          0.0106
+        ],
+        "max": [
+          0.3109,
+          0.1209,
+          0.2166
+        ]
+      }
+    },
+    "qaPerObject": {
+      "FallenBranch_Log": {
+        "tris": 468,
+        "verts": 236,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_ForksAndKnots": {
+        "tris": 1250,
+        "verts": 633,
+        "islands": 5,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_CutEnds": {
+        "tris": 844,
+        "verts": 428,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_CutRings": {
+        "tris": 840,
+        "verts": 420,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_KnotHollow": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_LeavesOrange": {
+        "tris": 880,
+        "verts": 448,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_LeavesGold": {
+        "tris": 1100,
+        "verts": 560,
+        "islands": 5,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "FallenBranch_LeavesCoral": {
+        "tris": 660,
+        "verts": 336,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "woodland_mushrooms": {
+    "blend": "assets/environment/autumn/woodland_mushrooms.blend",
+    "glb": "public/assets/environment/autumn/woodland_mushrooms.glb",
+    "glbBytes": 317240,
+    "objects": [
+      "Mushrooms_Stems",
+      "Mushrooms_RedCaps",
+      "Mushrooms_Spots",
+      "Mushrooms_BrownCaps",
+      "Mushrooms_MossBase",
+      "Mushrooms_Leaves"
+    ],
+    "materials": [
+      "mush_stem",
+      "mush_cap",
+      "mush_spot",
+      "reed_head",
+      "moss",
+      "leaf_a"
+    ],
+    "triangles": 8720,
+    "boundsM": {
+      "min": [
+        -0.1884,
+        -0.1707,
+        0.0
+      ],
+      "max": [
+        0.1884,
+        0.1707,
+        0.2992
+      ],
+      "dimensions": [
+        0.3767,
+        0.3413,
+        0.2992
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "Mushrooms_Stems": {
+        "min": [
+          -0.1346,
+          -0.1569,
+          0.0
+        ],
+        "max": [
+          0.1412,
+          0.0675,
+          0.2346
+        ]
+      },
+      "Mushrooms_RedCaps": {
+        "min": [
+          -0.1884,
+          -0.1485,
+          0.1078
+        ],
+        "max": [
+          0.1884,
+          0.1355,
+          0.2884
+        ]
+      },
+      "Mushrooms_Spots": {
+        "min": [
+          -0.1725,
+          -0.1292,
+          0.1552
+        ],
+        "max": [
+          0.1726,
+          0.1144,
+          0.2992
+        ]
+      },
+      "Mushrooms_BrownCaps": {
+        "min": [
+          -0.0486,
+          -0.1707,
+          0.0661
+        ],
+        "max": [
+          0.0985,
+          -0.0992,
+          0.1119
+        ]
+      },
+      "Mushrooms_MossBase": {
+        "min": [
+          -0.1779,
+          -0.1692,
+          0.0307
+        ],
+        "max": [
+          0.1735,
+          0.1196,
+          0.0908
+        ]
+      },
+      "Mushrooms_Leaves": {
+        "min": [
+          -0.1705,
+          -0.0291,
+          0.0508
+        ],
+        "max": [
+          0.1864,
+          0.1707,
+          0.1072
+        ]
+      }
+    },
+    "qaPerObject": {
+      "Mushrooms_Stems": {
+        "tris": 700,
+        "verts": 360,
+        "islands": 5,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Mushrooms_RedCaps": {
+        "tris": 2016,
+        "verts": 1014,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Mushrooms_Spots": {
+        "tris": 2736,
+        "verts": 1406,
+        "islands": 19,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Mushrooms_BrownCaps": {
+        "tris": 816,
+        "verts": 412,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Mushrooms_MossBase": {
+        "tris": 1572,
+        "verts": 796,
+        "islands": 5,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Mushrooms_Leaves": {
+        "tris": 880,
+        "verts": 448,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "acorn_forage": {
+    "blend": "assets/environment/autumn/acorn_forage.blend",
+    "glb": "public/assets/environment/autumn/acorn_forage.glb",
+    "glbBytes": 394536,
+    "objects": [
+      "Acorn_Nuts",
+      "Acorn_KnobbedCaps",
+      "Acorn_RimBandsAndStems",
+      "Acorn_SprigTwigs",
+      "Acorn_OakLeavesGold",
+      "Acorn_OakLeavesCoral"
+    ],
+    "materials": [
+      "acorn_nut",
+      "acorn_cap",
+      "hollow_bark_shadow",
+      "bark_dark",
+      "leaf_autumn_b",
+      "leaf_autumn_c"
+    ],
+    "triangles": 9890,
+    "boundsM": {
+      "min": [
+        -0.2195,
+        -0.181,
+        0.0
+      ],
+      "max": [
+        0.2195,
+        0.181,
+        0.2361
+      ],
+      "dimensions": [
+        0.4389,
+        0.362,
+        0.2361
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "Acorn_Nuts": {
+        "min": [
+          -0.1602,
+          -0.1705,
+          0.0068
+        ],
+        "max": [
+          0.2051,
+          0.1198,
+          0.1762
+        ]
+      },
+      "Acorn_KnobbedCaps": {
+        "min": [
+          -0.1706,
+          -0.177,
+          0.0123
+        ],
+        "max": [
+          0.1722,
+          0.1344,
+          0.192
+        ]
+      },
+      "Acorn_RimBandsAndStems": {
+        "min": [
+          -0.1734,
+          -0.181,
+          0.0089
+        ],
+        "max": [
+          0.1748,
+          0.1315,
+          0.2361
+        ]
+      },
+      "Acorn_SprigTwigs": {
+        "min": [
+          -0.1158,
+          0.0456,
+          0.0
+        ],
+        "max": [
+          0.1316,
+          0.1178,
+          0.1734
+        ]
+      },
+      "Acorn_OakLeavesGold": {
+        "min": [
+          -0.2195,
+          0.0691,
+          0.1114
+        ],
+        "max": [
+          0.0123,
+          0.181,
+          0.2206
+        ]
+      },
+      "Acorn_OakLeavesCoral": {
+        "min": [
+          0.0254,
+          0.0114,
+          0.1035
+        ],
+        "max": [
+          0.2195,
+          0.169,
+          0.2001
+        ]
+      }
+    },
+    "qaPerObject": {
+      "Acorn_Nuts": {
+        "tris": 1872,
+        "verts": 942,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Acorn_KnobbedCaps": {
+        "tris": 4958,
+        "verts": 2579,
+        "islands": 50,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Acorn_RimBandsAndStems": {
+        "tris": 1368,
+        "verts": 690,
+        "islands": 6,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Acorn_SprigTwigs": {
+        "tris": 252,
+        "verts": 130,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Acorn_OakLeavesGold": {
+        "tris": 740,
+        "verts": 374,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "Acorn_OakLeavesCoral": {
+        "tris": 700,
+        "verts": 354,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "autumn_rocks": {
+    "blend": "assets/environment/autumn/autumn_rocks.blend",
+    "glb": "public/assets/environment/autumn/autumn_rocks.glb",
+    "glbBytes": 138740,
+    "objects": [
+      "AutumnRocks_MainBoulder",
+      "AutumnRocks_LightBoulderAndPebble",
+      "AutumnRocks_DarkBoulderAndPebble",
+      "AutumnRocks_Moss",
+      "AutumnRocks_LeafOrange",
+      "AutumnRocks_LeafCoral",
+      "AutumnRocks_LeafGold"
+    ],
+    "materials": [
+      "stone",
+      "stone_light",
+      "stone_dark",
+      "moss",
+      "leaf_autumn_a",
+      "leaf_autumn_c",
+      "leaf_autumn_b"
+    ],
+    "triangles": 4080,
+    "boundsM": {
+      "min": [
+        -0.3243,
+        -0.2512,
+        0.0
+      ],
+      "max": [
+        0.3243,
+        0.2512,
+        0.2766
+      ],
+      "dimensions": [
+        0.6487,
+        0.5023,
+        0.2766
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "AutumnRocks_MainBoulder": {
+        "min": [
+          -0.3243,
+          -0.0842,
+          0.0
+        ],
+        "max": [
+          0.0383,
+          0.2512,
+          0.2658
+        ]
+      },
+      "AutumnRocks_LightBoulderAndPebble": {
+        "min": [
+          0.0809,
+          -0.0343,
+          0.0013
+        ],
+        "max": [
+          0.3243,
+          0.2333,
+          0.1772
+        ]
+      },
+      "AutumnRocks_DarkBoulderAndPebble": {
+        "min": [
+          -0.1034,
+          -0.2512,
+          0.0013
+        ],
+        "max": [
+          0.1841,
+          0.0108,
+          0.1487
+        ]
+      },
+      "AutumnRocks_Moss": {
+        "min": [
+          -0.2822,
+          0.0132,
+          0.2003
+        ],
+        "max": [
+          -0.1008,
+          0.1606,
+          0.2766
+        ]
+      },
+      "AutumnRocks_LeafOrange": {
+        "min": [
+          -0.2178,
+          -0.1612,
+          0.0054
+        ],
+        "max": [
+          -0.1261,
+          -0.0955,
+          0.0241
+        ]
+      },
+      "AutumnRocks_LeafCoral": {
+        "min": [
+          -0.0254,
+          -0.2135,
+          0.0059
+        ],
+        "max": [
+          0.0575,
+          -0.1532,
+          0.0237
+        ]
+      },
+      "AutumnRocks_LeafGold": {
+        "min": [
+          0.1202,
+          -0.1992,
+          0.0054
+        ],
+        "max": [
+          0.2119,
+          -0.1335,
+          0.0241
+        ]
+      }
+    },
+    "qaPerObject": {
+      "AutumnRocks_MainBoulder": {
+        "tris": 952,
+        "verts": 478,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_LightBoulderAndPebble": {
+        "tris": 960,
+        "verts": 484,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_DarkBoulderAndPebble": {
+        "tris": 816,
+        "verts": 412,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_Moss": {
+        "tris": 584,
+        "verts": 296,
+        "islands": 2,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_LeafOrange": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_LeafCoral": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnRocks_LeafGold": {
+        "tris": 256,
+        "verts": 130,
+        "islands": 1,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "autumn_bush": {
+    "blend": "assets/environment/autumn/autumn_bush.blend",
+    "glb": "public/assets/environment/autumn/autumn_bush.glb",
+    "glbBytes": 389512,
+    "objects": [
+      "AutumnBush_OrangeLobesAndLeaves",
+      "AutumnBush_GoldLobesAndLeaves",
+      "AutumnBush_CoralLobesAndLeaves",
+      "AutumnBush_GreenBaseLeaves",
+      "AutumnBush_TrunkAndRoots"
+    ],
+    "materials": [
+      "leaf_autumn_a",
+      "leaf_autumn_b",
+      "leaf_autumn_c",
+      "leaf_a",
+      "bark_dark"
+    ],
+    "triangles": 10824,
+    "boundsM": {
+      "min": [
+        -0.2981,
+        -0.2576,
+        0.0
+      ],
+      "max": [
+        0.2981,
+        0.2576,
+        0.5829
+      ],
+      "dimensions": [
+        0.5962,
+        0.5152,
+        0.5829
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "AutumnBush_OrangeLobesAndLeaves": {
+        "min": [
+          -0.2981,
+          -0.2576,
+          0.0709
+        ],
+        "max": [
+          0.2981,
+          0.1706,
+          0.4718
+        ]
+      },
+      "AutumnBush_GoldLobesAndLeaves": {
+        "min": [
+          -0.174,
+          -0.1632,
+          0.2175
+        ],
+        "max": [
+          0.2576,
+          0.2225,
+          0.5829
+        ]
+      },
+      "AutumnBush_CoralLobesAndLeaves": {
+        "min": [
+          -0.2758,
+          -0.2052,
+          0.0442
+        ],
+        "max": [
+          0.2634,
+          0.2576,
+          0.3282
+        ]
+      },
+      "AutumnBush_GreenBaseLeaves": {
+        "min": [
+          -0.0973,
+          -0.1666,
+          0.0251
+        ],
+        "max": [
+          0.1233,
+          -0.0314,
+          0.0863
+        ]
+      },
+      "AutumnBush_TrunkAndRoots": {
+        "min": [
+          -0.121,
+          -0.0315,
+          0.0
+        ],
+        "max": [
+          0.107,
+          0.0797,
+          0.2406
+        ]
+      }
+    },
+    "qaPerObject": {
+      "AutumnBush_OrangeLobesAndLeaves": {
+        "tris": 2860,
+        "verts": 1448,
+        "islands": 9,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnBush_GoldLobesAndLeaves": {
+        "tris": 2464,
+        "verts": 1248,
+        "islands": 8,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnBush_CoralLobesAndLeaves": {
+        "tris": 3784,
+        "verts": 1914,
+        "islands": 11,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnBush_GreenBaseLeaves": {
+        "tris": 880,
+        "verts": 448,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "AutumnBush_TrunkAndRoots": {
+        "tris": 836,
+        "verts": 426,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "autumn_leaf_pile": {
+    "blend": "assets/environment/autumn/autumn_leaf_pile.blend",
+    "glb": "public/assets/environment/autumn/autumn_leaf_pile.glb",
+    "glbBytes": 118828,
+    "objects": [
+      "LeafPile_OrangeLeaves",
+      "LeafPile_GoldLeaves",
+      "LeafPile_CoralLeaves"
+    ],
+    "materials": [
+      "leaf_autumn_a",
+      "leaf_autumn_b",
+      "leaf_autumn_c"
+    ],
+    "triangles": 3368,
+    "boundsM": {
+      "min": [
+        -0.2654,
+        -0.2153,
+        0.0
+      ],
+      "max": [
+        0.2654,
+        0.2153,
+        0.0516
+      ],
+      "dimensions": [
+        0.5307,
+        0.4306,
+        0.0516
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "LeafPile_OrangeLeaves": {
+        "min": [
+          -0.121,
+          -0.2153,
+          0.0
+        ],
+        "max": [
+          0.074,
+          0.2153,
+          0.0369
+        ]
+      },
+      "LeafPile_GoldLeaves": {
+        "min": [
+          -0.2654,
+          -0.1363,
+          0.0033
+        ],
+        "max": [
+          0.1847,
+          0.0552,
+          0.0477
+        ]
+      },
+      "LeafPile_CoralLeaves": {
+        "min": [
+          -0.1755,
+          -0.0991,
+          0.0033
+        ],
+        "max": [
+          0.2654,
+          0.1293,
+          0.0516
+        ]
+      }
+    },
+    "qaPerObject": {
+      "LeafPile_OrangeLeaves": {
+        "tris": 1124,
+        "verts": 570,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "LeafPile_GoldLeaves": {
+        "tris": 1284,
+        "verts": 650,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "LeafPile_CoralLeaves": {
+        "tris": 960,
+        "verts": 486,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  },
+  "cattail_reeds": {
+    "blend": "assets/environment/autumn/cattail_reeds.blend",
+    "glb": "public/assets/environment/autumn/cattail_reeds.glb",
+    "glbBytes": 163848,
+    "objects": [
+      "CattailReeds_GreenBladesAndStalks",
+      "CattailReeds_FreshGreenBlades",
+      "CattailReeds_Heads"
+    ],
+    "materials": [
+      "reed",
+      "leaf_a",
+      "reed_head"
+    ],
+    "triangles": 4066,
+    "boundsM": {
+      "min": [
+        -0.2047,
+        -0.1555,
+        0.0
+      ],
+      "max": [
+        0.2047,
+        0.1555,
+        0.6201
+      ],
+      "dimensions": [
+        0.4094,
+        0.3111,
+        0.6201
+      ]
+    },
+    "qaPass": true,
+    "qaErrors": [],
+    "qaWarnings": [],
+    "qaGroundZ": 0.0,
+    "objectBounds": {
+      "CattailReeds_GreenBladesAndStalks": {
+        "min": [
+          -0.2047,
+          -0.1555,
+          0.0
+        ],
+        "max": [
+          0.2047,
+          0.1555,
+          0.6201
+        ]
+      },
+      "CattailReeds_FreshGreenBlades": {
+        "min": [
+          -0.1686,
+          -0.1351,
+          0.0008
+        ],
+        "max": [
+          0.1724,
+          0.0013,
+          0.4036
+        ]
+      },
+      "CattailReeds_Heads": {
+        "min": [
+          -0.0851,
+          -0.0332,
+          0.3031
+        ],
+        "max": [
+          0.1049,
+          0.0412,
+          0.5767
+        ]
+      }
+    },
+    "qaPerObject": {
+      "CattailReeds_GreenBladesAndStalks": {
+        "tris": 2326,
+        "verts": 1189,
+        "islands": 13,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "CattailReeds_FreshGreenBlades": {
+        "tris": 900,
+        "verts": 458,
+        "islands": 4,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      },
+      "CattailReeds_Heads": {
+        "tris": 840,
+        "verts": 426,
+        "islands": 3,
+        "duplicate_verts": 0,
+        "ngons": 0,
+        "inside_out_islands": 0,
+        "inconsistent_normals_edges": 0
+      }
+    }
+  }
+}

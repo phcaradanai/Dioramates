@@ -1980,6 +1980,123 @@
             "softness",
             "fadeDistance"
           ]
+        },
+        "world": {
+          "default": {
+            "projection": "orthographic",
+            "yaw": 45,
+            "pitch": 33,
+            "margin": 0.9,
+            "panMargin": 0.9,
+            "damping": 8.5,
+            "panDamping": 13,
+            "closeHeightFactor": 0.52,
+            "worldHeightFactor": 0.9,
+            "closeVisibleMax": 5,
+            "worldMinVisible": 22,
+            "hysteresisTiles": 2,
+            "zoomOutMax": 1.35,
+            "minZoomIn": 0.75
+          },
+          "description": "Orthographic fixed-perspective World Camera (Bible 16). Free pan/zoom/focus; yaw and pitch are never player-controlled",
+          "type": "object",
+          "properties": {
+            "projection": {
+              "type": "string",
+              "const": "orthographic",
+              "description": "The gameplay camera is orthographic (Bible 16, ADR 0038)"
+            },
+            "yaw": {
+              "type": "number",
+              "description": "Fixed camera yaw in degrees. 45° is the approved Hero 3/4 composition, not strict isometric"
+            },
+            "pitch": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 80,
+              "description": "Fixed camera elevation in degrees. Player input never changes yaw or pitch"
+            },
+            "margin": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 0.995,
+              "description": "Share of the viewport the fit points may occupy when fitting a habitat or the world"
+            },
+            "panMargin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Extra world metres the visible rectangle may overhang the outer world bounds when panning"
+            },
+            "damping": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Exponential damping rate for zoom transitions (1/s)"
+            },
+            "panDamping": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Exponential damping rate for pan/focus transitions (1/s)"
+            },
+            "closeHeightFactor": {
+              "type": "number",
+              "minimum": 0.15,
+              "maximum": 0.9,
+              "description": "Close-up orthographic height as a fraction of the default habitat-fit height"
+            },
+            "worldHeightFactor": {
+              "type": "number",
+              "minimum": 0.7,
+              "maximum": 1.2,
+              "description": "At or above this fraction of the whole-world fit height the view classifies as world overview"
+            },
+            "closeVisibleMax": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Maximum visible tile chunks that still count as close-up"
+            },
+            "worldMinVisible": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64,
+              "description": "Minimum visible tile chunks that count as world overview"
+            },
+            "hysteresisTiles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Extra visible tiles granted to the previous label before switching (prevents flicker)"
+            },
+            "zoomOutMax": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Maximum zoom-out as a multiple of the whole-world fit height"
+            },
+            "minZoomIn": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 1,
+              "description": "Closest zoom as a fraction of the close-up height"
+            }
+          },
+          "required": [
+            "projection",
+            "yaw",
+            "pitch",
+            "margin",
+            "panMargin",
+            "damping",
+            "panDamping",
+            "closeHeightFactor",
+            "worldHeightFactor",
+            "closeVisibleMax",
+            "worldMinVisible",
+            "hysteresisTiles",
+            "zoomOutMax",
+            "minZoomIn"
+          ]
         }
       },
       "required": [
@@ -2022,6 +2139,275 @@
           "mode"
         ]
       }
+    },
+    "world": {
+      "default": {
+        "capacity": {
+          "maxHabitats": 4,
+          "tilesPerHabitat": 9,
+          "maxTiles": 36,
+          "grid": [
+            6,
+            6
+          ]
+        },
+        "slots": [
+          {
+            "scene": "forest-glade",
+            "origin": [
+              0,
+              0
+            ]
+          },
+          {
+            "scene": "moonbell-springs",
+            "origin": [
+              3,
+              0
+            ]
+          },
+          {
+            "scene": "sakura-retreat",
+            "origin": [
+              0,
+              3
+            ]
+          },
+          {
+            "scene": "autumn-hollow",
+            "origin": [
+              3,
+              3
+            ]
+          }
+        ],
+        "atmosphereFrom": "autumn-hollow"
+      },
+      "description": "Persistent-world layout and capacity (Bible 16 Pillar 2). Rendering chunks are separate from logical world ownership",
+      "type": "object",
+      "properties": {
+        "capacity": {
+          "type": "object",
+          "properties": {
+            "maxHabitats": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "tilesPerHabitat": {
+              "type": "integer",
+              "minimum": 9,
+              "maximum": 9
+            },
+            "maxTiles": {
+              "type": "integer",
+              "minimum": 9,
+              "maximum": 72
+            },
+            "grid": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 12
+                },
+                {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 12
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "maxHabitats",
+            "tilesPerHabitat",
+            "maxTiles",
+            "grid"
+          ],
+          "description": "Initial supported world capacity: 4 connected 3×3 habitats = 36 tiles in a 6×6 arrangement"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "description": "Registered Habitat scene id used for this slot"
+              },
+              "origin": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Tile-grid origin of this habitat inside the 6×6 world (top-left tile coordinate)"
+              }
+            },
+            "required": [
+              "scene",
+              "origin"
+            ]
+          },
+          "description": "Connected-world slot layout. A solo habitat is a one-slot world; the Lab uses the four production habitats"
+        },
+        "atmosphereFrom": {
+          "default": null,
+          "description": "Habitat scene whose optional atmosphere profile supplies the shared world season/hour/water/leaf tuning in multi-habitat worlds (one shared global season and weather)",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "capacity",
+        "slots"
+      ]
+    },
+    "adaptive": {
+      "default": {
+        "overview": {
+          "cullMargin": 0.8,
+          "lod1BelowPx": 24,
+          "hideBelowPx": 14,
+          "hysteresisPx": 3,
+          "minDwellSeconds": 0.8,
+          "particleScale": 0.3,
+          "vegetationScale": 0.18,
+          "shadows": false,
+          "post": false
+        },
+        "simulation": {
+          "activeRadius": 5.5,
+          "reducedDecisionHz": 6,
+          "dormantDecisionHz": 1,
+          "keepPhysicsEveryTick": true
+        }
+      },
+      "description": "Central adaptive rendering & simulation policy (Bible 16 Pillar 5, ADR 0039). Targets are provisional; measured results live in reports/world-scalability",
+      "type": "object",
+      "properties": {
+        "overview": {
+          "type": "object",
+          "properties": {
+            "cullMargin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4,
+              "description": "Extra world metres a chunk may lie outside the frustum before it is culled"
+            },
+            "lod1BelowPx": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 120,
+              "description": "World overview: projected height below which ordinary props drop from LOD0 to LOD1"
+            },
+            "hideBelowPx": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 80,
+              "description": "World overview: projected height below which low-importance decor drops to LOD2 (culled)"
+            },
+            "hysteresisPx": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20,
+              "description": "Screen-space LOD hysteresis in pixels"
+            },
+            "minDwellSeconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Minimum time a prop stays at a new LOD before changing again"
+            },
+            "particleScale": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1,
+              "description": "Rendered particle/precipitation budget multiplier in world overview (weather state itself keeps running)"
+            },
+            "vegetationScale": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Scatter/grass instance draw fraction in world overview"
+            },
+            "shadows": {
+              "type": "boolean",
+              "description": "Keep directional shadow-map casters in world overview; false relies on shading/contact shadows there"
+            },
+            "post": {
+              "type": "boolean",
+              "description": "Keep post-processing (GTAO composer) in world overview"
+            }
+          },
+          "required": [
+            "cullMargin",
+            "lod1BelowPx",
+            "hideBelowPx",
+            "hysteresisPx",
+            "minDwellSeconds",
+            "particleScale",
+            "vegetationScale",
+            "shadows",
+            "post"
+          ]
+        },
+        "simulation": {
+          "type": "object",
+          "properties": {
+            "activeRadius": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Creatures within this ground radius of the camera target, visible and interacting, run high-activity AI"
+            },
+            "reducedDecisionHz": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 30,
+              "description": "Visible distant creatures: brain decision tick rate; motion/physics continue every tick"
+            },
+            "dormantDecisionHz": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 10,
+              "description": "Off-screen non-interacting creatures: brain decision tick rate; logical progression and path follow continue"
+            },
+            "keepPhysicsEveryTick": {
+              "type": "boolean",
+              "description": "Physics/motion stays every tick for all creatures so LOD never teleports a creature or breaks navigation"
+            }
+          },
+          "required": [
+            "activeRadius",
+            "reducedDecisionHz",
+            "dormantDecisionHz",
+            "keepPhysicsEveryTick"
+          ]
+        }
+      },
+      "required": [
+        "overview",
+        "simulation"
+      ]
     },
     "vfx": {
       "type": "object",

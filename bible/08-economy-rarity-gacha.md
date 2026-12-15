@@ -29,7 +29,7 @@ expansion. No real-money purchases. Both eggs include Curlet, Pipkin, Puddlim, C
 
 | Rarity | Label | Colour | Base weight | Points multiplier | Dewdrops per minute (awake, base) | Creature variants | Object variants |
 |---|---|---|---|---|---|---|---|
-| `common` | Common | rarity_common | 55 | × 1 | 10 / min | 2 | 28 |
+| `common` | Common | rarity_common | 55 | × 1 | 10 / min | 2 | 29 |
 | `uncommon` | Uncommon | rarity_uncommon | 28 | × 1.25 | 12.5 / min | 2 | 4 |
 | `rare` | Rare | rarity_rare | 12 | × 1.6 | 16 / min | 2 | 2 |
 | `epic` | Epic | rarity_epic | 4 | × 2.2 | 22 / min | 1 | 0 |

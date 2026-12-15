@@ -55,6 +55,7 @@ version.
 | 13 | [Hybrid Asset Pipeline and Specialist Skills](13-hybrid-pipeline-and-skills.md) | Authored versus procedural assets, the skill registry and what each skill proved |
 | 14 | [Production Toolchain](14-production-toolchain.md) | Local setup, disposable fixtures, diagnostics, composition and specialist routing |
 | 15 | [Physical World](15-physical-world.md) | Shared collision, route planning, support surfaces, movement and contact |
+| 16 | [World Architecture, Camera & Performance Philosophy](16-world-architecture-camera-performance.md) | One persistent living world, modular world capacity and chunks, fixed orthographic camera and free navigation, adaptive runtime, desktop power, provisional targets |
 
 Decisions that shaped the foundation are recorded as short ADRs in [decisions/](decisions/README.md).
 

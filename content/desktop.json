@@ -19,7 +19,7 @@
     "clickThrough": "smart",
     "showInTaskbar": false
   },
-  "camera": { "framing": "diorama", "zoom": 1, "zoomRange": [0.6, 6], "revision": 3 },
+  "camera": { "framing": "diorama", "zoom": 1, "zoomRange": [0.6, 6], "revision": 4 },
   "quality": {
     "default": "auto",
     "tiers": {
@@ -86,5 +86,14 @@
     "idleAfterSeconds": 20
   },
   "hud": { "showPoints": true, "fadeAfterSeconds": 6 },
-  "channel": "working"
+  "channel": "working",
+  "power": {
+    "activeFps": 60,
+    "ambientFps": 30,
+    "ecoFps": 15,
+    "ambientAfterSeconds": 20,
+    "ecoAfterSeconds": 120,
+    "hiddenSimHz": 2,
+    "maxCatchUpSeconds": 20
+  }
 }

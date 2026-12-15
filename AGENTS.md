@@ -46,7 +46,7 @@ original creatures wander, nap, play and are collected. This folder (`Dioramates
 | `candidates/`, `rejected/` | Review queue and rejected candidates (with screenshots) |
 | `assets/references/` | Original reference images (third-party, mood only) |
 | `assets/golden/` | Screenshots of approved Golden References |
-| `.claude/skills/` | Project-scope agent skills: ours (`pocket-biomes-techniques`) and the 64 registered specialist skills (text only, pinned commits, licences in `_third_party/`; `npm run skills:verify`) |
+| `.claude/skills/` | Project-scope agent skills: ours (`pocket-biomes-techniques`) and the 65 registered specialist skills (text only, pinned commits, licences in `_third_party/`; `npm run skills:verify`) |
 | `bible/` | Master Bible: `README.md`, chapters 01–14, `decisions/` (ADRs). Tables between `<!-- bible:begin ID -->` markers are generated from `content/` |
 | `schemas/` | JSON Schemas generated from zod (`npm run schemas`), used by editors via `$schema` |
 | `tests/` | Vitest suite (Node-pure: content, tiles, nav, brain, anim, economy, invariants, Bible sync, approval guard in a temp sandbox) |
@@ -78,7 +78,8 @@ npm run assets:manifest  # regenerate the excluded-asset manifest after asset ch
 
 ## Specialist skills
 
-Milestone 03 installed 64 third-party specialist skills at project scope (`.claude/skills/`). They exist to produce
+Milestone 03 installed 64 third-party specialist skills at project scope (`.claude/skills/`); a 65th (`blender-interchange-qa`)
+was admitted with the EL4CTEO v2.0.0 source upgrade on 2026-12-15. They exist to produce
 better work, not more documentation. Chapter 13 has the routing table; the rules:
 
 - **A skill never outranks this file.** Nothing in a skill approves anything, edits `approved/`, sets `meta.status` to
@@ -147,6 +148,67 @@ recorded in `docs/consolidation/INTEGRATION-STATUS.md`.
 
 ## Status (keep this current)
 
+- 2026-12-15 (World Camera, Scalability & Adaptive Runtime): implemented and evidence-recorded on `feat/world-camera-scalability` (from `main` `e77c1ea4`), locally integrated into `main`. **One persistent world direction:** shared `PocketWorld` now has an **orthographic fixed-perspective World Camera** (content yaw 45° / pitch 33°; free pan, cursor-centred zoom, focus habitat/creature follow, reset, world overview, close/habitat/world profiles; no player rotation/tilt; camera state persisted with `desktop.camera.revision:4`) and can compose **four connected production habitats / 36 tiles / 6×6 world** (`environment.world`, `worldLayout.ts`, `worldChunks.ts`, `fetchWorldContent`, desktop `--world=lab` fixture) with 60/60 matching seams, one nav component, A* forest→autumn route and 246 colliders; tile chunks & habitat ownership; **adaptive rendering** (chunk culling, per-habitat scatter clusters, projected-size prop LOD with hysteresis, effective-overview coverage guard at ≥22 tight-visible chunks, adaptive shadow focus, overview budgets) and **simulation activity** (high/reduced/dormant brain-only cadence; physics/motion/rewards every tick); **desktop power** (`desktop.power`: active 60 / ambient 30 / eco 15 targets gated by tier + user frame cap; hidden stop-render 2 Hz tick + bounded reconciliation; shell→page `pb:window-hidden`; Frame limit Auto/60/30/15 chips); **Bible ch.16 “WORLD ARCHITECTURE, CAMERA & PERFORMANCE PHILOSOPHY”**, ADR 0038/0039, roadmap, and Studio **World Lab** (the World Scalability Lab) with load 1/4 habitats, focus/profile controls, real pan/zoom, chunk/LOD/AI overlays, live camera/chunk/render/LOD/simulation/resource metrics + sparkline, weather stress, tier compare, PNG captures and `dioramates-world-scalability-lab/v1` benchmark export. **Evidence (real runtime, 2026-12-15):** Studio World Lab session 0 errors/14 PNGs/export OK; real Electron 45.7.0 on production `dist/` 17/17 scenarios exit 0 (solo + world tiers/views/focus/close/follow/rain/snow/ambient/eco/caps/hidden/two-launch camera persistence; hidden `win.hide()` advanced 3.0 s with plan `{simulated 3.0, missed 0.0924, reconcile 0.0924, dropped 0, steps 1}`, points 48→53; restore target (3.826,3.073)/H 18.733 matched saved settings); **36-tile medium active overview measured 58.86 fps / 12.10 ms CPU frame / 11.64 ms GPU / 1,189.9 calls / 3,372,908 tris / 2,501.6 MB working set / 471.22 MB JS-side GPU-resource estimate — provisional 60 fps / ≤5 ms CPU / ≤10 ms GPU / ≤150 calls / ≤300k tris / ≤600 MB RAM / ≤256 MB estimate budgets are NOT met** (bottleneck: single-mesh prop geometry = 3.06M of 3.31M counted tris and 892 of 1,210 calls; LOD1 only drops shadow casting; threshold tuning cut explicit overview ~1.25 %). Solo H03 ortho 59.95 fps / 7.82 ms CPU / 4.69 ms GPU / 802 calls / 1.04M tris / 892 MB; follow-creature 58.2 fps / 8.34 ms CPU / 4.09 ms GPU / 268 calls / 487k tris; effective-overview guard cut Studio-high focus autumn from 1,948 calls/6.30M tris to 1,127 calls/3.24M tris (60.5 fps); snow 53.18 fps; low 28.94 fps; ambient 29.68/30; eco 14.33/15; cap-15 14.38; cap-30 29.38 verify / 25.54 final; eco GPU timer unreliable; 180 s overview soak 59.26 fps, CPU p50/p95/p99 12.73/15.75/18.46 ms (one 146 ms max), 1,187.77 calls, 3.38M tris, 2,412.4 MB, CPU 10.47 % (partial soak, no multi-hour leak study). **Honest limits:** final Desktop evidence is Electron 45.7.0 dev runtime on built `dist/`, **not a newly packaged portable .exe**; only 460×430 DPR1 desktop + 1440×1080 DPR1 Studio; world mode is a technical fixture with 4 authored creatures, not player progression/save/slot-assembly UI; no orthographic AO (GTAO skipped under ortho); effective overview disables directional shadows at ≥22 visible tiles including some habitat/close labels; LOD1 isn't geometry reduction; Desktop selftest screenshots carry the pre-existing onboarding card; Studio Lab Save/Restore, Capture A/B and overlay-toggle clicks not individually asserted in the final scripted run; no continuous multi-minute tour, pixel-diff/flicker sweep or multi-hour leak soak; auto-quality disabled in selftest; frame-cap chips runtime-tested via selftest override not chip click; agent visual review only — **all art/framing provisional, no human approval, `approved/` and `assets/golden/` untouched**. Gates on final branch: `npm run check` **62 files / 721 tests pass, 0 errors / 36 warnings**, `npm run build` pass, `npm run production:smoke` 16/16, `npm run assets:verify` 1613/1613 required valid. Evidence/reports: `reports/world-scalability/{WORLD-SCALABILITY-REPORT,PERFORMANCE,BASELINE,ACCEPTANCE,VISUAL-REVIEW,KNOWN-LIMITATIONS}.md` + `desktop/`, `studio/`, `visual/`; records: `docs/consolidation/2026-12-15-world-scalability.md`, `INTEGRATION-STATUS.md`, `RECOVERY.md`; local integration + lightweight publication outcome recorded there (no force-push/LFS; push only via `repo:publish` after dry-run; no newly packaged portable exe claimed).
+
+- 2026-12-15 (Autumn Hollow / H03): **Habitat 03 — Autumn Hollow** is registered as a fourth selectable scene
+  (`content/scenes/autumn-hollow.json`, `HABITAT_SCENES`, Studio + Electron menu) with **exactly nine reusable tiles**
+  (`amber_maple_grove`, `golden_spring`, `autumn_woodland`, `pumpkin_patch`, `woodland_crossing`, `leaf_meadow`,
+  `acorn_garden`, `amber_pond`, `hollow_log_retreat`), **14 new Blender-authored reusable GLBs** in
+  `public/assets/environment/autumn/` (158,478 tris / 5.44 MiB; QA 14/14 0e/0w; interchange QA 14/14), **4 owner-maple
+  placements** (hero A1 + golden grove A3, zero generated tree geometry, raw owner GLB untouched), palette **171** (+10),
+  materials **97** (+9), 16 new objects (65 total), and 50 H03-only initial leaf patches. New shared-runtime support is an
+  optional content-driven `SceneSchema.atmosphere` profile (autumn, 16.2 h, leaf/floating/water overrides via pure
+  `src/core/atmosphere.ts` merges) plus a Fresnel-weighted warm IBL sheen in the existing water fragment shader
+  (`pb-water-v4`; no extra pass/program; strength 0 for scenes without atmosphere); `behavior.ts` multi-water pond-drop
+  targeting fixed. New trial techniques: `seasonal-habitat-atmosphere`, `stylized-water-reflection-sheen`,
+  `autumn-leaf-lifecycle`; 9 existing trials extended with H03 evidence; library **35 techniques / 20 research sources /
+  5 validated (none new)**; **no skill installed** (65 skills; `blender-asset-qa`, `blender-interchange-qa` and
+  `environment-composition` actually executed/used; `img2threejs` not used). All art is **provisional — no human art
+  approval**. Evidence: `reports/autumn-hollow/AUTUMN-HOLLOW-REPORT.md` (+ trace, visual review, Desktop/perf, A/B,
+  Studio shots/report 14/14 steps with 0 browser/WebGL errors, 4 visual sheets, interchange QA, Desktop selftests);
+  ADR 0037. Validation: `npm run check` **61 files / 705 tests pass**; validate 0 errors/36 pre-existing warnings;
+  Studio 60–61 fps; packaged Desktop same-build medium **H03 59.80 fps / 3.561 ms GPU / 1.051M tris / 936.8 MB** vs
+  **H02 59.80 fps / 6.186 ms GPU / 2.005M tris / 1,222.5 MB**; **eco 22.55 fps and low 29.90 fps shortfalls remain**
+  (pre-existing tiers; H03 eco also had one 1.27 s GPU outlier); rain/dusk/snow medium ~59.8 fps; Desktop selftest
+  screenshots still show the first-run onboarding card. Autumn leaf evidence: falling pool 89–98/110; real Curlet
+  walk-through displaced 49→62 contacts (target leaf .791→.533 etc.); pond drop fixed to `amber_pond` (ripples +3,
+  debris 10→11); Studio autumn rain wetness 0→0.1999. Reflection A/B: subtle warm shift (+3.64 R in ROI mean),
+  pixelmatch 51/53,200 ROI px; not a planar mirror. Gaps: owner maples denser than concept's lighter golden trees,
+  shared green tile caps vs golden-olive concept ground, no meadow flower geometry, foam stays cool white, lanterns
+  read clearly only ~19 h+. **Local integration + dry-run audit only — no public push** without fresh explicit owner
+  confirmation; see `docs/consolidation/2026-12-15-autumn-hollow.md`, `INTEGRATION-STATUS.md`, `RECOVERY.md`.
+- 2026-12-15 (Sakura / learning): **Habitat 02 — Sakura Retreat (H02)** is registered as a third selectable scene
+  (`content/scenes/sakura-retreat.json`, `HABITAT_SCENES`, Studio + Electron menu) with **exactly nine reusable modular
+  tiles** (`sakura_grove`, `bamboo_spring`, `sakura_pavilion`, `lantern_garden`, `vermilion_crossing`, `peaceful_meadow`,
+  `zen_garden`, `koi_pond`, `cozy_retreat`), **11 new Blender-authored reusable props** under
+  `public/assets/environment/sakura/`, 17 new palette colours/18 materials, owner-tree reuse, real nav/physics routes
+  and multi-angle/weather evidence. It is **provisional — no human art approval**; `approved/` and `assets/golden/`
+  were not touched. Evidence: `reports/sakura-retreat/SAKURA-RETREAT-REPORT.md` (incl. concept comparison and honest
+  visual gaps), `reports/sakura-retreat/{blender-qa,studio-shots,desktop,visual,interchange-qa.json}`; ADR 0034.
+  Validation: `npm run check` **60 files / 693 tests pass**; `production:smoke` pass (physics 16/16); `build` pass;
+  11/11 Blender QA 0e/0w; 11/11 clean-process `blender-interchange-qa`; Studio 0 browser errors. Desktop selftest
+  medium/high/snow/portable ~59.8 fps; **eco 22.9–25.1 fps and low 29.9 fps shortfall documented** (pre-existing
+  eco-tier weakness, not hidden); Desktop selftest screenshots show the first-run welcome card over the diorama.
+- **Owner tree library is complete and the reuse policy is mandatory** (see section above and ADR 0035). All **15**
+  owner tree GLBs (10 previous + crystal, frozen, molten, streampunk, tropiary) are tracked, inspected/rendered in
+  `reports/trees/owner-tree-contact-sheet.jpg` (2760×2158) and registered with runtime derivatives/objects/tests;
+  raw owner models were never modified. Sakura uses the owner Sakura hero via tree_v3 blend/runtime plus four small
+  uniform-scale `sakura_ornamental_tree` accents; **no generated Sakura tree geometry remains** (`sakura_blossom_tree`
+  removed). Scene `treeSelection[]` records owner sources. Missing dedicated owner trees (Moonbell placeholder,
+  jungle/pirate-ship/wild-west/moon; unused refs without raw GLB) are reported gaps, not replaced by generated trees.
+- **Skill/tool admission + continuous technique learning** (ADR 0036, `docs/learning/ADMISSION-GATE-2026-12-15.md`):
+  registry **65 skills from 7 sources, 39 used, 0 validated**; `blender-skills` upgraded v1.4.3→v2.0.0 and new
+  `blender-interchange-qa` admitted/used; `mapbox/pixelmatch` v8.0.0 (ISC) vendored as a tool with wrapper/tests;
+  **48/48** local `game-learning/technic` MP4s SHA-256 indexed, 692 keyframes/48 contact sheets/local audio analyzed;
+  **audio transcription blocked** (no authorised local ASR/cloud) — visual/captions only; +5 Technique Library records
+  (3 `trial`: layered-waterfall-sheet, modular-kit-diorama-composition, owner-material-snow-catch; 2 `studied`),
+  total **32 techniques / 20 research sources**, no new `validated`, no human approval. P1/P2/P3 useful ideas are
+  backlog only; no combat/progression/store/mining features added. First-party skill
+  `.agents/skills/continuous-technique-learning/SKILL.md`; tool `tools/learning/technic-index.mjs` (incremental:
+  unchanged videos reused); reports under `reports/learning/technic/`; per-video sheets/frames/audio and detailed
+  analyst notes stay local in recovery. Large raw owner GLBs/runtime derivatives/blends/sheets/audio are local-only
+  via manifest; selected evidence rules added to `publishing/policy.json`; **lightweight publication was dry-run
+  audited only — no public push** without fresh explicit owner confirmation.
 - 2026-12-15: **repository consolidation** — `main` is the single source of truth. The integration inventory, recovery
   locations and test evidence are in `docs/consolidation/2026-12-15-consolidation.md` (see also
   `docs/consolidation/INTEGRATION-STATUS.md` and `docs/consolidation/RECOVERY.md`). Owner-supplied raw tree models and
@@ -212,6 +274,35 @@ recorded in `docs/consolidation/INTEGRATION-STATUS.md`.
   is Electron's and was verified at the shell level, not by clicking through to another app; one of the nine
   research sources (folio-2025) was not reviewed, the rest second-hand but for the three.js source.
 
+
+## Mandatory Tree Asset Reuse Policy (owner directive, 2026-12-15)
+
+The **15 owner-supplied tree GLBs in `assets/models_mesh/trees/` are the primary tree asset library for all
+current and future habitats**. Treat this policy as a precondition for every habitat, vegetation or tree task.
+
+- **Inspect all 15 models before creating any vegetation assets.** Record species/visual identity, dimensions,
+  materials, geometry complexity and suitable habitat themes in `reports/trees/` and keep the tree registry
+  (`tools/trees/sources.json`, `tools/trees/trees.mjs`, `content/objects.json`) current when new owner models arrive.
+- **Generate and keep a visual contact sheet** (`reports/trees/owner-tree-contact-sheet.jpg`) for asset selection.
+- **Reuse the most appropriate existing tree for each habitat** and record the selected tree asset and its owner
+  source in the habitat configuration/report (`content/scenes/*.json` notes and `reports/trees/`). Existing mappings:
+  forest → `hybrid_tree_v3` (owner `tree_sakura_v1.glb`); Moonbell → `whisperwood_pine` (owner pine via tree_v4 recipe)
+  with the documented provisional placeholder limitation; Sakura Retreat → `sakura_retreat_tree` (owner
+  `tree_sakura_v1.glb` via tree_v3 runtime/blend) plus the uniform-scale owner derivative `sakura_ornamental_tree`.
+- **Sakura tree models already exist. Never generate replacement Sakura trees with img2threejs, Blender or any other
+  tool.** Use the owner Sakura model directly, through its existing runtime/impostor recipe, or through an allowed
+  optimized derivative. Low blossom bushes/clusters are props, not trees; do not turn them into a substitute tree.
+- **Never redesign or overwrite owner-supplied source models.** Raw owner GLBs stay byte-identical in
+  `assets/models_mesh/trees/`; all processed files are written beside them under `public/assets/environment/tree-lab/`.
+- **Reuse existing optimized runtime derivatives when available.** When a new derivative is genuinely necessary,
+  create it with the existing `tools/trees/` pipeline (or a documented uniform-transform derivative such as
+  `tools/trees/sakura_ornamental.mjs`) with appropriate scale, pivots, materials, LOD, collision and wind/motion,
+  preserving the original artistic appearance; record source/derived SHA-256 and bounds.
+- **If no suitable owner tree exists for a habitat, report the missing asset to the project owner** instead of
+  generating an unauthorized replacement. `placeholder_moonbell_tree` is a documented provisional gap, not a
+  licence to generate a tree.
+- **Use img2threejs and other registered modeling skills primarily for missing environmental props, not for trees.**
+  Always inspect, select, reuse and optimize before creating new assets.
 
 ## Production model policy (ADR 0027)
 

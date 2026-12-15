@@ -1,0 +1,398 @@
+{
+  "generatedAt": "2026-12-15T10:27:16.412Z",
+  "tool": "blender-interchange-qa/scripts/check_export.py",
+  "skillSource": "EL4CTEO/blender-skills @ ab56338e2c785a959d99fbaf31424e3dbae301fd (v2.0.0, MIT)",
+  "sourceReports": [
+    "blender-build-report.heroes.json",
+    "blender-build-report.props.json"
+  ],
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+  "mode": "clean-process re-import; background only; never saves",
+  "tolerance": 0.015,
+  "requirements": [
+    "uv",
+    "materials"
+  ],
+  "total": 14,
+  "passed": 14,
+  "results": [
+    {
+      "id": "woodland_waterfall",
+      "file": "public/assets/environment/autumn/woodland_waterfall.glb",
+      "bytes": 1058260,
+      "expectedDimensionsM": [
+        1.1249,
+        0.8899,
+        1.3009
+      ],
+      "expectedTriangles": 31796,
+      "maxTriangles": 32432,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 31796,
+        "materials": 12,
+        "meshes": 12,
+        "dimensions_m": [
+          1.124941,
+          0.8898774,
+          1.3008983
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "woodland_bridge",
+      "file": "public/assets/environment/autumn/woodland_bridge.glb",
+      "bytes": 577808,
+      "expectedDimensionsM": [
+        1.305,
+        1.065,
+        0.4346
+      ],
+      "expectedTriangles": 15436,
+      "maxTriangles": 15745,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 15436,
+        "materials": 5,
+        "meshes": 7,
+        "dimensions_m": [
+          1.3049999,
+          1.0650001,
+          0.4346
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "hollow_log_retreat",
+      "file": "public/assets/environment/autumn/hollow_log_retreat.glb",
+      "bytes": 877712,
+      "expectedDimensionsM": [
+        1.3399,
+        0.9686,
+        0.9839
+      ],
+      "expectedTriangles": 25636,
+      "maxTriangles": 26149,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 25636,
+        "materials": 16,
+        "meshes": 17,
+        "dimensions_m": [
+          1.3398697,
+          0.9686209,
+          0.9838551
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "lantern_post",
+      "file": "public/assets/environment/autumn/lantern_post.glb",
+      "bytes": 379680,
+      "expectedDimensionsM": [
+        0.4475,
+        0.3995,
+        1.1013
+      ],
+      "expectedTriangles": 10888,
+      "maxTriangles": 11106,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 10888,
+        "materials": 10,
+        "meshes": 11,
+        "dimensions_m": [
+          0.447492,
+          0.3995,
+          1.1013346
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "pumpkin_patch",
+      "file": "public/assets/environment/autumn/pumpkin_patch.glb",
+      "bytes": 465172,
+      "expectedDimensionsM": [
+        0.8174,
+        0.6121,
+        0.4387
+      ],
+      "expectedTriangles": 11628,
+      "maxTriangles": 11861,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 11628,
+        "materials": 7,
+        "meshes": 7,
+        "dimensions_m": [
+          0.8173844,
+          0.6120643,
+          0.4386836
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "rustic_fence",
+      "file": "public/assets/environment/autumn/rustic_fence.glb",
+      "bytes": 244156,
+      "expectedDimensionsM": [
+        0.8411,
+        0.134,
+        0.3055
+      ],
+      "expectedTriangles": 6660,
+      "maxTriangles": 6794,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 6660,
+        "materials": 8,
+        "meshes": 9,
+        "dimensions_m": [
+          0.8411064,
+          0.1340348,
+          0.3055085
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "tree_stump",
+      "file": "public/assets/environment/autumn/tree_stump.glb",
+      "bytes": 338232,
+      "expectedDimensionsM": [
+        0.4551,
+        0.4136,
+        0.3723
+      ],
+      "expectedTriangles": 9188,
+      "maxTriangles": 9372,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 9188,
+        "materials": 8,
+        "meshes": 8,
+        "dimensions_m": [
+          0.4551272,
+          0.4136047,
+          0.3722546
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "fallen_branch",
+      "file": "public/assets/environment/autumn/fallen_branch.glb",
+      "bytes": 241392,
+      "expectedDimensionsM": [
+        0.8297,
+        0.3,
+        0.2344
+      ],
+      "expectedTriangles": 6298,
+      "maxTriangles": 6424,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 6298,
+        "materials": 8,
+        "meshes": 8,
+        "dimensions_m": [
+          0.8297303,
+          0.300024,
+          0.2343712
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "woodland_mushrooms",
+      "file": "public/assets/environment/autumn/woodland_mushrooms.glb",
+      "bytes": 317240,
+      "expectedDimensionsM": [
+        0.3767,
+        0.3413,
+        0.2992
+      ],
+      "expectedTriangles": 8720,
+      "maxTriangles": 8895,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 8720,
+        "materials": 6,
+        "meshes": 6,
+        "dimensions_m": [
+          0.3767267,
+          0.3413166,
+          0.2991573
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "acorn_forage",
+      "file": "public/assets/environment/autumn/acorn_forage.glb",
+      "bytes": 394536,
+      "expectedDimensionsM": [
+        0.4389,
+        0.362,
+        0.2361
+      ],
+      "expectedTriangles": 9890,
+      "maxTriangles": 10088,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 9890,
+        "materials": 6,
+        "meshes": 6,
+        "dimensions_m": [
+          0.4389113,
+          0.3620437,
+          0.2360599
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "autumn_rocks",
+      "file": "public/assets/environment/autumn/autumn_rocks.glb",
+      "bytes": 138740,
+      "expectedDimensionsM": [
+        0.6487,
+        0.5023,
+        0.2766
+      ],
+      "expectedTriangles": 4080,
+      "maxTriangles": 4162,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 4080,
+        "materials": 7,
+        "meshes": 7,
+        "dimensions_m": [
+          0.6486861,
+          0.5023383,
+          0.2765997
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "autumn_bush",
+      "file": "public/assets/environment/autumn/autumn_bush.glb",
+      "bytes": 389512,
+      "expectedDimensionsM": [
+        0.5962,
+        0.5152,
+        0.5829
+      ],
+      "expectedTriangles": 10824,
+      "maxTriangles": 11041,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 10824,
+        "materials": 5,
+        "meshes": 5,
+        "dimensions_m": [
+          0.5962057,
+          0.5151809,
+          0.5828977
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "autumn_leaf_pile",
+      "file": "public/assets/environment/autumn/autumn_leaf_pile.glb",
+      "bytes": 118828,
+      "expectedDimensionsM": [
+        0.5307,
+        0.4306,
+        0.0516
+      ],
+      "expectedTriangles": 3368,
+      "maxTriangles": 3436,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 3368,
+        "materials": 3,
+        "meshes": 3,
+        "dimensions_m": [
+          0.530741,
+          0.4306242,
+          0.0516147
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    },
+    {
+      "id": "cattail_reeds",
+      "file": "public/assets/environment/autumn/cattail_reeds.glb",
+      "bytes": 163848,
+      "expectedDimensionsM": [
+        0.4094,
+        0.3111,
+        0.6201
+      ],
+      "expectedTriangles": 4066,
+      "maxTriangles": 4148,
+      "exitStatus": 0,
+      "pass": true,
+      "errors": [],
+      "imported": {
+        "tris": 4066,
+        "materials": 3,
+        "meshes": 3,
+        "dimensions_m": [
+          0.4094475,
+          0.3110741,
+          0.6200708
+        ],
+        "missing_uv": [],
+        "missing_material": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "sakura-retreat",
+    "title": "Sakura Retreat",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Habitat 02: Sakura Retreat, a pastel Japanese garden diorama built to the approved 2026-12-15 concept (assets/concepts/habitats/h02-sakura-retreat/Sakura-Retreat-concept.png, SHA-256 697d47e7...11000). Nine reusable modular tiles in 3x3 row-major order: Sakura Grove, Bamboo Spring, Sakura Pavilion / Lantern Garden, Vermilion Crossing, Peaceful Meadow / Zen Garden, Koi Pond, Cozy Retreat. Terrain reuses the existing meadow/spring_source/stream_straight/pond_inlet bases; water flows seamlessly from Bamboo Spring (A2) under the Vermilion Crossing bridge (B2) into the Koi Pond (C2). The hero Sakura Grove tree is the owner-supplied tree_sakura_v1.glb via sakura_retreat_tree; small blossom accents reuse the owner-supplied Sakura through a uniform-scale ornamental derivative (`sakura_ornamental_tree`, tree_sakura_ornamental.runtime.glb) — no generated Sakura tree geometry; every other new prop is a reusable Blender-authored designer-toy GLB in public/assets/environment/sakura. Existing anchorless stepping stones and new anchorless flora/rock ornaments keep every rest and observation POI reachable. Provisional pending human visual approval; no art approval is implied by technical validation."
+  },
+  "label": "Sakura Retreat",
+  "seed": 27,
+  "tiles": [
+    {
+      "id": "sakura_grove",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "sakura_retreat_tree",
+          "variant": "original",
+          "rot": -6,
+          "offset": [-0.14, -0.08],
+          "scale": 0.9
+        },
+        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 25, "scale": 0.82, "offset": [-0.04, 0.06] },
+        "se": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": -24,
+          "scale": 1.15,
+          "offset": [0.02, -0.1]
+        },
+        "w": { "object": "sakura_moss_mound", "variant": "sage", "rot": 38, "scale": 1.05, "offset": [-0.04, 0.18] },
+        "e": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 10,
+          "scale": 0.85,
+          "offset": [0.06, -0.06]
+        },
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": 18, "scale": 0.95, "offset": [0.18, -0.06] },
+        "ne": { "object": "sakura_moss_mound", "variant": "sage", "rot": 12, "scale": 0.9, "offset": [0.06, 0.06] }
+      }
+    },
+    {
+      "id": "bamboo_spring",
+      "type": "spring_source",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "bamboo_spring", "variant": "classic", "rot": 0, "offset": [0, 0.04] },
+        "n": { "object": "bamboo_cluster", "variant": "classic", "rot": 8, "scale": 1, "offset": [-0.04, -0.02] },
+        "nw": { "object": "bamboo_cluster", "variant": "classic", "rot": -22, "scale": 0.86, "offset": [0.05, 0.05] },
+        "ne": { "object": "bamboo_cluster", "variant": "classic", "rot": -8, "scale": 0.82, "offset": [-0.04, 0.04] },
+        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 25, "scale": 0.72, "offset": [0.02, 0.06] },
+        "se": { "object": "sakura_moss_mound", "variant": "sage", "rot": 15, "scale": 0.85, "offset": [0.02, 0.02] },
+        "w": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": -15,
+          "scale": 0.8,
+          "offset": [-0.04, -0.24]
+        }
+      }
+    },
+    {
+      "id": "sakura_pavilion",
+      "type": "meadow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 0, "scale": 0.94, "offset": [0.02, 0.03] },
+        "sw": {
+          "object": "sakura_ornamental_tree",
+          "variant": "blossom",
+          "rot": 18,
+          "scale": 0.94,
+          "offset": [0.02, 0.06]
+        },
+        "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 45, "scale": 1, "offset": [0.03, 0.05] },
+        "ne": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 15, "scale": 1.05, "offset": [0, 0.04] },
+        "w": { "object": "sakura_moss_mound", "variant": "sage", "rot": -30, "scale": 0.85, "offset": [-0.02, -0.22] },
+        "e": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": -20,
+          "scale": 0.78,
+          "offset": [0.1, 0.24]
+        },
+        "se": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 30,
+          "scale": 0.92,
+          "offset": [0.06, 0.22]
+        },
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": 8, "scale": 0.84, "offset": [-0.24, 0.08] }
+      }
+    },
+    {
+      "id": "lantern_garden",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "stone_lantern", "variant": "classic", "rot": 8, "scale": 1.05, "offset": [-0.12, 0.04] },
+        "ne": {
+          "object": "sakura_ornamental_tree",
+          "variant": "blossom",
+          "rot": 22,
+          "scale": 0.95,
+          "offset": [-0.02, 0.03]
+        },
+        "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 20, "scale": 1.05, "offset": [0.02, 0.02] },
+        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 35, "scale": 0.82, "offset": [0, 0.06] },
+        "se": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": -25,
+          "scale": 0.95,
+          "offset": [0.02, 0.04]
+        },
+        "e": { "object": "sakura_moss_mound", "variant": "sage", "rot": -20, "scale": 0.95, "offset": [0.08, 0.12] },
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": -22, "scale": 0.9, "offset": [-0.04, -0.12] }
+      }
+    },
+    {
+      "id": "vermilion_crossing",
+      "type": "stream_straight",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "vermilion_bridge", "variant": "classic", "rot": 0 },
+        "nw": {
+          "object": "sakura_ornamental_tree",
+          "variant": "blossom",
+          "rot": 15,
+          "scale": 0.86,
+          "offset": [0.04, 0.01]
+        },
+        "ne": {
+          "object": "sakura_ornamental_tree",
+          "variant": "blossom",
+          "rot": -20,
+          "scale": 0.82,
+          "offset": [-0.04, 0.01]
+        },
+        "sw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 10, "scale": 1, "offset": [0.04, 0.06] },
+        "se": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": -15, "scale": 0.85, "offset": [0, 0.14] },
+        "w": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 10,
+          "scale": 0.78,
+          "offset": [0.02, 0.22]
+        },
+        "e": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": -10,
+          "scale": 0.74,
+          "offset": [-0.02, 0.22]
+        }
+      }
+    },
+    {
+      "id": "peaceful_meadow",
+      "type": "meadow",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "ne": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 22,
+          "scale": 0.98,
+          "offset": [-0.04, -0.04]
+        },
+        "nw": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 10, "scale": 1.05, "offset": [0.04, 0] },
+        "sw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 30, "scale": 1.15, "offset": [0.02, 0.08] },
+        "n": { "object": "sakura_moss_mound", "variant": "sage", "rot": 10, "scale": 0.9, "offset": [0.02, 0.06] },
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": -28, "scale": 0.95, "offset": [0.22, -0.04] },
+        "e": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 40, "scale": 0.8, "offset": [0, 0.16] },
+        "w": { "object": "sakura_moss_mound", "variant": "sage", "rot": -15, "scale": 0.95, "offset": [0.02, -0.18] },
+        "se": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 30,
+          "scale": 0.85,
+          "offset": [-0.03, 0.12]
+        }
+      }
+    },
+    {
+      "id": "zen_garden",
+      "type": "meadow",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "zen_sand_garden", "variant": "classic", "rot": 0, "scale": 0.97, "offset": [0, 0.02] },
+        "ne": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 25,
+          "scale": 0.82,
+          "offset": [0.02, 0.02]
+        },
+        "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 10, "scale": 1.05, "offset": [0.02, 0.02] },
+        "sw": { "object": "sakura_moss_mound", "variant": "sage", "rot": -15, "scale": 0.95, "offset": [0.02, -0.02] },
+        "e": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 25,
+          "scale": 0.75,
+          "offset": [0.04, 0.06]
+        }
+      }
+    },
+    {
+      "id": "koi_pond",
+      "type": "pond_inlet",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "koi_pond_life", "variant": "classic", "rot": 12, "offset": [0, -0.02] },
+        "nw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 25, "scale": 0.68, "offset": [0.01, 0.02] },
+        "w": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 80, "scale": 0.66, "offset": [0.02, 0.04] },
+        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 200, "scale": 0.64, "offset": [0.02, 0.04] },
+        "ne": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 20,
+          "scale": 0.85,
+          "offset": [-0.02, 0.02]
+        },
+        "se": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": -20, "scale": 0.8, "offset": [0, 0.06] }
+      }
+    },
+    {
+      "id": "cozy_retreat",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": 0, "scale": 0.96, "offset": [-0.04, 0.02] },
+        "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 15, "scale": 1.05, "offset": [0, 0.03] },
+        "n": {
+          "object": "sakura_blossom_cluster",
+          "variant": "blush",
+          "rot": 25,
+          "scale": 0.82,
+          "offset": [0.02, 0.06]
+        },
+        "ne": { "object": "sakura_moss_mound", "variant": "sage", "rot": -15, "scale": 1.05, "offset": [-0.02, 0.03] },
+        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 30, "scale": 0.76, "offset": [0.02, 0.08] },
+        "se": { "object": "sakura_moss_mound", "variant": "sage", "rot": 25, "scale": 1.05, "offset": [0.08, 0.16] },
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": 20, "scale": 0.86, "offset": [0.24, 0.14] },
+        "e": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 15, "scale": 0.78, "offset": [0.1, -0.1] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "sakura", "name": "Hana", "spawnTile": "peaceful_meadow" }
+  ],
+  "ambient": { "butterflies": 4, "fireflies": 14, "birds": 2, "clouds": 3 },
+  "scatterDensity": 0.48,
+  "treeSelection": [
+    {
+      "object": "sakura_retreat_tree",
+      "role": "Single hero Sakura landmark in Sakura Grove",
+      "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_v3.runtime.glb",
+      "representation": "blend (baked tree_v3 impostor + owner runtime 3D mesh)",
+      "status": "provisional",
+      "note": "Owner-supplied Sakura reused through the existing tree_v3 recipe/runtime at slot scale 0.90 (placed height 3.06 m, within the 3.0–7.0 m tree rule); no replacement tree generated."
+    },
+    {
+      "object": "sakura_ornamental_tree",
+      "role": "Four small ornamental blossom accents (Sakura Pavilion, Lantern Garden, Vermilion Crossing ×2)",
+      "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+      "representation": "mesh (uniform root-scale derivative of owner tree_v3 runtime; meshes/materials/textures untouched)",
+      "status": "provisional",
+      "note": "Allowed optimized derivative created by tools/trees/sakura_ornamental.mjs at 1.16 m accent height; Peaceful Meadow uses a low blossom cluster like the concept, and Zen Garden/Cozy Retreat keep their hero props legible; no Sakura tree geometry authored in Blender or img2threejs."
+    }
+  ]
+}

@@ -34,6 +34,7 @@ import { Scatter } from '../render/scatter.ts';
 import { GpuTimer } from '../render/gpuTimer.ts';
 import { sceneDiagnostics, type SceneDiagnostics } from '../render/diagnostics.ts';
 import { LightRig, sampleTime, type LightState } from '../render/lighting.ts';
+import { atmosphereLeaves, atmosphereStartHour } from '../core/atmosphere.ts';
 import { Sky, type BackdropMode } from '../render/sky.ts';
 import { Particles, Emotes, type EmotePalette, type FxEnv } from '../render/fx.ts';
 import { VegetationSystem, type VegetationFrame, type VegetationHost } from './vegetationSystem.ts';
@@ -50,6 +51,11 @@ import { CreatureWeatherSystem } from './creatureWeatherSystem.ts';
 import { PHYSICS_DT } from './characterPhysics.ts';
 import { PhysicalWorld } from './physicalWorld.ts';
 import type { WaterEnv, WaterSurface } from '../render/water.ts';
+import { WorldCameraController, cameraConfigFromContent } from './worldCamera.ts';
+import { AdaptiveRuntime } from './adaptiveRuntime.ts';
+import { buildWorldChunks, type WorldChunkRuntime, type WorldHabitatRuntime } from './worldChunks.ts';
+import { HABITAT_SCENES } from '../core/content.ts';
+import { estimateGpuMemory } from '../render/gpuBudget.ts';
 
 export type WorldMode = 'studio' | 'desktop';
 export type Framing = 'diorama' | 'cozy' | 'creature';
@@ -133,7 +139,10 @@ const HIT_ID: Readonly<Record<PrecipitationHit['kind'], number>> = { soil: 0, gr
 export class PocketWorld implements AgentWorld {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(24, 1, 0.1, 120);
+  /** Orthographic fixed-perspective World Camera (Bible 16, ADR 0038). Studio and Desktop share this exact camera. */
+  readonly camera: THREE.OrthographicCamera & { fov: number; aspect: number };
+  readonly worldCamera: WorldCameraController;
+  readonly adaptive: AdaptiveRuntime;
   readonly canvas: HTMLCanvasElement;
   readonly mode: WorldMode;
   content: Content;
@@ -237,6 +246,11 @@ export class PocketWorld implements AgentWorld {
   readonly overlayGroup = new THREE.Group();
   props: PropView[] = [];
   tiles: TileView[] = [];
+  /** Tile-oriented rendering chunks (stable ids, habitat ownership, bounds, fit points); rebuilt with the diorama. */
+  chunks: WorldChunkRuntime[] = [];
+  /** Logical habitat instances in this world: one for a solo habitat, up to four in a connected world. */
+  habitats: WorldHabitatRuntime[] = [];
+  worldFitPoints: THREE.Vector3[] = [];
   resolvedTiles: ResolvedTile[] = [];
   slots: ResolvedSlot[] = [];
   nav!: NavGrid;
@@ -273,6 +287,7 @@ export class PocketWorld implements AgentWorld {
   /** set once the constructor's first rebuild has run: applyPlayerScene may rebuild from then on */
   private built = false;
   private readonly devCreatureRoster?: WorldOptions['devCreatureRoster'];
+  private breakdownCache: { at: number; rows: { label: string; triangles: number; shadowTriangles: number; drawCalls: number; meshes: number; instances: number }[]; total: { triangles: number; shadowTriangles: number; drawCalls: number } } | null = null;
   tierId = 'medium';
   tier!: QualityTierT;
   backdropKey = 'sky';
@@ -299,6 +314,11 @@ export class PocketWorld implements AgentWorld {
   private envMap: THREE.Texture | null = null;
   /** the studio settings the current env map was baked from (a change re-bakes it) */
   private envKey = '';
+  /** Effective falling-leaf field for this world: shared environment values overlaid with the scene atmosphere profile. */
+  private leavesCfg: Content['environment']['vfx']['leaves'];
+  private resolveLeaves(c: Content): Content['environment']['vfx']['leaves'] {
+    return atmosphereLeaves(c.environment.vfx.leaves, c.scene.atmosphere);
+  }
   private width = 1;
   private height = 1;
   private overrideMat: THREE.Material | null = null;
@@ -314,9 +334,13 @@ export class PocketWorld implements AgentWorld {
     this.devCreatureRoster = opts.mode === 'desktop' ? opts.devCreatureRoster : undefined;
     this.bend = new BendField(opts.content.environment.grass.spring);
     const env = opts.content.environment;
-    this.vegetation = new VegetationSystem(env.foliage, env.vfx.leaves, env.creatureWeather.dripPerSecond, this.vegetationHost, this.envBus, visualAnchors);
+    const atmo = opts.content.scene.atmosphere;
+    this.leavesCfg = this.resolveLeaves(opts.content);
+    this.vegetation = new VegetationSystem(env.foliage, this.leavesCfg, env.creatureWeather.dripPerSecond, this.vegetationHost, this.envBus, visualAnchors);
     this.vegetationFrame = { dt: 0, time: 0, wind: this.wind, spring: 0, summer: 0, autumn: 0, snow: 0, rain: 0, drying: 0, temperature: 0, quality: 1, agents: [], random: () => this.rng.next() };
     this.weather = new Weather(opts.content.environment.weather);
+    // A habitat with its own atmosphere opens in its authored season (Studio/Desktop previews can override it).
+    if (atmo?.defaultSeason) this.weather.setSeason(atmo.defaultSeason);
     this.creatureWeather = new CreatureWeatherSystem(env.creatureWeather, {
       envBus: this.envBus,
       weather: this.weather,
@@ -326,6 +350,13 @@ export class PocketWorld implements AgentWorld {
     });
     this.surfaceAudio = new SurfaceAudio(opts.canvas.ownerDocument);
     this.transparent = !!opts.transparent;
+    const wcfg = (this.content.environment.camera as unknown as { world?: Parameters<typeof cameraConfigFromContent>[0] }).world;
+    const fallbackCfg = { yaw: 45, pitch: 33, margin: 0.9, panMargin: 0.9, damping: 8.5, panDamping: 13, closeHeightFactor: 0.52, worldHeightFactor: 0.9, closeVisibleMax: 5, worldMinVisible: 22, hysteresisTiles: 2, zoomOutMax: 1.35, minZoomIn: 0.75 };
+    this.worldCamera = new WorldCameraController(cameraConfigFromContent(wcfg ?? fallbackCfg));
+    // `fov`/`aspect` are read-only compatibility fields for Studio authoring tools and legacy evidence scripts; the
+    // orthographic projection itself is driven only by the WorldCameraController frustum (viewHeight × viewport aspect).
+    this.camera = Object.assign(this.worldCamera.camera, { fov: 24, aspect: 1 });
+    this.adaptive = new AdaptiveRuntime(this, this.content);
     this.renderer = new THREE.WebGLRenderer({ canvas: opts.canvas, antialias: true, alpha: true, powerPreference: opts.mode === 'desktop' ? 'low-power' : 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
@@ -354,10 +385,11 @@ export class PocketWorld implements AgentWorld {
     this.dioramaGroup.add(this.tileGroup, this.propGroup, this.scatter.group);
     this.scene.add(this.sky.group, this.lights.group, this.dioramaGroup, this.agentGroup, this.particles.group, this.precipitation.group, this.surfaceView.group, this.emotes.group, this.ambient.group, this.overlayGroup);
     this.clock.configure(opts.content.environment.clock);
-    this.clock.hour = opts.content.environment.clock.startHour;
+    this.clock.hour = atmosphereStartHour(opts.content.environment.clock.startHour, atmo);
     this.setQuality(opts.tier ?? (opts.mode === 'studio' ? 'high' : 'medium'), false);
     this.rebuildAll();
     this.built = true;
+    this.worldCamera.setFollowResolver((id) => this.agents.find((a) => a.id === id)?.pos ?? null);
     this.applyCameraPreset(opts.content.environment.camera.default, true);
     this.setBackdrop(this.transparent ? 'transparent' : 'sky');
   }
@@ -518,15 +550,34 @@ export class PocketWorld implements AgentWorld {
     }
     this.bounds.getCenter(this.center);
     this.center.y = 0;
-    this.collectFitPoints();
     const size = this.bounds.getSize(new THREE.Vector3());
     this.radius = Math.hypot(size.x, size.z) / 2;
     this.applyEnvironment(true);
     this.rebuildVegetation();
     this.surfaceView.bind(this.surface);
     this.particles.clear();
-    this.fitCamera();
+    this.rebuildChunksAndCamera();
     this.emit('rebuilt');
+  }
+
+  /** Build tile chunks / habitat ownership from the laid-out views, then hand fits to the World Camera and Adaptive Runtime. */
+  private rebuildChunksAndCamera(): void {
+    const built = buildWorldChunks(this.content, this.resolvedTiles, this.tiles, this.props, (id) => {
+      const s = (HABITAT_SCENES as Record<string, { label: string }>)[id];
+      return s?.label ?? id;
+    });
+    this.chunks = built.chunks;
+    this.habitats = built.habitats;
+    this.worldFitPoints = built.fitPoints;
+    this.worldCamera.setWorld({
+      bounds: this.bounds,
+      fitPoints: built.fitPoints,
+      habitats: built.habitats.map((h) => ({ id: h.id, label: h.label, bounds: { minX: h.bounds.min.x, maxX: h.bounds.max.x, minZ: h.bounds.min.z, maxZ: h.bounds.max.z }, fitPoints: h.fitPoints })),
+      chunks: built.chunks.map((c) => ({ id: c.id, bounds: c.bounds })),
+      defaultHabitatId: built.defaultHabitatId,
+    });
+    this.adaptive.attach();
+    this.cameraPosition.copy(this.camera.position);
   }
 
   /** Plants of the current props as leaf, petal and snow sources; the snow grid covers the tile footprint plus a margin for overhanging crowns. */
@@ -606,7 +657,8 @@ export class PocketWorld implements AgentWorld {
       old?.dispose();
     }
     this.wind.configure(c.environment.wind, c.scene.seed);
-    this.vegetation.configure(c.environment.foliage, c.environment.vfx.leaves, c.environment.creatureWeather.dripPerSecond);
+    this.leavesCfg = this.resolveLeaves(c);
+    this.vegetation.configure(c.environment.foliage, this.leavesCfg, c.environment.creatureWeather.dripPerSecond);
     this.creatureWeather.configure(c.environment.creatureWeather);
     this.applyBend();
     const vfx = c.environment.vfx;
@@ -686,7 +738,10 @@ export class PocketWorld implements AgentWorld {
 
   /** Per frame: hand `auto` objects over between sprite and mesh for the current camera. */
   private updateHybridLod(): void {
-    this.propFactory.updateLod(this.camera, this.props, this.height * this.renderer.getPixelRatio());
+    // Hybrid tree auto-LOD uses projected size; with the orthographic World Camera its eye position/direction are
+    // still valid for a screen-size estimate, so reuse the existing path until an orthographic-specific projection
+    // is evaluated (ADR 0039 backlog).
+    this.propFactory.updateLod(this.camera as unknown as THREE.PerspectiveCamera, this.props, this.height * this.renderer.getPixelRatio());
   }
 
   /** Bake the ground light (contact shadows, shade pools, turf patchwork) for the current tiles and props. */
@@ -715,7 +770,7 @@ export class PocketWorld implements AgentWorld {
     // The Studio previews the authored scene roster; the desktop window plays the saved roster.
     const roster: { id: string; species: string; variant: string; name: string; spawnTile: string }[] =
       this.devCreatureRoster ??
-      (this.mode === 'studio'
+      (this.mode === 'studio' || this.content.scene.meta.id === 'world-lab'
         ? c.scene.creatures
         : this.ledger.state.creatures.filter((entry) => entry.active !== false));
     const occupied: { cell: NavCell; radius: number }[] = [];
@@ -848,6 +903,7 @@ export class PocketWorld implements AgentWorld {
     if (rebuild && this.nav) {
       this.lights.configure(this.content, this.center, this.radius, { enabled: this.tier.shadows, mapSize: this.tier.shadowMapSize });
       this.rebuildScatter();
+      this.adaptive.attach();
     }
     this.resize(this.width, this.height);
     this.emit('quality', id);
@@ -857,7 +913,9 @@ export class PocketWorld implements AgentWorld {
     this.composer?.dispose();
     this.composer = null;
     this.gtao = null;
-    if (!this.tier.ao || this.transparent) return;
+    // GTAO's depth reconstruction is perspective-only in the pinned three.js pass; the orthographic World Camera (ADR
+    // 0038) renders without it until an orthographic AO path is evaluated (backlog, documented in the report).
+    if (!this.tier.ao || this.transparent || this.camera.isOrthographicCamera) return;
     const composer = new EffectComposer(this.renderer);
     composer.addPass(new RenderPass(this.scene, this.camera));
     // PbGTAOPass keeps billboards, glows and overlays out of the AO G-buffer (see src/render/ao.ts)
@@ -900,43 +958,21 @@ export class PocketWorld implements AgentWorld {
     this.rig.fov = p.fov;
     this.rig.zoom = p.zoom;
     this.rig.offset.set(...p.target);
-    this.fitCamera();
-    if (instant) this.snapCamera();
+    // The default approved composition is the fixed gameplay camera. Other presets are Studio authoring views only;
+    // the desktop runtime never calls them (no player rotation/tilt exists).
+    if (this.mode === 'studio' && (Math.abs(p.yaw - this.worldCamera.config.yawDeg) > 1e-3 || Math.abs(p.pitch - this.worldCamera.config.pitchDeg) > 1e-3)) {
+      this.worldCamera.setAuthoringAngles(p.yaw, p.pitch);
+      this.worldCamera.focusWorld(instant);
+    } else {
+      this.worldCamera.resetAuthoringAngles();
+      this.worldCamera.reset(instant);
+    }
+    this.cameraPosition.copy(this.camera.position);
   }
 
   snapCamera(): void {
-    this.rigCur.yaw = this.rig.yaw;
-    this.rigCur.pitch = this.rig.pitch;
-    this.rigCur.fov = this.rig.fov;
-    this.rigCur.target.copy(this.rigTarget());
-    this.rigCur.dist = this.rig.fitDist / this.rig.zoom;
-    this.updateCamera(0, true);
-  }
-
-  private rigTarget(): THREE.Vector3 {
-    const t = this.center.clone().add(this.rig.offset);
-    if (this.rig.framing !== 'diorama' && this.agents[0]) {
-      const k = this.content.environment.camera.framings[this.rig.framing]?.follow ?? 0.5;
-      const a = this.agents[0];
-      t.lerp(a.pos.clone().setY(a.pos.y + a.rig.worldHeight * 0.85), k); // aim at the body centre of a metric creature
-    }
-    return t;
-  }
-
-  /** The corners of the tile bounds and of every prop's world box: what `fitCamera` keeps inside the frame. */
-  private collectFitPoints(): void {
-    const pts: THREE.Vector3[] = [];
-    const corners = (b: THREE.Box3) => {
-      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z));
-    };
-    corners(this.bounds);
-    const box = new THREE.Box3();
-    for (const p of this.props) {
-      p.group.updateWorldMatrix(true, true);
-      box.setFromObject(p.group);
-      if (!box.isEmpty()) corners(box);
-    }
-    this.fitPoints = pts;
+    this.worldCamera.snap();
+    this.cameraPosition.copy(this.camera.position);
   }
 
   /** The cutaway focus: the creature's centre, or off when the feature is disabled or there is no creature. */
@@ -951,46 +987,15 @@ export class PocketWorld implements AgentWorld {
     this.uniforms.uFocusShape.value.set(cut.softness, cut.fadeDistance, cut.backing, this.cutGroundY);
   }
 
-  /** Find the camera distance that fits the diorama in the current aspect with a margin. */
+  /** Legacy compatibility: return the orthographic World Camera to its default habitat view. */
   fitCamera(): void {
-    const aspect = this.width / Math.max(1, this.height);
-    const yaw = (this.rig.yaw * Math.PI) / 180, pitch = (this.rig.pitch * Math.PI) / 180;
-    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-    const cam = new THREE.PerspectiveCamera(this.rig.fov, aspect, 0.1, 200);
-    const target = this.center.clone().add(this.rig.offset);
-    const corners = this.fitPoints;
-    let lo = 1, hi = 80;
-    for (let i = 0; i < 24; i++) {
-      const d = (lo + hi) / 2;
-      cam.position.copy(target).addScaledVector(dir, d);
-      cam.lookAt(target);
-      cam.updateMatrixWorld();
-      const fits = corners.every((c) => {
-        const p = c.clone().project(cam);
-        return Math.abs(p.x) < 0.94 && Math.abs(p.y) < 0.94 && p.z < 1;
-      });
-      if (fits) hi = d;
-      else lo = d;
-    }
-    this.rig.fitDist = hi;
+    this.worldCamera.reset(false);
   }
 
   private updateCamera(dt: number, instant = false): void {
-    this.cameraPosition.copy(this.camera.position);
-    if (this.cameraMode !== 'rig') return;
-    const k = instant ? 1 : 1 - Math.exp(-4 * dt);
-    const r = this.rigCur;
-    r.yaw += (this.rig.yaw - r.yaw) * k;
-    r.pitch += (this.rig.pitch - r.pitch) * k;
-    r.fov += (this.rig.fov - r.fov) * k;
-    r.dist += (this.rig.fitDist / this.rig.zoom - r.dist) * k;
-    r.target.lerp(this.rigTarget(), instant ? 1 : 1 - Math.exp(-2.5 * dt));
-    const yaw = (r.yaw * Math.PI) / 180, pitch = (r.pitch * Math.PI) / 180;
-    this.camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(r.dist).add(r.target);
-    this.camera.lookAt(r.target);
-    if (Math.abs(this.camera.fov - r.fov) > 1e-3) {
-      this.camera.fov = r.fov;
-      this.camera.updateProjectionMatrix();
+    if (this.cameraMode === 'rig') {
+      if (instant) this.worldCamera.snap();
+      else this.worldCamera.step(dt);
     }
     this.cameraPosition.copy(this.camera.position);
   }
@@ -1000,10 +1005,10 @@ export class PocketWorld implements AgentWorld {
     this.height = Math.max(1, Math.floor(h));
     this.renderer.setSize(this.width, this.height, false);
     this.camera.aspect = this.width / this.height;
-    this.camera.updateProjectionMatrix();
+    this.worldCamera.setSize(this.width, this.height, this.renderer.getPixelRatio());
     this.composer?.setSize(this.width, this.height);
     this.gtao?.setSize(this.width, this.height);
-    if (this.nav) this.fitCamera();
+    this.cameraPosition.copy(this.camera.position);
   }
 
   // ───────────────────────────────────────────── AgentWorld
@@ -1364,6 +1369,7 @@ export class PocketWorld implements AgentWorld {
       }
     }
     for (const p of this.props) {
+      if (!p.group.visible) continue;
       const hit = this.raycaster.intersectObjects(p.pickables, false)[0];
       if (hit && hit.distance < solidD) {
         bestD = solidD = hit.distance;
@@ -1371,6 +1377,7 @@ export class PocketWorld implements AgentWorld {
       }
     }
     for (const t of this.tiles) {
+      if (!t.group.visible) continue;
       const hit = this.raycaster.intersectObjects(t.pickables, false)[0];
       if (hit && hit.distance < bestD - 0.05) {
         bestD = hit.distance;
@@ -1423,7 +1430,7 @@ export class PocketWorld implements AgentWorld {
 
   /** Current camera look-at point (rig mode); the Studio hands it to its orbit controls. */
   get cameraTarget(): THREE.Vector3 {
-    return this.rigCur.target;
+    return this.worldCamera.target;
   }
 
   /** Advance only the camera (Studio while the simulation is paused). */
@@ -1453,6 +1460,9 @@ export class PocketWorld implements AgentWorld {
   update(dt: number): void {
     dt = Math.min(dt, 0.1);
     this.time += dt;
+    // Camera first: the adaptive runtime classifies chunks/agents from the view this frame renders.
+    if (this.cameraMode === 'rig') this.updateCamera(dt);
+    this.adaptive.beforeUpdate(dt);
     const c = this.content;
     this.clock.update(dt);
     const surfaceDt = dt * this.surfaceSpeed;
@@ -1508,7 +1518,7 @@ export class PocketWorld implements AgentWorld {
 
     // plants: falling leaves and petals (more in a gust, a burst when the front passes), snow load and release,
     // litter lifted by gusts, canopy drips after rain
-    const leaves = c.environment.vfx.leaves, petals = c.environment.vfx.petals;
+    const leaves = this.leavesCfg, petals = c.environment.vfx.petals;
     const veg = this.vegetationFrame;
     veg.dt = dt;
     veg.time = this.time;
@@ -1519,7 +1529,7 @@ export class PocketWorld implements AgentWorld {
     veg.rain = rain;
     veg.drying = this.weather.drying;
     veg.temperature = this.weather.temperature;
-    veg.quality = this.tier.particleScale;
+    veg.quality = this.adaptive.particleScale;
     veg.agents = this.agents;
     this.vegetation.update(veg);
     const fx = this.particles;
@@ -1537,7 +1547,7 @@ export class PocketWorld implements AgentWorld {
     fx.petalFlutter = petals.flutter;
     fx.petalLife = petals.life;
     fx.update(dt, this.time, this.fxEnv);
-    this.precipitation.update(dt, rain, snow, windVec, this.rainBounds, this.tier.particleScale, this.weatherRender, this.weatherHitAt, this.weatherImpact);
+    this.precipitation.update(dt, rain, snow, windVec, this.rainBounds, this.adaptive.particleScale, this.weatherRender, this.weatherHitAt, this.weatherImpact);
     this.envBus.drain(this.envHandlers);
     const waterEnv = this.waterEnv;
     waterEnv.rain = rain;
@@ -1545,11 +1555,11 @@ export class PocketWorld implements AgentWorld {
     waterEnv.windZ = windVec.z;
     waterEnv.gust = ws.gust;
     waterEnv.litter = Math.min(1, 0.15 + seasons.autumn + 0.8 * seasons.spring);
-    waterEnv.quality = this.tier.particleScale;
+    waterEnv.quality = this.adaptive.particleScale;
     for (const wa of this.waters) wa.update(dt, this.time, waterEnv);
     // Waterfall / spring mist emitters: pooled gentle spray droplets + splash-pool ripples.
     for (const me of this.mistEmitters) {
-      me.acc += (me.rate / 60) * dt * this.tier.particleScale;
+      me.acc += (me.rate / 60) * dt * this.adaptive.particleScale;
       while (me.acc >= 1) {
         me.acc -= 1;
         const a = this.rng.range(0, Math.PI * 2);
@@ -1602,7 +1612,6 @@ export class PocketWorld implements AgentWorld {
       this.emit('points', { gained: popup, total: this.ledger.state.points });
     }
     this.player.tick();
-    this.updateCamera(dt);
     this.updateHybridLod();
   }
 
@@ -1643,7 +1652,7 @@ export class PocketWorld implements AgentWorld {
   /** A leaf or petal reached the ground: a ripple if it fell on water, and the creature may notice it. */
   private leafLanded(kind: 'leaf' | 'petal', x: number, y: number, z: number, deposit?: number): boolean {
     this.causal.landed++;
-    const strength = this.content.environment.vfx.leaves.landRipple;
+    const strength = this.leavesCfg.landRipple;
     let floated = false;
     if (this.nav?.cellAt(x, z)?.code === 'w') {
       for (const wa of this.waters) {
@@ -1666,7 +1675,7 @@ export class PocketWorld implements AgentWorld {
     const kind = opts.kind ?? 'leaf';
     const colors = kind === 'petal' ? ['leaf_sakura_a', 'leaf_sakura_b'] : ['leaf_green_a', 'leaf_green_b'];
     const base = this.groundHeight(x, z) ?? 0;
-    this.particles.emit(kind, new THREE.Vector3(x, base + (opts.height ?? 0.7), z), this.lib.color(opts.color ?? this.rng.pick(colors)), { life: this.content.environment.vfx.leaves.life });
+    this.particles.emit(kind, new THREE.Vector3(x, base + (opts.height ?? 0.7), z), this.lib.color(opts.color ?? this.rng.pick(colors)), { life: this.leavesCfg.life });
   }
 
   groundHeight(x: number, z: number): number | undefined {
@@ -1677,6 +1686,7 @@ export class PocketWorld implements AgentWorld {
   }
 
   render(): void {
+    this.adaptive.beforeRender();
     const t0 = performance.now();
     this.renderer.info.reset();
     this.gpu.begin();
@@ -1702,7 +1712,7 @@ export class PocketWorld implements AgentWorld {
       this.scene.overrideMaterial = null;
       this.renderer.setClearColor(0x000000, 0);
       this.sky.setMode(this.sky.mode, this.content, this.lib, this.backdropKey);
-    } else if (this.composer) this.composer.render();
+    } else if (this.composer && this.adaptive.postEnabled) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
     this.gpu.end();
     this.stats.gpuMs = this.gpu.lastMs;
@@ -1765,6 +1775,37 @@ export class PocketWorld implements AgentWorld {
       tiles: this.tiles.length,
       walkable: this.nav?.walkableCount() ?? 0,
       pois: this.pois.length,
+    };
+  }
+
+  /**
+   * Read-only runtime snapshot for the Studio World Scalability Lab and reproducible benchmark exports (Bible 16 §11).
+   * Runtime camera/adaptive/workload/GPU-estimate only; no game state is mutated.
+   */
+  runtimeProbe(): Record<string, unknown> {
+    const cam = this.worldCamera.probe();
+    const adaptive = this.adaptive.probe();
+    const gpu = estimateGpuMemory(this.scene, this.tier.shadows ? this.tier.shadowMapSize : 0, this.scene.environment);
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    if (!this.breakdownCache || now - this.breakdownCache.at > 4000) {
+      const d = this.diagnostics();
+      this.breakdownCache = { at: now, rows: d.groups.map((g) => ({ label: g.label, triangles: g.triangles, shadowTriangles: g.shadowTriangles, drawCalls: g.drawCalls, meshes: g.meshes, instances: g.instances })), total: d.total };
+    }
+    const sum = this.surface.summary();
+    return {
+      at: Date.now(), now: +now.toFixed(1),
+      world: { mode: this.habitats.length > 1 || this.chunks.length > 9 ? 'connected' : 'solo', habitats: this.habitats.length, tiles: this.chunks.length, props: this.props.length, waters: this.waters.length, creatures: this.agents.length },
+      camera: cam, adaptive,
+      chunks: this.chunks.map((c) => ({ id: c.id, habitatId: c.habitatId, visible: c.visible, bounds: [c.bounds.min.x, c.bounds.min.y, c.bounds.min.z, c.bounds.max.x, c.bounds.max.y, c.bounds.max.z], props: c.props.length })),
+      habitats: this.habitats.map((h) => ({ id: h.id, label: h.label, tiles: h.tileIds.length, spawns: h.spawnTileIds.length, bounds: [h.bounds.min.x, h.bounds.min.y, h.bounds.min.z, h.bounds.max.x, h.bounds.max.y, h.bounds.max.z] })),
+      workload: { agents: this.agents.length, physicalColliders: this.physical.layout.colliders.length, physicsHz: 1 / PHYSICS_DT, aiIntervals: this.agents.map((a) => ({ id: a.id, name: a.name, level: a.simLevel, aiInterval: a.aiInterval, pos: [+a.pos.x.toFixed(2), +a.pos.z.toFixed(2)] })) },
+      renderer: { calls: this.stats.calls, triangles: this.stats.triangles, fps: +this.stats.fps.toFixed(2), frameMs: +this.stats.frameMs.toFixed(3), gpuMs: Number.isFinite(this.stats.gpuMs) ? +this.stats.gpuMs.toFixed(3) : null, pixelRatio: this.renderer.getPixelRatio(), geometries: this.renderer.info.memory.geometries, textures: this.renderer.info.memory.textures, programs: this.renderer.info.programs?.length ?? null },
+      gpuEstimate: gpu,
+      // Where the geometry goes: counted from visible mesh buffers (main pass; shadow triangles counted separately). Useful
+      // to attribute measured bottlenecks to terrain/props/scatter/creatures; cached for 4 s so probes stay cheap.
+      renderBreakdown: this.breakdownCache,
+      surface: { wetness: sum.wetness, leaves: sum.leaves, snow: sum.snow },
+      points: this.ledger.state.points,
     };
   }
 

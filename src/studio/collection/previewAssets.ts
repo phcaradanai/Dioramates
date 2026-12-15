@@ -512,7 +512,7 @@ async function buildTreeGroup(content: Content, thumbnail: boolean, signal: Abor
       sprite.position.set(x, Math.max(height, bounds.max.y - bounds.min.y) + 0.25, z);
       root.add(sprite);
     });
-    return { root, label: 'Trees · all', note: 'Ten runtime derivatives at the authored metric scale; source GLBs are not loaded.',
+    return { root, label: 'Trees · all', note: 'Fifteen runtime derivatives at the authored metric scale; source GLBs are not loaded.',
       bounds: (out) => visibleBounds(root, out), dispose() {
         for (const gltf of loaded) releaseGltf(gltf);
         for (const dispose of owned) dispose();

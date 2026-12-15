@@ -1,0 +1,295 @@
+{
+ "generatedAt": "2026-12-15T08:48:55.164Z",
+ "generator": "tools/trees/contact-sheet.mjs",
+ "output": {
+  "file": "reports/trees/owner-tree-contact-sheet.jpg",
+  "width": 2760,
+  "height": 2158,
+  "bytes": 978349,
+  "sha256": "25c6cbec331f70465149e4818d45340db0219c2a5b8c30000518d2ce7a63fedd"
+ },
+ "render": {
+  "tool": "tools/trees/render_orig.py",
+  "blender": "Blender 5.3 headless",
+  "engine": "BLENDER_WORKBENCH",
+  "shading": "STUDIO + TEXTURE colour",
+  "resolution": "900x900 PNG",
+  "view": "three_quarter",
+  "tagRule": "raw basename minus extension and spaces",
+  "rawDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw"
+ },
+ "columns": 5,
+ "rows": 3,
+ "cells": [
+  {
+   "position": [
+    0,
+    0
+   ],
+   "humanName": "Whimsical Broadleaf Tree",
+   "registryId": "v1",
+   "objectId": "hybrid_tree_v1",
+   "rawFile": "assets/models_mesh/trees/tree_broadleaf _v1.glb",
+   "rawSha256": "4fe78046c755388981470822f1b41a659fd84a5c30a5994b1f78513c16ea3e82",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_v1.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe",
+   "runtimeBytes": 11253784,
+   "runtimeTriangles": 119998,
+   "heightM": 3.6,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_broadleaf_v1-three_quarter.png",
+   "renderSha256": "c26b6fca1ed21e320f423a18fb7a1296f6215c2e6ab0815b8e6b829127fff5eb"
+  },
+  {
+   "position": [
+    1,
+    0
+   ],
+   "humanName": "Stylized Autumn Maple",
+   "registryId": "v2",
+   "objectId": "hybrid_tree_v2",
+   "rawFile": "assets/models_mesh/trees/tree_maple_v1.glb",
+   "rawSha256": "46c8855639907e51ede920341252abe90dde60b1a64cb86eb4c8ef5fa3888145",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_v2.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe",
+   "runtimeBytes": 10667028,
+   "runtimeTriangles": 120000,
+   "heightM": 3.6,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_maple_v1-three_quarter.png",
+   "renderSha256": "24de0289f5da50fd789be2ebd7dbd3386e80942ebed5e9f38a0cf770b6c4ff9c"
+  },
+  {
+   "position": [
+    2,
+    0
+   ],
+   "humanName": "Stylized Sakura Blossom Tree",
+   "registryId": "v3",
+   "objectId": "hybrid_tree_v3",
+   "rawFile": "assets/models_mesh/trees/tree_sakura_v1.glb",
+   "rawSha256": "1c17faee0a4c0ca339cd83d3b8b398db1289fc98c345bd0bffb2f4b6e670cfa9",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_v3.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe",
+   "runtimeBytes": 12553532,
+   "runtimeTriangles": 119998,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_sakura_v1-three_quarter.png",
+   "renderSha256": "ae0861502d40c747293f84ba31d257ff8140fae76a447c43736824feb419ad43"
+  },
+  {
+   "position": [
+    3,
+    0
+   ],
+   "humanName": "Stylized Layered Evergreen Pine",
+   "registryId": "v4",
+   "objectId": "hybrid_tree_v4",
+   "rawFile": "assets/models_mesh/trees/tree_pine _v1.glb",
+   "rawSha256": "1137eddddbb36775a974eac1657948df6048db2b4c7db7465d6023b251acf017",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_v4.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh default + impostor LOD recipe",
+   "runtimeBytes": 10414728,
+   "runtimeTriangles": 120000,
+   "heightM": 3.6,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_pine_v1-three_quarter.png",
+   "renderSha256": "3f7c14e9ec0eb193fc70f38e89ed96aef7ae052d3d065e0a7104cd9221915a6d"
+  },
+  {
+   "position": [
+    4,
+    0
+   ],
+   "humanName": "Flowering Saguaro Cactus",
+   "registryId": "cactus",
+   "objectId": "hybrid_tree_cactus",
+   "rawFile": "assets/models_mesh/trees/tree_cactus_v1.glb",
+   "rawSha256": "00e123530903c36e55b3c6521ca9e277e2c9390e402e6125ebb93ce2c3f6d381",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_cactus.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10066428,
+   "runtimeTriangles": 119998,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_cactus_v1-three_quarter.png",
+   "renderSha256": "2f8778e108c4fd99c3d1594435646d6e15d7abb8c81dc8274ab36c3dfe240fdd"
+  },
+  {
+   "position": [
+    0,
+    1
+   ],
+   "humanName": "Tropical Palm Tree",
+   "registryId": "coconut",
+   "objectId": "hybrid_tree_coconut",
+   "rawFile": "assets/models_mesh/trees/tree_coconut_v1.glb",
+   "rawSha256": "9053ec1d8e9132c263ccf353efd5fea7c759b9e912da43ea51161108a4b02714",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_coconut.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 9989440,
+   "runtimeTriangles": 120000,
+   "heightM": 3.8,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_coconut_v1-three_quarter.png",
+   "renderSha256": "71906a6808ba159187e6fb57683ef0a207f2f4f4bbd8428964f3d2ffadc1eb10"
+  },
+  {
+   "position": [
+    1,
+    1
+   ],
+   "humanName": "Enchanted Dungeon Crystal Tree",
+   "registryId": "dungeon",
+   "objectId": "hybrid_tree_dungeon",
+   "rawFile": "assets/models_mesh/trees/tree_dungeon_v1.glb",
+   "rawSha256": "6a9406c6d241ae8d17e73adc4cf0ca516eb4274b4bf26890336307f7fdeef7b5",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_dungeon.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 11042232,
+   "runtimeTriangles": 120000,
+   "heightM": 3.5,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_dungeon_v1-three_quarter.png",
+   "renderSha256": "60d0c9bc72b2492784fb7609ef3b120b3553e1136a41624c30c405e41d7ff465"
+  },
+  {
+   "position": [
+    2,
+    1
+   ],
+   "humanName": "Sea Grape Tree",
+   "registryId": "grape",
+   "objectId": "hybrid_tree_grape",
+   "rawFile": "assets/models_mesh/trees/tree_grape_v1.glb",
+   "rawSha256": "f05313585c2bca699a09fadca40d6992db90d4303989faf5c0fdb1636e1be8d7",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_grape.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10780412,
+   "runtimeTriangles": 119998,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_grape_v1-three_quarter.png",
+   "renderSha256": "f98adc72ceee0083969e4f163700b08f8a6ea8e3447ba6ad943d53b976b53165"
+  },
+  {
+   "position": [
+    3,
+    1
+   ],
+   "humanName": "Enchanted Twisted Hollow Tree",
+   "registryId": "hollow",
+   "objectId": "hybrid_tree_hollow",
+   "rawFile": "assets/models_mesh/trees/tree_hollow_v1.glb",
+   "rawSha256": "831fd1f2705dcd35920c9457d416ecda17e01d3c4c00bab87db4d442eb44297e",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_hollow.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10219212,
+   "runtimeTriangles": 119998,
+   "heightM": 3.7,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_hollow_v1-three_quarter.png",
+   "renderSha256": "001db590207a335476bea68b69efc65fedb3f9fdad78b246049d151f5bdec327"
+  },
+  {
+   "position": [
+    4,
+    1
+   ],
+   "humanName": "Alien Mushroom Tree Sculptures",
+   "registryId": "mushroom",
+   "objectId": "hybrid_tree_mushroom",
+   "rawFile": "assets/models_mesh/trees/tree_mushroom_v1.glb",
+   "rawSha256": "2736c4ff3996d146c941631d63d00d6e9161ab1af189a2be5e6e67cfa0860c59",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_mushroom.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10189568,
+   "runtimeTriangles": 119998,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_mushroom_v1-three_quarter.png",
+   "renderSha256": "9444a0803cee2a21bf2e797d31ced3a6952f4d08c722a531240a988b29c85b65"
+  },
+  {
+   "position": [
+    0,
+    2
+   ],
+   "humanName": "Glowing Crystal Tree in Indigo Bloom",
+   "registryId": "crystal",
+   "objectId": "hybrid_tree_crystal",
+   "rawFile": "assets/models_mesh/trees/tree_crystal_v1.glb",
+   "rawSha256": "d27a8b52bafba8cb662ce489b641b9715a5a0b6da67ce0b474f41aae35dcf6b9",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_crystal.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10771576,
+   "runtimeTriangles": 120000,
+   "heightM": 3.5,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_crystal_v1-three_quarter.png",
+   "renderSha256": "7d5aa70998e4828f259f31a2f125da281373dac1fe4e0ba7009b135acea66ffc"
+  },
+  {
+   "position": [
+    1,
+    2
+   ],
+   "humanName": "Frozen Crystal Weeping Willow",
+   "registryId": "frozen",
+   "objectId": "hybrid_tree_frozen",
+   "rawFile": "assets/models_mesh/trees/tree_frozen_v1.glb",
+   "rawSha256": "fcd8638d43c94e7548f9377fff7b6c232e03fddbaec85f27b37ba987edefc93a",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_frozen.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 11699524,
+   "runtimeTriangles": 119998,
+   "heightM": 3.7,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_frozen_v1-three_quarter.png",
+   "renderSha256": "af284abac3669948db6321eaa7d3625071539bff39325a266f92da613fd68d0b"
+  },
+  {
+   "position": [
+    2,
+    2
+   ],
+   "humanName": "Molten Crystal Tree",
+   "registryId": "molten",
+   "objectId": "hybrid_tree_molten",
+   "rawFile": "assets/models_mesh/trees/tree_molten_v1.glb",
+   "rawSha256": "0ed1d8394754bc25f3b8babbe62cce38b7aeddd1babfb7b892007a88b16d2cf0",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_molten.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10638992,
+   "runtimeTriangles": 120000,
+   "heightM": 3.5,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_molten_v1-three_quarter.png",
+   "renderSha256": "b448da1395229cfee9bfca29dc187378bf3382a77012ea773e4ee95d8a2a84f3"
+  },
+  {
+   "position": [
+    3,
+    2
+   ],
+   "humanName": "Steampunk Gear Tree with Amber Cores",
+   "registryId": "streampunk",
+   "objectId": "hybrid_tree_streampunk",
+   "rawFile": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+   "rawSha256": "21c5ae73dcd64dc8625438f5a1d382f10ecb9ec5c0d54655962be7fbc1d49823",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_streampunk.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10822276,
+   "runtimeTriangles": 119998,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_streampunk_v1-three_quarter.png",
+   "renderSha256": "344470b4c9700e8c83fe7e98d154d0a8e6496549a7aaba8888e3ec485abe4232"
+  },
+  {
+   "position": [
+    4,
+    2
+   ],
+   "humanName": "Low-Poly Cubic Green Topiary Tree",
+   "registryId": "tropiary",
+   "objectId": "hybrid_tree_tropiary",
+   "rawFile": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+   "rawSha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_tropiary.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 11801632,
+   "runtimeTriangles": 119999,
+   "heightM": 3.8,
+   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_tropiary_v1-three_quarter.png",
+   "renderSha256": "fa17dda5f654086ac81857209b31ad172f8fc4ecf582afa13e3cada46c30009c"
+  }
+ ]
+}

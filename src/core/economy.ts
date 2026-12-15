@@ -92,7 +92,7 @@ export interface SaveState {
   objectVariants: Record<string, string>;
   /** creature ids that have been colour-rolled at least once (reroll pricing) */
   recolored?: string[];
-  settings: { quality?: 'eco' | 'balanced' | 'high'; sound: boolean; clickThrough: boolean; alwaysOnTop: boolean };
+  settings: { quality?: 'eco' | 'balanced' | 'high'; frameCap?: 'auto' | '60' | '30' | '15'; sound: boolean; clickThrough: boolean; alwaysOnTop: boolean };
 }
 
 /** Any in-memory save the runtime can be handed: a complete v3, a legacy v2, or a partial. */
@@ -150,6 +150,7 @@ const CreatureSaveV3 = CreatureSaveV2.extend({
 
 const SettingsSave = z.object({
   quality: z.enum(['eco', 'balanced', 'high']).optional(),
+  frameCap: z.enum(['auto', '60', '30', '15']).optional(),
   sound: z.boolean(),
   clickThrough: z.boolean(),
   alwaysOnTop: z.boolean(),

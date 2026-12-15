@@ -1691,6 +1691,724 @@
       "defaultVariant": "lavender",
       "variants": { "lavender": { "label": "Moonbell Placeholder", "rarity": "common" } },
       "status": "provisional"
+    },
+    "sakura_retreat_tree": {
+      "label": "Sakura Retreat Tree (Owner Supplied)",
+      "category": "tree",
+      "description": "Owner-supplied original `assets/models_mesh/trees/tree_sakura_v1.glb` (tree_v3) reused as the Sakura Retreat landmark. Displayed through its baked 2.5D impostor blended with the runtime 3D tree (`tree_v3.runtime.glb`) to preserve the owner silhouette at habitat budgets; identity, collider, anchors and petal emission never depend on representation.",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.78], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.2, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "petal",
+        "colors": ["leaf_sakura_a", "leaf_sakura_b", "flower_white"],
+        "rate": 4.2,
+        "emitHeight": [1.8, 3],
+        "emitRadius": 1.25
+      },
+      "interact": { "observe": false, "shake": false },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v3/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v3.runtime.glb",
+        "representation": "blend",
+        "seasonal": false
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Owner Sakura (blossom)", "rarity": "common" } },
+      "status": "provisional"
+    },
+    "bamboo_spring": {
+      "label": "Bamboo Spring",
+      "category": "decor",
+      "description": "Reusable bamboo-spout spring: warm beige stone basin with still turquoise water, a nodding bamboo pipe pouring a flowing sheet, foam puffs, pebbles and short bamboo shoots. The south side opens onto the modular stream.",
+      "scale": 1,
+      "footprint": { "radius": 0.46, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.24, -0.02], "radius": 0.4, "height": 0.48 },
+      "height": 1.35,
+      "model": { "path": "assets/environment/sakura/bamboo_spring.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0.74, 0, 0.16], "facing": 270, "tags": ["observe", "spring"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Stone & Bamboo" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "bamboo_cluster": {
+      "label": "Bamboo Cluster",
+      "category": "bush",
+      "description": "Reusable clump of three to four segmented pastel bamboo culms with plump leaf sprays and a mossy foot. Sways gently in the shared wind.",
+      "scale": 1,
+      "footprint": { "radius": 0.24, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 1.6,
+      "model": {
+        "path": "assets/environment/sakura/bamboo_cluster.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["bamboo_leaf", "bamboo_green"]
+      },
+      "sway": { "amount": 0.035, "speed": 0.85 },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Spring Bamboo" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "sakura_pavilion": {
+      "label": "Sakura Pavilion",
+      "category": "decor",
+      "description": "Reusable open vermilion pavilion: planked deck with front steps, chunky posts and railings, cream plaster back wall, sweeping slate tiled roof with rounded ribs, coral finials and round roof bead.",
+      "scale": 1,
+      "footprint": { "radius": 0.58, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.48, 0.02], "size": [1.18, 0.96, 0.98] },
+      "height": 1.75,
+      "model": { "path": "assets/environment/sakura/sakura_pavilion.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.84], "facing": 180, "tags": ["observe", "pavilion"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Vermilion & Slate" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "stone_lantern": {
+      "label": "Stone Garden Lantern",
+      "category": "decor",
+      "description": "Reusable stacked warm-stone lantern with softly carved pedestal, glowing paper light box, upturned pagoda cap and round finial.",
+      "scale": 1,
+      "footprint": { "radius": 0.28, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.45, 0], "radius": 0.23, "height": 0.9 },
+      "height": 1.05,
+      "model": { "path": "assets/environment/sakura/stone_lantern.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0.38, 0, 0.2], "facing": 248, "tags": ["observe", "lantern"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Warm Stone" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "vermilion_bridge": {
+      "label": "Vermilion Crossing Bridge",
+      "category": "decor",
+      "description": "Reusable arched vermilion lacquer footbridge spanning the modular stream: plump coral planks, dark-red stringers, round-capped posts and arched rails. Walkable deck contract is identical to the honey-oak bridge.",
+      "scale": 1,
+      "footprint": { "radius": 0.12, "blocks": false },
+      "collider": { "shape": "none" },
+      "walkableDeck": {
+        "offset": [0, 0.025, 0],
+        "size": [1.32, 0.08, 0.84],
+        "arch": 0.1,
+        "railHeight": 0.36,
+        "railThickness": 0.07,
+        "surface": "wood"
+      },
+      "height": 0.44,
+      "model": { "path": "assets/environment/sakura/vermilion_bridge.glb", "metersPerUnit": 1 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Vermilion Lacquer" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "zen_sand_garden": {
+      "label": "Zen Sand Garden",
+      "category": "decor",
+      "description": "Reusable raked-sand garden pad: warm cream gravel with concentric rounded rake rings around one tall and one low boulder, soft moss tufts at the corners.",
+      "scale": 1,
+      "footprint": { "radius": 0.82, "blocks": false },
+      "collider": { "shape": "cylinder", "offset": [-0.28, 0.23, 0.06], "radius": 0.26, "height": 0.48 },
+      "height": 0.62,
+      "model": { "path": "assets/environment/sakura/zen_sand_garden.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.88], "facing": 180, "tags": ["observe", "sand"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Raked Cream Sand" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "koi_pond_life": {
+      "label": "Koi & Lily Pond Life",
+      "category": "water",
+      "description": "Reusable floating koi pair and lily cluster for pond tiles: two plump white-and-orange koi, green lily pads, one pale blossom and soft ripple arcs. Floats on the water surface (onWater).",
+      "scale": 1,
+      "footprint": { "radius": 0.58, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.1,
+      "onWater": true,
+      "model": { "path": "assets/environment/sakura/koi_pond_life.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.68], "facing": 180, "tags": ["observe", "koi"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Koi & Lily" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "cozy_tea_hut": {
+      "label": "Cozy Retreat Tea Hut",
+      "category": "decor",
+      "description": "Reusable open honey-wood retreat nook: plump cushioned daybed inside a warm timber alcove, slanted dusty-coral plank roof, hanging paper lantern and mossy foot. Provides rest, sleep, shelter and shade anchors.",
+      "scale": 1,
+      "footprint": { "radius": 0.64, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.52, 0.04], "size": [1.26, 0.9, 1] },
+      "height": 1.18,
+      "model": { "path": "assets/environment/sakura/cozy_tea_hut.glb", "metersPerUnit": 1 },
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.82], "facing": 0, "tags": ["rest", "sleep", "shelter", "shade"] },
+        "observe": { "pos": [0, 0, 0.94], "facing": 180, "tags": ["observe", "hut"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Honey Wood & Coral" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "sakura_blossom_cluster": {
+      "label": "Sakura Blossom Cluster",
+      "category": "flower",
+      "description": "Reusable low pastel-pink blossom mound: three rounded sakura puffs studded with five-petal blossoms, sage base leaves and fallen petals. Passable decor that softens corners of every Sakura Retreat tile.",
+      "scale": 1,
+      "footprint": { "radius": 0.28, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.34,
+      "model": {
+        "path": "assets/environment/sakura/sakura_blossom_cluster.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["leaf_sakura_a", "leaf_sakura_b", "leaf_sakura_c", "petal"]
+      },
+      "sway": { "amount": 0.045, "speed": 0.95 },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "blush",
+      "variants": { "blush": { "label": "Blush Blossom" } },
+      "status": "provisional",
+      "parts": []
+    },
+    "sakura_moss_mound": {
+      "label": "Sage Moss Mound",
+      "category": "flower",
+      "description": "Reusable low cushion of 2–3 rounded sage-green moss puffs with tiny fallen petals. Soft, passable ground cover for path edges, boulder feet and garden corners.",
+      "scale": 1,
+      "footprint": { "radius": 0.3, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.28,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/sakura/sakura_moss_mound.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["bush_a", "bush_b", "leaf_a"]
+      },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "sage",
+      "variants": { "sage": { "label": "Sage Moss" } },
+      "status": "provisional"
+    },
+    "sakura_garden_rocks": {
+      "label": "Garden Boulder Pair",
+      "category": "decor",
+      "description": "Reusable anchorless pair of plump warm-stone boulders: one soft main boulder with a mossy shoulder and one small companion pebble. Sits at path edges, pond rims and pavilion feet without adding legacy observation anchors.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.15, 0], "radius": 0.19, "height": 0.3 },
+      "height": 0.32,
+      "parts": [],
+      "model": { "path": "assets/environment/sakura/sakura_garden_rocks.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "mossy",
+      "variants": { "mossy": { "label": "Mossy Boulder Pair" } },
+      "status": "provisional"
+    },
+    "sakura_ornamental_tree": {
+      "label": "Owner Sakura — Ornamental Accent",
+      "category": "decor",
+      "description": "Owner-supplied Sakura (assets/models_mesh/trees/tree_sakura_v1.glb) as a small garden accent: a uniform-scale derivative of the existing owner runtime tree_v3 (tree_sakura_ornamental.runtime.glb), preserving every mesh, material, texture and animation channel. No Sakura tree geometry was generated. Collision is only the small trunk so creatures can walk beneath the blossom canopy.",
+      "scale": 1,
+      "footprint": { "radius": 0.12, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.28, 0], "radius": 0.085, "height": 0.5 },
+      "height": 1.16,
+      "parts": [],
+      "anchors": {},
+      "particles": {
+        "kind": "petal",
+        "colors": ["leaf_sakura_a", "leaf_sakura_b", "flower_white"],
+        "rate": 1.4,
+        "emitHeight": [0.45, 1],
+        "emitRadius": 0.55
+      },
+      "interact": { "observe": false, "shake": true },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "defaultVariant": "blossom",
+      "variants": { "blossom": { "label": "Owner Sakura — Ornamental" } },
+      "status": "provisional"
+    },
+    "hybrid_tree_crystal": {
+      "label": "Glowing Crystal Tree in Indigo Bloom",
+      "category": "tree",
+      "description": "Owner source: `assets/models_mesh/trees/tree_crystal_v1.glb`; owner reference Glowing Crystal Tree in Indigo Bloom. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
+      "scale": 1,
+      "footprint": { "radius": 1.25994, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.2933, 0.28, 0.162], "radius": 0.882, "height": 0.56 },
+      "height": 3.5,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.0031, 2.345, -0.0386], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.36, 1.6392, -0.1713], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.0031, 2.945, -0.0386], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [1.0294, 2.0892, -0.1047], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.6067, 0, 0.362], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_crystal.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["cave", "forest"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_frozen": {
+      "label": "Frozen Crystal Weeping Willow",
+      "category": "tree",
+      "description": "Owner source: `assets/models_mesh/trees/tree_frozen_v1.glb`; owner reference Frozen Crystal Weeping Willow. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
+      "scale": 1,
+      "footprint": { "radius": 0.99915, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.1974, 0.296, 0.3148], "radius": 0.6994, "height": 0.592 },
+      "height": 3.7,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.3167, 3.0328, -0.0564], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.6526, 1.626, 0.0382], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.3167, 3.6328, -0.0564], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [1.2826, 2.076, 0.0935], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.7026, 0, 0.5148], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_frozen.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["winter"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_molten": {
+      "label": "Molten Crystal Tree",
+      "category": "tree",
+      "description": "Owner source: `assets/models_mesh/trees/tree_molten_v1.glb`; owner reference Molten Crystal Tree. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
+      "scale": 1,
+      "footprint": { "radius": 1.22624, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.0483, 0.28, 0.0778], "radius": 0.8584, "height": 0.56 },
+      "height": 3.5,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [0.1143, 2.7847, -0.1666], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.392, 2.1636, -0.118], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [0.1143, 3.3847, -0.1666], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [1.1039, 2.6136, -0.0788], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.8517, 0, 0.2778], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_molten.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["volcano", "lava"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_streampunk": {
+      "label": "Steampunk Gear Tree with Amber Cores",
+      "category": "tree",
+      "description": "Owner source: `assets/models_mesh/trees/tree_streampunk_v1.glb`; owner reference Steampunk Gear Tree with Amber Cores. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
+      "scale": 1,
+      "footprint": { "radius": 1.09698, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.2957, 0.272, 0.322], "radius": 0.7679, "height": 0.544 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [0.2684, 2.7202, 0.2312], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [1.3399, 1.2717, 0.238], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [0.2684, 3.3202, 0.2312], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [1.0128, 1.7217, 0.2548], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.6043, 0, 0.522], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_streampunk.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["laboratory", "factory"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "hybrid_tree_tropiary": {
+      "label": "Cubic Green Topiary Tree",
+      "category": "tree",
+      "description": "Owner source: `assets/models_mesh/trees/tree_tropiary_v1.glb`; owner reference Low-Poly Cubic Green Topiary Tree. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
+      "scale": 1,
+      "footprint": { "radius": 0.27669, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.065, 0.304, -0.053], "radius": 0.1937, "height": 0.608 },
+      "height": 3.8,
+      "parts": [],
+      "anchors": {
+        "leaf-fall_0": { "pos": [-0.4548, 3.4104, -0.7145], "facing": 0, "tags": ["leaf-fall"] },
+        "rain-drip_0": { "pos": [0.2597, 1.9167, 0.8174], "facing": 0, "tags": ["rain-drip"] },
+        "snow-cap_0": { "pos": [-0.4548, 4.0104, -0.7145], "facing": 0, "tags": ["snow-accumulation"] },
+        "insect-perch_0": { "pos": [0.1948, 2.3667, 0.6433], "facing": 0, "tags": ["insect-perch"] },
+        "creature-shelter_0": { "pos": [0.835, 0, 0.147], "facing": 0, "tags": ["creature-shelter"] }
+      },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Original" } },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_tropiary.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "habitatThemes": {
+        "habitats": ["park", "golf"],
+        "basis": "reference-image theme; not a rarity or placement assignment",
+        "status": "provisional"
+      },
+      "status": "provisional"
+    },
+    "autumn_maple_tree": {
+      "label": "Amber Maple (Owner Supplied)",
+      "category": "tree",
+      "description": "Owner-supplied Stylized Autumn Maple `assets/models_mesh/trees/tree_maple_v1.glb` reused unchanged as the hero landmark of Amber Maple Grove. Displayed through its existing baked tree_v2 impostor blended with the owner runtime 3D mesh; the tree sheds pooled autumn leaves (no per-leaf physics) and its trunk-only collider leaves the root flare walkable. No replacement tree geometry was authored.",
+      "scale": 1,
+      "footprint": { "radius": 0.26, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.24, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.78], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.78], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.3, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_autumn_a", "leaf_autumn_b", "leaf_autumn_c", "leaf_autumn_c"],
+        "rate": 6.2,
+        "emitHeight": [2, 3.2],
+        "emitRadius": 1.18
+      },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "maple",
+      "variants": { "maple": { "label": "Owner Maple - Amber Fall" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v2.runtime.glb",
+        "representation": "blend",
+        "seasonal": false
+      },
+      "status": "provisional"
+    },
+    "autumn_golden_tree": {
+      "label": "Golden Maple (Owner Supplied)",
+      "category": "tree",
+      "description": "The same owner-supplied Stylized Autumn Maple `assets/models_mesh/trees/tree_maple_v1.glb` (via tree_v2 recipe/runtime blend) reused for the golden grove of Autumn Woodland; only the emitted leaf-fall palette is weighted toward gold/amber. Owner geometry, textures and silhouette are untouched; no new tree geometry.",
+      "scale": 1,
+      "footprint": { "radius": 0.26, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.24, "height": 1.6 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.78], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.78], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.3, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_autumn_b", "leaf_autumn_a", "leaf_autumn_b", "leaf_autumn_c"],
+        "rate": 5.4,
+        "emitHeight": [1.9, 3.1],
+        "emitRadius": 1.08
+      },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "golden",
+      "variants": { "golden": { "label": "Owner Maple - Golden Fall" } },
+      "visual": {
+        "recipe": "assets/environment/visuals/tree_v2/impostor.json",
+        "mesh": "assets/environment/tree-lab/tree_v2.runtime.glb",
+        "representation": "blend",
+        "seasonal": false
+      },
+      "status": "provisional"
+    },
+    "woodland_waterfall": {
+      "label": "Woodland Rock Waterfall",
+      "category": "decor",
+      "description": "Reusable rounded-boulder waterfall for spring tiles: stacked lavender-grey rocks, a flowing water sheet with shader scroll, warm foam at the impact pool, orange/gold leaf tufts and tiny yellow flowers.",
+      "scale": 1,
+      "footprint": { "radius": 0.56, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.35, -0.06], "size": [0.86, 0.7, 0.56] },
+      "height": 1.3,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/woodland_waterfall.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0.64, 0, 0.32], "facing": 245, "tags": ["observe", "waterfall"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Woodland Cascade" } },
+      "status": "provisional"
+    },
+    "woodland_bridge": {
+      "label": "Woodland Crossing Bridge",
+      "category": "decor",
+      "description": "Reusable rustic arched timber footbridge with rope rails and rounded posts for stream tiles. Walkable deck contract is identical to the honey-oak and vermilion bridges (span 1.32 m, lane 0.84 m, arch 0.10 m, rail 0.36 m) so creatures cross the stream dry.",
+      "scale": 1,
+      "footprint": { "radius": 0.12, "blocks": false },
+      "collider": { "shape": "none" },
+      "walkableDeck": {
+        "offset": [0, 0.025, 0],
+        "size": [1.32, 0.08, 0.84],
+        "arch": 0.1,
+        "railHeight": 0.36,
+        "railThickness": 0.07,
+        "surface": "wood"
+      },
+      "height": 0.44,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/woodland_bridge.glb", "metersPerUnit": 1 },
+      "anchors": {},
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Rustic Timber & Rope" } },
+      "status": "provisional"
+    },
+    "hollow_log_retreat": {
+      "label": "Hollow Log Retreat",
+      "category": "decor",
+      "description": "Reusable rounded hollow log den: thick bark rim, dark cozy interior with a cream cushion, coral checked blanket, bolster and warm hanging lantern; moss and red-capped mushrooms outside. Rest and observe anchors sit in front of the log opening, while the solid collider covers the log body behind them.",
+      "scale": 1,
+      "footprint": { "radius": 0.68, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.48, -0.1], "size": [1.22, 0.86, 0.72] },
+      "height": 0.98,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/hollow_log_retreat.glb", "metersPerUnit": 1 },
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.72], "facing": 0, "tags": ["rest", "sleep", "shelter", "shade", "hollow-log"] },
+        "observe": { "pos": [0, 0, 0.88], "facing": 180, "tags": ["observe", "hollow-log"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Cozy Hollow Log" } },
+      "status": "provisional"
+    },
+    "lantern_post": {
+      "label": "Woodland Lantern Post",
+      "category": "decor",
+      "description": "Reusable rustic wooden lantern post with stone foot, short top arm and a chunky warm-glowing paper lantern hanging on tan rope. Provides a soft evening beacon for the pumpkin patch and garden edges.",
+      "scale": 1,
+      "footprint": { "radius": 0.2, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.45, 0], "radius": 0.12, "height": 0.9 },
+      "height": 1.1,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/lantern_post.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0.34, 0, 0.22], "facing": 250, "tags": ["observe", "lantern"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Warm Hanging Lantern" } },
+      "status": "provisional"
+    },
+    "pumpkin_patch": {
+      "label": "Harvest Pumpkin Patch",
+      "category": "decor",
+      "description": "Reusable cluster of three plump ribbed pumpkins (large, medium, small) with curled stems, tendrils and low autumn leaves; hero of the Pumpkin Patch tile. Soft rounded clay shapes; small solid footprint so creatures can explore around it.",
+      "scale": 1,
+      "footprint": { "radius": 0.4, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.16, 0], "size": [0.68, 0.32, 0.52] },
+      "height": 0.45,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/pumpkin_patch.glb", "metersPerUnit": 1 },
+      "anchors": { "observe": { "pos": [0, 0, 0.5], "facing": 180, "tags": ["observe", "pumpkins"] } },
+      "interact": { "observe": true, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Three Pumpkins & Vines" } },
+      "status": "provisional"
+    },
+    "rustic_fence": {
+      "label": "Rustic Split-Rail Fence",
+      "category": "decor",
+      "description": "Reusable low decorative garden fence: three rounded wooden posts with two soft split rails and a touch of moss. Passable garden edging so it frames patches without fragmenting navigation.",
+      "scale": 1,
+      "footprint": { "radius": 0.42, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.32,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/rustic_fence.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Low Split Rail" } },
+      "status": "provisional"
+    },
+    "tree_stump": {
+      "label": "Cut Tree Stump",
+      "category": "decor",
+      "description": "Reusable rounded bark stump with flared roots, a cream cut face and soft growth rings; small solid footprint.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.16, 0], "radius": 0.19, "height": 0.32 },
+      "height": 0.37,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/tree_stump.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Caramel Bark & Cream Rings" } },
+      "status": "provisional"
+    },
+    "fallen_branch": {
+      "label": "Fallen Maple Branch",
+      "category": "decor",
+      "description": "Reusable fallen rounded branch with a side fork, cut wood ends and amber/gold leaf sprigs; low and passable ground dressing for groves and woodland edges.",
+      "scale": 1,
+      "footprint": { "radius": 0.42, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.24,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/fallen_branch.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Mossy Branch & Leaves" } },
+      "status": "provisional"
+    },
+    "woodland_mushrooms": {
+      "label": "Woodland Toadstool Cluster",
+      "category": "decor",
+      "description": "Reusable cluster of plump red-capped, white-spotted toadstools with cream stems and a soft moss foot; passable so tiny creatures can wander among them.",
+      "scale": 1,
+      "footprint": { "radius": 0.2, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.32,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/woodland_mushrooms.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Red-Cap Toadstools" } },
+      "status": "provisional"
+    },
+    "acorn_forage": {
+      "label": "Acorn Forage",
+      "category": "decor",
+      "description": "Reusable little harvest still-life: two large acorns and one small with knobbed caps and stems, fanned with gold/amber oak-leaf sprigs; passable for Acorn Garden.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.24,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/acorn_forage.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Acorns & Oak Leaves" } },
+      "status": "provisional"
+    },
+    "autumn_rocks": {
+      "label": "Autumn Boulder Group",
+      "category": "decor",
+      "description": "Reusable cluster of rounded smooth lavender-grey boulders and pebbles with an optional touch of moss or a fallen leaf; the largest rock is solid, pebbles are dress.",
+      "scale": 1,
+      "footprint": { "radius": 0.34, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [-0.12, 0.12, 0], "radius": 0.2, "height": 0.24 },
+      "height": 0.29,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/autumn_rocks.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Soft Lavender Boulders" } },
+      "status": "provisional"
+    },
+    "autumn_bush": {
+      "label": "Autumn Leaf Bush",
+      "category": "bush",
+      "description": "Reusable low rounded autumn shrub made of overlapping orange, gold and coral leaf lobes on a short bark stem. Sways in the shared wind, sheds pooled autumn leaves, and is passable soft vegetation.",
+      "scale": 1,
+      "footprint": { "radius": 0.28, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.58,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/autumn/autumn_bush.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["leaf_autumn_a", "leaf_autumn_b", "leaf_autumn_c"]
+      },
+      "sway": { "amount": 0.028, "speed": 1 },
+      "particles": {
+        "kind": "leaf",
+        "colors": ["leaf_autumn_a", "leaf_autumn_b", "leaf_autumn_c"],
+        "rate": 1.8,
+        "emitHeight": [0.16, 0.4],
+        "emitRadius": 0.26
+      },
+      "interact": { "observe": false, "shake": true },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Amber, Gold & Coral" } },
+      "status": "provisional"
+    },
+    "autumn_leaf_pile": {
+      "label": "Scattered Leaf Pile",
+      "category": "decor",
+      "description": "Reusable low flat pile of rounded amber, gold and coral leaves for paths and open grass; passable ground dressing that adds to the habitat leaf-litter read.",
+      "scale": 1,
+      "footprint": { "radius": 0.27, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.06,
+      "parts": [],
+      "model": { "path": "assets/environment/autumn/autumn_leaf_pile.glb", "metersPerUnit": 1 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Fallen Maple Leaves" } },
+      "status": "provisional"
+    },
+    "cattail_reeds": {
+      "label": "Cattail & Reed Clump",
+      "category": "bush",
+      "description": "Reusable soft pond-side clump of slender green reeds with three brown cattail heads and tiny cream flowers; sways in the shared wind, passable at the water edge.",
+      "scale": 1,
+      "footprint": { "radius": 0.2, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.62,
+      "parts": [],
+      "model": {
+        "path": "assets/environment/autumn/cattail_reeds.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["reed", "reed_head", "leaf_a"]
+      },
+      "sway": { "amount": 0.04, "speed": 0.8 },
+      "interact": { "observe": false, "shake": false },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Reeds & Cattails" } },
+      "status": "provisional"
     }
   }
 }

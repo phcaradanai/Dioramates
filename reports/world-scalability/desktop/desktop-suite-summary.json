@@ -1,0 +1,3954 @@
+{
+  "kind": "world-scalability-desktop-suite",
+  "at": "2026-12-15T14:14:41.222Z",
+  "label": "electron-dev",
+  "runtime": "electron-dev:node_modules/electron/dist/electron.exe + dist/",
+  "note": "Each scenario runs the real Electron desktop page with built-in --selftest. PB_USER_DATA is isolated per scenario in the recovery tree; no real player save/settings are read or written. fps/frame times come from the page; gpuMs from the GPU timer query; memory is process working set from Electron app.getAppMetrics (not JS heap).",
+  "scenarios": [
+    {
+      "id": "solo-h03-medium-active",
+      "note": "Solo Habitat 03 Autumn Hollow in the new orthographic runtime; medium tier, active, clear 16.2 h, default framing (before/after comparison with H03 perspective baseline from main).",
+      "args": [
+        "--selftest=8",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=clear",
+        "--hour=16.2",
+        "--scene=autumn-hollow",
+        "--framing=diorama"
+      ],
+      "elapsedSeconds": 14.3,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\solo-h03-medium-active",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/solo-h03-medium-active.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:14:55.361Z",
+        "secondsPerTier": 8,
+        "weather": "clear",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 3354,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 59.95,
+            "frameMs": 7.82,
+            "frameP50Ms": 7.98,
+            "frameP95Ms": 10.06,
+            "frameP99Ms": 11.14,
+            "frameMaxMs": 13.1,
+            "gpuMs": 4.69,
+            "gpuMaxMs": 9.03,
+            "simMs": 1.05,
+            "renderMs": 6.77,
+            "calls": 802,
+            "triangles": 1038724,
+            "heapMB": 53.13,
+            "cpuPercent": 6.85,
+            "memMB": 892.4,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 134.9
+              },
+              "GPU": {
+                "cpu": 3.45,
+                "memMB": 367.1
+              },
+              "Utility": {
+                "cpu": 0.01,
+                "memMB": 47.6
+              },
+              "Tab": {
+                "cpu": 3.37,
+                "memMB": 342.8
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                0.5635618788420673,
+                0,
+                -0.4316934172172844
+              ],
+              "viewHeight": 10.275114763618896,
+              "desiredViewHeight": 10.275114763618896,
+              "profile": "habitat",
+              "visibleTiles": 9,
+              "totalChunks": 9,
+              "activeHabitatId": "autumn-hollow",
+              "followId": null,
+              "zoom": 1,
+              "pixelsPerMetre": 41.849,
+              "habitatHeight": 10.275,
+              "worldHeight": 10.275,
+              "closeHeight": 5.343,
+              "minHeight": 4.007,
+              "maxHeight": 16.44,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 0.564,
+                "z": -0.432,
+                "viewHeight": 10.275
+              }
+            },
+            "adaptive": {
+              "profile": "habitat",
+              "visibleChunks": 9,
+              "totalChunks": 9,
+              "visibleHabitats": 1,
+              "totalHabitats": 1,
+              "lod0": 69,
+              "lod1": 0,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 376,
+              "shadowsAllowed": true,
+              "postEnabled": true,
+              "particleScale": 1,
+              "vegetationScale": 1,
+              "activeHabitatId": "autumn-hollow",
+              "simulation": {
+                "high": 0,
+                "reduced": 0,
+                "dormant": 0
+              },
+              "agents": [],
+              "overviewActive": false,
+              "overviewReason": "none"
+            },
+            "world": {
+              "mode": "solo",
+              "habitats": 1,
+              "tiles": 9,
+              "creatures": 0
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.3230004843265071,
+              "deformation": 0
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 0,
+              "land": 0,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 0,
+              "displaced": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-active-overview",
+      "note": "Four connected production habitats, 36 tiles, medium, active, autumn clear, explicit world overview (all 36 visible).",
+      "args": [
+        "--selftest=10",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 18.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-active-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-active-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:15:14.024Z",
+        "secondsPerTier": 10,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5636,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 58.86,
+            "frameMs": 12.1,
+            "frameP50Ms": 11.63,
+            "frameP95Ms": 15.13,
+            "frameP99Ms": 31.51,
+            "frameMaxMs": 154.7,
+            "gpuMs": 11.637,
+            "gpuMaxMs": 155.32,
+            "simMs": 2.45,
+            "renderMs": 9.66,
+            "calls": 1189.9,
+            "triangles": 3372908.2,
+            "heapMB": 135.84,
+            "cpuPercent": 9.03,
+            "memMB": 2501.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 145.1
+              },
+              "GPU": {
+                "cpu": 4.22,
+                "memMB": 1574.3
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47.7
+              },
+              "Tab": {
+                "cpu": 4.79,
+                "memMB": 734.5
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 3,
+                "reduced": 1,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.52,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.37,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.02,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 6.38,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.05608406963550028,
+              "deformation": 0.005282520083710551
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 210,
+              "land": 77,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 244,
+              "displaced": 37
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-high-active-overview",
+      "note": "Same as world-medium-active-overview at high tier.",
+      "args": [
+        "--selftest=8",
+        "--world=lab",
+        "--tiers=high",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 16.8,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-high-active-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-high-active-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:15:30.969Z",
+        "secondsPerTier": 8,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5702,
+        "results": [
+          {
+            "tier": "high",
+            "phase": "active",
+            "fps": 58.49,
+            "frameMs": 11.95,
+            "frameP50Ms": 11.35,
+            "frameP95Ms": 14.24,
+            "frameP99Ms": 36.01,
+            "frameMaxMs": 166.2,
+            "gpuMs": 11.553,
+            "gpuMaxMs": 172.22,
+            "simMs": 2.42,
+            "renderMs": 9.53,
+            "calls": 1192.63,
+            "triangles": 3376460.5,
+            "heapMB": 230.15,
+            "cpuPercent": 9.09,
+            "memMB": 2545.5,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 146.6
+              },
+              "GPU": {
+                "cpu": 4.2,
+                "memMB": 1545.8
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47.1
+              },
+              "Tab": {
+                "cpu": 4.87,
+                "memMB": 806
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 4,
+                "reduced": 0,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.31,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.14,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.82,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.27,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.0476376351963026,
+              "deformation": 0.009730962821777212
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 280,
+              "land": 125,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 332,
+              "displaced": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-low-active-overview",
+      "note": "Same at low tier.",
+      "args": [
+        "--selftest=7",
+        "--world=lab",
+        "--tiers=low",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 15.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-low-active-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-low-active-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:15:46.925Z",
+        "secondsPerTier": 7,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5707,
+        "results": [
+          {
+            "tier": "low",
+            "phase": "active",
+            "fps": 28.94,
+            "frameMs": 18.32,
+            "frameP50Ms": 16.43,
+            "frameP95Ms": 25.47,
+            "frameP99Ms": 49.36,
+            "frameMaxMs": 176.3,
+            "gpuMs": 14.302,
+            "gpuMaxMs": 174.14,
+            "simMs": 3.13,
+            "renderMs": 15.19,
+            "calls": 1203.86,
+            "triangles": 3359628.86,
+            "heapMB": 232.23,
+            "cpuPercent": 6.5,
+            "memMB": 2507.9,
+            "byType": {
+              "Browser": {
+                "cpu": 0.02,
+                "memMB": 145.7
+              },
+              "GPU": {
+                "cpu": 3,
+                "memMB": 1520
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 46.9
+              },
+              "Tab": {
+                "cpu": 3.48,
+                "memMB": 795.3
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.225,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 4,
+                "reduced": 0,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.9,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.01,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.66,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.05,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 30,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.0321071487628819,
+              "deformation": 0.01643605693243444
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 228,
+              "land": 86,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 258,
+              "displaced": 46
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-eco-active-overview",
+      "note": "Same at eco tier.",
+      "args": [
+        "--selftest=7",
+        "--world=lab",
+        "--tiers=eco",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 16.2,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-eco-active-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-eco-active-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:16:03.070Z",
+        "secondsPerTier": 7,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5955,
+        "results": [
+          {
+            "tier": "eco",
+            "phase": "active",
+            "fps": 38.46,
+            "frameMs": 14.18,
+            "frameP50Ms": 12.6,
+            "frameP95Ms": 18.97,
+            "frameP99Ms": 42.73,
+            "frameMaxMs": 49.6,
+            "gpuMs": 2672.749,
+            "gpuMaxMs": 5332.5,
+            "simMs": 4.45,
+            "renderMs": 9.73,
+            "calls": 786.29,
+            "triangles": 2866667.43,
+            "heapMB": 229.64,
+            "cpuPercent": 7.29,
+            "memMB": 2504.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.05,
+                "memMB": 145.3
+              },
+              "GPU": {
+                "cpu": 6.28,
+                "memMB": 1585.3
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47.2
+              },
+              "Tab": {
+                "cpu": 0.96,
+                "memMB": 726.8
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.15,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 2,
+                "reduced": 2,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.03,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 5.87,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.14,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 8.17,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 30,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.0215385599849105,
+              "deformation": 0.010705155553296208
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 212,
+              "land": 133,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 263,
+              "displaced": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-focus-autumn-habitat",
+      "note": "World Camera focusHabitat(autumn-hollow) at habitat-fit height, medium, active, autumn clear. Measures the effective-overview coverage guard (35 visible chunks).",
+      "args": [
+        "--selftest=9",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=habitat",
+        "--focus=autumn-hollow"
+      ],
+      "elapsedSeconds": 18,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-focus-autumn-habitat",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-focus-autumn-habitat.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:16:21.152Z",
+        "secondsPerTier": 9,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "habitat",
+        "focus": "autumn-hollow",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5820,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 58.63,
+            "frameMs": 11.52,
+            "frameP50Ms": 10.87,
+            "frameP95Ms": 15,
+            "frameP99Ms": 31.73,
+            "frameMaxMs": 166.7,
+            "gpuMs": 10.951,
+            "gpuMaxMs": 169.28,
+            "simMs": 2.6,
+            "renderMs": 8.91,
+            "calls": 1085.78,
+            "triangles": 3269184.44,
+            "heapMB": 233.72,
+            "cpuPercent": 8.67,
+            "memMB": 2524.4,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 146.8
+              },
+              "GPU": {
+                "cpu": 4.07,
+                "memMB": 1536.1
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 46.9
+              },
+              "Tab": {
+                "cpu": 4.59,
+                "memMB": 794.5
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                6.563561878842066,
+                0,
+                5.5683065827827125
+              ],
+              "viewHeight": 10.275114763618896,
+              "desiredViewHeight": 10.275114763618896,
+              "profile": "habitat",
+              "visibleTiles": 35,
+              "totalChunks": 36,
+              "activeHabitatId": "autumn-hollow",
+              "followId": null,
+              "zoom": 0.86,
+              "pixelsPerMetre": 41.849,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 6.564,
+                "z": 5.568,
+                "viewHeight": 10.275
+              }
+            },
+            "adaptive": {
+              "profile": "habitat",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 36,
+              "lod1": 153,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "autumn-hollow",
+              "simulation": {
+                "high": 4,
+                "reduced": 0,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.14,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.19,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.67,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.56,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "visible-coverage"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.11641968275025771,
+              "deformation": 0.008012022899492877
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 284,
+              "land": 144,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 362,
+              "displaced": 99
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-close-autumn",
+      "note": "World Camera close profile around the autumn-hollow focal area, medium, active, autumn clear.",
+      "args": [
+        "--selftest=9",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=close",
+        "--focus=autumn-hollow"
+      ],
+      "elapsedSeconds": 17.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-close-autumn",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-close-autumn.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:16:39.118Z",
+        "secondsPerTier": 9,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "close",
+        "focus": "autumn-hollow",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5763,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 58.97,
+            "frameMs": 9.34,
+            "frameP50Ms": 8.91,
+            "frameP95Ms": 12.9,
+            "frameP99Ms": 16.19,
+            "frameMaxMs": 21.1,
+            "gpuMs": 9.995,
+            "gpuMaxMs": 19.41,
+            "simMs": 2.49,
+            "renderMs": 6.86,
+            "calls": 574.33,
+            "triangles": 2347435.56,
+            "heapMB": 231.68,
+            "cpuPercent": 7.5,
+            "memMB": 2519.8,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 144.6
+              },
+              "GPU": {
+                "cpu": 3.52,
+                "memMB": 1534.6
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47.1
+              },
+              "Tab": {
+                "cpu": 3.96,
+                "memMB": 793.5
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                6.563561878842066,
+                0,
+                5.5683065827827125
+              ],
+              "viewHeight": 4.592999217458943,
+              "desiredViewHeight": 4.592999217458943,
+              "profile": "close",
+              "visibleTiles": 25,
+              "totalChunks": 36,
+              "activeHabitatId": "autumn-hollow",
+              "followId": null,
+              "zoom": 1.923,
+              "pixelsPerMetre": 93.621,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 6.564,
+                "z": 5.568,
+                "viewHeight": 4.593
+              }
+            },
+            "adaptive": {
+              "profile": "close",
+              "visibleChunks": 32,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 98,
+              "lod1": 66,
+              "lod2": 25,
+              "culledChunks": 4,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "autumn-hollow",
+              "simulation": {
+                "high": 3,
+                "reduced": 0,
+                "dormant": 1
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "dormant",
+                  "visible": false,
+                  "distance": 5.99,
+                  "pending": false,
+                  "aiInterval": 1
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.96,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.17,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.83,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "visible-coverage"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.10890672872267793,
+              "deformation": 0.006668440535577247
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 196,
+              "land": 97,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 228,
+              "displaced": 54
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-follow-creature",
+      "note": "World Camera focusCreature(autumn-hollow:curlet-1) with follow enabled, medium, active, autumn clear.",
+      "args": [
+        "--selftest=9",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=creature",
+        "--focus=creature:autumn-hollow:curlet-1"
+      ],
+      "elapsedSeconds": 18,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-follow-creature",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-follow-creature.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:16:57.105Z",
+        "secondsPerTier": 9,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "creature",
+        "focus": "creature:autumn-hollow:curlet-1",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5742,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 58.2,
+            "frameMs": 8.34,
+            "frameP50Ms": 8.24,
+            "frameP95Ms": 11.21,
+            "frameP99Ms": 13.92,
+            "frameMaxMs": 19.2,
+            "gpuMs": 4.086,
+            "gpuMaxMs": 15.06,
+            "simMs": 2.93,
+            "renderMs": 5.41,
+            "calls": 268.22,
+            "triangles": 486895.78,
+            "heapMB": 135.19,
+            "cpuPercent": 6.65,
+            "memMB": 2437.7,
+            "byType": {
+              "Browser": {
+                "cpu": 0.02,
+                "memMB": 146.6
+              },
+              "GPU": {
+                "cpu": 2.96,
+                "memMB": 1537
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 46.9
+              },
+              "Tab": {
+                "cpu": 3.67,
+                "memMB": 707.2
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                9.442178894916099,
+                0,
+                1.594868769089247
+              ],
+              "viewHeight": 4.592999217458943,
+              "desiredViewHeight": 4.592999217458943,
+              "profile": "close",
+              "visibleTiles": 10,
+              "totalChunks": 36,
+              "activeHabitatId": "moonbell-springs",
+              "followId": "autumn-hollow:curlet-1",
+              "zoom": 1.923,
+              "pixelsPerMetre": 93.621,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 9.442,
+                "z": 1.595,
+                "viewHeight": 4.593
+              }
+            },
+            "adaptive": {
+              "profile": "close",
+              "visibleChunks": 16,
+              "totalChunks": 36,
+              "visibleHabitats": 3,
+              "totalHabitats": 4,
+              "lod0": 77,
+              "lod1": 0,
+              "lod2": 112,
+              "culledChunks": 20,
+              "shadowCasters": 0,
+              "shadowsAllowed": true,
+              "postEnabled": true,
+              "particleScale": 1,
+              "vegetationScale": 1,
+              "activeHabitatId": "moonbell-springs",
+              "simulation": {
+                "high": 2,
+                "reduced": 0,
+                "dormant": 2
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "dormant",
+                  "visible": false,
+                  "distance": 10.55,
+                  "pending": false,
+                  "aiInterval": 1
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.76,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "dormant",
+                  "visible": false,
+                  "distance": 3.85,
+                  "pending": false,
+                  "aiInterval": 1
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 0,
+                  "pending": true,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": false,
+              "overviewReason": "none"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.11437107721575668,
+              "deformation": 0.0064959954979713075
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 236,
+              "land": 113,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 292,
+              "displaced": 55
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-rain-overview",
+      "note": "Weather stress: rain 80 % (summer) at world overview, medium, active.",
+      "args": [
+        "--selftest=9",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=rain",
+        "--view=world",
+        "--focus=none"
+      ],
+      "elapsedSeconds": 18,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-rain-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-rain-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:17:15.122Z",
+        "secondsPerTier": 9,
+        "weather": "rain",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "focus": "none",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5743,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 58.42,
+            "frameMs": 11.5,
+            "frameP50Ms": 10.97,
+            "frameP95Ms": 14.32,
+            "frameP99Ms": 32.58,
+            "frameMaxMs": 163.9,
+            "gpuMs": 12.369,
+            "gpuMaxMs": 167.99,
+            "simMs": 2.54,
+            "renderMs": 8.96,
+            "calls": 1141.11,
+            "triangles": 3345343.33,
+            "heapMB": 231.53,
+            "cpuPercent": 8.7,
+            "memMB": 2482.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 146.1
+              },
+              "GPU": {
+                "cpu": 4.08,
+                "memMB": 1573.5
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 46.9
+              },
+              "Tab": {
+                "cpu": 4.6,
+                "memMB": 716.1
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 3,
+                "reduced": 1,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.09,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 6.05,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.69,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.67,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0.5591669795788334,
+              "water": 0.15762468735920265,
+              "snow": 0,
+              "leaves": 0.030687736566706647,
+              "deformation": 0.004920469225908164
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 643,
+                "grass": 2279,
+                "stone": 4839,
+                "water": 508,
+                "foliage": 908,
+                "roof": 208,
+                "creature": 51
+              },
+              "step": 128,
+              "land": 55,
+              "rest": 2,
+              "splashes": 29,
+              "powder": 0,
+              "grass": 146,
+              "displaced": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-snow-overview",
+      "note": "Weather stress: snow 80 % (winter) at world overview, medium, active, after deposit warm-up updates.",
+      "args": [
+        "--selftest=9",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=snow",
+        "--view=world"
+      ],
+      "elapsedSeconds": 17.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-snow-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-snow-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:17:32.989Z",
+        "secondsPerTier": 9,
+        "weather": "snow",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5703,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 53.18,
+            "frameMs": 15.85,
+            "frameP50Ms": 14.9,
+            "frameP95Ms": 20.11,
+            "frameP99Ms": 55.3,
+            "frameMaxMs": 314.5,
+            "gpuMs": 12.567,
+            "gpuMaxMs": 302.83,
+            "simMs": 2.88,
+            "renderMs": 12.97,
+            "calls": 1132.44,
+            "triangles": 3342398.44,
+            "heapMB": 235.49,
+            "cpuPercent": 10.72,
+            "memMB": 2534.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 151
+              },
+              "GPU": {
+                "cpu": 5.16,
+                "memMB": 1530.3
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 48.3
+              },
+              "Tab": {
+                "cpu": 5.55,
+                "memMB": 804.9
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 2,
+                "reduced": 2,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.91,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 6.18,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.17,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 7.61,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0.0003520349810059997,
+              "water": 0,
+              "snow": 0.5687288526441989,
+              "leaves": 0.029361117687192184,
+              "deformation": 0.0038807644741609693
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 38,
+              "land": 19,
+              "rest": 4,
+              "splashes": 0,
+              "powder": 21,
+              "grass": 57,
+              "displaced": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-ambient-overview",
+      "note": "Power policy: ambient/idle phase target (30 fps) at world overview, medium. Forced phase via runtimePolicy powerModeForPhase, not wall-clock waiting.",
+      "args": [
+        "--selftest=8",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=ambient",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 18.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-ambient-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-ambient-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:17:51.999Z",
+        "secondsPerTier": 8,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 7725,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "ambient",
+            "fps": 29.68,
+            "frameMs": 18.19,
+            "frameP50Ms": 17.59,
+            "frameP95Ms": 26.94,
+            "frameP99Ms": 29.92,
+            "frameMaxMs": 59.8,
+            "gpuMs": 15.911,
+            "gpuMaxMs": 320.54,
+            "simMs": 3.45,
+            "renderMs": 14.74,
+            "calls": 1132.88,
+            "triangles": 3291375,
+            "heapMB": 134.7,
+            "cpuPercent": 6.82,
+            "memMB": 2438.9,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 146.6
+              },
+              "GPU": {
+                "cpu": 2.98,
+                "memMB": 1541.5
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47.9
+              },
+              "Tab": {
+                "cpu": 3.83,
+                "memMB": 702.9
+              }
+            },
+            "frameCap": null,
+            "powerMode": "ambient",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 2,
+                "reduced": 2,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.5,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 7.05,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.61,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 5.52,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 30,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.03700855860558239,
+              "deformation": 0.015330390517192427
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 271,
+              "land": 125,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 356,
+              "displaced": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-eco-overview",
+      "note": "Power policy: eco/background phase target (15 fps) at world overview, medium.",
+      "args": [
+        "--selftest=8",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=eco",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 17,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-eco-overview",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-eco-overview.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:18:09.092Z",
+        "secondsPerTier": 8,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5856,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "eco",
+            "fps": 14.33,
+            "frameMs": 25.42,
+            "frameP50Ms": 22.86,
+            "frameP95Ms": 66.24,
+            "frameP99Ms": 66.24,
+            "frameMaxMs": 209.7,
+            "gpuMs": 17.54,
+            "gpuMaxMs": 190.2,
+            "simMs": 4.64,
+            "renderMs": 20.78,
+            "calls": 1194.63,
+            "triangles": 3371971.75,
+            "heapMB": 133.13,
+            "cpuPercent": 4.35,
+            "memMB": 2458.9,
+            "byType": {
+              "Browser": {
+                "cpu": 0.02,
+                "memMB": 148.1
+              },
+              "GPU": {
+                "cpu": 1.92,
+                "memMB": 1545.1
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 49.1
+              },
+              "Tab": {
+                "cpu": 2.41,
+                "memMB": 716.6
+              }
+            },
+            "frameCap": null,
+            "powerMode": "eco",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 2,
+                "reduced": 2,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.35,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 5.51,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 1.76,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 8.11,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 15,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.05135672643133393,
+              "deformation": 0.010822934549651109
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 249,
+              "land": 119,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 275,
+              "displaced": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-hidden-restore",
+      "note": "Real Electron win.hide()/showInactive(): no rendering while hidden, hiddenSimHz=2 simulation tick, bounded planHiddenReconcile on restore; reads live points/world time.",
+      "args": [
+        "--selftest=5",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=hidden",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world"
+      ],
+      "elapsedSeconds": 13.7,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-hidden-restore",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-hidden-restore.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:18:22.710Z",
+        "secondsPerTier": 5,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5763,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "hidden",
+            "hiddenWallSeconds": 3,
+            "visibilityBefore": "visible",
+            "visibilityDuring": "visible",
+            "visibilityAfter": "visible",
+            "pointsBefore": 48,
+            "pointsDuring": 49,
+            "pointsDuring2": 51,
+            "pointsAfter": 53,
+            "worldTimeBefore": 44.06619999998247,
+            "worldTimeDuring": 44.66619999998248,
+            "worldTimeDuring2": 47.16619999998252,
+            "worldTimeAfter": 49.05359999998244,
+            "hiddenSimHz": 2,
+            "maxCatchUpSeconds": 20,
+            "hiddenPlan": {
+              "simulatedSeconds": 3,
+              "missedSeconds": 0.0924000000059606,
+              "reconcileSeconds": 0.0924000000059606,
+              "droppedSeconds": 0,
+              "batchSeconds": 0.5,
+              "steps": 1
+            },
+            "hiddenStateDuring": {
+              "pageHidden": false,
+              "windowHidden": true,
+              "active": true,
+              "timerRunning": true
+            },
+            "hiddenStateAfter": {
+              "pageHidden": false,
+              "windowHidden": false,
+              "active": false,
+              "timerRunning": false
+            },
+            "note": "win.hide() → no rAF render; page hidden tick simulates at power.hiddenSimHz; win.showInactive() → bounded planHiddenReconcile restored; points/world time read from the live page."
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-fpscap-30",
+      "note": "User frame limit 30 (settings frameCap) at world overview, medium, active: effective target = min(active 60, tier cap, user 30) = 30 fps.",
+      "args": [
+        "--selftest=8",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world",
+        "--fps-cap=30"
+      ],
+      "elapsedSeconds": 18.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-fpscap-30",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-fpscap-30.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:18:41.759Z",
+        "secondsPerTier": 8,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "fpsCap": "30",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 7657,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 25.54,
+            "frameMs": 18.55,
+            "frameP50Ms": 16.75,
+            "frameP95Ms": 27.36,
+            "frameP99Ms": 44.76,
+            "frameMaxMs": 157.7,
+            "gpuMs": 14.652,
+            "gpuMaxMs": 157.59,
+            "simMs": 3.25,
+            "renderMs": 15.29,
+            "calls": 1187.13,
+            "triangles": 3370570,
+            "heapMB": 137.42,
+            "cpuPercent": 6.72,
+            "memMB": 2448.1,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 151.4
+              },
+              "GPU": {
+                "cpu": 2.89,
+                "memMB": 1547.2
+              },
+              "Utility": {
+                "cpu": 0,
+                "memMB": 47
+              },
+              "Tab": {
+                "cpu": 3.82,
+                "memMB": 702.5
+              }
+            },
+            "frameCap": 30,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 4,
+                "reduced": 0,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.44,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.7,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.18,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.95,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 30,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.04784184949376874,
+              "deformation": 0.015765046307933517
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 266,
+              "land": 109,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 329,
+              "displaced": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "world-medium-fpscap-15",
+      "note": "User frame limit 15 at world overview, medium, active.",
+      "args": [
+        "--selftest=8",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world",
+        "--fps-cap=15"
+      ],
+      "elapsedSeconds": 17.3,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-medium-fpscap-15",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/world-medium-fpscap-15.json",
+      "settings": null,
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:18:58.744Z",
+        "secondsPerTier": 8,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "fpsCap": "15",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 5793,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 14.38,
+            "frameMs": 25.32,
+            "frameP50Ms": 22.44,
+            "frameP95Ms": 54.58,
+            "frameP99Ms": 54.58,
+            "frameMaxMs": 175,
+            "gpuMs": 16.779,
+            "gpuMaxMs": 163.49,
+            "simMs": 5.1,
+            "renderMs": 20.22,
+            "calls": 1206.88,
+            "triangles": 3375116,
+            "heapMB": 135.03,
+            "cpuPercent": 4.46,
+            "memMB": 2442.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.02,
+                "memMB": 144
+              },
+              "GPU": {
+                "cpu": 1.97,
+                "memMB": 1544.1
+              },
+              "Utility": {
+                "cpu": 0.01,
+                "memMB": 47.9
+              },
+              "Tab": {
+                "cpu": 2.47,
+                "memMB": 706.7
+              }
+            },
+            "frameCap": 15,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 3,
+                "reduced": 1,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.39,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.05,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 2.7,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 7.34,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 15,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.04754284896800787,
+              "deformation": 0.010725195112172514
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 221,
+              "land": 125,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 263,
+              "displaced": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "camera-save-world",
+      "note": "Camera save: focus world overview; with --persist-settings on the isolated profile the shell settings file must persist cameraRev=4 + cameraState.",
+      "args": [
+        "--selftest=5",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--view=world",
+        "--persist-settings"
+      ],
+      "elapsedSeconds": 13.1,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-camera-persist",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/camera-save-world.json",
+      "settings": {
+        "cameraRev": 4,
+        "framing": "diorama",
+        "zoom": 0.472,
+        "cameraState": {
+          "version": 1,
+          "x": 3.826,
+          "z": 3.073,
+          "viewHeight": 18.733
+        }
+      },
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:19:12.101Z",
+        "secondsPerTier": 5,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "view": "world",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 4837,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 57.98,
+            "frameMs": 11.67,
+            "frameP50Ms": 10.84,
+            "frameP95Ms": 18.28,
+            "frameP99Ms": 24.38,
+            "frameMaxMs": 34,
+            "gpuMs": 11.421,
+            "gpuMaxMs": 21.2,
+            "simMs": 2.39,
+            "renderMs": 9.28,
+            "calls": 1194.2,
+            "triangles": 3371728.8,
+            "heapMB": 234.8,
+            "cpuPercent": 8.46,
+            "memMB": 2566.8,
+            "byType": {
+              "Browser": {
+                "cpu": 0.01,
+                "memMB": 146.4
+              },
+              "GPU": {
+                "cpu": 3.91,
+                "memMB": 1582.8
+              },
+              "Utility": {
+                "cpu": 0.01,
+                "memMB": 48.1
+              },
+              "Tab": {
+                "cpu": 4.53,
+                "memMB": 789.5
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.825885168337319,
+                0,
+                3.0728633888543295
+              ],
+              "viewHeight": 18.732520375766306,
+              "desiredViewHeight": 18.732520375766306,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.955,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 2,
+                "reduced": 2,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.68,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 6.89,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 6.16,
+                  "pending": false,
+                  "aiInterval": 0.167
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 5.02,
+                  "pending": false,
+                  "aiInterval": 0
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.03949953503348169,
+              "deformation": 0.006521701590827433
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 210,
+              "land": 108,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 272,
+              "displaced": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "camera-restore-next-boot",
+      "note": "Camera restore: second launch on the same PB_USER_DATA without --view/--framing; bootCamera restores the saved cameraState.",
+      "args": [
+        "--selftest=4",
+        "--world=lab",
+        "--tiers=medium",
+        "--phases=active",
+        "--weather=autumn",
+        "--hour=16.2",
+        "--persist-settings"
+      ],
+      "elapsedSeconds": 11.9,
+      "exitCode": 0,
+      "profileDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1500-sakura-research\\world-desktop-perf\\world-camera-persist",
+      "reportPath": "C:/Users/phcar/Dioramates-worktrees/world-camera/reports/world-scalability/desktop/camera-restore-next-boot.json",
+      "settings": {
+        "cameraRev": 4,
+        "framing": "diorama",
+        "zoom": 0.472,
+        "cameraState": {
+          "version": 1,
+          "x": 3.826,
+          "z": 3.073,
+          "viewHeight": 18.733
+        }
+      },
+      "report": {
+        "kind": "perf-desktop",
+        "at": "2026-12-15T14:19:24.025Z",
+        "secondsPerTier": 4,
+        "weather": "autumn",
+        "worldMode": "connected-4-habitat",
+        "machine": {
+          "platform": "win32",
+          "cpus": 16,
+          "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+          "totalMemGB": 31.1,
+          "electron": "45.7.0",
+          "chrome": "156.0.8078.129"
+        },
+        "gpu": [
+          {
+            "vendorId": 4098,
+            "deviceId": 4372,
+            "active": false
+          },
+          {
+            "vendorId": 5140,
+            "deviceId": 140,
+            "active": false
+          },
+          {
+            "vendorId": 4130,
+            "deviceId": 6128,
+            "active": false
+          }
+        ],
+        "display": {
+          "size": {
+            "width": 1920,
+            "height": 1200
+          },
+          "scaleFactor": 1
+        },
+        "window": {
+          "x": 1442,
+          "y": 704,
+          "width": 460,
+          "height": 430
+        },
+        "note": "cpuPercent = sum over Electron processes of percentCPUUsage over the measurement window (100 = one core). fps/frameMs/frameP50/P95/P99 come from the page (frameMs = CPU time of update+render per rendered frame). phases: active = interacting; ambient (alias idle) = visible but idle after desktop.power.ambientAfterSeconds; eco (alias background) = after desktop.power.ecoAfterSeconds; hidden = real win.hide()/showInactive() window-state probe (no rendering; bounded hidden reconciliation). Effective targets are mode target capped by the tier and optional user frameCap; adaptive/camera/world fields are read-only live probes.",
+        "firstFrameMs": 4793,
+        "results": [
+          {
+            "tier": "medium",
+            "phase": "active",
+            "fps": 60,
+            "frameMs": 11.16,
+            "frameP50Ms": 11.05,
+            "frameP95Ms": 14.17,
+            "frameP99Ms": 18.33,
+            "frameMaxMs": 21.4,
+            "gpuMs": 11.545,
+            "gpuMaxMs": 15.9,
+            "simMs": 2.37,
+            "renderMs": 8.8,
+            "calls": 1192,
+            "triangles": 3370309,
+            "heapMB": 134.38,
+            "cpuPercent": 8.79,
+            "memMB": 2485.6,
+            "byType": {
+              "Browser": {
+                "cpu": 0.03,
+                "memMB": 144.9
+              },
+              "GPU": {
+                "cpu": 4.08,
+                "memMB": 1587.3
+              },
+              "Utility": {
+                "cpu": 0.03,
+                "memMB": 48.1
+              },
+              "Tab": {
+                "cpu": 4.65,
+                "memMB": 705.2
+              }
+            },
+            "frameCap": null,
+            "powerMode": "active",
+            "camera": {
+              "projection": "orthographic",
+              "yawDeg": 45,
+              "pitchDeg": 33,
+              "target": [
+                3.826,
+                0,
+                3.073
+              ],
+              "viewHeight": 18.733,
+              "desiredViewHeight": 18.733,
+              "profile": "world",
+              "visibleTiles": 36,
+              "totalChunks": 36,
+              "activeHabitatId": "forest-glade",
+              "followId": null,
+              "zoom": 0.472,
+              "pixelsPerMetre": 22.954,
+              "habitatHeight": 8.833,
+              "worldHeight": 18.733,
+              "closeHeight": 4.593,
+              "minHeight": 3.445,
+              "maxHeight": 25.289,
+              "viewport": [
+                460,
+                430
+              ],
+              "state": {
+                "version": 1,
+                "x": 3.826,
+                "z": 3.073,
+                "viewHeight": 18.733
+              }
+            },
+            "adaptive": {
+              "profile": "world",
+              "visibleChunks": 36,
+              "totalChunks": 36,
+              "visibleHabitats": 4,
+              "totalHabitats": 4,
+              "lod0": 21,
+              "lod1": 168,
+              "lod2": 0,
+              "culledChunks": 0,
+              "shadowCasters": 0,
+              "shadowsAllowed": false,
+              "postEnabled": false,
+              "particleScale": 0.3,
+              "vegetationScale": 0.18,
+              "activeHabitatId": "forest-glade",
+              "simulation": {
+                "high": 3,
+                "reduced": 1,
+                "dormant": 0
+              },
+              "agents": [
+                {
+                  "id": "forest-glade:curlet-1",
+                  "name": "Sprig",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.96,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "moonbell-springs:curlet-1",
+                  "name": "Mochi",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 3.21,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "sakura-retreat:curlet-1",
+                  "name": "Hana",
+                  "level": "high",
+                  "visible": true,
+                  "distance": 4.06,
+                  "pending": false,
+                  "aiInterval": 0
+                },
+                {
+                  "id": "autumn-hollow:curlet-1",
+                  "name": "Cider",
+                  "level": "reduced",
+                  "visible": true,
+                  "distance": 8.32,
+                  "pending": false,
+                  "aiInterval": 0.167
+                }
+              ],
+              "overviewActive": true,
+              "overviewReason": "world-profile"
+            },
+            "world": {
+              "mode": "connected-4-habitat",
+              "habitats": 4,
+              "tiles": 36,
+              "creatures": 4
+            },
+            "viewport": [
+              460,
+              430
+            ],
+            "dpr": 1,
+            "powerTargetFps": 60,
+            "surface": {
+              "wetness": 0,
+              "water": 0,
+              "snow": 0,
+              "leaves": 0.04102649598782815,
+              "deformation": 0.006357332789775683
+            },
+            "surfaceEvents": {
+              "rainHits": {
+                "soil": 0,
+                "grass": 0,
+                "stone": 0,
+                "water": 0,
+                "foliage": 0,
+                "roof": 0,
+                "creature": 0
+              },
+              "step": 175,
+              "land": 75,
+              "rest": 0,
+              "splashes": 0,
+              "powder": 0,
+              "grass": 219,
+              "displaced": 39
+            }
+          }
+        ]
+      },
+      "savedSettings": {
+        "version": 1,
+        "x": 3.826,
+        "z": 3.073,
+        "viewHeight": 18.733
+      },
+      "restoreMatchesPersisted": true
+    }
+  ]
+}

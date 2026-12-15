@@ -41,6 +41,14 @@ export interface WaterParams {
   deep: THREE.Color;
   foam: THREE.Color;
   opacity: number;
+  /** Surface microroughness; global water defaults to 0.18. A habitat's atmosphere profile may lower it for glassier reflections. */
+  roughness?: number;
+  /** IBL reflection strength of the standard material; global default 0.9. */
+  envMapIntensity?: number;
+  /** Warm canopy/sky sheen colour layered over the IBL reflection by the Fresnel-weighted term. */
+  reflection?: THREE.Color;
+  /** 0..1 strength of the stylized reflection sheen; 0 for scenes without an atmosphere profile. */
+  reflectionStrength?: number;
   waveSpeed: number;
   waveScale: number;
   rippleStrength: number;
@@ -138,6 +146,8 @@ export class WaterSurface {
       uRing: { value: new THREE.Vector4() },
       uWW: { value: new THREE.Vector4() },
       uWW2: { value: new THREE.Vector4() },
+      uReflect: { value: (params.reflection ?? new THREE.Color(1, 0.7, 0.45)).clone() },
+      uReflectStrength: { value: params.reflectionStrength ?? 0 },
     };
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
@@ -165,9 +175,15 @@ export class WaterSurface {
         .replace('#include <common>', `#include <common>\n${COMMON}`)
         .replace('#include <color_fragment>', `#include <color_fragment>\n${COLOR}`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${NORMAL}`)
-        .replace('#include <opaque_fragment>', 'outgoingLight *= wCloud(vWaterWorld);\n#include <opaque_fragment>');
+        .replace('#include <opaque_fragment>', `outgoingLight *= wCloud(vWaterWorld);
+// Stylized reflection sheen (H03 atmosphere): Fresnel-weighted warm canopy/sky glow riding the ripple normals,
+// layered over the material's IBL reflection. No extra render pass, no screen-space blur; strength 0 disables it.
+float wFres = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
+float wCanopy = 0.68 + 0.32 * sin(vWaterWorld.x * 6.5 + uTime * 0.55) * sin(vWaterWorld.z * 5.5 - uTime * 0.4);
+outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
+#include <opaque_fragment>`);
     };
-    mat.customProgramCacheKey = () => 'pb-water-v3';
+    mat.customProgramCacheKey = () => 'pb-water-v4';
     this.material = mat;
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.receiveShadow = true;
@@ -197,6 +213,10 @@ export class WaterSurface {
     (this.uniforms.uDeep.value as THREE.Color).copy(p.deep);
     (this.uniforms.uFoam.value as THREE.Color).copy(p.foam);
     (this.uniforms.uWave.value as THREE.Vector3).set(p.waveSpeed, p.waveScale, p.rippleStrength);
+    (this.uniforms.uReflect.value as THREE.Color).copy(p.reflection ?? new THREE.Color(1, 0.7, 0.45));
+    this.uniforms.uReflectStrength.value = p.reflectionStrength ?? 0;
+    this.material.roughness = p.roughness ?? 0.18;
+    this.material.envMapIntensity = p.envMapIntensity ?? 0.9;
     this.material.opacity = p.opacity;
     this.layers = p.layers;
     this.floating = p.floating;
@@ -374,6 +394,8 @@ varying vec3 vWaterWorld;
 uniform float uTime;
 ${WIND_UNIFORMS}
 uniform vec3 uShallow, uDeep, uFoam;
+uniform vec3 uReflect;
+uniform float uReflectStrength;
 uniform vec4 uRect;
 uniform float uRadius;
 uniform vec3 uWave;

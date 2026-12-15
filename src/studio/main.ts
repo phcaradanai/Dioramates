@@ -27,8 +27,9 @@ import { weatherWorkspace } from './panels/weather.ts';
 import { hybridWorkspace } from './panels/hybrid.ts';
 import { productionWorkspace } from './panels/production.ts';
 import { collectionLibraryWorkspace } from './panels/collectionLibrary.ts';
+import { worldLabWorkspace } from './panels/worldLab.ts';
 
-const WORKSPACES: Workspace[] = [bibleWorkspace, sceneWorkspace, collectionLibraryWorkspace, objectsWorkspace, creatureWorkspace, animationWorkspace, behaviorWorkspace, lightingWorkspace, weatherWorkspace, lookWorkspace, perfWorkspace, hybridWorkspace, desktopWorkspace, techniquesWorkspace, reviewWorkspace, dataWorkspace, ...(import.meta.env.DEV ? [productionWorkspace] : [])];
+const WORKSPACES: Workspace[] = [bibleWorkspace, sceneWorkspace, collectionLibraryWorkspace, objectsWorkspace, creatureWorkspace, animationWorkspace, behaviorWorkspace, lightingWorkspace, weatherWorkspace, lookWorkspace, worldLabWorkspace, perfWorkspace, hybridWorkspace, desktopWorkspace, techniquesWorkspace, reviewWorkspace, dataWorkspace, ...(import.meta.env.DEV ? [productionWorkspace] : [])];
 
 async function boot(): Promise<void> {
   const app = document.getElementById('app')!;
