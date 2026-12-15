@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policy": "dioramates-lightweight-v1",
-  "policySha256": "d95f2766e693c5294b8645991826db41cc4f1c2dc2663eed54b1e88553cf2bc9",
+  "policySha256": "f6580dfaaffa432a07cc64fceed779fb1fea55664f679c2947d13d0eb9745a7d",
   "generatedBy": "tools/repo/manifest.ts",
   "reviewThresholdBytes": 10485760,
   "restoreCommand": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
@@ -34,6 +34,10 @@
         "files": 9,
         "bytes": 288305456
       }
+    },
+    "promotedTestEvidence": {
+      "files": 233,
+      "bytes": 72305319
     }
   },
   "assets": [
@@ -56523,11 +56527,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/blender-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -56743,11 +56747,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/game-idle.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -56809,11 +56813,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/hero.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -56831,11 +56835,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/horn.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -56897,11 +56901,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/model.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -56985,11 +56989,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/blender-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57117,11 +57121,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/desktop-scale.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57139,11 +57143,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/detail-comparison.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57293,11 +57297,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/gameplay-comparison.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57315,11 +57319,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/geometry-lock.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57381,11 +57385,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/khronos.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57425,11 +57429,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/model.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57733,11 +57737,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/revision-02/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57909,11 +57913,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -57975,11 +57979,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/three-clay.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -58019,11 +58023,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/CIN-008/three-neutral.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -58525,11 +58529,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/collection/CIN-001/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -59295,11 +59299,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/collection/CIN-003/blender-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -62529,11 +62533,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/collection/CIN-008/geometry-lock.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -62705,11 +62709,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/cinderpuff-q4/collection/CIN-008/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -63475,11 +63479,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-001/hero.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -63519,11 +63523,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-001/model.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -63695,11 +63699,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-001/three-neutral.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -64157,11 +64161,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-002/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -64905,11 +64909,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-004/blender-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -65477,11 +65481,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-005/blender-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -65587,11 +65591,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-005/detail.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -67391,11 +67395,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-008/game-idle.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -67589,11 +67593,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/nimbus-q4/collection/NIM-008/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -67831,11 +67835,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/clay.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -67875,11 +67879,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/day-night.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -68359,11 +68363,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/NOC-001/model.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -70405,11 +70409,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/NOC-005/contact.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -72473,11 +72477,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/NOC-008/hero.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -72583,11 +72587,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/art-production/noctule-q4/collection/NOC-008/runtime.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -82197,11 +82201,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/c01/jump-up.mp4",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -82219,11 +82223,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/c01/representation-delta.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -82241,11 +82245,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/c01/representations.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -82373,11 +82377,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/a01-source-inventory.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83385,11 +83389,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/cinderpuff.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83407,11 +83411,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/grubbin.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83429,11 +83433,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/nimbus.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83451,11 +83455,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/noctule.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83473,11 +83477,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/pipkin.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83495,11 +83499,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/runtime/puddlim.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83517,11 +83521,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/cinderpuff.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83539,11 +83543,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/grubbin.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83561,11 +83565,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/nimbus.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83583,11 +83587,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/noctule.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83605,11 +83609,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/pipkin.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83627,11 +83631,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/inspection/source/puddlim.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83803,11 +83807,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83825,11 +83829,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83847,11 +83851,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83869,11 +83873,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83891,11 +83895,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff-pointer-retry.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83913,11 +83917,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83935,11 +83939,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83957,11 +83961,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/cinderpuff.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -83979,11 +83983,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/anatomy.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84001,11 +84005,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/collection-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84023,11 +84027,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/comparison.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84045,11 +84049,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/coverage.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84067,11 +84071,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/creature.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84089,11 +84093,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/family-lineup.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84111,11 +84115,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/family-pipkin.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84133,11 +84137,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/gallery.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84155,11 +84159,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/habitat.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84177,11 +84181,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/source-inspector.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84199,11 +84203,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/source-model.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84221,11 +84225,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_cactus.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84243,11 +84247,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_coconut.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84265,11 +84269,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_dungeon.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84287,11 +84291,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_grape.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84309,11 +84313,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_hollow.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84331,11 +84335,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_mushroom.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84353,11 +84357,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_v1.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84375,11 +84379,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_v2.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84397,11 +84401,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_v3.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84419,11 +84423,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/tree_v4.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84441,11 +84445,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/collection-e2e/trees/trees-all.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84463,11 +84467,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/default-roster.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84485,11 +84489,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/families-seven.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84507,11 +84511,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84529,11 +84533,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84551,11 +84555,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84573,11 +84577,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84595,11 +84599,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84617,11 +84621,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84639,11 +84643,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/grubbin.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84661,11 +84665,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84683,11 +84687,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84705,11 +84709,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84727,11 +84731,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84749,11 +84753,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84771,11 +84775,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84793,11 +84797,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus-zfight-debug.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84815,11 +84819,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/nimbus.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84837,11 +84841,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84859,11 +84863,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84881,11 +84885,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84903,11 +84907,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84925,11 +84929,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84947,11 +84951,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84969,11 +84973,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/noctule.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -84991,11 +84995,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85013,11 +85017,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85035,11 +85039,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85057,11 +85061,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85079,11 +85083,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85101,11 +85105,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85123,11 +85127,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pipkin.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85145,11 +85149,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/pointer-interactions.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85167,11 +85171,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim_back.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85189,11 +85193,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85211,11 +85215,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85233,11 +85237,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85255,11 +85259,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85277,11 +85281,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim-runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85299,11 +85303,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/puddlim.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85321,11 +85325,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/runtime-qa.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -85343,11 +85347,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/creatures/qa/stress-12.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -90557,11 +90561,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/hybrid/measurements.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -90865,11 +90869,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/hybrid/sheet_camera.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -90887,11 +90891,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/hybrid/sheet_desktop.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -90909,11 +90913,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/hybrid/sheet_light_weather.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -91767,11 +91771,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/art-acceptance.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -91855,11 +91859,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/perf-before-reactive.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -91899,11 +91903,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/perf-rain-dense.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -91921,11 +91925,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/perf-rain.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -91987,11 +91991,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/studio-acceptance.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -92009,11 +92013,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m03/surface-soak.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -92185,11 +92189,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m05/desktop.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -92207,11 +92211,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m05/forest-views.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -92229,11 +92233,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/m05/massing.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94649,11 +94653,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/activity-observations.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94671,11 +94675,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/activity-witnesses.jpg",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94693,11 +94697,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/creature-activity.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94759,11 +94763,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/desktop-gameplay.mp4",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94847,11 +94851,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/matched-layout.jpg",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94869,11 +94873,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/matched-lighting.jpg",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94935,11 +94939,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/studio.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94957,11 +94961,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/tree-bounds.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -94979,11 +94983,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p02/tree-massing.jpg",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -95177,11 +95181,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/A/fix/a-native.mp4",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -95353,11 +95357,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/A/fix/length-plot.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -95375,11 +95379,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/A/fix/length-sweep.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -95837,11 +95841,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/A/fix/sheet-before-after-closeup.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -97377,11 +97381,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/B/after-staged/contact-0.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -97861,11 +97865,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/B/after-staged/pond-0.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -98037,11 +98041,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/B/before-after-contact-splash.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -98081,11 +98085,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/B/before-after-pond-rings.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -99643,11 +99647,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03_1/B/ring-isolate-pond.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -124635,11 +124639,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp1/after-bend-recovery-sheet.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -124701,11 +124705,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp1/after-gust-peak.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -124767,11 +124771,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp1/after-scene-a.mp4",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -124899,11 +124903,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp1/before-gust-peak.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -124987,11 +124991,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp1/wind-parity.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -125075,11 +125079,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp2/after-bank-ring-0.5s.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -125163,11 +125167,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp2/after-close-rain-0.9.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -125207,11 +125211,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp2/after-debris-spread-30s.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -125603,11 +125607,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp3/after-B-1-clear.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -125647,11 +125651,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp3/after-B-3-heavy.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -126527,11 +126531,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp3/v2-B-log.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -126747,11 +126751,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp3/v2-C-1-snow-cover.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -126791,11 +126795,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp3/v2-C-3-prints-t0-on-curlet.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -127165,11 +127169,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp4/autumn-studio-sheet.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133589,11 +133593,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp4/snow-close.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133611,11 +133615,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp4/snow-default.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133655,11 +133659,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/coat-dry.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133699,11 +133703,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/coat-snow-face.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133721,11 +133725,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/coat-snow.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133743,11 +133747,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/coat-wet-face.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133787,11 +133791,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/coat-wet.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133809,11 +133813,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/eventlog.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -133853,11 +133857,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/p03/wp5/shake-contact-sheet.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -134535,11 +134539,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/collection-library/comparison.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -134579,11 +134583,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/collection-library/creature.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -134623,11 +134627,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/collection-library/gallery.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -134645,11 +134649,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/collection-library/habitat.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136075,11 +136079,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-ao-phantom-wall.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136119,11 +136123,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-creature-turntable-night.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136207,11 +136211,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-diet-closeups.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136229,11 +136233,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-diet-scene.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136251,11 +136255,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-gpu-chart.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136273,11 +136277,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-leaf-sequence.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136317,11 +136321,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-motion-strip.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136427,11 +136431,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-after-scene-day.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136625,11 +136629,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-before-ao-phantom-wall.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136669,11 +136673,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m02-before-creature-turntable-night.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136955,11 +136959,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-autumn.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136977,11 +136981,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-cutaway-off.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -136999,11 +137003,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-cutaway-on.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137131,11 +137135,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-scale-ao-probe.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137153,11 +137157,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-scale-creature-turntable-day.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137175,11 +137179,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-scale-reference-mode.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137197,11 +137201,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-after-scale-scene-day.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137505,11 +137509,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-hero-creature-review.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137637,11 +137641,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-rain-contact.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137659,11 +137663,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-runtime-ao.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137703,11 +137707,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-runtime-curlet-turntable.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -137769,11 +137773,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/screenshots/m03-snow-contact.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138781,11 +138785,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/integration-table.json",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138803,11 +138807,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_cactus_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138825,11 +138829,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_cactus_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138847,11 +138851,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_cactus_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138869,11 +138873,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_cactus_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138891,11 +138895,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_cactus.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138913,11 +138917,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_coconut_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138935,11 +138939,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_coconut_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138957,11 +138961,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_coconut_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -138979,11 +138983,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_coconut_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139001,11 +139005,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_coconut.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139023,11 +139027,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_dungeon_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139045,11 +139049,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_dungeon_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139067,11 +139071,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_dungeon_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139089,11 +139093,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_dungeon_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139111,11 +139115,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_dungeon.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139133,11 +139137,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_grape_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139155,11 +139159,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_grape_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139177,11 +139181,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_grape_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139199,11 +139203,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_grape_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139221,11 +139225,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_grape.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139243,11 +139247,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_hollow_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139265,11 +139269,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_hollow_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139287,11 +139291,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_hollow_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139309,11 +139313,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_hollow_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139331,11 +139335,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_hollow.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139353,11 +139357,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_mushroom_front.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139375,11 +139379,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_mushroom_right.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139397,11 +139401,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_mushroom_three_quarter.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139419,11 +139423,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_mushroom_top.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },
@@ -139441,11 +139445,11 @@
       "kind": "evidence",
       "classification": "evidence",
       "requiredForRuntime": false,
-      "requiredForTests": false,
+      "requiredForTests": true,
       "requiredForStudio": false,
-      "restoreByDefault": false,
+      "restoreByDefault": true,
       "restoration": {
-        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup> --category generated-evidence",
+        "command": "npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>",
         "sourceRelativePath": "reports/trees/qa/tree_mushroom.png",
         "note": "Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives."
       },

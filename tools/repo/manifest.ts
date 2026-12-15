@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   MANIFEST_PATH, POLICY_PATH, ROOT, RESTORE_COMMAND, classifyTrackedPath, defaultRestoreCommand, formatBytes, loadPolicy,
-  listTracked, planPublication, sha256, sha256File, type AssetManifest, type Category, type CategoryPolicy, type ManifestAsset,
+  listTracked, normalizeRel, planPublication, sha256, sha256File, type AssetManifest, type Category, type CategoryPolicy, type ManifestAsset,
   type TrackedFile,
 } from './policy.ts';
 
@@ -30,6 +30,44 @@ export function manifestText(manifest: AssetManifest): string {
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 
+/**
+ * Evidence files that included tests/registries require to exist locally: skills.test.ts checks every implementation
+ * and evidence path of used/validated skills; techniques.test.ts checks evidence of every technique and implementation
+ * files of validated techniques. These stay excluded from the lightweight GitHub snapshot (bulk evidence is local),
+ * but are promoted to restoreByDefault / requiredForTests so a default assets:restore produces a fully green clone.
+ * Directories referenced as evidence (e.g. reports/trees/qa) promote the excluded files beneath them so the directory
+ * exists after restore (Git cannot track empty directories).
+ */
+function collectTestReferencedEvidence(root: string): { files: Set<string>; dirs: Set<string> } {
+  const files = new Set<string>();
+  const dirs = new Set<string>();
+  const add = (ref: unknown): void => {
+    if (typeof ref !== 'string' || !ref) return;
+    const rel = normalizeRel(ref);
+    const abs = path.join(root, rel);
+    try {
+      const st = fs.statSync(abs);
+      if (st.isDirectory()) dirs.add(rel.replace(/\/$/, ''));
+      else if (st.isFile()) files.add(rel);
+    } catch { /* missing evidence is reported by the owning test; nothing to restore */ }
+  };
+  try {
+    const skills = JSON.parse(fs.readFileSync(path.join(root, 'content/skills.json'), 'utf8')) as { skills?: Record<string, { status?: string; uses?: { implementation?: string[]; evidence?: string[] }[] }> };
+    for (const skill of Object.values(skills.skills ?? {})) {
+      if (!['used', 'validated'].includes(skill.status ?? '')) continue;
+      for (const use of skill.uses ?? []) for (const ref of [...(use.implementation ?? []), ...(use.evidence ?? [])]) add(ref);
+    }
+  } catch { /* optional in synthetic trees */ }
+  try {
+    const tech = JSON.parse(fs.readFileSync(path.join(root, 'content/techniques.json'), 'utf8')) as { techniques?: Record<string, { status?: string; implementation?: { files?: string[] }; evidence?: string[] }> };
+    for (const technique of Object.values(tech.techniques ?? {})) {
+      if (technique.status === 'validated') for (const ref of technique.implementation?.files ?? []) add(ref);
+      for (const ref of technique.evidence ?? []) add(ref);
+    }
+  } catch { /* optional in synthetic trees */ }
+  return { files, dirs };
+}
+
 /** Builds the deterministic excluded-asset manifest from tracked files currently present in the working tree. */
 export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetManifest {
   const policy = loadPolicy(root);
@@ -50,6 +88,13 @@ export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetM
   try {
     treeSources = JSON.parse(fs.readFileSync(path.join(root, 'tools/trees/sources.json'), 'utf8')) as { runtimeId?: string; file?: string }[];
   } catch { /* optional */ }
+  const testEvidence = collectTestReferencedEvidence(root);
+  const excludedSet = new Set(plan.excluded.map((e) => e.path));
+  const promotedEvidence = new Set<string>();
+  for (const rel of testEvidence.files) if (excludedSet.has(rel)) promotedEvidence.add(rel);
+  for (const dir of testEvidence.dirs) {
+    for (const entry of plan.excluded) if (entry.path.startsWith(`${dir}/`)) promotedEvidence.add(entry.path);
+  }
 
   const assets: ManifestAsset[] = plan.excluded.map((entry) => {
     const p = entry.path;
@@ -75,6 +120,8 @@ export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetM
       if (src?.file) derivedFrom.add(src.file);
     }
     const category = entry.classification.category as Category;
+    const promoted = promotedEvidence.has(p);
+    const restoreByDefault = meta.restoreByDefault || promoted;
     return {
       path: p,
       id: `${category}:${p}`,
@@ -84,11 +131,11 @@ export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetM
       kind: meta.kind,
       classification: classificationKind(meta),
       requiredForRuntime: meta.requiredForRuntime,
-      requiredForTests: meta.requiredForTests,
+      requiredForTests: meta.requiredForTests || promoted,
       requiredForStudio: meta.requiredForStudio,
-      restoreByDefault: meta.restoreByDefault,
+      restoreByDefault,
       restoration: {
-        command: defaultRestoreCommand(policy, category),
+        command: restoreByDefault ? RESTORE_COMMAND : defaultRestoreCommand(policy, category),
         sourceRelativePath: p,
         note: 'Copy from the owner asset directory or a verified recovery checkpoint with a matching SHA-256; never generate a placeholder. Use --all to include optional evidence, candidates and recovery archives.',
       },
@@ -107,6 +154,7 @@ export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetM
     excludedByCategory[a.category] = bucket;
   }
   const policyRaw = fs.readFileSync(path.join(root, POLICY_PATH));
+  const promoted = assets.filter((a) => a.restoreByDefault && !policy.categories[a.category].restoreByDefault);
   return {
     schemaVersion: 1,
     policy: policy.id,
@@ -119,6 +167,7 @@ export function buildAssetManifest(root = ROOT, tracked?: TrackedFile[]): AssetM
       excludedFiles: assets.length,
       excludedBytes: assets.reduce((sum, a) => sum + a.bytes, 0),
       excludedByCategory,
+      promotedTestEvidence: { files: promoted.length, bytes: promoted.reduce((sum, a) => sum + a.bytes, 0) },
     },
     assets,
     localOnlyUntracked: policy.localOnlyUntracked,

@@ -64,7 +64,7 @@ Dry-run reports:
 | Field | Meaning |
 |---|---|
 | `sourceCommit` / `sourceTree` | Exact local `main` commit and tree being exported |
-| `publication` | Included file count/bytes, estimated snapshot files/bytes incl. provenance, max file size, largest files, review-threshold exceptions, target check, refs planned (`refs/heads/main` only) |
+| `publication` | Included file count/bytes, estimated snapshot files/bytes incl. provenance, max file size, largest files, review-threshold exceptions, target check, refs planned (`refs/heads/main` only). Sizes are raw local working-tree bytes; Git stores canonical LF text, so blob totals are slightly smaller than working-tree totals |
 | `excluded` | Excluded tracked count/bytes and breakdown by category (source-asset, runtime-asset-local, reference-asset, generated-evidence, pending-review, recovery-archive) |
 | `assetManifest` | Manifest path, SHA-256, excluded counts; stale manifests are blockers |
 | `secretScan` | Text files/bytes scanned, binary skipped count, blocker count (tokens/keys/credentials), warning counts (emails/local paths), samples masked |
@@ -103,8 +103,11 @@ history, including excluded assets and history). For the lightweight workflow th
 
 - **local `main`** = complete source of truth with full history, all assets and recovery references.
 - **`origin/main`** = latest lightweight snapshot commit in the separate publishing workspace; its `PUBLISH-SOURCE.json`
-  records `sourceCommit`, `sourceTree`, `snapshotDigest`, `assetManifestSha256`, included/excluded counts, previous
-  publication commit, remote and publication time.
+  records `sourceCommit`, `sourceTree`, `snapshotDigest` (SHA-256 over sorted canonical `git ls-tree` blob SHA-1 + path
+  lines of included project files, excluding `PUBLISH-SOURCE.json`; recomputable from the remote tree),
+  `assetManifestSha256`, included/excluded counts, previous publication commit, remote and publication time. The
+  first published snapshot (`9fdac1b`, source `262fcc8`) predates this canonical-digest improvement and records the
+  raw working-tree digest; later publications use the canonical Git-blob digest.
 - Verification therefore checks: remote main equals workspace commit (non-force push/`ls-remote`); fresh clone files
   equal local files for every published path; after `assets:restore`, excluded files match the manifest SHA-256 and
   the clone passes the same tests/build/smoke. It does **not** claim `git rev-parse main == git rev-parse origin/main`.

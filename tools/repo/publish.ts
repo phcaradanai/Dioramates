@@ -419,8 +419,15 @@ async function main(): Promise<number> {
       fs.copyFileSync(src, dst);
     }
 
-    // Snapshot digest over published project files (before generated provenance metadata).
-    const snapshotDigest = sha256(includedWithHash.map((f) => `${f.sha256}  ${f.path}\n`).sort().join(''));
+    // Canonical snapshot digest over published project files (before generated provenance metadata): Git blob ids,
+    // independent of Windows autocrlf checkout differences, so anyone can recompute it from the remote tree.
+    const headBlobs = new Map(git(ROOT, ['ls-tree', '-r', '-z', 'HEAD']).split('\0').filter(Boolean).map((row) => {
+      const [meta, p] = row.split('\t');
+      return [p, meta.split(' ')[2]] as const;
+    }));
+    const missingBlob = includedWithHash.find((f) => !headBlobs.get(f.path));
+    if (missingBlob) throw new Error(`included file has no HEAD blob id: ${missingBlob.path}`);
+    const snapshotDigest = sha256(includedWithHash.map((f) => `${headBlobs.get(f.path)}  ${f.path}\n`).sort().join(''));
     const publishedAt = new Date().toISOString();
     const metadata = {
       schemaVersion: 1,
@@ -442,6 +449,7 @@ async function main(): Promise<number> {
       assetManifest: MANIFEST_PATH,
       assetManifestSha256: result.assetManifest.sha256,
       snapshotDigest,
+      snapshotDigestAlgorithm: 'sha256 over sorted "<git-blob-sha1>  <relative-path>\\n" lines for included project files (excluding PUBLISH-SOURCE.json); recomputable from git ls-tree HEAD',
       history: 'Lightweight filtered snapshot. The complete production Git history is local-only and not included in this remote. Large production assets, generated evidence, recovery archives and unapproved candidates are excluded and recorded in publishing/asset-manifest.json; restore them from the owner asset directory/recovery backup.',
     };
     const metadataText = `${JSON.stringify(metadata, null, 2)}\n`;

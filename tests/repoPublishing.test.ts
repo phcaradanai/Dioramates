@@ -85,9 +85,15 @@ describe('asset manifest', () => {
       const cls = classifyTrackedPath(a.path, a.bytes, policy);
       expect(cls.include).toBe(false);
       expect(a.category).toBe(cls.category);
-      expect(a.restoreByDefault).toBe(policy.categories[a.category].restoreByDefault);
+      const meta = policy.categories[a.category];
+      // Evidence required by included skill/technique tests is promoted to required/default-restored while still
+      // classified as generated-evidence (it stays local-only and is not published in the lightweight snapshot).
+      if (a.restoreByDefault !== meta.restoreByDefault) {
+        expect(a.category).toBe('generated-evidence');
+        expect(a.requiredForTests).toBe(true);
+      }
       expect(a.requiredForRuntime).toBe(policy.categories[a.category].requiredForRuntime);
-      expect(a.requiredForTests).toBe(policy.categories[a.category].requiredForTests);
+      expect(a.requiredForTests).toBe(meta.requiredForTests || (a.category === 'generated-evidence' && a.restoreByDefault));
       expect(a.requiredForStudio).toBe(policy.categories[a.category].requiredForStudio);
       expect(a.restoration.command).toContain('assets:restore');
       expect(Array.isArray(a.dependencies.requiredBy)).toBe(true);
@@ -112,6 +118,21 @@ describe('asset manifest', () => {
       else expect(paths.has(f.path)).toBe(false);
     }
     expect(manifest.summary.excludedFiles).toBeGreaterThan(5000);
+  });
+
+  it('promotes test-referenced QA evidence to default restore without publishing it', () => {
+    const manifest = loadManifest(ROOT);
+    const promoted = manifest.assets.filter((a) => a.category === 'generated-evidence' && a.restoreByDefault);
+    expect(promoted.length).toBeGreaterThanOrEqual(120);
+    expect(promoted.every((a) => a.requiredForTests && a.restoration.command === 'npm run assets:restore -- --from <owner-asset-directory-or-recovery-backup>')).toBe(true);
+    const paths = new Set(promoted.map((a) => a.path));
+    expect(paths.has('reports/c01/representations.png')).toBe(true);
+    expect(paths.has('reports/m03/studio-acceptance.json')).toBe(true);
+    expect(paths.has('reports/p03/wp1/wind-parity.json')).toBe(true);
+    expect(manifest.summary.promotedTestEvidence.files).toBe(promoted.length);
+    expect(manifest.summary.promotedTestEvidence.bytes).toBe(promoted.reduce((s, a) => s + a.bytes, 0));
+    // Large historical video evidence is not referenced by tests and stays optional.
+    expect(manifest.assets.find((a) => a.path === 'reports/p03/final/native/integrated/E/e-native.mp4')?.restoreByDefault).toBe(false);
   });
 
   it('has complete SHA-256 entries for samples from every required category and raw owner models', () => {

@@ -29,7 +29,7 @@ bytes, SHA-256, category, runtime/test/Studio requirements, dependency (`require
 | **source-asset** | Raw owner GLBs (`assets/models_mesh/`), `.blend`/source GLBs/parts/maps/boards under `assets/creature/` and `assets/environment/`, concept/reference binary art | No | **Yes** | Source/re-bake/Studio preview; tests; not needed by the shipped runtime directly |
 | **runtime-asset-local** | Essential runtime GLBs above 10 MiB: 9 files in `public/assets/environment/tree-lab/` (4 fidelity + 5 large runtime GLBs, 274.95 MiB) | No | **Yes** | Required for full forest/hybrid runtime fidelity and tests |
 | **reference-asset** | Third-party mood references and concept art under `assets/references/` and `assets/concepts/` (45 files, 52.14 MiB) | No | **Yes** | Studio reference viewing; rights/size hygiene keeps them local |
-| **generated-evidence** | `reports/**` not selected; `assets/creature/collection-boards/**`; generated boards/renders/videos | No | No (`--all` to restore) | Reproducible or archival; not runtime/test required |
+| **generated-evidence** | `reports/**` not selected; `assets/creature/collection-boards/**`; generated boards/renders/videos | No | Bulk: no (`--all` to restore). **233 files (72.3 MB) referenced by included skill/technique tests are promoted per-entry to default restore** | Reproducible or archival. Promoted evidence exists locally before `npm run check`; it is still never published |
 | **pending-review** | `candidates/**` (68 files, 23.54 MiB) | No | No (`--all`/`--category pending-review`) | Unapproved candidates are never published; local review only |
 | **recovery-archive** | `assets/creature/variants-recovery/**`, `assets/creature/collection-boards-recovery/**` (555 files, 206.64 MiB) | No | No (`--all` to restore) | Archival recovery copies only |
 | **private-config / generated (untracked, ignored)** | `.omp/config.yml.bak`, balanced global snapshot/effective settings, `reports/tmp/`, `tmp/`, `dist/`, `release/`, `node_modules/`, local saves/profiles | **Never** | Never from assets tool | Machine-local; rebuild/reinstall |
@@ -115,10 +115,16 @@ overwritten. Existing invalid targets are reported and left untouched unless `--
 automation. `assets:export` refuses to write inside the production repository and never overwrites differing
 destination files without `--replace-existing`.
 
-Restoration uses verified local sources only. The default restore set is **1,349 files ≈ 1.50 GiB** (source,
-runtime-local, references). Full restore `--all` is **6,137 files ≈ 3.35 GiB**. Local restore from the checkpoint on
-the same SSD took ~4 s for verification and a few seconds for copying in our validation; remote clones need to
-obtain the asset store separately (external drive/private transfer), never via this public repository.
+Restoration uses verified local sources only. The default restore set is **1,582 files ≈ 1.57 GiB (1,603.2 MiB)**:
+source-assets, runtime-local files and references plus **233 excluded QA-evidence files (72.3 MB)** that included
+`skills.test.ts` / `techniques.test.ts` require (every evidence path of used/validated skills and techniques). This
+promotion is recorded per entry in the manifest (`restoreByDefault: true`, `requiredForTests: true`,
+`category: generated-evidence`); those evidence files remain local-only and are **not** published. Without the
+promotion a fresh clone restored only the 1,349 low-level assets and two test files failed on missing evidence; with
+it, the default restore yields a fully green `npm run check`. The remaining **4,555** optional evidence, candidate
+and recovery files are restored only with `--all` (full restore **6,137 files ≈ 3.35 GiB**). Local restore from the
+checkpoint on the same SSD took ~4 s for verification and a few seconds for copying; remote clones need to obtain
+the asset store separately (external drive/private transfer), never via this public repository.
 
 ## 6. Retrieval workflow for a fresh GitHub clone
 

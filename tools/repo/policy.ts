@@ -113,6 +113,7 @@ export interface AssetManifest {
     excludedFiles: number;
     excludedBytes: number;
     excludedByCategory: Record<string, { files: number; bytes: number }>;
+    promotedTestEvidence: { files: number; bytes: number };
   };
   assets: ManifestAsset[];
   localOnlyUntracked: LocalOnlyEntry[];

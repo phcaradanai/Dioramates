@@ -97,7 +97,7 @@
     },
     "generated-evidence": {
       "kind": "evidence",
-      "description": "Bulk reports, QA renders/sheets, recordings and generated boards. Excluded from the lightweight remote; reproducible locally or retained in the recovery archive. Selected lightweight evidence is included via reports rules.",
+      "description": "Bulk reports, QA renders/sheets, recordings and generated boards. Excluded from the lightweight remote; reproducible locally or retained in the recovery archive. Selected lightweight evidence is included via reports rules. Excluded evidence explicitly referenced by included tests/skill or technique registries is promoted per entry to restoreByDefault/requiredForTests so a default assets:restore yields a fully green clone.",
       "restoreByDefault": false,
       "requiredForRuntime": false,
       "requiredForTests": false,
