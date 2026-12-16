@@ -1,0 +1,570 @@
+{
+  "title": "Pocket Biomes Studio",
+  "probe": {
+    "world": {
+      "mode": "connected",
+      "habitats": 4,
+      "tiles": 36,
+      "props": 189,
+      "waters": 10,
+      "creatures": 4
+    },
+    "camera": {
+      "projection": "orthographic",
+      "yawDeg": 45,
+      "pitchDeg": 33,
+      "target": [
+        3.825885168337319,
+        0,
+        3.0728633888543295
+      ],
+      "viewHeight": 40.88692275565796,
+      "desiredViewHeight": 40.88692275565796,
+      "profile": "world",
+      "visibleTiles": 36,
+      "totalChunks": 36,
+      "activeHabitatId": "forest-glade",
+      "followId": null,
+      "zoom": 0.47,
+      "pixelsPerMetre": 12.376,
+      "habitatHeight": 19.236,
+      "worldHeight": 40.887,
+      "closeHeight": 10.003,
+      "minHeight": 7.502,
+      "maxHeight": 55.197,
+      "viewport": [
+        248,
+        506
+      ],
+      "state": {
+        "version": 1,
+        "x": 3.826,
+        "z": 3.073,
+        "viewHeight": 40.887
+      }
+    },
+    "adaptive": {
+      "profile": "world",
+      "visibleChunks": 36,
+      "totalChunks": 36,
+      "visibleHabitats": 4,
+      "totalHabitats": 4,
+      "lod0": 9,
+      "lod1": 180,
+      "lod2": 0,
+      "culledChunks": 0,
+      "shadowCasters": 0,
+      "shadowsAllowed": false,
+      "postEnabled": false,
+      "particleScale": 0.225,
+      "vegetationScale": 0.18,
+      "activeHabitatId": "forest-glade",
+      "simulation": {
+        "high": 2,
+        "reduced": 2,
+        "dormant": 0
+      },
+      "agents": [
+        {
+          "id": "forest-glade:curlet-1",
+          "name": "Sprig",
+          "level": "high",
+          "visible": true,
+          "distance": 2.67,
+          "pending": false,
+          "aiInterval": 0
+        },
+        {
+          "id": "moonbell-springs:curlet-1",
+          "name": "Mochi",
+          "level": "high",
+          "visible": true,
+          "distance": 5.27,
+          "pending": false,
+          "aiInterval": 0
+        },
+        {
+          "id": "sakura-retreat:curlet-1",
+          "name": "Hana",
+          "level": "reduced",
+          "visible": true,
+          "distance": 5.7,
+          "pending": false,
+          "aiInterval": 0.167
+        },
+        {
+          "id": "autumn-hollow:curlet-1",
+          "name": "Cider",
+          "level": "reduced",
+          "visible": true,
+          "distance": 7.72,
+          "pending": false,
+          "aiInterval": 0.167
+        }
+      ],
+      "overviewActive": true,
+      "overviewReason": "world-profile"
+    },
+    "renderer": {
+      "calls": 1254,
+      "triangles": 3341872,
+      "fps": 59.97,
+      "frameMs": 8.105,
+      "gpuMs": 7.206,
+      "pixelRatio": 0.9,
+      "geometries": 553,
+      "textures": 21,
+      "programs": 56
+    },
+    "gpuEstimate": {
+      "estimatedMB": 459.22,
+      "geometryMB": 130.71,
+      "instanceMB": 0.49,
+      "textureMB": 320.02,
+      "shadowMB": 4,
+      "envMB": 4,
+      "uniqueGeometries": 654,
+      "uniqueMaterials": 269,
+      "uniqueTextures": 6,
+      "instancedMeshes": 39,
+      "trianglesInScene": 3846343,
+      "method": "sum of unique BufferGeometry attribute/index bytes + InstancedMesh matrix/color buffers + material texture RGBA8 mip estimates + shadow depth map + PMREM env estimate (JS-side; no driver VRAM query)",
+      "caveats": [
+        "Not a measured VRAM value; renderer.info does not expose GPU memory and is not used for this figure.",
+        "Excludes driver overhead, padding/alignment, shader program storage, compressed/float texture differences and framebuffer aliasing.",
+        "Shadow map counted only while the tier enables shadows; environment PMREM size is three.js default 256² estimate."
+      ]
+    },
+    "renderBreakdown": {
+      "at": 48566.80000001192,
+      "rows": [
+        {
+          "label": "terrain (tiles, water, seams)",
+          "triangles": 123754,
+          "shadowTriangles": 0,
+          "drawCalls": 118,
+          "meshes": 118,
+          "instances": 100
+        },
+        {
+          "label": "props",
+          "triangles": 3058738,
+          "shadowTriangles": 0,
+          "drawCalls": 892,
+          "meshes": 892,
+          "instances": 0
+        },
+        {
+          "label": "ground scatter",
+          "triangles": 31064,
+          "shadowTriangles": 0,
+          "drawCalls": 13,
+          "meshes": 13,
+          "instances": 110
+        },
+        {
+          "label": "creatures",
+          "triangles": 49104,
+          "shadowTriangles": 39680,
+          "drawCalls": 68,
+          "meshes": 68,
+          "instances": 0
+        },
+        {
+          "label": "precipitation",
+          "triangles": 104,
+          "shadowTriangles": 0,
+          "drawCalls": 2,
+          "meshes": 2,
+          "instances": 0
+        },
+        {
+          "label": "surface responses",
+          "triangles": 6,
+          "shadowTriangles": 0,
+          "drawCalls": 1,
+          "meshes": 1,
+          "instances": 3
+        },
+        {
+          "label": "particles",
+          "triangles": 1280,
+          "shadowTriangles": 772,
+          "drawCalls": 7,
+          "meshes": 7,
+          "instances": 4
+        },
+        {
+          "label": "emotes",
+          "triangles": 880,
+          "shadowTriangles": 0,
+          "drawCalls": 1,
+          "meshes": 1,
+          "instances": 0
+        },
+        {
+          "label": "ambient life",
+          "triangles": 8448,
+          "shadowTriangles": 5280,
+          "drawCalls": 36,
+          "meshes": 36,
+          "instances": 0
+        },
+        {
+          "label": "sky",
+          "triangles": 23234,
+          "shadowTriangles": 0,
+          "drawCalls": 14,
+          "meshes": 14,
+          "instances": 0
+        },
+        {
+          "label": "studio overlays",
+          "triangles": 0,
+          "shadowTriangles": 0,
+          "drawCalls": 0,
+          "meshes": 0,
+          "instances": 0
+        },
+        {
+          "label": "other",
+          "triangles": 720,
+          "shadowTriangles": 0,
+          "drawCalls": 60,
+          "meshes": 60,
+          "instances": 0
+        }
+      ],
+      "total": {
+        "triangles": 3297332,
+        "shadowTriangles": 45732,
+        "drawCalls": 1212,
+        "meshes": 1212
+      }
+    }
+  },
+  "scatter": {
+    "counts": {
+      "grass": 546,
+      "flowers": 30,
+      "pebbles": 9
+    },
+    "density": 0.18,
+    "clusters": [
+      {
+        "id": "forest-glade",
+        "bounds": {
+          "min": [
+            -1.2442624653212726,
+            -0.05,
+            -1.2009770763223264
+          ],
+          "max": [
+            5.247722021443769,
+            0.8,
+            5.252691642214622
+          ]
+        },
+        "meshes": [
+          {
+            "name": "grass:forest-glade",
+            "kind": "grass",
+            "count": 44,
+            "base": 246,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-heads:forest-glade",
+            "kind": "flowers",
+            "count": 1,
+            "base": 5,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-stems:forest-glade",
+            "kind": "flowers",
+            "count": 1,
+            "base": 5,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "pebbles:forest-glade",
+            "kind": "pebbles",
+            "count": 1,
+            "base": 4,
+            "frustumCulled": true,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "moonbell-springs",
+        "bounds": {
+          "min": [
+            4.811730882992873,
+            -0.05,
+            -1.2492825001930856
+          ],
+          "max": [
+            11.245005490856515,
+            0.55,
+            5.243704343718251
+          ]
+        },
+        "meshes": [
+          {
+            "name": "grass:moonbell-springs",
+            "kind": "grass",
+            "count": 35,
+            "base": 195,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-heads:moonbell-springs",
+            "kind": "flowers",
+            "count": 3,
+            "base": 19,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-stems:moonbell-springs",
+            "kind": "flowers",
+            "count": 3,
+            "base": 19,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "pebbles:moonbell-springs",
+            "kind": "pebbles",
+            "count": 0,
+            "base": 1,
+            "frustumCulled": true,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "sakura-retreat",
+        "bounds": {
+          "min": [
+            -1.229501651564559,
+            -0.05,
+            4.745735851903448
+          ],
+          "max": [
+            4.494882329865656,
+            0.55,
+            11.252525204443206
+          ]
+        },
+        "meshes": [
+          {
+            "name": "grass:sakura-retreat",
+            "kind": "grass",
+            "count": 10,
+            "base": 57,
+            "frustumCulled": true,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "autumn-hollow",
+        "bounds": {
+          "min": [
+            4.797332768983646,
+            -0.05,
+            4.7738447051802835
+          ],
+          "max": [
+            11.254707710124654,
+            0.55,
+            11.241727081260736
+          ]
+        },
+        "meshes": [
+          {
+            "name": "grass:autumn-hollow",
+            "kind": "grass",
+            "count": 9,
+            "base": 48,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-heads:autumn-hollow",
+            "kind": "flowers",
+            "count": 1,
+            "base": 6,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "flower-stems:autumn-hollow",
+            "kind": "flowers",
+            "count": 1,
+            "base": 6,
+            "frustumCulled": true,
+            "visible": true
+          },
+          {
+            "name": "pebbles:autumn-hollow",
+            "kind": "pebbles",
+            "count": 1,
+            "base": 4,
+            "frustumCulled": true,
+            "visible": true
+          }
+        ]
+      }
+    ]
+  },
+  "ims": [
+    {
+      "name": "grass:forest-glade",
+      "count": 44,
+      "geo": 156,
+      "tris": 288,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "grass:moonbell-springs",
+      "count": 35,
+      "geo": 156,
+      "tris": 288,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "grass:sakura-retreat",
+      "count": 10,
+      "geo": 156,
+      "tris": 288,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "grass:autumn-hollow",
+      "count": 9,
+      "geo": 156,
+      "tris": 288,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-heads:forest-glade",
+      "count": 1,
+      "geo": 210,
+      "tris": 400,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-heads:moonbell-springs",
+      "count": 3,
+      "geo": 210,
+      "tris": 400,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-heads:autumn-hollow",
+      "count": 1,
+      "geo": 210,
+      "tris": 400,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-stems:forest-glade",
+      "count": 1,
+      "geo": 86,
+      "tris": 120,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-stems:moonbell-springs",
+      "count": 3,
+      "geo": 86,
+      "tris": 120,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "flower-stems:autumn-hollow",
+      "count": 1,
+      "geo": 86,
+      "tris": 120,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "pebbles:forest-glade",
+      "count": 1,
+      "geo": 42,
+      "tris": 80,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "pebbles:moonbell-springs",
+      "count": 0,
+      "geo": 42,
+      "tris": 80,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "pebbles:autumn-hollow",
+      "count": 1,
+      "geo": 42,
+      "tris": 80,
+      "visible": true,
+      "cast": false,
+      "recv": true
+    },
+    {
+      "name": "fx:petal",
+      "count": 0,
+      "geo": 52,
+      "tris": 100,
+      "visible": true,
+      "cast": true,
+      "recv": false
+    },
+    {
+      "name": "surface:settled-petals",
+      "count": 0,
+      "geo": 40,
+      "tris": 42,
+      "visible": false,
+      "cast": false,
+      "recv": false
+    }
+  ],
+  "heaps": {
+    "used": 338465774,
+    "total": 405412450
+  },
+  "tier": "high"
+}

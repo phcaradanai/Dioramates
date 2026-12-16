@@ -1,0 +1,463 @@
+{
+  "title": "Pocket Biomes Studio",
+  "probe": {
+    "at": 1797356298592,
+    "now": 8022.4,
+    "world": {
+      "mode": "solo",
+      "habitats": 1,
+      "tiles": 9,
+      "props": 69,
+      "waters": 3,
+      "creatures": 1
+    },
+    "camera": {
+      "projection": "orthographic",
+      "yawDeg": 45,
+      "pitchDeg": 33,
+      "target": [
+        0.5635618788420673,
+        0,
+        -0.4316934172172844
+      ],
+      "viewHeight": 11.622670798191866,
+      "desiredViewHeight": 11.622670798191866,
+      "profile": "habitat",
+      "visibleTiles": 9,
+      "totalChunks": 9,
+      "activeHabitatId": "autumn-hollow",
+      "followId": null,
+      "zoom": 1,
+      "pixelsPerMetre": 88.792,
+      "habitatHeight": 11.623,
+      "worldHeight": 11.623,
+      "closeHeight": 6.044,
+      "minHeight": 4.533,
+      "maxHeight": 18.596,
+      "viewport": [
+        976,
+        1032
+      ],
+      "state": {
+        "version": 1,
+        "x": 0.564,
+        "z": -0.432,
+        "viewHeight": 11.623
+      }
+    },
+    "adaptive": {
+      "profile": "habitat",
+      "visibleChunks": 9,
+      "totalChunks": 9,
+      "visibleHabitats": 1,
+      "totalHabitats": 1,
+      "lod0": 69,
+      "lod1": 0,
+      "lod2": 0,
+      "culledChunks": 0,
+      "shadowCasters": 376,
+      "shadowsAllowed": true,
+      "postEnabled": true,
+      "particleScale": 1,
+      "vegetationScale": 1,
+      "activeHabitatId": "autumn-hollow",
+      "simulation": {
+        "high": 1,
+        "reduced": 0,
+        "dormant": 0
+      },
+      "agents": [
+        {
+          "id": "curlet-1",
+          "name": "Cider",
+          "level": "high",
+          "visible": true,
+          "distance": 4.04,
+          "pending": false,
+          "aiInterval": 0
+        }
+      ],
+      "overviewActive": false,
+      "overviewReason": "none"
+    },
+    "chunks": [
+      {
+        "id": "amber_maple_grove",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          -1.7788799854221495,
+          -0.56,
+          -1.7291670514260336,
+          1.5388799854221493,
+          3.42,
+          1.6091670514260334
+        ],
+        "props": 8
+      },
+      {
+        "id": "golden_spring",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          -1,
+          3,
+          1.3008983135223389,
+          1
+        ],
+        "props": 7
+      },
+      {
+        "id": "autumn_woodland",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          1.9922954299412556,
+          -0.56,
+          -2.0555013803972475,
+          5.983295883629827,
+          3.3839999999999995,
+          1.7619882004606748
+        ],
+        "props": 8
+      },
+      {
+        "id": "pumpkin_patch",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          -1,
+          -0.56,
+          1,
+          1,
+          1.101334571838379,
+          3
+        ],
+        "props": 9
+      },
+      {
+        "id": "woodland_crossing",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          1,
+          3,
+          0.6200708150863647,
+          3
+        ],
+        "props": 7
+      },
+      {
+        "id": "leaf_meadow",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          1,
+          5,
+          0.5595818138122558,
+          3
+        ],
+        "props": 7
+      },
+      {
+        "id": "acorn_garden",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          -1,
+          -0.56,
+          3,
+          1,
+          0.5362659049034119,
+          5
+        ],
+        "props": 9
+      },
+      {
+        "id": "amber_pond",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          1,
+          -0.56,
+          3,
+          3,
+          0.6200708150863647,
+          5
+        ],
+        "props": 6
+      },
+      {
+        "id": "hollow_log_retreat",
+        "habitatId": "autumn-hollow",
+        "visible": true,
+        "bounds": [
+          3,
+          -0.56,
+          3,
+          5,
+          0.983855128288269,
+          5
+        ],
+        "props": 8
+      }
+    ],
+    "habitats": [
+      {
+        "id": "autumn-hollow",
+        "label": "Autumn Hollow",
+        "tiles": 9,
+        "spawns": 1,
+        "bounds": [
+          -1.7788799854221495,
+          -0.56,
+          -2.0555013803972475,
+          5.983295883629827,
+          3.42,
+          5
+        ]
+      }
+    ],
+    "workload": {
+      "agents": 1,
+      "physicalColliders": 75,
+      "physicsHz": 60,
+      "aiIntervals": [
+        {
+          "id": "curlet-1",
+          "name": "Cider",
+          "level": "high",
+          "aiInterval": 0,
+          "pos": [
+            3.88,
+            1.88
+          ]
+        }
+      ]
+    },
+    "renderer": {
+      "calls": 826,
+      "triangles": 1005078,
+      "fps": 59.9,
+      "frameMs": 4.593,
+      "gpuMs": null,
+      "pixelRatio": 1,
+      "geometries": 194,
+      "textures": 11,
+      "programs": 31
+    },
+    "gpuEstimate": {
+      "estimatedMB": 27.79,
+      "geometryMB": 7.53,
+      "instanceMB": 0.27,
+      "textureMB": 0,
+      "shadowMB": 16,
+      "envMB": 4,
+      "uniqueGeometries": 284,
+      "uniqueMaterials": 120,
+      "uniqueTextures": 0,
+      "instancedMeshes": 20,
+      "trianglesInScene": 790103,
+      "method": "sum of unique BufferGeometry attribute/index bytes + InstancedMesh matrix/color buffers + material texture RGBA8 mip estimates + shadow depth map + PMREM env estimate (JS-side; no driver VRAM query)",
+      "caveats": [
+        "Not a measured VRAM value; renderer.info does not expose GPU memory and is not used for this figure.",
+        "Excludes driver overhead, padding/alignment, shader program storage, compressed/float texture differences and framebuffer aliasing.",
+        "Shadow map counted only while the tier enables shadows; environment PMREM size is three.js default 256² estimate."
+      ]
+    },
+    "renderBreakdown": {
+      "at": 8022.4000000059605,
+      "rows": [
+        {
+          "label": "terrain (tiles, water, seams)",
+          "triangles": 33824,
+          "shadowTriangles": 25012,
+          "drawCalls": 31,
+          "meshes": 31,
+          "instances": 30
+        },
+        {
+          "label": "props",
+          "triangles": 447224,
+          "shadowTriangles": 447216,
+          "drawCalls": 359,
+          "meshes": 359,
+          "instances": 0
+        },
+        {
+          "label": "ground scatter",
+          "triangles": 8352,
+          "shadowTriangles": 0,
+          "drawCalls": 1,
+          "meshes": 1,
+          "instances": 29
+        },
+        {
+          "label": "creatures",
+          "triangles": 12276,
+          "shadowTriangles": 9920,
+          "drawCalls": 17,
+          "meshes": 17,
+          "instances": 0
+        },
+        {
+          "label": "precipitation",
+          "triangles": 104,
+          "shadowTriangles": 0,
+          "drawCalls": 2,
+          "meshes": 2,
+          "instances": 0
+        },
+        {
+          "label": "surface responses",
+          "triangles": 14044,
+          "shadowTriangles": 0,
+          "drawCalls": 2,
+          "meshes": 2,
+          "instances": 133
+        },
+        {
+          "label": "particles",
+          "triangles": 1280,
+          "shadowTriangles": 772,
+          "drawCalls": 7,
+          "meshes": 7,
+          "instances": 4
+        },
+        {
+          "label": "emotes",
+          "triangles": 880,
+          "shadowTriangles": 0,
+          "drawCalls": 1,
+          "meshes": 1,
+          "instances": 0
+        },
+        {
+          "label": "ambient life",
+          "triangles": 2112,
+          "shadowTriangles": 1320,
+          "drawCalls": 9,
+          "meshes": 9,
+          "instances": 0
+        },
+        {
+          "label": "sky",
+          "triangles": 7394,
+          "shadowTriangles": 0,
+          "drawCalls": 5,
+          "meshes": 5,
+          "instances": 0
+        },
+        {
+          "label": "studio overlays",
+          "triangles": 0,
+          "shadowTriangles": 0,
+          "drawCalls": 0,
+          "meshes": 0,
+          "instances": 0
+        },
+        {
+          "label": "other",
+          "triangles": 144,
+          "shadowTriangles": 0,
+          "drawCalls": 12,
+          "meshes": 12,
+          "instances": 0
+        }
+      ],
+      "total": {
+        "triangles": 527634,
+        "shadowTriangles": 484240,
+        "drawCalls": 446,
+        "meshes": 446
+      }
+    },
+    "surface": {
+      "wetness": 0,
+      "leaves": 0.09730186568835521,
+      "snow": 0
+    },
+    "points": 1
+  },
+  "scatter": {
+    "counts": {
+      "grass": 29,
+      "flowers": 0,
+      "pebbles": 0
+    },
+    "density": 1,
+    "clusters": [
+      {
+        "id": "autumn-hollow",
+        "bounds": {
+          "min": [
+            -1.2236653842366636,
+            -0.05,
+            -1.2431531242026725
+          ],
+          "max": [
+            5.216867149140503,
+            0.55,
+            5.202105839242582
+          ]
+        },
+        "meshes": [
+          {
+            "name": "grass:autumn-hollow",
+            "kind": "grass",
+            "count": 29,
+            "base": 29,
+            "geo": 156,
+            "drawRange": {
+              "start": 0,
+              "count": null
+            },
+            "visible": true,
+            "frustumCulled": true,
+            "boundingSphere": {
+              "center": [
+                3.3873123756953523,
+                0.14252392725726354,
+                1.9370666377402221
+              ],
+              "radius": 4.773635144518925
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rendererInfo": {
+    "calls": 826,
+    "triangles": 1005078,
+    "programs": 31
+  },
+  "rendererProps": [
+    "renderer",
+    "scene",
+    "camera",
+    "worldCamera",
+    "lights",
+    "scatter",
+    "weatherRender",
+    "envBus",
+    "envHandlers",
+    "props",
+    "light",
+    "cameraPosition",
+    "playerScene",
+    "tierId",
+    "tier",
+    "cameraMode",
+    "envMap",
+    "envKey",
+    "waterEnv",
+    "fxEnv"
+  ]
+}

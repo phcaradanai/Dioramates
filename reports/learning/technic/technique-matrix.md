@@ -91,3 +91,43 @@ The mission asks for distinct **Discovered / Analyzed / Blocked / Candidate / Im
 - **Already implemented / verified existing capability:** V03, V34, V36, V40 (and existing parts of V43/V48).
 - **Implemented as trial:** V37 (`modular-kit-diorama-composition`), V39 (`layered-waterfall-sheet`), V43/V48 (`owner-material-snow-catch`) — all with code/content + evidence; none called `validated` without a controlled benchmark and none human-approved.
 - **Candidates/backlog:** V41 planar reflection, six P1 feedback recipes, P2 depth/card-foliage, and 23 P3 archive items (including V02 idle-economy tuning routed to the economy owner). No combat, gacha, store, mining or dialogue systems were added.
+
+
+---
+
+## Run 2 matrix — 2026-12-16 (26 new, V49–V74; prior 48 rows above remain valid)
+
+Vocabulary mapping is unchanged (analyzed/archive → studied or explicit reject; trial only with prototype+evidence; validated needs measured improvement over control; human-approved none). Full decisions/timestamps: [TECHNIQUE_INDEX](../../../docs/techniques/TECHNIQUE_INDEX.md) and the four new analysis reports.
+
+| ID | Content actually observed | P | Existing capability / decision | Lifecycle |
+|---|---|---|---|---|
+| V49 | AE glowing crescent emblem additive layers/stroke/rays/glow/grade | P2 archive | Fireflies/stars/emissive pools exist; bloom post not allowed ortho; motion-design only | analyzed-archive |
+| V50 | Stylized meadow day–night; cloud lit/shade/moon-rim colours by time in inspector | P1 | Time keys/sky already exist; constant cloud colour, coverage gap, desktop transparent hides clouds → RND-B01 conditional backlog | analyzed |
+| V51 | Eight palette names; examples greyscale with unusable bars | P1 archive | Vocabulary only; no values recoverable | analyzed-archive |
+| V52 | NOSTRA directional sun shafts, cloud openings, dust-in-light; 32-step atmosphere excerpt | P1 | No volumetric shafts; ortho AO-only/transparent overdraw risk → studied canopy-modulated-sun-shafts + RND-B02, no prototype | analyzed |
+| V53 | Film composition essay nine guides | P2 archive | Misrouted from VFX; reference only; no camera change | analyzed-archive |
+| V54 | NOSTRA shadow proxies: invisible silhouette/depth bodies, 2,335 bodies, bodyZ | P0 | Real3D props already depth-correct; overview shadows off → studied shadow-proxy-silhouette-bodies + RND-B03, no prototype | analyzed |
+| V55 | Blender2.5D promo montage Gumroad CTA | P1 archive | Noise/promo; values illegible | analyzed-archive-noise |
+| V56 | Blender magic beam flatten/ColorRamp/Emission/Displace | P2 archive | Magic-only; no beam system | analyzed-archive |
+| V57 | Jellyfish diptychs + unlabelled blue-grey chips | P1 archive | Mood reference only; no hex | analyzed-archive |
+| V58 | Blender fake caustics via scrolled caustic image texture on spot light gobo | P1 | Unknown texture licence not reused; procedural in-shader idea → original branch trial procedural-caustic-light-network (opt-in default0, measured Studio only); final main = `studied` archived-research metadata only, code not in main runtime | analyzed → trial on archived branch; studied metadata on main |
+| V59 | Real fireworks footage social overlay | P2 archive | Noise; no technique | analyzed-archive-noise |
+| V60 | Third-person lock-on camera showcase + diagnostics | P4 archive | Contradicts fixed ortho World Camera; no change | analyzed-archive |
+| V61 | Hillside grass horizon occlusion culling compute HUD ON skips | P0 | Live probes scatter≤0.94% triangles/1.07% calls, flat tiles no horizon → rejected current scope grass-horizon-occlusion-culling | analyzed → rejected |
+| V62 | Fluffy tree crown lobes→dense leaf cloud→growth trailer | P1 | Owner-tree reuse policy forbids generated replacement trees → rejected crown-lobe-foliage-cloud; study-only | analyzed → rejected |
+| V63 | AE meteor cell fx caption/result cards, lobe+circles invert mask | P2 archive | Impact/magic-only; no meteor system | analyzed-archive |
+| V64 | Composition guide cards diagonal/golden ratio/symmetry/one point | P1 | Golden ratio/symmetry guides already exist; ortho no vanishing point → already covered/archive | analyzed |
+| V65 | Four five-swatch warm/dusty hex palettes | P1 | Analyst OKLCH check chroma pass, one dark anchor under lit min; reference only → RND-B04 no content edit | analyzed |
+| V66 | Painterly strokes/Grease Pencil Noise values + Kuwahara/vignette/CA | P2 | Full post rejected ortho AO-only; narrow pooled world-space accent candidate only → RND-B05 backlog | analyzed |
+| V67 | Painted before/after lighting warm local/cool ambient stills | P1 | Principle already in emissive/materials; archive | analyzed |
+| V68 | Rare Pull six-card poster, prescribed reveal timing/count copy, some tiles animate | P3 | Egg hatch already has grammar; capsule pulls only toast → RND-B06 backlog reuse DOM/CSS, no gacha/odds change | analyzed |
+| V69 | Blender SCINTILLA magic orb showreel | P2 archive | Firefly orbit/iridescent materials exist; archive | analyzed-archive |
+| V70 | Reactive pixel grass five rules: Y-sort, spring equation, flatten, swipe clippings/regrow, memory | P0 | Shared BendField already spring/trample; Y-sort redundant3D; cut/clippings optional RND-B07 only, existing shared-wind-field sources extended | analyzed → already implemented in substance |
+| V71 | Third-person spell lightning/flash/haze previs | P2 archive | Combat/magic-only, not weather code; archive | analyzed-archive |
+| V72 | Five graded looks Daytime/Golden hour/Neo Noir/Night/Window Light | P1 | Time-key mood grading already implemented; two-light claim filename-only | analyzed |
+| V73 | Motion-graphics legendary loot-card reveal steps | P3 archive | Egg hatch already core grammar; archive 3D/prismatic/RGB heavy treatment | analyzed-archive |
+| V74 | Buy-button A/B poster escalating spend JACKPOT/SOLD OUT | P3 archive | Reject dark-pattern spending loop; no paid store, no change | analyzed-archive |
+
+**Run 2 counts on the original R&D branch:** analyzed/archived/noise dispositions above; registry +1 experimental trial,+2 studied,+2 rejected, +0 validated, +0 research sources. New priority counts all74: P0 11,P1 19,P2 10,P3 33,P4 1.
+
+**Final single-main cleanup status (2026-12-16, authoritative):** the research branch/worktree is retired and archived in an external verified bundle. The active main Technique Library integrates the useful knowledge: **51 records / 20 research sources / 5 validated unchanged** — 35 trial (none from R&D), 9 studied (two new studied records + `procedural-caustic-light-network` as archived-research metadata only), 2 rejected. The experimental caustic implementation is not present in main, is not marked trial/implemented/validated there, and requires restoration from the archive plus fresh review before any further use. No human approval was recorded.

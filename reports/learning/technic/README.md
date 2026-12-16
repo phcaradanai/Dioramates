@@ -1,68 +1,52 @@
 # Continuous technique learning — `game-learning/technic` runbook
 
-Status: **provisional knowledge run completed 2026-12-15** (48/48 sources analyzed). Owner approval: none implied.
-Workflow skill: `.agents/skills/continuous-technique-learning/SKILL.md`. ADR: `bible/decisions/0036-continuous-video-learning-and-admission-gate.md`.
-Deliverables: [video-index.json](video-index.json) · [ANALYSIS.md](ANALYSIS.md) · [technique-matrix.md](technique-matrix.md) · [BACKLOG.md](BACKLOG.md).
+Status: **provisional knowledge runs — 2026-12-15 (48 sources) + 2026-12-16 incremental run (26 new, 74/74 now annotated)**. Owner approval: none implied.
+Workflow skill: `.agents/skills/continuous-technique-learning/SKILL.md`. ADR: [0036](../../../bible/decisions/0036-continuous-video-learning-and-admission-gate.md). The original R&D branch also created an ADR numbered 0041 there; that document is preserved only in the archived research bundle and is not an active main ADR (current main ADR 0041 is Coral Lagoon).
+Deliverables: [video-index.json](video-index.json) · [ANALYSIS.md](ANALYSIS.md) · [technique-matrix.md](technique-matrix.md) · [BACKLOG.md](BACKLOG.md) · workstream umbrella [docs/techniques/README.md](../../../docs/techniques/README.md).
 
-## What was indexed
+## Current inventory (after 2026-12-16 run)
 
 | | |
 |---|---|
 | Source directory | `C:\Users\phcar\game-learning\technic` (read-only; never modified/moved) |
-| Files | **48 MP4**, 0 subdirectories, **410,153,250 bytes (0.38 GiB)**, 37.96 minutes total |
-| Unique content hashes | 48 SHA-256, **0 duplicates**; 48 `new`, 0 modified/unchanged vs previous index (previousTotal 0) |
-| Streams | 48/48 audio present; **0 embedded subtitle streams** |
-| Priority routing | P0 8 · P1 8 · P2 2 · P3 30 (filename-based; corrected by viewing for V02/V19/V23/V34/V36/V38 etc.) |
-| Extraction | 692 JPEG keyframes (≤720 px wide), 48 labelled contact sheets, 37 scene cuts merged into sampling; 48 `.audio.m4a` extracted locally |
-| Local evidence root | `C:\Users\phcar\Dioramates-recovery\20261215-1600-video-learning\` (`Vxx/contact-sheet.jpg`, `Vxx/frames/`, `Vxx/frames.json`, `Vxx/Vxx.audio.m4a`, `index-build.log`) |
-| Analysis | P0/P1 by lead directly from all 16 sheets; P2/P3 by dedicated vision analyst from all 32 sheets (local `research/video-analysis-p2-p3.md` 150 KB + JSON, 32 records, 23 backlog entries) |
-| Transcription | **BLOCKED** — no authorised local ASR/Whisper/Vosk and no paid API permitted; audio retained locally for future authorised transcription; no narration claims made |
+| Files | **74 MP4**, 0 subdirectories, **681,075,783 bytes (0.634 GiB)**; 1 separate source inventory markdown not indexed as video |
+| Run 1 (2026-12-15) | 48 new, 48 SHA-256, 0 duplicates; 692 keyframes/48 labelled sheets/48 audio tracks; P0/P1 by lead, P2/P3 by dedicated analyst; 3 trial+2 studied records |
+| Run 2 (2026-12-16, incremental) | **48 unchanged/reused** (ids V01–V48 and learning blocks preserved), **26 new extracted V49–V74**, 0 modified, 0 duplicates by hash. +398 keyframes, +26 sheets, +26 audio tracks → **1,090 keyframes / 74 sheets / 74 audio tracks** cumulative. Source-id stability added to the extractor. |
+| Streams / transcription | 74/74 have audio; **0 embedded subtitle streams**; no authorised local ASR/cloud, so **transcription BLOCKED**; audio retained locally only. No narration or heard-sound claims. |
+| Content-corrected priority (all 74) | P0 11 · P1 19 · P2 10 · P3 33 · P4 1. Auto filename routing is provisional only; V50 auto P3/unclassified→P1 from viewing, V38 etc prior corrections remain in old matrix. |
+| Learning states | analyzed 31 · analyzed-archive 34 · analyzed-archive-noise 9 · new-not-studied 0 |
+| New inspection | Lead: V52,V54,V58,V61,V62,V70 contact sheets + key full frames. `p1-analyst`: V50,V51,V55,V57,V64,V65,V67,V72 (8 sheets+123 frames). `p2-analyst`: V49,V53,V56,V59,V63,V66,V69,V71 (8 sheets+107 frames). `p3-analyst`: V60,V68,V73,V74 (4 sheets+48 frames). Exact inspected frame files listed in the new analysis reports. |
+| Registry on the archived R&D branch after run 2 | **40 techniques / 20 research sources / 5 validated (none new)**. Research classification: isolated experimental trial `procedural-caustic-light-network`; `shadow-proxy-silhouette-bodies`, `canopy-modulated-sun-shafts` studied; `grass-horizon-occlusion-culling`, `crown-lobe-foliage-cloud` rejected. Existing `shared-wind-field` source extended with V70. |
+| **Final active main registry after cleanup** | **51 techniques / 20 research sources / 5 validated (unchanged)** — 35 trial (none added by R&D), 9 studied (R&D added the two studied records plus `procedural-caustic-light-network` as archived-only research metadata), 2 rejected. No R&D experimental implementation is in main; no new validated or human approval. |
 
-Lightweight repo carries the index, analysis, matrix and backlog; large frames/audio/local full analyst notes stay in
-the recovery archive per publishing policy. Raw MP4s are never copied into the repo.
+Local evidence root: `C:\Users\phcar\Dioramates-recovery\20261215-1600-video-learning\` (`V01…V74/contact-sheet.jpg`, `frames/`, `frames.json`, audio). Work directory for the second run's extra scripts/prototype captures/raw discarded runs: `C:\Users\phcar\Dioramates-recovery\20261216-0030-technique-rnd\`. Raw valid benchmark JSON and own-render evidence are also committed under `docs/techniques/experiments/` and `docs/techniques/evidence/`. Third-party frames/audio stay local-only per publishing policy. Raw MP4s are never copied into the repo.
 
-## Incremental workflow (future runs)
+## Incremental workflow
 
 ```powershell
-# 1. Scan + hash + reuse cached extraction; only new/changed videos are extracted.
-node tools/learning/technic-index.mjs `
-  --source "C:\Users\phcar\game-learning\technic" `
-  --work "C:\Users\phcar\Dioramates-recovery\<timestamp>-video-learning" `
+# From the task worktree root. FFmpeg default local path or pass --ffmpeg / FFMPEG_EXE.
+node tools/learning/technic-index.mjs ^
+  --source "C:\Users\phcar\game-learning\technic" ^
+  --work "C:\Users\phcar\Dioramates-recovery\20261215-1600-video-learning" ^
   --out "reports/learning/technic/video-index.json" --frames=12
-
-# If FFmpeg is not at the default local path:
-#   --ffmpeg "C:\path\to\ffmpeg.exe"   (or set FFMPEG_EXE)
 ```
 
-- `contentStatus`: `new` (no previous item at path), `unchanged` (same path+size+SHA-256), `modified` (same path, new
-  hash; `previousSha256` kept). `duplicateOf` marks content-hash duplicates at another path. `learning`/`analysis`
-  blocks are preserved for unchanged items; new items start at `learning.status="new-not-studied"`.
-- First run: 48/48 new, 48 extracted. Second run (`--no-extract`): **48 unchanged, 0 new, 0 modified, 48 reused, 0
-  extracted** — verified.
-- `--no-extract` refreshes metadata/hash only; `--force` re-extracts. If the work directory changes, pass the same
-  `--work` to reuse cache or let it re-extract into the new directory.
-- To add a new source directory: pass a different `--source`/`--work`/`--out`; the workflow generalises. Re-run
-  after analysis and update `learning` blocks.
+- Use the **same `--work`** to reuse cached sheets/frames and skip extraction for unchanged files. `--no-extract` refreshes hash/metadata only; `--force` re-extracts; `--frames=N` N4–24.
+- **Stable ids (added 2026-12-16):** an existing relative path keeps its prior `Vxx` id even when newly added filenames sort ahead; new paths get the next unused numeric id. Prior ids are never renumbered, so evidence paths/reports keep meaning. `meta.previousRuns` keeps earlier learning-run records; `meta.idPolicy` states the rule.
+- `contentStatus`: `new` / `unchanged` (path+size+SHA-256) / `modified` (new hash, `previousSha256`). `duplicateOf` marks content-hash duplicates. `learning` and `analysis` are preserved for unchanged items; new items start `new-not-studied`. Filename routing is not learning.
+- After viewing new/modified items, annotate their `learning` blocks (status, report path, one-liner, techniqueIds/backlogRefs, content categories, noise flag/note, blocked transcription, local evidence). Then update this runbook, ANALYSIS, matrix, BACKLOG and `docs/techniques/` index/status.
 
-## How to resume after this run
+## Run 2 summary (2026-12-16)
 
-1. Re-run the index command above; any source added/changed since 2026-12-15 appears as `new`/`modified`; 48 known files
-   show `unchanged` and `reused` with existing `learning` blocks intact.
-2. For each new/modified item: inspect its contact sheet (and 720 px frames when code/values matter); annotate its
-   `learning` block (status, section, oneLiner, techniqueIds/backlogRefs, transcription limitation); add rows to
-   `ANALYSIS.md`/`technique-matrix.md` and update `technique-matrix.md` summary counts.
-3. For useful P0/P1/P2 items: apply the “Existing Knowledge First” check; only implement when there is a measurable gap
-   that fits the shared stack. Add/extend `content/techniques.json` using its existing schema and honest status.
-4. Run gates (`npm run check`, `build`, `production:smoke`, runtime evidence) and update the integration register.
+- Verification: second run with stable-id tool logged `74 videos; new 26, modified 0, unchanged 48, duplicates 0; extracted 26, reused 48`. Old ids V01–V48 counts/status intact. New ids assigned V49–V74 alphabetically in first-seen order. (The first naive re-run of the unpatched tool would have renumbered existing items because new names sort earlier; the patch was made before the valid run, and the old index is backed up in recovery.)
+- Analysis: [P0/P1 rendering-water](../../../docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md) lead; [P1 art-colour-lighting](../../../docs/techniques/analyses/2026-12-16-p1-art-color-lighting.md); [P2 VFX-weather](../../../docs/techniques/analyses/2026-12-16-p2-vfx-weather.md); [P3/P4 collection-camera](../../../docs/techniques/analyses/2026-12-16-p3-p4-collection-camera.md). Matrix/backlog appended below with corrected content dispositions.
+- Registry/tooling: the R&D run produced metadata for 5 new IDs (on its branch: 1 experimental trial, 2 studied, 2 rejected; no new validated), extended the existing local-library research record, and added stable Vxx IDs to `tools/learning/technic-index.mjs` plus a fifth `threejs-visual-validation` use record. **Final main integration:** the stable-ID tool, 74-source index/analyses, the two `studied` records and two `rejected` records are integrated; the caustic prototype is recorded on main as `studied` archived-research metadata only. Its branch-only `trial` implementation and the branch skill-use delta remain in the external archive; active main skill registry was not changed by R&D.
+- Prototype: only V58 caustic idea; [experiment report](../../../docs/techniques/experiments/2026-12-16-procedural-caustic-light-network.md) includes solo/world measurements, ROI numbers and caveats and is preserved on main as archival research knowledge. The implementation was trial-only on the original branch, default-off; it is archived externally, not present in main runtime, and has no production or art approval.
+- Not recomputed this run: no need to re-analyze the prior48; their 2026-12-15 notes/matrix stay as historical evidence. Earlier notes mention old automatic ids in technique records; the index is authoritative for IDs. New source names are exact index filenames.
 
-## Open gaps / next learning targets
+## How to resume
 
-- **Audio/speech not transcribed** (blocked). If an authorised local ASR is supplied later, reuse the 48 `.audio.m4a`
-  files under the local evidence root and timestamp against the existing sheets; only then claim narration insights.
-- Backlog items with potential future value: H02-B01 planar reflection (perf-gated), H02-B02 weather layers, P1
-  directed-feedback recipes (hatch/level-up/spin/dialogue), P2P3-B01 depth composition, P2P3-B12 idle-economy tuning
-  (economy owner; tiny digits flagged), P2P3-B03 trail ribbon, P2P3-B23 grass debug view.
-- Techniques marked `trial` here were **not** promoted to `validated`: no with/without benchmark was run (validation
-  needs measured improvement over a control). They and all Sakura art remain provisional pending human review.
-- No video content is executed; no external repository code/scripts were run for learning. External skill/tool
-  decisions are recorded in `docs/learning/ADMISSION-GATE-2026-12-15.md`.
+1. Re-run the index command above from a clean task branch/worktree. Expect 74 unchanged/reused and stable V01–V74; any new/modified item is the only work to inspect.
+2. Read new contact sheet(s) and detailed frames with an image reader. Never infer a technique from title; record visible timestamps/code/values and confirmed vs inferred vs not-verified. Audio remains blocked unless an authorised local ASR is supplied later.
+3. Map to existing Dioramates capability before coding; only promising, measurable, architecture-compatible ideas get an isolated opt-in prototype. Keep backend/shared runtime untouched on main until validated + human reviewed; do not add combat/boss/gacha/store/paid features or replace owner trees.
+4. After each run: update index learning blocks, `docs/techniques/TECHNIQUE_INDEX.md`, `TECHNIQUE_STATUS.md`, backlog, records/experiments, `content/techniques.json`, `npm run format`, `npm run bible:sync`, integration register, tests/build. Mark complete only with verifiable evidence; no new validated without with/without measured improvement.

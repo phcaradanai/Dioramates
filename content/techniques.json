@@ -6,7 +6,7 @@
     "version": 1,
     "status": "provisional",
     "bible": "11-technique-library.md",
-    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section. 2026-12-16 H04 Coral Lagoon: four new trial recipes (lagoon-sand-basin-kit, shallow-water-caustic-network, sand-footprint-wet-surface, ambient-marine-silhouette-school) plus reuse evidence appended to reactive-surface-memory v3, floating-debris v3 and seasonal-habitat-atmosphere v2. No new validated status."
+    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section. 2026-12-16 H04 Coral Lagoon: four new trial recipes (lagoon-sand-basin-kit, shallow-water-caustic-network, sand-footprint-wet-surface, ambient-marine-silhouette-school) plus reuse evidence appended to reactive-surface-memory v3, floating-debris v3 and seasonal-habitat-atmosphere v2. No new validated status. 2026-12-16 final single-main cleanup (from research/technique-rnd): added four researched/rejected knowledge records — shadow-proxy-silhouette-bodies (studied), canopy-modulated-sun-shafts (studied), grass-horizon-occlusion-culling (rejected), crown-lobe-foliage-cloud (rejected) — and procedural-caustic-light-network as studied archived-research metadata only (prototype not present in main runtime; no trial implementation adopted); extended shared-wind-field sources with V70. No new validated and no new trial; the previous 46 records and all validated recipes are unchanged."
   },
   "techniques": {
     "reactive-surface-memory": {
@@ -1156,7 +1156,7 @@
       "category": "water-wind-vfx",
       "status": "trial",
       "version": 2,
-      "updated": "2026-12-12",
+      "updated": "2026-12-16",
       "summary": "A single WindField (travelling front plus two-octave turbulence, gust events on an envelope) is sampled by a CPU function and by a GLSL chunk built from the same constants, so grass, flowers, trees, impostors, rain and leaves agree on direction and timing. Creatures push low plants through a 0.125 m RGBA8 bend texture advanced by a damped spring on the CPU and uploaded only while it is active. Grass bends by a root-pinned, length-preserving rotation (angle mapped linearly from bend magnitude, clamped with wind tilt to ~65 deg from rest) instead of additive shear, so blades lean without stretching.",
       "tags": ["wind", "vegetation", "shader", "spring", "parity"],
       "sources": [
@@ -1165,6 +1165,12 @@
           "url": "https://github.com/mrdoob/three.js",
           "license": "MIT",
           "use": "idea-only"
+        },
+        {
+          "name": "This grass knows where you are, and it only takes five tiny rules… — game-learning/technic V70 (2026-12-15, 61.72 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed five-rule pixel-grass demo: draw order by baseY, damped spring lean accel=-170*(lean-target)-7*speed, flatten/recover, swipe clippings/regrow and per-blade memory. Confirms the reactive-spring principle already served in Dioramates by BendField; no per-blade cut/regrow implemented."
         }
       ],
       "implementation": {
@@ -3016,6 +3022,265 @@
         "Gameplay physics solid-object penetration response and creature-specific water permission remain open (see Bible ch.14)."
       ],
       "decision": "0044-spatial-integrity.md"
+    },
+    "procedural-caustic-light-network": {
+      "title": "Procedural caustic light network inside the existing water shader",
+      "category": "water-wind-vfx",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "An opt-in fragment term inside the existing pb-water-v4 water material adds a soft warm caustic filament network to lit shallows. Two domain-warped value-noise fields form moving iso-contour ridges; no texture, pass, draw call or material is added. Archived research-only prototype on the original research branch; not present in the active main runtime and not validated.",
+      "tags": [
+        "water",
+        "caustics",
+        "shader",
+        "procedural",
+        "light",
+        "archived-research-prototype",
+        "provisional",
+        "opt-in",
+        "not-in-main-runtime"
+      ],
+      "sources": [
+        {
+          "name": "Fake underwater caustics in blender_mp4.mp4 — game-learning/technic V58 (2026-12-15, 34.56 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: greyscale caustic image scrolled through a Mapping node and projected as a lamp texture on clay/final scenes. The web image licence is unknown and nothing was copied; only the projected animated-light idea was re-implemented procedurally from first-party noise primitives."
+        },
+        {
+          "name": "Dioramates existing water shader pb-water-v4 and base-noise primitives (src/render/water.ts)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "uRndCaustic default 0 (OFF)",
+          "where": "ARCHIVED research branch only (uRndCaustic is not present in main src/render/water.ts); original experiment harness uniform",
+          "note": "0 = production look untouched. 0.25–0.50 visually reviewed as the candidate range; 0.75–1.00 grew busy/over-bright. Not a content standard."
+        },
+        {
+          "name": "World-space pattern scale 5.2, time rate 1.35",
+          "where": "ARCHIVED research branch COLOR fragment R&D block only",
+          "note": "Two value-noise layers with a slow noise warp; ridge sharpening smoothstep(0.60,0.97,1-abs(2n-1)); summed output clamped 1.4."
+        },
+        {
+          "name": "Shallow/foam mask and warm tint",
+          "where": "src/render/water.ts COLOR fragment R&D block",
+          "note": "(1-depthT)*(1-foam*0.9) keeps the pattern out of deep/foam regions; tint = uReflect*0.75 + vec3(0.25,0.23,0.18). Hardcoded provisional approximation; not yet palette/time/weather driven."
+        }
+      ],
+      "evidence": [
+        "docs/techniques/evidence/2026-12-16-caustic-autumn-off-vs-on.jpg",
+        "docs/techniques/evidence/2026-12-16-caustic-pond-strength-sweep.jpg",
+        "docs/techniques/experiments/2026-12-16-procedural-caustic-light-network.md",
+        "docs/techniques/experiments/data/bench-caustic-solo.json",
+        "docs/techniques/experiments/data/bench-caustic-world-warm.json"
+      ],
+      "measured": [
+        {
+          "metric": "Solo Autumn Hollow High — GPU timer ms (alternating OFF/ON phases, ~100 ms samples)",
+          "before": "OFF: mean 3.991, p50 3.776, p95 6.545, p95/min-max 2.225–7.888, n=114",
+          "after": "ON uRndCaustic=0.5: mean 3.874, p50 3.576, p95 6.511, min-max 2.135–8.608, n=113",
+          "method": "Shared PocketWorld in Studio Chromium via ego-browser, viewport1440x1080, canvas976x1032 DPR1, High, clock fixed14h, six alternating phases of ~4.2 s; EXT_disjoint_timer_query_webgl2. Direction flipped between phase pairs → no difference claim."
+        },
+        {
+          "metric": "Solo Autumn Hollow High — CPU frame ms mean/p50/p95 and display FPS",
+          "before": "OFF: 4.733/4.718/5.044 ms; FPS mean59.979",
+          "after": "ON: 4.666/4.610/5.116 ms; FPS mean59.991",
+          "method": "Same 114 vs113 samples; CPU submission frame time from runtimeProbe. Both at 60 Hz cadence; difference within spread."
+        },
+        {
+          "metric": "Four connected habitats High world overview — GPU timer ms",
+          "before": "OFF: mean8.613, p50 8.007, p95 13.394, min-max6.429–14.642, n=117",
+          "after": "ON uRndCaustic=0.5: mean8.443, p50 7.926, p95 11.646, min-max6.479–14.927, n=118",
+          "method": "36 tiles/4 habitats loaded via Studio World Lab, 20 s warm-up, viewport1440x1080 canvas736x1032 DPR0.9, 10 water surfaces, six alternating phases. No ON overhead; not a speedup claim."
+        },
+        {
+          "metric": "Four connected habitats High world overview — CPU frame ms and FPS",
+          "before": "OFF: CPU mean9.124 p95 10.159 ms; FPS mean60.465 (min58.70)",
+          "after": "ON: CPU mean8.560 p95 9.438 ms; FPS mean60.613 (min59.45)",
+          "method": "Same warm run; nominal60 Hz, values above60 are timer jitter. Stabilized phases2–5: OFF CPU8.796/GPU8.504; ON CPU8.657/GPU8.471."
+        },
+        {
+          "metric": "Renderer counters, JS heap and JS-side GPU resource estimate (four-habitat overview)",
+          "before": "OFF: draw calls mean1,273.0; triangles mean3,400,424; JS heap183.39 MB; estimate459.20–459.23 MB; textures21",
+          "after": "ON: draw calls mean1,268.4; triangles mean3,411,502; JS heap183.89 MB; estimate459.20–459.23 MB; textures21",
+          "method": "runtimeProbe/world.stats samples. Calls/tris change with particles and LOD; the shader adds no call, texture or geometry. Heap is short-run proxy, not working set; estimate is not measured VRAM."
+        },
+        {
+          "metric": "Autumn left-pond open-water ROI — descriptive single-frame luminance/local contrast",
+          "before": "uRndCaustic0: mean luminance167.5, SD6.94, mean gradient5.78, gradient p95 21.16",
+          "after": "uRndCaustic0.5: mean luminance177.8, SD16.28, mean gradient14.44, gradient p95 34.47 (0.25:167.7/9.59/7.29/24.40; 1.0:174.7/12.58/9.62/33.69)",
+          "method": "22x15 px open-water rectangle of the976x1032 valid proto4 strength-sweep captures, sRGB luminance. Single frame per strength at different simulation instants; descriptive not a perceptual score or repeated-sample causal test."
+        }
+      ],
+      "limitations": [
+        "Archived research prototype only — never validated, never human-approved, and NOT present in the active main runtime (main water shader unchanged). The original branch recorded it as trial; main records it as studied so it is not presented as implemented. Prototype code exists only in the archived research branch bundle at commit 61f80b1f / tip bf1aeae8.",
+        "Adaptation is a procedural light network on the existing water surface, not true caustics projected on pond bed/plants/fish; only Autumn Hollow High at fixed14h clear was reviewed visually.",
+        "Studio Chromium automation only: no Electron Desktop shell, transparent window, packaged exe or real profile; no OS CPU%, process working set or driver VRAM measurement; VSync near60 fps masks tiny deltas.",
+        "Dormant branch is still compiled; overhead of the extra uniform branch versus untouched main was not isolated. Production would need opt-in compiled variant/content flag.",
+        "Not coupled to daylight, weather or night; would add warm light at inappropriate times if manually enabled. No fade/reduced-motion or temporal-stability/flicker sweep. Tint hardcoded rather than palette/OKLCH-reviewed.",
+        "Short alternating runs only, no soak/leak claim. World warm run still showed lazy program/geometry growth and scheduler/timer jitter."
+      ]
+    },
+    "grass-horizon-occlusion-culling": {
+      "title": "Terrain-horizon occlusion culling for instanced grass",
+      "category": "performance-optimization",
+      "status": "rejected",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Reject grass instances hidden behind the terrain horizon before drawing them, commonly in a GPU compute pass. Reviewed from a hilly-island demo and rejected for current Dioramates: live probes show ground scatter is under1% of frame triangles and calls on the flat tile kit, so even deleting all scatter cannot matter.",
+      "tags": ["grass", "instancing", "culling", "horizon", "performance", "rejected", "measured-baseline"],
+      "sources": [
+        {
+          "name": "how to make look at how many blades it skips..mp4 — game-learning/technic V61 (2026-12-15, 39.49 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed: horizon-culling ON/OFF HUD on hilly grass demo; captions against terrain horizon/compute pass/flat terrain no gain. No code copied or run."
+        },
+        {
+          "name": "Dioramates live runtimeProbe and render diagnostics on research/technique-rnd (2026-12-16)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Source-only horizon visibility test",
+          "where": "V61 17.57–18.10 s and 27.97 s (observations)",
+          "note": "HUD ON reads147,691 drawn/269,990 skipped at18.10 s and61,221 drawn/355,740 skipped at27.97 s. No Dioramates implementation/parameters; flat terrain gave no gain in the source."
+        }
+      ],
+      "evidence": [
+        "docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md",
+        "docs/techniques/experiments/data/probe-studio.json",
+        "docs/techniques/experiments/data/probe-studio-four.json"
+      ],
+      "measured": [
+        {
+          "metric": "One habitat (Autumn Hollow solo, High) — ground scatter share",
+          "before": "grass29, flowers0, pebbles0 instances; ground scatter8,352 triangles and1 draw call; renderer.info total1,005,078 triangles/826 calls",
+          "after": "Not implemented: even removing ALL scatter saves at most0.83% of triangles and0.12% of calls; props dominate",
+          "method": "window.pb.world runtimeProbe/renderBreakdown in Studio Chromium, probe-studio.json, 2026-12-16."
+        },
+        {
+          "metric": "Four connected habitats/36 tiles High world overview — ground scatter share",
+          "before": "Grass full counts546, flowers30, pebbles9; at adaptive vegetation density0.18 drawn grass44+35+10+9; scatter31,064 triangles across13 draw calls of3,297,332 triangles/1,212 calls in breakdown",
+          "after": "Not implemented: removing ALL scatter saves at most0.94% of main triangles and1.07% of calls. Props=3,058,738 triangles/892 calls; overview already disables shadows.",
+          "method": "World Lab four-habitat load, runtimeProbe renderBreakdown and scatter counts, probe-studio-four.json, 2026-12-16."
+        },
+        {
+          "metric": "Prerequisite terrain relief",
+          "before": "Modular kit terrain is flat2m tiles on9 tile types; no hill horizon found in content/tiles.json types or live chunk bounds. Source itself says flat terrain yields no skipped blades.",
+          "after": "No prototype/runtime hook built; expected benefit negligible and added compute/synchronisation cost would be unjustified.",
+          "method": "Static content/config inspection plus source captions 21.27–24.68 s and live probes."
+        }
+      ],
+      "limitations": [
+        "Scope of rejection is current Dioramates only. Revisit if scatter becomes a material share of frame cost or elevated terrain enters the art direction.",
+        "Measurements are Studio Chromium live probes, not a desktop packaged build; only the main-pass breakdown and renderer totals above were recorded.",
+        "No GPU compute horizon prototype was written, so no absolute frame-time saving of the technique itself is claimed."
+      ]
+    },
+    "shadow-proxy-silhouette-bodies": {
+      "title": "Shadow-proxy silhouette bodies for flat sprites",
+      "category": "lighting-shadows-ao",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Give flat 2D art cheap invisible depth bodies built from its shape/extents so a directional shadow representation can cast shaped, moving shadows without modelling the picture in 3D. Studied from NOSTRA; Dioramates already uses true 3D meshes and casts real shadows, so this is only a future billboard/impostor option.",
+      "tags": ["shadows", "proxy", "silhouette", "2.5d", "hybrid", "sprite", "studied", "backlog"],
+      "sources": [
+        {
+          "name": "A sprite has no height, so NOSTRA gives every object an invisible body and casts its shadow from.mp4 — game-learning/technic V54 (2026-12-15, 60.82 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed shadow proxies,2,335 bodies in NeoShadowBody.json, building depth graphic and bodyZ code excerpt. Concept only; no data/art/code copied."
+        },
+        {
+          "name": "Dioramates Three.js GLB prop shadows, baked-depth-impostor trial and live render diagnostics",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Source body description example (not copied)",
+          "where": "V54 22.81 s and 38.01 s",
+          "note": "Building house_timber_01 [472,331,0.5,141] among2,335 bodies; rows coloured blue→magenta; code snippet bodyZ(hb,H,k,r). Exact authoring pipeline not shown."
+        }
+      ],
+      "evidence": ["docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md"],
+      "measured": [],
+      "limitations": [
+        "Dioramates primary props are real 3D and already depth-correct; no sprite-depth deficit exists to repair.",
+        "Four-habitat High overview draws no prop shadows at all (adaptive shadowsAllowed:false, shadowCasters0); proxy casters cannot improve that view because visible props still draw3.06M triangles.",
+        "No proxy assets or runtime experiment built. Any future flat impostor casting shadows needs art-approved proxies, silhouette/hole and shadow-acne validation."
+      ]
+    },
+    "canopy-modulated-sun-shafts": {
+      "title": "Canopy/cloud-modulated sun shafts from directional light visibility",
+      "category": "lighting-shadows-ao",
+      "status": "studied",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Sample light visibility toward the sun through a height/occlusion field so gaps between canopies become soft warm shafts, with cloud cover opening/closing beams and dust visible only inside lit volumes. Studied from a 2D top-down game; architectural and art-direction risk keep it backlog-only.",
+      "tags": ["lighting", "sun-rays", "volumetric", "god-rays", "clouds", "dust", "studied", "backlog"],
+      "sources": [
+        {
+          "name": "A few of you asked how the sun rays in NOSTRA work, so this time I explain them completely.Every.mp4 — game-learning/technic V52 (2026-12-15, 72.64 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed time-lapse shafts, split raw-light buffer, dust/cloud captions and a NeoEngine_FieldAtmosphere.js 32-step excerpt. No code copied; exact final ray pipeline not fully shown."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Source shader excerpt (observed only, not implemented)",
+          "where": "V52 21.19 s",
+          "note": "32-step loop toward sun uM.xy through hAt(...) minus t/uM.z, with uOcc/uMapPx and shCloud fields packed into RGBA. Runtime cost and final composition unverified."
+        }
+      ],
+      "evidence": ["docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md"],
+      "measured": [],
+      "limitations": [
+        "No Dioramates prototype; orthographic fixed World Camera currently skips composer and allows AO as only post; transparent desktop makes additive overdraw risky.",
+        "Art direction is soft matte pastel daylight; dramatic volumetric shafts could drift from palette and brighten transparency/tonemapping.",
+        "Would need daylight/time/weather coupling, visibility data, alpha-overdraw budget and Desktop validation before any trial."
+      ]
+    },
+    "crown-lobe-foliage-cloud": {
+      "title": "Crown-lobe foliage clouds (procedural dense leaf canopy)",
+      "category": "vegetation-placement",
+      "status": "rejected",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Guide a dense cloud of small leaves from a few translucent ellipsoid crown lobes and shade leaves from cloud-scale lighting for a fluffy canopy. Rejected for Dioramates production trees because all trees must reuse owner-supplied GLBs; no generated replacement geometry is permitted.",
+      "tags": ["foliage", "trees", "procedural", "lobes", "canopy", "owner-assets", "rejected", "policy-blocked"],
+      "sources": [
+        {
+          "name": "How to make those fluffy trees #gamedev #procedural #treeWishlist Waterfall Dreams on Steam!http.mp4 — game-learning/technic V62 (2026-12-15, 26.86 s)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed trailer/breakdown: stiff leaf cards → ellipsoid crown lobes → branches reaching into them → dense green leaf cloud with growth demo and cloud-lighting split caption. No code or parameters shown."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Observed staging only — no generator parameters visible",
+          "where": "V62 7.83–12.31 s and 19.03–21.26 s",
+          "note": "Ellipsoid guides in a rounded crown cluster replaced by many small leaves; caption EACH TINY LEAF STEALS … OF THE WHOLE CLOUD suggests cloud-level shading. Algorithm, counts and cost unverified."
+        }
+      ],
+      "evidence": ["docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md"],
+      "measured": [],
+      "limitations": [
+        "Mandatory owner-tree reuse policy: the15 owner GLBs in assets/models_mesh/trees are primary; raw sources must stay byte-identical and tree replacements/reskins/generated trees are forbidden.",
+        "Source is promotional trailer/breakdown with no implementation detail; recreating it would also risk new geometry cost against desktop idle budgets.",
+        "Not adopted for any bush/moss prop either; Dioramates has no approved gap for a new generated foliage asset."
+      ]
     }
   },
   "research": {
@@ -3174,11 +3439,11 @@
       "outcome": "Browser automation is useful for visual and interaction checks; use the installed Chromium browser controller and the existing Electron self-test rather than adding another browser dependency."
     },
     "game-learning-technic-2026-12-15": {
-      "name": "Dioramates local technique video library — game-learning/technic (48 MP4s, 410,153,250 bytes)",
+      "name": "Dioramates local technique video library — game-learning/technic (74 MP4s, 681,075,783 bytes; 48 studied 2026-12-15 + 26 new 2026-12-16)",
       "license": "unknown (third-party short-form study material; no code copied)",
       "review": "read",
       "installed": false,
-      "outcome": "Indexed by tools/learning/technic-index.mjs (48 unique SHA-256, 0 duplicates, 0 embedded subtitles, audio extracted but not transcribed — no local ASR). 692 keyframes/48 contact sheets inspected; P0/P1 by lead, P2/P3 by dedicated analyst. 3 Trial recipes + 3 Studied/backlog records added; existing water/instancing/ground/snow systems reused; no combat/progression features added. Reports: reports/learning/technic/."
+      "outcome": "Indexed by tools/learning/technic-index.mjs. Run1 2026-12-15:48 new,692 keyframes/48 contact sheets inspected,3 trial+2 studied records added. Run2 2026-12-16 with stable Vxx IDs:74 files scanned=48 unchanged(reused cache, learning preserved)+26 new extracted(398 keyframes,26 sheets),0 modified,0 duplicates by hash; all26 new inspected from sheets/frames by lead(V52,V54,V58,V61,V62,V70) and3 analysts(P1 art/colour/light V50,V51,V55,V57,V64,V65,V67,V72; P2 VFX/weather V49,V53,V56,V59,V63,V66,V69,V71; P3/P4 V60,V68,V73,V74). Audio extracted/transcription blocked. +1 research-only caustic prototype (archived on the original research branch; main registry records procedural-caustic-light-network as studied metadata only — no implementation in main), +2 studied(shadow-proxy-silhouette-bodies,canopy-modulated-sun-shafts), +2 rejected(grass-horizon-occlusion-culling,crown-lobe-foliage-cloud); existing shared-wind-field extended with V70. No new trial implementation, no new validated and no human approval on main. Reports:reports/learning/technic/ and docs/techniques/."
     }
   }
 }

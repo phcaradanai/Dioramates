@@ -63,3 +63,22 @@ Technique record `telegraphed-anticipation-hold-feedback` (studied) holds the sh
   showcase; V38 trailer; V42 promo devlog; V44 prompt promo — no production technique adopted.
 - **Rejected as tools/skills:** see `docs/learning/ADMISSION-GATE-2026-12-15.md` (img2threejs, concept-target-visual-gate,
   blender-iterative-refinement, threejs-aaa-vfx-builder, threejs-qa-release, etc.).
+
+
+---
+
+## Run 2 backlog additions — 2026-12-16 (RND-Bxx)
+
+Full details/risks: [docs/techniques/BACKLOG.md](../../../docs/techniques/BACKLOG.md). These are provisional candidates only; nothing below was implemented in production.
+
+| ID | Idea | Source | Guardrail |
+|---|---|---|---|
+| RND-B01 | Opaque-sky cloud tint from time-of-day light state; optional coverage later | V50 | Studio sky only today; desktop transparent hides clouds; schema/OKLCH review, no post stack. |
+| RND-B02 | Canopy/cloud-modulated sun shafts from directional visibility | V52 | Needs renderer/overdraw architecture review; ortho AO-only/transparent desktop; no prototype. |
+| RND-B03 | Shadow proxies only for future flat billboards/impostors | V54 | True3D props already shadow; art-approved proxies, no owner GLB auto-derivatives. |
+| RND-B04 | Warm/dusk palette research reference (hex list in P1 analysis) | V65 | No content/palette edit; darker than pastel; human approval for any palette candidate. |
+| RND-B05 | Pooled world-space painterly brush accents | V66 | Narrow candidate only; full post stack rejected; never repaint owner trees; needs event cause. |
+| RND-B06 | Capsule reward reveal escalation reusing hatch DOM/CSS grammar | V68,V73 | Bounded user-triggered, reduced motion, no gacha odds/economy/paid store/new pipeline. |
+| RND-B07 | Optional per-blade grass cut/clippings regrow | V70 | Only if owner requests mowing-like interaction; current BendField already covers spring/trample. |
+
+Explicitly **not** backlog: V61 horizon culling rejected current scope; V62 generated tree foliage policy-blocked; V60 lock-on, V71 combat lightning, magic beams/orbs, fireworks, loot-card heavy treatment, V74 dark-pattern store are archive/reject.

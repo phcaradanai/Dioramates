@@ -98,7 +98,22 @@ function classify(filename) {
   let priority = 'P3';
   let track = 'combat-game-feel-archive';
   let categories = [];
-  if (hay(/make easy texture ground|texture ground/)) { priority = 'P0'; track = 'ground-materials'; categories = ['ground-texture', 'materials']; }
+  if (hay(/sun rays/)) { priority = 'P1'; track = 'sun-ray-rendering'; categories = ['lighting', 'godrays', 'shader']; }
+  else if (hay(/sprite has no height|invisible body/)) { priority = 'P0'; track = 'sprite-shadow-proxy'; categories = ['shadow', 'proxy', '2.5d', 'sprite']; }
+  else if (hay(/underwater caustics/)) { priority = 'P1'; track = 'underwater-caustics'; categories = ['water', 'caustics', 'shader']; }
+  else if (hay(/fluffy trees|procedural.*tree/)) { priority = 'P1'; track = 'procedural-foliage'; categories = ['vegetation', 'trees', 'procedural']; }
+  else if (hay(/grass knows|many blades it skips/)) { priority = 'P0'; track = 'grass-optimization'; categories = ['grass', 'instancing', 'culling', 'optimization']; }
+  else if (hay(/texture splash/)) { priority = 'P1'; track = 'texture-painting'; categories = ['texture', 'art', 'painting']; }
+  else if (hay(/palettes color/)) { priority = 'P1'; track = 'color-palettes'; categories = ['color', 'palette', 'art-direction']; }
+  else if (hay(/favourite compositions/)) { priority = 'P1'; track = 'composition-study'; categories = ['composition', 'framing']; }
+  else if (hay(/power of light|only used 2 lights/)) { priority = 'P1'; track = 'lighting-lookdev'; categories = ['lighting', 'lookdev', 'color']; }
+  else if (hay(/camera lock on/)) { priority = 'P4'; track = 'camera-lockon-archive'; categories = ['combat', 'camera', 'lock-on']; }
+  else if (hay(/rare pull|legendary item|card just flips/)) { priority = 'P3'; track = 'gacha-reveal-feedback'; categories = ['gacha', 'reveal', 'anticipation', 'ui-game-feel']; }
+  else if (hay(/buy button/)) { priority = 'P3'; track = 'ui-persuasion-archive'; categories = ['ui', 'store', 'persuasion']; }
+  else if (hay(/thunder fx/)) { priority = 'P2'; track = 'weather-lightning-vfx'; categories = ['weather', 'lightning', 'vfx']; }
+  else if (hay(/beam effects|painterly vfx|scintilla fx|meteor cell fx|firework real|after effects breakdown/)) { priority = 'P2'; track = 'vfx-breakdowns'; categories = ['vfx', 'layering', 'animation']; }
+  else if (hay(/quiet tea ritual|round window/)) { priority = 'P2'; track = 'cinematic-framing'; categories = ['cinematography', 'framing', 'ui-framing']; }
+  else if (hay(/make easy texture ground|texture ground/)) { priority = 'P0'; track = 'ground-materials'; categories = ['ground-texture', 'materials']; }
   else if (hay(/shrine procedural|niwa/)) { priority = 'P0'; track = 'procedural-architecture'; categories = ['procedural-model', 'architecture', 'vegetation']; }
   else if (hay(/moving water lake|water in my game mirrors|water reflections/)) { priority = 'P0'; track = 'water-simulation-reflection'; categories = ['water', 'reflection', 'animation']; }
   else if (hay(/6 waters, 1 shader|six waters|one shader/)) { priority = 'P0'; track = 'shared-water-shader'; categories = ['water', 'shader', 'parameterization']; }
@@ -182,6 +197,10 @@ async function main() {
     try { previous = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { previous = { items: [] }; }
   }
   const prevByPath = new Map((previous.items || []).map((i) => [i.relativePath, i]));
+  // Stable IDs: an existing relative path keeps its previously assigned Vxx id even when new
+  // files sort ahead of it. New paths receive the next unused numeric id. Never renumber.
+  const prevIdByPath = new Map((previous.items || []).map((i) => [i.relativePath, i.id]));
+  let nextIdNumber = (previous.items || []).reduce((m, i) => Math.max(m, Number(String(i.id || '').replace(/^V/, '')) || 0), 0) + 1;
   const files = [];
   const walk = (dir) => {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -201,7 +220,7 @@ async function main() {
     const relativePath = path.relative(SOURCE, file).replace(/\\/g, '/');
     const base = path.basename(file);
     const sha = await sha256File(file);
-    const id = `V${String(i + 1).padStart(2, '0')}`;
+    const id = prevIdByPath.get(relativePath) || `V${String(nextIdNumber++).padStart(2, '0')}`;
     const prev = prevByPath.get(relativePath);
     const sameContent = prev && prev.sha256 === sha && prev.bytes === st.size;
     const contentStatus = !prev ? 'new' : sameContent ? 'unchanged' : 'modified';
@@ -261,6 +280,8 @@ async function main() {
       workDirectory: WORK, extractionTool: 'ffmpeg (local, read-only on sources) + sharp contact sheets',
       recognitionNote: 'Automatic fields are metadata and filename-based routing only; content learning status is assigned after a human/agent inspects the timestamped frames.',
       previousTotal: (previous.items || []).length,
+      idPolicy: 'stable: existing relativePath keeps its previous Vxx id; new paths get the next unused numeric id',
+      previousRuns: [...(previous.meta?.previousRuns || []), ...(previous.meta?.learningRun ? [previous.meta.learningRun] : [])],
     },
     changes: {
       new: items.filter((i) => i.contentStatus === 'new').length,
