@@ -567,6 +567,624 @@
         "categories"
       ]
     },
+    "spatial": {
+      "default": {
+        "enforce": true,
+        "index": {
+          "cell": 1
+        },
+        "ground": {
+          "floatTolerance": 0.03,
+          "sinkTolerance": 0.05,
+          "supportStep": 0.05,
+          "supportMinShare": 0.75,
+          "levelMinShare": 0.5,
+          "ringPoints": 8
+        },
+        "overlap": {
+          "trunkMargin": 0.02,
+          "canopyWarnShare": 0.35,
+          "canopyRejectShare": 0.7,
+          "softMaxShare": 0.8,
+          "verticalMargin": 0.05
+        },
+        "clearance": {
+          "structure": 0.1,
+          "entranceDepth": 0.4,
+          "entranceWidthMargin": 0.2,
+          "bridgeWidthMargin": 0.2,
+          "interiorMargin": 0.1
+        },
+        "nav": {
+          "minComponentCells": 4,
+          "clearance": 0.2
+        },
+        "density": {
+          "maxSolidShare": 0.65,
+          "maxInstancesPerTile": 9,
+          "maxCanopyShare": 4
+        },
+        "openSpace": {
+          "minWalkableShare": 0.4
+        },
+        "dominance": {
+          "canopyToTileMax": 2.2,
+          "footprintToTileMax": 1
+        },
+        "scale": {
+          "tolerance": 0.05
+        },
+        "categories": {},
+        "categoryFrom": {
+          "objectCategory": {},
+          "anchorTags": {},
+          "groundcoverMaxHeight": 0.12
+        },
+        "scaleTargets": {},
+        "derive": {
+          "rigidWindMax": 0.05,
+          "baseBand": 0.12
+        },
+        "fix": {
+          "step": 0.05,
+          "maxMove": 0.6,
+          "scaleStep": 0.05,
+          "scaleRange": [
+            0.5,
+            1.7
+          ],
+          "seed": 1,
+          "maxPasses": 6
+        },
+        "budgetMs": 50
+      },
+      "type": "object",
+      "properties": {
+        "enforce": {
+          "type": "boolean",
+          "description": "true: spatial errors fail `npm run validate`. false: legacy mode that demotes them to warnings"
+        },
+        "index": {
+          "type": "object",
+          "properties": {
+            "cell": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Spatial hash cell edge (m)"
+            }
+          },
+          "required": [
+            "cell"
+          ]
+        },
+        "ground": {
+          "type": "object",
+          "properties": {
+            "floatTolerance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Lowest visual point may hover this far (m) above the ground before GROUND_FLOATING"
+            },
+            "sinkTolerance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Lowest visual point may sink this far (m) below the ground before GROUND_SINKING"
+            },
+            "supportStep": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Support samples may differ this much (m) from the anchor ground before they count as unsupported"
+            },
+            "supportMinShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of the footprint ring that must stay on the diorama (else TILE_EDGE_UNSUPPORTED)"
+            },
+            "levelMinShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of the footprint ring that must rest at the anchor height on walkable ground (else UNSUPPORTED; a rim prop may overhang water)"
+            },
+            "ringPoints": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 9007199254740991,
+              "description": "Samples around a footprint"
+            }
+          },
+          "required": [
+            "floatTolerance",
+            "sinkTolerance",
+            "supportStep",
+            "supportMinShare",
+            "levelMinShare",
+            "ringPoints"
+          ]
+        },
+        "overlap": {
+          "type": "object",
+          "properties": {
+            "trunkMargin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Solid footprints closer than this (m) count as penetrating"
+            },
+            "canopyWarnShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Crown overlap above this share of the smaller crown = CANOPY_OVERLAP"
+            },
+            "canopyRejectShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Above this share a reject-policy pair is an error"
+            },
+            "softMaxShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Soft vegetation may cover this share of each other"
+            },
+            "verticalMargin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Vertical separation (m) that makes two overlapping footprints independent"
+            }
+          },
+          "required": [
+            "trunkMargin",
+            "canopyWarnShare",
+            "canopyRejectShare",
+            "softMaxShare",
+            "verticalMargin"
+          ]
+        },
+        "clearance": {
+          "type": "object",
+          "properties": {
+            "structure": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Free ring (m) around a building/shelter footprint"
+            },
+            "entranceDepth": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Free walkable run (m) in front of a doorstep"
+            },
+            "entranceWidthMargin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Entrance must be at least creature width x (1 + margin)"
+            },
+            "bridgeWidthMargin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Bridge deck must be at least creature width x (1 + margin)"
+            },
+            "interiorMargin": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Shelter interior must exceed the creature by this share"
+            }
+          },
+          "required": [
+            "structure",
+            "entranceDepth",
+            "entranceWidthMargin",
+            "bridgeWidthMargin",
+            "interiorMargin"
+          ]
+        },
+        "nav": {
+          "type": "object",
+          "properties": {
+            "minComponentCells": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "description": "A walkable region smaller than this many nav cells is a pocket, not a disconnected area"
+            },
+            "clearance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Default navigation clearance ring (m) derived around solid footprints when an object declares none"
+            }
+          },
+          "required": [
+            "minComponentCells",
+            "clearance"
+          ]
+        },
+        "density": {
+          "type": "object",
+          "properties": {
+            "maxSolidShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Solid footprint area share of a tile"
+            },
+            "maxInstancesPerTile": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "maxCanopyShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4,
+              "description": "Total crown area over tile area"
+            }
+          },
+          "required": [
+            "maxSolidShare",
+            "maxInstancesPerTile",
+            "maxCanopyShare"
+          ]
+        },
+        "openSpace": {
+          "type": "object",
+          "properties": {
+            "minWalkableShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of a land tile left walkable after solids and clearance"
+            }
+          },
+          "required": [
+            "minWalkableShare"
+          ]
+        },
+        "dominance": {
+          "type": "object",
+          "properties": {
+            "canopyToTileMax": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Crown diameter / tile size above this = SCALE_DOMINANCE"
+            },
+            "footprintToTileMax": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Solid footprint diameter / tile size above this = SCALE_DOMINANCE"
+            }
+          },
+          "required": [
+            "canopyToTileMax",
+            "footprintToTileMax"
+          ]
+        },
+        "scale": {
+          "type": "object",
+          "properties": {
+            "tolerance": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Share of the target range an instance may overshoot before SCALE_MISMATCH"
+            }
+          },
+          "required": [
+            "tolerance"
+          ]
+        },
+        "categories": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "solid": {
+                "type": "boolean",
+                "description": "Has a solid footprint other solids may not penetrate"
+              },
+              "trunk": {
+                "type": "boolean",
+                "description": "The footprint is a trunk: penetration reports TRUNK_PENETRATION"
+              },
+              "soft": {
+                "type": "boolean",
+                "description": "Soft vegetation: overlap allowed within softMaxShare"
+              },
+              "canopy": {
+                "type": "string",
+                "enum": [
+                  "warn",
+                  "reject",
+                  "allow"
+                ]
+              },
+              "stack": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "onSupport"
+                ]
+              },
+              "surfaces": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ground",
+                    "raised",
+                    "slope",
+                    "water",
+                    "deck",
+                    "snow",
+                    "sand",
+                    "ice",
+                    "any"
+                  ]
+                }
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Higher stays put; the auto-fixer moves the lower-priority object of a pair"
+              },
+              "scaleTarget": {
+                "description": "Key of spatial.scaleTargets (or null: only the standards.scale.categories check applies)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "solid",
+              "trunk",
+              "soft",
+              "canopy",
+              "stack",
+              "surfaces",
+              "priority",
+              "scaleTarget"
+            ]
+          }
+        },
+        "categoryFrom": {
+          "type": "object",
+          "properties": {
+            "objectCategory": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "shrub",
+                  "flora",
+                  "rock",
+                  "log",
+                  "building",
+                  "shelter",
+                  "landmark",
+                  "bridge",
+                  "decor",
+                  "groundcover",
+                  "water",
+                  "prop"
+                ]
+              },
+              "description": "ObjectCategory -> placement category"
+            },
+            "anchorTags": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "shrub",
+                  "flora",
+                  "rock",
+                  "log",
+                  "building",
+                  "shelter",
+                  "landmark",
+                  "bridge",
+                  "decor",
+                  "groundcover",
+                  "water",
+                  "prop"
+                ]
+              },
+              "description": "An anchor carrying this tag promotes the object to that category"
+            },
+            "groundcoverMaxHeight": {
+              "type": "number",
+              "minimum": 0,
+              "description": "A decor object lower than this (m) is groundcover"
+            }
+          },
+          "required": [
+            "objectCategory",
+            "anchorTags",
+            "groundcoverMaxHeight"
+          ]
+        },
+        "scaleTargets": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "proposed": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Provisional range from the brief (m)"
+              },
+              "category": {
+                "description": "Key of standards.scale.categories the adopted range must stay inside (null: none)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "adopted": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Range after reconciliation with standards.scale.categories, the tile and the creature (null = rejected)"
+              },
+              "hard": {
+                "type": "boolean",
+                "description": "true: a miss is a warning; false: an info (provisional target, still inside the validated standard)"
+              },
+              "basis": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "proposed",
+              "category",
+              "adopted",
+              "hard",
+              "basis"
+            ]
+          }
+        },
+        "derive": {
+          "type": "object",
+          "properties": {
+            "rigidWindMax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "A vertex whose _WIND channels all stay below this is rigid (trunk, rock)"
+            },
+            "baseBand": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Height band (m) above the lowest rigid vertex that defines the ground anchor and trunk radius"
+            }
+          },
+          "required": [
+            "rigidWindMax",
+            "baseBand"
+          ]
+        },
+        "fix": {
+          "type": "object",
+          "properties": {
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Search ring step (m) of the smallest-move search"
+            },
+            "maxMove": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Largest slot offset the auto-fixer may apply (m)"
+            },
+            "scaleStep": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Scale reduction step (share of the current scale)"
+            },
+            "scaleRange": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Instance scale multiplier the fixer may use when an object declares no placement.scaleRange [min, max]"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "description": "Tie-break seed: the fixer is deterministic"
+            },
+            "maxPasses": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "step",
+            "maxMove",
+            "scaleStep",
+            "scaleRange",
+            "seed",
+            "maxPasses"
+          ]
+        },
+        "budgetMs": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Full-layout validation budget (ms) for a 36-tile world"
+        }
+      },
+      "required": [
+        "enforce",
+        "index",
+        "ground",
+        "overlap",
+        "clearance",
+        "nav",
+        "density",
+        "openSpace",
+        "dominance",
+        "scale",
+        "categories",
+        "categoryFrom",
+        "scaleTargets",
+        "derive",
+        "fix",
+        "budgetMs"
+      ],
+      "description": "Spatial Integrity thresholds (ADR 0044): ground anchoring, overlap, clearance, density and scale-target reconciliation"
+    },
     "camera": {
       "type": "object",
       "properties": {

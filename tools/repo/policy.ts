@@ -55,6 +55,8 @@ export interface Policy {
   includeRoots: string[];
   assetTextExtensions: string[];
   reportIncludePrefixes: string[];
+  reportExcludePrefixes?: string[];
+  reportExcludeNote?: string;
   reportIncludeSuffixes: string[];
   reportIncludeFiles: string[];
   publicAssetMaxBytes: number;
@@ -184,6 +186,9 @@ export function classifyTrackedPath(relPath: string, size: number, policy: Polic
     return excluded('pending-review', 'candidates/*', 'unapproved candidate queue is never published');
   }
   if (p.startsWith('reports/')) {
+    if ((policy.reportExcludePrefixes ?? []).some((prefix) => p.startsWith(prefix))) {
+      return excluded('generated-evidence', 'bulk QA renders inside selected report directories', 'bulk per-angle QA renders are local-only even when their parent report is selected');
+    }
     if (policy.reportIncludePrefixes.some((prefix) => p.startsWith(prefix))) return included('selected-report-evidence');
     if (policy.reportIncludeSuffixes.some((suffix) => p.endsWith(suffix))) return included('selected-report-markdown');
     if (policy.reportIncludeFiles.includes(p)) return included('selected-report-file');

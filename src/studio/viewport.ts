@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { PocketWorld, type PickResult } from '../world/world.ts';
-import { checkConnections, rotateLocal, SIDE_DIR, tileKey, type EdgeReport, type ResolvedTile } from '../core/tiles.ts';
+import { checkConnections, objectGroundAnchor, rotateLocal, SIDE_DIR, slotAnchorOriginOffset, tileKey, type EdgeReport, type ResolvedTile } from '../core/tiles.ts';
 import type { NavCell } from '../core/nav.ts';
 import { restPose, sampleClip } from '../core/anim.ts';
 import { CurletRig } from '../render/creature.ts';
@@ -58,6 +58,10 @@ export class Viewport {
   lineupOn = false;
   /** Scale Reference Mode: metric ruler and grid, the calibration human, bounding dimensions (ADR 0022) */
   readonly scale: ScaleReference;
+  /** Editor-only spatial validation overlays (footprints, colliders, canopy, nav clearance); owned by the Spatial Inspector */
+  readonly spatialGroup = new THREE.Group();
+  /** Live gizmo preview for the Spatial Inspector (null when the drag ends) */
+  onGizmoDrag: ((info: { tile: string; slot: string; x: number; z: number; yaw: number; mode: 'translate' | 'rotate' } | null) => void) | null = null;
   readonly frameHooks = new Set<(dt: number) => void>();
   onPathTest: (r: PathTestResult | null) => void = () => {};
   onGroundAction: ((point: THREE.Vector3) => void) | null = null;
@@ -128,7 +132,10 @@ export class Viewport {
     this.gizmo.addEventListener('dragging-changed', (e) => {
       const dragging = (e as unknown as { value: boolean }).value;
       this.controls.enabled = !dragging && this.world.cameraMode === 'external';
-      if (!dragging) this.commitGizmo();
+      if (!dragging) {
+        this.commitGizmo();
+        this.onGizmoDrag?.(null);
+      }
     });
     this.gizmo.addEventListener('objectChange', () => this.previewGizmo());
     this.proxy.rotation.order = 'YXZ';
@@ -145,7 +152,8 @@ export class Viewport {
     this.contactGroup.add(this.contactDot, this.contactDir);
     this.overlayRoot.add(this.edgeGroup, this.pathLine, this.testLine, this.testMarks, this.colliderGroup, this.contactGroup);
     this.tools.name = 'studio-tools';
-    this.tools.add(this.overlayRoot, this.selRoot, this.creatureRing, this.gizmo.getHelper());
+    this.spatialGroup.name = 'spatial-overlays';
+    this.tools.add(this.overlayRoot, this.selRoot, this.spatialGroup, this.creatureRing, this.gizmo.getHelper());
     w.scene.add(this.tools, this.lineup, this.proxy);
     this.scale = new ScaleReference(w, store, this.labelLayer, this.tools);
     this.frameHooks.add((dt) => this.scale.update(dt));
@@ -458,9 +466,27 @@ export class Viewport {
     if (sel?.kind !== 'slot') return;
     const pv = this.propFor(sel.tile, sel.slot);
     if (!pv) return;
-    pv.group.position.x = this.proxy.position.x;
-    pv.group.position.z = this.proxy.position.z;
+    if (this.gizmoMode === 'rotate') {
+      // Rotate around the placement ground anchor, not the model origin: keep the slot point fixed.
+      const t = this.tile(sel.tile);
+      const fill = t?.placement.slots[sel.slot];
+      const ref = this.world.content.standards.tile.slots[sel.slot];
+      if (t && fill && ref) {
+        const [sx, sz] = rotateLocal(ref[0] + (fill.offset?.[0] ?? 0), ref[1] + (fill.offset?.[1] ?? 0), t.placement.rot);
+        const ga = objectGroundAnchor(pv.def);
+        const scale = pv.slot.scale;
+        const ax = ga ? ga[0] * scale : 0, az = ga ? ga[2] * scale : 0;
+        const yaw = this.proxy.rotation.y;
+        const cos = Math.cos(yaw), sin = Math.sin(yaw);
+        pv.group.position.x = t.origin[0] + sx - (ax * cos + az * sin);
+        pv.group.position.z = t.origin[2] + sz - (-ax * sin + az * cos);
+      }
+    } else {
+      pv.group.position.x = this.proxy.position.x;
+      pv.group.position.z = this.proxy.position.z;
+    }
     pv.group.rotation.y = this.proxy.rotation.y;
+    this.onGizmoDrag?.({ tile: sel.tile, slot: sel.slot, x: pv.group.position.x, z: pv.group.position.z, yaw: pv.group.rotation.y, mode: this.gizmoMode });
   }
 
   /** Nudge the selected slot object in world X/Z (arrow keys), committed like a gizmo drag. */
@@ -471,6 +497,7 @@ export class Viewport {
     this.proxy.position.z += dz;
     this.previewGizmo();
     this.commitGizmo();
+    this.onGizmoDrag?.(null);
   }
 
   /** Gizmo released: convert the world transform back into the slot's tile-local offset / rot. */
@@ -481,15 +508,24 @@ export class Viewport {
     const fill = t?.placement.slots[sel.slot];
     const anchor = this.world.content.standards.tile.slots[sel.slot];
     if (!t || !fill || !anchor) return;
+    let deg = THREE.MathUtils.radToDeg(this.proxy.rotation.y) + t.placement.rot * 90;
+    deg = round(((((deg + 180) % 360) + 360) % 360) - 180, 1);
+    if (this.gizmoMode === 'rotate') {
+      if (Math.abs(deg - (fill.rot ?? 0)) < 0.05) return;
+      patchSlot(this.store, sel.tile, sel.slot, { rot: Math.abs(deg) < 0.05 ? undefined : deg }, `Rotate ${fill.object}`);
+      return;
+    }
+    // proxy.position is the model origin; the slot offset is measured at the ground anchor, so add back the
+    // rotated, scaled origin -> anchor vector before subtracting the standard slot anchor.
+    const obj = this.world.content.objects.objects[fill.object];
+    const scale = (fill.scale ?? 1) * (obj?.scale ?? 1);
+    const [ax, az] = obj ? slotAnchorOriginOffset(obj, deg, scale) : [0, 0];
     const wx = this.proxy.position.x - t.origin[0];
     const wz = this.proxy.position.z - t.origin[2];
     const [lx, lz] = rotateLocal(wx, wz, (4 - t.placement.rot) % 4);
-    const off: [number, number] = [round(lx - anchor[0], 3), round(lz - anchor[1], 3)];
-    let deg = THREE.MathUtils.radToDeg(this.proxy.rotation.y) + t.placement.rot * 90;
-    deg = round(((((deg + 180) % 360) + 360) % 360) - 180, 1);
-    const same = Math.abs(off[0] - (fill.offset?.[0] ?? 0)) < 1e-4 && Math.abs(off[1] - (fill.offset?.[1] ?? 0)) < 1e-4 && Math.abs(deg - (fill.rot ?? 0)) < 0.05;
-    if (same) return;
-    patchSlot(this.store, sel.tile, sel.slot, { offset: Math.hypot(...off) < 1e-4 ? undefined : off, rot: Math.abs(deg) < 0.05 ? undefined : deg }, `${this.gizmoMode === 'rotate' ? 'Rotate' : 'Move'} ${fill.object}`);
+    const off: [number, number] = [round(lx + ax - anchor[0], 3), round(lz + az - anchor[1], 3)];
+    if (Math.abs(off[0] - (fill.offset?.[0] ?? 0)) < 1e-4 && Math.abs(off[1] - (fill.offset?.[1] ?? 0)) < 1e-4) return;
+    patchSlot(this.store, sel.tile, sel.slot, { offset: Math.hypot(...off) < 1e-4 ? undefined : off }, `Move ${fill.object}`);
   }
 
   // ───────────────────────────────────────────── overlays

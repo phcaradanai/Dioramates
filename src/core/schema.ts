@@ -13,6 +13,7 @@
  */
 import { z } from 'zod';
 import { CREATURE_WEATHER_DEFAULT, CreatureWeatherSchema, DRYING_DEFAULT, FOLIAGE_DEFAULT, FoliageSchema, GROUND_SURFACE_DEFAULT, GrassDef, GroundSurfaceSchema, GroundWeatherSchema, LeafLitterSchema, PETAL_DEFAULT, PetalSchema, TEMPERATURE_DEFAULT, WindDef } from './envSchema.ts';
+import { PlacementDef, SPATIAL_DEFAULT, SpatialStandardsSchema } from './spatialSchema.ts';
 import { FloatingSchema, WaterLayersSchema } from './waterSchema.ts';
 
 // ───────────────────────────────────────────────────────────── primitives
@@ -128,6 +129,7 @@ export const StandardsSchema = z.object({
       },
     })
     .describe('World Scale Standard (ADR 0022): metric units, the calibration human, the creature size limit and the real-world proportion ranges'),
+  spatial: SpatialStandardsSchema.default(SPATIAL_DEFAULT),
   camera: z.object({ pitchDeg: z.number(), yawDeg: z.number(), fov: z.number() }),
   performance: z.object({
     budgets: z.object({
@@ -369,7 +371,22 @@ export const ColliderDef = z.discriminatedUnion('shape', [
   z.object({ shape: z.literal('cylinder'), offset: Vec3.describe('Centre, local'), radius: z.number().positive(), height: z.number().positive().describe('Full height') }),
 ]);
 export type ColliderDefT = z.infer<typeof ColliderDef>;
+/**
+ * Optional runtime-owned hearth fire for a placed prop (H05 Frostveil Village). The authored model is the static
+ * stone ring/logs; the shared hearth renderer adds layered stylised flames, embers, smoke and one soft warm light.
+ * Purely visual: no collision, navigation, reward or save fields. Omitted = no effect allocated.
+ */
+export const HearthSchema = z.object({
+  intensity: z.number().min(0).max(2).default(1).describe('Warmth/brightness multiplier of the fire and its light (0..2; default 1)'),
+  radius: z.number().min(0.2).max(3).default(1.2).describe('Soft reach of the hearth light and local animation spread in metres (0.2..3; default 1.2)'),
+  height: z.number().min(0).max(0.6).default(0.16).describe('Local height of the flame base above the prop origin in metres (0..0.6; default 0.16)'),
+  flames: z.number().int().min(0).max(5).default(3).describe('Number of layered teardrop flames (integer 0..5; default 3)'),
+  embers: z.number().int().min(0).max(24).default(8).describe('Pooled rising ember instances (integer 0..24; default 8)'),
+  smoke: z.number().int().min(0).max(8).default(4).describe('Pooled rising smoke puffs (integer 0..8; default 4)'),
+});
+export type HearthDefT = z.infer<typeof HearthSchema>;
 export const ObjectDef = z.object({
+  hearth: HearthSchema.optional().describe('Optional runtime-owned fire effect anchored at the prop origin (visual only; omitted = none)'),
   label: z.string(),
   category: ObjectCategory,
   description: z.string().optional(),
@@ -386,10 +403,12 @@ export const ObjectDef = z.object({
   }).optional().describe('Walkable bridge or ramp deck over water or gaps; creates real terrain support and opens water boundary walls at deck ends'),
   height: z.number(),
   onWater: z.boolean().optional(),
+  submerged: z.boolean().optional().describe('Sit every placement of this object on the pond bed (same depth as fill.submerged); a placement-level flag overrides it'),
   parts: z.array(PartDef),
   model: PropModel.optional().describe('Authored base geometry with the procedural parts retained for older snapshots and comparisons'),
   visual: PropVisual.optional().describe('Hybrid 2.5D visual; replaces parts and model for display only'),
   anchors: z.record(z.string(), AnchorDef).optional(),
+  placement: PlacementDef.optional(),
   sway: z.object({ amount: z.number(), speed: z.number() }).optional(),
   particles: ParticleDef.optional(),
   interact: z.object({ observe: z.boolean(), shake: z.boolean() }).optional(),
@@ -412,6 +431,7 @@ export const SlotFill = z.object({
   rot: z.number().optional().describe('Yaw degrees (counter-clockwise seen from above, three.js rotation.y), added to the tile rotation'),
   scale: z.number().optional(),
   offset: Vec2.optional().describe('Fine offset from the slot anchor (u), tile-local'),
+  submerged: z.boolean().optional().describe('Sit this placement on the pond bed below the water surface (waterDepth + bed offset) instead of on the cap: for coral and other underwater props; overrides ObjectDef.submerged'),
 });
 export type SlotFillT = z.infer<typeof SlotFill>;
 export const TilePlacement = z.object({
@@ -471,6 +491,10 @@ const SceneLeafOverride = LeafLitterSchema.partial().extend({
 });
 export const SceneAtmosphere = z.object({
   defaultSeason: z.enum(['spring', 'summer', 'autumn', 'winter']).optional().describe('Season preview the habitat opens with; Studio/Desktop weather previews still override it and "World cycle" returns to the shared cycle'),
+  weatherStart: z.object({
+    mode: z.enum(['clear', 'rain', 'snow']),
+    intensity: z.number().min(0).max(1),
+  }).optional().describe('Opening weather preview for this habitat (applied through the shared setPreview path after defaultSeason; Studio/Desktop previews still override it; omitted = shared weather cycle)'),
   startHour: z.number().min(0).max(24).optional().describe('Initial clock hour for this habitat (the shared clock still advances)'),
   leaves: SceneLeafOverride.optional().describe('Per-habitat overrides for the shared falling-leaf field (still pooled, instanced and quality-scaled)'),
   floating: FloatingSchema.partial().optional().describe('Per-habitat overrides for the shared floating-debris pool'),
@@ -483,7 +507,27 @@ export const SceneAtmosphere = z.object({
     envIntensity: z.number().min(0).max(2.5).optional(),
     reflectionColor: ColorRef.optional().describe('Warm canopy/sky sheen colour layered over the water\'s IBL reflection'),
     reflectionStrength: z.number().min(0).max(1).optional().describe('Strength of the Fresnel-weighted stylized reflection sheen (0 = off, the default for older scenes)'),
+    waveSpeed: z.number().min(0).max(6).optional().describe('Per-habitat override of the shared ambient wave speed; omitted = environment.vfx.water.waveSpeed'),
+    waveScale: z.number().min(0.05).max(8).optional().describe('Per-habitat override of the shared ambient wave scale; omitted = environment.vfx.water.waveScale'),
+    rippleStrength: z.number().min(0).max(8).optional().describe('Per-habitat override of the shared ripple normal strength; omitted = environment.vfx.water.rippleStrength'),
+    causticStrength: z.number().min(0).max(1).optional().describe('Authored strength (0..1) of the procedural caustic light network in the lit shallows; omitted = 0 (off, older scenes unchanged). The runtime multiplies it by the water quality factor'),
+    causticScale: z.number().min(2).max(12).optional().describe('Spatial frequency of the caustic filament network in world metres; omitted = 5.2'),
+    causticSpeed: z.number().min(0).max(4).optional().describe('Animation speed of the caustic network (0 = frozen still); omitted = 1.35'),
+    causticTint: ColorRef.optional().describe('Palette colour (or #hex) of the caustic light; omitted = sun_warm'),
+    frozen: z.boolean().optional().describe('Render the closed water tiles as a stylised frozen lake (matte ceramic ice: pale frost edge to deeper aqua centre, frost streaks and sparse cracks). Visual only: tiles stay blocked water for physics/navigation; omitted or false = ordinary liquid water'),
   }).optional().describe('Per-habitat pond look overrides (palette colours + reflection sheen); global vfx.water remains the default'),
+  marine: z.object({
+    fish: z.number().int().min(0).max(24).optional().describe('Small fish silhouettes swimming inside this world\'s water rects (0..24). Omitted or 0 = no fish mesh is created, so older scenes pay nothing'),
+    speed: z.number().min(0).max(4).optional().describe('Multiplier on the gentle swim cadence (0 = still fish); omitted = 1'),
+    colors: z.array(ColorRef).max(4).optional().describe('Palette colours (or #hex) assigned to the fish in order; omitted = coral_gold, coral_peach, coral_aqua'),
+  }).optional().describe('Optional per-habitat marine life: one pooled opaque InstancedMesh of tiny fish, visual only (no collision, navigation, save fields or POIs)'),
+  windSand: z.object({
+    density: z.number().int().min(0).max(160).optional().describe('Pooled drifting sand grains (integer 0..160). Omitted or 0 = no geometry or draw call is allocated, so older scenes pay nothing'),
+    speed: z.number().min(0.2).max(3).optional().describe('Multiplier on the gentle wind-driven drift cadence (0.2..3; omitted = 1)'),
+    size: z.number().min(0.4).max(2).optional().describe('Size multiplier for each grain (0.4..2; omitted = 1)'),
+    color: ColorRef.optional().describe('Palette colour (or #hex) of the main sand grains; omitted = sun_dust_gold'),
+    accent: ColorRef.optional().describe('Palette colour (or #hex) of the lighter accent flecks; omitted = sun_dust_peach'),
+  }).optional().describe('Optional per-habitat wind-driven sand: one pooled opaque InstancedMesh of tiny warm grains skimming the ground inside the world bounds, visual only (no collision, navigation, save fields or POIs)'),
 });
 export type SceneAtmosphereT = z.infer<typeof SceneAtmosphere>;
 
@@ -834,7 +878,7 @@ const WeatherDef = z.object({
   drying: { ...DRYING_DEFAULT },
 });
 const SurfaceProfile = z.object({
-  kind: z.enum(['grass', 'soil', 'stone', 'water']),
+  kind: z.enum(['grass', 'soil', 'stone', 'water', 'sand']),
   retention: Unit.describe('Depression capacity: share of maximum puddle coverage a surface cell can hold'),
   softness: Unit.describe('How much a contact may deform and mark this ground'),
   snowGrip: Unit.describe('How readily falling snow settles on this surface'),

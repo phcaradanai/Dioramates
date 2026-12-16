@@ -40,9 +40,45 @@
       "ground": false,
       "cost": 0,
       "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
+    },
+    "a": {
+      "id": "sand",
+      "label": "Beach sand",
+      "walkable": true,
+      "ground": true,
+      "cost": 1,
+      "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
+    },
+    "n": {
+      "id": "snow",
+      "label": "Soft packed snow",
+      "walkable": true,
+      "ground": true,
+      "cost": 1.03,
+      "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
+    },
+    "d": {
+      "id": "desert_sand",
+      "label": "Sun-warmed dune sand",
+      "walkable": true,
+      "ground": true,
+      "cost": 1.02,
+      "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
     }
   },
-  "edgeCompat": [["g", "g"], ["g", "s"], ["s", "s"], ["p", "p"], ["w", "w"]],
+  "edgeCompat": [
+    ["g", "g"],
+    ["g", "s"],
+    ["s", "s"],
+    ["p", "p"],
+    ["w", "w"],
+    ["a", "a"],
+    ["a", "w"],
+    ["n", "n"],
+    ["n", "w"],
+    ["d", "d"],
+    ["d", "w"]
+  ],
   "path": {
     "stonesPerCell": 1,
     "radius": [0.15, 0.2],
@@ -150,6 +186,226 @@
       "cap": "grass_cap",
       "body": "soil",
       "tags": ["forest", "moonbell", "water"]
+    },
+    "palm_cape": {
+      "label": "Palm Cape",
+      "description": "H04 open warm-sand headland with generous walkable ground for the existing owner coconut palms and coral accents.",
+      "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "ground", "sand"]
+    },
+    "tidal_cove": {
+      "label": "Tidal Cove",
+      "description": "H04 rounded shallow turquoise tidal cove cut into warm sand, ringed by a walkable sandy bank for coastal rocks.",
+      "cells": ["aaaa", "awwa", "awwa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "water", "tidal-pool"]
+    },
+    "sea_arch_shoal": {
+      "label": "Sea Arch Shoal",
+      "description": "H04 rounded tide pool set in sand beneath the sculptural coastal sea arch; the waterline is walkable sand all round.",
+      "cells": ["aaaa", "awwa", "awwa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "water", "arch", "tidepool"]
+    },
+    "shell_beach": {
+      "label": "Shell Beach",
+      "description": "H04 open shell-strewn sandy beach with sparse pebbles and driftwood; no grass or standing water.",
+      "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "ground", "sand", "beach"]
+    },
+    "coral_lagoon": {
+      "label": "Coral Lagoon",
+      "description": "H04 open-edged shallow lagoon basin with a curved sandy shore and broad pool. Rotate clockwise one quarter-turn for the instance that opens east into Coastal Pier.",
+      "cells": ["awwa", "awwa", "awwa", "aaaa"],
+      "waterShape": "basin",
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "water", "lagoon", "open-basin"]
+    },
+    "coastal_pier": {
+      "label": "Coastal Pier",
+      "description": "H04 open-edged shallow lagoon basin matching Coral Lagoon across the seam. Placed rotated three quarter-turns so its curved pool opens west toward the pier.",
+      "cells": ["awwa", "awwa", "awwa", "aaaa"],
+      "waterShape": "basin",
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "water", "lagoon", "pier"]
+    },
+    "sunlit_sandbar": {
+      "label": "Sunlit Sandbar",
+      "description": "H04 spacious dry sunlit sandbar: all sixteen cells walkable warm sand, no vegetation or standing water.",
+      "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "ground", "sand", "sandbar"]
+    },
+    "coral_garden": {
+      "label": "Coral Garden",
+      "description": "H04 shallow rounded tide pool in sand, surrounded by dry banks that carry rounded coral clusters, marine vegetation and tide-pool ornaments.",
+      "cells": ["aaaa", "awwa", "awwa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "water", "tidal-pool", "coral"]
+    },
+    "seashell_retreat": {
+      "label": "Seashell Retreat",
+      "description": "H04 open warm-sand clearing for the hero pink scallop-shell creature shelter, with generous walkable ground and resting space.",
+      "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
+      "cap": "lagoon_sand_cap",
+      "body": "lagoon_sandstone",
+      "tags": ["coral-lagoon", "coast", "ground", "sand", "retreat"]
+    },
+    "frost_grove": {
+      "label": "Frost Grove",
+      "description": "H05 open snowfield with generous walkable soft snow for the existing owner evergreen pines, snow pillows and berry tufts.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "ground", "grove"]
+    },
+    "crystal_cliff": {
+      "label": "Crystal Cliff",
+      "description": "H05 elevated alpine snow terrace carrying the sculptural snowy ice-crystal cliff formation. Placed on level 1 with accessible single-level snow steps to neighboring tiles.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "cliff", "crystal", "raised"]
+    },
+    "frozen_willow": {
+      "label": "Frozen Willow",
+      "description": "H05 elevated snow terrace for the owner supplied Frozen Crystal Weeping Willow, ringed with tiny ice crystals and snowy rocks.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "willow", "raised"]
+    },
+    "alpine_cottage": {
+      "label": "Alpine Cottage",
+      "description": "H05 snow clearing around a warm timber-and-cream alpine cottage with glowing amber windows and rounded snowy roof.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "cottage", "village"]
+    },
+    "snow_plaza": {
+      "label": "Snow Plaza",
+      "description": "H05 open level snow gathering square with natural rounded stone pavers, lanterns and a little snowy gateway.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "plaza", "village", "ground"]
+    },
+    "snowy_slope": {
+      "label": "Snowy Slope",
+      "description": "H05 elevated soft snow hill terrace with rounded drifts and a wooden alpine sled; adjacent tiles are one gentle step below.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "slope", "sled", "raised"]
+    },
+    "frost_lake": {
+      "label": "Frost Lake",
+      "description": "H05 rounded frozen lake surface within a walkable snow bank; the shared water boundary still blocks entry while the top renders as stylized ice.",
+      "cells": ["nnnn", "nwwn", "nwwn", "nnnn"],
+      "waterShape": "pond",
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "water", "frozen-lake"]
+    },
+    "warm_hearth": {
+      "label": "Warm Hearth",
+      "description": "H05 level snow garden around the shared warm hearth: rounded fire ring, amber flame/embers/smoke, benches and cozy creature resting ground.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "hearth", "village", "rest"]
+    },
+    "igloo_retreat": {
+      "label": "Igloo Retreat",
+      "description": "H05 snowy clearing for the rounded block-built igloo shelter with a warm amber interior and cushion; generous soft snow approach in front.",
+      "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
+      "cap": "frost_snow_cap",
+      "body": "frost_slate",
+      "tags": ["frostveil", "alpine", "snow", "igloo", "shelter"]
+    },
+    "sunbloom_grove": {
+      "label": "Sunbloom Grove",
+      "description": "H06 open sandy grove beneath the owner broadleaf shade tree and flowering saguaro, with original low cacti and desert blooms.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand"]
+    },
+    "sandstone_canyon": {
+      "label": "Sandstone Canyon",
+      "description": "H06 elevated layered sandstone canyon landmark built from rounded terracotta, peach and sandstone strata; terrace level +1 with accessible lower neighbors.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand", "raised"]
+    },
+    "sun_temple": {
+      "label": "Sun Temple",
+      "description": "H06 elevated ancient sun-stone sanctuary with rounded pilasters, access stairs, golden sunburst halo, warm glowing doorway and swaying sun banners.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand", "raised"]
+    },
+    "golden_dunes": {
+      "label": "Golden Dunes",
+      "description": "H06 wind-sculpted golden sand crest at level +1 with smooth asymmetric dune overlays and gentle walkable terrace slopes.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand", "raised"]
+    },
+    "sun_plaza": {
+      "label": "Sun Plaza",
+      "description": "H06 generous open sandy gathering plaza with a circular terracotta-and-gold sun mosaic, rounded sandstone pavers and fragmentary columns.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand"]
+    },
+    "hidden_oasis": {
+      "label": "Hidden Oasis",
+      "description": "H06 isolated small turquoise oasis within a rounded sand bank, tiny fish, gentle caustics/reflections, reeds and rocks; secondary landmark.",
+      "cells": ["dddd", "dwwd", "dwwd", "dddd"],
+      "waterShape": "pond",
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand", "water", "oasis"]
+    },
+    "succulent_garden": {
+      "label": "Succulent Garden",
+      "description": "H06 sculptural desert garden of sage and teal agave rosettes, flowering round barrel cacti, small saguaros, pebbles and golden blooms.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand"]
+    },
+    "fossil_excavation": {
+      "label": "Fossil Excavation",
+      "description": "H06 sand drift archaeological dig with a partially uncovered rounded ivory rib cage, friendly reptile skull, loose bone and ruin fragments.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand"]
+    },
+    "nomad_retreat": {
+      "label": "Nomad Retreat",
+      "description": "H06 cozy rounded terracotta adobe shelter under a gently swaying patterned ivory-and-coral fabric canopy, warm doorway, pottery and woven rug.",
+      "cells": ["dddd", "dddd", "dddd", "dddd"],
+      "cap": "sun_sand_cap",
+      "body": "sun_sandstone_body",
+      "tags": ["sunbloom", "desert", "sand"]
     }
   }
 }

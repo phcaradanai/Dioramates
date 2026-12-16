@@ -14,7 +14,7 @@ import { pondProfile, tileWaterLayout, type Rect2D, type TileWaterLayout } from 
 import { Rng, hashString } from '../core/rng.ts';
 import { bakeAO, discGeo, ensureColor, mergeAll, roundedBoxGeo, roundedRectHole, roundedRectPath, setSway, softSlab } from './geometry.ts';
 import type { MaterialLibrary } from './materials.ts';
-import { WaterSurface, type WaterParams } from './water.ts';
+import { CAUSTIC_DEFAULTS, ICE_DEFAULTS, WaterSurface, type WaterParams } from './water.ts';
 
 export interface TileView {
   id: string;
@@ -143,6 +143,7 @@ export function waterParams(content: Content, lib: MaterialLibrary): WaterParams
   const atmo = content.scene.atmosphere;
   const floating = atmosphereFloating(content.environment.vfx.floating, atmo);
   const ow = atmo?.water;
+  const frozen = ow?.frozen === true;
   return {
     shallow: lib.color(ow?.shallow ?? w.shallow),
     deep: lib.color(ow?.deep ?? w.deep),
@@ -152,13 +153,26 @@ export function waterParams(content: Content, lib: MaterialLibrary): WaterParams
     envMapIntensity: ow?.envIntensity ?? 0.9,
     reflection: lib.color(ow?.reflectionColor ?? 'leaf_autumn_a'),
     reflectionStrength: ow?.reflectionStrength ?? 0,
-    waveSpeed: w.waveSpeed,
-    waveScale: w.waveScale,
-    rippleStrength: w.rippleStrength,
+    waveSpeed: ow?.waveSpeed ?? w.waveSpeed,
+    waveScale: ow?.waveScale ?? w.waveScale,
+    rippleStrength: ow?.rippleStrength ?? w.rippleStrength,
+    // Opt-in procedural caustic light network (H04+). Omitted strength = 0, so older scenes render unchanged.
+    causticStrength: ow?.causticStrength ?? 0,
+    causticScale: ow?.causticScale ?? CAUSTIC_DEFAULTS.scale,
+    causticSpeed: ow?.causticSpeed ?? CAUSTIC_DEFAULTS.speed,
+    causticTint: lib.color(ow?.causticTint ?? CAUSTIC_DEFAULTS.tint, CAUSTIC_DEFAULTS.fallbackTint),
     layers: w,
     floating,
     leafColors: floating.leafColors.map((c) => lib.color(c)),
     petalColors: floating.petalColors.map((c) => lib.color(c)),
+    // Opt-in frozen lake look (H05). Omitted/false keeps the ordinary liquid water program and params unchanged.
+    frozen,
+    ...(frozen ? {
+      icePale: lib.color('frost_lake_pale', ICE_DEFAULTS.pale),
+      iceDeep: lib.color('frost_lake_deep', ICE_DEFAULTS.deep),
+      iceGlint: lib.color('frost_lake_glint', ICE_DEFAULTS.glint),
+      iceCrack: lib.color('frost_lake_crack', ICE_DEFAULTS.crack),
+    } : {}),
   };
 }
 

@@ -9,6 +9,7 @@
  *    Two facing edges therefore run in opposite directions: compare a[i] with b[n-1-i].
  */
 import type { Content, TilePlacementT, StandardsT, TilesT, SlotFillT } from './schema.ts';
+import { placementSurfaces } from './spatialSchema.ts';
 
 export type Side = 'n' | 'e' | 's' | 'w';
 export const SIDES: readonly Side[] = ['n', 'e', 's', 'w'];
@@ -101,6 +102,8 @@ export interface ResolvedTile {
   /** World position of the tile origin (centre of the cap top). */
   origin: [number, number, number];
   level: number;
+  /** Frozen lake tile (`tags: frozen-lake`): pond water cells are solid ice at the water line. */
+  frozenLake?: boolean;
 }
 
 export interface ResolvedSlot {
@@ -145,11 +148,42 @@ export function resolveTiles(content: Pick<Content, 'standards' | 'tiles' | 'sce
       edges: edgesOf(cells),
       origin: [p.x * std.tile.size, p.level * std.tile.levelHeight, p.z * std.tile.size],
       level: p.level,
+      frozenLake: !!type.tags?.includes('frozen-lake'),
     };
     out.push(rt);
     byCoord.set(key, rt);
   }
   return { tiles: out, byCoord, issues };
+}
+
+/**
+ * The object-local point that touches the ground (ADR 0044): the authored `placement.groundAnchor`, else the bottom
+ * centre of the measured rigid `placement.bounds`. null = the object origin is the ground point (every procedural prop).
+ * Design units, before the object scale.
+ */
+export function objectGroundAnchor(obj: { placement?: { groundAnchor?: readonly number[]; bounds?: { min: readonly number[]; max: readonly number[] } } }): [number, number, number] | null {
+  const p = obj.placement;
+  if (!p) return null;
+  if (p.groundAnchor) return [p.groundAnchor[0], p.groundAnchor[1], p.groundAnchor[2]];
+  if (p.bounds) return [(p.bounds.min[0] + p.bounds.max[0]) / 2, p.bounds.min[1], (p.bounds.min[2] + p.bounds.max[2]) / 2];
+  return null;
+}
+
+/**
+ * Offset from a model's origin to its placement ground anchor in tile-local coordinates, rotated and scaled by a
+ * slot fill (ADR 0044). resolveSlots() subtracts this from the slot point to place the model origin.
+ */
+export function slotAnchorOriginOffset(
+  obj: { placement?: { groundAnchor?: readonly number[]; bounds?: { min: readonly number[]; max: readonly number[] } } },
+  rotDeg: number,
+  scale: number,
+): [number, number] {
+  const ga = objectGroundAnchor(obj);
+  if (!ga) return [0, 0];
+  const a = (rotDeg * Math.PI) / 180;
+  const c = Math.cos(a), s = Math.sin(a);
+  const ax = ga[0] * scale, az = ga[2] * scale;
+  return [ax * c + az * s, -ax * s + az * c];
 }
 
 /** Resolve every filled slot of every tile into world placements (rotation-aware). */
@@ -177,15 +211,38 @@ export function resolveSlots(
       const lx = anchor[0] + (fill.offset?.[0] ?? 0);
       const lz = anchor[1] + (fill.offset?.[1] ?? 0);
       const [rx, rz] = rotateLocal(lx, lz, t.placement.rot);
-      const waterY = obj.onWater ? -std.tile.waterDepth : 0;
+      // Placement-level fill.submerged wins over the object default. Submerged props sit on the pond bed shelf
+      // (bedTop = -(waterDepth + 0.085), the same offset pondProfile uses); onWater props float at the water line.
+      const submerged = fill.submerged ?? obj.submerged ?? false;
+      let waterY = submerged ? -(std.tile.waterDepth + 0.085) : obj.onWater ? -std.tile.waterDepth : 0;
+      // Frozen lakes are solid ice at the water line (a grounded prop over the pond stands on the ice sheet); a
+      // water-allowed prop (reeds, coral, floating leaf piles) rests on the open water surface, not the pond bed.
+      const allowsWater = !submerged && !obj.onWater && !obj.walkableDeck && !obj.placement?.floating?.intentional && placementSurfaces(obj, std.spatial, std.scale.metersPerUnit).includes('water');
+      if ((t.frozenLake || allowsWater) && !submerged && !obj.onWater && !obj.placement?.floating?.intentional) {
+        const wr = waterRect(t.cells);
+        if (wr) {
+          const n = std.tile.cellsPerSide, cs = std.tile.size / n;
+          const pad = std.tile.waterBank * 0.35;
+          const x0 = (wr.c0 - n / 2) * cs - pad, x1 = (wr.c1 + 1 - n / 2) * cs + pad;
+          const z0 = (wr.r0 - n / 2) * cs - pad, z1 = (wr.r1 + 1 - n / 2) * cs + pad;
+          if (rx >= x0 && rx <= x1 && rz >= z0 && rz <= z1) waterY = -std.tile.waterDepth;
+        }
+      }
+      // Tile rot is clockwise quarter turns (three.js: negative Y rotation); slot rot is three.js-style degrees.
+      const yaw = -t.placement.rot * (Math.PI / 2) + ((fill.rot ?? 0) * Math.PI) / 180;
+      const scale = (fill.scale ?? 1) * (obj.scale ?? 1);
+      // The slot point is where the object's GROUND ANCHOR stands, not where its model origin is: shift the origin by
+      // the rotated, scaled anchor so an imported model whose trunk is off its origin still touches the tile (ADR 0044).
+      const ga = objectGroundAnchor(obj);
+      const ax = ga ? ga[0] * scale : 0, az = ga ? ga[2] * scale : 0;
+      const cos = Math.cos(yaw), sin = Math.sin(yaw);
       slots.push({
         tileId: t.id,
         slotId,
         fill,
-        pos: [t.origin[0] + rx, t.origin[1] + waterY, t.origin[2] + rz],
-        // Tile rot is clockwise quarter turns (three.js: negative Y rotation); slot rot is three.js-style degrees.
-        yaw: -t.placement.rot * (Math.PI / 2) + ((fill.rot ?? 0) * Math.PI) / 180,
-        scale: (fill.scale ?? 1) * (obj.scale ?? 1),
+        pos: [t.origin[0] + rx - (ax * cos + az * sin), t.origin[1] + waterY - (ga ? ga[1] * scale : 0), t.origin[2] + rz - (-ax * sin + az * cos)],
+        yaw,
+        scale,
         variant,
       });
     }

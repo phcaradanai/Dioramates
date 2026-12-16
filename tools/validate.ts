@@ -4,7 +4,7 @@
  * Exit code 1 on any error (warnings never fail the run).
  */
 import { parseContent, parseSection, HABITAT_SCENES } from '../src/core/content.ts';
-import { validateContent } from '../src/core/validate.ts';
+import { validateContent, spatialIssues } from '../src/core/validate.ts';
 import { measureCreature } from '../src/render/scale.ts';
 import { familyPrepIssues, type FamilyPrep } from '../src/core/families.ts';
 import { createHash } from 'node:crypto';
@@ -26,6 +26,12 @@ if (!content) {
   process.exit(1);
 }
 const report = validateContent(content, { measure: measureCreature(content) });
+// Spatial integrity (ADR 0044): the default scene here, every registered habitat in the loop below.
+for (const i of spatialIssues(content)) {
+  report.issues.push({ ...i, area: `scenes.forest-glade.${i.area}` });
+  if (i.severity === 'error') report.stats.errors++;
+  else if (i.severity === 'warning') report.stats.warnings++;
+}
 // A family's runtime derivative (public/assets/creature/<id>/<id>.prep.json) must agree with its content: collider, sockets, meshes.
 let preps = 0;
 for (const [id, fam] of Object.entries(content.families.families)) {
@@ -164,9 +170,11 @@ for (const [sceneId, entry] of Object.entries(HABITAT_SCENES)) {
     report.stats.errors++;
     continue;
   }
-  const sub = validateContent({ ...content, scene: parsed.value });
+  const sceneContent = { ...content, scene: parsed.value };
+  const sub = validateContent(sceneContent);
+  sub.issues.push(...spatialIssues(sceneContent));
   for (const i of sub.issues) {
-    if (!(i.area.startsWith('scene') || i.area.startsWith('nav') || i.area.startsWith('scale') || i.severity === 'error')) continue;
+    if (!(i.area.startsWith('scene') || i.area.startsWith('nav') || i.area.startsWith('scale') || i.area.startsWith('spatial') || i.severity === 'error')) continue;
     report.issues.push({ ...i, area: `scenes.${sceneId}.${i.area}` });
     if (i.severity === 'error') report.stats.errors++;
     else report.stats.warnings++;

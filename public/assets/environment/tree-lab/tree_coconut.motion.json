@@ -196,13 +196,13 @@
    ]
   },
   {
-   "id": "creature-shelter_0",
-   "kind": "creature-shelter",
-   "position": [
-    0.9,
-    0,
-    0.2
-   ],
+  "id": "creature-shelter_0",
+  "kind": "creature-shelter",
+  "position": [
+   -1.308,
+   0,
+   0.354
+  ],
    "bone": "root",
    "radius": 0.9,
    "wind": [

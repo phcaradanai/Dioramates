@@ -451,6 +451,9 @@ function buildMenu() {
         ['moonbell-springs', 'Moonbell Springs'],
         ['sakura-retreat', 'Sakura Retreat'],
         ['autumn-hollow', 'Autumn Hollow'],
+        ['coral-lagoon', 'Coral Lagoon'],
+        ['frostveil-village', 'Frostveil Village'],
+        ['sunbloom-desert', 'Sunbloom Desert'],
       ].map(([id, label]) =>
         radio(label, 'scene', id, SCENE_FLAG || 'forest-glade', () => {
           send('pb:content-changed', { files: ['scenes/*'], channel });

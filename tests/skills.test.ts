@@ -90,6 +90,10 @@ describe('skill registry rules', () => {
   it('refuses used or validated without evidence, a benchmark verdict of improved, or a read body', () => {
     const c = fresh();
     const k = c.skills.skills['threejs-geometry'];
+    // Live skill records are already in use; reset to an unrecorded state so each validator branch is exercised in isolation.
+    k.uses = [];
+    k.loadedVia = 'not-yet';
+    k.inspection.bodyRead = 'not-yet';
     k.status = 'used';
     expect(errs(c).join('\n')).toMatch(/needs at least one recorded use/);
     k.uses = [{ task: 't', implementation: [], evidence: [], result: 'r' }];

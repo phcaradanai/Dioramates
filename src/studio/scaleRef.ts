@@ -8,6 +8,7 @@ import type { PocketWorld } from '../world/world.ts';
 import type { Store } from './store.ts';
 import { setAoRole } from '../render/ao.ts';
 import { buildHuman } from '../render/scale.ts';
+import { measuredDesignHeight } from '../core/scale.ts';
 import { h } from './ui.ts';
 
 export interface ScaleOptions {
@@ -15,10 +16,12 @@ export interface ScaleOptions {
   ruler: boolean;
   grid: boolean;
   boxes: boolean;
+  /** Optional canonical reference lineup: creature, shelter, building, trees and decor side by side */
+  reference: boolean;
 }
 
 // editor-only colours (not game content)
-const COL = { creature: 0xf2a73b, bad: 0xf04e6e, human: 0x7b86a3, ruler: 0x2c3140, grid: 0xffffff, object: 0x5b8def };
+const COL = { creature: 0xf2a73b, bad: 0xf04e6e, human: 0x7b86a3, ruler: 0x2c3140, grid: 0xffffff, object: 0x5b8def, shelter: 0x5b8def, building: 0x9a7be0, tree: 0x4fa36a, decor: 0xc9985a };
 const cm = (m: number): string => `${Math.round(m * 100)} cm`;
 
 interface Tag {
@@ -28,11 +31,12 @@ interface Tag {
 
 export class ScaleReference {
   on = false;
-  readonly options: ScaleOptions = { human: true, ruler: true, grid: true, boxes: true };
+  readonly options: ScaleOptions = { human: true, ruler: true, grid: true, boxes: true, reference: false };
   /** Where the human stands (world x, z); null = beside the creature when the mode is switched on */
   humanAt: THREE.Vector2 | null = null;
   private readonly root = new THREE.Group();
-  private readonly parts = { human: new THREE.Group(), ruler: new THREE.Group(), grid: new THREE.Group(), boxes: new THREE.Group() };
+  private readonly parts = { human: new THREE.Group(), ruler: new THREE.Group(), grid: new THREE.Group(), boxes: new THREE.Group(), reference: new THREE.Group() };
+  private referenceMats: THREE.Material[] = [];
   private readonly tags = new Map<string, Tag>();
   private readonly creatureBox = new THREE.Box3();
   private readonly creatureHelper = new THREE.Box3Helper(this.creatureBox, COL.creature);
@@ -85,6 +89,7 @@ export class ScaleReference {
   setOption(k: keyof ScaleOptions, v: boolean): void {
     this.options[k] = v;
     this.applyOptions();
+    if (k === 'reference' && this.on) this.rebuild();
     this.changed();
   }
 
@@ -115,7 +120,7 @@ export class ScaleReference {
     const w = this.world;
     const c = w.content;
     const s = c.standards.scale;
-    for (const g of [this.parts.human, this.parts.ruler, this.parts.grid]) clearGroup(g);
+    for (const g of [this.parts.human, this.parts.ruler, this.parts.grid, this.parts.reference]) clearGroup(g);
     for (const t of this.tags.values()) t.el.remove();
     this.tags.clear();
     if (!this.humanAt) this.placeHuman();
@@ -155,6 +160,7 @@ export class ScaleReference {
     for (let x = x0; x <= x1; x += 0.5) (Number.isInteger(x) ? major : minor).push(x, 0.03, z0, x, 0.03, z1);
     for (let z = z0; z <= z1; z += 0.5) (Number.isInteger(z) ? major : minor).push(x0, 0.03, z, x1, 0.03, z);
     this.parts.grid.add(lines(major, COL.grid, 0.55), lines(minor, COL.grid, 0.22));
+    this.buildReference(hx, hy, hz, right, yaw);
     this.applyOptions();
     this.lastSelKey = '';
     this.acc = 1;
@@ -194,19 +200,104 @@ export class ScaleReference {
     this.project();
   }
 
+  /** Canonical-size silhouettes beside the human: creature, shelter, building, trees and decor (from content, never invented). */
+  private buildReference(hx: number, hy: number, hz: number, right: THREE.Vector3, yaw: number): void {
+    const g = this.parts.reference;
+    for (const mat of this.referenceMats) mat.dispose();
+    this.referenceMats = [];
+    const c = this.store.content;
+    const s = c.standards.scale;
+    const mp = s.metersPerUnit || 1;
+    const objs = Object.entries(c.objects.objects);
+    const byHeight = (a: [string, (typeof objs)[number][1]], b: [string, (typeof objs)[number][1]]): number =>
+      measuredDesignHeight(b[1]) * b[1].scale - measuredDesignHeight(a[1]) * a[1].scale;
+    const match = (re: RegExp, cat?: string): [string, (typeof objs)[number][1]] | undefined =>
+      objs.filter(([id, o]) => (cat ? o.category === cat : true) && re.test(id)).sort(byHeight)[0];
+    const trees = objs.filter(([, o]) => o.category === 'tree').sort((a, b) => byHeight(b, a));
+    const decor = objs.filter(([, o]) => o.category === 'decor').sort((a, b) => byHeight(b, a));
+    const byPlacement = (kind: string) => objs.filter(([, o]) => o.placement?.category === kind).sort(byHeight);
+    const shelters = byPlacement('shelter');
+    const buildings = byPlacement('building');
+    const landmarks = byPlacement('landmark');
+    const shelter = shelters[0] ?? match(/retreat|nest|igloo|hut/) ?? decor[0];
+    const building = buildings[0] ?? match(/pavilion|cottage|temple|gateway/) ?? decor[1] ?? decor[0];
+    const landmark = landmarks[0] ?? building;
+    const smallTree = trees[trees.length - 1];
+    const medTree = trees[Math.floor(trees.length / 2)];
+    const largeTree = trees[0];
+    const decorPick = decor[Math.min(decor.length - 1, Math.floor(decor.length * 0.7))];
+
+    const items: { key: string; text: string; h: number; w: number; color: number; capsule?: boolean }[] = [];
+    const creatureH = (this.height || c.creature.body.height * c.creature.scale) * mp;
+    items.push({
+      key: 'ref:creature', text: `${c.creature.name} · ${cm(creatureH)}`, h: creatureH,
+      w: Math.max(0.2, c.creature.body.width * c.creature.scale * mp), color: COL.creature, capsule: true,
+    });
+    const addObj = (key: string, entry: [string, (typeof objs)[number][1]] | undefined, color: number, prefix: string): void => {
+      if (!entry) return;
+      const [, o] = entry;
+      const hh = measuredDesignHeight(o) * o.scale * mp;
+      const ww = Math.max(0.25, o.footprint.radius * 2 * o.scale * mp);
+      items.push({ key: `ref:${key}`, text: `${prefix} · ${o.label} · ${cm(hh)}`, h: hh, w: Math.min(ww, 1.6), color });
+    };
+    addObj('shelter', shelter, COL.shelter, 'shelter');
+    addObj('building', building, COL.building, 'building');
+    if (landmarks.length) addObj('landmark', landmark, COL.building, 'landmark');
+    addObj('tree_small', smallTree, COL.tree, 'small tree');
+    addObj('tree_medium', medTree, COL.tree, 'medium tree');
+    addObj('tree_large', largeTree, COL.tree, 'large tree');
+    addObj('decor', decorPick, COL.decor, 'decor');
+
+    const mats = new Map<number, { fill: THREE.MeshBasicMaterial; edge: THREE.LineBasicMaterial }>();
+    const matFor = (color: number) => {
+      let mm = mats.get(color);
+      if (!mm) {
+        mm = {
+          fill: new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, depthWrite: false }),
+          edge: new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: false }),
+        };
+        mats.set(color, mm);
+        this.referenceMats.push(mm.fill, mm.edge);
+      }
+      return mm;
+    };
+    let dist = 1.15;
+    for (const item of items) {
+      dist += item.w / 2 + 0.32;
+      const x = hx + right.x * dist, z = hz + right.z * dist;
+      const gy = this.world.nav.heightAt(x, z) ?? hy;
+      const geo = item.capsule
+        ? new THREE.CapsuleGeometry(item.w / 2, Math.max(0.05, item.h - item.w), 4, 10)
+        : new THREE.BoxGeometry(item.w, item.h, 0.34);
+      const mm = matFor(item.color);
+      const mesh = new THREE.Mesh(geo, mm.fill);
+      mesh.position.set(x, gy + item.h / 2, z);
+      mesh.rotation.y = yaw;
+      mesh.renderOrder = 18;
+      const edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo), mm.edge);
+      edge.position.copy(mesh.position);
+      edge.rotation.y = yaw;
+      edge.renderOrder = 19;
+      g.add(mesh, edge);
+      this.setTag(item.key, item.text, new THREE.Vector3(x, gy + item.h + 0.1, z), 'object');
+      dist += item.w / 2 + 0.32;
+    }
+  }
+
   private applyOptions(): void {
     const o = this.options;
     this.parts.human.visible = o.human;
     this.parts.ruler.visible = o.ruler;
     this.parts.grid.visible = o.grid;
     this.parts.boxes.visible = o.boxes;
+    this.parts.reference.visible = o.reference;
     this.showTags();
   }
 
   private showTags(): void {
     const o = this.options;
     for (const [k, t] of this.tags) {
-      const part = k === 'human' ? o.human : k.startsWith('ruler') || k === 'limit' ? o.ruler : o.boxes;
+      const part = k === 'human' ? o.human : k.startsWith('ruler') || k === 'limit' ? o.ruler : k.startsWith('ref:') ? o.reference : o.boxes;
       t.el.style.display = this.on && part ? '' : 'none';
     }
   }

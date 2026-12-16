@@ -124,7 +124,7 @@ export class Scatter {
     const cs = cellSize(content.standards);
     const half = (std.size - std.gap) / 2 - 0.07;
     const blockers = props
-      .filter((p) => !p.def.onWater)
+      .filter((p) => !p.def.onWater && !(p.slot.fill.submerged ?? p.def.submerged ?? false))
       .map((p) => ({ x: p.slot.pos[0], z: p.slot.pos[2], r: p.def.footprint.radius * p.slot.scale + (p.def.model ? 0.14 : 0.07) }));
     const deckBlockers = props
       .filter((p) => p.def.walkableDeck)

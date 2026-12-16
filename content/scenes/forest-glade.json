@@ -103,7 +103,7 @@
       "rot": 3,
       "level": 0,
       "slots": {
-        "se": { "object": "bush_round", "variant": "green", "rot": 90, "scale": 0.85 },
+        "se": { "object": "bush_round", "variant": "green", "rot": 90, "scale": 0.8, "offset": [0.1, 0.12] },
         "e": { "object": "rock_cluster", "variant": "mossy", "rot": 200, "scale": 0.7 },
         "s": { "object": "mushroom_cluster", "variant": "coral", "rot": 300, "scale": 0.6 }
       }

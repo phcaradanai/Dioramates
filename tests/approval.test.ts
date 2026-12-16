@@ -181,6 +181,24 @@ describe('candidates', () => {
     expect(listCandidates()).toMatchObject({ candidates: [], approved: [{ id: made.id, status: 'approved' }] });
   });
 
+  it('approves a scene candidate into its own habitat file without touching the default forest scene', () => {
+    const defaultBefore = readRaw('scene', 'working');
+    const candidateScene = structuredClone(defaultBefore) as { meta: Record<string, unknown>; tiles: { id: string }[] };
+    candidateScene.meta = { ...candidateScene.meta, id: 'sakura-retreat', status: 'candidate' };
+    const made = createCandidate({ title: 'Sakura layout', kind: 'scene', sections: { scene: candidateScene } });
+    if ('error' in made) throw new Error(made.error);
+    const done = approveCandidate(made.id, 'looks tidy');
+    if ('error' in done) throw new Error(done.error);
+    expect(done.approvals[0]).toMatchObject({ section: 'scene', sceneId: 'sakura-retreat' });
+    expect(approvalLog().at(-1)).toMatchObject({ section: 'scene', sceneId: 'sakura-retreat' });
+    expect(readRaw('scene', 'working')).toEqual(defaultBefore);
+    for (const channel of ['working', 'approved'] as const) {
+      const scene = readRaw('scene', channel, 'sakura-retreat') as { meta: { id: string; status: string } };
+      expect(scene.meta.id).toBe('sakura-retreat');
+      expect(scene.meta.status).toBe('approved');
+    }
+  });
+
   it('answers cleanly for a candidate that does not exist', () => {
     expect(approveCandidate('no-such-candidate', 'x')).toHaveProperty('error');
     expect(rejectCandidate('no-such-candidate', 'x')).toHaveProperty('error');

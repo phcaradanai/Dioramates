@@ -78,7 +78,15 @@
       "mushroom": { "height": [0.06, 0.3], "note": "Real mushrooms are small; a fantasy glowcap may reach 0.3 m." },
       "log": { "height": [0.25, 0.7], "note": "A fallen log or a stump." },
       "water": { "height": [0, 0.15], "note": "Lily pads and floating plants." },
-      "decor": { "height": [0.05, 2], "note": "Anything else." }
+      "decor": { "height": [0.05, 2], "note": "Anything else." },
+      "building": {
+        "height": [2.5, 3.5],
+        "note": "A creature-scale house or pavilion: 1.25 x a 2 m tile wide, never taller than a large tree."
+      },
+      "landmark": {
+        "height": [3.5, 5],
+        "note": "The one tall feature of a habitat (pagoda, lighthouse, ruin): taller than a medium tree."
+      }
     }
   },
   "camera": { "pitchDeg": 33, "yawDeg": 45, "fov": 24 },
@@ -99,5 +107,251 @@
     "variants": "single lower-case word (green, autumn, sakura)",
     "tiles": "snake_case (meadow, path_corner)",
     "clips": "camelCase verbs (happyHop, sitDown)"
+  },
+  "spatial": {
+    "enforce": true,
+    "index": { "cell": 1 },
+    "ground": {
+      "floatTolerance": 0.03,
+      "sinkTolerance": 0.05,
+      "supportStep": 0.05,
+      "supportMinShare": 0.75,
+      "levelMinShare": 0.5,
+      "ringPoints": 8
+    },
+    "overlap": {
+      "trunkMargin": 0.02,
+      "canopyWarnShare": 0.35,
+      "canopyRejectShare": 0.7,
+      "softMaxShare": 0.8,
+      "verticalMargin": 0.05
+    },
+    "clearance": {
+      "structure": 0.1,
+      "entranceDepth": 0.4,
+      "entranceWidthMargin": 0.2,
+      "bridgeWidthMargin": 0.2,
+      "interiorMargin": 0.1
+    },
+    "nav": { "minComponentCells": 4, "clearance": 0.2 },
+    "density": { "maxSolidShare": 0.65, "maxInstancesPerTile": 9, "maxCanopyShare": 4 },
+    "openSpace": { "minWalkableShare": 0.4 },
+    "dominance": { "canopyToTileMax": 2.2, "footprintToTileMax": 1 },
+    "scale": { "tolerance": 0.05 },
+    "categories": {
+      "tree": {
+        "solid": true,
+        "trunk": true,
+        "soft": false,
+        "canopy": "warn",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow"],
+        "priority": 70,
+        "scaleTarget": "tree_medium,tree_large"
+      },
+      "shrub": {
+        "solid": true,
+        "trunk": false,
+        "soft": true,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow"],
+        "priority": 40,
+        "scaleTarget": "shrub"
+      },
+      "flora": {
+        "solid": false,
+        "trunk": false,
+        "soft": true,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow"],
+        "priority": 10,
+        "scaleTarget": null
+      },
+      "rock": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow", "water", "ice"],
+        "priority": 80,
+        "scaleTarget": null
+      },
+      "log": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow"],
+        "priority": 50,
+        "scaleTarget": null
+      },
+      "building": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "reject",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "sand", "snow"],
+        "priority": 100,
+        "scaleTarget": "building"
+      },
+      "shelter": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "reject",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "sand", "snow"],
+        "priority": 95,
+        "scaleTarget": "shelter"
+      },
+      "landmark": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "reject",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "sand", "snow"],
+        "priority": 90,
+        "scaleTarget": "landmark"
+      },
+      "bridge": {
+        "solid": false,
+        "trunk": false,
+        "soft": false,
+        "canopy": "allow",
+        "stack": "onSupport",
+        "surfaces": ["ground", "raised", "water", "deck", "sand", "snow"],
+        "priority": 100,
+        "scaleTarget": null
+      },
+      "decor": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow", "deck", "ice"],
+        "priority": 30,
+        "scaleTarget": null
+      },
+      "groundcover": {
+        "solid": false,
+        "trunk": false,
+        "soft": true,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow"],
+        "priority": 5,
+        "scaleTarget": "decor_small"
+      },
+      "water": {
+        "solid": false,
+        "trunk": false,
+        "soft": true,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["water"],
+        "priority": 5,
+        "scaleTarget": null
+      },
+      "prop": {
+        "solid": true,
+        "trunk": false,
+        "soft": false,
+        "canopy": "allow",
+        "stack": "none",
+        "surfaces": ["ground", "raised", "slope", "sand", "snow", "deck"],
+        "priority": 30,
+        "scaleTarget": null
+      }
+    },
+    "categoryFrom": {
+      "objectCategory": {
+        "tree": "tree",
+        "bush": "shrub",
+        "rock": "rock",
+        "flower": "flora",
+        "mushroom": "flora",
+        "log": "log",
+        "water": "water",
+        "decor": "decor"
+      },
+      "anchorTags": {
+        "creature-shelter": "shelter",
+        "shelter": "shelter",
+        "hut": "shelter",
+        "cottage": "shelter",
+        "igloo": "shelter",
+        "pavilion": "building",
+        "temple": "building"
+      },
+      "groundcoverMaxHeight": 0.12
+    },
+    "scaleTargets": {
+      "decor_small": {
+        "proposed": [0.1, 0.4],
+        "category": "decor",
+        "adopted": [0.15, 0.4],
+        "hard": false,
+        "basis": "Inside standards.scale.categories.decor [0.05,2]; floor raised to 0.15 so groundcover stays visible at the 33 degree camera."
+      },
+      "shrub": {
+        "proposed": [0.3, 0.8],
+        "category": "bush",
+        "adopted": [0.5, 0.8],
+        "hard": false,
+        "basis": "standards.scale.categories.bush is [0.5,1.6]: the brief floor 0.3 is below it, the ceiling 0.8 is inside it."
+      },
+      "shelter": {
+        "proposed": [1.5, 2.2],
+        "category": "decor",
+        "adopted": [1.5, 2],
+        "hard": true,
+        "basis": "Creature maxHeight 1 m x 1.5 = 1.5 m minimum for a creature to fit inside; decor ceiling is 2.0 m and the tile is 2 m, so 2.2 m is rejected."
+      },
+      "building": {
+        "proposed": [2.5, 3.5],
+        "category": "building",
+        "adopted": [2.5, 3.5],
+        "hard": false,
+        "basis": "New standards.scale.categories.building entry; fits a 2 m tile at 1.25x its width and the 3 m tree floor."
+      },
+      "landmark": {
+        "proposed": [3.5, 5],
+        "category": "landmark",
+        "adopted": [3.5, 5],
+        "hard": false,
+        "basis": "New standards.scale.categories.landmark entry; reads as the tallest object of a habitat, taller than a medium tree."
+      },
+      "tree_small": {
+        "proposed": [1.5, 2.5],
+        "category": "tree",
+        "adopted": null,
+        "hard": true,
+        "basis": "Rejected: below standards.scale.categories.tree [3,7] and treeToCreatureMin 3 x creature height 1 m."
+      },
+      "tree_medium": {
+        "proposed": [2.5, 3.5],
+        "category": "tree",
+        "adopted": [3, 3.5],
+        "hard": true,
+        "basis": "Floor raised from 2.5 to 3.0 (treeToCreatureMin x creature maxHeight)."
+      },
+      "tree_large": {
+        "proposed": [3.5, 5],
+        "category": "tree",
+        "adopted": [3.5, 5],
+        "hard": false,
+        "basis": "Inside standards.scale.categories.tree [3,7]."
+      }
+    },
+    "derive": { "rigidWindMax": 0.05, "baseBand": 0.12 },
+    "fix": { "step": 0.05, "maxMove": 0.6, "scaleStep": 0.05, "scaleRange": [0.5, 1.7], "seed": 1, "maxPasses": 6 },
+    "budgetMs": 50
   }
 }

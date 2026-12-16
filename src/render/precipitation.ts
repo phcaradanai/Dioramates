@@ -26,7 +26,7 @@ export type PrecipitationKind = 'rain' | 'snow';
 
 export interface PrecipitationHit {
   y: number;
-  kind: 'soil' | 'grass' | 'stone' | 'water' | 'foliage' | 'roof' | 'creature';
+  kind: 'soil' | 'grass' | 'stone' | 'water' | 'foliage' | 'roof' | 'creature' | 'sand';
 }
 
 /** Per-frame tuning, owned by the caller (numbers that matter belong in content). */

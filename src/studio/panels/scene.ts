@@ -15,6 +15,7 @@ import type { Content } from '../../core/schema.ts';
 import { physicalWorldCard, SURF } from './physical.ts';
 import { scaleCard } from './scale.ts';
 import { compositionCard } from './composition.ts';
+import { spatialInspectorCard } from '../spatialInspector.ts';
 
 
 export const sceneWorkspace: Workspace = {
@@ -304,6 +305,6 @@ export const sceneWorkspace: Workspace = {
       }, 120);
     });
     ctx.own(offRebuilt);
-    return h('div', null, mapCard, compositionCard(ctx), creatureRosterCard, tileCard, slotCard, physicalWorldCard(ctx), valCard, scaleCard(ctx), ovCard, swapCard);
+    return h('div', null, mapCard, compositionCard(ctx), creatureRosterCard, tileCard, slotCard, spatialInspectorCard(ctx), physicalWorldCard(ctx), valCard, scaleCard(ctx), ovCard, swapCard);
   },
 };

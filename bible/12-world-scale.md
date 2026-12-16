@@ -44,6 +44,8 @@ included, and its size never follows its rarity.
 | `log` | 25 cm to 70 cm | A fallen log or a stump. |
 | `water` | 0 cm to 15 cm | Lily pads and floating plants. |
 | `decor` | 5 cm to 200 cm | Anything else. |
+| `building` | 250 cm to 350 cm | A creature-scale house or pavilion: 1.25 x a 2 m tile wide, never taller than a large tree. |
+| `landmark` | 350 cm to 500 cm | The one tall feature of a habitat (pagoda, lighthouse, ruin): taller than a medium tree. |
 <!-- bible:end world-scale-standard -->
 
 Why metres, and not a scale factor on the creature: every system that touches distance (navigation, walking speed, hop
@@ -147,7 +149,7 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `wooden_bridge` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
 | `wooden_lantern` | decor | 0.74 | 1 | 74 | 5 to 200 | – | ok |
 | `spring_waterfall` | rock | 0.9 | 1 | 90 | 20 to 100 | – | ok |
-| `cozy_nest` | decor | 0.91 | 1 | 91 | 5 to 200 | – | ok |
+| `cozy_nest` | decor | 0.91 | 1.68 | 153 | 5 to 200 | – | ok |
 | `mushroom_pastel_cluster` | mushroom | 0.3 | 1 | 30 | 6 to 30 | – | ok |
 | `dream_flower_cluster` | flower | 0.47 | 1 | 47 | 15 to 150 | – | ok |
 | `moonbell_sprout` | flower | 0.23 | 1 | 23 | 15 to 150 | – | ok |
@@ -157,13 +159,13 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `placeholder_moonbell_tree` | tree | 3.35 | 1 | 335 | 300 to 700 | – | ok |
 | `sakura_retreat_tree` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
 | `bamboo_spring` | decor | 1.35 | 1 | 135 | 5 to 200 | – | ok |
-| `bamboo_cluster` | bush | 1.6 | 1 | 160 | 50 to 160 | – | ok |
-| `sakura_pavilion` | decor | 1.75 | 1 | 175 | 5 to 200 | – | ok |
+| `bamboo_cluster` | bush | 1.64 | 0.95 | 156 | 50 to 160 | – | ok |
+| `sakura_pavilion` | decor | 1.77 | 1.12 | 198 | 5 to 200 | – | ok |
 | `stone_lantern` | decor | 1.05 | 1 | 105 | 5 to 200 | – | ok |
 | `vermilion_bridge` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
 | `zen_sand_garden` | decor | 0.62 | 1 | 62 | 5 to 200 | – | ok |
 | `koi_pond_life` | water | 0.1 | 1 | 10 | 0 to 15 | – | ok |
-| `cozy_tea_hut` | decor | 1.18 | 1 | 118 | 5 to 200 | – | ok |
+| `cozy_tea_hut` | decor | 1.18 | 1.32 | 156 | 5 to 200 | – | ok |
 | `sakura_blossom_cluster` | flower | 0.34 | 1 | 34 | 15 to 150 | – | ok |
 | `sakura_moss_mound` | flower | 0.28 | 1 | 28 | 15 to 150 | – | ok |
 | `sakura_garden_rocks` | decor | 0.32 | 1 | 32 | 5 to 200 | – | ok |
@@ -177,7 +179,7 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `autumn_golden_tree` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
 | `woodland_waterfall` | decor | 1.3 | 1 | 130 | 5 to 200 | – | ok |
 | `woodland_bridge` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
-| `hollow_log_retreat` | decor | 0.98 | 1 | 98 | 5 to 200 | – | ok |
+| `hollow_log_retreat` | decor | 0.98 | 1.55 | 152 | 5 to 200 | – | ok |
 | `lantern_post` | decor | 1.1 | 1 | 110 | 5 to 200 | – | ok |
 | `pumpkin_patch` | decor | 0.45 | 1 | 45 | 5 to 200 | – | ok |
 | `rustic_fence` | decor | 0.32 | 1 | 32 | 5 to 200 | – | ok |
@@ -189,6 +191,47 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `autumn_bush` | bush | 0.58 | 1 | 58 | 50 to 160 | – | ok |
 | `autumn_leaf_pile` | decor | 0.06 | 1 | 6 | 5 to 200 | – | ok |
 | `cattail_reeds` | bush | 0.62 | 1 | 62 | 50 to 160 | – | ok |
+| `lagoon_coral_branch` | decor | 0.3 | 1 | 30 | 5 to 200 | – | ok |
+| `lagoon_coral_fan` | decor | 0.44 | 1 | 44 | 5 to 200 | – | ok |
+| `lagoon_coral_brain` | decor | 0.22 | 1 | 22 | 5 to 200 | – | ok |
+| `lagoon_seagrass` | flower | 0.44 | 1 | 44 | 15 to 150 | – | ok |
+| `lagoon_shell_scatter` | decor | 0.16 | 1 | 16 | 5 to 200 | – | ok |
+| `lagoon_starfish` | decor | 0.09 | 1 | 9 | 5 to 200 | – | ok |
+| `lagoon_driftwood` | decor | 0.205 | 1 | 21 | 5 to 200 | – | ok |
+| `lagoon_coastal_rocks` | rock | 0.41 | 1 | 41 | 20 to 100 | – | ok |
+| `lagoon_sea_arch` | decor | 1.02 | 1 | 102 | 5 to 200 | – | ok |
+| `lagoon_pier` | decor | 0.29 | 1 | 29 | 5 to 200 | – | ok |
+| `lagoon_seashell_retreat` | decor | 1 | 1.52 | 152 | 5 to 200 | – | ok |
+| `frost_snow_mound` | decor | 0.27 | 1 | 27 | 5 to 200 | – | ok |
+| `frost_snow_pavers` | decor | 0.065 | 1 | 7 | 5 to 200 | – | ok |
+| `frost_snowcap_rocks` | rock | 0.364 | 1 | 36 | 20 to 100 | – | ok |
+| `frost_berry_tuft` | flower | 0.2 | 1 | 20 | 15 to 150 | – | ok |
+| `frost_crystal_cluster` | decor | 0.476 | 1 | 48 | 5 to 200 | – | ok |
+| `frost_wooden_sled` | decor | 0.188 | 1 | 19 | 5 to 200 | – | ok |
+| `frost_bench` | decor | 0.395 | 1 | 40 | 5 to 200 | – | ok |
+| `frost_hearth_base` | decor | 0.148 | 1 | 15 | 5 to 200 | – | ok |
+| `frost_lantern_post` | decor | 0.76 | 1 | 76 | 5 to 200 | – | ok |
+| `frost_plaza_gateway` | decor | 0.815 | 1 | 82 | 5 to 200 | – | ok |
+| `frost_crystal_cliff` | decor | 1.118 | 1 | 112 | 5 to 200 | – | ok |
+| `frost_alpine_cottage` | decor | 1.165 | 1 | 117 | 5 to 200 | – | ok |
+| `frost_igloo_retreat` | decor | 0.888 | 1 | 89 | 5 to 200 | – | ok |
+| `frost_alpine_pine` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
+| `sun_sun_mosaic` | decor | 0.105 | 1 | 11 | 5 to 200 | – | ok |
+| `sun_sun_pavers` | decor | 0.058 | 1 | 6 | 5 to 200 | – | ok |
+| `sun_sandstone_column` | decor | 0.606 | 1 | 61 | 5 to 200 | – | ok |
+| `sun_desert_bloom` | flower | 0.286 | 1 | 29 | 15 to 150 | – | ok |
+| `sun_succulent_rosette` | flower | 0.288 | 1 | 29 | 15 to 150 | – | ok |
+| `sun_cactus_round` | flower | 0.34 | 1 | 34 | 15 to 150 | – | ok |
+| `sun_saguaro_small` | flower | 0.461 | 1 | 46 | 15 to 150 | – | ok |
+| `sun_oasis_reeds` | flower | 0.397 | 1 | 40 | 15 to 150 | – | ok |
+| `sun_sandstone_rocks` | rock | 0.309 | 1 | 31 | 20 to 100 | – | ok |
+| `sun_archaeology_fragments` | decor | 0.3 | 1 | 30 | 5 to 200 | – | ok |
+| `sun_dune_large` | decor | 0.323 | 1 | 32 | 5 to 200 | – | ok |
+| `sun_sandstone_canyon` | decor | 0.938 | 1 | 94 | 5 to 200 | – | ok |
+| `sun_fossil_skeleton` | decor | 0.374 | 1 | 37 | 5 to 200 | – | ok |
+| `sun_sun_temple` | decor | 0.997 | 1.9 | 189 | 5 to 200 | – | ok |
+| `sun_nomad_retreat` | decor | 0.97 | 1.9 | 184 | 5 to 200 | – | ok |
+| `sun_saguaro` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
 <!-- bible:end object-scale-table -->
 
 Slot positions, footprints, anchors and particles of an object all scale with it, because the metric scale is folded into
@@ -257,6 +300,29 @@ butterfly, a leaf, the player) and the sizes of the emotes and the grass push we
   problem. None of it is drawn in the desktop window or in a clean capture.
 - **CLI**: `npm run validate` measures the creature and fails the run if it is over the limit.
 - **Tests**: `tests/scale.test.ts` measures the built rig, the human, every object and every placement.
+
+## World Scale & Proportion Standard
+
+Placement is measured in metres, not by eye (ADR 0044). `scaleReport` gives, for a placement, the measured size, the
+canonical size, the instance multiplier, the category target and the creature reference. The target ranges are
+`standards.spatial.scaleTargets`; each was reconciled against `standards.scale.categories`, the 2 m tile and the
+1 m creature before adoption:
+
+| Category | Brief range | Adopted | Reason |
+|---|---|---|---|
+| Small decoration | 0.1-0.4 m | 0.15-0.4 m | floor raised so groundcover shows at the camera angle |
+| Bush | 0.3-0.8 m | 0.5-0.8 m | `categories.bush` is 0.5-1.6 m |
+| Creature shelter | 1.5-2.2 m | 1.5-2.0 m (hard) | the creature fits (1 m x 1.5); a tile is 2 m |
+| Standard building | 2.5-3.5 m | 2.5-3.5 m | new `categories.building` |
+| Landmark | 3.5-5.0 m | 3.5-5.0 m | new `categories.landmark` |
+| Small tree | 1.5-2.5 m | rejected | conflicts with `categories.tree` 3-7 m and `treeToCreatureMin` 3 |
+| Medium / large tree | 2.5-3.5 / 3.5-5.0 m | 3.0-3.5 / 3.5-5.0 m | inside `categories.tree` |
+
+Entrances, interiors and bridge decks are checked against the creature (width with navigation clearance, interior
+height 1.5x). The Studio Scale Inspector shows the same report. Scale exceedances that remain outside a provisional
+hard target are reported as information for owner review; hard placement violations fail the mandatory
+[Spatial Integrity Quality Gate](14-production-toolchain.md#mandatory-habitat-spatial-integrity-quality-gate).
+Corrected habitat layouts from the 2026-12-16 audit are provisional review candidates, not approved art.
 
 ## Rules for every agent
 

@@ -50,4 +50,8 @@ a `Date:` line and the sections Context, Decision, Consequences. The index below
 | [0038](0038-orthographic-world-camera-and-chunked-world.md) | Orthographic fixed-perspective world camera and chunked 4-habitat world | proposed / implemented provisionally (no human art approval implied) |
 | [0039](0039-adaptive-runtime-and-desktop-power.md) | Centralised adaptive rendering/simulation policy and desktop power modes | proposed / implemented provisionally (no human art approval implied) |
 | [0040](0040-user-controlled-quality-frame-rate-and-desktop-power.md) | User-controlled graphics quality, frame-rate limits and desktop power management | proposed / implemented provisionally with evidence recorded (2026-12-15) — functional/policy acceptance evidenced for the tested scope; art, framing and numerical budgets remain provisional (no human art approval implied) |
+| [0041](0041-coral-lagoon-coastal-kit.md) | H04 Coral Lagoon — sand-basin coastal kit and optional shared shallow-water/sand/marine extensions | provisional technical candidate (art/content not approved) |
+| [0042](0042-frostveil-village-winter-runtime.md) | Frostveil Village opt-in winter atmosphere, ceramic ice and one bounded hearth field | provisional technical candidate (art/content not approved) |
+| [0043](0043-sunbloom-desert-wind-sand.md) | Sunbloom Desert wind-shaped sand, bounded wind grains and shared warm-cloth sway | provisional technical candidate (art/content not approved) |
+| [0044](0044-spatial-integrity.md) | Spatial integrity: one placement path, one validator, derived ground anchors | implemented technical candidate; corrected layouts are provisional review candidates awaiting owner approval |
 <!-- bible:end adr-index -->

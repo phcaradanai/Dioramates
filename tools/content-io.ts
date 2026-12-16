@@ -130,15 +130,21 @@ export interface ApprovalRecord {
   by: string;
   note: string;
   candidate?: string;
+  /** Registered habitat scene id when section is "scene" */
+  sceneId?: string;
 }
 
 /**
  * Approve the current working copy of a section: snapshot it into approved/ and log the decision.
  * Only ever triggered by a human from the Studio Review panel (agents must not call this).
  */
-export function approveSection(key: SectionKey, note: string, by = 'human (Studio)', candidate?: string): ApprovalRecord | { error: string } {
-  const w = readRaw(key, 'working') as { meta: { version: number; status: string } } | undefined;
-  if (!w) return { error: `missing working file for ${key}` };
+export function approveSection(key: SectionKey, note: string, by = 'human (Studio)', candidate?: string, sceneId?: string): ApprovalRecord | { error: string } {
+  const resolvedScene = key === 'scene' ? (sceneId ?? ((readRaw('scene', 'working') as { meta?: { id?: string } } | undefined)?.meta?.id)) : undefined;
+  if (key === 'scene' && (!resolvedScene || !Object.hasOwn(HABITAT_SCENES, resolvedScene))) {
+    return { error: `scene: unknown registered habitat scene "${resolvedScene ?? ''}"` };
+  }
+  const w = readRaw(key, 'working', resolvedScene) as { meta: { version: number; status: string } } | undefined;
+  if (!w) return { error: `missing working file for ${key}${resolvedScene ? ` (${resolvedScene})` : ''}` };
   const parsed = parseSection(key, w);
   if (!parsed.ok) return { error: parsed.error };
   const at = new Date().toISOString();
@@ -147,11 +153,11 @@ export function approveSection(key: SectionKey, note: string, by = 'human (Studi
   snapshot.meta.approvedAt = at;
   snapshot.meta.approvalNote = note;
   // meta is a strict-ish object in the schema; extra keys are stripped on parse but preserved on disk.
-  atomicWrite(sectionPath(key, 'approved'), toFileJSON(snapshot));
+  atomicWrite(sectionPath(key, 'approved', resolvedScene), toFileJSON(snapshot));
   // Mark the working copy approved too (it is identical right now).
   w.meta.status = 'approved';
-  atomicWrite(sectionPath(key, 'working'), toFileJSON(w));
-  const rec: ApprovalRecord = { at, section: key, version: w.meta.version, hash: contentHash(w), by, note, candidate };
+  atomicWrite(sectionPath(key, 'working', resolvedScene), toFileJSON(w));
+  const rec: ApprovalRecord = { at, section: key, version: w.meta.version, hash: contentHash(w), by, note, candidate, ...(resolvedScene ? { sceneId: resolvedScene } : {}) };
   fs.mkdirSync(DIRS.approved, { recursive: true });
   fs.appendFileSync(path.join(DIRS.approved, 'approvals.jsonl'), JSON.stringify(rec) + '\n');
   return rec;
@@ -190,6 +196,11 @@ function decodeDataUrl(dataUrl: string): Buffer {
   return Buffer.from(dataUrl.slice(i + 1), 'base64');
 }
 
+const sceneIdOf = (body: unknown): string | undefined => {
+  const id = (body as { meta?: { id?: unknown } } | null | undefined)?.meta?.id;
+  return typeof id === 'string' ? id : undefined;
+};
+
 export function createCandidate(input: {
   title: string;
   kind: string;
@@ -201,6 +212,10 @@ export function createCandidate(input: {
   for (const [k, v] of Object.entries(input.sections ?? {})) {
     const r = parseSection(k as SectionKey, v);
     if (!r.ok) return { error: `${k}: ${r.error}` };
+    if (k === 'scene') {
+      const sceneId = sceneIdOf(v);
+      if (!sceneId || !Object.hasOwn(HABITAT_SCENES, sceneId)) return { error: `scene: unknown registered habitat scene "${sceneId ?? ''}"` };
+    }
   }
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+/, '').replace('T', '-');
   const id = `${stamp}-${slug(input.title)}`;
@@ -266,9 +281,11 @@ export function approveCandidate(id: string, note: string): { record: CandidateR
   for (const [k, v] of Object.entries(rec.sections)) {
     // written as a candidate first; approveSection() below is the only place that marks it approved
     const body = v as { meta?: Record<string, unknown> };
-    const w = writeSection(k as SectionKey, { ...body, meta: { ...body.meta, status: 'candidate' } }, 'working');
+    const sceneId = k === 'scene' ? sceneIdOf(v) : undefined;
+    if (k === 'scene' && (!sceneId || !Object.hasOwn(HABITAT_SCENES, sceneId))) return { error: `scene: unknown registered habitat scene "${sceneId ?? ''}"` };
+    const w = writeSection(k as SectionKey, { ...body, meta: { ...body.meta, status: 'candidate' } }, 'working', sceneId);
     if (!w.ok) return { error: `${k}: ${w.error}` };
-    const a = approveSection(k as SectionKey, note, 'human (Studio)', id);
+    const a = approveSection(k as SectionKey, note, 'human (Studio)', id, sceneId);
     if ('error' in a) return a;
     approvals.push(a);
   }

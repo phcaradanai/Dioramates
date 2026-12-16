@@ -73,8 +73,11 @@ their cost), so a seam that matches visually is also continuous for the creature
 | `p` | path | Stone path | yes | yes | 0.75 | grass 0.2, flowers 0, pebbles 0.5 |
 | `s` | shore | Pond bank | yes | yes | 1.25 | grass 0.45, flowers 0.25, pebbles 0.9 |
 | `w` | water | Water | no | no | 0 | grass 0, flowers 0, pebbles 0 |
+| `a` | sand | Beach sand | yes | yes | 1 | grass 0, flowers 0, pebbles 0 |
+| `n` | snow | Soft packed snow | yes | yes | 1.03 | grass 0, flowers 0, pebbles 0 |
+| `d` | desert_sand | Sun-warmed dune sand | yes | yes | 1.02 | grass 0, flowers 0, pebbles 0 |
 
-**Cell codes allowed to face each other across a tile edge:** `g` ↔ `g`, `g` ↔ `s`, `s` ↔ `s`, `p` ↔ `p`, `w` ↔ `w`
+**Cell codes allowed to face each other across a tile edge:** `g` ↔ `g`, `g` ↔ `s`, `s` ↔ `s`, `p` ↔ `p`, `w` ↔ `w`, `a` ↔ `a`, `a` ↔ `w`, `n` ↔ `n`, `n` ↔ `w`, `d` ↔ `d`, `d` ↔ `w`
 <!-- bible:end surfaces -->
 
 ## Tile types
@@ -99,6 +102,33 @@ Cells are listed north to south, rows separated by `/`; edges are read clockwise
 | `spring_source` | Spring source | `gggg/swws/swws/swws` | gggg gsss swws sssg | forest, moonbell, water | grass_cap / soil |  |
 | `stream_straight` | Stream, straight | `swws/swws/swws/swws` | swws ssss swws ssss | forest, moonbell, water | grass_cap / soil |  |
 | `pond_inlet` | Pond, inlet | `swws/swws/swws/gssg` | swws sssg gssg gsss | forest, moonbell, water | grass_cap / soil |  |
+| `palm_cape` | Palm Cape | `aaaa/aaaa/aaaa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, ground, sand | lagoon_sand_cap / lagoon_sandstone |  |
+| `tidal_cove` | Tidal Cove | `aaaa/awwa/awwa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, water, tidal-pool | lagoon_sand_cap / lagoon_sandstone |  |
+| `sea_arch_shoal` | Sea Arch Shoal | `aaaa/awwa/awwa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, water, arch, tidepool | lagoon_sand_cap / lagoon_sandstone |  |
+| `shell_beach` | Shell Beach | `aaaa/aaaa/aaaa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, ground, sand, beach | lagoon_sand_cap / lagoon_sandstone |  |
+| `coral_lagoon` | Coral Lagoon | `awwa/awwa/awwa/aaaa` | awwa aaaa aaaa aaaa | coral-lagoon, coast, water, lagoon, open-basin | lagoon_sand_cap / lagoon_sandstone |  |
+| `coastal_pier` | Coastal Pier | `awwa/awwa/awwa/aaaa` | awwa aaaa aaaa aaaa | coral-lagoon, coast, water, lagoon, pier | lagoon_sand_cap / lagoon_sandstone |  |
+| `sunlit_sandbar` | Sunlit Sandbar | `aaaa/aaaa/aaaa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, ground, sand, sandbar | lagoon_sand_cap / lagoon_sandstone |  |
+| `coral_garden` | Coral Garden | `aaaa/awwa/awwa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, water, tidal-pool, coral | lagoon_sand_cap / lagoon_sandstone |  |
+| `seashell_retreat` | Seashell Retreat | `aaaa/aaaa/aaaa/aaaa` | aaaa aaaa aaaa aaaa | coral-lagoon, coast, ground, sand, retreat | lagoon_sand_cap / lagoon_sandstone |  |
+| `frost_grove` | Frost Grove | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, ground, grove | frost_snow_cap / frost_slate |  |
+| `crystal_cliff` | Crystal Cliff | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, cliff, crystal, raised | frost_snow_cap / frost_slate |  |
+| `frozen_willow` | Frozen Willow | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, willow, raised | frost_snow_cap / frost_slate |  |
+| `alpine_cottage` | Alpine Cottage | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, cottage, village | frost_snow_cap / frost_slate |  |
+| `snow_plaza` | Snow Plaza | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, plaza, village, ground | frost_snow_cap / frost_slate |  |
+| `snowy_slope` | Snowy Slope | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, slope, sled, raised | frost_snow_cap / frost_slate |  |
+| `frost_lake` | Frost Lake | `nnnn/nwwn/nwwn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, water, frozen-lake | frost_snow_cap / frost_slate |  |
+| `warm_hearth` | Warm Hearth | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, hearth, village, rest | frost_snow_cap / frost_slate |  |
+| `igloo_retreat` | Igloo Retreat | `nnnn/nnnn/nnnn/nnnn` | nnnn nnnn nnnn nnnn | frostveil, alpine, snow, igloo, shelter | frost_snow_cap / frost_slate |  |
+| `sunbloom_grove` | Sunbloom Grove | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
+| `sandstone_canyon` | Sandstone Canyon | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand, raised | sun_sand_cap / sun_sandstone_body |  |
+| `sun_temple` | Sun Temple | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand, raised | sun_sand_cap / sun_sandstone_body |  |
+| `golden_dunes` | Golden Dunes | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand, raised | sun_sand_cap / sun_sandstone_body |  |
+| `sun_plaza` | Sun Plaza | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
+| `hidden_oasis` | Hidden Oasis | `dddd/dwwd/dwwd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand, water, oasis | sun_sand_cap / sun_sandstone_body |  |
+| `succulent_garden` | Succulent Garden | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
+| `fossil_excavation` | Fossil Excavation | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
+| `nomad_retreat` | Nomad Retreat | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
 <!-- bible:end tile-types -->
 
 ### Adding a tile type
@@ -167,8 +197,8 @@ The default variant is bold.
 | `placeholder_moonbell_tree` | tree | r 0.24, blocks | 3.35 | rest_front, perch | **lavender** | provisional |
 | `sakura_retreat_tree` | tree | r 0.25, blocks | 3.4 | rest_front, perch | **original** | provisional |
 | `bamboo_spring` | decor | r 0.46, blocks | 1.35 | observe | **classic** | provisional |
-| `bamboo_cluster` | bush | r 0.24 | 1.6 |  | **classic** | provisional |
-| `sakura_pavilion` | decor | r 0.58, blocks | 1.75 | observe | **classic** | provisional |
+| `bamboo_cluster` | bush | r 0.24 | 1.64 |  | **classic** | provisional |
+| `sakura_pavilion` | decor | r 0.58, blocks | 1.77 | observe | **classic** | provisional |
 | `stone_lantern` | decor | r 0.28, blocks | 1.05 | observe | **classic** | provisional |
 | `vermilion_bridge` | decor | r 0.12 | 0.44 |  | **classic** | provisional |
 | `zen_sand_garden` | decor | r 0.82 | 0.62 | observe | **classic** | provisional |
@@ -199,6 +229,47 @@ The default variant is bold.
 | `autumn_bush` | bush | r 0.28 | 0.58 |  | **classic** | provisional |
 | `autumn_leaf_pile` | decor | r 0.27 | 0.06 |  | **classic** | provisional |
 | `cattail_reeds` | bush | r 0.2 | 0.62 |  | **classic** | provisional |
+| `lagoon_coral_branch` | decor | r 0.17 | 0.3 |  | **classic** | provisional |
+| `lagoon_coral_fan` | decor | r 0.22 | 0.44 |  | **classic** | provisional |
+| `lagoon_coral_brain` | decor | r 0.16 | 0.22 |  | **classic** | provisional |
+| `lagoon_seagrass` | flower | r 0.23 | 0.44 |  | **classic** | provisional |
+| `lagoon_shell_scatter` | decor | r 0.27 | 0.16 | observe | **classic** | provisional |
+| `lagoon_starfish` | decor | r 0.13 | 0.09 | observe | **classic** | provisional |
+| `lagoon_driftwood` | decor | r 0.38, blocks | 0.205 |  | **classic** | provisional |
+| `lagoon_coastal_rocks` | rock | r 0.47, blocks | 0.41 |  | **classic** | provisional |
+| `lagoon_sea_arch` | decor | r 0.7, blocks | 1.02 | observe | **classic** | provisional |
+| `lagoon_pier` | decor | r 0.8 | 0.29 |  | **classic** | provisional |
+| `lagoon_seashell_retreat` | decor | r 0.7, blocks | 1 | rest, observe | **classic** | provisional |
+| `frost_snow_mound` | decor | r 0.34 | 0.27 |  | **classic** | provisional |
+| `frost_snow_pavers` | decor | r 0.34 | 0.065 |  | **classic** | provisional |
+| `frost_snowcap_rocks` | rock | r 0.34, blocks | 0.364 |  | **classic** | provisional |
+| `frost_berry_tuft` | flower | r 0.19 | 0.2 |  | **classic** | provisional |
+| `frost_crystal_cluster` | decor | r 0.25 | 0.476 | observe | **classic** | provisional |
+| `frost_wooden_sled` | decor | r 0.3 | 0.188 |  | **classic** | provisional |
+| `frost_bench` | decor | r 0.35, blocks | 0.395 | rest | **classic** | provisional |
+| `frost_hearth_base` | decor | r 0.26, blocks | 0.148 | rest, observe | **classic** | provisional |
+| `frost_lantern_post` | decor | r 0.18, blocks | 0.76 | observe | **classic** | provisional |
+| `frost_plaza_gateway` | decor | r 0.4 | 0.815 |  | **classic** | provisional |
+| `frost_crystal_cliff` | decor | r 0.6, blocks | 1.118 | observe | **classic** | provisional |
+| `frost_alpine_cottage` | decor | r 0.62, blocks | 1.165 | rest, observe | **classic** | provisional |
+| `frost_igloo_retreat` | decor | r 0.59, blocks | 0.888 | rest, observe | **classic** | provisional |
+| `frost_alpine_pine` | tree | r 0.28, blocks | 3.6 | rest_front, rest_back, perch | **original** | provisional |
+| `sun_sun_mosaic` | decor | r 0.45 | 0.105 |  | **classic** | provisional |
+| `sun_sun_pavers` | decor | r 0.34 | 0.058 |  | **classic** | provisional |
+| `sun_sandstone_column` | decor | r 0.18, blocks | 0.606 | observe | **classic** | provisional |
+| `sun_desert_bloom` | flower | r 0.14 | 0.286 |  | **classic** | provisional |
+| `sun_succulent_rosette` | flower | r 0.255 | 0.288 |  | **classic** | provisional |
+| `sun_cactus_round` | flower | r 0.165 | 0.34 |  | **classic** | provisional |
+| `sun_saguaro_small` | flower | r 0.2 | 0.461 |  | **classic** | provisional |
+| `sun_oasis_reeds` | flower | r 0.18 | 0.397 |  | **classic** | provisional |
+| `sun_sandstone_rocks` | rock | r 0.33, blocks | 0.309 |  | **classic** | provisional |
+| `sun_archaeology_fragments` | decor | r 0.36 | 0.3 | observe | **classic** | provisional |
+| `sun_dune_large` | decor | r 0.47 | 0.323 |  | **classic** | provisional |
+| `sun_sandstone_canyon` | decor | r 0.57, blocks | 0.938 | observe | **classic** | provisional |
+| `sun_fossil_skeleton` | decor | r 0.49, blocks | 0.374 | observe | **classic** | provisional |
+| `sun_sun_temple` | decor | r 0.57, blocks | 0.997 | observe | **classic** | provisional |
+| `sun_nomad_retreat` | decor | r 0.56, blocks | 0.97 | rest, observe | **classic** | provisional |
+| `sun_saguaro` | tree | r 0.58, blocks | 3.4 | rest_front | **original** | provisional |
 <!-- bible:end objects-table -->
 
 ### Tree variants
@@ -246,8 +317,8 @@ dragged, rotated and re-levelled in the Studio; seams and navigation re-validate
 | Points of interest | 28 |
 | Walk-to points reachable from spawn | 22 |
 | Variant swaps proven neutral | 15 |
-| Palette colours / outside limits | 171 / 0 |
-| Validator errors / warnings | 0 / 36 |
+| Palette colours / outside limits | 248 / 0 |
+| Validator errors / warnings | 0 / 37 |
 <!-- bible:end scene-layout -->
 
 Composition rules for any scene:

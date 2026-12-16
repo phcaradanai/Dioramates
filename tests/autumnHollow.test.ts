@@ -221,10 +221,14 @@ describe('Habitat 03: Autumn Hollow', () => {
     expect(cap.feet.z).toBeGreaterThan(c2.origin[2] + 0.50);
 
     const solidIds = new Set(layout.colliders.filter((col) => col.kind === 'object').map((col) => col.id));
-    for (const id of ['amber_maple_grove.c', 'amber_maple_grove.se', 'amber_maple_grove.nw', 'golden_spring.c', 'golden_spring.sw', 'autumn_woodland.c', 'pumpkin_patch.c', 'pumpkin_patch.nw', 'amber_pond.nw', 'hollow_log_retreat.c', 'hollow_log_retreat.e', 'hollow_log_retreat.w']) {
+    // hollow_log_retreat.e / .w were removed: the enlarged creature shelter fills that part of the tile, and
+    // placing the old rocks/stump there penetrates its collider by 49-54 cm (ADR 0044).
+    // The A3 golden tree moved from autumn_woodland.c to leaf_meadow.c at offset [0, -0.6], preserving the
+    // centred single-tree grove while clearing the enlarged retreat and neighbouring canopies.
+    for (const id of ['amber_maple_grove.c', 'amber_maple_grove.se', 'amber_maple_grove.nw', 'golden_spring.c', 'golden_spring.sw', 'pumpkin_patch.c', 'pumpkin_patch.nw', 'amber_pond.nw', 'hollow_log_retreat.c', 'leaf_meadow.c']) {
       expect(solidIds.has(id), `${id} should be a solid object collider`).toBe(true);
     }
-    for (const id of ['amber_maple_grove.e', 'amber_maple_grove.w', 'amber_maple_grove.ne', 'amber_maple_grove.s', 'golden_spring.se', 'golden_spring.nw', 'pumpkin_patch.w', 'pumpkin_patch.sw', 'pumpkin_patch.n', 'woodland_crossing.nw', 'woodland_crossing.sw', 'acorn_garden.c', 'leaf_meadow.c', 'amber_pond.ne', 'amber_pond.sw', 'hollow_log_retreat.nw', 'hollow_log_retreat.s']) {
+    for (const id of ['amber_maple_grove.e', 'amber_maple_grove.w', 'amber_maple_grove.ne', 'amber_maple_grove.s', 'golden_spring.se', 'golden_spring.nw', 'pumpkin_patch.w', 'pumpkin_patch.sw', 'pumpkin_patch.n', 'woodland_crossing.nw', 'woodland_crossing.sw', 'acorn_garden.c', 'amber_pond.ne', 'amber_pond.sw', 'hollow_log_retreat.nw', 'hollow_log_retreat.s']) {
       expect(solidIds.has(id), `${id} should stay passable`).toBe(false);
     }
     expect(solidIds.has('woodland_crossing.c')).toBe(false); // the bridge is a walkable deck, not a blocking box
@@ -288,7 +292,9 @@ describe('Habitat 03: Autumn Hollow', () => {
     const seeds = c.environment.surfaces.initial.filter((s) => h03.has(s.tile));
     expect(seeds).toHaveLength(50);
     expect(seeds.every((s) => s.kind === 'leaves' && s.amount > 0 && s.amount <= 1)).toBe(true);
-    expect(c.environment.surfaces.initial.every((s) => s.tile.startsWith('amber_') || s.tile.startsWith('autumn_') || s.tile.startsWith('golden_') || s.tile.startsWith('leaf_') || s.tile.startsWith('pumpkin_') || s.tile.startsWith('woodland_') || s.tile.startsWith('acorn_') || s.tile.startsWith('hollow_'))).toBe(true);
+    // H05 Frostveil later authored snow seeds in the same global initial-surface list. Keep H03's exclusive leaf ownership strict, but permit only the nine declared H05 tile ids carrying snow, so unknown or cross-habitat seeds still fail this guard.
+    const h05SnowTiles = new Set(['frost_grove', 'crystal_cliff', 'frozen_willow', 'alpine_cottage', 'snow_plaza', 'snowy_slope', 'frost_lake', 'warm_hearth', 'igloo_retreat']);
+    expect(c.environment.surfaces.initial.every((s) => s.tile.startsWith('amber_') || s.tile.startsWith('autumn_') || s.tile.startsWith('golden_') || s.tile.startsWith('leaf_') || s.tile.startsWith('pumpkin_') || s.tile.startsWith('woodland_') || s.tile.startsWith('acorn_') || s.tile.startsWith('hollow_') || (h05SnowTiles.has(s.tile) && s.kind === 'snow'))).toBe(true);
     const first = surface.summary();
     expect(first.leaves).toBeGreaterThan(0.05);
     // Amber Maple Grove centre carries an initial fallen-leaf patch (canonical cell 10, amount .40).
@@ -364,9 +370,10 @@ describe('Habitat 03: Autumn Hollow', () => {
     const { slots } = resolveSlots(c, tiles);
     const sc = scaleIssues(c, { slots });
     expect(sc.issues.filter((i) => i.severity === 'error')).toEqual([]);
-    // Four placed owner maples (A1 hero + three A3 grove trees), all at valid tree heights.
+    // Two placed owner maples (A1 hero + one A3 grove tree): the enlarged retreat and three-tree canopy overlap
+    // required removing the extra same-tile crowns (ADR 0044; provisional until owner review).
     const placedTrees = c.scene.tiles.flatMap((t) => Object.values(t.slots).filter((x) => x.object === 'autumn_maple_tree' || x.object === 'autumn_golden_tree').map((x) => ({ tile: t.id, slot: x })));
-    expect(placedTrees).toHaveLength(4);
+    expect(placedTrees).toHaveLength(2);
     for (const p of placedTrees) {
       const obj = c.objects.objects[p.slot.object]!;
       const placedHeight = obj.height * (p.slot.scale ?? 1);

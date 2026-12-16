@@ -83,6 +83,9 @@ export const HABITAT_SCENES = {
   'moonbell-springs': { label: 'Moonbell Springs', file: 'scenes/moonbell-springs.json' },
   'sakura-retreat': { label: 'Sakura Retreat', file: 'scenes/sakura-retreat.json' },
   'autumn-hollow': { label: 'Autumn Hollow', file: 'scenes/autumn-hollow.json' },
+  'coral-lagoon': { label: 'Coral Lagoon', file: 'scenes/coral-lagoon.json' },
+  'frostveil-village': { label: 'Frostveil Village', file: 'scenes/frostveil-village.json' },
+  'sunbloom-desert': { label: 'Sunbloom Desert', file: 'scenes/sunbloom-desert.json' },
 } as const;
 export type HabitatSceneId = keyof typeof HABITAT_SCENES;
 

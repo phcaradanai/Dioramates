@@ -131,8 +131,11 @@ export class PropFactory {
         pickables.push(mesh);
       }
     }
+    // Placements can opt into pond-bed placement individually (same GLB on the dry rim and underwater); the fill flag
+    // wins over the object default, exactly as resolveSlots positions it. Submerged props never touch land.
+    const submerged = slot.fill.submerged ?? def.submerged ?? false;
     // with the baked ground light the contact shadow is already in the ground texture: no per-prop blob
-    if (!def.onWater && !this.content.tiles.ground.enabled) {
+    if (!def.onWater && !submerged && !this.content.tiles.ground.enabled) {
       const blob = new THREE.Mesh(this.blobGeo, this.blobMaterial);
       blob.scale.setScalar(def.footprint.radius * 1.9 + 0.08);
       blob.position.y = 0.006;

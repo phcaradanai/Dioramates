@@ -62,9 +62,43 @@ editing the working layouts or player saves. Inspect those renders before recomm
 Use `npm run production:composition-desktop` for an additional smoke capture of each layout in the
 isolated native Electron window.
 
+## Mandatory Habitat Spatial Integrity Quality Gate
+
+Every habitat addition or correction must pass this gate before it goes to owner review. It is not optional and it
+applies to the single default scene, all registered habitats and the connected 36-tile world.
+
+1. **Place with the shared system.** Every placed object is positioned by the slot anchor compensation in
+   `resolveSlots` (`src/core/tiles.ts`): the measured ground anchor, not the raw model origin, lands on the slot.
+   Never hand-tune a model origin or add scene-only offsetting code.
+2. **Validate before proposing.** Run `npm run validate` (it includes `validateLayout` from
+   `src/core/placement.ts`: ground anchoring and support, tile-edge support, water/frozen surfaces, trunk and solid
+   intersection, canopy overlap, structure clearance, density, entrance, bridge-width and shelter-interior checks,
+   creature navigation connectivity and metric scale). `standards.spatial.enforce` is `true`: spatial errors fail
+   the run and any remaining warning or informational scale-target note is listed for owner review.
+   `node tools/spatial/measure.ts --tag=<name>`
+   writes per-habitat JSON plus `reports/spatial-integrity/summary-<name>.{json,md}`.
+3. **Repair at the cause.** Fix the offset, scale or placement metadata, or use Studio Spatial Inspector Auto-Fix
+   (deterministic, reversible patch applied as a working edit with Undo); never suppress a finding or weaken the
+   standard to make a habitat pass.
+4. **Store as a review candidate.** Corrected layouts are provisional candidates until the owner approves exact
+   hashes in `approved/approvals.jsonl`; agents never approve, never edit `approved/` or `assets/golden/`, and
+   never silently overwrite owner-approved scenes or player saves.
+5. **Proof.** Keep before/after captures at consistent cameras, the validation report, navigation evidence, Studio
+   runtime evidence and the measured cost from `tools/spatial/measure.ts`. Automated coverage: `tests/spatial.test.ts`.
+
+Regenerate measured anchors with `node tools/spatial/derive-bounds.mjs` (`--write` to apply; it reads GLBs only) and
+keep manual overrides in `content/objects.json`. Studio Spatial Inspector shows the same findings live and previews
+dragged placements with `validatePlacement`. Details, adjudicated scale ranges and known limits: ADR 0044,
+`reports/spatial-integrity/REPORT.md`, [World Scale & Proportion Standard](12-world-scale.md#world-scale--proportion-standard).
+
 ## Development work still open
 
-The setup does not improve existing tree branching, canopy silhouettes and visual coherence, or Curlet's original authored design. Preserve the [metric world and creature height cap](12-world-scale.md). Future runtime work must prevent solid-object penetration, permit water only when the creature's movement supports it, and drive footprints and other surface responses from real ground contact. No world content or art standards were changed to make the tooling pass.
+This gate owns placement consistency, not art identity: it does not improve tree branching, canopy silhouettes or
+Curlet's original authored design. Keep the [metric world and creature height cap](12-world-scale.md); corrected
+layouts remain provisional review candidates until owner approval (ADR 0044). Runtime work still open: preventing
+solid-object penetration in gameplay physics, permitting water only when the creature's movement supports it, and
+driving footprints and surface responses from actual ground contact. No approved art standard was changed to make
+the tooling pass.
 
 ## Production model policy
 

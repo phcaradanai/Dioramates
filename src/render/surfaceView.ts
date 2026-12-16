@@ -184,7 +184,8 @@ export class SurfaceView {
   private petalScale = 1;
   private settledDark = 0;
   private settledDesat = 0;
-  private readonly trackColors = { snow: new THREE.Color(), wet: new THREE.Color(), mud: new THREE.Color(), soil: new THREE.Color() };
+  // Saved mark-kind tints plus the lighter warm-sand variants used when the marked cell is a sand profile.
+  private readonly trackColors = { snow: new THREE.Color(), wet: new THREE.Color(), mud: new THREE.Color(), soil: new THREE.Color(), sand: new THREE.Color(), sandWet: new THREE.Color(), sandMud: new THREE.Color() };
   private readonly rippleColor = new THREE.Color();
   private readonly matrix = new THREE.Matrix4();
   private readonly point = new THREE.Vector3();
@@ -233,6 +234,12 @@ export class SurfaceView {
     color('soil_dark', this.trackColors.soil);
     this.trackColors.mud.copy(this.trackColors.soil).multiplyScalar(0.63);
     this.trackColors.wet.copy(this.trackColors.soil).lerp(this.rippleColor, 0.18).multiplyScalar(0.65);
+    // Sand footprints reuse the existing mark kinds/tints pipeline: warm sandstone when the palette provides it (H04),
+    // otherwise the shared soil tone so older palettes never resolve an unknown key. Damp prints use darker wet sand.
+    const sandTint = Object.prototype.hasOwnProperty.call(lib.content.palette.colors, 'lagoon_sandstone') ? 'lagoon_sandstone' : 'soil_dark';
+    color(sandTint, this.trackColors.sand);
+    this.trackColors.sandMud.copy(this.trackColors.sand).lerp(this.trackColors.soil, 0.35).multiplyScalar(0.78);
+    this.trackColors.sandWet.copy(this.trackColors.sand).lerp(this.rippleColor, 0.12).multiplyScalar(0.72);
     for (let i = 0; i < 3; i++) {
       const letter = 'abc'[i];
       color(`leaf_autumn_${letter}`, this.debrisColors.leaves[i]);
@@ -397,11 +404,16 @@ export class SurfaceView {
       const snow = mark.kind === 'snow';
       if (snow && d[mark.cell.index + CHANNEL.snow] < 0.08) continue;
       // Snow is shaded on the ground itself, so all tracks use the same support offsets.
-      const y = mark.cell.y + (state.profile(mark.cell).kind === 'stone' ? 0.032 : 0.008);
+      const cellKind = state.profile(mark.cell).kind;
+      const sandMark = cellKind === 'sand' && !snow;
+      const y = mark.cell.y + (cellKind === 'stone' ? 0.032 : 0.008);
       // wet and muddy prints are legibility glyphs, not true contact disks: scale them up at diorama scale (snow keeps its own size)
       const radius = snow ? snowTrackRadius(mark.radius) * snowTrackScale : mark.radius * trackScale;
       this.transform(this.marks, marks, mark.x, y, mark.z, radius, 1, radius * 1.28, mark.yaw);
-      this.marks.setColorAt(marks, this.trackColors[mark.kind]);
+      const tint = sandMark
+        ? mark.kind === 'soil' ? this.trackColors.sand : mark.kind === 'mud' ? this.trackColors.sandMud : this.trackColors.sandWet
+        : this.trackColors[mark.kind];
+      this.marks.setColorAt(marks, tint);
       this.trackStyles[marks] = snow ? 255 : mark.kind === 'soil' ? 0 : 128;
       opacity.setX(marks++, mark.alpha);
     }

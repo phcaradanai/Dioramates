@@ -10,6 +10,8 @@
  *    shape are the same formula (`ringProfile`)
  *  - shoreline: the foam line swashes in and out, thicker and with a second wash line in wind
  *  - floating debris: leaves/petals that landed (or blew on) float, bob, drift downwind, fade - ONE instanced draw call
+ *  - caustic light network (opt-in, H04+): procedural domain-warped filament web added to lit shallow water only;
+ *    authored per habitat in `scene.atmosphere.water.caustic*`, strength 0 for every older scene
  *
  * Trigger / owner / cap / cleanup per effect: see `WaterSurface.update`. The eco tier shrinks the ring cap (rain impact
  * count follows the caller's particle budget); debris keeps moving but is capped by `vfx.floating.cap`.
@@ -36,6 +38,18 @@ function wetTone(c: THREE.Color, shade: number): THREE.Color {
   return c.clone().lerp(wetTmp.setScalar(g), shade * 0.5).multiplyScalar(1 - shade * 0.45);
 }
 
+/** Palette keys / fallback hexes and shader cache key of the opt-in frozen lake surface (scene.atmosphere.water.frozen). */
+export const ICE_DEFAULTS = {
+  pale: '#c2e8f8',
+  deep: '#6ab8e4',
+  glint: '#e7fbff',
+  crack: '#daf6ff',
+  programKey: 'pb-ice-v1',
+} as const;
+const ICE_ROUGHNESS = 0.38;
+const ICE_ENV_INTENSITY = 0.78;
+export const WATER_PROGRAM_KEY = 'pb-water-v5';
+
 export interface WaterParams {
   shallow: THREE.Color;
   deep: THREE.Color;
@@ -49,6 +63,14 @@ export interface WaterParams {
   reflection?: THREE.Color;
   /** 0..1 strength of the stylized reflection sheen; 0 for scenes without an atmosphere profile. */
   reflectionStrength?: number;
+  /** 0..1 authored strength of the procedural caustic network; omitted = 0 (off). Quality-scaled inside WaterSurface. */
+  causticStrength?: number;
+  /** Spatial frequency of the caustic filament web (world metres); omitted = CAUSTIC_DEFAULTS.scale. */
+  causticScale?: number;
+  /** Animation speed of the caustic network; omitted = CAUSTIC_DEFAULTS.speed. */
+  causticSpeed?: number;
+  /** Resolved palette colour of the caustic light; omitted = warm fallback. */
+  causticTint?: THREE.Color;
   waveSpeed: number;
   waveScale: number;
   rippleStrength: number;
@@ -63,6 +85,13 @@ export interface WaterParams {
   openEdges?: [number, number, number, number];
   /** optional extra world-space rectangles (e.g. pond inlet neck) for containment checks */
   extraRects?: readonly { x0: number; z0: number; x1: number; z1: number }[];
+  /** Render this closed water tile as an opaque stylised frozen lake (visual only; omitted/false = liquid water). */
+  frozen?: boolean;
+  /** Resolved palette colours for the frozen look; omitted = ICE_DEFAULTS fallbacks. */
+  icePale?: THREE.Color;
+  iceDeep?: THREE.Color;
+  iceGlint?: THREE.Color;
+  iceCrack?: THREE.Color;
 }
 
 /** What `update` needs from the world each frame. */
@@ -84,6 +113,20 @@ export interface WaterEnv {
   shelter?: (x: number, z: number) => number;
 }
 
+/** Defaults of the opt-in caustic light network (SceneAtmosphere.water.caustic*). Strength 0 leaves every older scene unchanged. */
+export const CAUSTIC_DEFAULTS = { strength: 0, scale: 5.2, speed: 1.35, tint: 'sun_warm', fallbackTint: '#ffd9a8' } as const;
+const DEFAULT_CAUSTIC_COLOR = new THREE.Color(CAUSTIC_DEFAULTS.fallbackTint);
+
+/**
+ * Caustic quality ramp on WaterSurface's water quality scale (setQuality receives graphics waterComplexity through the
+ * world's waterEnv): 0 at or below 0.5 (Low preset, eco tier), rising linearly to 1 at 0.9+ (High). Medium (0.8) keeps
+ * 0.75 of the authored strength, so one habitat High shows the authored look and weaker budgets show less (or none)
+ * without ever touching the authored base value.
+ */
+export function causticQualityFactor(quality: number): number {
+  return Math.max(0, Math.min(1, (quality - 0.5) / 0.4));
+}
+
 const f = (n: number) => n.toFixed(5);
 const MIN_RINGS = 6;
 const PETAL_SCALE: readonly [number, number, number] = [0.85, 1, 0.6];
@@ -97,11 +140,13 @@ const m4 = new THREE.Matrix4();
 export class WaterSurface {
   readonly mesh: THREE.Mesh;
   readonly material: THREE.MeshStandardMaterial;
+  /** True for the opaque frozen-lake look. Frozen surfaces never draw debris or emit/accept ripples. */
+  readonly frozen: boolean;
   /** world-space rect of the open water: centre xz + half extents */
   readonly rect: PondRect;
   readonly ripples: RippleBuffer;
   readonly debris: DebrisPool;
-  private readonly debrisMesh: THREE.InstancedMesh;
+  private readonly debrisMesh: THREE.InstancedMesh | null;
   private readonly uniforms: Record<string, THREE.IUniform>;
   private readonly rippleVecs = Array.from({ length: RIPPLE_SLOTS }, () => new THREE.Vector4(0, 0, -1e4, 0));
   private readonly tintRng: Rng;
@@ -113,6 +158,8 @@ export class WaterSurface {
   private leafColors: THREE.Color[] = [];
   private petalColors: THREE.Color[] = [];
   private quality = 1;
+  /** Authored caustic strength (0..1) before the quality ramp; the shader receives base × tier factor. */
+  private causticBase = 0;
   private synced = -1;
   private readonly debrisEnv = { windX: 0, windZ: 0, gust: 0 };
   private readonly inside: [number, number] = [0, 0];
@@ -132,6 +179,49 @@ export class WaterSurface {
     this.debris = new DebrisPool(rect, params.floating, seed ^ 0x5bd1);
     this.tintRng = new Rng(seed ^ 0x9e37);
     const oe = params.openEdges ?? [0, 0, 0, 0];
+    this.frozen = params.frozen === true;
+    if (this.frozen) {
+      // Frozen lake look (H05): one opaque MeshStandardMaterial + one procedural shader, no debris draw and no
+      // particle/ripple simulation. Frozen is chosen when the tile is built; setParams later only refreshes colours.
+      this.debrisMesh = null;
+      this.uniforms = {
+        uTime: world.uTime,
+        uIcePale: { value: (params.icePale ?? new THREE.Color(ICE_DEFAULTS.pale)).clone() },
+        uIceDeep: { value: (params.iceDeep ?? new THREE.Color(ICE_DEFAULTS.deep)).clone() },
+        uIceGlint: { value: (params.iceGlint ?? new THREE.Color(ICE_DEFAULTS.glint)).clone() },
+        uIceCrack: { value: (params.iceCrack ?? new THREE.Color(ICE_DEFAULTS.crack)).clone() },
+        uIceRect: { value: new THREE.Vector4(rect.cx, rect.cz, rect.hx, rect.hz) },
+      };
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: ICE_ROUGHNESS,
+        metalness: 0,
+        transparent: false,
+        opacity: 1,
+        depthWrite: true,
+        envMapIntensity: ICE_ENV_INTENSITY,
+      });
+      mat.name = 'ice';
+      const u = this.uniforms;
+      mat.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, u, { uTime: world.uTime });
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vIceWorld;')
+          .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvIceWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>\n${ICE_COMMON}`)
+          .replace('#include <color_fragment>', `#include <color_fragment>\n${ICE_COLOR}`)
+          .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (iceMilk - 0.5) * 0.07, 0.18, 1.0);`)
+          .replace('#include <opaque_fragment>', `outgoingLight += uIceGlint * iceShimmer * 0.12;\n#include <opaque_fragment>`);
+      };
+      mat.customProgramCacheKey = () => ICE_DEFAULTS.programKey;
+      this.material = mat;
+      this.mesh = new THREE.Mesh(geometry, mat);
+      this.mesh.receiveShadow = true;
+      this.mesh.name = 'ice';
+      this.setParams(params);
+      return;
+    }
     this.uniforms = {
       uShallow: { value: params.shallow.clone() },
       uDeep: { value: params.deep.clone() },
@@ -148,6 +238,11 @@ export class WaterSurface {
       uWW2: { value: new THREE.Vector4() },
       uReflect: { value: (params.reflection ?? new THREE.Color(1, 0.7, 0.45)).clone() },
       uReflectStrength: { value: params.reflectionStrength ?? 0 },
+      // Caustic light network uniforms: strength is the effective (quality-scaled) value and stays 0 for older scenes.
+      uCausticStrength: { value: 0 },
+      uCausticScale: { value: params.causticScale ?? CAUSTIC_DEFAULTS.scale },
+      uCausticSpeed: { value: params.causticSpeed ?? CAUSTIC_DEFAULTS.speed },
+      uCausticColor: { value: (params.causticTint ?? DEFAULT_CAUSTIC_COLOR).clone() },
     };
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
@@ -183,7 +278,7 @@ float wCanopy = 0.68 + 0.32 * sin(vWaterWorld.x * 6.5 + uTime * 0.55) * sin(vWat
 outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
 #include <opaque_fragment>`);
     };
-    mat.customProgramCacheKey = () => 'pb-water-v4';
+    mat.customProgramCacheKey = () => 'pb-water-v5';
     this.material = mat;
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.receiveShadow = true;
@@ -209,12 +304,28 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
   }
 
   setParams(p: WaterParams): void {
+    if (this.frozen) {
+      (this.uniforms.uIcePale.value as THREE.Color).copy(p.icePale ?? new THREE.Color(ICE_DEFAULTS.pale));
+      (this.uniforms.uIceDeep.value as THREE.Color).copy(p.iceDeep ?? new THREE.Color(ICE_DEFAULTS.deep));
+      (this.uniforms.uIceGlint.value as THREE.Color).copy(p.iceGlint ?? new THREE.Color(ICE_DEFAULTS.glint));
+      (this.uniforms.uIceCrack.value as THREE.Color).copy(p.iceCrack ?? new THREE.Color(ICE_DEFAULTS.crack));
+      this.material.roughness = ICE_ROUGHNESS;
+      this.material.envMapIntensity = ICE_ENV_INTENSITY;
+      this.material.opacity = 1;
+      this.layers = p.layers;
+      this.floating = p.floating;
+      return;
+    }
     (this.uniforms.uShallow.value as THREE.Color).copy(p.shallow);
     (this.uniforms.uDeep.value as THREE.Color).copy(p.deep);
     (this.uniforms.uFoam.value as THREE.Color).copy(p.foam);
     (this.uniforms.uWave.value as THREE.Vector3).set(p.waveSpeed, p.waveScale, p.rippleStrength);
     (this.uniforms.uReflect.value as THREE.Color).copy(p.reflection ?? new THREE.Color(1, 0.7, 0.45));
     this.uniforms.uReflectStrength.value = p.reflectionStrength ?? 0;
+    this.causticBase = Math.max(0, Math.min(1, p.causticStrength ?? CAUSTIC_DEFAULTS.strength));
+    this.uniforms.uCausticScale.value = p.causticScale ?? CAUSTIC_DEFAULTS.scale;
+    this.uniforms.uCausticSpeed.value = p.causticSpeed ?? CAUSTIC_DEFAULTS.speed;
+    (this.uniforms.uCausticColor.value as THREE.Color).copy(p.causticTint ?? DEFAULT_CAUSTIC_COLOR);
     this.material.roughness = p.roughness ?? 0.18;
     this.material.envMapIntensity = p.envMapIntensity ?? 0.9;
     this.material.opacity = p.opacity;
@@ -241,13 +352,26 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
     this.applyQuality();
   }
 
+  /** Authored caustic strength (0..1) as set through WaterParams, before the quality-tier factor. 0 = network off. */
+  get baseCausticStrength(): number {
+    return this.causticBase;
+  }
+
+  /** Quality factor currently applied to the authored caustic strength (0 low/overview, 0.75 medium, 1 high). */
+  get causticQuality(): number {
+    return causticQualityFactor(this.quality);
+  }
+
   private applyQuality(): void {
+    if (this.frozen) return;
     const L = this.layers;
     const limit = Math.max(MIN_RINGS, Math.round(L.rippleCap * this.quality));
     this.ripples.setLimit(Math.min(limit, RIPPLE_SLOTS));
     this.rainCfg.rainRippleCapPerFrame = L.rainRippleCapPerFrame;
     this.rainCfg.rainRippleReserve = Math.min(L.rainRippleReserve, Math.max(0, this.ripples.limit - 2));
     (this.uniforms.uWW2.value as THREE.Vector4).w = this.ripples.limit;
+    // Caustics are a High-tier look: the shader receives authored strength × tier factor; the base stays inspectable.
+    this.uniforms.uCausticStrength.value = this.causticBase * causticQualityFactor(this.quality);
   }
 
   /**
@@ -255,6 +379,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
    * recycle the weakest live one when the buffer is full. Returns whether a ring started.
    */
   ripple(x: number, z: number, strength: number, time: number): boolean {
+    if (this.frozen) return false;
     return this.ripples.push(x, z, strength, time) >= 0;
   }
 
@@ -264,6 +389,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
    * start per frame and rain never evicts creature rings (`rainRippleReserve`). Returns whether a ring started.
    */
   rainHit(x: number, z: number, time: number): boolean {
+    if (this.frozen) return false;
     const cfg = this.rainCfg;
     if (this.rainFrame >= cfg.rainRippleCapPerFrame) return false;
     // deterministic jitter from the impact point: no RNG state, the same drop always makes the same ring
@@ -279,6 +405,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
    * Trigger: surface contact `step` / `land`; `rest` does not ring. Duration: one ring life. Cap: the ring buffer.
    */
   contact(x: number, z: number, intensity: number, time: number, kind: string): boolean {
+    if (this.frozen) return false;
     if (kind === 'rest' || kind === 'bump') return false;
     const reach = this.layers.bankReach;
     const n = this.inside;
@@ -295,6 +422,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
    * particle when this returns true). The landing ring is the caller's (`vfx.leaves.landRipple`).
    */
   land(kind: string, x: number, z: number, _time: number): boolean {
+    if (this.frozen) return false;
     const k: DebrisKind = kind === 'petal' ? 1 : 0;
     return this.debris.land(k, x, z, this.tintFor(k), false);
   }
@@ -314,6 +442,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
    */
   update(dt: number, time: number, env: WaterEnv): void {
     this.setQuality(env.quality ?? 1);
+    if (this.frozen) return;
     this.rainFrame = 0;
     if (this.ripples.version !== this.synced) this.syncRipples();
 
@@ -335,6 +464,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
 
   private writeDebris(): void {
     const pool = this.debris, mesh = this.debrisMesh;
+    if (!mesh) return;
     const n = pool.count;
     mesh.count = n;
     mesh.visible = n > 0;
@@ -381,9 +511,11 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
   dispose(): void {
     this.mesh.geometry.dispose();
     this.material.dispose();
-    this.debrisMesh.geometry.dispose();
-    (this.debrisMesh.material as THREE.Material).dispose();
-    this.debrisMesh.dispose();
+    if (this.debrisMesh) {
+      this.debrisMesh.geometry.dispose();
+      (this.debrisMesh.material as THREE.Material).dispose();
+      this.debrisMesh.dispose();
+    }
   }
 }
 
@@ -396,6 +528,10 @@ ${WIND_UNIFORMS}
 uniform vec3 uShallow, uDeep, uFoam;
 uniform vec3 uReflect;
 uniform float uReflectStrength;
+uniform float uCausticStrength; // effective strength: authored strength x water quality factor (0 = network off)
+uniform float uCausticScale;    // spatial frequency in world metres
+uniform float uCausticSpeed;    // time multiplier of the drifting filament web
+uniform vec3 uCausticColor;     // warm light tint resolved from the palette
 uniform vec4 uRect;
 uniform float uRadius;
 uniform vec3 uWave;
@@ -456,6 +592,19 @@ vec3 wRing(vec2 p, vec4 r) {
 }
 float wCloud(vec3 wp) { float s = 1.0; for (int i = 0; i < 4; i++) { vec4 c = uClouds[i];
   if (c.w > 0.0) { float d = distance(wp.xz, c.xy) / c.z; s *= 1.0 - c.w * (1.0 - smoothstep(0.25, 1.0, d)); } } return s; }
+// Caustic light network: a slow domain warp displaces two value-noise layers, and the mid-level iso-contours of each
+// layer (1 - |2n - 1|) sharpen into bright filaments. Squared filaments plus their cross-product form a soft web.
+// Built only from this shader's wNoise/wHash: no texture, no extra pass, no extra material. p and t already carry
+// the content-driven scale and animation speed, so a zero speed freezes the web and strength 0 never samples it.
+float wCaustic(vec2 p, float t) {
+  vec2 warp = vec2(wNoise(p * 0.61 + vec2(t * 0.07, 4.2)), wNoise(p * 0.61 + vec2(11.3, -t * 0.06))) - 0.5;
+  vec2 q = p + warp * 1.15;
+  float n1 = wNoise(q + vec2(t * 0.10, t * 0.06));
+  float n2 = wNoise(q * 1.87 + vec2(7.7 - t * 0.08, 2.3 + t * 0.09));
+  float l1 = smoothstep(0.60, 0.97, 1.0 - abs(2.0 * n1 - 1.0));
+  float l2 = smoothstep(0.60, 0.97, 1.0 - abs(2.0 * n2 - 1.0));
+  return clamp(l1 * l1 * 0.55 + l2 * l2 * 0.45 + l1 * l2 * 0.75, 0.0, 1.0);
+}
 `;
 
 /** Runs in main() right after <color_fragment>: colour, foam and the whole surface slope (used again by NORMAL). */
@@ -517,6 +666,16 @@ float foam = 1.0 - smoothstep(foamW * 0.4, foamW, abs(sd + 0.03 + wswash));
 float wash2 = (1.0 - smoothstep(0.004, 0.012 + 0.006 * wlv, abs(sd + 0.088 + wswash * 1.8))) * (0.18 + 0.4 * wlv);
 foam = clamp((foam + wash2) * (0.55 + 0.45 * wNoise(wp * 14.0 + vec2(uTime * 0.5, 0.0))) * (0.85 + 0.3 * wlv), 0.0, 1.0);
 
+// Opt-in caustic light network: warm tinted light added to the shallow-water diffuse colour (so it is lit/darkened by
+// the same sun, sky and shadows as the rest of the pond) and faded by depth and foam. Bounded: wCaustic <= 1, the
+// depth/foam mask <= 1 and the gain is 0.90, so the addition stays within 0.90 x the tint at full strength. Default
+// strength is 0 for every scene without an atmosphere caustic profile, which leaves the output bit-for-bit unchanged.
+if (uCausticStrength > 0.0) {
+  float wca = wCaustic(wp * uCausticScale, uTime * uCausticSpeed);
+  float wcaMask = (1.0 - depthT) * (1.0 - foam * 0.9);
+  wcol += uCausticColor * (wca * wcaMask * uCausticStrength * 0.9);
+}
+
 // rings brighten into foam-white along the crest; wind roughness shades the patches
 wcol = mix(wcol, uFoam, clamp(foam * 0.85 + min(wcrest, 1.0) * 0.85 * uWave.z, 0.0, 1.0));
 wcol = mix(wcol, wcol * vec3(0.84, 0.9, 0.97), wpatch * wlv * 0.55 * (1.0 - foam));
@@ -532,4 +691,59 @@ const NORMAL = /* glsl */ `
   vec3 nW = normalize(vec3(-s.x, 1.0, -s.y));
   normal = normalize((viewMatrix * vec4(nW, 0.0)).xyz);
 }
+`;
+
+const ICE_COMMON = /* glsl */ `
+varying vec3 vIceWorld;
+uniform float uTime;
+uniform vec3 uIcePale;
+uniform vec3 uIceDeep;
+uniform vec3 uIceGlint;
+uniform vec3 uIceCrack;
+uniform vec4 uIceRect; // centre xz + half extents (world metres)
+float iceHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float iceNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(iceHash(i), iceHash(i + vec2(1.0, 0.0)), f.x), mix(iceHash(i + vec2(0.0, 1.0)), iceHash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+// Shortest distance from p to one decorative crack segment; no loops, no texture, no extra pass.
+float iceSeg(vec2 p, vec2 a, vec2 b) {
+  vec2 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+  return length(pa - ba * h);
+}
+`;
+
+/** Frost lake colouring (H05): pale frost rim -> deeper aqua centre, milky clouds, subtle streaks and sparse cracks. */
+const ICE_COLOR = /* glsl */ `
+vec2 iceP = vIceWorld.xz;
+vec2 iceRel = (iceP - uIceRect.xy) / max(uIceRect.zw, vec2(1e-3));
+float iceRim = smoothstep(0.26, 1.02, length(iceRel));
+float iceMilk = iceNoise(iceP * 1.35 + vec2(4.7, 9.1)) * 0.64 + iceNoise(iceP * 3.1 + vec2(13.4, 2.6)) * 0.36;
+vec3 iceCol = mix(uIceDeep, uIcePale, clamp(iceRim * 0.90 + (iceMilk - 0.5) * 0.12, 0.0, 1.0));
+// restrained milky subsurface clouds: broad, low-contrast, a touch stronger toward the centre
+float iceCloud = smoothstep(0.48, 0.84, iceMilk) * (1.0 - iceRim * 0.45);
+iceCol = mix(iceCol, uIcePale, iceCloud * 0.22);
+iceCol = mix(iceCol, uIceGlint, iceCloud * 0.055);
+// faint frost streaks brushed diagonally across the tile
+vec2 iceFq = vec2(iceP.x * 0.86 + iceP.y * 0.51, -iceP.x * 0.51 + iceP.y * 0.86);
+float iceStreakA = iceNoise(vec2(iceFq.x * 1.4 + 3.7, iceFq.y * 8.5 + 1.9));
+float iceStreakB = iceNoise(vec2(iceFq.x * 2.7 + 8.1, iceFq.y * 15.0 + 4.3));
+float iceStreak = smoothstep(0.62, 0.86, iceStreakA * 0.62 + iceStreakB * 0.38);
+iceCol = mix(iceCol, uIceGlint, iceStreak * (0.09 + 0.10 * iceRim));
+// sparse decorative cracks, hand-placed in a gently wobbled normalised tile space
+vec2 iceQ = iceRel + (vec2(iceNoise(iceP * 4.6 + 1.7), iceNoise(iceP * 4.6 + 8.3)) - 0.5) * 0.055;
+float iceCrackD = min(min(iceSeg(iceQ, vec2(-0.66, 0.20), vec2(-0.37, 0.07)), iceSeg(iceQ, vec2(-0.37, 0.07), vec2(-0.14, 0.18))), iceSeg(iceQ, vec2(-0.14, 0.18), vec2(0.06, 0.03)));
+iceCrackD = min(iceCrackD, min(min(iceSeg(iceQ, vec2(-0.37, 0.07), vec2(-0.41, -0.19)), iceSeg(iceQ, vec2(-0.41, -0.19), vec2(-0.27, -0.39))), iceSeg(iceQ, vec2(0.46, -0.34), vec2(0.64, -0.16))));
+iceCrackD = min(iceCrackD, min(iceSeg(iceQ, vec2(0.64, -0.16), vec2(0.56, 0.03)), iceSeg(iceQ, vec2(0.64, -0.16), vec2(0.81, -0.26))));
+float iceCrack = 1.0 - smoothstep(0.006, 0.017, iceCrackD);
+float iceCrackHalo = (1.0 - smoothstep(0.015, 0.085, iceCrackD)) * 0.30;
+iceCol = mix(iceCol, uIceGlint, iceCrackHalo * 0.32);
+iceCol = mix(iceCol, uIceCrack, iceCrack * 0.70);
+diffuseColor.rgb = iceCol;
+// slow drifting glint ribbon riding the ice, broken up by a little crystalline sparkle
+float iceBand = sin(iceP.x * 2.6 + iceP.y * 1.9 + iceRel.x * 2.4 + uTime * 0.24 + sin(iceP.y * 4.2 + uTime * 0.13) * 0.8);
+float iceSpark = smoothstep(0.55, 0.90, iceNoise(iceP * 2.2 + vec2(uTime * 0.035, -uTime * 0.021)));
+float iceShimmer = pow(0.5 + 0.5 * iceBand, 12.0) * (0.35 + 0.65 * iceSpark) * (1.0 - iceRim * 0.5) * (1.0 - iceCrack * 0.6);
 `;

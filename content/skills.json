@@ -1254,9 +1254,9 @@
       "path": "skills/threejs-geometry",
       "role": "3D Artist",
       "summary": "BufferGeometry, instancing and merging reasoning for the shared tree and vegetation geometry.",
-      "status": "installed",
-      "loadedVia": "not-yet",
-      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "full", "scriptsRead": [] },
       "exclude": [],
       "install": {
         "files": 1,
@@ -1264,9 +1264,23 @@
         "scripts": 0,
         "treeHash": "ad1ad4c8d75e3d4594603ea2804e41dd0e1b08962787541ef3574acbd27c3345"
       },
-      "uses": [],
+      "uses": [
+        {
+          "task": "P0 spatial integrity: measure GLB vertex bounds, wind-split ground anchors and orientation-aware placement envelopes without editing source models.",
+          "implementation": ["tools/spatial/derive-bounds.mjs", "src/core/placement.ts", "src/core/tiles.ts"],
+          "evidence": [
+            "reports/spatial-integrity/derived-bounds.json",
+            "reports/spatial-integrity/ROOT-CAUSE.md",
+            "tests/spatial.test.ts"
+          ],
+          "result": "Read-only runtime GLB bounds produced 95 measured placement records; measured ground anchors feed the shared resolved transform for render, collider, nav and validator."
+        }
+      ],
       "overlaps": [],
-      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+      "limitations": [
+        "Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer.",
+        "P0 spatial-integrity use: install.scripts is 0 (the skill ships no executable scripts), so no script was read or run; guidance was applied from SKILL.md."
+      ]
     },
     "threejs-materials": {
       "source": "cloudai-threejs",
@@ -1550,6 +1564,17 @@
           "implementation": ["src/studio/creatureLab.ts", "src/studio/creatureLabRepresentations.ts"],
           "evidence": ["reports/c01/README.md"],
           "result": "Matched Studio views separate the layer capture pass from the final WebGL draw counts; live mesh remains the default."
+        },
+        {
+          "task": "P0 spatial integrity: keep placement validation authoring-time only and compare baseline/current render cost on matched scenes.",
+          "implementation": ["src/core/placement.ts", "tools/spatial/perf-compare.mjs", "tools/spatial/measure.ts"],
+          "evidence": [
+            "reports/spatial-integrity/performance-comparison.md",
+            "reports/spatial-integrity/summary-final.md",
+            "reports/spatial-integrity/render-before.json",
+            "reports/spatial-integrity/render-after.json"
+          ],
+          "result": "No per-frame all-object pairwise checks; SpatialIndex caches resolved metadata and revalidates incrementally. Headless Studio comparisons stayed near 60 fps with fewer props/triangles in the corrected habitats."
         }
       ],
       "overlaps": ["gamedev-performance", "performance-optimization", "optimize-threejs-games"],
@@ -1800,6 +1825,16 @@
           "implementation": ["src/world/characterPhysics.ts", "src/world/physicalWorld.ts", "src/world/agent.ts"],
           "evidence": ["tests/physicalWorld.test.ts", "reports/m04/PROGRESS.md"],
           "result": "One fixed-step character adapter drives both the isolated fixture and the live forest; physical support gates posed contact events."
+        },
+        {
+          "task": "P0 spatial integrity: align Rapier colliders and frozen-lake/water support with resolved ground anchors and separated placement/navigation policy.",
+          "implementation": ["src/core/physical.ts", "src/core/tiles.ts", "src/core/placement.ts"],
+          "evidence": [
+            "tests/spatial.test.ts",
+            "reports/spatial-integrity/NAVIGATION.md",
+            "reports/spatial-integrity/navigation.json"
+          ],
+          "result": "Frozen lake tiles expose an ice support surface; resolved colliders, support and navigation checks share the same anchored instance transform; navigation connectivity passes for all habitats and the 36-tile world."
         }
       ],
       "overlaps": [],
@@ -1927,6 +1962,20 @@
           "implementation": ["src/studio/creatureLab.ts"],
           "evidence": ["reports/c01/README.md"],
           "result": "Inspected the actual renders and contact traces separately from automated checks and human approval."
+        },
+        {
+          "task": "P0 spatial integrity: prove the Studio Spatial Inspector, Scale Inspector, auto-fix undo/redo, drag preview and candidate flow in real Chromium.",
+          "implementation": [
+            "src/studio/spatialInspector.ts",
+            "src/studio/panels/scale.ts",
+            "tools/spatial/verify-studio.mjs"
+          ],
+          "evidence": [
+            "reports/spatial-integrity/studio-runtime/runtime-report.json",
+            "reports/spatial-integrity/studio/studio-verify.json",
+            "reports/spatial-integrity/studio-runtime/spatial-inspector.png"
+          ],
+          "result": "32/32 interaction checks passed with zero console errors; screenshots of overlays, validation, previews, auto-fix, undo/redo, scale lineup and drag preview retained for owner review. Independent visual QA was unavailable (provider usage limit), see VISUAL-REVIEW.md."
         }
       ],
       "overlaps": ["iterate-until-verified"],
@@ -2185,6 +2234,22 @@
             "reports/c01/jump-up.mp4"
           ],
           "result": "Matched views show jagged face detail in the layer; the live rig remains the comparison baseline. Live motion trials show physical landings on and off the 25 cm step."
+        },
+        {
+          "task": "P0 spatial integrity: capture all registered habitats at fixed default/top cameras before and after correction and inspect the spatial overlays.",
+          "implementation": [
+            "tools/spatial/capture-studio.mjs",
+            "src/studio/spatialInspector.ts",
+            "tools/spatial/verify-studio.mjs"
+          ],
+          "evidence": [
+            "reports/spatial-integrity/contact-before-after-default.png",
+            "reports/spatial-integrity/contact-before-after-top.png",
+            "reports/spatial-integrity/capture-before.json",
+            "reports/spatial-integrity/capture-after.json",
+            "reports/spatial-integrity/VISUAL-REVIEW.md"
+          ],
+          "result": "Matched 1280x800 captures of all seven habitats before/after were produced and hash-checked as different (see VISUAL-REVIEW.md); independent visual QA was unavailable (provider usage limit), so artistic correction remains provisional for human review."
         }
       ],
       "overlaps": ["gamedev-visual-iteration", "gamedev-game-testing"],
@@ -2279,6 +2344,45 @@
             "reports/sakura-retreat/blender-qa/blender-build-report.landmarks.json"
           ],
           "result": "11/11 GLBs pass clean-process re-import: triangle counts exact, dimensions match authored bounds within 1.5% tolerance, every mesh has UVs and assigned materials, 0 errors. Static props only; no animated vertex-trajectory check requested."
+        },
+        {
+          "task": "H04 Coral Lagoon: clean-process export verification of all 11 authored coastal prop GLBs, including the widened walkable pier and UV/materials/vertex-color delivery checks.",
+          "implementation": [
+            "tools/assets/build_coral_lagoon_props.py",
+            "tools/evidence/coral-lagoon-interchange-qa.mjs",
+            "public/assets/environment/coral_lagoon"
+          ],
+          "evidence": [
+            "reports/coral-lagoon/interchange-qa.json",
+            "reports/coral-lagoon/blender-qa/blender-build-report.props.json"
+          ],
+          "result": "11/11 GLBs pass independent fresh-process Blender re-import, 0 errors: triangle counts exact to authored report, independently measured delivered bounds within tolerance (max builder/delivery rounding delta 0.000049 m), every mesh has UVs and registered materials; @gltf-transform independently cross-checked bounds/triangles. Static authored props only."
+        },
+        {
+          "task": "H05 Frostveil Village: clean-process delivery verification of all 13 authored winter prop GLBs (snow drift/pavers/rocks/berry tuft, faceted ceramic ice crystals, sled/bench/gateway/lantern, hearth base, crystal cliff, cottage, block igloo).",
+          "implementation": [
+            "tools/evidence/frostveil-interchange-qa.mjs",
+            "tools/assets/build_frostveil_props.py",
+            "public/assets/environment/frostveil"
+          ],
+          "evidence": [
+            "reports/frostveil/interchange-qa.json",
+            "reports/frostveil/blender-qa/blender-build-report.props.json"
+          ],
+          "result": "13/13 GLBs pass independent fresh-process Blender re-import, 0 errors: triangle counts exact to authored report, measured dimensions within tolerance, every mesh has UVs/normals/vertex color/material slots registered. Static authored props only; no animation/skinning/rig check needed. Final re-run includes corrected open-frame warm lantern (3,852 tris)."
+        },
+        {
+          "task": "H06 Sunbloom Desert: clean-process export verification of all15 original desert prop GLBs (sun mosaic/pavers/column/blooms/rosettes/cacti/reeds/boulders/ruins/dunes/canyon/fossil/temple/nomad retreat).",
+          "implementation": [
+            "tools/evidence/sunbloom-interchange-qa.mjs",
+            "tools/assets/build_sunbloom_props.py",
+            "public/assets/environment/sunbloom"
+          ],
+          "evidence": [
+            "reports/sunbloom/interchange-qa.json",
+            "reports/sunbloom/blender-qa/blender-build-report.props.json"
+          ],
+          "result": "15/15 GLBs pass independent fresh-process Blender re-import,0errors: triangle counts exact to authored report, measured dimensions consistent, UV/normals/vertex colors/registered material slots present; static authored props only."
         }
       ],
       "overlaps": ["blender-asset-qa", "blender-export-pipelines", "threejs-asset-pipeline"],

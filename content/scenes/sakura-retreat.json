@@ -24,7 +24,7 @@
           "variant": "original",
           "rot": -6,
           "offset": [-0.14, -0.08],
-          "scale": 0.9
+          "scale": 0.885
         },
         "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 25, "scale": 0.82, "offset": [-0.04, 0.06] },
         "se": {
@@ -77,14 +77,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 0, "scale": 0.94, "offset": [0.02, 0.03] },
-        "sw": {
-          "object": "sakura_ornamental_tree",
-          "variant": "blossom",
-          "rot": 18,
-          "scale": 0.94,
-          "offset": [0.02, 0.06]
-        },
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 0, "scale": 1, "offset": [0.02, 0.03] },
         "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 45, "scale": 1, "offset": [0.03, 0.05] },
         "ne": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 15, "scale": 1.05, "offset": [0, 0.04] },
         "w": { "object": "sakura_moss_mound", "variant": "sage", "rot": -30, "scale": 0.85, "offset": [-0.02, -0.22] },
@@ -262,7 +255,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": 0, "scale": 0.96, "offset": [-0.04, 0.02] },
+        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": 180, "scale": 0.96, "offset": [-0.04, 0.1] },
         "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 15, "scale": 1.05, "offset": [0, 0.03] },
         "n": {
           "object": "sakura_blossom_cluster",
@@ -272,7 +265,6 @@
           "offset": [0.02, 0.06]
         },
         "ne": { "object": "sakura_moss_mound", "variant": "sage", "rot": -15, "scale": 1.05, "offset": [-0.02, 0.03] },
-        "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 30, "scale": 0.76, "offset": [0.02, 0.08] },
         "se": { "object": "sakura_moss_mound", "variant": "sage", "rot": 25, "scale": 1.05, "offset": [0.08, 0.16] },
         "s": { "object": "stepping_stones", "variant": "cream", "rot": 20, "scale": 0.86, "offset": [0.24, 0.14] },
         "e": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 15, "scale": 0.78, "offset": [0.1, -0.1] }
@@ -296,7 +288,7 @@
     },
     {
       "object": "sakura_ornamental_tree",
-      "role": "Four small ornamental blossom accents (Sakura Pavilion, Lantern Garden, Vermilion Crossing ×2)",
+      "role": "Three small ornamental blossom accents (Lantern Garden, Vermilion Crossing ×2)",
       "source": "assets/models_mesh/trees/tree_sakura_v1.glb",
       "runtime": "assets/environment/tree-lab/tree_sakura_ornamental.runtime.glb",
       "representation": "mesh (uniform root-scale derivative of owner tree_v3 runtime; meshes/materials/textures untouched)",

@@ -12,6 +12,25 @@ import { placedObjectIds, variantSwapTest } from './invariants.ts';
 import { skillIssues, skillStats } from './skills.ts';
 import { scaleIssues, type CreatureMeasure } from './scale.ts';
 import { approvedVariantFilter, familyIssues, variantPool } from './families.ts';
+import { validateLayout, type SpatialReport } from './placement.ts';
+
+/**
+ * The spatial-integrity gate (ADR 0044) as validation issues: ground contact, overlap, clearance, navigation, density
+ * and scale of every placed object of `c.scene`. Errors fail `npm run validate` while `standards.spatial.enforce` is
+ * true (the working standard); setting it false is an explicit legacy mode that demotes spatial errors to warnings.
+ */
+export function spatialIssues(c: Content, report: SpatialReport = validateLayout(c)): Issue[] {
+  const enforce = c.standards.spatial.enforce;
+  return report.issues.map((i) => {
+    const where = i.ref.slot ? `${i.ref.tileId}.${i.ref.slot}` : i.ref.tileId;
+    const demoted = i.severity === 'error' && !enforce;
+    return {
+      severity: demoted ? 'warning' : i.severity,
+      area: `spatial.${i.code}.${where}`,
+      message: demoted ? `${i.message} (demoted: standards.spatial.enforce is off)` : i.message,
+    };
+  });
+}
 
 export type Severity = 'error' | 'warning' | 'info';
 export interface Issue {

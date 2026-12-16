@@ -38,6 +38,12 @@
         "mesh": "assets/environment/tree-lab/tree_v1.fidelity.glb",
         "representation": "mesh",
         "seasonal": false
+      },
+      "placement": {
+        "bounds": { "min": [-2.041, 0, -1.894], "max": [2.041, 3.6, 1.894] },
+        "groundAnchor": [-0.031, 0, 0.417],
+        "footprint2d": { "shape": "circle", "radius": 1.09, "offset": [-0.031, 0.417] },
+        "canopy": { "radius": 2.289, "yMin": 0.9, "yMax": 3.6, "offset": [0.187, 0.026] }
       }
     },
     "hybrid_tree_v2": {
@@ -69,6 +75,12 @@
         "mesh": "assets/environment/tree-lab/tree_v2.fidelity.glb",
         "representation": "mesh",
         "seasonal": false
+      },
+      "placement": {
+        "bounds": { "min": [-1.803, 0, -1.838], "max": [1.803, 3.6, 1.838] },
+        "groundAnchor": [-0.017, 0, 0.127],
+        "footprint2d": { "shape": "circle", "radius": 0.688, "offset": [-0.017, 0.127] },
+        "canopy": { "radius": 2.321, "yMin": 0.9, "yMax": 3.6, "offset": [0.197, -0.074] }
       }
     },
     "hybrid_tree_v3": {
@@ -96,6 +108,12 @@
         "mesh": "assets/environment/tree-lab/tree_v3.fidelity.glb",
         "representation": "mesh",
         "seasonal": false
+      },
+      "placement": {
+        "bounds": { "min": [-1.857, 0, -1.84], "max": [1.857, 3.4, 1.84] },
+        "groundAnchor": [0, 0, 0],
+        "footprint2d": { "shape": "circle", "radius": 0.25, "offset": [0, 0] },
+        "canopy": { "radius": 1.857, "yMin": 0.8, "yMax": 3.4, "offset": [0, 0] }
       }
     },
     "hybrid_tree_v4": {
@@ -127,6 +145,12 @@
         "mesh": "assets/environment/tree-lab/tree_v4.fidelity.glb",
         "representation": "mesh",
         "seasonal": false
+      },
+      "placement": {
+        "bounds": { "min": [-1.503, 0, -1.313], "max": [1.503, 3.6, 1.313] },
+        "groundAnchor": [0.026, 0, 0.275],
+        "footprint2d": { "shape": "circle", "radius": 0.755, "offset": [0.026, 0.275] },
+        "canopy": { "radius": 1.586, "yMin": 0.9, "yMax": 3.6, "offset": [0.081, 0.033] }
       }
     },
     "hybrid_tree_cactus": {
@@ -135,7 +159,7 @@
       "description": "User source: `assets/models_mesh/trees/tree_cactus_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
       "scale": 1,
       "footprint": { "radius": 0.57826, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.0155, 0.272, 0.0172], "radius": 0.4048, "height": 0.544 },
+      "collider": { "shape": "cylinder", "offset": [0.046, 0.611, -0.044], "radius": 0.2, "height": 1.222 },
       "height": 3.4,
       "parts": [],
       "anchors": {
@@ -157,7 +181,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.598, 0, -0.549], "max": [1.087, 1.222, 0.507] },
+        "groundAnchor": [0.046, 0, -0.044],
+        "footprint2d": { "shape": "circle", "radius": 0.2, "offset": [0.046, -0.044] },
+        "canopy": { "radius": 1.41, "yMin": 1.13, "yMax": 3.4, "offset": [0.016, 0.071] }
+      }
     },
     "hybrid_tree_coconut": {
       "label": "Tropical Palm Tree",
@@ -165,7 +195,7 @@
       "description": "User source: `assets/models_mesh/trees/tree_coconut_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
       "scale": 1,
       "footprint": { "radius": 2.13052, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.797, 0.304, 0.8403], "radius": 1.4914, "height": 0.608 },
+      "collider": { "shape": "cylinder", "offset": [-0.858, 0.6115, 0.904], "radius": 0.572, "height": 1.223 },
       "height": 3.8,
       "parts": [],
       "anchors": {
@@ -173,7 +203,7 @@
         "rain-drip_0": { "pos": [-1.1848, 2.5896, -1.0553], "facing": 0, "tags": ["rain-drip"] },
         "snow-cap_0": { "pos": [-0.0784, 3.6485, -1.2548], "facing": 0, "tags": ["snow-accumulation"] },
         "insect-perch_0": { "pos": [-0.9478, 3.0396, -0.8442], "facing": 0, "tags": ["insect-perch"] },
-        "creature-shelter_0": { "pos": [0.9, 0, 0.2], "facing": 0, "tags": ["creature-shelter"] }
+        "creature-shelter_0": { "pos": [-1.308, 0, 0.354], "facing": 0, "tags": ["creature-shelter"] }
       },
       "defaultVariant": "original",
       "variants": { "original": { "label": "Original" } },
@@ -187,7 +217,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.285, 0, 0.274], "max": [-0.307, 1.223, 1.382] },
+        "groundAnchor": [-0.858, 0, 0.904],
+        "footprint2d": { "shape": "circle", "radius": 0.572, "offset": [-0.858, 0.904] },
+        "canopy": { "radius": 2.106, "yMin": 1.11, "yMax": 3.799, "offset": [-0.077, -0.039] }
+      }
     },
     "hybrid_tree_dungeon": {
       "label": "Enchanted Dungeon Crystal Tree",
@@ -217,7 +253,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.848, 0.001, -1.448], "max": [1.847, 3.5, 1.448] },
+        "groundAnchor": [0.033, 0.001, 0.083],
+        "footprint2d": { "shape": "circle", "radius": 1.152, "offset": [0.033, 0.083] },
+        "canopy": { "radius": 2.038, "yMin": 0.876, "yMax": 3.5, "offset": [0.177, -0.043] }
+      }
     },
     "hybrid_tree_grape": {
       "label": "Sea Grape Tree",
@@ -225,7 +267,7 @@
       "description": "User source: `assets/models_mesh/trees/tree_grape_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
       "scale": 1,
       "footprint": { "radius": 1.92398, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.7056, 0.272, 0.2922], "radius": 1.3468, "height": 0.544 },
+      "collider": { "shape": "cylinder", "offset": [-0.644, 0.574, 0.209], "radius": 0.525, "height": 1.148 },
       "height": 3.4,
       "parts": [],
       "anchors": {
@@ -247,7 +289,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.155, 0, -0.228], "max": [-0.272, 1.148, 0.636] },
+        "groundAnchor": [-0.644, 0, 0.209],
+        "footprint2d": { "shape": "circle", "radius": 0.525, "offset": [-0.644, 0.209] },
+        "canopy": { "radius": 1.91, "yMin": 0.787, "yMax": 3.399, "offset": [0.048, -0.272] }
+      }
     },
     "hybrid_tree_hollow": {
       "label": "Enchanted Twisted Hollow Tree",
@@ -255,7 +303,7 @@
       "description": "User source: `assets/models_mesh/trees/tree_hollow_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
       "scale": 1,
       "footprint": { "radius": 2.22627, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0.0272, 0.296, 0.0528], "radius": 1.5584, "height": 0.592 },
+      "collider": { "shape": "cylinder", "offset": [-0.036, 0.653, 0.062], "radius": 1.868, "height": 1.306 },
       "height": 3.7,
       "parts": [],
       "anchors": {
@@ -277,7 +325,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.33, 0, -1.503], "max": [1.516, 1.306, 1.503] },
+        "groundAnchor": [-0.036, 0, 0.062],
+        "footprint2d": { "shape": "circle", "radius": 1.868, "offset": [-0.036, 0.062] },
+        "canopy": { "radius": 2.253, "yMin": 0.838, "yMax": 3.7, "offset": [-0.044, -0.208] }
+      }
     },
     "hybrid_tree_mushroom": {
       "label": "Alien Mushroom Tree Sculptures",
@@ -285,7 +339,7 @@
       "description": "User source: `assets/models_mesh/trees/tree_mushroom_v1.glb`. Blender QA flagged winding/z-fighting in the runtime derivative; geometry was retained unchanged.",
       "scale": 1,
       "footprint": { "radius": 1.69833, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.08, 0.272, 0.412], "radius": 1.1888, "height": 0.544 },
+      "collider": { "shape": "cylinder", "offset": [-0.229, 0.8165, 0.385], "radius": 0.728, "height": 1.633 },
       "height": 3.4,
       "parts": [],
       "anchors": {
@@ -307,7 +361,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.651, 0, -0.5], "max": [1.663, 1.633, 1.026] },
+        "groundAnchor": [-0.229, 0, 0.385],
+        "footprint2d": { "shape": "circle", "radius": 0.728, "offset": [-0.229, 0.385] },
+        "canopy": { "radius": 1.666, "yMin": 1.633, "yMax": 3.4, "offset": [-0.027, 0.081] }
+      }
     },
     "tree_round": {
       "label": "Round Tree",
@@ -745,6 +805,7 @@
     },
     "rock_cluster": {
       "label": "Rock Cluster",
+      "placement": { "scaleRange": [0.4, 1.7] },
       "category": "rock",
       "description": "A soft pebble trio in lavender grey. Mossy variant adds a moss cap.",
       "scale": 1.4,
@@ -1323,7 +1384,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "oak",
       "variants": { "oak": { "label": "Honey Oak", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.643, 0, -0.524], "max": [0.643, 0.435, 0.524] }, "groundAnchor": [0, 0, 0] }
     },
     "wooden_lantern": {
       "label": "Garden Lantern",
@@ -1339,7 +1401,8 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "warm",
       "variants": { "warm": { "label": "Warm Glow", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.081, 0, -0.074], "max": [0.081, 0.741, 0.332] }, "groundAnchor": [0, 0, 0] }
     },
     "spring_waterfall": {
       "label": "Silver Spring Waterfall",
@@ -1367,13 +1430,17 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "mossy",
       "variants": { "mossy": { "label": "Mossy Spring", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.818, -0.08, -0.457], "max": [0.732, 0.901, 0.376] },
+        "groundAnchor": [0, -0.08, 0]
+      }
     },
     "cozy_nest": {
       "label": "Cozy Nest Shelter",
       "category": "decor",
       "description": "Reusable sculpted warm-ivory clay dome shelter topped with sage leaves and a woven golden nest cushion for creature naps.",
-      "scale": 1,
+      "scale": 1.68,
       "footprint": { "radius": 0.46, "blocks": true },
       "collider": { "shape": "box", "offset": [0, 0.44, -0.14], "size": [0.96, 0.88, 0.72] },
       "height": 0.91,
@@ -1391,7 +1458,14 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "ivory",
       "variants": { "ivory": { "label": "Warm Ivory", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.58], "width": 0.55 },
+        "interior": { "size": [0.67, 0.73, 0.45] },
+        "bounds": { "min": [-0.514, 0, -0.51], "max": [0.514, 0.902, 0.51] },
+        "groundAnchor": [0, 0, 0]
+      }
     },
     "mushroom_pastel_cluster": {
       "label": "Pastel Mushroom Cluster",
@@ -1412,7 +1486,8 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "lavender",
       "variants": { "lavender": { "label": "Pastel Lavender", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.247, 0, -0.198], "max": [0.238, 0.3, 0.191] }, "groundAnchor": [0, 0, 0] }
     },
     "dream_flower_cluster": {
       "label": "Dream Flower Cluster",
@@ -1440,7 +1515,8 @@
       "interact": { "observe": true, "shake": true },
       "defaultVariant": "starlight",
       "variants": { "starlight": { "label": "Starlight", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.278, 0, -0.259], "max": [0.276, 0.467, 0.25] }, "groundAnchor": [0, 0, 0] }
     },
     "moonbell_sprout": {
       "label": "Moonbell Sprout",
@@ -1461,7 +1537,8 @@
       "interact": { "observe": false, "shake": true },
       "defaultVariant": "lavender",
       "variants": { "lavender": { "label": "Lavender", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.087, 0, -0.19], "max": [0.144, 0.228, 0.154] }, "groundAnchor": [0, 0, 0] }
     },
     "lavender_berry_bush": {
       "label": "Lavender Berry Tuft",
@@ -1482,7 +1559,8 @@
       "interact": { "observe": false, "shake": true },
       "defaultVariant": "lavender",
       "variants": { "lavender": { "label": "Lavender Berry", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.162, 0, -0.253], "max": [0.16, 0.283, 0.232] }, "groundAnchor": [0, 0, 0] }
     },
     "stepping_stones": {
       "label": "Stepping Stones",
@@ -1498,7 +1576,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "cream",
       "variants": { "cream": { "label": "Warm Cream", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.427, 0, -0.148], "max": [0.414, 0.05, 0.176] }, "groundAnchor": [0, 0, 0] }
     },
     "whisperwood_pine": {
       "label": "Whisperwood Pine",
@@ -1506,7 +1585,7 @@
       "description": "Owner-supplied evergreen pine (`assets/models_mesh/trees/tree_pine _v1.glb`) rendered through its baked 2.5D blended impostor (with `tree_v4.runtime.glb` 3D reference) to meet desktop triangle and memory budgets (ADR 0027 / Bible 15).",
       "scale": 1,
       "footprint": { "radius": 0.25, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "collider": { "shape": "cylinder", "offset": [0.027, 0.6035, 0.257], "radius": 0.22, "height": 1.207 },
       "height": 3.6,
       "parts": [],
       "anchors": {
@@ -1529,7 +1608,13 @@
         "representation": "blend",
         "seasonal": false
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.079, 0, -0.382], "max": [0.677, 1.207, 1.012] },
+        "groundAnchor": [0.027, 0, 0.257],
+        "footprint2d": { "shape": "circle", "radius": 0.22, "offset": [0.027, 0.257] },
+        "canopy": { "radius": 1.565, "yMin": 0.605, "yMax": 3.599, "offset": [0.048, -0.003] }
+      }
     },
     "placeholder_moonbell_tree": {
       "label": "Moonbell Tree (Placeholder)",
@@ -1690,7 +1775,13 @@
       "interact": { "observe": true, "shake": true },
       "defaultVariant": "lavender",
       "variants": { "lavender": { "label": "Moonbell Placeholder", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.75, 0, -0.22], "max": [1.02, 3.35, 0.52] },
+        "groundAnchor": [0, 0, 0],
+        "footprint2d": { "shape": "circle", "radius": 0.24, "offset": [0, 0] },
+        "canopy": { "radius": 1.05, "yMin": 1.8, "yMax": 3.35, "offset": [0.1, 0.12] }
+      }
     },
     "sakura_retreat_tree": {
       "label": "Sakura Retreat Tree (Owner Supplied)",
@@ -1698,7 +1789,7 @@
       "description": "Owner-supplied original `assets/models_mesh/trees/tree_sakura_v1.glb` (tree_v3) reused as the Sakura Retreat landmark. Displayed through its baked 2.5D impostor blended with the runtime 3D tree (`tree_v3.runtime.glb`) to preserve the owner silhouette at habitat budgets; identity, collider, anchors and petal emission never depend on representation.",
       "scale": 1,
       "footprint": { "radius": 0.25, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.22, "height": 1.6 },
+      "collider": { "shape": "cylinder", "offset": [-0.022, 0.5745, 0.556], "radius": 0.22, "height": 1.146 },
       "height": 3.4,
       "parts": [],
       "anchors": {
@@ -1721,10 +1812,21 @@
       },
       "defaultVariant": "original",
       "variants": { "original": { "label": "Owner Sakura (blossom)", "rarity": "common" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.965, 0.001, -0.467], "max": [0.766, 1.147, 1.248] },
+        "groundAnchor": [-0.022, 0.001, 0.556],
+        "footprint2d": { "shape": "circle", "radius": 0.22, "offset": [-0.022, 0.556] },
+        "canopy": { "radius": 2.472, "yMin": 0.778, "yMax": 3.4, "offset": [0.187, -0.024] }
+      }
     },
     "bamboo_spring": {
       "label": "Bamboo Spring",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.558, 0, -0.577], "max": [0.651, 1.385, 0.477] },
+        "groundAnchor": [0, 0, 0]
+      },
       "category": "decor",
       "description": "Reusable bamboo-spout spring: warm beige stone basin with still turquoise water, a nodding bamboo pipe pouring a flowing sheet, foam puffs, pebbles and short bamboo shoots. The south side opens onto the modular stream.",
       "scale": 1,
@@ -1743,10 +1845,10 @@
       "label": "Bamboo Cluster",
       "category": "bush",
       "description": "Reusable clump of three to four segmented pastel bamboo culms with plump leaf sprays and a mossy foot. Sways gently in the shared wind.",
-      "scale": 1,
+      "scale": 0.95,
       "footprint": { "radius": 0.24, "blocks": false },
       "collider": { "shape": "none" },
-      "height": 1.6,
+      "height": 1.64,
       "model": {
         "path": "assets/environment/sakura/bamboo_cluster.glb",
         "metersPerUnit": 1,
@@ -1757,23 +1859,31 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Spring Bamboo" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.313, 0, -0.284], "max": [0.305, 1.639, 0.288] }, "groundAnchor": [0, 0, 0] }
     },
     "sakura_pavilion": {
       "label": "Sakura Pavilion",
       "category": "decor",
       "description": "Reusable open vermilion pavilion: planked deck with front steps, chunky posts and railings, cream plaster back wall, sweeping slate tiled roof with rounded ribs, coral finials and round roof bead.",
-      "scale": 1,
+      "scale": 1.12,
       "footprint": { "radius": 0.58, "blocks": true },
       "collider": { "shape": "box", "offset": [0, 0.48, 0.02], "size": [1.18, 0.96, 0.98] },
-      "height": 1.75,
+      "height": 1.77,
       "model": { "path": "assets/environment/sakura/sakura_pavilion.glb", "metersPerUnit": 1 },
       "anchors": { "observe": { "pos": [0, 0, 0.84], "facing": 180, "tags": ["observe", "pavilion"] } },
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Vermilion & Slate" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.84], "width": 0.7 },
+        "interior": { "size": [0.83, 1.4, 0.59] },
+        "bounds": { "min": [-0.846, 0, -0.747], "max": [0.846, 1.77, 0.803] },
+        "groundAnchor": [0, 0, 0]
+      }
     },
     "stone_lantern": {
       "label": "Stone Garden Lantern",
@@ -1789,7 +1899,8 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Warm Stone" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.26, 0, -0.256], "max": [0.267, 1.056, 0.256] }, "groundAnchor": [0, 0, 0] }
     },
     "vermilion_bridge": {
       "label": "Vermilion Crossing Bridge",
@@ -1813,7 +1924,8 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Vermilion Lacquer" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.652, 0, -0.533], "max": [0.652, 0.435, 0.533] }, "groundAnchor": [0, 0, 0] }
     },
     "zen_sand_garden": {
       "label": "Zen Sand Garden",
@@ -1829,7 +1941,8 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Raked Cream Sand" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.87, 0, -0.87], "max": [0.87, 0.62, 0.87] }, "groundAnchor": [0, 0, 0] }
     },
     "koi_pond_life": {
       "label": "Koi & Lily Pond Life",
@@ -1846,13 +1959,14 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Koi & Lily" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.61, 0, -0.45], "max": [0.551, 0.097, 0.433] }, "groundAnchor": [0, 0, 0] }
     },
     "cozy_tea_hut": {
       "label": "Cozy Retreat Tea Hut",
       "category": "decor",
       "description": "Reusable open honey-wood retreat nook: plump cushioned daybed inside a warm timber alcove, slanted dusty-coral plank roof, hanging paper lantern and mossy foot. Provides rest, sleep, shelter and shade anchors.",
-      "scale": 1,
+      "scale": 1.32,
       "footprint": { "radius": 0.64, "blocks": true },
       "collider": { "shape": "box", "offset": [0, 0.52, 0.04], "size": [1.26, 0.9, 1] },
       "height": 1.18,
@@ -1865,7 +1979,14 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Honey Wood & Coral" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.82], "width": 0.6 },
+        "interior": { "size": [0.88, 0.94, 0.6] },
+        "bounds": { "min": [-0.781, 0, -0.7], "max": [0.782, 1.197, 0.7] },
+        "groundAnchor": [0, 0, 0]
+      }
     },
     "sakura_blossom_cluster": {
       "label": "Sakura Blossom Cluster",
@@ -1885,7 +2006,8 @@
       "defaultVariant": "blush",
       "variants": { "blush": { "label": "Blush Blossom" } },
       "status": "provisional",
-      "parts": []
+      "parts": [],
+      "placement": { "bounds": { "min": [-0.283, 0, -0.191], "max": [0.3, 0.355, 0.235] }, "groundAnchor": [0, 0, 0] }
     },
     "sakura_moss_mound": {
       "label": "Sage Moss Mound",
@@ -1904,7 +2026,8 @@
       "interact": { "observe": false, "shake": true },
       "defaultVariant": "sage",
       "variants": { "sage": { "label": "Sage Moss" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.239, 0, -0.169], "max": [0.241, 0.296, 0.173] }, "groundAnchor": [0, 0, 0] }
     },
     "sakura_garden_rocks": {
       "label": "Garden Boulder Pair",
@@ -1919,7 +2042,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "mossy",
       "variants": { "mossy": { "label": "Mossy Boulder Pair" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.272, 0, -0.176], "max": [0.276, 0.319, 0.192] }, "groundAnchor": [0, 0, 0] }
     },
     "sakura_ornamental_tree": {
       "label": "Owner Sakura — Ornamental Accent",
@@ -1927,7 +2051,7 @@
       "description": "Owner-supplied Sakura (assets/models_mesh/trees/tree_sakura_v1.glb) as a small garden accent: a uniform-scale derivative of the existing owner runtime tree_v3 (tree_sakura_ornamental.runtime.glb), preserving every mesh, material, texture and animation channel. No Sakura tree geometry was generated. Collision is only the small trunk so creatures can walk beneath the blossom canopy.",
       "scale": 1,
       "footprint": { "radius": 0.12, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0, 0.28, 0], "radius": 0.085, "height": 0.5 },
+      "collider": { "shape": "cylinder", "offset": [-0.008, 0.25, 0.19], "radius": 0.1, "height": 0.5 },
       "height": 1.16,
       "parts": [],
       "anchors": {},
@@ -1946,7 +2070,13 @@
       },
       "defaultVariant": "blossom",
       "variants": { "blossom": { "label": "Owner Sakura — Ornamental" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.329, 0, -0.159], "max": [0.261, 0.391, 0.426] },
+        "groundAnchor": [-0.008, 0, 0.19],
+        "footprint2d": { "shape": "circle", "radius": 0.1, "offset": [-0.008, 0.19] },
+        "canopy": { "radius": 0.844, "yMin": 0.266, "yMax": 1.16, "offset": [0.064, -0.008] }
+      }
     },
     "hybrid_tree_crystal": {
       "label": "Glowing Crystal Tree in Indigo Bloom",
@@ -1977,7 +2107,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-2.053, 0, -1.057], "max": [2.053, 3.5, 1.057] },
+        "groundAnchor": [-0.291, 0, 0.154],
+        "footprint2d": { "shape": "circle", "radius": 1.253, "offset": [-0.291, 0.154] },
+        "canopy": { "radius": 2.098, "yMin": 0.876, "yMax": 3.5, "offset": [0.021, -0.062] }
+      }
     },
     "hybrid_tree_frozen": {
       "label": "Frozen Crystal Weeping Willow",
@@ -1985,7 +2121,7 @@
       "description": "Owner source: `assets/models_mesh/trees/tree_frozen_v1.glb`; owner reference Frozen Crystal Weeping Willow. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
       "scale": 1,
       "footprint": { "radius": 0.99915, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.1974, 0.296, 0.3148], "radius": 0.6994, "height": 0.592 },
+      "collider": { "shape": "cylinder", "offset": [-0.219, 0.888, 0.253], "radius": 0.6994, "height": 1.776 },
       "height": 3.7,
       "parts": [],
       "anchors": {
@@ -2008,7 +2144,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.3, 0, -1.175], "max": [1.291, 1.776, 1.265] },
+        "groundAnchor": [-0.219, 0, 0.253],
+        "footprint2d": { "shape": "circle", "radius": 0.6994, "offset": [-0.219, 0.253] },
+        "canopy": { "radius": 2.004, "yMin": 0.921, "yMax": 3.699, "offset": [-0.078, -0.029] }
+      }
     },
     "hybrid_tree_molten": {
       "label": "Molten Crystal Tree",
@@ -2016,7 +2158,7 @@
       "description": "Owner source: `assets/models_mesh/trees/tree_molten_v1.glb`; owner reference Molten Crystal Tree. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
       "scale": 1,
       "footprint": { "radius": 1.22624, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.0483, 0.28, 0.0778], "radius": 0.8584, "height": 0.56 },
+      "collider": { "shape": "cylinder", "offset": [-0.009, 0.851, 0.044], "radius": 1.18, "height": 1.702 },
       "height": 3.5,
       "parts": [],
       "anchors": {
@@ -2039,7 +2181,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.128, 0, -1.054], "max": [1.024, 1.702, 1.054] },
+        "groundAnchor": [-0.009, 0, 0.044],
+        "footprint2d": { "shape": "circle", "radius": 1.18, "offset": [-0.009, 0.044] },
+        "canopy": { "radius": 1.843, "yMin": 1.009, "yMax": 3.5, "offset": [0.123, -0.143] }
+      }
     },
     "hybrid_tree_streampunk": {
       "label": "Steampunk Gear Tree with Amber Cores",
@@ -2070,7 +2218,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.878, 0.001, -1.13], "max": [1.878, 3.399, 1.131] },
+        "groundAnchor": [-0.277, 0.001, 0.261],
+        "footprint2d": { "shape": "circle", "radius": 1.034, "offset": [-0.277, 0.261] },
+        "canopy": { "radius": 1.946, "yMin": 0.851, "yMax": 3.399, "offset": [-0.012, 0.133] }
+      }
     },
     "hybrid_tree_tropiary": {
       "label": "Cubic Green Topiary Tree",
@@ -2078,7 +2232,7 @@
       "description": "Owner source: `assets/models_mesh/trees/tree_tropiary_v1.glb`; owner reference Low-Poly Cubic Green Topiary Tree. Runtime mesh is a non-destructive meshopt derivative of the untouched raw owner GLB.",
       "scale": 1,
       "footprint": { "radius": 0.27669, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [-0.065, 0.304, -0.053], "radius": 0.1937, "height": 0.608 },
+      "collider": { "shape": "cylinder", "offset": [-0.071, 0.8305, -0.058], "radius": 0.271, "height": 1.661 },
       "height": 3.8,
       "parts": [],
       "anchors": {
@@ -2101,7 +2255,13 @@
         "basis": "reference-image theme; not a rarity or placement assignment",
         "status": "provisional"
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.462, 0, -0.498], "max": [0.172, 1.661, 0.248] },
+        "groundAnchor": [-0.071, 0, -0.058],
+        "footprint2d": { "shape": "circle", "radius": 0.271, "offset": [-0.071, -0.058] },
+        "canopy": { "radius": 1.348, "yMin": 1.218, "yMax": 3.8, "offset": [-0.039, -0.101] }
+      }
     },
     "autumn_maple_tree": {
       "label": "Amber Maple (Owner Supplied)",
@@ -2109,7 +2269,7 @@
       "description": "Owner-supplied Stylized Autumn Maple `assets/models_mesh/trees/tree_maple_v1.glb` reused unchanged as the hero landmark of Amber Maple Grove. Displayed through its existing baked tree_v2 impostor blended with the owner runtime 3D mesh; the tree sheds pooled autumn leaves (no per-leaf physics) and its trunk-only collider leaves the root flare walkable. No replacement tree geometry was authored.",
       "scale": 1,
       "footprint": { "radius": 0.26, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.24, "height": 1.6 },
+      "collider": { "shape": "cylinder", "offset": [0.044, 0.6075, 0.12], "radius": 0.24, "height": 1.215 },
       "height": 3.6,
       "parts": [],
       "anchors": {
@@ -2133,7 +2293,13 @@
         "representation": "blend",
         "seasonal": false
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.634, 0, -0.554], "max": [0.66, 1.215, 0.734] },
+        "groundAnchor": [0.044, 0, 0.12],
+        "footprint2d": { "shape": "circle", "radius": 0.24, "offset": [0.044, 0.12] },
+        "canopy": { "radius": 2.322, "yMin": 1.105, "yMax": 3.6, "offset": [0.226, -0.098] }
+      }
     },
     "autumn_golden_tree": {
       "label": "Golden Maple (Owner Supplied)",
@@ -2141,7 +2307,7 @@
       "description": "The same owner-supplied Stylized Autumn Maple `assets/models_mesh/trees/tree_maple_v1.glb` (via tree_v2 recipe/runtime blend) reused for the golden grove of Autumn Woodland; only the emitted leaf-fall palette is weighted toward gold/amber. Owner geometry, textures and silhouette are untouched; no new tree geometry.",
       "scale": 1,
       "footprint": { "radius": 0.26, "blocks": true },
-      "collider": { "shape": "cylinder", "offset": [0, 0.8, 0], "radius": 0.24, "height": 1.6 },
+      "collider": { "shape": "cylinder", "offset": [0.044, 0.6075, 0.12], "radius": 0.24, "height": 1.215 },
       "height": 3.6,
       "parts": [],
       "anchors": {
@@ -2165,10 +2331,21 @@
         "representation": "blend",
         "seasonal": false
       },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.634, 0, -0.554], "max": [0.66, 1.215, 0.734] },
+        "groundAnchor": [0.044, 0, 0.12],
+        "footprint2d": { "shape": "circle", "radius": 0.24, "offset": [0.044, 0.12] },
+        "canopy": { "radius": 2.322, "yMin": 1.105, "yMax": 3.6, "offset": [0.226, -0.098] }
+      }
     },
     "woodland_waterfall": {
       "label": "Woodland Rock Waterfall",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.557, 0, -0.445], "max": [0.568, 1.301, 0.445] },
+        "groundAnchor": [0, 0, 0]
+      },
       "category": "decor",
       "description": "Reusable rounded-boulder waterfall for spring tiles: stacked lavender-grey rocks, a flowing water sheet with shader scroll, warm foam at the impact pool, orange/gold leaf tufts and tiny yellow flowers.",
       "scale": 1,
@@ -2205,13 +2382,14 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Rustic Timber & Rope" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.652, 0, -0.533], "max": [0.652, 0.435, 0.533] }, "groundAnchor": [0, 0, 0] }
     },
     "hollow_log_retreat": {
       "label": "Hollow Log Retreat",
       "category": "decor",
       "description": "Reusable rounded hollow log den: thick bark rim, dark cozy interior with a cream cushion, coral checked blanket, bolster and warm hanging lantern; moss and red-capped mushrooms outside. Rest and observe anchors sit in front of the log opening, while the solid collider covers the log body behind them.",
-      "scale": 1,
+      "scale": 1.55,
       "footprint": { "radius": 0.68, "blocks": true },
       "collider": { "shape": "box", "offset": [0, 0.48, -0.1], "size": [1.22, 0.86, 0.72] },
       "height": 0.98,
@@ -2224,7 +2402,14 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Cozy Hollow Log" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.72], "width": 0.5 },
+        "interior": { "size": [0.85, 0.78, 0.45] },
+        "bounds": { "min": [-0.663, 0, -0.483], "max": [0.677, 0.984, 0.486] },
+        "groundAnchor": [0, 0, 0]
+      }
     },
     "lantern_post": {
       "label": "Woodland Lantern Post",
@@ -2240,7 +2425,8 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Warm Hanging Lantern" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.223, 0, -0.142], "max": [0.225, 1.101, 0.257] }, "groundAnchor": [0, 0, 0] }
     },
     "pumpkin_patch": {
       "label": "Harvest Pumpkin Patch",
@@ -2256,7 +2442,8 @@
       "interact": { "observe": true, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Three Pumpkins & Vines" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.409, 0, -0.306], "max": [0.409, 0.439, 0.306] }, "groundAnchor": [0, 0, 0] }
     },
     "rustic_fence": {
       "label": "Rustic Split-Rail Fence",
@@ -2271,7 +2458,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Low Split Rail" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.421, 0, -0.067], "max": [0.421, 0.306, 0.067] }, "groundAnchor": [0, 0, 0] }
     },
     "tree_stump": {
       "label": "Cut Tree Stump",
@@ -2286,7 +2474,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Caramel Bark & Cream Rings" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.228, 0, -0.207], "max": [0.228, 0.372, 0.207] }, "groundAnchor": [0, 0, 0] }
     },
     "fallen_branch": {
       "label": "Fallen Maple Branch",
@@ -2301,7 +2490,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Mossy Branch & Leaves" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.415, 0, -0.15], "max": [0.415, 0.234, 0.15] }, "groundAnchor": [0, 0, 0] }
     },
     "woodland_mushrooms": {
       "label": "Woodland Toadstool Cluster",
@@ -2316,7 +2506,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Red-Cap Toadstools" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.188, 0, -0.171], "max": [0.188, 0.299, 0.171] }, "groundAnchor": [0, 0, 0] }
     },
     "acorn_forage": {
       "label": "Acorn Forage",
@@ -2331,7 +2522,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Acorns & Oak Leaves" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.219, 0, -0.181], "max": [0.219, 0.236, 0.181] }, "groundAnchor": [0, 0, 0] }
     },
     "autumn_rocks": {
       "label": "Autumn Boulder Group",
@@ -2346,7 +2538,8 @@
       "interact": { "observe": false, "shake": false },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Soft Lavender Boulders" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.324, 0, -0.251], "max": [0.324, 0.277, 0.251] }, "groundAnchor": [0, 0, 0] }
     },
     "autumn_bush": {
       "label": "Autumn Leaf Bush",
@@ -2373,10 +2566,16 @@
       "interact": { "observe": false, "shake": true },
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Amber, Gold & Coral" } },
-      "status": "provisional"
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.298, 0, -0.258], "max": [0.298, 0.583, 0.258] }, "groundAnchor": [0, 0, 0] }
     },
     "autumn_leaf_pile": {
       "label": "Scattered Leaf Pile",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.265, 0, -0.215], "max": [0.265, 0.052, 0.215] },
+        "groundAnchor": [0, 0, 0]
+      },
       "category": "decor",
       "description": "Reusable low flat pile of rounded amber, gold and coral leaves for paths and open grass; passable ground dressing that adds to the habitat leaf-litter read.",
       "scale": 1,
@@ -2392,6 +2591,11 @@
     },
     "cattail_reeds": {
       "label": "Cattail & Reed Clump",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.205, 0, -0.156], "max": [0.205, 0.62, 0.156] },
+        "groundAnchor": [0, 0, 0]
+      },
       "category": "bush",
       "description": "Reusable soft pond-side clump of slender green reeds with three brown cattail heads and tiny cream flowers; sways in the shared wind, passable at the water edge.",
       "scale": 1,
@@ -2409,6 +2613,852 @@
       "defaultVariant": "classic",
       "variants": { "classic": { "label": "Reeds & Cattails" } },
       "status": "provisional"
+    },
+    "lagoon_coral_branch": {
+      "label": "Rosy Branching Coral",
+      "placement": {
+        "surfaces": ["water"],
+        "scaleRange": [0.25, 1.7],
+        "bounds": { "min": [-0.118, 0, -0.103], "max": [0.118, 0.295, 0.103] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "decor",
+      "description": "Reusable H04 rounded finger-coral cluster: plump pastel pink and rose branches with soft peach tips. Gentle shared-wind sway; passable small reef decoration.",
+      "scale": 1,
+      "footprint": { "radius": 0.17, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.3,
+      "parts": [],
+      "sway": { "amount": 0.016, "speed": 0.52 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/coral_lagoon/lagoon_coral_branch.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["coral_pink", "coral_rose", "coral_peach"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Rose Coral" } },
+      "status": "provisional"
+    },
+    "lagoon_coral_fan": {
+      "label": "Lilac Sea Fan Coral",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.2, 0, -0.07], "max": [0.2, 0.435, 0.07] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "decor",
+      "description": "Reusable H04 fan-shaped coral of rounded radiating lavender and lilac lobes with a fine rose accent. Passable reef decoration with subtle shared-wind sway.",
+      "scale": 1,
+      "footprint": { "radius": 0.22, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.44,
+      "parts": [],
+      "sway": { "amount": 0.018, "speed": 0.56 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/coral_lagoon/lagoon_coral_fan.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["coral_lilac", "coral_lavender", "coral_rose", "coral_peach", "coral_aqua"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lilac & Rose Fan" } },
+      "status": "provisional"
+    },
+    "lagoon_coral_brain": {
+      "label": "Mint Brain Coral",
+      "placement": {
+        "surfaces": ["water"],
+        "scaleRange": [0.25, 1.7],
+        "bounds": { "min": [-0.152, 0, -0.138], "max": [0.152, 0.217, 0.138] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "decor",
+      "description": "Reusable H04 plump domed brain coral with meandering pastel mint, aqua and golden grooves. Passable reef ornament.",
+      "scale": 1,
+      "footprint": { "radius": 0.16, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.22,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_coral_brain.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Mint & Aqua" } },
+      "status": "provisional"
+    },
+    "lagoon_seagrass": {
+      "label": "Lagoon Seagrass Tuft",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.206, 0, -0.06], "max": [0.206, 0.425, 0.06] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "flower",
+      "description": "Reusable H04 lush cluster of plump tapered seagrass ribbons arcing from a small base in fresh sunlit green to deeper teal. Passable marine vegetation that sways in the shared wind field.",
+      "scale": 1,
+      "footprint": { "radius": 0.23, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.44,
+      "parts": [],
+      "sway": { "amount": 0.05, "speed": 0.86 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/coral_lagoon/lagoon_seagrass.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["seaweed_a", "seaweed_b", "seaweed_c"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lagoon Greens" } },
+      "status": "provisional"
+    },
+    "lagoon_shell_scatter": {
+      "label": "Seashell Trio Scatter",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.275, 0, -0.144], "max": [0.275, 0.152, 0.145] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "decor",
+      "description": "Reusable H04 pastel matte-ceramic shell arrangement: a ridged pink scallop, a spiral conch and a small blush clam for beaches, pools and retreat edges.",
+      "scale": 1,
+      "footprint": { "radius": 0.27, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.16,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0, 0, 0.31], "facing": 180, "tags": ["observe", "shells", "seashell"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_shell_scatter.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Pink, Peach & Pearl" } },
+      "status": "provisional"
+    },
+    "lagoon_starfish": {
+      "label": "Sunlit Sea Star",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.118, 0, -0.114], "max": [0.118, 0.082, 0.114] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "decor",
+      "description": "Reusable H04 plump rounded five-arm sea star in coral, peach and golden tones, resting on warm sand or a tide pool rim.",
+      "scale": 1,
+      "footprint": { "radius": 0.13, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.09,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0, 0, 0.22], "facing": 180, "tags": ["observe", "starfish"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_starfish.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Coral Gold" } },
+      "status": "provisional"
+    },
+    "lagoon_driftwood": {
+      "label": "Weathered Driftwood",
+      "category": "decor",
+      "description": "Reusable H04 sun-bleached, worn-round driftwood branch with two soft stubs and smooth pale ends. Solid low coastal log.",
+      "scale": 1,
+      "footprint": { "radius": 0.38, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.1, 0], "size": [0.74, 0.2, 0.3] },
+      "height": 0.205,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_driftwood.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Sun-Bleached Tan" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.365, 0, -0.156], "max": [0.365, 0.2, 0.156] }, "groundAnchor": [0, 0, 0] }
+    },
+    "lagoon_coastal_rocks": {
+      "label": "Lavender Coastal Boulders",
+      "category": "rock",
+      "description": "Reusable H04 sculptural coastal rock cluster: plump lavender-grey rounded boulders stacked into a low readable formation with a restrained seafoam tide-algae accent. Solid collider.",
+      "scale": 1,
+      "footprint": { "radius": 0.47, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.2, 0], "radius": 0.36, "height": 0.38 },
+      "height": 0.41,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_coastal_rocks.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lavender Shore Stone" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.452, 0, -0.315], "max": [0.452, 0.402, 0.315] }, "groundAnchor": [0, 0, 0] }
+    },
+    "lagoon_sea_arch": {
+      "label": "Sculpted Coastal Sea Arch",
+      "category": "decor",
+      "description": "Reusable H04 hero natural rock arch: chunky rounded lavender-grey coastal boulders forming two legs and a thick weathered bridge over an open tide-pool window, with soft seafoam algae on the ledges. Placed on a tide pool as a wave-worn landmark; solid collider.",
+      "scale": 1,
+      "footprint": { "radius": 0.7, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.5, 0], "size": [1.22, 0.95, 0.54] },
+      "height": 1.02,
+      "onWater": true,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0.76, 0.08, 0.3], "facing": 240, "tags": ["observe", "sea-arch", "rock"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_sea_arch.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lavender Stone & Seafoam" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.675, 0, -0.257], "max": [0.675, 1.009, 0.257] }, "groundAnchor": [0, 0, 0] }
+    },
+    "lagoon_pier": {
+      "label": "Rope-Rail Lagoon Pier",
+      "category": "decor",
+      "description": "Reusable H04 wooden coastal pier: rounded honey-wood planks on stout capped posts, sagging tan rope rails and a coral-cream lifebuoy. True walkable deck over seawater with invisible side guard rails and open ends.",
+      "scale": 1,
+      "footprint": { "radius": 0.8, "blocks": false },
+      "collider": { "shape": "none" },
+      "walkableDeck": {
+        "offset": [0, 0.16, 0],
+        "size": [1.28, 0.065, 0.74],
+        "arch": 0,
+        "railHeight": 0.24,
+        "railThickness": 0.045,
+        "surface": "wood"
+      },
+      "height": 0.29,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_pier.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Honey Oak & Lifebuoy" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.642, 0, -0.477], "max": [0.642, 0.289, 0.477] }, "groundAnchor": [0, 0, 0] }
+    },
+    "lagoon_seashell_retreat": {
+      "label": "Pink Scallop Seashell Retreat",
+      "category": "decor",
+      "description": "Reusable H04 cozy hero shelter: a giant fluted blush-pink scallop shell opens toward the viewer onto a cream lamplit interior with plush cushion and warm hanging globe. Creatures can rest at the shell mouth and observe from the front; solid sculpted collider.",
+      "scale": 1.52,
+      "footprint": { "radius": 0.7, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.52, -0.12], "size": [1.17, 0.95, 0.68] },
+      "height": 1,
+      "parts": [],
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.74], "facing": 0, "tags": ["rest", "sleep", "shelter", "shade", "seashell"] },
+        "observe": { "pos": [0, 0, 0.9], "facing": 180, "tags": ["observe", "seashell", "shelter"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/coral_lagoon/lagoon_seashell_retreat.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Blush Scallop & Pearl" } },
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.74], "width": 0.55 },
+        "interior": { "size": [0.82, 0.76, 0.44] },
+        "bounds": { "min": [-0.638, 0, -0.431], "max": [0.638, 1.107, 0.431] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "frost_snow_mound": {
+      "label": "Soft Snow Drifts",
+      "category": "decor",
+      "description": "Reusable plump snow pillow cluster with two tucked smaller lobes and cool under-shading. Passable winter drift to soften terraces, paths and plaza edges.",
+      "scale": 1,
+      "footprint": { "radius": 0.34, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.27,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_snow_mound.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Soft Snow Pillows" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.333, 0, -0.217], "max": [0.333, 0.269, 0.217] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_snow_pavers": {
+      "label": "Snow-dusted Stone Trail",
+      "category": "decor",
+      "description": "Reusable natural alpine pathway: five flat rounded lavender-grey stone pavers meander through tiny soft snow dustings. Passable, with no gameplay effect.",
+      "scale": 1,
+      "footprint": { "radius": 0.34, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.065,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_snow_pavers.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lavender Stone & Snow" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.322, 0, -0.183], "max": [0.322, 0.065, 0.183] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_snowcap_rocks": {
+      "label": "Snow-capped Alpine Boulders",
+      "category": "rock",
+      "description": "Four plump cool lavender-grey alpine boulders huddled together beneath thick rounded snow pillows. Solid low rock cluster for grove, lake shore and retreat edges.",
+      "scale": 1,
+      "footprint": { "radius": 0.34, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.15, 0], "radius": 0.29, "height": 0.3 },
+      "height": 0.364,
+      "parts": [],
+      "interact": { "observe": false, "shake": true },
+      "model": { "path": "assets/environment/frostveil/frost_snowcap_rocks.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Slate & Fresh Snow" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.318, 0, -0.222], "max": [0.318, 0.364, 0.222] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_berry_tuft": {
+      "label": "Winterberry Snow Tuft",
+      "category": "flower",
+      "description": "Low cozy winter shrub with plump deep and soft sage evergreen pads, tiny snow pillows and a sprinkling of coral-red frosted berries. Passable seasonal accent.",
+      "scale": 1,
+      "footprint": { "radius": 0.19, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.2,
+      "parts": [],
+      "sway": { "amount": 0.012, "speed": 0.55 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/frostveil/frost_berry_tuft.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["frost_pine_deep", "frost_pine_mid", "frost_holly"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Evergreen & Winterberry" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.177, 0, -0.141], "max": [0.177, 0.189, 0.141] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_crystal_cluster": {
+      "label": "Rounded Ice Crystal Cluster",
+      "category": "decor",
+      "description": "Sculptural translucent-looking aqua and blue ceramic ice spires with smaller lilac shards leaning around a plump central crystal. Soft bevels, passable decorative landmark accent.",
+      "scale": 1,
+      "footprint": { "radius": 0.25, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.476,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0, 0, 0.29], "facing": 180, "tags": ["observe", "ice", "crystal"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_crystal_cluster.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Aqua, Blue & Lilac" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.247, 0, -0.2], "max": [0.247, 0.476, 0.2] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_wooden_sled": {
+      "label": "Alpine Wooden Sled",
+      "category": "decor",
+      "description": "Warm rounded wooden alpine sled with curls on its runners, timber slats and a little rope pull. Decorative and passable, purely a snowy-slope prop.",
+      "scale": 1,
+      "footprint": { "radius": 0.3, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.188,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_wooden_sled.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Warm Timber & Rope" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.298, 0, -0.125], "max": [0.298, 0.187, 0.125] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_bench": {
+      "label": "Snow-Capped Alpine Bench",
+      "category": "decor",
+      "description": "Rounded warm timber village bench with a plump pillow of fresh snow on its seat and arms. Solid low seating prop with a creature rest anchor just in front.",
+      "scale": 1,
+      "footprint": { "radius": 0.35, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.19, 0], "size": [0.66, 0.36, 0.29] },
+      "height": 0.395,
+      "parts": [],
+      "anchors": { "rest": { "pos": [0, 0, 0.23], "facing": 180, "tags": ["rest", "bench", "shade"] } },
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_bench.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Winter Timber & Snow" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.342, 0, -0.154], "max": [0.342, 0.394, 0.154] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_hearth_base": {
+      "label": "Village Hearth Fire Ring",
+      "category": "decor",
+      "description": "Cozy alpine stone fire ring with crossed bark logs and warm coals. Runtime hearth supplies gentle animated layered flames, sparse rising embers, subtle smoke and soft amber light; the ring is solid and has a nearby creature rest anchor.",
+      "scale": 1,
+      "footprint": { "radius": 0.26, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.07, 0], "radius": 0.245, "height": 0.14 },
+      "height": 0.148,
+      "hearth": { "intensity": 1.05, "radius": 1.45, "height": 0.11, "flames": 3, "embers": 10, "smoke": 4 },
+      "parts": [],
+      "anchors": {
+        "rest": { "pos": [0.4, 0, 0.4], "facing": 225, "tags": ["rest", "warm", "hearth", "fire", "shelter"] },
+        "observe": { "pos": [0.44, 0, 0.32], "facing": 220, "tags": ["observe", "hearth", "fire"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_hearth_base.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Amber Hearth" } },
+      "status": "provisional",
+      "placement": {
+        "category": "decor",
+        "bounds": { "min": [-0.278, 0, -0.271], "max": [0.278, 0.147, 0.271] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "frost_lantern_post": {
+      "label": "Snow-Capped Village Lantern",
+      "category": "decor",
+      "description": "Warm timber alpine lamp post with stone foot, little snowy cap and hanging amber lantern panes. Solid; a subtle shared emissive night glow lights the plaza.",
+      "scale": 1,
+      "footprint": { "radius": 0.18, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.38, 0], "radius": 0.075, "height": 0.72 },
+      "height": 0.76,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0.26, 0, 0.22], "facing": 250, "tags": ["observe", "lantern", "warm"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_lantern_post.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Warm Amber Lantern" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.207, 0, -0.107], "max": [0.207, 0.759, 0.107] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_plaza_gateway": {
+      "label": "Snowy Timber Plaza Gateway",
+      "category": "decor",
+      "description": "Cozy small market-style gateway with timber posts, stone feet, a rounded snow-capped pitched roof and warm centre accent. Passable through its open middle as a framing landmark.",
+      "scale": 1,
+      "footprint": { "radius": 0.4, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.815,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_plaza_gateway.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Timber & Thick Snow" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.392, 0, -0.137], "max": [0.392, 0.815, 0.137] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_crystal_cliff": {
+      "label": "Snow-Covered Crystal Cliff",
+      "category": "decor",
+      "description": "Hero rounded alpine outcrop: tiered lavender-grey boulders with thick snow pillows and an integrated cluster of large translucent-looking blue, aqua and lilac ice crystals. Sculptural solid formation for the raised Crystal Cliff terrace.",
+      "scale": 1,
+      "footprint": { "radius": 0.6, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.48, 0], "size": [0.98, 0.88, 0.64] },
+      "height": 1.118,
+      "parts": [],
+      "anchors": {
+        "observe": { "pos": [0.72, 0.01, 0.22], "facing": 245, "tags": ["observe", "crystal", "ice", "cliff"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_crystal_cliff.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Lavender Stone & Ice Crystals" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.566, 0, -0.397], "max": [0.566, 1.117, 0.397] }, "groundAnchor": [0, 0, 0] }
+    },
+    "frost_alpine_cottage": {
+      "label": "Cozy Glowing Alpine Cottage",
+      "category": "decor",
+      "description": "Hero warm village cottage: cream plaster and rounded timber gables under thick sculpted snow blankets, snow-capped chimney, glowing amber windows and arched timber door, little lantern and festive evergreen/berry accents. Solid walls; heated shelter observe/rest anchors at the clear front entrance.",
+      "scale": 1,
+      "footprint": { "radius": 0.62, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.51, -0.065], "size": [1.04, 0.99, 0.74] },
+      "height": 1.165,
+      "parts": [],
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.7], "facing": 0, "tags": ["rest", "sleep", "shelter", "warm", "cottage", "shade"] },
+        "observe": { "pos": [0, 0, 0.75], "facing": 180, "tags": ["observe", "cottage", "window", "warm"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_alpine_cottage.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Snow-laden Timber & Hearthlight" } },
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.7], "width": 0.55 },
+        "interior": { "size": [0.73, 0.93, 0.52] },
+        "bounds": { "min": [-0.597, 0, -0.471], "max": [0.597, 1.165, 0.471] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "frost_igloo_retreat": {
+      "label": "Warm Snow-Block Igloo Retreat",
+      "category": "decor",
+      "description": "Hero rounded igloo domed from soft snow-course blocks with an arched glowing tunnel entrance, warm amber interior and golden cushion, paw-print emblem and little ceramic chew-bone bowl. Solid walls with a cozy rest anchor at the mouth; warm interior lamp uses shared emissive material.",
+      "scale": 1,
+      "footprint": { "radius": 0.59, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.4, -0.09], "size": [0.99, 0.8, 0.66] },
+      "height": 0.888,
+      "parts": [],
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.66], "facing": 0, "tags": ["rest", "sleep", "shelter", "warm", "igloo", "shade"] },
+        "observe": { "pos": [0, 0, 0.76], "facing": 180, "tags": ["observe", "igloo", "shelter", "warm"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/frostveil/frost_igloo_retreat.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Snow Blocks & Amber Glow" } },
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.66], "width": 0.5 },
+        "interior": { "size": [0.69, 0.71, 0.46] },
+        "bounds": { "min": [-0.593, 0, -0.516], "max": [0.593, 0.888, 0.516] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "frost_alpine_pine": {
+      "label": "Snow-Dusted Tiered Alpine Pine",
+      "category": "tree",
+      "description": "H05 display registration of the owner-supplied Stylized Layered Evergreen Pine (tree_pine _v1.glb), reusing the existing optimized tree_v4.runtime.glb mesh unchanged. No generated tree geometry and no legacy autumn leaf emission; standard PB_WEATHER material accumulation reads the accumulated snow mantle.",
+      "scale": 1,
+      "footprint": { "radius": 0.28, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0.027, 0.6035, 0.257], "radius": 0.22, "height": 1.207 },
+      "height": 3.6,
+      "parts": [],
+      "anchors": {
+        "rest_front": { "pos": [0, 0, 0.75], "facing": 0, "tags": ["rest", "shade", "tree"] },
+        "rest_back": { "pos": [0, 0, -0.75], "facing": 180, "tags": ["rest", "shade", "tree"] },
+        "perch": { "pos": [0, 3.4, 0], "facing": 0, "tags": ["perch"] }
+      },
+      "interact": { "observe": false, "shake": true },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_v4.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Owner Original" } },
+      "habitatThemes": {
+        "habitats": ["winter"],
+        "basis": "owner layered evergreen pine visually suits a snowy winter grove",
+        "status": "provisional"
+      },
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-1.079, 0, -0.382], "max": [0.677, 1.207, 1.012] },
+        "groundAnchor": [0.027, 0, 0.257],
+        "footprint2d": { "shape": "circle", "radius": 0.22, "offset": [0.027, 0.257] },
+        "canopy": { "radius": 1.565, "yMin": 0.605, "yMax": 3.599, "offset": [0.048, -0.003] }
+      }
+    },
+    "sun_sun_mosaic": {
+      "label": "Terracotta-and-Gold Sun Mosaic",
+      "category": "decor",
+      "description": "Reusable circular sand-stone mosaic: rolled sandstone outer rim, ivory inlay, twelve muted terracotta rays, gold beads and a plump golden sun disc. Passable, flat gathering feature and symbol of Sun Plaza.",
+      "scale": 1,
+      "footprint": { "radius": 0.45, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.105,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_sun_mosaic.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Sandstone, Terracotta & Gold" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.434, 0, -0.434], "max": [0.434, 0.105, 0.434] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_sun_pavers": {
+      "label": "Warm Sandstone Path Stones",
+      "category": "decor",
+      "description": "Reusable natural meander of five softly rounded pale sandstone and ivory paving stones with tiny peach sand dust. Passable.",
+      "scale": 1,
+      "footprint": { "radius": 0.34, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.058,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_sun_pavers.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Ivory & Peach Sandstone" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.319, 0, -0.176], "max": [0.319, 0.058, 0.176] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_sandstone_column": {
+      "label": "Rounded Sandstone Sun Column",
+      "category": "decor",
+      "description": "Solid ruined sandstone column with rounded foot, carved terracotta bands, gold inlay, chipped capital and fallen fragments. A quiet ancient-plaza landmark with an observe anchor.",
+      "scale": 1,
+      "footprint": { "radius": 0.18, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.295, 0], "radius": 0.132, "height": 0.59 },
+      "height": 0.606,
+      "parts": [],
+      "anchors": { "observe": { "pos": [0.23, 0, 0.17], "facing": 218, "tags": ["observe", "ruin", "stone", "sun"] } },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_sandstone_column.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Chiselled Sandstone & Gold Inlay" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.2, 0, -0.144], "max": [0.2, 0.606, 0.144] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_desert_bloom": {
+      "label": "Golden Desert Bloom Tuft",
+      "category": "flower",
+      "description": "Low sage-green desert tuft with three stems of small golden, peach and ivory flowers. Passable; its soft leaves respond gently to the shared wind.",
+      "scale": 1,
+      "footprint": { "radius": 0.14, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.286,
+      "parts": [],
+      "sway": { "amount": 0.014, "speed": 0.5 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/sunbloom/sun_desert_bloom.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["sun_sage_dark", "sun_sage_mid"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Sage & Golden Blooms" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.118, 0, -0.108], "max": [0.118, 0.286, 0.108] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_succulent_rosette": {
+      "label": "Flowering Teal Agave Rosette",
+      "category": "flower",
+      "description": "Sculptural rounded agave rosette with eighteen overlapping sage/teal leaves, a dusty rose-and-lilac heart and two flowering stalks. Passable desert garden accent.",
+      "scale": 1,
+      "footprint": { "radius": 0.255, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.288,
+      "parts": [],
+      "interact": { "observe": false, "shake": true },
+      "model": { "path": "assets/environment/sunbloom/sun_succulent_rosette.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Teal, Rose & Gold Stalks" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.221, 0, -0.238], "max": [0.221, 0.288, 0.238] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_cactus_round": {
+      "label": "Flowering Barrel Cactus",
+      "category": "flower",
+      "description": "Plump ribbed sage-green barrel cactus in bloom with a little crown of golden and peach flowers. Passable low desert garden succulent.",
+      "scale": 1,
+      "footprint": { "radius": 0.165, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.34,
+      "parts": [],
+      "interact": { "observe": false, "shake": true },
+      "model": { "path": "assets/environment/sunbloom/sun_cactus_round.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Sage Ribs & Gold Blossom" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.15, 0, -0.144], "max": [0.15, 0.34, 0.144] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_saguaro_small": {
+      "label": "Little Blooming Columnar Cactus",
+      "category": "flower",
+      "description": "Original low garden cactus with a fluted main barrel, two rounded arms and tiny flower buds. A non-tree succulent accent; the owner-supplied Flowering Saguaro is the actual tree-scale cactus reused in Sunbloom Grove.",
+      "scale": 1,
+      "footprint": { "radius": 0.2, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.461,
+      "parts": [],
+      "interact": { "observe": false, "shake": true },
+      "model": { "path": "assets/environment/sunbloom/sun_saguaro_small.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Sage, Peach & Ivory Buds" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.199, 0, -0.081], "max": [0.199, 0.461, 0.081] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_oasis_reeds": {
+      "label": "Turquoise Oasis Reeds",
+      "placement": {
+        "surfaces": ["water"],
+        "bounds": { "min": [-0.165, 0, -0.123], "max": [0.165, 0.397, 0.123] },
+        "groundAnchor": [0, 0, 0]
+      },
+      "category": "flower",
+      "description": "Small clump of rounded turquoise and sage oasis reeds with two warm cattail heads; gently sways in the shared wind. Passable shoreline vegetation.",
+      "scale": 1,
+      "footprint": { "radius": 0.18, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.397,
+      "parts": [],
+      "sway": { "amount": 0.028, "speed": 0.5 },
+      "interact": { "observe": false, "shake": true },
+      "model": {
+        "path": "assets/environment/sunbloom/sun_oasis_reeds.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["sun_succulent_teal", "sun_sage_dark", "sun_sage_mid"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Turquoise Blades & Warm Seedheads" } },
+      "status": "provisional"
+    },
+    "sun_sandstone_rocks": {
+      "label": "Layered Desert Sandstone Boulders",
+      "category": "rock",
+      "description": "Solid small cluster of rounded layered peach, terracotta and sandstone boulders with three sparse sage tufts at the weathered foot. Reusable around oasis, ruins and nomad paths.",
+      "scale": 1,
+      "footprint": { "radius": 0.33, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0, 0.14, 0], "radius": 0.27, "height": 0.27 },
+      "height": 0.309,
+      "parts": [],
+      "interact": { "observe": false, "shake": true },
+      "model": { "path": "assets/environment/sunbloom/sun_sandstone_rocks.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Peach & Terracotta Strata" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.309, 0, -0.221], "max": [0.309, 0.309, 0.221] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_archaeology_fragments": {
+      "label": "Ruin Fragments & Painted Sherd",
+      "category": "decor",
+      "description": "Passable archaeological scatter: tilted fluted sandstone drum, rounded terracotta urn sherd with turquoise band and gold bosses, partly buried sun coin, loose ivory bone and flaked tiles. Observe anchor for history.",
+      "scale": 1,
+      "footprint": { "radius": 0.36, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.3,
+      "parts": [],
+      "anchors": {
+        "observe": { "pos": [0, 0, 0.34], "facing": 180, "tags": ["observe", "ruin", "artifact", "history"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_archaeology_fragments.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Weathered Ruin & Gold Coin" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.336, 0, -0.24], "max": [0.336, 0.3, 0.24] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_dune_large": {
+      "label": "Wind-Sculpted Golden Dune",
+      "category": "decor",
+      "description": "Passable low sculptural sand overlay with asymmetric smooth crest, leeward shift, gentle wind-carved ripples and rounded windward apron. Adds readable curves to the raised dune terrace without replacing shared navigation.",
+      "scale": 1,
+      "footprint": { "radius": 0.47, "blocks": false },
+      "collider": { "shape": "none" },
+      "height": 0.3225,
+      "parts": [],
+      "interact": { "observe": false, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_dune_large.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Golden Wind-Carved Sand" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.453, 0, -0.334], "max": [0.453, 0.323, 0.334] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_sandstone_canyon": {
+      "label": "Layered Sandstone Canyon",
+      "category": "decor",
+      "description": "Hero geological formation: three asymmetric rounded sandstone mesas built from separately coloured stacked strata, eroded seams, shelves, fallen slabs and sparse sage in crevices. Solid collider leaves terrace perimeter walkable; overlook anchor at front.",
+      "scale": 1,
+      "footprint": { "radius": 0.57, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.44, 0], "size": [0.82, 0.88, 0.52] },
+      "height": 0.938,
+      "parts": [],
+      "anchors": {
+        "observe": { "pos": [0.38, 0, 0.37], "facing": 215, "tags": ["observe", "canyon", "geology", "shade"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_sandstone_canyon.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Terracotta, Peach & Sandstone Strata" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.479, 0, -0.32], "max": [0.479, 0.938, 0.32] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_fossil_skeleton": {
+      "label": "Partially Excavated Sunback Fossil",
+      "category": "decor",
+      "description": "Hero archaeological discovery: ivory drift-cradled spine with rounded vertebral beads, five curved ribs and a friendly stylized reptile skull with deep eye hollows and small teeth. Solid low excavation mound; observe anchor in front.",
+      "scale": 1,
+      "footprint": { "radius": 0.49, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.125, 0], "size": [0.73, 0.24, 0.49] },
+      "height": 0.374,
+      "parts": [],
+      "anchors": {
+        "observe": { "pos": [0, 0, 0.39], "facing": 180, "tags": ["observe", "fossil", "archaeology", "history"] }
+      },
+      "interact": { "observe": true, "shake": false },
+      "model": { "path": "assets/environment/sunbloom/sun_fossil_skeleton.glb", "metersPerUnit": 1 },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Ivory Bone on Peach Sand" } },
+      "status": "provisional",
+      "placement": { "bounds": { "min": [-0.429, 0, -0.301], "max": [0.429, 0.374, 0.301] }, "groundAnchor": [0, 0, 0] }
+    },
+    "sun_sun_temple": {
+      "label": "Ancient Sun Temple",
+      "category": "decor",
+      "description": "Hero civic landmark: stepped warm-sandstone sanctuary with rounded pilasters and offering urns, ivory halo behind a beveled golden sunburst medallion, warm amber doorway, geometric frieze and terracotta/ivory sun banners gently animated by the shared wind. Solid core, front steps and observer approach remain outside collider.",
+      "scale": 1.9,
+      "footprint": { "radius": 0.57, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.455, -0.045], "size": [0.87, 0.91, 0.6] },
+      "height": 0.997,
+      "parts": [],
+      "anchors": {
+        "observe": { "pos": [0, 0, 0.67], "facing": 180, "tags": ["observe", "temple", "sun", "history", "warm"] }
+      },
+      "sway": { "amount": 0.085, "speed": 0.46 },
+      "interact": { "observe": true, "shake": false },
+      "model": {
+        "path": "assets/environment/sunbloom/sun_sun_temple.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["sun_coral_fabric", "sun_ivory_fabric"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Warm Sandstone & Golden Sun" } },
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.67], "width": 0.42 },
+        "interior": { "size": [0.61, 0.8, 0.39] },
+        "bounds": { "min": [-0.53, 0, -0.47], "max": [0.53, 0.997, 0.47] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "sun_nomad_retreat": {
+      "label": "Nomad Sunshade Adobe Retreat",
+      "category": "decor",
+      "description": "Hero cozy shelter: rounded terracotta-and-peach adobe dwelling with trowelled dome bands, pillowy warm glowing doorway and cushion, timber-and-gold posts holding a gently swaying ivory-and-coral patterned fabric canopy, painted woven rug, terracotta water jar with turquoise/gold decoration and rolled blanket. Solid adobe; rest and observe anchors are in the shaded front patio.",
+      "scale": 1.9,
+      "footprint": { "radius": 0.56, "blocks": true },
+      "collider": { "shape": "box", "offset": [0, 0.345, -0.055], "size": [0.78, 0.67, 0.63] },
+      "height": 0.97,
+      "parts": [],
+      "anchors": {
+        "rest": { "pos": [0, 0, 0.395], "facing": 180, "tags": ["rest", "sleep", "shelter", "shade", "nomad", "warm"] },
+        "observe": { "pos": [0, 0, 0.57], "facing": 180, "tags": ["observe", "retreat", "canopy", "shade"] }
+      },
+      "sway": { "amount": 0.12, "speed": 0.48 },
+      "interact": { "observe": true, "shake": false },
+      "model": {
+        "path": "assets/environment/sunbloom/sun_nomad_retreat.glb",
+        "metersPerUnit": 1,
+        "swayMaterials": ["sun_ivory_fabric", "sun_coral_fabric"]
+      },
+      "defaultVariant": "classic",
+      "variants": { "classic": { "label": "Peach Adobe, Ivory & Coral Cloth" } },
+      "status": "provisional",
+      "placement": {
+        "category": "shelter",
+        "entrance": { "offset": [0, 0.395], "width": 0.42 },
+        "interior": { "size": [0.55, 0.58, 0.44] },
+        "bounds": { "min": [-0.519, 0, -0.496], "max": [0.519, 0.97, 0.496] },
+        "groundAnchor": [0, 0, 0]
+      }
+    },
+    "sun_saguaro": {
+      "label": "Flowering Saguaro Cactus (Owner)",
+      "category": "tree",
+      "description": "H06 display registration of the owner-supplied Flowering Saguaro Cactus, reusing existing tree_cactus.runtime.glb unchanged. Original raw/runtime art, warm flower, green ribbed silhouette and materials untouched; collision is fitted to the compact trunk footprint (radius .20 m, height1.2 m) rather than the oversized legacy shell, keeping the snow-free sandy grove connected. Two placements make a genuinely desert grove backdrop.",
+      "scale": 1,
+      "footprint": { "radius": 0.58, "blocks": true },
+      "collider": { "shape": "cylinder", "offset": [0.046, 0.611, -0.044], "radius": 0.2, "height": 1.222 },
+      "height": 3.4,
+      "parts": [],
+      "anchors": { "rest_front": { "pos": [0, 0, 0.46], "facing": 0, "tags": ["rest", "shade", "tree", "desert"] } },
+      "interact": { "observe": false, "shake": true },
+      "visual": {
+        "mesh": "assets/environment/tree-lab/tree_cactus.runtime.glb",
+        "representation": "mesh",
+        "seasonal": false
+      },
+      "defaultVariant": "original",
+      "variants": { "original": { "label": "Owner Original" } },
+      "habitatThemes": {
+        "habitats": ["desert"],
+        "basis": "owner cactus is native desert signature vegetation; display registration preserves existing mesh and collider",
+        "status": "provisional"
+      },
+      "status": "provisional",
+      "placement": {
+        "bounds": { "min": [-0.598, 0, -0.549], "max": [1.087, 1.222, 0.507] },
+        "groundAnchor": [0.046, 0, -0.044],
+        "footprint2d": { "shape": "circle", "radius": 0.2, "offset": [0.046, -0.044] },
+        "canopy": { "radius": 1.41, "yMin": 1.13, "yMax": 3.4, "offset": [0.016, 0.071] }
+      }
     }
   }
 }

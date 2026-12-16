@@ -1,0 +1,217 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "meta": {
+    "id": "sunbloom-desert",
+    "title": "Sunbloom Desert",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Habitat 06: Sunbloom Desert, original provisional fantasy desert habitat following the owner's H06 Sunbloom directive and attached Desert Fantasy Diorama Grid concept (inspiration only). Exactly nine independently reusable tiles row-major: A1 Sunbloom Grove, A2 Sandstone Canyon, A3 Sun Temple, B1 Golden Dunes, B2 Sun Plaza, B3 Hidden Oasis, C1 Succulent Garden, C2 Fossil Excavation, C3 Nomad Retreat. Reuses existing 2 m slabs, integer level terraces, shared sand marks, PB shader water and wind vertex sway. Raised map: A2/A3 sandstone ridge level1 and separate B1 dune crest level1 (+.25 m), each approached from lower sand by existing one-level movement. B2 Sun Plaza is an open geometric sun-mosaic gathering plain, not a reconstructed Frostveil village. Primary landmarks are the layered cliff canyon and ancient Sun Temple. Owner tree reused unchanged: two Flowering Saguaro Cactus placements are the only tree-scale vegetation. Owner broadleaf and tropical palm were trialled in actual Studio but removed because unchanged crowns occluded the canyon/plaza; no generated replacement trees or palms were made. This oasis/shade-canopy scale gap is reported for owner review. Fifteen original procedural props provide only missing non-tree geometry. Art/content provisional, not human approved."
+  },
+  "label": "Sunbloom Desert",
+  "seed": 63,
+  "tiles": [
+    {
+      "id": "sunbloom_grove",
+      "type": "sunbloom_grove",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "ne": { "object": "sun_saguaro", "variant": "original", "rot": 8, "scale": 0.94, "offset": [0, 0] },
+        "sw": { "object": "sun_cactus_round", "variant": "classic", "rot": 15, "scale": 1.05, "offset": [0, 0] },
+        "s": { "object": "sun_desert_bloom", "variant": "classic", "rot": 18, "scale": 1.12, "offset": [0.02, 0] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": -28, "scale": 1, "offset": [0, 0.02] },
+        "e": { "object": "sun_saguaro_small", "variant": "classic", "rot": -12, "scale": 1, "offset": [0.02, 0] },
+        "w": { "object": "sun_saguaro", "variant": "original", "rot": -12, "scale": 0.92, "offset": [-0.1, 0.18] }
+      }
+    },
+    {
+      "id": "sandstone_canyon",
+      "type": "sandstone_canyon",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "c": { "object": "sun_sandstone_canyon", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "sun_sandstone_rocks", "variant": "classic", "rot": 15, "scale": 0.76, "offset": [0, 0] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": -22, "scale": 1.08, "offset": [-0.01, 0.01] }
+      }
+    },
+    {
+      "id": "sun_temple",
+      "type": "sun_temple",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "c": { "object": "sun_sun_temple", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 12, "scale": 1.06, "offset": [-0.02, 0.02] },
+        "se": { "object": "sun_succulent_rosette", "variant": "classic", "rot": -18, "scale": 0.8, "offset": [0.02, 0] }
+      }
+    },
+    {
+      "id": "golden_dunes",
+      "type": "golden_dunes",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "c": { "object": "sun_dune_large", "variant": "classic", "rot": -10, "scale": 1.1, "offset": [0.02, 0.02] },
+        "nw": { "object": "sun_dune_large", "variant": "classic", "rot": 36, "scale": 0.68, "offset": [-0.06, 0.04] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": -20, "scale": 1, "offset": [0, 0.02] }
+      }
+    },
+    {
+      "id": "sun_plaza",
+      "type": "sun_plaza",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sun_sun_mosaic", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "sun_sandstone_column", "variant": "classic", "rot": -6, "scale": 0.95, "offset": [0, 0] },
+        "ne": { "object": "sun_sandstone_column", "variant": "classic", "rot": 17, "scale": 0.82, "offset": [-0.02, 0] },
+        "s": { "object": "sun_sun_pavers", "variant": "classic", "rot": -8, "scale": 1, "offset": [0, 0.04] },
+        "w": { "object": "sun_sun_pavers", "variant": "classic", "rot": 26, "scale": 0.82, "offset": [0.02, 0] },
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 5, "scale": 0.92, "offset": [-0.02, 0.02] }
+      }
+    },
+    {
+      "id": "hidden_oasis",
+      "type": "hidden_oasis",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "ne": { "object": "sun_sandstone_rocks", "variant": "classic", "rot": 18, "scale": 0.82, "offset": [-0.02, 0] },
+        "sw": { "object": "sun_oasis_reeds", "variant": "classic", "rot": -18, "scale": 1.05, "offset": [0.01, 0.02] },
+        "nw": { "object": "sun_oasis_reeds", "variant": "classic", "rot": 28, "scale": 0.88, "offset": [0, 0.02] },
+        "s": { "object": "sun_sun_pavers", "variant": "classic", "rot": -16, "scale": 0.88, "offset": [0, 0.02] }
+      }
+    },
+    {
+      "id": "succulent_garden",
+      "type": "succulent_garden",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sun_succulent_rosette", "variant": "classic", "rot": 0, "scale": 1.12, "offset": [0, 0] },
+        "e": { "object": "sun_succulent_rosette", "variant": "classic", "rot": 48, "scale": 0.8, "offset": [0.02, 0] },
+        "nw": { "object": "sun_sandstone_rocks", "variant": "classic", "rot": -14, "scale": 0.8, "offset": [-0.02, 0] },
+        "sw": { "object": "sun_cactus_round", "variant": "classic", "rot": -8, "scale": 1.15, "offset": [-0.01, 0.01] },
+        "ne": { "object": "sun_saguaro_small", "variant": "classic", "rot": 16, "scale": 1.04, "offset": [0.02, 0] },
+        "s": { "object": "sun_desert_bloom", "variant": "classic", "rot": 18, "scale": 1.2, "offset": [0.02, 0.02] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": -30, "scale": 1.04, "offset": [0, 0.02] },
+        "w": { "object": "sun_cactus_round", "variant": "classic", "rot": 24, "scale": 0.72, "offset": [-0.03, 0.02] }
+      }
+    },
+    {
+      "id": "fossil_excavation",
+      "type": "fossil_excavation",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sun_fossil_skeleton", "variant": "classic", "rot": -6, "scale": 1, "offset": [0, -0.01] },
+        "nw": {
+          "object": "sun_sandstone_rocks",
+          "variant": "classic",
+          "rot": -8,
+          "scale": 0.9,
+          "offset": [-0.02, -0.02]
+        },
+        "se": {
+          "object": "sun_archaeology_fragments",
+          "variant": "classic",
+          "rot": -12,
+          "scale": 0.82,
+          "offset": [0.02, 0.02]
+        },
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 18, "scale": 1.08, "offset": [-0.02, 0] },
+        "ne": {
+          "object": "sun_succulent_rosette",
+          "variant": "classic",
+          "rot": 25,
+          "scale": 0.72,
+          "offset": [0.04, -0.02]
+        }
+      }
+    },
+    {
+      "id": "nomad_retreat",
+      "type": "nomad_retreat",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sun_nomad_retreat", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "ne": {
+          "object": "sun_succulent_rosette",
+          "variant": "classic",
+          "rot": 24,
+          "scale": 0.82,
+          "offset": [0.04, -0.02]
+        },
+        "sw": { "object": "sun_cactus_round", "variant": "classic", "rot": -15, "scale": 1.08, "offset": [-0.01, 0.01] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": 10, "scale": 1.2, "offset": [0.02, 0.02] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "butter", "name": "Saffron", "spawnTile": "sun_plaza" }
+  ],
+  "ambient": { "butterflies": 4, "fireflies": 3, "birds": 3, "clouds": 5 },
+  "scatterDensity": 0.14,
+  "atmosphere": {
+    "defaultSeason": "summer",
+    "startHour": 16.25,
+    "weatherStart": { "mode": "clear", "intensity": 0 },
+    "windSand": { "density": 36, "speed": 1, "size": 1, "color": "sun_dust_gold", "accent": "sun_dust_peach" },
+    "floating": {
+      "initial": 3,
+      "ambientMax": 5,
+      "cap": 24,
+      "shoreRate": 1.6,
+      "petalChance": 0.3,
+      "leafColors": ["sun_sage_mid", "sun_sage_light", "sun_succulent_teal"],
+      "petalColors": ["sun_flower_gold", "sun_flower_peach"]
+    },
+    "marine": { "fish": 2, "speed": 0.65, "colors": ["sun_flower_gold", "sun_flower_peach"] },
+    "water": {
+      "shallow": "sun_oasis_shallow",
+      "deep": "sun_oasis_deep",
+      "foam": "sun_oasis_foam",
+      "opacity": 0.9,
+      "roughness": 0.13,
+      "envIntensity": 1.04,
+      "reflectionColor": "sun_oasis_glint",
+      "reflectionStrength": 0.23,
+      "causticStrength": 0.42,
+      "causticScale": 7.2,
+      "causticSpeed": 1.15,
+      "causticTint": "sun_oasis_glint"
+    }
+  },
+  "treeSelection": [
+    {
+      "object": "sun_saguaro",
+      "role": "Each of the two original Flowering Saguaro Cactus owner trees stands at the left and right rear of Sunbloom Grove (A1), forming the desert grove silhouette behind the low flowering cacti and blooms.",
+      "source": "assets/models_mesh/trees/tree_cactus_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_cactus.runtime.glb",
+      "representation": "mesh (existing owner runtime derivative through H06 display-only registration; original flower and geometry unchanged)",
+      "status": "provisional",
+      "note": "Owner-supplied Flowering Saguaro Cactus is genuinely desert-compatible and reused through H06 clean display registration sun_saguaro pointing at existing runtime mesh at uniform scales .92 and .94 -> placed heights3.128 m and3.196 m inside3.1-4.0 m tree standard. Raw GLB, materials, collision and registration untouched. Smaller low cacti in the scene are original non-tree succulents, not replacements for owner trees. During real Studio art review the owner broadleaf canopy and tropical palm were trialled as shade/oasis placements but removed because their unchanged tree-scale crowns completely occluded the authored canyon and plaza; wrappers were withdrawn and no generated replacement tree was made. This is an explicit owner-asset fit/scale gap for future evaluation."
+    }
+  ]
+}

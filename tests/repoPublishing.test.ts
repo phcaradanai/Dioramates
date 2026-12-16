@@ -44,6 +44,13 @@ describe('lightweight publishing policy', () => {
     expect(classifyTrackedPath('reports/p03/final/native/integrated/E/e-native.mp4', 132 * MB, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
     expect(classifyTrackedPath('reports/moonbell-springs/desktop-final.json', 2000, policy)).toMatchObject({ include: true });
     expect(classifyTrackedPath('reports/m03/PROGRESS.md', 2000, policy)).toMatchObject({ include: true });
+    // Bulk per-angle renders stay local-only even inside selected report prefixes (2026-12-16 budget cleanup).
+    expect(classifyTrackedPath('reports/trees/qa/tree_dungeon.png', 900 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/moonbell-springs/blender-qa/cozy_nest-angles.png', 850 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    // Lightweight review evidence in the same report trees remains publishable.
+    expect(classifyTrackedPath('reports/trees/owner-tree-contact-sheet.jpg', 970 * 1024, policy)).toMatchObject({ include: true });
+    expect(classifyTrackedPath('reports/trees/desktop/tree-lab-dungeon.png', 240 * 1024, policy)).toMatchObject({ include: true });
+    expect(classifyTrackedPath('reports/moonbell-springs/shots-day/desktop-high.png', 120 * 1024, policy)).toMatchObject({ include: true });
     expect(classifyTrackedPath('reports/art-production/curlet-q4-approval-registry.json', 2000, policy)).toMatchObject({ include: true });
     expect(classifyTrackedPath('unknown-dir/thing.bin', 100, policy)).toMatchObject({ include: false, category: 'unclassified' });
   });

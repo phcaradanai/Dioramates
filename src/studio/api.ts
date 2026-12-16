@@ -12,7 +12,7 @@ export interface SectionStatus {
   approvedVersion: number | null;
   drift: boolean;
 }
-export interface ApprovalRecord { at: string; section: SectionKey; version: number; hash: string; by: string; note: string; candidate?: string }
+export interface ApprovalRecord { at: string; section: SectionKey; version: number; hash: string; by: string; note: string; candidate?: string; sceneId?: string }
 export interface CandidateRecord {
   id: string;
   title: string;
@@ -37,7 +37,10 @@ async function json<T>(res: Response): Promise<T> {
 const post = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 export const api = {
-  content: (channel: 'working' | 'approved' = 'working') => fetch(`/api/content?channel=${channel}`, { cache: 'no-store' }).then((r) => json<{ channel: string; sections: Partial<Record<SectionKey, unknown>> }>(r)),
+  content: (channel: 'working' | 'approved' = 'working', scene?: string) =>
+    fetch(`/api/content?channel=${channel}${scene ? `&scene=${encodeURIComponent(scene)}` : ''}`, { cache: 'no-store' }).then((r) =>
+      json<{ channel: string; sections: Partial<Record<SectionKey, unknown>> }>(r),
+    ),
   putSection: (key: SectionKey, value: unknown) => fetch(`/api/content/${key}`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(value) }).then((r) => json<{ ok: boolean; file?: string; hash?: string; error?: string }>(r)),
   status: () => fetch('/api/status', { cache: 'no-store' }).then((r) => json<{ sections: SectionStatus[]; log: ApprovalRecord[] }>(r)),
   /** HUMAN ACTION ONLY: wired to the Review panel's approve buttons. */

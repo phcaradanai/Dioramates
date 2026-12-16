@@ -124,6 +124,10 @@
                   "items": false,
                   "minItems": 2,
                   "maxItems": 2
+                },
+                "submerged": {
+                  "description": "Sit this placement on the pond bed below the water surface (waterDepth + bed offset) instead of on the cap: for coral and other underwater props; overrides ObjectDef.submerged",
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -270,6 +274,29 @@
             "summer",
             "autumn",
             "winter"
+          ]
+        },
+        "weatherStart": {
+          "description": "Opening weather preview for this habitat (applied through the shared setPreview path after defaultSeason; Studio/Desktop previews still override it; omitted = shared weather cycle)",
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "clear",
+                "rain",
+                "snow"
+              ]
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "mode",
+            "intensity"
           ]
         },
         "startHour": {
@@ -622,6 +649,113 @@
               "type": "number",
               "minimum": 0,
               "maximum": 1
+            },
+            "waveSpeed": {
+              "description": "Per-habitat override of the shared ambient wave speed; omitted = environment.vfx.water.waveSpeed",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "waveScale": {
+              "description": "Per-habitat override of the shared ambient wave scale; omitted = environment.vfx.water.waveScale",
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 8
+            },
+            "rippleStrength": {
+              "description": "Per-habitat override of the shared ripple normal strength; omitted = environment.vfx.water.rippleStrength",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "causticStrength": {
+              "description": "Authored strength (0..1) of the procedural caustic light network in the lit shallows; omitted = 0 (off, older scenes unchanged). The runtime multiplies it by the water quality factor",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "causticScale": {
+              "description": "Spatial frequency of the caustic filament network in world metres; omitted = 5.2",
+              "type": "number",
+              "minimum": 2,
+              "maximum": 12
+            },
+            "causticSpeed": {
+              "description": "Animation speed of the caustic network (0 = frozen still); omitted = 1.35",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "causticTint": {
+              "description": "Palette colour (or #hex) of the caustic light; omitted = sun_warm",
+              "type": "string",
+              "minLength": 1
+            },
+            "frozen": {
+              "description": "Render the closed water tiles as a stylised frozen lake (matte ceramic ice: pale frost edge to deeper aqua centre, frost streaks and sparse cracks). Visual only: tiles stay blocked water for physics/navigation; omitted or false = ordinary liquid water",
+              "type": "boolean"
+            }
+          }
+        },
+        "marine": {
+          "description": "Optional per-habitat marine life: one pooled opaque InstancedMesh of tiny fish, visual only (no collision, navigation, save fields or POIs)",
+          "type": "object",
+          "properties": {
+            "fish": {
+              "description": "Small fish silhouettes swimming inside this world's water rects (0..24). Omitted or 0 = no fish mesh is created, so older scenes pay nothing",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "speed": {
+              "description": "Multiplier on the gentle swim cadence (0 = still fish); omitted = 1",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "colors": {
+              "description": "Palette colours (or #hex) assigned to the fish in order; omitted = coral_gold, coral_peach, coral_aqua",
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            }
+          }
+        },
+        "windSand": {
+          "description": "Optional per-habitat wind-driven sand: one pooled opaque InstancedMesh of tiny warm grains skimming the ground inside the world bounds, visual only (no collision, navigation, save fields or POIs)",
+          "type": "object",
+          "properties": {
+            "density": {
+              "description": "Pooled drifting sand grains (integer 0..160). Omitted or 0 = no geometry or draw call is allocated, so older scenes pay nothing",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 160
+            },
+            "speed": {
+              "description": "Multiplier on the gentle wind-driven drift cadence (0.2..3; omitted = 1)",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 3
+            },
+            "size": {
+              "description": "Size multiplier for each grain (0.4..2; omitted = 1)",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 2
+            },
+            "color": {
+              "description": "Palette colour (or #hex) of the main sand grains; omitted = sun_dust_gold",
+              "type": "string",
+              "minLength": 1
+            },
+            "accent": {
+              "description": "Palette colour (or #hex) of the lighter accent flecks; omitted = sun_dust_peach",
+              "type": "string",
+              "minLength": 1
             }
           }
         }
@@ -741,6 +875,10 @@
                             "items": false,
                             "minItems": 2,
                             "maxItems": 2
+                          },
+                          "submerged": {
+                            "description": "Sit this placement on the pond bed below the water surface (waterDepth + bed offset) instead of on the cap: for coral and other underwater props; overrides ObjectDef.submerged",
+                            "type": "boolean"
                           }
                         },
                         "required": [

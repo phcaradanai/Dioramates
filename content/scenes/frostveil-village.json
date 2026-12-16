@@ -1,0 +1,218 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "meta": {
+    "id": "frostveil-village",
+    "title": "Frostveil Village",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Habitat 05: Frostveil Village, original provisional alpine winter habitat following the owner's Frostveil directive and attached Whimsical Nine-Tile Alpine Village concept (inspiration only). Exactly nine independently reusable tiles row-major: A1 Frost Grove, A2 Crystal Cliff, A3 Frozen Willow, B1 Alpine Cottage, B2 Snow Plaza, B3 Snowy Slope, C1 Frost Lake, C2 Warm Hearth, C3 Igloo Retreat. Reuses existing 2 m slabs, integer level terraces and one shared runtime. A2/A3/B3 form a raised snow ridge at level1 with single-level friendly snow steps; B1 is the low village plaza border. Owner-supplied trees reused unchanged: custom display wrapper frost_alpine_pine for existing owner pine runtime derivative (no legacy leaf emission) and hybrid_tree_frozen owner Frozen Crystal Weeping Willow. Zero generated/replacement tree geometry. Thirteen original procedural winter props authored for this provisional candidate. Shared opt-in runtime: opening snow through existing weather preview, matte ceramic frozen ice surface, pooled hearth fire/embers/smoke. No winter theme applied to previous habitats. All art/content provisional, not human approved."
+  },
+  "label": "Frostveil Village",
+  "seed": 52,
+  "tiles": [
+    {
+      "id": "frost_grove",
+      "type": "frost_grove",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "frost_alpine_pine", "variant": "original", "rot": -8, "scale": 0.85, "offset": [0, 0] },
+        "ne": { "object": "frost_berry_tuft", "variant": "classic", "rot": 15, "scale": 1.05, "offset": [0, 0] },
+        "sw": { "object": "frost_snowcap_rocks", "variant": "classic", "rot": -16, "scale": 0.86, "offset": [0, 0] },
+        "e": { "object": "frost_snow_mound", "variant": "classic", "rot": 24, "scale": 0.9, "offset": [-0.03, 0.03] }
+      }
+    },
+    {
+      "id": "crystal_cliff",
+      "type": "crystal_cliff",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "c": { "object": "frost_crystal_cliff", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "frost_berry_tuft", "variant": "classic", "rot": -18, "scale": 1.05, "offset": [-0.02, 0.02] },
+        "se": { "object": "frost_snow_mound", "variant": "classic", "rot": 22, "scale": 0.66, "offset": [0.02, -0.02] }
+      }
+    },
+    {
+      "id": "frozen_willow",
+      "type": "frozen_willow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "se": {
+          "object": "frost_snowcap_rocks",
+          "variant": "classic",
+          "rot": 18,
+          "scale": 0.78,
+          "offset": [0.16, 0.16]
+        },
+        "s": { "object": "frost_berry_tuft", "variant": "classic", "rot": 24, "scale": 1.02, "offset": [0.02, 0.02] },
+        "e": {
+          "object": "hybrid_tree_frozen",
+          "variant": "original",
+          "rot": 180,
+          "scale": 0.82,
+          "offset": [-0.38, 0.05]
+        },
+        "n": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 20, "scale": 0.96, "offset": [0.04, 0] }
+      }
+    },
+    {
+      "id": "alpine_cottage",
+      "type": "alpine_cottage",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_alpine_cottage", "variant": "classic", "rot": 0, "scale": 1.4, "offset": [0, -0.1] },
+        "sw": { "object": "frost_berry_tuft", "variant": "classic", "rot": -14, "scale": 1.08, "offset": [0, 0] },
+        "se": { "object": "frost_berry_tuft", "variant": "classic", "rot": 22, "scale": 1, "offset": [0, 0] },
+        "s": { "object": "frost_snow_pavers", "variant": "classic", "rot": 0, "scale": 0.95, "offset": [0, 0.06] }
+      }
+    },
+    {
+      "id": "snow_plaza",
+      "type": "snow_plaza",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_snow_pavers", "variant": "classic", "rot": 8, "scale": 1.22, "offset": [0, 0] },
+        "nw": { "object": "frost_lantern_post", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "ne": {
+          "object": "frost_plaza_gateway",
+          "variant": "classic",
+          "rot": -6,
+          "scale": 0.92,
+          "offset": [-0.03, 0.02]
+        },
+        "e": { "object": "frost_lantern_post", "variant": "classic", "rot": -8, "scale": 0.96, "offset": [0, 0.02] },
+        "sw": {
+          "object": "frost_snow_pavers",
+          "variant": "classic",
+          "rot": -32,
+          "scale": 0.92,
+          "offset": [0.02, -0.02]
+        }
+      }
+    },
+    {
+      "id": "snowy_slope",
+      "type": "snowy_slope",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 1,
+      "slots": {
+        "c": { "object": "frost_wooden_sled", "variant": "classic", "rot": -28, "scale": 1.05, "offset": [0, 0.02] },
+        "sw": { "object": "frost_snow_mound", "variant": "classic", "rot": -15, "scale": 1, "offset": [-0.02, 0.02] },
+        "se": { "object": "frost_snow_mound", "variant": "classic", "rot": 30, "scale": 0.82, "offset": [0.02, -0.02] },
+        "ne": { "object": "frost_berry_tuft", "variant": "classic", "rot": -20, "scale": 0.92, "offset": [0, 0.03] },
+        "nw": { "object": "frost_snow_mound", "variant": "classic", "rot": -12, "scale": 0.9, "offset": [0.02, 0.03] }
+      }
+    },
+    {
+      "id": "frost_lake",
+      "type": "frost_lake",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "frost_snowcap_rocks", "variant": "classic", "rot": 12, "scale": 0.8, "offset": [0, 0] },
+        "ne": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 20, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "frost_crystal_cluster", "variant": "classic", "rot": -35, "scale": 0.68, "offset": [0, 0] },
+        "se": { "object": "frost_snow_mound", "variant": "classic", "rot": -15, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "warm_hearth",
+      "type": "warm_hearth",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_hearth_base", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "w": { "object": "frost_bench", "variant": "classic", "rot": 90, "scale": 1, "offset": [-0.02, 0] },
+        "s": { "object": "frost_bench", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0.02] },
+        "ne": { "object": "frost_lantern_post", "variant": "classic", "rot": 0, "scale": 0.98, "offset": [-0.02, 0.02] },
+        "nw": { "object": "frost_berry_tuft", "variant": "classic", "rot": 0, "scale": 1.04, "offset": [0.01, 0] }
+      }
+    },
+    {
+      "id": "igloo_retreat",
+      "type": "igloo_retreat",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_igloo_retreat", "variant": "classic", "rot": 0, "scale": 1.7, "offset": [0, -0.266] },
+        "se": { "object": "frost_berry_tuft", "variant": "classic", "rot": 10, "scale": 1.06, "offset": [0, 0] },
+        "s": { "object": "frost_snow_pavers", "variant": "classic", "rot": -10, "scale": 0.93, "offset": [0, 0.03] },
+        "sw": { "object": "frost_snow_mound", "variant": "classic", "rot": 25, "scale": 0.72, "offset": [-0.02, 0.02] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "peach", "name": "Mallow", "spawnTile": "snow_plaza" }
+  ],
+  "ambient": { "butterflies": 0, "fireflies": 4, "birds": 3, "clouds": 5 },
+  "scatterDensity": 0.24,
+  "atmosphere": {
+    "defaultSeason": "winter",
+    "startHour": 15.8,
+    "weatherStart": { "mode": "snow", "intensity": 0.5 },
+    "floating": {
+      "initial": 0,
+      "ambientMax": 0,
+      "cap": 1,
+      "shoreRate": 0,
+      "petalChance": 0,
+      "leafColors": ["frost_snow_top"],
+      "petalColors": ["frost_snow_top"]
+    },
+    "water": {
+      "shallow": "frost_lake_pale",
+      "deep": "frost_lake_deep",
+      "foam": "frost_lake_glint",
+      "opacity": 1,
+      "roughness": 0.24,
+      "envIntensity": 1.15,
+      "reflectionColor": "frost_lake_glint",
+      "reflectionStrength": 0.22,
+      "causticStrength": 0,
+      "frozen": true
+    }
+  },
+  "treeSelection": [
+    {
+      "object": "frost_alpine_pine",
+      "role": "Two layered evergreen pines forming the snowy Frost Grove backdrop on Frost Grove (A1)",
+      "source": "assets/models_mesh/trees/tree_pine _v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_v4.runtime.glb",
+      "representation": "mesh (existing owner runtime derivative; display-only H05 wrapper without legacy autumn leaf emission)",
+      "status": "provisional",
+      "note": "Owner-supplied Stylized Layered Evergreen Pine reused unchanged at uniform scales .96/.85 at slots nw/w -> placed heights3.46/3.06 m within tree policy. Raw owner GLB and optimized runtime untouched; H05 wrapper adds no geometry. PB_WEATHER material snow mantle provides progressive snow-dusted crown; no generated replacement conifers."
+    },
+    {
+      "object": "hybrid_tree_frozen",
+      "role": "Single hero Frozen Crystal Weeping Willow on the elevated Frozen Willow terrace (A3)",
+      "source": "assets/models_mesh/trees/tree_frozen_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_frozen.runtime.glb",
+      "representation": "mesh (existing registered textured owner runtime derivative)",
+      "status": "provisional",
+      "note": "Owner-supplied Frozen Crystal Weeping Willow reused unchanged at uniform scale .88 -> placed height3.26 m on the +.25 m snow terrace. Raw and optimized runtime files untouched; no recolor, ribbons regenerated or replacements. The owner blue-lilac frosted fronds are the signature winter canopy."
+    }
+  ]
+}

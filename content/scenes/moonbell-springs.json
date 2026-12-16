@@ -20,7 +20,7 @@
       "level": 0,
       "slots": {
         "nw": { "object": "placeholder_moonbell_tree", "variant": "lavender", "rot": 28, "offset": [0.16, 0.14] },
-        "w": { "object": "rock_cluster", "variant": "mossy", "rot": 35, "scale": 0.7, "offset": [-0.08, 0.24] },
+        "w": { "object": "rock_cluster", "variant": "mossy", "rot": 35, "scale": 0.7, "offset": [-0.08, 0.4] },
         "sw": { "object": "moonbell_sprout", "variant": "lavender", "rot": 15, "scale": 1.15, "offset": [-0.06, 0.18] },
         "ne": { "object": "moonbell_sprout", "variant": "lavender", "rot": -45, "scale": 1.05, "offset": [0.18, -0.06] },
         "se": { "object": "stepping_stones", "variant": "cream", "rot": 32, "scale": 0.96, "offset": [-0.06, 0.1] }
@@ -48,7 +48,6 @@
       "level": 0,
       "slots": {
         "ne": { "object": "whisperwood_pine", "variant": "green", "rot": -45, "scale": 0.88, "offset": [-0.04, -0.04] },
-        "n": { "object": "whisperwood_pine", "variant": "green", "rot": 15, "scale": 0.84, "offset": [-0.14, -0.1] },
         "e": { "object": "log_mossy", "variant": "oak", "rot": -32, "scale": 0.74, "offset": [-0.06, 0.24] },
         "s": { "object": "stump", "variant": "oak", "rot": 20, "scale": 0.72, "offset": [-0.1, 0.1] },
         "w": { "object": "flower_patch", "variant": "white", "rot": 40, "scale": 0.62, "offset": [-0.14, 0.08] },
@@ -127,7 +126,7 @@
       "slots": {
         "c": { "object": "lily_pads", "variant": "pink", "rot": 25, "scale": 0.85, "offset": [0.02, 0.08] },
         "nw": { "object": "rock_cluster", "variant": "plain", "rot": 40, "scale": 0.48, "offset": [-0.26, -0.18] },
-        "ne": { "object": "rock_cluster", "variant": "plain", "rot": 210, "scale": 0.48, "offset": [0.26, -0.16] },
+        "n": { "object": "rock_cluster", "variant": "plain", "rot": 210, "scale": 0.48, "offset": [-0.15, -0.05] },
         "sw": { "object": "flower_patch", "variant": "white", "rot": 25, "scale": 0.62, "offset": [-0.24, 0.24] },
         "se": { "object": "moonbell_sprout", "variant": "lavender", "rot": -30, "scale": 1.08, "offset": [0.24, 0.22] }
       }
@@ -140,7 +139,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "nw": { "object": "cozy_nest", "variant": "ivory", "rot": 28, "offset": [0.34, 0.3] },
+        "nw": { "object": "cozy_nest", "variant": "ivory", "rot": 180, "offset": [0.6, 0.7] },
         "w": {
           "object": "lavender_berry_bush",
           "variant": "lavender",

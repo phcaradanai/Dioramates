@@ -6,16 +6,16 @@
     "version": 1,
     "status": "provisional",
     "bible": "11-technique-library.md",
-    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section."
+    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section. 2026-12-16 H04 Coral Lagoon: four new trial recipes (lagoon-sand-basin-kit, shallow-water-caustic-network, sand-footprint-wet-surface, ambient-marine-silhouette-school) plus reuse evidence appended to reactive-surface-memory v3, floating-debris v3 and seasonal-habitat-atmosphere v2. No new validated status."
   },
   "techniques": {
     "reactive-surface-memory": {
       "title": "Tile-local environmental memory on a shared surface field",
       "category": "behavior-environment",
       "status": "trial",
-      "version": 2,
-      "updated": "2026-12-15",
-      "summary": "A fixed-rate surface field resolves accumulation, shelter, foot contact and recovery independently of decorative precipitation. A bounded GPU field and instanced overlays visualize the same ground state.",
+      "version": 3,
+      "updated": "2026-12-16",
+      "summary": "A fixed-rate surface field resolves accumulation, shelter, foot contact and recovery independently of decorative precipitation. A bounded GPU field and instanced overlays visualize the same ground state. H04 adds an opt-in sand kind that reuses the same marks with warm tints.",
       "tags": ["weather", "contact", "surfaces", "seams", "persistence"],
       "sources": [
         {
@@ -36,7 +36,12 @@
           "src/core/surfaces.ts",
           "src/render/precipitationField.ts",
           "src/render/surfaceView.ts",
-          "src/world/world.ts"
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "src/render/precipitation.ts",
+          "content/environment.json",
+          "content/tiles.json",
+          "tests/marine.test.ts"
         ],
         "usage": "Bind assembled tiles to SurfaceState, feed the shared weather state, and submit step, land, and rest contacts. Only transfer deposits across connected ground."
       },
@@ -54,7 +59,9 @@
         "reports/screenshots/m03-snow-contact.png",
         "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
         "reports/autumn-hollow/studio-shots/studio-autumn-creature-leaves.png",
-        "reports/autumn-hollow/studio-shots/studio-report.json"
+        "reports/autumn-hollow/studio-shots/studio-report.json",
+        "reports/coral-lagoon/studio-shots/studio-coral-footprints.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json"
       ],
       "measured": [
         {
@@ -68,11 +75,18 @@
           "before": "Global surfaces with no H03 leaf patches; dry opening leaf summary from ambient only",
           "after": "50 initial H03 leaf patches (0.14–0.42) on H03 tiles; dry opening litter 30–37% in captures; autumn rain 0.8 → wetness 0→0.1999, pooled 0.005, litter 29–30%; walking the seeded pile lowers cell leaf while displaced contacts read 49→62; wetness decays again after rain stops",
           "method": "content/environment.json surfaces.initial; studio-report.json interactions.leavesFalling/rain/creatureLeaves; tests/autumnHollow.test.ts; no change to src/core/surfaces.ts required"
+        },
+        {
+          "metric": "H04 sand kind / cosmetic footprints / wetness through same field",
+          "before": "Profile kinds grass/soil/stone/water; no sand footprint recipe",
+          "after": "kind sand with retention.06; dry click-walk deformation0→.2815 and marks23→30 during the walk; summer rain .8 wetness0→.17807 pooled0; H01-H03 surface tests still green.",
+          "method": "tests/marine.test.ts; tests/surfaces.test.ts; Studio interactions.footprints/rain; studio-report.json"
         }
       ],
       "limitations": [
         "Prop occlusion uses compact geometric proxies; exposed object snow is shading, not saved geometry.",
-        "Ripples are not serialized; only a bounded set of unexpired ground marks is retained."
+        "Ripples are not serialized; only a bounded set of unexpired ground marks is retained.",
+        "H04 sand footprints reuse existing soil/wet/mud mark kinds with a warm sand tint; they are glyphs, not deformation-geometry craters. Low sand retention suppresses standing puddles by design."
       ],
       "decision": "0023-bounded-reactive-surfaces.md"
     },
@@ -857,8 +871,8 @@
       "decision": "0017-stimuli-causal-reactions.md"
     },
     "metric-scale-validation": {
-      "version": 1,
-      "updated": "2026-12-11",
+      "version": 2,
+      "updated": "2026-12-16",
       "tags": ["scale", "metric", "validation", "creature", "proportion", "reference"],
       "sources": [
         {
@@ -866,6 +880,12 @@
           "license": "n/a",
           "use": "first-party",
           "note": "Original standard. The 175 cm calibration human is a reference height, drawn as a plain mannequin."
+        },
+        {
+          "name": "Dioramates World Scale & Proportion Correction and Spatial Integrity (ADR 0044)",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Reconciled scaleTargets with metric categories, tile and creature sizes; added scaleReport and Scale Inspector."
         }
       ],
       "parameters": [
@@ -888,13 +908,22 @@
           "name": "scale",
           "where": "creature.scale",
           "note": "the only creature size; the validator measures the rig and refuses more than 100 cm standing"
+        },
+        {
+          "name": "standards.spatial.scaleTargets and placement.category",
+          "where": "content/standards.json; content/objects.json",
+          "note": "per-category height targets reconciled with metric categories; scaleReport reports measured vs canonical size, multiplier, target range and entrance/interior clearance"
         }
       ],
       "evidence": [
         "reports/screenshots/m02-after-scene-day.png",
         "reports/screenshots/m03-after-scale-scene-day.png",
         "reports/screenshots/m03-after-scale-reference-mode.png",
-        "reports/screenshots/m03-after-scale-creature-turntable-day.png"
+        "reports/screenshots/m03-after-scale-creature-turntable-day.png",
+        "reports/spatial-integrity/SCALE-AUDIT.md",
+        "reports/spatial-integrity/scale-audit.json",
+        "reports/spatial-integrity/studio-runtime/scale-inspector.png",
+        "reports/spatial-integrity/studio-runtime/reference-lineup.png"
       ],
       "measured": [
         {
@@ -908,6 +937,12 @@
           "before": "tallest tree 2.3 m, pine 1.6 m, walking creature 1.50 m (the pine was 1.1 times the creature)",
           "after": "smallest placed tree 3.12 m, tallest 4.0 m, walking creature 0.90 m (smallest tree 3.5 times the creature)",
           "method": "reports/m03-baseline-scale-audit.json for before; npm run validate stats smallestTreeCm and creatureHeightCm for after"
+        },
+        {
+          "metric": "Creature-use shelters and buildings in the seven registered habitats",
+          "before": "baseline heights 89-100 cm (shorter than the 90 cm walking Curlet for several assets); coral pier deck 64 cm; structures listed under generic decor targets",
+          "after": "creature_shelter target 1.5-2.0 m; corrected assets 1.60-1.98 m tall with entrance/interior clearance checks; 0 errors / 0 warnings in 7 habitats and world-36; 50 informational scale-target notes for owner review",
+          "method": "node tools/spatial/measure.ts --tag=final; reports/spatial-integrity/scale-audit.json; reports/spatial-integrity/SCALE-AUDIT.md"
         }
       ],
       "limitations": [
@@ -923,14 +958,17 @@
       "implementation": {
         "files": [
           "src/core/scale.ts",
+          "src/core/spatialSchema.ts",
+          "src/core/placement.ts",
           "src/render/scale.ts",
           "src/render/creature.ts",
           "src/studio/scaleRef.ts",
           "src/studio/panels/scale.ts",
           "tools/validate.ts",
-          "tests/scale.test.ts"
+          "tests/scale.test.ts",
+          "tests/spatial.test.ts"
         ],
-        "usage": "scaleIssues(content, { slots, measure }) from core/scale.ts runs inside validateContent; measureCreature(content) from render/scale.ts poses the real CurletRig in every clip and returns metres (about 100 ms). The Studio Scale chip draws Scale Reference Mode (grid, ruler, 175 cm human, bounding boxes) and the World scale card shows the same numbers."
+        "usage": "scaleIssues(content, { slots, measure }) from core/scale.ts runs inside validateContent; measureCreature(content) from render/scale.ts poses the real CurletRig in every clip and returns metres (about 100 ms). scaleReport in core/placement.ts gives measured/canonical W×H×D, multiplier, target range, ground/footprint and entrance clearance; the World scale card (Scale Inspector) adds before/after preview, mismatch warnings, reset to canonical and an optional reference lineup (creature, shelter, building, small/medium/large tree, decor)."
       },
       "decision": "0022-metric-world-scale.md"
     },
@@ -1297,8 +1335,8 @@
       "title": "Bounded floating litter with a wind-driven return flow",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 2,
-      "updated": "2026-12-15",
+      "version": 3,
+      "updated": "2026-12-16",
       "summary": "Leaves and petals that land on water transfer to an instanced pool. Surface drift, shore repulsion and a lee-side return flow circulate the pieces without a fluid solver.",
       "tags": ["water", "litter", "instancing"],
       "sources": [{ "name": "Pocket Biomes pond and shared wind", "license": "n/a", "use": "first-party" }],
@@ -1317,7 +1355,9 @@
         "reports/p03/wp2/after-debris-spread-30s.png",
         "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
         "reports/autumn-hollow/studio-shots/studio-autumn-leaf-pond.png",
-        "reports/autumn-hollow/studio-shots/studio-report.json"
+        "reports/autumn-hollow/studio-shots/studio-report.json",
+        "reports/coral-lagoon/studio-shots/studio-coral-day.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json"
       ],
       "measured": [
         {
@@ -1325,11 +1365,18 @@
           "before": "Shared defaults: initial 5 per water, shoreRate 3.6, petalChance .35, mixed green/autumn leaf colours + sakura petals",
           "after": "H03 override: initial 11 requested / 10 surviving at opening per pond, cap 48, shoreRate 5.5, petalChance 0, four amber/gold/coral leaf colours; 3 manual drops → causal.rippled +3 at capture; amber_pond debris 10→11 at capture (later world [10,10,10]→[14,13,11])",
           "method": "content/scenes/autumn-hollow.json atmosphere.floating; Studio waterProbe in studio-report.json; interactions.pondLeaf/steps[\"leaf-pond\"]; screenshots studio-autumn-day.png / studio-autumn-leaf-pond.png"
+        },
+        {
+          "metric": "H04 restrained petal drift in shallow pools",
+          "before": "Global defaults initial5 / shoreRate3.6 / petalChance.35; first H04 art pass with initial9 size3.4 filled pools with large opaque petal clusters obscuring coral",
+          "after": "Authored initial2 cap10 shoreRate.9 petalChance0 windDrift.45 current speed.065/swirl2 size2.05 pastel pink/blush/pearl colours; live opening every one of five water meshes reported 2 debris/cap10, screenshot shows only a few tiny drifting petals with water/coral readable.",
+          "method": "content/scenes/coral-lagoon.json atmosphere.floating; Studio studio-report.json waterProbe/states. Still a tuning observation, not a statistical gameplay metric."
         }
       ],
       "limitations": [
         "The current is stylised and does not model obstacles such as lily pads.",
-        "H03 evidence is a Studio capture plus read-only pool counters, not a per-leaf tracking benchmark; some droplets/leaves expire or drift naturally between samples."
+        "H03 evidence is a Studio capture plus read-only pool counters, not a per-leaf tracking benchmark; some droplets/leaves expire or drift naturally between samples.",
+        "H04 reuses leaf-shaped debris geometry recoloured as small drifting petals; art tuning reduced clutter visually but no per-particle long soak was run."
       ]
     },
     "snow-footprint-refill": {
@@ -1792,9 +1839,9 @@
       "title": "Content-driven per-habitat seasonal atmosphere profile",
       "category": "behavior-environment",
       "status": "trial",
-      "version": 1,
-      "updated": "2026-12-15",
-      "summary": "An optional SceneSchema.atmosphere block lets one habitat open in its own season and hour and tune the existing leaf, floating-debris and water parameters, through pure merge helpers read by PocketWorld and terrain.ts. Other scenes and the shared content defaults are never mutated; no new particle pool, weather engine or renderer is introduced.",
+      "version": 2,
+      "updated": "2026-12-16",
+      "summary": "An optional SceneSchema.atmosphere block lets one habitat open in its own season and hour and tune the existing leaf, floating-debris and water parameters, through pure merge helpers read by PocketWorld and terrain.ts. Other scenes and the shared content defaults are never mutated; no new particle pool, weather engine or renderer is introduced. H04 exercises the same optional profile for a summer coastal lagoon and extends water with optional per-habitat wave overrides/caustic fields plus an optional marine section; omitted fields preserve older scenes.",
       "tags": ["season", "autumn", "atmosphere", "content-driven", "leaves", "water", "reuse"],
       "sources": [
         {
@@ -1823,7 +1870,10 @@
           "src/render/terrain.ts",
           "content/scenes/autumn-hollow.json",
           "schemas/scene.schema.json",
-          "tests/autumnHollow.test.ts"
+          "tests/autumnHollow.test.ts",
+          "src/render/marine.ts",
+          "tests/marine.test.ts",
+          "reports/coral-lagoon/studio-shots/studio-report.json"
         ],
         "usage": "Add an optional `atmosphere` object to a scene JSON: defaultSeason, startHour, leaves (partial vfx.leaves), floating (partial vfx.floating), water (shallow/deep/foam palette refs + opacity/roughness/envIntensity/reflectionColor/reflectionStrength). atmosphereLeaves(base, atmosphere), atmosphereFloating(base, atmosphere) and atmosphereStartHour(environment, atmosphere) return copies; PocketWorld resolves the effective leaf config and opening season/hour, terrain.ts waterParams merges the floating/water overrides per world. No atmosphere = previous behaviour."
       },
@@ -1847,6 +1897,11 @@
           "name": "Atmosphere water",
           "where": "content/scenes/autumn-hollow.json → atmosphere.water",
           "note": "autumn_water_shallow/deep/foam, opacity .92, roughness .11, envIntensity 1.35, reflectionColor autumn_water_foam, reflectionStrength .30."
+        },
+        {
+          "name": "H04 coastal atmosphere",
+          "where": "content/scenes/coral-lagoon.json → atmosphere",
+          "note": "defaultSeason summer, startHour13.4; floating initial2 cap10 shoreRate.9 size2.05 petalChance0 four pink/blush/pearl leaf colours; water shallow/deep/foam lagoon palette opacity.68 roughness.13 envIntensity1.05 reflectionColor lagoon_water_glint strength.26 plus causticStrength.5,scale5.2,speed1.2,tint lagoon_water_glint; marine fish6 speed.6 pastel colours."
         }
       ],
       "evidence": [
@@ -1856,7 +1911,9 @@
         "reports/autumn-hollow/studio-shots/studio-autumn-rain.png",
         "reports/autumn-hollow/studio-shots/studio-report.json",
         "reports/autumn-hollow/desktop/selftest-h03-autumn-tiers.json",
-        "reports/autumn-hollow/SKILL-AND-TECHNIQUE-TRACE.md"
+        "reports/autumn-hollow/SKILL-AND-TECHNIQUE-TRACE.md",
+        "reports/coral-lagoon/studio-shots/studio-coral-day.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json"
       ],
       "measured": [
         {
@@ -1882,12 +1939,19 @@
           "before": "Moonbell/Forest/H02 rely on shared environment defaults",
           "after": "Scenes without atmosphere keep global defaults and reflectionStrength 0; H02 test suite and full npm run check pass (61 files / 705 tests)",
           "method": "tests/autumnHollow.test.ts atmosphere isolation test; tests/sakuraRetreat.test.ts; npm run check log."
+        },
+        {
+          "metric": "H04 opening summer lagoon profile readback",
+          "before": "Shared global defaults, no marine ambient mesh or caustics",
+          "after": "Real Studio opening hour13.5368, summer1, temperature25.71C, weather clear; one healthy pb-water-v5 water program, five visible water meshes with opacity.68 roughness.13 envMapIntensity1.05 uReflectStrength.26 and causticBase.5 quality1; 59.93 fps /4.2 ms HUD frame (sim1.11 ms, render3.9 ms) at opening in Chromium Studio; 477 calls and1,025,610 triangles.",
+          "method": "Studio studio-report.json states.opening/waterProbe; H04 content tests+tests/marine.test.ts. Studio Chromium is not Desktop proof."
         }
       ],
       "limitations": [
         "Only season label, opening hour and the existing leaf / floating / water parameters are overridable per scene. Per-scene timeKeys, sun/sky, palette remap, grass-cap colour or terrain art are NOT supported.",
         "defaultSeason/startHour set the opening preview state; they do not replace the global weather cycle or saved environment.",
-        "No controlled with/without benchmark: the trial label stands; evidence is read-back state, tests and visual captures."
+        "No controlled with/without benchmark: the trial label stands; evidence is read-back state, tests and visual captures.",
+        "H04 defaults start in summer afternoon and the shared world cycle/weather still exists; snow preview is deliberately inherited and can lightly frost tropical tiles. Per-habitat climate exclusion is not implemented."
       ],
       "decision": "0037-autumn-hollow-atmosphere-and-reflection.md"
     },
@@ -2098,6 +2162,860 @@
         "No controlled with/without benchmark or human visual approval; trial only."
       ],
       "decision": "0037-autumn-hollow-atmosphere-and-reflection.md"
+    },
+    "lagoon-sand-basin-kit": {
+      "title": "Warm-sand lagoon kit: nine modular coastal tiles, rounded basin reuse and original matte coastal props",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "H04 builds a distinct tropical coastal habitat from nine reusable sand-capped tile blueprints, existing rounded pond/basin geometry, pastel ceramic palette entries and eleven original Blender-authored prop GLBs. The pair of opposing basin necks makes a continuous shallow lagoon under a real walkable timber pier; owner coconut and sea-grape trees are reused unchanged through registered runtime meshes. This is a content-led kit, not a new terrain engine: no coastline SDF, grass cap, river, waterfall or generated tree geometry was added.",
+      "tags": ["coastal", "lagoon", "modular-kit", "sand", "ceramic", "blender", "basin", "reuse", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates shared runtime, H04 Coral Lagoon scene and first-party procedural builder",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "Owner tree library and mandatory reuse policy (15 GLBs; hybrid_tree_coconut / hybrid_tree_grape)",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Original owner sources unchanged; registered runtime meshes reused."
+        }
+      ],
+      "implementation": {
+        "files": [
+          "tools/assets/build_coral_lagoon_props.py",
+          "content/scenes/coral-lagoon.json",
+          "content/tiles.json",
+          "content/objects.json",
+          "content/palette.json",
+          "content/materials.json",
+          "content/environment.json",
+          "src/core/content.ts",
+          "electron/main.cjs",
+          "tests/coralLagoon.test.ts"
+        ],
+        "usage": "Register nine TileTypeDefs using surface code a (sand) and cap lagoon_sand_cap / body lagoon_sandstone. Closed tide pools use the existing pond layout; coral_lagoon and coastal_pier use waterShape basin and are placed rot1/rot3 so their open necks meet across B2/B3. lagoon_pier is a normal GLB object with walkableDeck {offset:[0,.16,0],size:[1.28,.065,.64],arch:0,surface:wood}; its visual planks are .60 m wide so the Curlet path has navigation clearance. Fill-level submerged:true seats the shared coral GLB on the existing pond bed. Run the builder with Blender -b --factory-startup --python tools/assets/build_coral_lagoon_props.py; it writes editable .blend sources, runtime GLBs and reports/coral-lagoon/blender-qa/blender-build-report.props.json."
+      },
+      "parameters": [
+        {
+          "name": "Nine tile types",
+          "where": "content/tiles.json → types palm_cape, tidal_cove, sea_arch_shoal, shell_beach, coral_lagoon, coastal_pier, sunlit_sandbar, coral_garden, seashell_retreat",
+          "note": "All cells are a or w only; exactly one unique type per tile placement. Nine new tile blueprints on the existing 2 m slab; closed pools A2/A3/C2; connected shallow basins B2/B3."
+        },
+        {
+          "name": "Sand palette and matte ceramic materials",
+          "where": "content/palette.json / content/materials.json",
+          "note": "+25 OKLCH-checked palette colours (196 total) and +21 materials (118 total): warm sand/sandstone/driftwood, rosy/peach/gold/lilac lavender/aqua/mint/coral corals, blush/cream/peach/rose/pearl shells and sunlit to deep seaweed greens. lagoon_sand_cap has groundBake:true."
+        },
+        {
+          "name": "Owner trees",
+          "where": "content/scenes/coral-lagoon.json → treeSelection",
+          "note": "hybrid_tree_coconut once on palm_cape at rot174 scale.94 (placed height3.57 m); hybrid_tree_grape once on shell_beach at rot-6 scale.90 (placed height3.06 m). Both registered visual.mesh runtime derivatives reused byte-for-byte; zero generated or redesigned trees."
+        },
+        {
+          "name": "Eleven authored coastal GLBs",
+          "where": "tools/assets/build_coral_lagoon_props.py → public/assets/environment/coral_lagoon",
+          "note": "coral_branch, coral_fan, coral_brain, seagrass, shell_scatter, starfish, driftwood, coastal_rocks, sea_arch, pier, seashell_retreat. Self-contained bpy primitives, smooth rounded forms, baked grayscale vertex AO, UVs/normals/COLOR_0, material slot names matching content. All registered provisional."
+        },
+        {
+          "name": "Walkable modular pier",
+          "where": "content/objects.json lagoon_pier + coastal_pier.c",
+          "note": "World-X aligned on B3 centre via fill rot-90 against tile rot3. Model measured 1.2827 × 0.8030 × 0.2890 m; deck top y=.16 m; physical deck width .64 m with rails; real Curlet route from east sand reaches y=.16 without water entry or static collisions."
+        },
+        {
+          "name": "Submerged coral placement",
+          "where": "SlotFill.submerged:true on coral_lagoon.c and coral_garden.c",
+          "note": "Places a shared brain-coral GLB at y=-(waterDepth+.085) = existing bedTop -0.16 m. Scale .45 gives a low pastel dome under the 6.8 cm visually clear shallow layer (small tips meet the waterline); it is decorative, passable and casts no land contact blob."
+        }
+      ],
+      "evidence": [
+        "reports/coral-lagoon/blender-qa/blender-build-report.props.json",
+        "reports/coral-lagoon/interchange-qa.json",
+        "reports/coral-lagoon/studio-shots/studio-coral-day.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-coastal_pier.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-coral_garden.png",
+        "tests/coralLagoon.test.ts",
+        "tests/marine.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "H04 authored geometry inventory",
+          "before": "No H04 coastal objects or sand tile types",
+          "after": "11 new GLBs: 78,692 triangles, 2,483,264 bytes (2.37 MiB) total; each 69–639 KB, largest lagoon_pier 22,856 tris / 636,896 B. 11/11 clean-process interchange passes; all primitives carry POSITION/NORMAL/TEXCOORD_0/COLOR_0 and only registered material slots.",
+          "method": "tools/assets/build_coral_lagoon_props.py Blender5.3 headless; reports/coral-lagoon/blender-qa/blender-build-report.props.json; node tools/evidence/coral-lagoon-interchange-qa.mjs; tests/coralLagoon.test.ts."
+        },
+        {
+          "metric": "Habitat composition, validation and navigation",
+          "before": "Existing registered habitats only",
+          "after": "9 tiles in row-major order, 12/12 seams valid, 0 validation errors, 1 nav component, 261 walkable nav cells, 45 prop placements; only two warnings are inherited owner-tree creature-shelter_0 anchor notices on Palm Cape and Shell Beach. No new grass/river/waterfall/bridge. Palette 196 colours with 0 out-of-limits.",
+          "method": "content validation + tests/coralLagoon.test.ts (7 tests) + Studio studio-report.json info.boot.worldInfo."
+        },
+        {
+          "metric": "Real pier playability",
+          "before": "First authored walkableDeck width .46 m admitted no nav centres (capsule/clearance corridor too narrow)",
+          "after": "After widening planks/posts/ropes and walkableDeck z to .64 m, A* and tick-driven Curlet route from east sand (4.875,1.875,y0) to deck goal (3.625,1.875,y.16); peak feet y=.16025, zero water samples/static collisions, final error<.05 m. Fresh capsule moving south into Coral Lagoon is stopped by water wall before z=origin-.46.",
+          "method": "tests/coralLagoon.test.ts actual ritual fixtures.actor/physics steps; Studio detail-coastal_pier screenshot."
+        }
+      ],
+      "limitations": [
+        "Art is original procedural designer-toy geometry, provisional and not human-approved. It is more uniformly spherical/stacked than the painted concept: the sea arch reads as stacked lavender boulders; the retreat reads as a soft pink pod with rounded scallop lobes and conch-foot accents rather than finely fluted carved ribs.",
+        "No organic coastline polygon/SDF primitive was added. Curved shores come from existing rounded basin/pond geometry inside the 2×2 logical water cells; each closed tidal pool shares the same rounded basin silhouette and size, differentiated by props and rotatable open basin/tile roles. Sandbar/tidal-pool elevation changes are material/slab-based, not new continuous heightfields.",
+        "Only one coconut palm and one sea-grape accent are placed (both owner originals). More palms would crowd the single hero tile and its inherited colliders/anchors; concept density is not fully matched.",
+        "Owner tree runtime derivatives still total roughly120k tris each (~10 MB GLB each); their textured semi-realistic source look contrasts with the matte authored props, and both inherit prior tree-asset caveats including noisy-ish anchor warnings.",
+        "The water column above the existing pond bed is only 8.5 cm, so fully submerged decoration is physically small; larger coral clusters sit at the sunny waterline/dry rim. Shared winter snow can still accumulate on sand in the global weather cycle; no tropical weather exclusion was added."
+      ]
+    },
+    "shallow-water-caustic-network": {
+      "title": "Procedural warm caustic filament network in shared shallow water",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "The existing single-program, texture-free pb-water shader gains an opt-in domain-warped filament web added only to lit shallow water. Authored per scene atmosphere.water.caustic*, default strength0 means older ponds are unchanged; effective strength is scaled by the shared water-quality tier without adding a pass, texture, material or draw call.",
+      "tags": ["water", "caustics", "shallow", "shader", "procedural", "quality-scaling", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates shared runtime, H04 Coral Lagoon scene and first-party procedural builder",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "Prior first-party R&D procedural caustic note on research/technique-rnd",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "Idea reimplemented cleanly in production src/render/water.ts; research branch was not merged or cherry-picked."
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/water.ts",
+          "src/render/terrain.ts",
+          "src/core/schema.ts",
+          "content/scenes/coral-lagoon.json",
+          "schemas/scene.schema.json",
+          "tests/marine.test.ts"
+        ],
+        "usage": "SceneAtmosphere.water accepts optional causticStrength (0..1, omitted=0), causticScale (2..12, default5.2), causticSpeed (0..4, default1.35) and causticTint (ColorRef, default sun_warm). terrain.waterParams resolves them; WaterSurface uniforms uCausticStrength/uCausticScale/uCausticSpeed/uCausticColor feed wCaustic() in pb-water-v5. Existing global waveSpeed/waveScale/rippleStrength can now also be overridden per habitat."
+      },
+      "parameters": [
+        {
+          "name": "H04 caustic profile",
+          "where": "content/scenes/coral-lagoon.json → atmosphere.water",
+          "note": "causticStrength .50, causticScale5.2, causticSpeed1.2, causticTint lagoon_water_glint #fae6b7. Live Studio readback uCausticStrength=.5, effective base.5 × quality1; warm filaments visible in shallows."
+        },
+        {
+          "name": "Turquoise shallow look",
+          "where": "content/scenes/coral-lagoon.json + palette lagoon_water_*",
+          "note": "shallow #7ddfd3, deep #27afbc, foam #e9faf2, glint #fae6b7; opacity .68, roughness .13, envMapIntensity1.05, reflectionStrength .26. Live probe confirmed one healthy water program pb-water-v5 and five visible water meshes."
+        },
+        {
+          "name": "Quality ramp",
+          "where": "src/render/water.ts causticQualityFactor + WaterSurface.setQuality",
+          "note": "clamp((q-.5)/.4,0,1): High q1 =>1.0 (H04 effective .50), Medium q.8=>.75 (effective .375), Low/eco q.5=>0. Strength0 skips term; bounded addition <=.90×tint at full strength."
+        }
+      ],
+      "evidence": [
+        "reports/coral-lagoon/studio-shots/studio-coral-caustics-a.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-caustics-b.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-coral_lagoon.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-tidal_cove.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json",
+        "tests/marine.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Shader/runtime wiring",
+          "before": "pb-water-v4 with no caustic term; older scenes omit fields",
+          "after": "pb-water-v5 one healthy water program; Studio H04 live uniforms causticBase.5, quality1, uCausticStrength.5, uScale5.2,uSpeed1.2,uColor#fae6b7; 0 browser errors / 0 WebGL errors; default omitted strength0 covered by tests.",
+          "method": "Studio studio-report.json waterProbe.opening and caustics; tests/marine.test.ts (11 tests)."
+        },
+        {
+          "metric": "Animated appearance",
+          "before": "Static same-camera test frames would be identical without animation",
+          "after": "Two real stationary-camera H04 frames 1.4 s apart differ: 244,002/2,764,800 pixels changed >4 levels (8.83%), mean absolute difference1.3558. This is whole-frame motion evidence (water/caustics plus fish, petals and creature), not an isolated caustic-only measurement.",
+          "method": "reports/coral-lagoon/studio-shots/studio-coral-caustics-{a,b}.png; studio-report.json frameDiff."
+        }
+      ],
+      "limitations": [
+        "It is a stylised surface-light accent, not a physically refracted seabed projection: the warm filament term is added to shallow water diffuse colour, depth/foam faded; it does not displace submerged geometry or cast light on sand.",
+        "No isolated on/off pixel A/B or GPU benchmark was run, so status remains trial, not validated. Whole-frame diff includes other animation.",
+        "Low and eco tiers switch caustics off; Medium uses .75. The existing adaptive runtime resets water quality to the tier complexity, so effective overview does not itself reduce this term beyond the selected tier (unlike fish, which hide in overview).",
+        "Strong reflections/roughness changes are per-habitat parameters only; no new planar reflections."
+      ]
+    },
+    "sand-footprint-wet-surface": {
+      "title": "Warm-sand ground profile: dry and damp cosmetic creature footprints with rain wetting",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "A new sand SurfaceProfile.kind reuses the fixed-rate reactive surface field and instanced mark system. Creatures on sand stamp bounded footprint glyphs that fade; rain dampens and darkens sand smoothly while low retention prevents standing puddles. Existing save mark kinds are reused, so older saves and scenes need no migration.",
+      "tags": ["sand", "footprints", "reactive-surface", "rain", "warm-tint", "reuse", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates reactive-surface-memory, precipitation coupling and SurfaceView",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/surfaces.ts",
+          "src/core/schema.ts",
+          "src/render/surfaceView.ts",
+          "src/world/world.ts",
+          "src/render/precipitation.ts",
+          "content/environment.json",
+          "content/tiles.json",
+          "tests/marine.test.ts",
+          "tests/coralLagoon.test.ts"
+        ],
+        "usage": "Add surface code a as walkable ground with zero grass/flower scatter; environment.surfaces.profiles.a uses kind sand, retention.06,softness.62,snowGrip.5,porosity.6. SurfaceState.contact stamps existing soil/wet/mud kinds bounded in time; SurfaceView chooses lagoon_sandstone-based tan/darker-damp tints when the palette provides it and falls back to soil_dark otherwise."
+      },
+      "parameters": [
+        {
+          "name": "Sand profile a",
+          "where": "content/environment.json surfaces.profiles.a",
+          "note": "retention.06 (below .23 puddle threshold), softness.62, snowGrip.5, porosity.6. Only H04 tile cells use a; shared g/p/s/w profiles untouched."
+        },
+        {
+          "name": "H04 dry sand footprints",
+          "where": "content/scenes/coral-lagoon.json + shared contact ticks",
+          "note": "Real click walk on dry sand: deform channel at target0→.2815; live surface marks observed23→30 during the walk, footsteps visible in Studio footprint capture and fade through existing recovery."
+        },
+        {
+          "name": "Rain and snow coupling",
+          "where": "global shared weather, H04 summer opening",
+          "note": "Studio rain preview intensity.8 => rain.797, wetness0→.17807, pooled0. Snow preview winter.85 => snow.848, cover.03885, wetness.23295, pooled.00346 (global system, not a tropical-specific weather model)."
+        }
+      ],
+      "evidence": [
+        "reports/coral-lagoon/studio-shots/studio-coral-footprints.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-rain.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-snow.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json",
+        "tests/marine.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Footprints without adding a save mark kind",
+          "before": "SurfaceProfile kinds grass/soil/stone/water; dry sand unsupported",
+          "after": "kind sand accepted; dry steps stamp bounded existing kinds and warm tint; unit tests cover mark emission/wetness/no standing puddles/fade; actual Studio walk deformation0→.2815 at target, marks23→30 during the walk.",
+          "method": "content/environment.json; tests/marine.test.ts; Studio interactions.footprints + observations.footprints."
+        },
+        {
+          "metric": "Rain wet/dry response on H04",
+          "before": "Opening wetness0, rain0, pooled0",
+          "after": "Rain preview .8: rain.797 wetness.17807 pooled0; snow preview .85: wetness.23295, pooled.00346, packed snow cover.03885. All five visible water meshes remained healthy.",
+          "method": "tools/evidence/coral-lagoon-studio.mjs real UI weather controls; studio-report.json interactions.rain/snow and states."
+        }
+      ],
+      "limitations": [
+        "Footprints are painted instanced ground glyphs/deformation state, not displacement geometry or actual excavated sand impressions.",
+        "Sand reuses existing saved mark kinds (soil/wet/mud) with a sand-specific display tint; there is no new serialized sand-mark enum.",
+        "Snow is still inherited from the global seasonal weather field; winter preview lightly frosts the tropical scene. No tide-driven damp tideline or permanent capillary wetness band was added.",
+        "No dedicated footprints-only visual pixel metric beyond deformation and mark counts; the capture uses the shared deformation debug map."
+      ]
+    },
+    "ambient-marine-silhouette-school": {
+      "title": "Bounded ambient fish silhouettes in one pooled instanced draw",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Optional scene.atmosphere.marine.fish spawns a small deterministic school of pastel opaque fish silhouettes under the lagoon surface. One InstancedMesh per hydrated world, low-poly rounded body plus tapered tail, animated in pure deterministic lanes; no collision, navigation, save state, points or POIs are added. Absent/zero config allocates nothing and older scenes pay no mesh cost.",
+      "tags": ["fish", "marine", "ambient", "instancing", "quality-scaling", "non-gameplay", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates WaterSurface rects, AdaptiveRuntime effectScale/overview and shared Rng",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": ["src/render/marine.ts", "src/core/schema.ts", "src/world/world.ts", "tests/marine.test.ts"],
+        "usage": "Set scene.atmosphere.marine {fish:0..24, speed?:0..4 multiplier default1, colors?:up to4 palette refs}. buildFishLanes(rects,count,seed) keeps lanes inside usable water rects minus.16 m; MarineLife.configure builds at most one InstancedMesh; update(dt,time,env) uses pure fishPose and active count round(authored×clamp(effectScale)) unless overview hides it. World rebuilds/disposes with diorama content."
+      },
+      "parameters": [
+        {
+          "name": "H04 school",
+          "where": "content/scenes/coral-lagoon.json → atmosphere.marine",
+          "note": "fish6, speed.6, colours coral_gold, coral_peach, coral_aqua, shell_pink. At High effectScale1 all6 active; Medium.75 rounds to~5; Low.5 ~3; effective world overview hides the group."
+        },
+        {
+          "name": "Silhouette budget",
+          "where": "src/render/marine.ts",
+          "note": "Pooled opaque InstancedMesh, deterministic ellipse lanes, small body+tail under100 triangles per fish, no shadows. World diagnostics reports marine life separately."
+        }
+      ],
+      "evidence": [
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-coral_lagoon.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-detail-coral_garden.png",
+        "reports/coral-lagoon/studio-shots/studio-coral-caustics-a.png",
+        "reports/coral-lagoon/studio-shots/studio-report.json",
+        "tests/marine.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Allocation and bounded ambient behavior",
+          "before": "No marine ambient mesh in older scenes",
+          "after": "Authored fish6: one pooled instanced mesh only for positive config; unit tests cover optional schema defaults, lane containment inside shrunk water rects, pure pose/bob bounds, tri budget<100, count scaling, overview hide, rebuild/dispose. Live Studio final telemetry states.opening/evening/rain.marine recorded fish6 active of authored6; whole-habitat opening HUD 477 calls /1,025,610 triangles /59.93 fps at1920x1440 includes all H04 content, not an isolated fish-cost benchmark.",
+          "method": "tests/marine.test.ts 11 tests include caustic/sand/submerged alongside marine; Studio report from final telemetry rerun."
+        }
+      ],
+      "limitations": [
+        "Fish are tiny simplified pastel silhouettes for ambient life, not rigged species, schools with inter-agent avoidance, edible forage or collectibles. They use existing water rect bounds and are deliberately subtle at full-habitat framing.",
+        "No collision/navigation/animation save data; the runtime multiplier is not an interpolated LOD geometry reduction. Overview hides the single instanced group.",
+        "This record stays trial: runtime unit tests and live screenshots/telemetry demonstrate presence/cost, but no user enjoyment or isolated GPU benchmark was measured."
+      ]
+    },
+    "alpine-snow-terrace-kit": {
+      "title": "Alpine snow terrace kit: integer-level ridge, readable soft snow and reusable winter props",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "H05 composes nine independently reusable snow-capped tile blueprints on the existing 2 m slab and optional integer levels, forming an asymmetric three-tile raised ridge (Crystal Cliff, Frozen Willow, Snowy Slope at level +1 / +0.25 m) reached from lower snow by the existing single-level movement rules. Existing snow accumulation and initial surface seeds render the winter mantle; thirteen original rounded prop GLBs supply the missing village architecture and snow-dressed scenery; owner pine and frozen willow runtime meshes are reused unchanged. No new terrain, snow or navigation engine.",
+      "tags": ["alpine", "winter", "modular-kit", "snow", "terrace", "blender", "owner-reuse", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates shared level/tile, reactive surface, PB_WEATHER snow accumulation and owner tree library",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "Owner Frostveil Village reference brief and artistic concept (mood only; not copied into assets)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "tools/assets/build_frostveil_props.py",
+          "content/scenes/frostveil-village.json",
+          "content/tiles.json",
+          "content/objects.json",
+          "content/palette.json",
+          "content/materials.json",
+          "content/environment.json",
+          "src/core/content.ts",
+          "electron/main.cjs",
+          "tests/frostveil.test.ts"
+        ],
+        "usage": "Register nine TileTypeDefs using new soft snow code n (cap frost_snow_cap, body frost_slate); frost_lake reuses the existing closed pond water cells. Place raised tiles with level:1 and neighbouring walkable lower tiles at level:0; existing resolveTiles/physics/nav handle the +.25 m step. Seed surfaces.initial snow .68 on 140 dry H05 cells. Run Blender -b --factory-startup --python tools/assets/build_frostveil_props.py to regenerate editable blends, GLBs and the measured props report."
+      },
+      "parameters": [
+        {
+          "name": "Nine snow tile blueprints",
+          "where": "content/tiles.json → types frost_grove, crystal_cliff, frozen_willow, alpine_cottage, snow_plaza, snowy_slope, frost_lake, warm_hearth, igloo_retreat",
+          "note": "All dry cells use n; only frost_lake has four closed w cells (row strings nnnn/nwwn/nwwn/nnnn). Snow surface reuses ground kind stone for contact/footprint logic with retention.08, softness.55, snowGrip.95, porosity.12."
+        },
+        {
+          "name": "Raised ridge",
+          "where": "content/scenes/frostveil-village.json → tiles[].level",
+          "note": "Crystal Cliff A2, Frozen Willow A3 and Snowy Slope B3 are level1; other six tiles level0. Every one of the12 joins is valid and every level difference is at most one. Only three raised tiles; no custom heightfield or new climb system."
+        },
+        {
+          "name": "Palette and snow-catcher materials",
+          "where": "content/palette.json / content/materials.json",
+          "note": "+22 OKLCH-checked frost colours and +19 materials. Static snow pillows use frost_snow/frost_snow_shade; roofs, timber, stone and foliage opt into existing PB_WEATHER snowCatch so exposed caps build with the shared mantle. Window/ember/crystal materials are emissive, with nightEmissive on windows and crystals."
+        },
+        {
+          "name": "Owner trees without generated replacements",
+          "where": "content/objects.json frost_alpine_pine + hybrid_tree_frozen; scene treeSelection",
+          "note": "Two placed frost_alpine_pine wrappers at Frost Grove nw/w use existing owner tree_v4.runtime.glb at uniform scales .96/.85 →3.46/3.06 m placed height, with no legacy autumn leaf particles. One hybrid_tree_frozen owner willow at Frozen Willow e yaw180 scale.88 →3.26 m placed height on the raised terrace. Raw library GLBs and runtime derivatives untouched; zero authored tree meshes."
+        },
+        {
+          "name": "Thirteen original missing winter props",
+          "where": "tools/assets/build_frostveil_props.py → public/assets/environment/frostveil",
+          "note": "frost_snow_mound, frost_snow_pavers, frost_snowcap_rocks, frost_berry_tuft, frost_crystal_cluster, frost_wooden_sled, frost_bench, frost_hearth_base, frost_lantern_post, frost_plaza_gateway, frost_crystal_cliff, frost_alpine_cottage, frost_igloo_retreat. Bounded smooth primitives and bevelled crystal prisms, material slot names matching content, UV/normals/COLOR_0 AO. All provisional."
+        },
+        {
+          "name": "Snow-dressed runtime and anchors",
+          "where": "scene placements and object definitions",
+          "note": "41 placed props across nine tiles. Benches/hearth/igloo/cottage expose local rest and observe anchors; berries, mounds, sled, pavers, crystal cluster and gateway stay passable. Tree and lantern shadows and cutaway remain shared runtime behaviour."
+        }
+      ],
+      "evidence": [
+        "reports/frostveil/blender-qa/blender-build-report.props.json",
+        "reports/frostveil/interchange-qa.json",
+        "reports/frostveil/studio-shots/studio-frostveil-day.png",
+        "reports/frostveil/studio-shots/studio-report.json",
+        "tests/frostveil.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Authored winter inventory",
+          "before": "No authored Frostveil props, snow tiles or frost palette registered on main",
+          "after": "13 new GLBs totalling about116.3k triangles and3.52 MiB; hero cottage21,008 tris/698 KB, soft-block igloo48,908 tris/1.47 MB, crystal cliff7,744 tris/257 KB.13/13 clean-process interchange passes. Runtime palette218 colours /137 materials.",
+          "method": "tools/assets/build_frostveil_props.py headless Blender5.3; reports/frostveil; tools/evidence/frostveil-interchange-qa.mjs; tests/frostveil.test.ts"
+        },
+        {
+          "metric": "Modular composition and playability",
+          "before": "Existing habitats only",
+          "after": "Exactly9 unique tile types in row-major scene; each solo and all four rotations validate.0 content errors,12/12 valid joins,1 nav component; heavy pines reduced from four planned placements to two after first real Studio render showed canyon/slope/igloo occlusion. Automated Curlet route climbs from Snow Plaza at y0 to Snowy Slope at y.25 with no water entry/static collision and reaches goal. Only inherited willow leaf-fall/snow-cap anchor advisories remain.",
+          "method": "tests/frostveil.test.ts real physics/nav fixtures; node tools/validate.ts; actual Studio opening render and refined re-capture"
+        }
+      ],
+      "limitations": [
+        "All original geometry is procedural matte stylization and remains provisional pending human art review; it is simpler and rounder than the painted concept (igloo reads as piled rounded snow blocks, crystal cliff is a low rounded snow boulder stack with smaller visible crystals, cottage garland is chunkier).",
+        "Owner pine is roughly3 m tall at the policy floor and visually dominates the Frost Grove backdrop; only two pines are placed, so the concept dense multi-pine hill is simplified to protect readability of neighbouring landmarks.",
+        "Raised terrain uses whole-slab integer levels from the shared system, not continuous sculpted dune/snow heightfields; gentle slopes are implied by snow mounds, terrace height and sled staging. Visual art and composition are not human approved."
+      ]
+    },
+    "matte-ceramic-frozen-lake": {
+      "title": "Opt-in matte ceramic frozen lake in the shared single-pass water renderer",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "SceneAtmosphere.water.frozen=true switches a habitat closed water surfaces to an opaque, softly glossy procedural ice material. Pale frost rim to deeper aqua centre, restrained milky variation, diagonal frost streaks, sparse decorative cracks and a gentle moving highlight are computed in one fragment shader without textures, render targets or extra passes. Water stays blocked for navigation/physics; fish/debris/ripples are skipped; older scenes keep the unchanged liquid shader.",
+      "tags": ["ice", "frozen-lake", "water", "procedural", "single-pass", "opt-in", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates shared WaterSurface, terrain waterParams and palette refs",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/water.ts",
+          "src/render/terrain.ts",
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "content/scenes/frostveil-village.json",
+          "tests/frostveilRuntime.test.ts",
+          "tests/frostveil.test.ts"
+        ],
+        "usage": "On a habitat with closed rounded pond cells set atmosphere.water {frozen:true, shallow:frost_lake_pale, deep:frost_lake_deep, foam:frost_lake_glint, causticStrength:0, ...}. H05 also sets floating.initial/ambient/shoreRate/petalChance zero so no liquid debris is seeded. ice material cache key pb-ice-v1. Omit frozen or set false for ordinary liquids."
+      },
+      "parameters": [
+        {
+          "name": "Frozen flag and palette resolves",
+          "where": "SceneAtmosphere.water.frozen; terrain.ts waterParams",
+          "note": "Optional boolean; only frozen water resolves frost_lake_pale/deep/glint/crack refs. H05 frost_lake remains four blocked w cells inside the shared rounded basin."
+        },
+        {
+          "name": "Material branch",
+          "where": "src/render/water.ts WaterSurface",
+          "note": "Opaque MeshStandardMaterial roughness.38 envIntensity.78 with procedural fragment additions; no ripple/debris mesh updates on frozen instances. World excludes frozen waters from marine fish lanes."
+        },
+        {
+          "name": "Tested behavioural bounds",
+          "where": "tests/frostveilRuntime.test.ts",
+          "note": "Default/liquid path and cache keys unchanged; frozen omission defaults false; frozen water remains excluded from walkable surface; no deferred extra render pass."
+        }
+      ],
+      "evidence": [
+        "reports/frostveil/studio-shots/studio-frostveil-detail-frost_lake.png",
+        "reports/frostveil/studio-shots/studio-frostveil-day.png",
+        "reports/frostveil/studio-shots/studio-report.json",
+        "tests/frostveilRuntime.test.ts",
+        "reports/frostveil/desktop/"
+      ],
+      "measured": [
+        {
+          "metric": "Shader compile and visual read in actual Studio",
+          "before": "No ice material on main",
+          "after": "Frozen lake appears in real Chromium Studio full and close captures as pale aqua-blue glossy ice with readable white crack strokes;0 browser/WebGL errors in the Studio run. Other water pages and existing water/surface/marine tests stay green.",
+          "method": "tools/evidence/frostveil-studio.mjs; reports/frostveil/studio-shots/studio-report.json; tests/frostveilRuntime.test.ts"
+        }
+      ],
+      "limitations": [
+        "Stylized opaque decorative ice only: no subsurface scattering, refraction, reflection render target, ice skating, thickness or melting simulation; lake remains non-walkable blocked water.",
+        "No A/B GPU benchmark isolates the frozen material cost; it is a single standard material and single pass, not a claim of validated performance advantage."
+      ]
+    },
+    "bounded-hearth-firelight": {
+      "title": "Bounded runtime hearth: layered flames, pooled embers/smoke and one soft warm light",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Optional ObjectDef.hearth turns an authored static fire-ring GLB into a cozy animated village hearth without authoring particles or lights per model. A shared HearthField builds low-poly vertex-coloured teardrop flames, instanced rising embers and translucent smoke puffs with deterministic wind-biased cycles, plus one shadowless PointLight. Quality scales embers/smoke, night boosts warmth, absent config allocates nothing, and dispose releases every geometry/material/instanced mesh/light.",
+      "tags": ["hearth", "fire", "embers", "smoke", "instancing", "warm-light", "quality-scaling", "opt-in", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates World presentation tick, adaptive effect/particle scales, shared wind vector, palette and HearthSchema",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/hearth.ts",
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "content/objects.json",
+          "content/materials.json",
+          "content/palette.json",
+          "tests/frostveilRuntime.test.ts",
+          "tests/frostveil.test.ts"
+        ],
+        "usage": "Give any compatible static fire-ring prop a hearth {intensity,radius,height,flames,embers,smoke} definition. World collects placed props in rebuildDioramas, resolves palette frost_ember_orange/gold/red and frost_smoke with hex fallbacks, updates on presented ticks with time/wind/night/adaptive scales, hides with ambient groups in silhouette render and reports diagnostics as hearth glow. H05 frost_hearth_base uses intensity1.05 radius1.45 height.11 flames3 embers10 smoke4."
+      },
+      "parameters": [
+        {
+          "name": "Anchoring",
+          "where": "hearthAnchor / rebuildHearths",
+          "note": "Flame base local y=height (default.16, bounds0...6); light at height+.12; prop scale multiplies. H05 authored ring height.148m uses base.11m."
+        },
+        {
+          "name": "Quality and light",
+          "where": "hearthBudget, hearthLightStrength, hearthLightReach",
+          "note": "Flame core and light remain at Low; ember/smoke counts thin with effectScale×particleScale while retaining at least one authored instance at positive quality. PointLight intensity=intensity×(0.45+1.45×night), distance=radius×scale, decay2, no shadows."
+        },
+        {
+          "name": "Authored palette and static base",
+          "where": "content/materials.json frost_ember_*, frost_smoke; frost_hearth_base.glb",
+          "note": "Warm orange/gold/red emissive materials on authored coals/log ends with snow-capped stone ring. Runtime owns flames, embers, smoke and light; older scenes without hearth definitions pay zero."
+        }
+      ],
+      "evidence": [
+        "reports/frostveil/studio-shots/studio-frostveil-detail-warm_hearth.png",
+        "reports/frostveil/studio-shots/studio-frostveil-dusk-warm_hearth.png",
+        "reports/frostveil/studio-shots/studio-frostveil-day.png",
+        "reports/frostveil/studio-shots/studio-report.json",
+        "tests/frostveilRuntime.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Allocation and authored H05 settings",
+          "before": "No runtime fire effect; a static base alone would never animate",
+          "after": "One placed hearth allocates a static pool of about920 triangles and3 instanced draw calls (flames, embers, smoke) plus1 shadowless point light; pooled counts bounded0..24 embers /0..8 smoke /0..5 flames; all objects without def.hearth allocate nothing. Unit tests cover defaults, bounds, light/reach, quality counts and disposal.",
+          "method": "tests/frostveilRuntime.test.ts (12 tests); source review src/render/hearth.ts"
+        },
+        {
+          "metric": "Real Studio presentation",
+          "before": "No warm animated effects",
+          "after": "Actual Studio winter captures show amber layered flame silhouette and warm glow at the stone ring in full, close and dusk views, with zero browser/WebGL errors; authored lanterns and cottage windows also read warm. No independent flame-pixel temperature metric or desktop isolated FPS attribution is claimed.",
+          "method": "reports/frostveil/studio-shots/studio-report.json; agent visual inspection of actual PNGs"
+        }
+      ],
+      "limitations": [
+        "Flames are stylized unlit teardrop meshes, not fluid or volumetric fire; smoke is very subtle and may be hard to read in a still; no heat distortion, sparks collision, fire gameplay or saved effect state.",
+        "PointLight intensity and visual tuning are provisional; no direct A/B performance validation or human approval yet."
+      ]
+    },
+    "sunbloom-desert-geology-kit": {
+      "title": "Sunbloom desert geology kit: rounded strata, sculpted dune overlay, sunburst architecture and adobe shade",
+      "category": "rounded-geometry",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "H06 builds a genuinely desert-specific miniature from nine reusable sand-capped tiles on existing2m slabs and integer levels: a raised two-tile canyon/temple ridge plus a separate raised dune crest. Fifteen original procedural GLBs supply missing geography and culture: asymmetric rounded strata towers, a deformed-icosphere golden dune with wind-ripple relief, a stepped sandstone Sun Temple with ivory halo and gold sunburst, an ivory partially buried ribcage/skull fossil, and a terracotta adobe retreat under patterned ivory/coral cloth. Owner Flowering Saguaro runtime is reused unchanged as the only tree-scale vegetation after real-render pruning of oversized broadleaf/palm trials. No terrain engine or replacement tree geometry was created.",
+      "tags": ["desert", "modular-kit", "sandstone", "sun-temple", "dunes", "fossil", "adobe", "owner-reuse", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates existing tile/level, PB materials, shared water/wind/sway and owner tree runtime library",
+          "license": "n/a",
+          "use": "first-party"
+        },
+        {
+          "name": "Owner H06 Sunbloom Desert directive and Desert Fantasy Diorama Grid concept (mood only, no copied geometry)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "tools/assets/build_sunbloom_props.py",
+          "content/scenes/sunbloom-desert.json",
+          "content/tiles.json",
+          "content/objects.json",
+          "content/palette.json",
+          "content/materials.json",
+          "src/core/content.ts",
+          "electron/main.cjs",
+          "tests/sunbloom.test.ts"
+        ],
+        "usage": "Register nine d-cell tile types cap sun_sand_cap/body sun_sandstone_body. Raised A2 sandstone_canyon,A3 sun_temple,B1 golden_dunes use existing level1+.25m; six lower sand tiles permit one-level movement. Run blender -b --factory-startup --python tools/assets/build_sunbloom_props.py to regenerate blends, runtime GLBs and measured report. Dune overlays are passable low decorative relief on the physical raised terrace."
+      },
+      "parameters": [
+        {
+          "name": "Nine tile blueprints",
+          "where": "content/tiles.json → sunbloom_grove,sandstone_canyon,sun_temple,golden_dunes,sun_plaza,hidden_oasis,succulent_garden,fossil_excavation,nomad_retreat",
+          "note": "All dry cells d sand; hidden_oasis is closed rounded4-water-cell pond. Surfaces profile d kind sand retention.07 softness.72 porosity.62. Palette248(+30),materials164(+27 incl glow/rug),objects106 after withdrawn unsuitable wrappers. No H06 initial snow."
+        },
+        {
+          "name": "Asymmetric terrain",
+          "where": "scene tiles[].level",
+          "note": "A2+A3 back sandstone ridge level1 and isolated B1 dune crest level1.12/12 joins valid, all level diffs<=1. Curlet real tick route climbs Sun Plaza→Golden Dunes to>.23m and a genuine A* approach exists to raised Sun Temple observer anchor outside solid sanctuary."
+        },
+        {
+          "name": "Fifteen original GLBs",
+          "where": "tools/assets/build_sunbloom_props.py → public/assets/environment/sunbloom",
+          "note": "203,692 triangles,102,858 vertices,6,339,948 bytes(6.05MiB). Largest nomad retreat41,552tris/1.318MB,temple27,240/866KB,fossil25,064/752KB,canyon36,448/956KB. All material slots registered;15/15 clean-process interchange0errors."
+        },
+        {
+          "name": "Layered canyon and dune shaping",
+          "where": "build_sandstone_canyon/build_dune_large in builder",
+          "note": "Canyon three differently sized clusters of smooth stacked ellipsoid strata in terracotta/peach/sandstone tones plus carved ledges/fallen slabs/sage. Dune begins as unit icosphere sub4, vertices analytically remapped into asymmetric height dome with leeward crest shift and subtle paired sinusoid ridges fading at foot, plus windward apron and tails."
+        },
+        {
+          "name": "Sunburst temple and adobe cloth",
+          "where": "build_sun_temple/build_nomad_retreat",
+          "note": "Temple stepped plinth/steps,sanctuary and wing, ivory halo,11 radial gold rays,rolled gold medallion,carved geometric frieze,warm emissive amber doorway,terracotta/ivory cloth banners. Retreat rounded adobe dome/bands,amber doorway+cushion,timber/gold posts,ivory tent canopy with coral valance/scallops/patterned motifs,painted rug,ceramic jars. Sway only whitelisted cloth material names."
+        },
+        {
+          "name": "Owner reuse and honest asset gap",
+          "where": "content/objects.json sun_saguaro + scene treeSelection",
+          "note": "Only owner Flowering Saguaro Cactus mesh tree_cactus.runtime.glb unchanged is placed twice at A1.w/.ne scales.92/.94(3.128/3.196m). H06 display registration supplies compact trunk collider radius.20m,height1.2m and clean rest_front to avoid legacy oversized shell splitting nav/islands. Owner broadleaf and palm trials initially occluded authored canyon/temple/plaza almost completely in actual Studio, so removed; no generated tree/palm replacement; missing scale-appropriate oasis palm/canopy is reported."
+        }
+      ],
+      "evidence": [
+        "reports/sunbloom/blender-qa/blender-build-report.props.json",
+        "reports/sunbloom/interchange-qa.json",
+        "reports/sunbloom/studio-shots/studio-report.json",
+        "reports/sunbloom/studio-shots/studio-sunbloom-day.png",
+        "reports/sunbloom/studio-shots/studio-sunbloom-fabric-sun_temple-a.png",
+        "tests/sunbloom.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Authored inventory/clean import",
+          "before": "No H06 geometry or desert tiles on main",
+          "after": "15 GLBs203,692tris6.05MiB, all material names resolve, all carry UV/normals/COLOR_0;15/15 fresh-process interchange pass. Runtime palette248 colours/materials164.",
+          "method": "Blender5.3.0 headless builder9.7s; reports/sunbloom; tools/evidence/sunbloom-interchange-qa.mjs; tests/sunbloom.test.ts"
+        },
+        {
+          "metric": "Composition/playability after actual art review",
+          "before": "First real Studio render: broadleaf+cactus+palm dominated, canyon/temple partly or wholly occluded; wrapper initial oversized cactus collision split nav2islands",
+          "after": "Removed oversized broadleaf/palm trials; two saguaros remain. Compact trunk collision restores1nav component and zero H06 validation warnings. Real tests pass raised dune route and temple approach. Final render all9 tiles readable; canyon reads as stacked layered sandstone spires more than grand mesa.",
+          "method": "tools/evidence/sunbloom-studio.mjs actual PNG visual inspection; node tools/validate.ts; tests/sunbloom.test.ts"
+        }
+      ],
+      "limitations": [
+        "All art provisional procedural stylization,not human approved. Sandstone canyon towers are softer and narrower than the painted canyon; sun plaza mosaic/columns and architecture are rounder and simpler than concept.",
+        "Owner broadleaf and tropical palm were found visually unsuitable at unchanged tree scale for this miniature composition; removed, not redesigned. No palm silhouette at oasis and no owner canopy tree; this asset-fit gap should be reviewed by owner rather than calling authored low succulents replacements for those trees.",
+        "Raised terrain/dunes reuse flat integer-level slabs plus low passable decorative overlays; no continuous heightfield or physical sand sliding. Oasis is small,readable and secondary,not a navigable water surface."
+      ]
+    },
+    "wind-driven-sand-field": {
+      "title": "Bounded wind-driven sand: one pooled instanced field with shared wind, terrain-following lanes and adaptive thinning",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Optional SceneAtmosphere.windSand creates one opaque InstancedMesh of tiny rounded warm sand grains that travel on deterministic dry-land lanes close to the real terrain height, driven by the same shared wind vector/gust used by vegetation. Density, speed, grain size, primary/accent palette colours are content-authored; absent/density0 allocates nothing, max160 grains/3200tri, overview hides the field and adaptive effect×particle budgets thin instances. Presentation only: no collision,nav,save or secondary particle architecture.",
+      "tags": ["wind", "sand", "dust", "instanced", "bounded", "quality-scaling", "terrain-following", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates shared World wind vector, ground queries, AdaptiveRuntime, marine pool pattern and Particles dust bursts",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/windSand.ts",
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "content/scenes/sunbloom-desert.json",
+          "tests/sunbloomRuntime.test.ts",
+          "tests/sunbloom.test.ts"
+        ],
+        "usage": "Set atmosphere.windSand {density:0..160,speed:.2..3,size:.4..2,color,accent}. H06 density36,speed1,size1,sun_dust_gold/sun_dust_peach. World rebuild configures bounds/land/dry-ground callbacks and palette; presentation tick updates after marine with dt,time,shared windVec/adaptive; silhouette excludes group; diagnostics label wind-driven sand; dispose releases owned geometry/material/mesh."
+      },
+      "parameters": [
+        {
+          "name": "Pool and lanes",
+          "where": "src/render/windSand.ts",
+          "note": "One InstancedMesh SphereGeometry(1,5,3) flattened to grain aspect;20tri/grain. Deterministic lanes seed from scene.seed/density, radius.26.. .62m bounded/inset; dry-land sampling only; pose=f(lane,time,shared wind),no state build-up. Height.03.. .20m above live terrain, gust raises lift/speed, end fades+breathing avoid popping."
+        },
+        {
+          "name": "Quality and existing footprints",
+          "where": "world.ts adaptive integration; surfaces.ts drySand boost",
+          "note": "active=overview?0:round(authored×effectScale×particleScale). Existing Particles dust pool already emits sparse dust on dry sand foot contact; no duplicate. Dry-sand deform/soil-mark recovery gets multiplier1+min(1,|wind|/.2)*.6, max1.6x when dry wet<.15 snow<.12; still air/non-sand unchanged."
+        }
+      ],
+      "evidence": [
+        "reports/sunbloom/studio-shots/studio-sunbloom-windsand-a.png",
+        "reports/sunbloom/studio-shots/studio-sunbloom-windsand-b.png",
+        "reports/sunbloom/studio-shots/studio-report.json",
+        "tests/sunbloomRuntime.test.ts",
+        "tests/sunbloom.test.ts"
+      ],
+      "measured": [
+        {
+          "metric": "Pool allocation and live Studio state",
+          "before": "No wind sand field on main",
+          "after": "Final Studio opening and both golden-dunes wind frames runtimeProbe windSand{grains:36,authored:36}; one instanced field. Actual dust pool showed16 alive along with sparse small grains. Zero-grain/absent and quality tests pass.",
+          "method": "reports/sunbloom/studio-shots/studio-report.json windSandProbe/windSand; tests/sunbloomRuntime.test.ts9 tests"
+        },
+        {
+          "metric": "Actual presented motion",
+          "before": "Stationary zoomed golden_dunes clear warm afternoon",
+          "after": "Frames about1.007s apart both grains36; whole-frame difference163,650pixels>4/255=5.92%,mean abs2.2019. Difference includes other live animation/possibly cloth/creature if in frame,not isolated sand optical flow. Screenshot visibly shows sparse gold specks above dunes without obscuring scene.",
+          "method": "tools/evidence/sunbloom-studio.mjs report frameDiff; actual PNG inspection"
+        }
+      ],
+      "limitations": [
+        "Not a volumetric dust storm: subtle warm grains only, transient and intentionally sparse; whole-frame diff is not a sand-only pixel attribution.",
+        "Adaptive quality scaling in windSand is implemented/tested; prop cloth sway itself uses shared wind vertex animation but has no independent adaptive attenuation beyond existing vegetation/quality behaviour.",
+        "Local sand movement around terrain features is represented by terrain-following dry-land lanes/bounds, not collision-driven swirling or deposition simulation."
+      ]
+    },
+    "wind-scoured-dry-sand-footprints": {
+      "title": "Wind-scoured dry-sand footprint fading on the shared bounded surface field",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "H06 reuses the existing H04 sand profile and bounded painted footprint/mark field rather than adding a footprint architecture. The shared SurfaceState step already receives wind velocity; a modest dry-sand-only multiplier lets wind accelerate recovery of deformation and fade of dry soil glyphs while leaving wet/mud marks, snow marks and non-sand profiles unchanged. Creatures stamp marks by actual footfall/movement on dry sand; the existing Particles dust burst still provides sparse movement dust.",
+      "tags": ["footprints", "sand", "wind", "erosion", "bounded", "shared-surface", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates reactive-surface-memory, H04 sand kind and existing dust bursts",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/surfaces.ts",
+          "content/environment.json",
+          "tests/sunbloomRuntime.test.ts",
+          "tests/sunbloom.test.ts"
+        ],
+        "usage": "Use SurfaceProfile kind sand (H06 code d retention.07 softness.72 porosity.62). No config flag: dry sand (wet<.15,snowPack<.12) on sand profiles gets wind multiplier. export SAND_WIND_SATURATION .2,SAND_WIND_BOOST .6,SAND_DRY_WET_MAX .15,SAND_DRY_SNOW_MAX .12. Wind magnitude from existing world windVec including gusts; e=min(1,|wind|/.2)*.6, factor1+e. Deform recovery and soil-mark alpha fade boosted by same factor only for dry sand."
+      },
+      "parameters": [
+        {
+          "name": "Still-air parity",
+          "where": "src/core/surfaces.ts",
+          "note": "e=0 when wind0/nonfinite/non-sand/wet or snow-covered → prior(base) rates exactly unchanged. Wet/mud prints never boosted; all alpha/deform stay nonnegative through existing recover/clamp. No new saved mark kind or storage; existing bounded mark ring and quality-driven glyph renderer reused."
+        },
+        {
+          "name": "Wind erasure",
+          "where": "tests/sunbloomRuntime.test.ts; world drag",
+          "note": "Factor1..1.6 modest gradual fade, not instant disappearance. Real desert prints produced in final Studio focused walk; runtime deterministic tests isolate wind vs still air."
+        }
+      ],
+      "evidence": [
+        "tests/sunbloomRuntime.test.ts",
+        "tests/sunbloom.test.ts",
+        "reports/sunbloom/studio-shots/studio-sunbloom-day.png",
+        "reports/sunbloom/studio-shots/sunbloom-footprints.png",
+        "reports/sunbloom/studio-shots/footprint-focused.json"
+      ],
+      "measured": [
+        {
+          "metric": "Dry-sand real movement marks and fade",
+          "before": "Opening no footfall marks; deformation mean/sum/max0/0/0",
+          "after": "Final focused actual Studio click-walk on dry sun_plaza sand: soil marks0→3 at capture,peak10; alpha sum2.5313→peak6.9893→4.1386 after15.515s calm clear. Deformation mean0→.00478 at capture→peak.010644→final0/0/0 fully recovered; weakest print alpha.4181→.1331. observedDeformRecovery=true,observedMarkFade=true.",
+          "method": "tools/evidence/sunbloom-studio.mjs --footprints-only; reports/sunbloom/studio-shots/footprint-focused.json + sunbloom-footprints.png; tests/sunbloomRuntime.test.ts9tests incl wind faster than still, wet sand halts boost, non-sand unchanged; H05/H04 legacy green"
+        }
+      ],
+      "limitations": [
+        "Painted instanced marks and scalar deformation,not sculpted grains/displacement; wind factor is a modest authored fade acceleration,not erosion physics.",
+        "Whole-field telemetry is aggregate because the live nav path landed across neighbouring cells rather than the initially chosen target cell; no per-target arrow attribution is claimed. Final focused PNG and full per-step series are retained."
+      ]
+    },
+    "spatial-integrity-placement-validation": {
+      "title": "Anchored placement resolver, derived spatial envelopes and authoring-time validation",
+      "category": "vegetation-placement",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-16",
+      "summary": "Derive measured placement metadata from reusable props, resolve every instance through one anchor-compensated transform shared by render, physics, nav and validation, and validate layouts authoring-time with a cached broad-phase grid and reversible auto-fix instead of per-frame pairwise checks.",
+      "tags": ["placement", "ground-anchor", "collision", "navigation", "scale", "studio", "trial"],
+      "sources": [
+        {
+          "name": "Dioramates P0 Global Object Placement & Spatial Integrity + World Scale & Proportion Correction (ADR 0044)",
+          "license": "n/a",
+          "use": "first-party",
+          "note": "First-party implementation; game-learning/technic corpus reviewed as study material only."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "standards.spatial",
+          "where": "content/standards.json",
+          "note": "enforce true, tolerance, overlap policies, clearances, scaleTargets, density, dominance and timing budget"
+        },
+        {
+          "name": "objectGroundAnchor, resolveSlots",
+          "where": "src/core/tiles.ts",
+          "note": "compensates model origin by measured groundAnchor through rotation, scale and tile rotation; water and frozen-lake surfaces use the same path"
+        },
+        {
+          "name": "SpatialIndex and validateLayout",
+          "where": "src/core/placement.ts",
+          "note": "fingerprinted per-instance metadata cache, 1 m broad-phase grid, narrow-phase footprint/capsule/volume checks, policy-specific overlap/canopy/nav/scale results, incremental revalidate"
+        },
+        {
+          "name": "planAutoFix / applyFixPlan / invertFixPlan",
+          "where": "src/core/placement.ts",
+          "note": "deterministic smallest-move-then-scale fixes; invertible plan; Studio applies only selected object deltas through undoable store.update"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/spatialSchema.ts",
+          "src/core/placement.ts",
+          "src/core/tiles.ts",
+          "src/core/physical.ts",
+          "src/core/scale.ts",
+          "src/core/validate.ts",
+          "src/studio/spatialInspector.ts",
+          "src/studio/viewport.ts",
+          "src/studio/panels/scale.ts",
+          "tools/spatial/derive-bounds.mjs",
+          "tools/spatial/measure.ts",
+          "tools/spatial/verify-studio.mjs"
+        ],
+        "usage": "Give each ObjectDef an optional placement record (metadata derived read-only from runtime GLB geometry by tools/spatial/derive-bounds.mjs, with manual overrides for entrance, interior, canopy, overlap, scaleRange, footprint). resolveSlots returns grounded instances consumed unchanged by render, physics, nav and validator. validateContent calls validateLayout with nav; Studio SpatialInspector renders overlays, validates the scene or all habitats, previews auto-fix and applies selected fixes undoably. Runtime gameplay performs no pairwise placement sweep."
+      },
+      "evidence": [
+        "src/core/placement.ts",
+        "src/core/tiles.ts",
+        "src/studio/spatialInspector.ts",
+        "src/studio/panels/scale.ts",
+        "tests/spatial.test.ts",
+        "reports/spatial-integrity/ROOT-CAUSE.md",
+        "reports/spatial-integrity/derived-bounds.json",
+        "reports/spatial-integrity/summary-final.md",
+        "reports/spatial-integrity/navigation.json",
+        "reports/spatial-integrity/scale-audit.json",
+        "reports/spatial-integrity/studio-runtime/runtime-report.json",
+        "reports/spatial-integrity/studio/studio-verify.json",
+        "reports/spatial-integrity/performance-comparison.md",
+        "reports/spatial-integrity/REPORT.md"
+      ],
+      "measured": [
+        {
+          "metric": "Spatial validation: 7 registered habitats (pre-correction baseline -> final)",
+          "before": "51 errors, 48 warnings, 52 info (standards.spatial.enforce false; model-origin placement)",
+          "after": "0 errors, 0 warnings, 50 info (authoring scale notes) with enforce true",
+          "method": "node tools/spatial/measure.ts --tag=final; reports/spatial-integrity/summary-final.json"
+        },
+        {
+          "metric": "Connected 36-tile world",
+          "before": "16 errors, 23 warnings, 36 info",
+          "after": "0 errors, 0 warnings, 35 info; 11.88 ms scene build, 1.27 ms resolve, 13.63 ms cold validate with nav, 1.56 ms warm no-nav (50 ms budget)",
+          "method": "node tools/spatial/measure.ts --tag=final; reports/spatial-integrity/summary-final.json; reports/spatial-integrity/navigation.json"
+        },
+        {
+          "metric": "Studio runtime and matched-scene render cost",
+          "before": "baseline working scenes (main 0b8d0614) served on 5201; headless Chromium 1280x800 DPR1 Present mode",
+          "after": "32/32 Studio runtime checks and 10/10 studio-verify steps passed, 0 browser/page errors; matched scenes 59.15-59.96 -> 59.95-59.96 rAF average fps; fewer props/calls/triangles only where crowding was corrected; validation is not in the per-frame loop",
+          "method": "node tools/spatial/verify-studio.mjs; node tools/spatial/perf-compare.mjs; reports/spatial-integrity/performance-comparison.md"
+        }
+      ],
+      "limitations": [
+        "Trial only: no with/without benchmark was run; not promoted to validated.",
+        "Geometry-derived envelopes are simplified bounds, not triangle-level mesh penetration; explicit policies keep natural soft vegetation and intentional stacking valid.",
+        "No packaged desktop perf rerun for this task; headless Chromium matched-scene comparison has no GPU timer value (n/a).",
+        "50 informational scale-target notes remain for owner review; none is an error or warning.",
+        "Placement metadata covers 97 of 106 object definitions (95 measured, 2 manual); 9 keep the origin-anchor fallback until measured or overridden.",
+        "Gameplay physics solid-object penetration response and creature-specific water permission remain open (see Bible ch.14)."
+      ],
+      "decision": "0044-spatial-integrity.md"
     }
   },
   "research": {

@@ -1192,7 +1192,8 @@
                   "grass",
                   "soil",
                   "stone",
-                  "water"
+                  "water",
+                  "sand"
                 ]
               },
               "retention": {

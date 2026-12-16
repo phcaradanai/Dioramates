@@ -103,6 +103,27 @@ Tile caps, soil, stones, paths
 | `zen_sand_dark` | `#DCC9A5` | 0.84 / 0.053 / 83 | Raked sand furrows and shadow ridges |  |
 | `rope_tan` | `#D9B98A` | 0.8 / 0.072 / 77 | Bridge and lantern-post rope |  |
 | `hollow_bark_shadow` | `#5F4237` | 0.41 / 0.044 / 42 | Deep interior of hollow log and bark creases |  |
+| `lagoon_sand` | `#f0d7aa` | 0.89 / 0.065 / 82 | H04 sunlit warm sand cap |  |
+| `lagoon_sandstone` | `#d6b489` | 0.79 / 0.069 / 73 | H04 warm sandstone slab body |  |
+| `driftwood_tan` | `#cfb292` | 0.78 / 0.055 / 70 | H04 weathered driftwood |  |
+| `frost_snow_top` | `#eaf2f9` | 0.96 / 0.013 / 244 | H05 soft cool snow white |  |
+| `frost_snow_shade` | `#c4d4ea` | 0.86 / 0.035 / 256 | H05 shaded lavender-blue snow |  |
+| `frost_slate_body` | `#85a0ca` | 0.7 / 0.069 / 259 | H05 blue slate slab body |  |
+| `frost_slate_light` | `#a5bddc` | 0.79 / 0.051 / 255 | H05 lighter slate highlight |  |
+| `frost_roof_warm` | `#b97c56` | 0.64 / 0.093 / 52 | H05 warm alpine roof timber |  |
+| `sun_sand_top` | `#f3d2a0` | 0.88 / 0.075 / 78 | H06 soft sunlit golden sand cap |  |
+| `sun_sand_deep` | `#dcae7c` | 0.78 / 0.085 / 68 | H06 compacted warm sand shadow |  |
+| `sun_sandstone_body` | `#cd976f` | 0.72 / 0.085 / 57 | H06 warm sandstone slab body |  |
+| `sun_sandstone_light` | `#ecc296` | 0.84 / 0.075 / 68 | H06 pale sandstone strata |  |
+| `sun_sandstone_mid` | `#dca87c` | 0.77 / 0.085 / 61 | H06 mid sandstone strata |  |
+| `sun_sandstone_dark` | `#b77c5f` | 0.64 / 0.085 / 47 | H06 deep sandstone strata |  |
+| `sun_terracotta` | `#d49375` | 0.72 / 0.09 / 46 | H06 muted terracotta architecture |  |
+| `sun_terracotta_dark` | `#c17a64` | 0.65 / 0.095 / 38 | H06 shaded terracotta |  |
+| `sun_peach` | `#edb793` | 0.82 / 0.079 / 55 | H06 dusty peach stone/plaster |  |
+| `sun_ivory` | `#fbedd1` | 0.95 / 0.04 / 85 | H06 warm ivory plaster/bone |  |
+| `sun_gold` | `#f2c26f` | 0.84 / 0.115 / 80 | H06 sun gold ornament |  |
+| `sun_gold_deep` | `#e3a34f` | 0.76 / 0.126 / 71 | H06 amber bronze accent |  |
+| `sun_coral` | `#e58870` | 0.72 / 0.12 / 35 | H06 muted coral-terracotta fabric |  |
 
 #### flora
 
@@ -157,6 +178,39 @@ Trees, bushes, flowers, mushrooms
 | `pumpkin_stem` | `#86A05B` | 0.67 / 0.099 / 126 | Pumpkin/vine stems |  |
 | `acorn_nut` | `#D8A35D` | 0.75 / 0.108 / 73 | Acorn nut body |  |
 | `acorn_cap` | `#8E5E42` | 0.53 / 0.075 / 51 | Acorn cap and texture |  |
+| `coral_pink` | `#f7888d` | 0.75 / 0.135 / 18 | H04 rounded coral pink |  |
+| `coral_rose` | `#e56c7f` | 0.68 / 0.151 / 12 | H04 deeper coral accent |  |
+| `coral_peach` | `#ffad81` | 0.82 / 0.113 / 49 | H04 peach coral / starfish |  |
+| `coral_gold` | `#f6c16b` | 0.84 / 0.12 / 78 | H04 golden coral |  |
+| `coral_lilac` | `#b397e5` | 0.73 / 0.114 / 300 | H04 lilac coral |  |
+| `coral_lavender` | `#c2b1f8` | 0.8 / 0.1 / 295 | H04 pale lavender coral / fan |  |
+| `coral_aqua` | `#68ccd7` | 0.79 / 0.095 / 205 | H04 aqua coral / fish |  |
+| `coral_mint` | `#91dab0` | 0.83 / 0.094 / 158 | H04 mint coral |  |
+| `coral_coral` | `#f98b6f` | 0.75 / 0.14 / 35 | H04 coral-orange accent |  |
+| `shell_pink` | `#f6b7c4` | 0.84 / 0.075 / 5 | H04 shell pink |  |
+| `shell_blush` | `#fdcdcc` | 0.89 / 0.055 / 20 | H04 blush shell inner |  |
+| `shell_cream` | `#f7e9d1` | 0.94 / 0.035 / 81 | H04 cream shell / pillow |  |
+| `shell_peach` | `#f8c5a2` | 0.86 / 0.075 / 56 | H04 peach shell |  |
+| `shell_rose` | `#ed9ea9` | 0.78 / 0.095 / 10 | H04 rose shell ridge |  |
+| `pearl_white` | `#eaf5ee` | 0.96 / 0.015 / 158 | H04 pearl white |  |
+| `seaweed_a` | `#7ec798` | 0.77 / 0.1 / 155 | H04 sunlit seagrass |  |
+| `seaweed_b` | `#49a682` | 0.66 / 0.105 / 165 | H04 seagrass mid |  |
+| `seaweed_c` | `#338c77` | 0.58 / 0.091 / 175 | H04 deep seagrass / algae |  |
+| `frost_pine_deep` | `#518f76` | 0.6 / 0.076 / 166 | H05 muted evergreen deep |  |
+| `frost_pine_mid` | `#75b194` | 0.71 / 0.076 / 163 | H05 frosted evergreen mid |  |
+| `frost_holly` | `#68a677` | 0.67 / 0.095 / 151 | H05 winter holly leaves |  |
+| `frost_berry` | `#ec7a7d` | 0.71 / 0.141 / 20 | H05 coral-red winter berries |  |
+| `sun_sage_dark` | `#6e9f81` | 0.66 / 0.069 / 157 | H06 deep sage succulent |  |
+| `sun_sage_mid` | `#95b995` | 0.75 / 0.064 / 145 | H06 soft sage leaf |  |
+| `sun_sage_light` | `#bbd0a7` | 0.83 / 0.06 / 130 | H06 pale sage accent |  |
+| `sun_leaf_green` | `#9bbe7f` | 0.76 / 0.094 / 132 | H06 sunlit desert leaf |  |
+| `sun_cactus_green` | `#89ad81` | 0.71 / 0.074 / 140 | H06 muted cactus green |  |
+| `sun_succulent_teal` | `#8abaa5` | 0.75 / 0.059 / 166 | H06 teal succulent |  |
+| `sun_succulent_rose` | `#e58c9a` | 0.74 / 0.109 / 10 | H06 dusty rose succulent |  |
+| `sun_succulent_lilac` | `#c1b2df` | 0.79 / 0.065 / 300 | H06 pale lilac succulent |  |
+| `sun_flower_gold` | `#fdcc6e` | 0.87 / 0.125 / 82 | H06 golden desert bloom |  |
+| `sun_flower_peach` | `#f3be97` | 0.84 / 0.08 / 58 | H06 peach desert bloom |  |
+| `sun_flower_ivory` | `#f8edd8` | 0.95 / 0.03 / 84 | H06 ivory desert bloom |  |
 
 #### water
 
@@ -170,6 +224,18 @@ Pond surface and shoreline
 | `autumn_water_shallow` | `#86D2D4` | 0.82 / 0.075 / 198 | Autumn pond edge / waterfall sheet |  |
 | `autumn_water_deep` | `#4B9FB4` | 0.66 / 0.087 / 217 | Autumn pond centre |  |
 | `autumn_water_foam` | `#FFF4DD` | 0.97 / 0.032 / 85 | Warm foam and ripple highlights |  |
+| `lagoon_water_shallow` | `#7ddfd3` | 0.84 / 0.095 / 185 | H04 shallow turquoise sea edge |  |
+| `lagoon_water_deep` | `#27afbc` | 0.69 / 0.11 / 205 | H04 deeper aqua lagoon |  |
+| `lagoon_water_foam` | `#e9faf2` | 0.97 / 0.021 / 166 | H04 seafoam wash and tide line |  |
+| `lagoon_water_glint` | `#fae6b7` | 0.93 / 0.065 / 88 | H04 warm sunlit caustic glint |  |
+| `frost_lake_pale` | `#c2e8f8` | 0.91 / 0.045 / 225 | H05 frozen lake pale edge |  |
+| `frost_lake_deep` | `#6ab8e4` | 0.75 / 0.1 / 235 | H05 frozen lake deep centre |  |
+| `frost_lake_glint` | `#e7fbff` | 0.97 / 0.022 / 211 | H05 ice specular glint and frost rim |  |
+| `frost_lake_crack` | `#daf6ff` | 0.96 / 0.032 / 219 | H05 sparse pale ice cracks |  |
+| `sun_oasis_shallow` | `#80dfcd` | 0.84 / 0.095 / 180 | H06 oasis shallow turquoise |  |
+| `sun_oasis_deep` | `#4ab9b2` | 0.72 / 0.101 / 189 | H06 oasis deeper teal |  |
+| `sun_oasis_foam` | `#eafaf0` | 0.97 / 0.021 / 159 | H06 oasis foam and bank glint |  |
+| `sun_oasis_glint` | `#f7deb1` | 0.91 / 0.065 / 82 | H06 sunlit water reflection sheen |  |
 
 #### creature
 
@@ -280,6 +346,17 @@ Particles, ambient life, glow
 | `emote_ink` | `#4A3A55` | 0.38 / 0.049 / 311 | Emote outlines |  |
 | `dew` | `#8FD8F0` | 0.84 / 0.08 / 221 | Dewdrop currency |  |
 | `lantern_glow` | `#FFF0B8` | 0.95 / 0.073 / 95 | Warm garden lantern and Moonbell inner glow |  |
+| `frost_crystal_aqua` | `#80d8ee` | 0.83 / 0.09 / 216 | H05 aqua ice crystal |  |
+| `frost_crystal_blue` | `#5aaee5` | 0.72 / 0.115 / 240 | H05 blue ice crystal |  |
+| `frost_crystal_lilac` | `#c1b3ef` | 0.8 / 0.085 / 295 | H05 lavender ice crystal |  |
+| `frost_window_glow` | `#fdcc6e` | 0.87 / 0.125 / 82 | H05 warm amber window/honey light |  |
+| `frost_window_soft` | `#ffe5af` | 0.93 / 0.075 / 85 | H05 soft warm interior glow |  |
+| `frost_ember_orange` | `#ff9955` | 0.78 / 0.148 / 52 | H05 hearth warm orange flame |  |
+| `frost_ember_gold` | `#ffd173` | 0.88 / 0.124 / 84 | H05 hearth golden core and embers |  |
+| `frost_ember_red` | `#f47d67` | 0.72 / 0.15 / 32 | H05 hearth coral-red tongue |  |
+| `frost_smoke` | `#aab9ce` | 0.78 / 0.034 / 257 | H05 pale hearth smoke |  |
+| `sun_dust_gold` | `#ecd4ab` | 0.88 / 0.06 / 81 | H06 warm drifting sand dust |  |
+| `sun_dust_peach` | `#ecc1a2` | 0.84 / 0.065 / 57 | H06 peach low dust accent |  |
 
 #### backdrop
 
@@ -422,6 +499,73 @@ Interface and rarity colours
 | `hollow_bark_shadow` |  |  | hollow_bark_shadow | 0.9 |  |  |  |  |  |  |
 | `autumn_waterfall_sheet` | waterfall_sheet |  | autumn_water_shallow |  |  |  |  | autumn_water_shallow × 1 |  |  |
 | `autumn_basin_water` | basin_water |  | autumn_water_shallow |  |  |  |  | autumn_water_shallow × 1 |  |  |
+| `lagoon_sand_cap` |  |  | lagoon_sand | 0.86 |  |  |  |  |  |  |
+| `lagoon_sandstone` |  |  | lagoon_sandstone | 0.9 |  |  |  |  |  |  |
+| `lagoon_driftwood` |  |  | driftwood_tan | 0.82 |  |  |  |  |  |  |
+| `coral_pink` |  |  | coral_pink | 0.56 |  |  |  |  |  |  |
+| `coral_rose` |  |  | coral_rose | 0.58 |  |  |  |  |  |  |
+| `coral_peach` |  |  | coral_peach | 0.56 |  |  |  |  |  |  |
+| `coral_gold` |  |  | coral_gold | 0.56 |  |  |  |  |  |  |
+| `coral_lilac` |  |  | coral_lilac | 0.58 |  |  |  |  |  |  |
+| `coral_lavender` |  |  | coral_lavender | 0.58 |  |  |  |  |  |  |
+| `coral_aqua` |  |  | coral_aqua | 0.56 |  |  |  |  |  |  |
+| `coral_mint` |  |  | coral_mint | 0.58 |  |  |  |  |  |  |
+| `coral_coral` |  |  | coral_coral | 0.56 |  |  |  |  |  |  |
+| `shell_pink` |  |  | shell_pink | 0.5 |  |  |  |  |  |  |
+| `shell_blush` |  |  | shell_blush | 0.46 |  |  |  |  |  |  |
+| `shell_cream` |  |  | shell_cream | 0.58 |  |  |  |  |  |  |
+| `shell_peach` |  |  | shell_peach | 0.5 |  |  |  |  |  |  |
+| `shell_rose` |  |  | shell_rose | 0.52 |  |  |  |  |  |  |
+| `pearl_white` |  |  | pearl_white | 0.38 |  |  |  |  |  |  |
+| `seaweed_a` |  |  | seaweed_a | 0.66 |  |  |  |  |  |  |
+| `seaweed_b` |  |  | seaweed_b | 0.68 |  |  |  |  |  |  |
+| `seaweed_c` |  |  | seaweed_c | 0.68 |  |  |  |  |  |  |
+| `frost_snow_cap` |  |  | frost_snow_top | 0.84 |  |  |  |  |  |  |
+| `frost_snow` |  |  | frost_snow_top | 0.82 |  |  |  |  |  |  |
+| `frost_snow_shade` |  |  | frost_snow_shade | 0.86 |  |  |  |  |  |  |
+| `frost_slate` |  |  | frost_slate_body | 0.84 |  |  |  |  |  |  |
+| `frost_slate_light` |  |  | frost_slate_light | 0.82 |  |  |  |  |  |  |
+| `frost_igloo_block` |  |  | frost_snow_shade | 0.72 |  |  |  |  |  |  |
+| `frost_roof_timber` |  |  | frost_roof_warm | 0.78 |  |  |  |  |  |  |
+| `frost_pine_deep` |  |  | frost_pine_deep | 0.8 |  |  |  |  |  |  |
+| `frost_pine_mid` |  |  | frost_pine_mid | 0.8 |  |  |  |  |  |  |
+| `frost_holly` |  |  | frost_holly | 0.74 |  |  |  |  |  |  |
+| `frost_berry` |  |  | frost_berry | 0.55 |  |  |  |  |  |  |
+| `frost_crystal_aqua` |  |  | frost_crystal_aqua | 0.27 |  |  |  | frost_crystal_aqua × 0.12 |  |  |
+| `frost_crystal_blue` |  |  | frost_crystal_blue | 0.25 |  |  |  | frost_crystal_blue × 0.1 |  |  |
+| `frost_crystal_lilac` |  |  | frost_crystal_lilac | 0.29 |  |  |  | frost_crystal_lilac × 0.08 |  |  |
+| `frost_window_warm` |  |  | frost_window_glow | 0.36 |  |  |  | frost_window_glow × 0.85 |  |  |
+| `frost_interior_warm` |  |  | frost_window_soft | 0.62 |  |  |  | frost_window_glow × 0.32 |  |  |
+| `frost_ember_orange` |  |  | frost_ember_orange | 0.55 |  |  |  | frost_ember_orange × 0.9 |  |  |
+| `frost_ember_gold` |  |  | frost_ember_gold | 0.5 |  |  |  | frost_ember_gold × 1.1 |  |  |
+| `frost_ember_red` |  |  | frost_ember_red | 0.56 |  |  |  | frost_ember_red × 0.8 |  |  |
+| `sun_sand_cap` |  |  | sun_sand_top | 0.86 |  |  |  |  |  |  |
+| `sun_sandstone_body` |  |  | sun_sandstone_body | 0.9 |  |  |  |  |  |  |
+| `sun_sandstone_light` |  |  | sun_sandstone_light | 0.82 |  |  |  |  |  |  |
+| `sun_sandstone_mid` |  |  | sun_sandstone_mid | 0.84 |  |  |  |  |  |  |
+| `sun_sandstone_dark` |  |  | sun_sandstone_dark | 0.86 |  |  |  |  |  |  |
+| `sun_terracotta` |  |  | sun_terracotta | 0.76 |  |  |  |  |  |  |
+| `sun_terracotta_dark` |  |  | sun_terracotta_dark | 0.8 |  |  |  |  |  |  |
+| `sun_peach` |  |  | sun_peach | 0.82 |  |  |  |  |  |  |
+| `sun_ivory_plaster` |  |  | sun_ivory | 0.86 |  |  |  |  |  |  |
+| `sun_gold` |  |  | sun_gold | 0.46 |  |  |  |  |  |  |
+| `sun_gold_deep` |  |  | sun_gold_deep | 0.5 |  |  |  |  |  |  |
+| `sun_coral_fabric` |  |  | sun_coral | 0.82 |  |  |  |  |  |  |
+| `sun_ivory_fabric` |  |  | sun_ivory | 0.86 |  |  |  |  |  |  |
+| `sun_sage_dark` |  |  | sun_sage_dark | 0.78 |  |  |  |  |  |  |
+| `sun_sage_mid` |  |  | sun_sage_mid | 0.76 |  |  |  |  |  |  |
+| `sun_sage_light` |  |  | sun_sage_light | 0.76 |  |  |  |  |  |  |
+| `sun_cactus` |  |  | sun_cactus_green | 0.68 |  |  |  |  |  |  |
+| `sun_succulent_teal` |  |  | sun_succulent_teal | 0.6 |  |  |  |  |  |  |
+| `sun_succulent_rose` |  |  | sun_succulent_rose | 0.58 |  |  |  |  |  |  |
+| `sun_succulent_lilac` |  |  | sun_succulent_lilac | 0.6 |  |  |  |  |  |  |
+| `sun_flower_gold` |  |  | sun_flower_gold | 0.62 |  |  |  |  |  |  |
+| `sun_flower_peach` |  |  | sun_flower_peach | 0.62 |  |  |  |  |  |  |
+| `sun_flower_ivory` |  |  | sun_flower_ivory | 0.62 |  |  |  |  |  |  |
+| `sun_bone_ivory` |  |  | sun_ivory | 0.72 |  |  |  |  |  |  |
+| `sun_pottery_teal` |  |  | sun_succulent_teal | 0.55 |  |  |  |  |  |  |
+| `sun_amber_glow` |  |  | sun_flower_gold | 0.38 |  |  |  | sun_flower_gold × 0.72 |  |  |
+| `sun_coral_fabric_rug` |  |  | sun_coral | 0.9 |  |  |  |  |  |  |
 <!-- bible:end materials-table -->
 
 ### Creature finishes

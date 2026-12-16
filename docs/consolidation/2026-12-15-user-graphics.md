@@ -391,38 +391,33 @@ scope; qualifiers and `PARTIAL` remain. Art/framing remain provisional; no human
 
 ## 8. Publication outcome
 
-**Placeholder — no commit, merge, recovery checkpoint or publication outcome is recorded or claimed yet.** The
-lead creates the external recovery checkpoint and appends the actual post-validation outcome below; push, if any,
-only via the authorised lightweight `repo:publish` workflow (no force-push, no LFS, no direct local-history push).
+**Integrated into local `main` and published (owner-authorised via the directive, 2026-12-16 00:16 +07) as lightweight snapshot P6.** Remote `origin/main` moved by non-force fast-forward from P5 `070fee8c37e733798c4a98dd364212c86bb61c99` to **P6 `9b3edc666f79c9a63b52b8940b387740ed596687`**. Only the filtered snapshot from the tool-owned workspace was pushed; local `main` history was never pushed directly; no force-push, no LFS, no visibility change.
 
 | Item | Outcome |
 |---|---|
-| Local integration into `main` / merge or fast-forward range | to be recorded by lead after integration |
-| Recovery checkpoint path and verification | to be recorded by lead after checkpoint creation (see `RECOVERY.md`) |
-| Primary-`main` manifest normalisation and `assets:verify` | to be recorded by lead after merge |
-| Lightweight publication dry-run / push / authorization | to be recorded by lead only if performed; no force-push, no LFS, no direct local-history push, public push only via the authorised `repo:publish` workflow |
-| Remote pointer / provenance / fresh-clone verification | to be recorded by lead if published; state exactly what was and was not verified |
+| Local integration into `main` | `feat/user-graphics-performance` fast-forward merged into local `main`: `16ca436b` → `e69c5f88` (implementation `6c177df4`, evidence/reports `bb17b07f`, documentation `e69c5f88`). Manifest normalized on primary `main` in `aecd55f7`. The docs-only post-publication record commit follows `aecd55f7` and is **not** part of the published snapshot. |
+| Recovery checkpoint | Pre-integration checkpoint `C:/Users/phcar/Dioramates-recovery/20261216-0030-user-graphics-preintegration`: branch bundle `branch/feat-user-graphics-performance.bundle` verified (`git bundle verify` okay; ref `refs/heads/feat/user-graphics-performance` @ `e69c5f88`, prerequisite base `16ca436b`), evidence copy `evidence/reports-user-graphics` (115 checkpoint files / 17,011,796 bytes), docs/state/logs, publish dry-run + push reports and fresh-clone verification. Details in [RECOVERY.md](RECOVERY.md). |
+| Primary-`main` manifest / `assets:verify` | `npm run assets:manifest` on primary main + commit `aecd55f7`; `npm run assets:verify` **exit 0 — 1613/1613 required valid (0 missing, 0 invalid)**, optional 4838/4838 present. Linked-worktree 16 false invalid generated-evidence entries were not claimed green; they disappear in primary-main normalisation. |
+| Primary-`main` gates | `npm run check` exit 0 — **63 files / 740 tests pass** (validate 0 errors / 36 warnings; format, schemas, Bible sync/check, skills); `npm run build` exit 0; `npm run production:smoke` exit 0 — physics **16/16**. Same gate results as final branch. |
+| Lightweight publication dry-run | `npm run repo:publish -- --dry-run --json --report …/state/publish-dryrun.json` → `ok:true`, 0 blockers, 0 forbidden paths, no LFS filters. **1,885 included files / 209,592,194 bytes** (snapshot 1,886 files / 209,592,471 bytes) against the 209,715,200-byte (200 MiB) target — **within target by 123,006 bytes**; no over-review-threshold file (largest 10,414,728 bytes). 472 warnings all in the known PII class (local-user-path 465, email 7) across existing docs/skills; `secretScan.status: pass`, blockerCount 0; no new credential/secret was added by this milestone. **No policy trimming was needed for this publication.** |
+| Push / authorization | `npm run repo:publish -- --push --authorized --confirm-public --json --report …/state/publish-push.json`; exit 0; `authorizedFlag:true`, `confirmPublicFlag:true`; `pushAttempted:true`, `pushExit:0`, remote head before `070fee8c…` → after `9b3edc666f79c9a63b52b8940b387740ed596687`, `remoteVerified:true`; report `ok:true`. `git ls-remote origin refs/heads/main` = `9b3edc666f79c9a63b52b8940b387740ed596687` (saved in checkpoint `state/remote-ls-remote.txt`). |
+| Snapshot provenance | `PUBLISH-SOURCE.json` in the fresh clone: publisher `tools/repo/publish.ts`, policy `dioramates-lightweight-v1`, source branch `main`, **sourceCommit `aecd55f763effb30342d18fc3b24e27981afdacf`** (local `main` @ manifest commit `aecd55f7`), sourceTree `bdc94a37487c84995ef6aed2e8cc40e0b7a170af`, previousPublicationCommit `070fee8c…`, snapshot commit `9b3edc666f79c9a63b52b8940b387740ed596687`, tree `088d79e5be0d1a90d814518df37ee7906aa794fa`, snapshotDigest `c2cd8f9e5907493d233065244a8960019facf9a4480578641c7608fa3ad47379`, `publishedAt 2026-12-15T17:16:32.615Z`. |
+| Fresh-clone verification | `git clone --depth 1 https://github.com/phcaradanai/Dioramates.git` into `C:/Users/phcar/Dioramates-recovery/20261216-0030-user-graphics-preintegration/publish-clone-verify` → HEAD `9b3edc666f79c9a63b52b8940b387740ed596687`, **1,886 tracked files**, clone size ≈199.9 MB on disk (excluding `.git` packing overhead difference), provenance above. **15/17 key files matched local `main` SHA-256**: new runtime `src/core/performancePolicy.ts`, `performanceSettings.ts`, `src/world/performanceRuntime.ts`, `src/desktop/player/index.ts`, `electron/main.cjs`, `content/desktop.json`, `tests/performanceSettings.test.ts`, both evidence tools, `reports/user-graphics/ACCEPTANCE.md`, `bible/decisions/0040-…md`, `docs/consolidation/2026-12-15-user-graphics.md`, `docs/ROADMAP.md`, `AGENTS.md`, `publishing/asset-manifest.json`. The 2 absent-by-design are **local-only bulk evidence** `reports/user-graphics/user-graphics-summary.json` and `reports/user-graphics/visual/settings-ui.png` (raw/generated evidence is listed in the manifest as excluded; the five Markdown reports ARE published). A full fresh-clone `npm ci` + asset restore + check/build/smoke was **not** rerun in this addendum (the prior P5 clone remains the last full clone gate); no newly packaged portable `.exe` was built or tested. |
+| Real player data | real player `save.json` SHA-256 `2D00D9D7DFC00DBBE4650548992558A863DF28222806BCF74D6EB7DF93784A6F` (mtime 2026-12-13 11:21:07) and `settings.json` SHA-256 `98148D87338245D7C65C805987C81A3C092EC67C23F364B3D2E12291BDC07369` (mtime 2026-12-13 11:20:15) unchanged before/after this milestone; evidence used isolated PB_USER_DATA profiles only. |
 
 ## 9. Commits
 
-**Placeholder — no commits for this milestone are recorded or claimed by this record.** Base: `main`
-`16ca436b`. Branch: `feat/user-graphics-performance` @ `C:\Users\phcar\Dioramates-worktrees\user-graphics`.
-The lead fills actual commit hashes after committing and integration.
+Base: `main` `16ca436b`. Branch: `feat/user-graphics-performance` @ `C:\Users\phcar\Dioramates-worktrees\user-graphics` (retained clean for review; merged into `main`; no stash created).
 
 | Stage | Commit | Scope |
 |---|---|---|
-| Implementation (runtime, content, schema, UI, tests) | to be recorded by lead | to be recorded after commit |
-| Evidence harness and measured evidence/reports | to be recorded by lead | to be recorded after commit |
-| Documentation (Bible/ADR/roadmap/this record/status entries) | to be recorded by lead | to be recorded after commit |
-| Integration / publishing follow-ups | to be recorded by lead | to be recorded after commit/publication |
+| Implementation | `6c177df4` `feat(graphics): user-controlled quality presets, FPS limits, background policies and adaptive graphics` | Content/schema, pure settings + policy/scheduler/adaptive controller, shared `PerformanceRuntime`, PocketWorld budgets/logical-only progression/work counters, player Graphics & Performance sheet, Studio World Lab controls/diagnostics/export, Electron window-activity + evidence hooks, 19 tests, evidence tools. 20 files, +3,803/−233. |
+| Evidence harness and measured evidence/reports | `bb17b07f` `test(evidence): record 23-scenario Electron suite, Studio Lab run and measured user-graphics reports` | Raw Electron reports for 23 scenarios, 12 matrix + settings-ui screenshots, Studio report/export/7 PNGs, summary JSON, five Markdown reports. 58 files (≈7 MB committed evidence; raw/generated bulk remains local-only in publication). |
+| Documentation | `e69c5f88` `docs(graphics): record binding quality/power policy, ADR 0040, roadmap U1-U9/AC-01-19 and measured acceptance` | Bible ch.16/ch.09, ADR 0040 + index, ADR 0039 supersession note, roadmap addendum/lead tables, integration record, status and recovery entries. 10 files, +1,346/−7. |
+| Manifest normalisation (primary `main`) | `aecd55f7` `chore(publish): normalise asset-manifest hashes from primary main worktree` | Regenerated `publishing/asset-manifest.json` on primary `main`; adds new evidence paths to excluded generated-evidence inventory; parent `e69c5f88`. |
+| Post-publication record (`main`) | this docs-only commit after `aecd55f7` | Fills final outcomes/remote pointer/checkpoint/verification above in AGENTS.md, roadmap, this record, INTEGRATION-STATUS.md and RECOVERY.md. Not included in P6 snapshot (remote source remains `aecd55f763effb30342d18fc3b24e27981afdacf`). |
 
 ## 10. Remaining lead fill-ins
 
-1. Commit the final tree, create the external recovery checkpoint/bundle and record its verification in
-   `RECOVERY.md`; fill the commit table and publication outcome above.
-2. Merge/integrate, normalise the manifest on primary `main`, run/record `npm run assets:verify` there, and fill
-   the post-merge outcome row; do not claim the worktree `assets:verify` as green.
-3. Update `INTEGRATION-STATUS.md`, `RECOVERY.md`, `AGENTS.md` and any final status wording if the lead’s final
-   outcome differs; final commits/publication/recovery remain lead-owned. All measured matrices, U1–U9 and
-   AC-01–AC-19 statuses in this record and the roadmap addendum are filled from the recorded evidence; no
-   validation cell is left open.
+None. All validation cells, lead final-outcome rows, commits, integration, manifest/primary-`main` verification, recovery checkpoint and publication/fresh-clone outcomes are filled. Remaining product follow-ups are not hidden: High@60 58.10 fps shortfall, unmet prior-milestone call/triangle/RAM budgets, AC-13 flicker evidence PARTIAL (no pixel-diff sweep; one transition hitch), short leak/weather durations, external-load-only Adaptive trigger, `--no-sandbox`/Low-integrity staging environment, dev-on-dist runtime with no new packaged `.exe`, and human art/framing approval pending. Those are recorded as limitations, not as open record placeholders.
+

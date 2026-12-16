@@ -6,8 +6,22 @@ export type WeatherMode = (typeof PRECIPITATION)[number];
 export type WeatherConfig = EnvironmentDefT['weather'];
 export type WeatherPhase = 'clear' | 'rain' | 'snow' | 'drying';
 export type PrecipType = 'none' | 'rain' | 'snow';
+/** Authored opening preview for one habitat (scene.atmosphere.weatherStart). */
+export interface WeatherStart {
+  mode: WeatherMode;
+  intensity: number;
+}
 /** Precipitation envelope below which the sky counts as dry. */
 const WET_EPS = 0.02;
+
+/**
+ * Apply a habitat's optional opening weather preview through the shared setPreview path. Called by PocketWorld
+ * after defaultSeason; omitted leaves the normal weather cycle untouched and a later Studio/Desktop preview simply
+ * overwrites the same preview slot.
+ */
+export function applyWeatherStart(weather: Weather, start: WeatherStart | undefined): void {
+  if (start) weather.setPreview(start.mode, start.intensity);
+}
 
 /** Weather follows its own clock; Studio previews redirect the current blend without resetting deposits. */
 export class Weather {

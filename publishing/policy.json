@@ -48,6 +48,11 @@
     "reports/trees/",
     "reports/tools/"
   ],
+  "reportExcludePrefixes": [
+    "reports/moonbell-springs/blender-qa/",
+    "reports/trees/qa/"
+  ],
+  "reportExcludeNote": "Bulk per-angle QA renders inside otherwise selected report directories stay local-only/restorable as generated evidence; the tree contact sheet and selected review JSON/markdown stay published.",
   "reportIncludeSuffixes": [
     ".md"
   ],

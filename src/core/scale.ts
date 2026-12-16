@@ -36,10 +36,43 @@ export const PLACEMENT_TOLERANCE = 0.25;
 
 const cm = (m: number) => `${Math.round(m * 100)} cm`;
 
-/** Metric height (m) of an object at placement scale 1: design height x metric scale x metres per unit. */
+/**
+ * Key of standards.scale.categories that judges an object: its `placement.category` when the standards define a range
+ * for it (building, landmark), otherwise its object category.
+ */
+export function scaleCategory(c: Pick<Content, 'standards'>, o: { category: string; placement?: { category?: string } }): string {
+  const p = o.placement?.category;
+  return p && c.standards.scale.categories[p] ? p : o.category;
+}
+
+/**
+ * Design-space height (before object scale and metres-per-unit) measured from the object's real geometry:
+ * the union of its rigid placement bounds and canopy envelope, falling back to the declared height.
+ */
+export function measuredDesignHeight(o: {
+  height: number;
+  placement?: {
+    bounds?: { min: readonly number[]; max: readonly number[] };
+    canopy?: { yMin: number; yMax: number };
+  };
+}): number {
+  const b = o.placement?.bounds;
+  const c = o.placement?.canopy;
+  if (!b && !c) return o.height;
+  let lo = b ? b.min[1] : c!.yMin;
+  let hi = b ? b.max[1] : c!.yMax;
+  if (c) {
+    lo = Math.min(lo, c.yMin);
+    hi = Math.max(hi, c.yMax);
+  }
+  const h = hi - lo;
+  return h > 0 ? h : o.height;
+}
+
+/** Metric height (m) of an object at placement scale 1: measured design height x metric scale x metres per unit. */
 export function objectHeight(c: Pick<Content, 'objects' | 'standards'>, id: string): number {
   const o = c.objects.objects[id];
-  return o ? o.height * o.scale * c.standards.scale.metersPerUnit : 0;
+  return o ? measuredDesignHeight(o) * o.scale * c.standards.scale.metersPerUnit : 0;
 }
 
 /** Declared creature height (m): the body only, a lower bound of what the rig measures. */
@@ -106,12 +139,13 @@ export function scaleIssues(
   // ── objects: the height range of their category, at placement scale 1 and as placed
   const cats = s.categories;
   for (const [id, o] of Object.entries(c.objects.objects)) {
-    const range = cats[o.category]?.height;
+    const key = scaleCategory(c, o);
+    const range = cats[key]?.height;
     if (!range) {
-      err(`objects.${id}`, `category "${o.category}" has no height range in standards.scale.categories`);
+      err(`objects.${id}`, `category "${key}" has no height range in standards.scale.categories`);
       continue;
     }
-    const h = o.height * o.scale * mpu;
+    const h = measuredDesignHeight(o) * o.scale * mpu;
     if (h < range[0] - 1e-9 || h > range[1] + 1e-9) {
       err(`objects.${id}`, `is ${cm(h)} tall (height ${o.height} x scale ${o.scale}); a ${o.category} is ${cm(range[0])} to ${cm(range[1])} in the real world (standards.scale.categories)`);
     }
@@ -120,12 +154,12 @@ export function scaleIssues(
     let smallestTree = Infinity;
     for (const slot of opts.slots) {
       const o = c.objects.objects[slot.fill.object];
-      const range = o && cats[o.category]?.height;
+      const range = o && cats[scaleCategory(c, o)]?.height;
       if (!o || !range) continue;
-      const h = o.height * slot.scale * mpu;
+      const h = measuredDesignHeight(o) * slot.scale * mpu;
       if (o.category === 'tree') smallestTree = Math.min(smallestTree, h);
       const lo = range[0] * (1 - PLACEMENT_TOLERANCE), hi = range[1] * (1 + PLACEMENT_TOLERANCE);
-      if (h < lo || h > hi) warn(`scene.${slot.tileId}.${slot.slotId}`, `${slot.fill.object} is ${cm(h)} tall as placed (scale ${slot.scale.toFixed(2)}); a ${o.category} is ${cm(range[0])} to ${cm(range[1])}`);
+      if (h < lo || h > hi) warn(`scene.${slot.tileId}.${slot.slotId}`, `${slot.fill.object} is ${cm(h)} tall as placed (scale ${slot.scale.toFixed(2)}); a ${scaleCategory(c, o)} is ${cm(range[0])} to ${cm(range[1])}`);
     }
     if (Number.isFinite(smallestTree)) {
       stats.smallestTreeCm = Math.round(smallestTree * 100);

@@ -57,6 +57,54 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "hearth": {
+            "description": "Optional runtime-owned fire effect anchored at the prop origin (visual only; omitted = none)",
+            "type": "object",
+            "properties": {
+              "intensity": {
+                "default": 1,
+                "description": "Warmth/brightness multiplier of the fire and its light (0..2; default 1)",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "radius": {
+                "default": 1.2,
+                "description": "Soft reach of the hearth light and local animation spread in metres (0.2..3; default 1.2)",
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 3
+              },
+              "height": {
+                "default": 0.16,
+                "description": "Local height of the flame base above the prop origin in metres (0..0.6; default 0.16)",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.6
+              },
+              "flames": {
+                "default": 3,
+                "description": "Number of layered teardrop flames (integer 0..5; default 3)",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "embers": {
+                "default": 8,
+                "description": "Pooled rising ember instances (integer 0..24; default 8)",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24
+              },
+              "smoke": {
+                "default": 4,
+                "description": "Pooled rising smoke puffs (integer 0..8; default 4)",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              }
+            }
+          },
           "label": {
             "type": "string"
           },
@@ -280,6 +328,10 @@
             "type": "number"
           },
           "onWater": {
+            "type": "boolean"
+          },
+          "submerged": {
+            "description": "Sit every placement of this object on the pond bed (same depth as fill.submerged); a placement-level flag overrides it",
             "type": "boolean"
           },
           "parts": {
@@ -586,6 +638,359 @@
                 "tags"
               ]
             }
+          },
+          "placement": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "description": "Spatial category. Derived from the object category, anchor tags and walkableDeck when absent",
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "shrub",
+                  "flora",
+                  "rock",
+                  "log",
+                  "building",
+                  "shelter",
+                  "landmark",
+                  "bridge",
+                  "decor",
+                  "groundcover",
+                  "water",
+                  "prop"
+                ]
+              },
+              "groundAnchor": {
+                "description": "Local point that touches the ground [x, y, z]: the base of the trunk, the middle of a building floor. Default: bottom-centre of the rigid (non-animated) visual bounds. The resolved slot position puts THIS point on the tile slot",
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "bounds": {
+                "description": "Rigid (non-animated) visual bounds, local metres. Measured by tools/spatial/derive-bounds.mjs from the runtime GLB accessors, foliage excluded",
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "max": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "min",
+                  "max"
+                ]
+              },
+              "support": {
+                "description": "Local points that must rest on supported ground (the corners of a building, the feet of a bridge). Default: the footprint ring",
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "footprint2d": {
+                "description": "Solid ground footprint (the trunk base, the building plan). Default: the collider, then footprint.radius",
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "enum": [
+                      "circle",
+                      "obb"
+                    ]
+                  },
+                  "radius": {
+                    "description": "Circle radius (m)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "description": "Oriented box [width x, depth z] (m)",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "offset": {
+                    "description": "Footprint centre from the object origin [x, z] (m)",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "shape"
+                ]
+              },
+              "canopy": {
+                "description": "Crown envelope: where foliage may overlap other foliage. Never an anchor and never solid",
+                "type": "object",
+                "properties": {
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "yMin": {
+                    "type": "number",
+                    "description": "Underside of the crown above the ground anchor (m)"
+                  },
+                  "yMax": {
+                    "type": "number"
+                  },
+                  "offset": {
+                    "description": "Crown centre from the object origin [x, z] (m)",
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "radius",
+                  "yMin",
+                  "yMax"
+                ]
+              },
+              "clearance": {
+                "description": "Free ring (m) around the footprint that no other solid may enter",
+                "type": "number",
+                "minimum": 0
+              },
+              "navClearance": {
+                "description": "Extra radius (m) around the footprint kept free for the creature",
+                "type": "number",
+                "minimum": 0
+              },
+              "surfaces": {
+                "description": "Surfaces the object may stand on",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ground",
+                    "raised",
+                    "slope",
+                    "water",
+                    "deck",
+                    "snow",
+                    "sand",
+                    "ice",
+                    "any"
+                  ]
+                }
+              },
+              "scaleRange": {
+                "description": "Allowed instance scale multiplier [min, max] (the auto-fixer never leaves it)",
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "overlap": {
+                "type": "object",
+                "properties": {
+                  "trunk": {
+                    "default": "reject",
+                    "description": "Solid footprints may never penetrate",
+                    "type": "string",
+                    "const": "reject"
+                  },
+                  "canopy": {
+                    "type": "string",
+                    "enum": [
+                      "warn",
+                      "reject",
+                      "allow"
+                    ]
+                  },
+                  "canopyMaxShare": {
+                    "description": "Largest share of the smaller crown another crown may cover",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "soft": {
+                    "description": "Soft vegetation (grass, flowers): may overlap within the soft limit",
+                    "type": "boolean"
+                  },
+                  "stack": {
+                    "description": "onSupport: may stand on top of another object (a lantern on a deck)",
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "onSupport"
+                    ]
+                  }
+                }
+              },
+              "floating": {
+                "description": "Marks an object that is meant to hover (floating lanterns, lily pads): exempt from GROUND_FLOATING",
+                "type": "object",
+                "properties": {
+                  "intentional": {
+                    "type": "boolean"
+                  },
+                  "height": {
+                    "description": "Intended height of the lowest point above the ground (m)",
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "intentional"
+                ]
+              },
+              "attached": {
+                "description": "Hangs from or leans on another object: exempt from ground contact",
+                "type": "boolean"
+              },
+              "entrance": {
+                "description": "Creature entrance of a shelter or building",
+                "type": "object",
+                "properties": {
+                  "offset": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Local [x, z] of the doorstep"
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "offset",
+                  "width"
+                ]
+              },
+              "interior": {
+                "description": "Usable interior a creature must fit in",
+                "type": "object",
+                "properties": {
+                  "size": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Free interior [w, h, d] (m)"
+                  }
+                },
+                "required": [
+                  "size"
+                ]
+              }
+            },
+            "description": "Spatial contract (ADR 0044): ground anchor, footprint, crown, clearances and overlap policy"
           },
           "sway": {
             "type": "object",

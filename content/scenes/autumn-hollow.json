@@ -19,7 +19,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "autumn_maple_tree", "variant": "maple", "rot": -8, "scale": 0.95, "offset": [-0.12, -0.06] },
+        "c": { "object": "autumn_maple_tree", "variant": "maple", "rot": -8, "scale": 0.9, "offset": [0.6, -0.4] },
         "se": { "object": "tree_stump", "variant": "classic", "rot": 12, "scale": 1, "offset": [0.1, 0.1] },
         "sw": { "object": "woodland_mushrooms", "variant": "classic", "rot": -15, "scale": 1, "offset": [-0.06, 0.08] },
         "e": { "object": "autumn_bush", "variant": "classic", "rot": 20, "scale": 0.92, "offset": [0.08, -0.06] },
@@ -54,15 +54,6 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "autumn_golden_tree", "variant": "golden", "rot": -5, "scale": 0.94, "offset": [-0.06, 0.12] },
-        "nw": { "object": "autumn_golden_tree", "variant": "golden", "rot": 18, "scale": 0.88, "offset": [0.08, 0.04] },
-        "ne": {
-          "object": "autumn_golden_tree",
-          "variant": "golden",
-          "rot": -22,
-          "scale": 0.86,
-          "offset": [-0.08, 0.04]
-        },
         "sw": { "object": "autumn_rocks", "variant": "classic", "rot": 10, "scale": 0.78, "offset": [0.04, 0.08] },
         "se": { "object": "fallen_branch", "variant": "classic", "rot": 20, "scale": 1, "offset": [0.02, 0.04] },
         "s": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 10, "scale": 1, "offset": [0, 0.02] },
@@ -103,7 +94,7 @@
         "sw": { "object": "cattail_reeds", "variant": "classic", "rot": 8, "scale": 1, "offset": [0.06, 0.02] },
         "se": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -30, "scale": 0.9, "offset": [-0.02, 0.02] },
         "n": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 16, "scale": 0.74, "offset": [0.08, 0.04] },
-        "w": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -12, "scale": 0.72, "offset": [0.02, 0.14] }
+        "w": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -12, "scale": 0.9, "offset": [0.02, 0.14] }
       }
     },
     {
@@ -116,7 +107,8 @@
       "slots": {
         "ne": { "object": "autumn_bush", "variant": "classic", "rot": -18, "scale": 0.96, "offset": [-0.04, 0] },
         "nw": { "object": "autumn_rocks", "variant": "classic", "rot": 20, "scale": 0.82, "offset": [0.04, 0.04] },
-        "c": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 20, "scale": 1.05, "offset": [-0.04, 0.02] },
+        "c": { "object": "autumn_golden_tree", "variant": "golden", "rot": 20, "scale": 0.84, "offset": [0, -0.6] },
+        "s": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 20, "scale": 0.9, "offset": [0.06, 0] },
         "se": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -40, "scale": 0.9, "offset": [-0.02, -0.02] },
         "sw": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 70, "scale": 0.8, "offset": [0.02, 0.02] },
         "w": { "object": "autumn_rocks", "variant": "classic", "rot": -30, "scale": 0.62, "offset": [0.02, 0.06] },
@@ -182,10 +174,8 @@
           "scale": 1.05,
           "offset": [-0.02, 0.06]
         },
-        "e": { "object": "autumn_rocks", "variant": "classic", "rot": 20, "scale": 0.72, "offset": [-0.02, 0.04] },
         "sw": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 34, "scale": 0.9, "offset": [0.04, 0.04] },
-        "s": { "object": "stepping_stones", "variant": "cream", "rot": 6, "scale": 0.92, "offset": [0.08, 0] },
-        "w": { "object": "tree_stump", "variant": "classic", "rot": -8, "scale": 0.78, "offset": [0.04, 0.06] }
+        "s": { "object": "stepping_stones", "variant": "cream", "rot": 6, "scale": 0.92, "offset": [0.08, 0] }
       }
     }
   ],

@@ -1,0 +1,289 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "meta": {
+    "id": "coral-lagoon",
+    "title": "Coral Lagoon",
+    "version": 1,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md",
+    "notes": "Habitat 04: Coral Lagoon, a modular tropical coastal sanctuary built to the owner's 2026-12-16 directive and Tropical Coastal Toy Diorama concept (inspiration only, not a modeling blueprint). Exactly nine independently reusable tiles in row-major order: A1 Palm Cape, A2 Tidal Cove, A3 Sea Arch Shoal, B1 Shell Beach, B2 Coral Lagoon, B3 Coastal Pier, C1 Sunlit Sandbar, C2 Coral Garden, C3 Seashell Retreat. New sand-capped coastal basin/tide-pool tile types reuse the shared 2 m slab, rounded basin geometry, physics, navigation, ground-weather and water systems; no grass cap, river, waterfall or bridge. Owner-supplied trees are reused unchanged through existing registered runtime derivatives: hybrid_tree_coconut as the A1 landmark and hybrid_tree_grape as the coastal shade accent on B1; zero generated tree geometry. Missing coastal props are original Blender-authored designer-toy GLBs under assets/environment/coral_lagoon. Water caustics, marine silhouettes and sand footprints are configurable shared-runtime options exercised only by this provisional scene. All art remains provisional pending human approval."
+  },
+  "label": "Coral Lagoon",
+  "seed": 48,
+  "tiles": [
+    {
+      "id": "palm_cape",
+      "type": "palm_cape",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "hybrid_tree_coconut", "variant": "original", "rot": 174, "scale": 0.82, "offset": [0, 0] },
+        "s": { "object": "lagoon_coastal_rocks", "variant": "classic", "rot": 12, "scale": 0.84, "offset": [0, 0] },
+        "sw": { "object": "lagoon_coral_fan", "variant": "classic", "rot": -22, "scale": 0.94, "offset": [0.02, 0.02] },
+        "c": { "object": "lagoon_coral_branch", "variant": "classic", "rot": 18, "scale": 1.05, "offset": [0, 0] },
+        "e": { "object": "lagoon_starfish", "variant": "classic", "rot": 24, "scale": 1.05, "offset": [-0.02, -0.02] }
+      }
+    },
+    {
+      "id": "tidal_cove",
+      "type": "tidal_cove",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "n": { "object": "lagoon_seagrass", "variant": "classic", "rot": 12, "scale": 0.96, "offset": [0.05, 0.02] },
+        "nw": {
+          "object": "lagoon_coastal_rocks",
+          "variant": "classic",
+          "rot": 14,
+          "scale": 0.84,
+          "offset": [0.02, 0.02]
+        },
+        "ne": {
+          "object": "lagoon_shell_scatter",
+          "variant": "classic",
+          "rot": -18,
+          "scale": 0.95,
+          "offset": [0.02, 0.02]
+        },
+        "sw": { "object": "lagoon_coral_fan", "variant": "classic", "rot": 32, "scale": 0.9, "offset": [0.02, -0.02] },
+        "se": { "object": "lagoon_starfish", "variant": "classic", "rot": -20, "scale": 1.05, "offset": [0.02, -0.02] }
+      }
+    },
+    {
+      "id": "sea_arch_shoal",
+      "type": "sea_arch_shoal",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lagoon_sea_arch", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "lagoon_starfish", "variant": "classic", "rot": 35, "scale": 1, "offset": [0.02, 0.02] },
+        "ne": {
+          "object": "lagoon_coral_branch",
+          "variant": "classic",
+          "rot": -16,
+          "scale": 0.96,
+          "offset": [-0.02, 0.02]
+        },
+        "sw": { "object": "lagoon_shell_scatter", "variant": "classic", "rot": 26, "scale": 1, "offset": [0.02, -0.02] },
+        "se": { "object": "lagoon_seagrass", "variant": "classic", "rot": -12, "scale": 1, "offset": [-0.02, 0] }
+      }
+    },
+    {
+      "id": "shell_beach",
+      "type": "shell_beach",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "lagoon_shell_scatter",
+          "variant": "classic",
+          "rot": 18,
+          "scale": 1.15,
+          "offset": [0.06, 0.05]
+        },
+        "e": { "object": "lagoon_driftwood", "variant": "classic", "rot": 22, "scale": 1, "offset": [0.02, 0.05] },
+        "se": { "object": "lagoon_starfish", "variant": "classic", "rot": -15, "scale": 1.1, "offset": [0.02, 0] },
+        "sw": { "object": "hybrid_tree_grape", "variant": "original", "rot": -6, "scale": 0.9, "offset": [-0.02, 0.02] }
+      }
+    },
+    {
+      "id": "coral_lagoon",
+      "type": "coral_lagoon",
+      "x": 1,
+      "z": 1,
+      "rot": 1,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "lagoon_coral_brain",
+          "variant": "classic",
+          "rot": 12,
+          "scale": 0.45,
+          "offset": [0, 0],
+          "submerged": true
+        },
+        "n": {
+          "object": "lagoon_coral_branch",
+          "variant": "classic",
+          "rot": 20,
+          "scale": 0.26,
+          "offset": [0, 0],
+          "submerged": true
+        },
+        "nw": {
+          "object": "lagoon_coral_branch",
+          "variant": "classic",
+          "rot": 22,
+          "scale": 1.05,
+          "offset": [0.02, -0.02]
+        },
+        "ne": { "object": "lagoon_coral_fan", "variant": "classic", "rot": -18, "scale": 1, "offset": [0.02, 0.02] },
+        "se": { "object": "lagoon_coral_branch", "variant": "classic", "rot": -36, "scale": 0.92, "offset": [0.02, 0] },
+        "e": { "object": "lagoon_coastal_rocks", "variant": "classic", "rot": 18, "scale": 0.84, "offset": [0, 0] },
+        "w": { "object": "lagoon_seagrass", "variant": "classic", "rot": 15, "scale": 1, "offset": [0.03, 0] }
+      }
+    },
+    {
+      "id": "coastal_pier",
+      "type": "coastal_pier",
+      "x": 2,
+      "z": 1,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lagoon_pier", "variant": "classic", "rot": -90, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "lagoon_coral_branch", "variant": "classic", "rot": 16, "scale": 1, "offset": [0.02, 0.02] },
+        "ne": { "object": "lagoon_coral_fan", "variant": "classic", "rot": 10, "scale": 0.95, "offset": [0.02, 0.02] },
+        "sw": {
+          "object": "lagoon_shell_scatter",
+          "variant": "classic",
+          "rot": -15,
+          "scale": 0.95,
+          "offset": [0.02, 0.02]
+        },
+        "se": { "object": "lagoon_starfish", "variant": "classic", "rot": 20, "scale": 1.05, "offset": [0.02, 0.02] }
+      }
+    },
+    {
+      "id": "sunlit_sandbar",
+      "type": "sunlit_sandbar",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "ne": {
+          "object": "lagoon_shell_scatter",
+          "variant": "classic",
+          "rot": 10,
+          "scale": 1.05,
+          "offset": [-0.02, 0.04]
+        },
+        "sw": { "object": "lagoon_starfish", "variant": "classic", "rot": -20, "scale": 1.1, "offset": [0.02, 0.02] }
+      }
+    },
+    {
+      "id": "coral_garden",
+      "type": "coral_garden",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "lagoon_coral_brain",
+          "variant": "classic",
+          "rot": 18,
+          "scale": 0.45,
+          "offset": [0, 0],
+          "submerged": true
+        },
+        "n": { "object": "lagoon_seagrass", "variant": "classic", "rot": 12, "scale": 1, "offset": [0.04, 0.02] },
+        "nw": {
+          "object": "lagoon_coral_branch",
+          "variant": "classic",
+          "rot": 28,
+          "scale": 1.05,
+          "offset": [0.02, 0.02]
+        },
+        "ne": { "object": "lagoon_coral_fan", "variant": "classic", "rot": -12, "scale": 1, "offset": [0.02, 0.02] },
+        "sw": {
+          "object": "lagoon_coral_branch",
+          "variant": "classic",
+          "rot": -40,
+          "scale": 0.92,
+          "offset": [0.02, -0.02]
+        },
+        "se": { "object": "lagoon_coral_fan", "variant": "classic", "rot": 40, "scale": 0.86, "offset": [0.02, 0.02] },
+        "e": { "object": "lagoon_shell_scatter", "variant": "classic", "rot": -24, "scale": 0.9, "offset": [0.02, 0] }
+      }
+    },
+    {
+      "id": "seashell_retreat",
+      "type": "seashell_retreat",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lagoon_seashell_retreat", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "lagoon_coral_fan", "variant": "classic", "rot": -18, "scale": 0.95, "offset": [0.02, 0.02] },
+        "ne": { "object": "lagoon_seagrass", "variant": "classic", "rot": -8, "scale": 1, "offset": [-0.02, -0.02] },
+        "sw": { "object": "lagoon_starfish", "variant": "classic", "rot": 22, "scale": 1.05, "offset": [0.02, -0.02] },
+        "se": {
+          "object": "lagoon_shell_scatter",
+          "variant": "classic",
+          "rot": -14,
+          "scale": 1.05,
+          "offset": [-0.02, 0.02]
+        }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "mint", "name": "Kai", "spawnTile": "sunlit_sandbar" }
+  ],
+  "ambient": { "butterflies": 2, "fireflies": 8, "birds": 3, "clouds": 4 },
+  "scatterDensity": 0.3,
+  "atmosphere": {
+    "defaultSeason": "summer",
+    "startHour": 13.4,
+    "floating": {
+      "initial": 2,
+      "cap": 10,
+      "shoreRate": 0.9,
+      "petalChance": 0,
+      "windDrift": 0.45,
+      "current": { "speed": 0.065, "swirl": 2 },
+      "spin": 0.36,
+      "bob": 0.035,
+      "size": 2.05,
+      "wetShade": 0.24,
+      "leafColors": ["shell_pink", "shell_blush", "shell_pink", "pearl_white"],
+      "petalColors": ["shell_pink"]
+    },
+    "water": {
+      "shallow": "lagoon_water_shallow",
+      "deep": "lagoon_water_deep",
+      "foam": "lagoon_water_foam",
+      "opacity": 0.68,
+      "roughness": 0.13,
+      "envIntensity": 1.05,
+      "reflectionColor": "lagoon_water_glint",
+      "reflectionStrength": 0.26,
+      "causticStrength": 0.5,
+      "causticScale": 5.2,
+      "causticSpeed": 1.2,
+      "causticTint": "lagoon_water_glint"
+    },
+    "marine": { "fish": 6, "speed": 0.6, "colors": ["coral_gold", "coral_peach", "coral_aqua", "shell_pink"] }
+  },
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_coconut",
+      "role": "Single hero tropical palm landmark on Palm Cape (A1)",
+      "source": "assets/models_mesh/trees/tree_coconut_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_coconut.runtime.glb",
+      "representation": "mesh (existing registered textured owner runtime derivative; visual.mesh)",
+      "status": "provisional",
+      "note": "Owner-supplied Stylized Tropical Palm reused unchanged at slot c, scale 0.94 -> placed height 3.57 m, within the 3.0-7.0 m tree rule. Raw owner GLB and existing runtime derivative were not regenerated, edited or overwritten. Zero generated tree geometry."
+    },
+    {
+      "object": "hybrid_tree_grape",
+      "role": "Coastal sea-grape shade accent on Shell Beach (B1)",
+      "source": "assets/models_mesh/trees/tree_grape_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_grape.runtime.glb",
+      "representation": "mesh (existing registered textured owner runtime derivative; visual.mesh)",
+      "status": "provisional",
+      "note": "Owner-supplied Low-Poly Sea Grape Tree reused unchanged at slot nw, scale 0.90 -> placed height 3.06 m, within the 3.0-7.0 m tree rule. It provides a second mantle of teal-green coastal foliage and shade for the shell-strewn sand. No new or replacement tree geometry."
+    }
+  ]
+}

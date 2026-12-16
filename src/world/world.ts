@@ -23,7 +23,7 @@ import type { PlayerResult } from '../core/playerApi.ts';
 import type { TilePlacementT } from '../core/schema.ts';
 import { GamePlayer } from './player.ts';
 import { CHANNEL, SurfaceState, type SurfaceDebug, type SurfaceSeed } from '../core/surfaces.ts';
-import { Weather, type Season, type WeatherMode } from '../core/weather.ts';
+import { Weather, applyWeatherStart, type Season, type WeatherMode } from '../core/weather.ts';
 import { EnvEvent, EnvEventBus, ENV_EVENT_TYPES, type EnvEventHandler } from '../core/envEvents.ts';
 import { MaterialLibrary, createWorldUniforms, setGrade, type WorldUniforms } from '../render/materials.ts';
 import { buildSeams, buildTile, disposeTile, waterParams, type TileView } from '../render/terrain.ts';
@@ -42,7 +42,10 @@ import { Precipitation, type PrecipitationHit, type PrecipitationKind } from '..
 import { PrecipitationField } from '../render/precipitationField.ts';
 import { SurfaceAudio } from '../render/surfaceAudio.ts';
 import { SurfaceView } from '../render/surfaceView.ts';
+import { MarineLife } from '../render/marine.ts';
+import { WindSand } from '../render/windSand.ts';
 import { Ambient } from '../render/ambient.ts';
+import { HearthField, HEARTH_FALLBACK, type HearthPlacement } from '../render/hearth.ts';
 import { createCreatureRig } from '../render/creatureFactory.ts';
 import { preloadFamilyModels } from '../render/familyRig.ts';
 import { familyMotion, variantRarity } from '../core/families.ts';
@@ -131,10 +134,11 @@ export class WorldClock {
 }
 
 /** Surface kind ids carried by `EnvEvent.rainImpact` (payload `b`). */
-const HIT_KINDS: ReadonlyArray<PrecipitationHit['kind']> = ['soil', 'grass', 'stone', 'water', 'foliage', 'roof', 'creature'];
+// 'sand' is appended so every existing payload id stays stable (older saves/evidence keep their meaning).
+const HIT_KINDS: ReadonlyArray<PrecipitationHit['kind']> = ['soil', 'grass', 'stone', 'water', 'foliage', 'roof', 'creature', 'sand'];
 const LIFT_LEAF = ['leaf_green_a', 'leaf_green_b'];
 const LIFT_PETAL = ['leaf_sakura_a', 'leaf_sakura_b'];
-const HIT_ID: Readonly<Record<PrecipitationHit['kind'], number>> = { soil: 0, grass: 1, stone: 2, water: 3, foliage: 4, roof: 5, creature: 6 };
+const HIT_ID: Readonly<Record<PrecipitationHit['kind'], number>> = { soil: 0, grass: 1, stone: 2, water: 3, foliage: 4, roof: 5, creature: 6, sand: 7 };
 
 export class PocketWorld implements AgentWorld {
   readonly renderer: THREE.WebGLRenderer;
@@ -161,6 +165,10 @@ export class PocketWorld implements AgentWorld {
   surface!: SurfaceState;
   surfaceSpeed = 1;
   private readonly surfaceView = new SurfaceView(this.uniforms);
+  /** Optional pooled fish school (scene.atmosphere.marine.fish); empty and mesh-free for every older scene. */
+  private readonly marine = new MarineLife();
+  /** Optional pooled wind-driven sand grains (scene.atmosphere.windSand); empty and mesh-free for every older scene. */
+  private readonly windSand = new WindSand();
   private readonly surfaceAudio: SurfaceAudio;
   private readonly precipitation = new Precipitation();
   private readonly rainField = new PrecipitationField();
@@ -168,6 +176,8 @@ export class PocketWorld implements AgentWorld {
   private readonly weatherRender = { density: 0, rainSpeed: 1, snowSpeed: 1, height: 1, rainColor: new THREE.Color(), snowColor: new THREE.Color() };
   private readonly weatherTint = new THREE.Color();
   private readonly windVector = new THREE.Vector3();
+  /** Live terrain height for the wind-driven sand field (grains follow the ground along their run). */
+  private readonly sandGroundAt = (x: number, z: number): number | undefined => this.groundHeight(x, z);
   private readonly surfacePoint = new THREE.Vector3();
   private readonly litterVelocity = new THREE.Vector3();
   private readonly contactWater = [new THREE.Color(), new THREE.Color()];
@@ -185,7 +195,7 @@ export class PocketWorld implements AgentWorld {
   private readonly component = new Map<NavCell, readonly NavCell[]>();
   private readonly contextFlags = new WeakMap<CreatureAgent, { rain: boolean; puddle: number; leaves: number; snow: number; butterfly: number }>();
   readonly surfaceEvents = {
-    rainHits: { soil: 0, grass: 0, stone: 0, water: 0, foliage: 0, roof: 0, creature: 0 },
+  rainHits: { soil: 0, grass: 0, stone: 0, water: 0, foliage: 0, roof: 0, creature: 0, sand: 0 },
     step: 0, land: 0, rest: 0, splashes: 0, powder: 0, grass: 0, displaced: 0,
   };
   private lastRainSplash = -10;
@@ -238,6 +248,8 @@ export class PocketWorld implements AgentWorld {
   };
   readonly emotes: Emotes;
   readonly ambient = new Ambient();
+  /** Visual-only hearth field: pooled flames/embers/smoke + one warm light per placed ObjectDef.hearth prop. */
+  readonly hearth = new HearthField();
   readonly clock = new WorldClock();
   readonly dioramaGroup = new THREE.Group();
   readonly tileGroup = new THREE.Group();
@@ -350,6 +362,9 @@ export class PocketWorld implements AgentWorld {
     this.weather = new Weather(opts.content.environment.weather);
     // A habitat with its own atmosphere opens in its authored season (Studio/Desktop previews can override it).
     if (atmo?.defaultSeason) this.weather.setSeason(atmo.defaultSeason);
+    // Optional authored opening preview (for example Frostveil's light snow). Omitted leaves the shared cycle untouched;
+    // an explicit Studio/Desktop preview later overwrites the same preview slot through setWeatherPreview().
+    applyWeatherStart(this.weather, atmo?.weatherStart);
     this.creatureWeather = new CreatureWeatherSystem(env.creatureWeather, {
       envBus: this.envBus,
       weather: this.weather,
@@ -392,7 +407,7 @@ export class PocketWorld implements AgentWorld {
     this.agentGroup.name = 'creatures';
     this.overlayGroup.name = 'overlays';
     this.dioramaGroup.add(this.tileGroup, this.propGroup, this.scatter.group);
-    this.scene.add(this.sky.group, this.lights.group, this.dioramaGroup, this.agentGroup, this.particles.group, this.precipitation.group, this.surfaceView.group, this.emotes.group, this.ambient.group, this.overlayGroup);
+    this.scene.add(this.sky.group, this.lights.group, this.dioramaGroup, this.agentGroup, this.particles.group, this.precipitation.group, this.surfaceView.group, this.marine.group, this.windSand.group, this.emotes.group, this.ambient.group, this.hearth.group, this.overlayGroup);
     this.clock.configure(opts.content.environment.clock);
     this.clock.hour = atmosphereStartHour(opts.content.environment.clock.startHour, atmo);
     this.graphics = { ...opts.content.desktop.graphics.presets[opts.content.desktop.graphics.default ?? 'medium'] };
@@ -502,6 +517,7 @@ export class PocketWorld implements AgentWorld {
       this.props.push(pv);
       this.propGroup.add(pv.group);
     }
+    this.rebuildHearths();
     this.rebuildPhysicalWorld();
     this.surface = new SurfaceState(c, tiles, this.surface?.snapshot() ?? this.ledger.state.surface);
     this.rainField.build(this.surface, this.props);
@@ -566,9 +582,45 @@ export class PocketWorld implements AgentWorld {
     this.applyEnvironment(true);
     this.rebuildVegetation();
     this.surfaceView.bind(this.surface);
+    this.rebuildMarine();
+    this.rebuildWindSand();
     this.particles.clear();
     this.rebuildChunksAndCamera();
     this.emit('rebuilt');
+  }
+
+  /** (Re)build the optional fish school from the current scene atmosphere, palette and water rects; clears it at fish 0. */
+  private rebuildMarine(): void {
+    // Frozen lakes stay blocked water for physics/navigation; no fish lanes are built under the ice.
+    this.marine.configure(this.content, this.lib, this.waters.filter((w) => !w.frozen));
+  }
+
+  /**
+   * (Re)build the optional wind-driven sand grains from scene.atmosphere.windSand, the palette and the world xz
+   * bounds; clears everything at density 0 or when windSand is absent. Lanes are restricted to dry land (the shared
+   * surface profile) and follow the shared terrain height, so grains never skim water or float over a drop.
+   */
+  private rebuildWindSand(): void {
+    const bounds = { minX: this.bounds.min.x, maxX: this.bounds.max.x, minZ: this.bounds.min.z, maxZ: this.bounds.max.z };
+    const landAt = (x: number, z: number): boolean => {
+      const cell = this.surface?.at(x, z);
+      return !!cell && this.surface.profile(cell).kind !== 'water';
+    };
+    this.windSand.configure(this.content, this.lib, bounds, this.sandGroundAt, landAt);
+  }
+
+  /** Collect visual-only hearth effects from the placed props into the one shared scene group. */
+  private rebuildHearths(): void {
+    const placements: HearthPlacement[] = [];
+    for (const p of this.props) {
+      if (p.def.hearth) placements.push({ key: p.key, pos: p.slot.pos, scale: p.slot.scale, yaw: p.slot.yaw, def: p.def.hearth });
+    }
+    this.hearth.configure(placements, {
+      orange: this.lib.color('frost_ember_orange', HEARTH_FALLBACK.orange),
+      gold: this.lib.color('frost_ember_gold', HEARTH_FALLBACK.gold),
+      red: this.lib.color('frost_ember_red', HEARTH_FALLBACK.red),
+      smoke: this.lib.color('frost_smoke', HEARTH_FALLBACK.smoke),
+    });
   }
 
   /** Build tile chunks / habitat ownership from the laid-out views, then hand fits to the World Camera and Adaptive Runtime. */
@@ -1266,13 +1318,13 @@ export class PocketWorld implements AgentWorld {
   private onRainImpact(x: number, y: number, z: number, kind: PrecipitationHit['kind']): void {
     // The hit height picks the level: a drop landing on a raised mound or a roof never touches the cell of the ground below it.
     const cell = this.surface.at(x, z, y);
-    const pool = cell && (kind === 'soil' || kind === 'grass' || kind === 'stone') && y <= cell.y + 0.005 &&
+    const pool = cell && (kind === 'soil' || kind === 'grass' || kind === 'stone' || kind === 'sand') && y <= cell.y + 0.005 &&
       this.surface.data[cell.index + CHANNEL.water] >= this.surface.config.puddleThreshold;
     if (pool) {
       this.surfaceView.ripple(x, y + 0.009, z, this.time, 0.42, 0.095);
-    } else if (kind === 'soil' || kind === 'grass') {
+    } else if (kind === 'soil' || kind === 'grass' || kind === 'sand') {
       if (!cell || this.surface.data[cell.index + CHANNEL.wet] < 0.32) return;
-      this.particles.burst('splash', this.surfacePoint.set(x, y + 0.01, z), kind === 'soil' ? this.contactSoil : this.contactWater,
+      this.particles.burst('splash', this.surfacePoint.set(x, y + 0.01, z), kind === 'soil' || kind === 'sand' ? this.contactSoil : this.contactWater,
         1, { up: 0.2, speed: 0.18, size: 0.35, spread: 0.006, life: 0.18 });
     } else {
       const hard = kind === 'stone' || kind === 'roof';
@@ -1616,6 +1668,20 @@ export class PocketWorld implements AgentWorld {
     waterEnv.litter = Math.min(1, 0.15 + seasons.autumn + 0.8 * seasons.spring);
     waterEnv.quality = this.adaptive.waterScale;
     for (const wa of this.waters) wa.update(dt, this.time, waterEnv);
+    // Fish are presentation-only: they follow the adaptive effect budget, hide in the effective world overview and
+    // never run on hidden/logical-only frames (this block already sits inside the presentation guard).
+    this.marine.update(dt, this.time, { quality: this.adaptive.effectScale, overview: this.adaptive.report.overviewActive, windX: windVec.x, windZ: windVec.z });
+    // Wind-driven sand grains: same presentation-only guard as the fish, additively thinned by the particle budget,
+    // driven by the shared wind vector direction/liveliness and the shared gust envelope (lift + pace).
+    this.windSand.update(dt, this.time, {
+      quality: this.adaptive.effectScale,
+      particleScale: this.adaptive.particleScale,
+      overview: this.adaptive.report.overviewActive,
+      windX: windVec.x,
+      windZ: windVec.z,
+      gust: ws.gust,
+      groundAt: this.sandGroundAt,
+    });
     // Waterfall / spring mist emitters: pooled gentle spray droplets + splash-pool ripples.
     for (const me of this.mistEmitters) {
       me.acc += (me.rate / 60) * dt * this.adaptive.particleScale;
@@ -1658,6 +1724,11 @@ export class PocketWorld implements AgentWorld {
         if (prop && Math.hypot(prop.slot.pos[0] - pos.x, prop.slot.pos[2] - pos.z) < 0.8) this.touchProp(prop, 0.5);
       },
     }, this.height);
+    // Hearth fire is presentation-only: frozen while hidden, animated each presented tick with wind and night factor.
+    this.hearth.update(dt, this.time, {
+      windX: windVec.x, windZ: windVec.z, night: this.night,
+      effectScale: this.adaptive.effectScale, particleScale: this.adaptive.particleScale,
+    });
     }
 
     // passive points
@@ -1789,7 +1860,7 @@ export class PocketWorld implements AgentWorld {
       // flat ink: only the creature/props themselves; no sky, clouds or contact-shadow blobs
       const hidden: THREE.Object3D[] = [];
       this.sky.group.visible = false;
-      for (const obj of [this.surfaceView.group, this.precipitation.group, this.particles.group, this.emotes.group, this.ambient.group]) {
+      for (const obj of [this.surfaceView.group, this.marine.group, this.windSand.group, this.precipitation.group, this.particles.group, this.emotes.group, this.ambient.group, this.hearth.group]) {
         if (obj.visible) { obj.visible = false; hidden.push(obj); }
       }
       this.scene.traverse((o) => {
@@ -1841,9 +1912,12 @@ export class PocketWorld implements AgentWorld {
         [this.agentGroup, 'creatures'],
         [this.precipitation.group, 'precipitation'],
         [this.surfaceView.group, 'surface responses'],
+        [this.marine.group, 'marine life'],
+        [this.windSand.group, 'wind-driven sand'],
         [this.particles.group, 'particles'],
         [this.emotes.group, 'emotes'],
         [this.ambient.group, 'ambient life'],
+        [this.hearth.group, 'hearth glow'],
         [this.sky.group, 'sky'],
         [this.overlayGroup, 'studio overlays'],
       ],
@@ -1898,6 +1972,8 @@ export class PocketWorld implements AgentWorld {
       // to attribute measured bottlenecks to terrain/props/scatter/creatures; cached for 4 s so probes stay cheap.
       renderBreakdown: this.breakdownCache,
       surface: { wetness: sum.wetness, leaves: sum.leaves, snow: sum.snow },
+      marine: { fish: this.marine.active, authored: this.marine.authoredCount },
+      windSand: { grains: this.windSand.active, authored: this.windSand.authoredCount },
       points: this.ledger.state.points,
     };
   }
@@ -1916,9 +1992,12 @@ export class PocketWorld implements AgentWorld {
     this.vegetation.dispose();
     this.precipitation.dispose();
     this.surfaceView.dispose();
+    this.marine.dispose();
+    this.windSand.dispose();
     this.surfaceAudio.dispose();
     this.emotes.dispose();
     this.ambient.clear();
+    this.hearth.dispose();
     this.sky.dispose();
     this.lib.dispose();
     this.composer?.dispose();

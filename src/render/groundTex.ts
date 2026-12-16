@@ -18,7 +18,9 @@ export function groundOccluders(content: Content, props: PropView[]): GroundOccl
   const cs = content.environment.vfx.contactShadow;
   const out: GroundOccluder[] = [];
   for (const p of props) {
-    if (p.def.onWater) continue;
+    // onWater (floating) and pond-bed placements cast no land contact shade or canopy footprint on the ground bake.
+    const submerged = p.slot.fill.submerged ?? p.def.submerged ?? false;
+    if (p.def.onWater || submerged) continue;
     const s = p.slot.scale;
     out.push({ x: p.slot.pos[0], z: p.slot.pos[2], r: p.def.footprint.radius * s * g.contact.radiusScale + g.contact.pad, strength: cs.opacity, soft: cs.softness });
     const h = p.def.height * s;

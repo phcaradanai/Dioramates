@@ -155,7 +155,8 @@ describe('resolving a scene', () => {
   it('places an object by adding its fine offset to the slot BEFORE rotating with the tile, and turns it with the tile', () => {
     const c0 = loadContent();
     const [slotId, anchor] = Object.entries(c0.standards.tile.slots)[0];
-    const objectId = Object.keys(c0.objects.objects).find((k) => !c0.objects.objects[k].onWater)!;
+    // Use a procedural object with no placement anchor so this test isolates the slot offset/rotation contract.
+    const objectId = Object.keys(c0.objects.objects).find((k) => !c0.objects.objects[k].onWater && !c0.objects.objects[k].placement)!;
     const { size, levelHeight } = c0.standards.tile;
     for (let rot = 0; rot < 4; rot++) {
       const c = withTiles([{ x: 2, z: -1, level: 1, rot, slots: { [slotId]: { object: objectId, offset: [0.1, 0.2], rot: 30 } } }]);

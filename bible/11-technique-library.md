@@ -56,10 +56,12 @@ recorded implementation instead of writing a second one**.
 | `creature-weather-state` | behavior-environment | trial | 1 | P03 brief WP5: creature wetness/snow, shake-off, environment-driven reactions (first-party) |
 | `modular-kit-diorama-composition` | behavior-environment | trial | 2 | Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only); Dioramates scene schema, Sakura builders and owner-tree policy (first-party) |
 | `personality-and-sleep-hysteresis` | behavior-environment | studied | 1 | paulrobello/small-world (idea-only) |
-| `reactive-surface-memory` | behavior-environment | trial | 2 | Three.js compute rain (idea-only); Penev interactive grass (idea-only) |
-| `seasonal-habitat-atmosphere` | behavior-environment | trial | 1 | Dioramates PocketWorld, terrain waterParams, shared environment.vfx defaults (first-party); Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only) |
+| `reactive-surface-memory` | behavior-environment | trial | 3 | Three.js compute rain (idea-only); Penev interactive grass (idea-only) |
+| `sand-footprint-wet-surface` | behavior-environment | trial | 1 | Dioramates reactive-surface-memory, precipitation coupling and SurfaceView (first-party) |
+| `seasonal-habitat-atmosphere` | behavior-environment | trial | 2 | Dioramates PocketWorld, terrain waterParams, shared environment.vfx defaults (first-party); Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only) |
 | `snow-footprint-refill` | behavior-environment | trial | 1 | Pocket Biomes reactive surface memory (first-party) |
 | `stimulus-driven-reactions` | behavior-environment | trial | 2 | paulrobello/small-world (personality and sleepiness hysteresis, second-hand summary) (idea-only) |
+| `wind-scoured-dry-sand-footprints` | behavior-environment | trial | 1 | Dioramates reactive-surface-memory, H04 sand kind and existing dust bursts (first-party) |
 | `gait-foot-lock` | creature-expression-animation | validated | 1 | Milestone 02 gait and inertia design (first-party; the spring is the standard damped spring) (first-party) |
 | `spring-secondary-motion` | creature-expression-animation | trial | 3 | Classic animation principles (anticipation, follow-through, settle) (first-party) |
 | `telegraphed-anticipation-hold-feedback` | creature-expression-animation | studied | 1 | how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s) (study-only); How do games make a level up feel satisfying — V13 (45.0 s) & How to make level ups feel good (5 steps) — V29 (40.5 s) (study-only); How to make spin wheels feel good (5 steps) — V31 (45.6 s) & How do games make mining feel satisfying — V16 (41.2 s) (study-only) |
@@ -73,20 +75,29 @@ recorded implementation instead of writing a second one**.
 | `prewarm-first-use` | performance-optimization | trial | 1 | Milestone 02 dusk profiling (frame spike at the first dusk of every session) (first-party) |
 | `static-shadow-bake` | performance-optimization | studied | 1 | three.js manual: Optimize lots of objects / shadows (idea-only); scottstts/Threejs-Awesome-Graphics-Agent-Skills (idea-only) |
 | `tessellation-by-size` | performance-optimization | validated | 1 | Milestone 02 scene census (world.diagnostics) and the in-page alternating A/B (first-party); three.js docs: SphereGeometry, InstancedMesh (idea-only) |
+| `alpine-snow-terrace-kit` | rounded-geometry | trial | 1 | Dioramates shared level/tile, reactive surface, PB_WEATHER snow accumulation and owner tree library (first-party); Owner Frostveil Village reference brief and artistic concept (mood only; not copied into assets) (first-party) |
 | `bevel-every-visible-edge` | rounded-geometry | studied | 1 | scottstts/Threejs-Awesome-Graphics-Agent-Skills (idea-only); Pocket Biomes geometry standard (first-party) |
-| `metric-scale-validation` | rounded-geometry | trial | 1 | Pocket Biomes World Scale Standard (ADR 0022) (first-party) |
+| `lagoon-sand-basin-kit` | rounded-geometry | trial | 1 | Dioramates shared runtime, H04 Coral Lagoon scene and first-party procedural builder (first-party); Owner tree library and mandatory reuse policy (15 GLBs; hybrid_tree_coconut / hybrid_tree_grape) (first-party) |
+| `metric-scale-validation` | rounded-geometry | trial | 2 | Pocket Biomes World Scale Standard (ADR 0022) (first-party); Dioramates World Scale & Proportion Correction and Spatial Integrity (ADR 0044) (first-party) |
 | `nimbus-cloud-shell` | rounded-geometry | trial | 1 | Nimbus body form 05 and collection catalog (first-party) |
 | `noctule-rounded-cube` | rounded-geometry | trial | 1 | Noctule catalog and lavender cube reference (first-party) |
+| `sunbloom-desert-geology-kit` | rounded-geometry | trial | 1 | Dioramates existing tile/level, PB materials, shared water/wind/sway and owner tree runtime library (first-party); Owner H06 Sunbloom Desert directive and Desert Fantasy Diorama Grid concept (mood only, no copied geometry) (first-party) |
 | `instanced-vegetation-clusters` | vegetation-placement | trial | 3 | three.js docs: InstancedMesh (idea-only); paulrobello/small-world (idea-only); Milestone 02 scatter experiments (uniform vs clumped, same seed, same camera) (first-party) |
 | `object-local-accumulation` | vegetation-placement | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
-| `floating-debris` | water-wind-vfx | trial | 2 | Pocket Biomes pond and shared wind (first-party) |
+| `spatial-integrity-placement-validation` | vegetation-placement | trial | 1 | Dioramates P0 Global Object Placement & Spatial Integrity + World Scale & Proportion Correction (ADR 0044) (first-party) |
+| `ambient-marine-silhouette-school` | water-wind-vfx | trial | 1 | Dioramates WaterSurface rects, AdaptiveRuntime effectScale/overview and shared Rng (first-party) |
+| `bounded-hearth-firelight` | water-wind-vfx | trial | 1 | Dioramates World presentation tick, adaptive effect/particle scales, shared wind vector, palette and HearthSchema (first-party) |
+| `floating-debris` | water-wind-vfx | trial | 3 | Pocket Biomes pond and shared wind (first-party) |
 | `layered-waterfall-sheet` | water-wind-vfx | trial | 2 | So many layers go into making good VFX — waterfall breakdown (Unreal, @JangaFX) — game-learning/technic V39 (2026-12-14, 28.2 s) (study-only); Dioramates waterfall_sheet shader path and water surface (first-party) |
+| `matte-ceramic-frozen-lake` | water-wind-vfx | trial | 1 | Dioramates shared WaterSurface, terrain waterParams and palette refs (first-party) |
 | `owner-material-snow-catch` | water-wind-vfx | trial | 2 | Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s) (study-only); Dioramates reactive-surface-memory, snowCatch materials and nightEmissive (first-party) |
 | `rain-ripple-field` | water-wind-vfx | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
 | `ripple-on-contact` | water-wind-vfx | trial | 4 | Pocket Biomes water shader (uRipples) (first-party) |
+| `shallow-water-caustic-network` | water-wind-vfx | trial | 1 | Dioramates shared runtime, H04 Coral Lagoon scene and first-party procedural builder (first-party); Prior first-party R&D procedural caustic note on research/technique-rnd (first-party) |
 | `shared-wind-field` | water-wind-vfx | trial | 2 | Project vertex wind (materials.ts) before P03 (idea-only) |
 | `stylized-planar-reflection` | water-wind-vfx | studied | 2 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only) |
 | `stylized-water-reflection-sheen` | water-wind-vfx | trial | 1 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only); Dioramates water shader, terrain waterParams and shared ripples/debris (first-party) |
+| `wind-driven-sand-field` | water-wind-vfx | trial | 1 | Dioramates shared World wind vector, ground queries, AdaptiveRuntime, marine pool pattern and Particles dust bursts (first-party) |
 <!-- bible:end technique-index -->
 
 ## Research log

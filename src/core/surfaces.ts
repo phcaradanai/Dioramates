@@ -14,6 +14,16 @@ const MARK_LIMIT = 120;
 const ORDINAL_SCALE = 255;
 const NEIGHBORS = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
 const FALLBACK = { kind: 'stone', retention: 0, softness: 0, snowGrip: 0, porosity: 0 } as const;
+/**
+ * H06 wind erosion on dry sand only. |horizontal wind| is normalised by SAND_WIND_SATURATION and capped at 1,
+ * then scaled by SAND_WIND_BOOST: dry sand deformation recovery and dry sand footprint fade run at most
+ * 1 + SAND_WIND_BOOST (1.6x) their authored rate. Still air (wind 0) is exactly the base rate; wet/saturated
+ * sand, snow-covered sand and every non-sand profile keep the base rate.
+ */
+export const SAND_WIND_SATURATION = 0.2;
+export const SAND_WIND_BOOST = 0.6;
+export const SAND_DRY_WET_MAX = 0.15;
+export const SAND_DRY_SNOW_MAX = 0.12;
 /** What a contact outside the cell's height band returns: nothing is touched, marked or splashed. */
 const NO_CONTACT: Omit<SurfaceContactResponse, 'kind'> = { splash: 0, powder: 0, dust: 0, leaves: 0, petals: 0, carry: 0 };
 
@@ -181,6 +191,11 @@ export class SurfaceState {
     const leaves = d[i + CHANNEL.leaf] * cfg.contacts.scatter * intensity;
     const petals = d[i + CHANNEL.petal] * cfg.contacts.scatter * intensity;
     const mud = p.softness * wet > 0.25;
+    // Sand gives readable footprints without a new save-schema mark kind: dry sand stamps the existing 'soil'
+    // mark (bare pit glyph), damp sand 'wet' and saturated sand 'mud' (the soft wet-print glyph); SurfaceView
+    // picks lighter sand tints for those existing kinds from the palette. Low retention keeps standing water off it.
+    const sand = p.kind === 'sand';
+    const dampSand = sand && wet > 0.15;
     if (p.kind !== 'water') {
       d[i + CHANNEL.leaf] -= leaves;
       d[i + CHANNEL.petal] -= petals;
@@ -189,14 +204,14 @@ export class SurfaceState {
       if (powder) d[i + CHANNEL.snow] = Math.max(0, pack - deform * 0.12);
       if (p.kind === 'grass') d[i + CHANNEL.grass] = Math.min(1, d[i + CHANNEL.grass] + intensity);
       if (carried > 0.05) d[i + CHANNEL.wet] = Math.max(wet, carried * 0.55);
-      if (!splash && (powder || mud || carried > 0.12 || p.kind === 'soil')) {
-        const kind = powder ? 'snow' : mud ? 'mud' : carried > 0.12 ? 'wet' : 'soil';
+      if (!splash && (powder || mud || carried > 0.12 || p.kind === 'soil' || sand)) {
+        const kind = powder ? 'snow' : mud ? 'mud' : carried > 0.12 || dampSand ? 'wet' : 'soil';
         this.addMark({ kind, cell, x, z, yaw, radius, alpha: clamp(0.35 + 0.65 * intensity, 0, 1) });
       }
       this.changed();
     }
     return { kind: p.kind, splash, powder, leaves, petals,
-      dust: !powder && !splash && wet < 0.15 && p.kind === 'soil' ? (1 - wet) * intensity : 0,
+      dust: !powder && !splash && wet < 0.15 && (p.kind === 'soil' || sand) ? (1 - wet) * intensity : 0,
       carry: Math.max(carried, cfg.contacts.carry * Math.max(splash, mud ? wet : 0, powder * 0.15)) };
   }
 
@@ -218,8 +233,12 @@ export class SurfaceState {
 
   private step(dt: number, rain: number, snow: number, windX: number, windZ: number, meltScale: number, heat: number): void {
     const cfg = this.config, d = this.data, drift = this.drift;
+    const wind = Math.hypot(windX, windZ);
+    // Dry-sand wind erosion: 1x in still air, up to 1 + SAND_WIND_BOOST at |wind| >= SAND_WIND_SATURATION.
+    const sandErosion = Number.isFinite(wind) ? Math.min(1, Math.max(0, wind) / SAND_WIND_SATURATION) * SAND_WIND_BOOST : 0;
+    const drySandRate = 1 + sandErosion;
     const direction = Math.abs(windX) >= Math.abs(windZ) ? (windX >= 0 ? 0 : 2) : (windZ >= 0 ? 1 : 3);
-    const transfer = Math.min(0.5, cfg.leafDrift * Math.hypot(windX, windZ) * dt);
+    const transfer = Math.min(0.5, cfg.leafDrift * wind * dt);
     if (transfer > 0) drift.fill(0);
     let active = false;
     const recover = (x: number, amount: number) => Math.max(0, x - amount * dt);
@@ -242,7 +261,9 @@ export class SurfaceState {
       const wet = d[i + CHANNEL.wet] = Math.min(1, Math.max(recover(d[i + CHANNEL.wet], evaporation) + cfg.wetting * rainInput * dt + melt * 0.7, level * 0.8));
       const leaf = d[i + CHANNEL.leaf] = recover(d[i + CHANNEL.leaf], cfg.leafDecay * (1 + wet));
       const petal = d[i + CHANNEL.petal] = recover(d[i + CHANNEL.petal], cfg.leafDecay * (1.8 + wet));
-      d[i + CHANNEL.deform] = recover(d[i + CHANNEL.deform], cfg.recovery * (1 - pack * 0.75) + snowInput * cfg.snowfall);
+      const drySand = p.kind === 'sand' && wet < SAND_DRY_WET_MAX && pack < SAND_DRY_SNOW_MAX;
+      // Wind only accelerates the dry-sand part of deformation recovery; snow refill and all other profiles are untouched.
+      d[i + CHANNEL.deform] = recover(d[i + CHANNEL.deform], cfg.recovery * (1 - pack * 0.75) * (drySand ? drySandRate : 1) + snowInput * cfg.snowfall);
       d[i + CHANNEL.grass] = recover(d[i + CHANNEL.grass], cfg.grassRecovery);
       if (transfer > 0 && (leaf > 0.008 || petal > 0.008) && pack < 0.12) {
         const next = this.neighbors[i / STRIDE * 4 + direction];
@@ -271,7 +292,13 @@ export class SurfaceState {
         continue;
       } else {
         // wet prints fade slower than the rain that made them, so a trail survives a shower and dries after it
-        const fade = mark.kind === 'wet' ? 1.6 + 2.4 * rain : 0.9 + 2.6 * rain * mark.cell.sky;
+        let fade = mark.kind === 'wet' ? 1.6 + 2.4 * rain : 0.9 + 2.6 * rain * mark.cell.sky;
+        // Dry sand footprints (the shared 'soil' glyph on a dry sand cell) erode up to 1 + SAND_WIND_BOOST faster in
+        // moving air. Wet/mud prints, snow-filled cells, non-sand soil and still air keep the authored fade exactly.
+        if (mark.kind === 'soil' && sandErosion > 0 && this.profile(mark.cell).kind === 'sand') {
+          const ci = mark.cell.index;
+          if (d[ci + CHANNEL.wet] < SAND_DRY_WET_MAX && d[ci + CHANNEL.snow] < SAND_DRY_SNOW_MAX) fade *= drySandRate;
+        }
         mark.alpha = recover(mark.alpha, fade / cfg.trackLife);
       }
       active ||= mark.alpha > 0;
