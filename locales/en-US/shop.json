@@ -1,0 +1,21 @@
+{
+  "shop.egg.description": "Shakes gently. Something small is inside.",
+  "shop.egg.locked.unavailable": "Not available just yet",
+  "shop.egg.locked.incubator_full": "The incubator is full",
+  "shop.incubator.label": "Incubator slot",
+  "shop.incubator.description": "One more egg at a time, up to {maxSlots}.",
+  "shop.capsule.habitat.description": "One tile or decoration.",
+  "shop.capsule.style.description": "One collectible creature look.",
+  "shop.capsule.locked": "Not on sale yet — new treasures are on the way",
+  "shop.capacity.label": "Expand Land",
+  "shop.capacity.description": "Unlock {slots} more land slots ({unlocked} total) for {cost} dew. Land only — tiles and monster capacity are separate.",
+  "shop.tile.description": "Adds one tile to your inventory. It does not unlock land or add monster capacity.",
+  "shop.object.description": "A new look for a thing that is already there.",
+  "shop.object.tree_round.autumn.name": "Round Tree — Autumn Maple",
+  "shop.object.tree_round.sakura.name": "Round Tree — Sakura",
+  "shop.object.mushroom_cluster.glowcap.name": "Mushroom Cluster — Glowcap",
+  "shop.object.bush_round.berry.name": "Round Bush — Berry",
+  "shop.color.label": "New colour for {name}",
+  "shop.color.description": "A fresh coat, same dear face.",
+  "capacity.guidance": "{mode, select, place {Place {count, plural, one {# more tile} other {# more tiles}} to increase monster capacity to {next}.} collect {You have {empty, plural, one {# empty land slot} other {# empty land slots}}, but only {available, plural, one {# available tile} other {# available tiles}}. Obtain {need, plural, one {# more tile} other {# more tiles}} to increase monster capacity to {next}.} expand {Place {count, plural, one {# more tile} other {# more tiles}} to increase monster capacity to {next}. Expand land to unlock enough slots for them.} expandFirst {All unlocked land slots are occupied. Expand land, then place {count, plural, one {# more tile} other {# more tiles}} to increase monster capacity to {next}.} max {All land the world can unlock is occupied. At {placed} placed tiles your maximum is {max} active monsters; more capacity arrives with future land expansion.} other {Place more tiles to raise monster capacity.}}"
+}

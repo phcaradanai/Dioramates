@@ -155,13 +155,13 @@ describe('H05 frozen lake surface', () => {
     ice.dispose();
   });
 
-  it('creates an opaque matte-glossy pb-ice-v1 material for frozen:true while the default stays pb-water-v5 liquid', () => {
+  it('creates an opaque matte-glossy pb-ice-v1-solar material for frozen:true while the default stays pb-water-v6 liquid', () => {
     const world = createWorldUniforms();
     const liquidGeo = new THREE.PlaneGeometry(1, 1);
     const liquid = new WaterSurface(liquidGeo, RECT, baseParams(), world);
     expect(liquid.frozen).toBe(false);
     expect(liquid.material.customProgramCacheKey()).toBe(WATER_PROGRAM_KEY);
-    expect(liquid.material.customProgramCacheKey()).toBe('pb-water-v5');
+    expect(liquid.material.customProgramCacheKey()).toBe('pb-water-v6');
     expect(liquid.material.transparent).toBe(true);
     expect(liquid.material.depthWrite).toBe(false);
     expect(liquid.material.roughness).toBeCloseTo(0.18, 6);
@@ -173,7 +173,7 @@ describe('H05 frozen lake surface', () => {
     const ice = new WaterSurface(iceGeo, RECT, baseParams({ frozen: true }), world);
     expect(ice.frozen).toBe(true);
     expect(ice.material.customProgramCacheKey()).toBe(ICE_DEFAULTS.programKey);
-    expect(ice.material.customProgramCacheKey()).toBe('pb-ice-v1');
+    expect(ice.material.customProgramCacheKey()).toBe('pb-ice-v1-solar');
     expect(ice.material.name).toBe('ice');
     expect(ice.mesh.name).toBe('ice');
     expect(ice.material.transparent).toBe(false);

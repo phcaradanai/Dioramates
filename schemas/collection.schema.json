@@ -61,6 +61,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "description": "Catalog key for the habitat theme name, e.g. habitat.forest.name. Optional in the schema for older candidate snapshots; required on the working content by content localization validation (i18n:check).",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -68,6 +73,25 @@
               "provisional",
               "planned"
             ]
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "approved"
+              },
+              "registry": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human approval record reference for this exact art/catalog entry; never set by an agent"
+              }
+            },
+            "required": [
+              "status",
+              "registry"
+            ],
+            "description": "Explicit human approval evidence required before an entry may be sold in a paid random pool"
           },
           "theme": {
             "type": "string",
@@ -139,6 +163,11 @@
                 "label": {
                   "type": "string"
                 },
+                "nameKey": {
+                  "description": "Catalog key for the authored tile name, e.g. habitat.forest.tile.forest_clearing.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+                },
                 "tile": {
                   "description": "Registry tile type (tiles.types) this logical tile is bound to; required for every tile of a playable/provisional habitat, forbidden for planned ones",
                   "type": "string"
@@ -146,6 +175,11 @@
                 "description": {
                   "type": "string",
                   "description": "Role and look of this tile in the habitat"
+                },
+                "descriptionKey": {
+                  "description": "Catalog key for the authored tile description, e.g. habitat.forest.tile.forest_clearing.description. Optional for older candidate snapshots; required by content localization validation.",
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
                 }
               },
               "required": [
@@ -184,6 +218,16 @@
         "properties": {
           "label": {
             "type": "string"
+          },
+          "nameKey": {
+            "description": "Catalog key for the body-form name, e.g. creature.curlet.name. Optional in the schema for older candidate snapshots; required on the working content by content localization validation (i18n:check).",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+          },
+          "descriptionKey": {
+            "description": "Catalog key for the body-form concept sentence, e.g. creature.curlet.description. Optional for older candidate snapshots; required by content localization validation.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
           },
           "status": {
             "type": "string",
@@ -367,6 +411,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "description": "Catalog key for the skin name, e.g. skin.morning-peach.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+          },
           "rarity": {
             "type": "string",
             "enum": [
@@ -384,6 +433,25 @@
               "provisional",
               "planned"
             ]
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "approved"
+              },
+              "registry": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human approval record reference for this exact art/catalog entry; never set by an agent"
+              }
+            },
+            "required": [
+              "status",
+              "registry"
+            ],
+            "description": "Explicit human approval evidence required before an entry may be sold in a paid random pool"
           },
           "bodies": {
             "minItems": 1,
@@ -561,6 +629,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "description": "Catalog key for the capsule tile reward name, e.g. tile_reward.forest_clearing.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+          },
           "rarity": {
             "type": "string",
             "enum": [
@@ -598,6 +671,25 @@
               "planned"
             ],
             "description": "playable/provisional rewards can be rolled; planned ones never"
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "approved"
+              },
+              "registry": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human approval record reference for this exact art/catalog entry; never set by an agent"
+              }
+            },
+            "required": [
+              "status",
+              "registry"
+            ],
+            "description": "Explicit human approval evidence required before an entry may be sold in a paid random pool"
           }
         },
         "required": [
@@ -620,6 +712,11 @@
         "properties": {
           "label": {
             "type": "string"
+          },
+          "nameKey": {
+            "description": "Catalog key for the capsule decoration reward name, e.g. decor_reward.flower_white.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
           },
           "rarity": {
             "type": "string",
@@ -646,6 +743,25 @@
               "provisional",
               "planned"
             ]
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "approved"
+              },
+              "registry": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human approval record reference for this exact art/catalog entry; never set by an agent"
+              }
+            },
+            "required": [
+              "status",
+              "registry"
+            ],
+            "description": "Explicit human approval evidence required before an entry may be sold in a paid random pool"
           }
         },
         "required": [
@@ -667,6 +783,11 @@
             "label": {
               "type": "string"
             },
+            "nameKey": {
+              "description": "Catalog key for the capsule name, e.g. capsule.habitat.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+            },
             "cost": {
               "type": "integer",
               "minimum": 0,
@@ -687,6 +808,10 @@
             },
             "note": {
               "type": "string"
+            },
+            "saleEnabled": {
+              "description": "Explicit switch allowing this capsule to be sold; requires complete human-approved pools for every weighted rarity",
+              "type": "boolean"
             }
           },
           "required": [
@@ -702,6 +827,11 @@
             "label": {
               "type": "string"
             },
+            "nameKey": {
+              "description": "Catalog key for the capsule name, e.g. capsule.habitat.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
+            },
             "cost": {
               "type": "integer",
               "minimum": 0,
@@ -722,6 +852,10 @@
             },
             "note": {
               "type": "string"
+            },
+            "saleEnabled": {
+              "description": "Explicit switch allowing this capsule to be sold; requires complete human-approved pools for every weighted rarity",
+              "type": "boolean"
             }
           },
           "required": [
@@ -737,9 +871,102 @@
         "style"
       ]
     },
+    "capsuleReveal": {
+      "description": "Presentation only. Older collection snapshots without a recipe show the result directly.",
+      "type": "object",
+      "properties": {
+        "egg": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1000,
+          "description": "Neutral Creature Egg buildup in milliseconds"
+        },
+        "standard": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1000,
+          "description": "Common and Uncommon capsule buildup in milliseconds"
+        },
+        "rare": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1000,
+          "description": "Rare capsule buildup in milliseconds"
+        },
+        "epic": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1000,
+          "description": "Epic capsule buildup in milliseconds"
+        },
+        "legendary": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1000,
+          "description": "Legendary capsule buildup in milliseconds"
+        },
+        "holdMs": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 300
+        },
+        "openMs": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 220
+        },
+        "settleMs": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 800
+        },
+        "shards": {
+          "type": "object",
+          "properties": {
+            "standard": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "rare": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "epic": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "legendary": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            }
+          },
+          "required": [
+            "standard",
+            "rare",
+            "epic",
+            "legendary"
+          ]
+        }
+      },
+      "required": [
+        "egg",
+        "standard",
+        "rare",
+        "epic",
+        "legendary",
+        "holdMs",
+        "openMs",
+        "settleMs",
+        "shards"
+      ]
+    },
     "capacities": {
-      "minItems": 4,
-      "maxItems": 4,
+      "minItems": 1,
+      "maxItems": 16,
       "type": "array",
       "items": {
         "type": "object",
@@ -748,19 +975,19 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 9007199254740991,
-            "description": "Tile capacity at this tier"
+            "description": "Cumulative unlocked land slots at this expansion tier"
           },
           "creatures": {
             "type": "integer",
             "minimum": 1,
             "maximum": 9007199254740991,
-            "description": "Creature roster capacity at this tier"
+            "description": "Deprecated legacy field kept only so historical save migrations still parse; runtime monster capacity is derived solely from currently placed tiles"
           },
           "cost": {
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991,
-            "description": "Dew cost to reach this tier from the previous; the first tier must be 0"
+            "description": "Dew cost to purchase this land expansion from the previous tier; the first tier must be 0"
           }
         },
         "required": [
@@ -769,7 +996,33 @@
           "cost"
         ]
       },
-      "description": "Starter and three expansion tiers, from 9 tiles / 3 creatures to 36 / 12"
+      "description": "World land expansion tiers in purchase order: cumulative unlocked land slots and their Dew price. Extra tiers extend the world without code changes; prices are preserved from the approved economy."
+    },
+    "habitatCapacity": {
+      "default": {
+        "tilesPerHabitat": 9,
+        "creaturesPerHabitat": 3
+      },
+      "description": "Authoritative capacity rule: maxActiveMonsters = floor(placedTileCount / tilesPerHabitat) * creaturesPerHabitat. Only currently placed valid tiles count.",
+      "type": "object",
+      "properties": {
+        "tilesPerHabitat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Placed valid tiles required for each capacity group (9 by default)"
+        },
+        "creaturesPerHabitat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Active monsters each complete group supports (3 by default)"
+        }
+      },
+      "required": [
+        "tilesPerHabitat",
+        "creaturesPerHabitat"
+      ]
     },
     "exchangeDew": {
       "type": "object",

@@ -1,0 +1,425 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "fantasy-tea-garden",
+    "title": "Fantasy Tea Garden",
+    "version": 3,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.fantasy-tea-garden.name",
+  "label": "Fantasy Tea Garden",
+  "seed": 358,
+  "tiles": [
+    {
+      "id": "matcha_golden_tea_tree",
+      "nameKey": "place.matcha_golden_tea_tree.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_ginkgo", "variant": "original", "rot": 45, "scale": 1, "offset": [-0.15, -0.15] },
+        "se": { "object": "flower_patch", "variant": "yellow", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_tasting_pavilion",
+      "nameKey": "place.matcha_tasting_pavilion.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 10, "scale": 1, "offset": [-0.12, 0] },
+        "sw": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_bamboo_walk",
+      "nameKey": "place.matcha_bamboo_walk.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_ginkgo", "variant": "original", "rot": 63, "scale": 0.9, "offset": [0.15, -0.1] },
+        "sw": { "object": "bamboo_cluster", "variant": "classic", "rot": 40, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_raked_sand",
+      "nameKey": "place.matcha_raked_sand.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "zen_sand_garden", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "stone_lantern", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_stone_basin",
+      "nameKey": "place.matcha_stone_basin.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "stepping_stones", "variant": "cream", "rot": 45, "scale": 1, "offset": [0, 0] },
+        "n": { "object": "stone_lantern", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "bamboo_cluster", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "sw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_tea_kitchen",
+      "nameKey": "place.matcha_tea_kitchen.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": -60, "scale": 0.95, "offset": [0, 0.24] },
+        "sw": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_bamboo_spout",
+      "nameKey": "place.matcha_bamboo_spout.name",
+      "type": "spring_source",
+      "x": 0,
+      "z": 2,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "n": { "object": "bamboo_spring", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0.05] },
+        "sw": { "object": "bamboo_cluster", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "matcha_honey_bridge",
+      "nameKey": "place.matcha_honey_bridge.name",
+      "type": "stream_straight",
+      "x": 1,
+      "z": 2,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "c": { "object": "vermilion_bridge", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "w": { "object": "wooden_lantern", "variant": "warm", "rot": 0, "scale": 1, "offset": [0, -0.4] }
+      }
+    },
+    {
+      "id": "matcha_koi_pool",
+      "nameKey": "place.matcha_koi_pool.name",
+      "type": "pond_inlet",
+      "x": 2,
+      "z": 2,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "c": { "object": "koi_pond_life", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "s": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 0.9, "offset": [0, 0.1] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "butter", "name": "Sprig", "spawnTile": "matcha_stone_basin" }
+  ],
+  "ambient": { "butterflies": 3, "fireflies": 7, "birds": 1, "clouds": 4 },
+  "scatterDensity": 0.51,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_ginkgo",
+      "role": "Golden Tea Tree",
+      "source": "assets/models_mesh/trees/tree_ginkgo_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_ginkgo.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Golden Ginkgo Tree (two placements), authored gold kept."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "spring",
+    "startHour": 8.05,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 242,
+          "sunElevation": 48,
+          "sunColor": "matcha_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "matcha_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 236,
+          "sunElevation": 36,
+          "sunColor": "matcha_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "matcha_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 208,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.55,
+          "shadowIntensity": 0.45,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 204,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.6,
+          "shadowIntensity": 0.85,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 216,
+          "sunElevation": 34,
+          "sunColor": "matcha_sun",
+          "sunIntensity": 3.2,
+          "shadowIntensity": 0.95,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 238,
+          "sunElevation": 56,
+          "sunColor": "matcha_sun",
+          "sunIntensity": 3.5,
+          "shadowIntensity": 1,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 252,
+          "sunElevation": 34,
+          "sunColor": "matcha_sun",
+          "sunIntensity": 3.4,
+          "shadowIntensity": 0.92,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 262,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 3.6,
+          "shadowIntensity": 0.9,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "glade_hemi_golden_ground",
+          "hemiIntensity": 1.11,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 268,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.9,
+          "shadowIntensity": 0.78,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "glade_hemi_sunset_ground",
+          "hemiIntensity": 1.17,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 270,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.9,
+          "shadowIntensity": 0.45,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "hemi_dusk_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 250,
+          "sunElevation": 30,
+          "sunColor": "matcha_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "matcha_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 242,
+          "sunElevation": 48,
+          "sunColor": "matcha_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "matcha_sky",
+          "hemiGround": "matcha_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "matcha_sun", "strength": 0.075 },
+      "nightGrade": { "color": "matcha_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.25, "cool": "matcha_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "matcha_petal" } },
+    "mist": {
+      "color": "matcha_sky",
+      "density": 0.58,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.4
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 7 },
+      "bushes": 3,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.78, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "matcha_surf",
+      "deep": "matcha_deep",
+      "foam": "matcha_sun",
+      "opacity": 0.91,
+      "roughness": 0.14,
+      "envIntensity": 1.07,
+      "reflectionColor": "matcha_sky",
+      "reflectionStrength": 0.29,
+      "waveSpeed": 0.83,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.25,
+      "causticTint": "matcha_sun",
+      "drift": { "strength": 0.32, "scale": 3.2, "speed": 0.63, "swirl": 0.06 }
+    },
+    "sunShafts": {
+      "color": "matcha_sun",
+      "tipColor": "glade_ray_champagne",
+      "strength": 0.12,
+      "maxLength": 4.8,
+      "canopyHeight": 0.62,
+      "shimmer": 0.6,
+      "sway": 0.085,
+      "motes": { "perBeam": 8, "size": 0.125, "brightness": 1.45, "color": "glade_ray_mote" },
+      "beams": [
+        { "offset": 0.3, "width": 0.14, "gain": 0.45, "reach": 0.86, "height": 0.64 },
+        { "offset": 0.02, "width": 0.24, "gain": 0.6, "reach": 0.97, "height": 0.62 },
+        { "offset": -0.9, "width": 0.26, "gain": 0.85, "reach": 0.9, "height": 0.35 },
+        { "offset": -1.1, "width": 0.32, "gain": 1, "reach": 1, "height": 0.35 },
+        { "offset": -1.48, "width": 0.28, "gain": 0.78, "reach": 0.96, "height": 0.34 }
+      ]
+    },
+    "floating": {
+      "initial": 2,
+      "ambientMax": 5,
+      "leafColors": ["matcha_grass", "matcha_crown"],
+      "petalColors": ["matcha_petal", "matcha_sun"]
+    }
+  }
+}

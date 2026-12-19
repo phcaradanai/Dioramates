@@ -60,21 +60,37 @@ function buyWith(player: GamePlayer, host: PlayerWorldHost, key: string, extra =
   return player.buy(key);
 }
 
-describe('save format v3', () => {
-  it('starts fresh with the onboarding roster empty and one incubator slot', () => {
+describe('save format v4 and legacy migrations', () => {
+  it('starts fresh with the onboarding roster empty, one incubator slot and an empty transaction ledger', () => {
     const s = newSave(1000);
-    expect(s).toMatchObject({ version: 3, points: 0, onboarding: 'welcome', collection: { tier: 0, tiles: [], objects: [], skins: [] }, objectVariants: {} });
+    expect(s).toMatchObject({ version: 4, points: 0, onboarding: 'welcome', collection: { tier: 0, tiles: [], objects: [], skins: [] }, objectVariants: {}, transactions: { nextSeq: 0, receipts: [] } });
     expect(s.incubator).toEqual({ slots: 1, eggs: [] });
     expect(s.creatures).toEqual([]);
   });
 
-  it('parses a v3 save, keeping unknown fields (future writers) and the surface snapshot', () => {
+  it('parses a v4 save, keeping unknown fields (future writers) and the surface snapshot', () => {
     const raw = { ...newSave(5), points: 7, unknownFutureField: { keep: true }, surface: { version: 1, tiles: {} } };
     const s = parseSave(JSON.parse(JSON.stringify(raw)), {});
     expect(s).not.toBeNull();
     expect(s!.points).toBe(7);
     expect((s as unknown as Record<string, unknown>).unknownFutureField).toEqual({ keep: true });
     expect(s!.surface).toBeDefined();
+  });
+
+  it('migrates a real v3 save additively: keeps every field, receipts start empty, unknown fields survive', () => {
+    const legacy = JSON.parse(JSON.stringify(newSave(5))) as Record<string, unknown>;
+    legacy.version = 3; delete legacy.transactions;
+    legacy.points = 41; legacy.lifetime = 77;
+    legacy.unknownFutureField = { keep: true };
+    legacy.creatures = [{ ...seedCreature, active: true, skinId: null }];
+    legacy.onboarding = 'done';
+    const s = parseSave(legacy, {})!;
+    expect(s.version).toBe(4);
+    expect(s.points).toBe(41);
+    expect(s.lifetime).toBe(77);
+    expect(s.creatures).toEqual([{ ...seedCreature, active: true, skinId: null }]);
+    expect(s.transactions).toEqual({ nextSeq: 0, receipts: [] });
+    expect((s as unknown as Record<string, unknown>).unknownFutureField).toEqual({ keep: true });
   });
 
   it('preserves saved species strings for safe runtime fallback instead of rewriting the ledger', () => {
@@ -87,7 +103,8 @@ describe('save format v3', () => {
   it('migrates a v1 save: keeps the balance, seeds the roster from the scene creature, onboarding done', () => {
     const v1 = { version: 1 as const, points: 5, lifetime: 9, lastSeen: 123, unlocks: ['x'], creatures: [] };
     const s = parseSave(v1, { seedCreature })!;
-    expect(s.version).toBe(3);
+    expect(s.version).toBe(4);
+    expect(s.transactions).toEqual({ nextSeq: 0, receipts: [] });
     expect(s.points).toBe(5);
     expect(s.lifetime).toBe(9);
     expect(s.unlocks).toEqual(['x']);
@@ -445,7 +462,7 @@ describe('settings & reset', () => {
     expect(v.unplacedTiles).toHaveLength(0);
     expect(v.collection.every((s) => !s.discovered)).toBe(true);
     expect(v.settings).toMatchObject({ sound: false, quality: 'high' });
-    expect(v.capacity).toEqual({ placed: 9, tiles: 9, active: 0, creatures: 3 });
+    expect(v.capacity).toMatchObject({ placed: 9, tiles: 9, active: 0, earning: 0, creatures: 3, unlockedLandSlots: 9, occupiedLandSlots: 9, emptyLandSlots: 0, maxActiveMonsters: 3, nextMonsterCapacity: 6, nextCapacityAt: 18, tilesRequiredForNextCapacity: 9, landTier: 0 });
     expect(calls.applyPlayerScene.at(-1)!.tiles).toEqual([]); // reset clears the overlay, not the starter board
     expect(calls.rebuildCreatures).toBeGreaterThan(1);
   });

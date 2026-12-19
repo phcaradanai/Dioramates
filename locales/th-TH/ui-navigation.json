@@ -1,0 +1,14 @@
+{
+  "ui.nav.home": "บ้าน",
+  "ui.nav.eggs": "ไข่",
+  "ui.nav.wishes": "ขอพร",
+  "ui.nav.collection": "คอลเลกชัน",
+  "ui.nav.habitat": "ถิ่นอาศัย",
+  "ui.nav.journal": "บันทึก",
+  "ui.nav.shop": "ร้านค้า",
+  "ui.nav.settings": "ตั้งค่า",
+  "ui.nav.dock.aria": "แผงของ Dioramates",
+  "ui.nav.collection.tabsAria": "ส่วนต่าง ๆ ของคอลเลกชัน",
+  "ui.nav.tab.critters": "ตัวน้อย",
+  "ui.nav.tab.journal": "บันทึก"
+}

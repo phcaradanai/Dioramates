@@ -60,6 +60,52 @@ rolls approved native variants only where a family has approvals; Noctule is hel
 
 ## Proportions and geometry
 
+The shared designer-toy standard measures the core body in width, height and depth, excluding ears, wings,
+tails, crowns and accessories. Its bounding-volume cube root provides a consistent measure of perceived mass.
+Uniform scaling preserves each family’s shape, and the capsule follows that same scale. Native artwork remains
+intact on disk. The runtime places facial pieces on the body surface using shared ratios. Closed eyes retain
+their authored expression, and a family may lower its mouth to clear a snout. Soft cheek colour follows the surface.
+
+The Creature Standards workspace compares every native variant with its authored appearance at fixed metric
+framing. Review front and three-quarter views at gameplay size and inspect the silhouette, facial placement,
+surface contact and blink and mouth anchors. These settings are provisional pending human art review. The
+volume measure is a bounding-box approximation, so visual judgement remains necessary.
+
+<!-- bible:begin creature-design-standard -->
+> Generated from `content/creatures/families.json` (provisional, v2). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+Target core volume root: 0.55 m.
+
+| Family | Authored core W × H × D (m) | Eye line | Mouth drop |
+|---|---|---|---|
+| `curlet` | [0.659, 0.503, 0.584] | 0.44 | 0.08 |
+| `pipkin` | [0.653, 0.492, 0.598] | 0.55 | 0.08 |
+| `puddlim` | [0.49, 0.359, 0.696] | 0.48 | 0.08 |
+| `cinderpuff` | [0.663, 0.495, 0.567] | 0.55 | 0.08 |
+| `nimbus` | [0.769, 0.481, 0.49] | 0.5 | 0.08 |
+| `noctule` | [0.486, 0.418, 0.424] | 0.58 | 0.08 |
+| `grubbin` | [0.647, 0.438, 0.562] | 0.58 | 0.25 |
+
+| Face proportion | Value |
+|---|---|
+| `eyeWidth` | 0.115 |
+| `eyeHeight` | 0.18 |
+| `eyeSpacing` | 0.36 |
+| `mouthWidth` | 0.11 |
+| `mouthDrop` | 0.08 |
+| `cheekWidth` | 0.13 |
+| `cheekHeight` | 0.07 |
+| `cheekSpacing` | 0.58 |
+| `cheekDrop` | 0.15 |
+| `surfaceOffset` | 0.001 |
+
+| Review camera | Value |
+|---|---|
+| `verticalSpan` | 1 |
+| `centerY` | 0.4 |
+| `yaw` | 35 |
+<!-- bible:end creature-design-standard -->
+
 The creature's size and face placement are checked against ranges in the standards (above). The full definition is
 data, so a proportion change is an edit in the Studio's Creature workspace with an immediate preview.
 
@@ -129,6 +175,11 @@ data, so a proportion change is an edit in the Studio's Creature workspace with 
 | `motion.facing.turnTime` | 0.5 | Smoothing time of the settle turn: bigger is lazier (s) |
 | `motion.facing.turnSpeed` | 150 | Fastest the body turns while settling (deg/s) |
 | `motion.facing.minTurnDeg` | 14 | Already within this many degrees of that: no turn (deg) |
+| `motion.crowd.enabled` | true | Friends that walk into each other spring apart (equal and opposite) instead of passing through or dragging along |
+| `motion.crowd.spacing` | 1.15 | Personal space as a multiple of the two capsule radii: below it they start to part |
+| `motion.crowd.push` | 1.1 | Speed (m/s) a full overlap pushes them apart |
+| `motion.crowd.decay` | 7 | How fast the bounce dies out (1/s): bigger is stiffer, smaller is bouncier |
+| `motion.crowd.restResist` | 0.85 | How much a friend resting or asleep resists being pushed: 1 never moves, 0 moves like an awake one |
 | `economy.basePointsPerMinute` | 10 |  |
 <!-- bible:end creature-geometry -->
 
@@ -204,7 +255,7 @@ Need change per second while in each mode.
 | Behaviour | Label | Mode | Weight | Cooldown | Allowed when | Score terms | Steps |
 |---|---|---|---|---|---|---|---|
 | `wander` | Wander | active | 1 | 4–9 s |  | base 0.5, energy 0.3, curiosity 0.2, night -0.7 | goto explore → wait (look) → 0.3: (anim sniff) → 0.2: (anim look_around) |
-| `explore_object` | Investigate something | active | 1.2 | 10–24 s | minCuriosity=0.25 | base 0.25, curiosity 0.95, night -0.6 | goto poi#observe → face poi → anim observe → needs → 0.25: (anim happy_bounce) |
+| `explore_object` | Investigate something | active | 1.2 | 10–24 s | minCuriosity=0.25 | base 0.25, curiosity 0.95, night -0.6 | goto poi#observe → face poi → wait (still) → anim observe → needs → 0.25: (anim happy_bounce) |
 | `sniff_flowers` | Sniff flowers | active | 0.9 | 15–35 s | day=true | base 0.3, curiosity 0.45, night -0.7, day 0.15 | goto poi#flower → face poi → anim sniff → pick(3) → needs |
 | `rest_in_shade` | Rest in the shade | rest | 1.1 | 30–60 s | maxEnergy=0.65 | base 0.1, fatigue 1.2 | goto poi#rest → face poi → anim sit_rest → wait (rest) → 0.5: (anim yawn) → needs |
 | `nap` | Nap | sleep | 1 | 120–240 s | maxEnergy=0.7, day=true | base 0, fatigue 1.4 | goto poi#rest → face poi → anim sit_rest → wait (sleep) → anim wake → needs |
@@ -215,8 +266,8 @@ Need change per second while in each mode.
 | `hiccups` | Hiccups | active | 0.15 | 120–300 s |  | base 0.5, night -0.6 | anim hiccup → wait (still) → 0.6: (anim hiccup) |
 | `groom` | Groom its curl | active | 0.5 | 40–90 s |  | base 0.3, joy 0.3, night -0.3 | anim curl_wiggle → wait (look) |
 | `watch_butterfly` | Watch a butterfly | play | 0.8 | 20–50 s | minEnergy=0.25, day=true | base 0.4, curiosity 0.5, night -0.9 | face entity → wait (look) → goto entity → anim happy_bounce → needs |
-| `idle_sit` | Just be | rest | 0.4 | 5–15 s |  | base 0.3, fatigue 0.3, night -0.2 | wait (look) → 0.3: (anim look_around) |
-| `greet_camera` | Wave at you | active | 0.3 | 60–120 s |  | base 0.2, joy 0.4, night -0.4 | face camera → anim greet → wait (look) |
+| `idle_sit` | Just be | rest | 0.4 | 5–15 s |  | base 0.3, fatigue 0.3, night -0.2 | wait (look) → 0.3: (anim look_around) → 0.25: (signature) |
+| `greet_camera` | Wave at you | active | 0.3 | 60–120 s |  | base 0.2, joy 0.4, night -0.4 | face camera → anim greet → signature → wait (look) |
 | `drink_at_pond` | Drink at the pond | rest | 0.8 | 40–90 s | minEnergy=0.2 | base 0.35, energy -0.25, curiosity 0.1, night -0.6, day 0.1 | goto poi#pond → face water → anim drink → 0.35: (anim drink) → needs |
 <!-- bible:end behaviors-table -->
 
@@ -229,9 +280,9 @@ Need change per second while in each mode.
 |---|---|---|---|---|---|---|
 | `poke` | Clicked on Curlet. | the player | 1.1 s | 3 | face camera → pick(2) → needs | anim peek |
 | `tickle` | Poked three times in quick succession. | the player | 5 s | 4 | face camera → anim giggle → anim happy_bounce → needs | anim peek |
-| `pet` | The cursor rests on Curlet for a moment. | the player | 8 s | 2 | face camera → anim curl_wiggle → needs | emote heart |
+| `pet` | The cursor rests on the friend for a moment: it leans into your hand and melts — eyes closed, blushing, nuzzling — and sometimes answers with its own flourish. | the player | 8 s | 2 | face camera → anim melt → 0.5: (signature) → needs | emote heart |
 | `call` | Clicked on the ground: Curlet comes to see. | the player | 2 s | 2 | emote exclaim → goto player → anim sniff → emote question | anim peek |
-| `notice_leaf` | A leaf or a petal lands close by: Curlet turns to look, and sometimes goes over to sniff it. | leaf / petal landing within 1.1 u (chance 0.6, curiosity ×0.8); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 14 s | 1 | face stimulus → emote question → wait (look) → 0.65: (goto stimulus → face stimulus → anim sniff) → needs |  |
+| `notice_leaf` | A leaf or a petal lands close by: Curlet turns to look, and sometimes goes over to sniff it. | leaf / petal landing within 1.1 u (chance 0.6, curiosity ×0.8); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 14 s | 1 | face stimulus → 0.3: (anim double_take) → emote question → wait (look) → 0.65: (goto stimulus → face stimulus → anim sniff) → needs |  |
 | `shelter_from_rain` | Rain sets in: the world points at the nearest reachable shelter and Curlet hurries under it to wait the shower out. The radius is the whole area on purpose — rain reaches everywhere; when no reachable shelter exists the world does not call this at all. | rain landing within 8 u (chance 0.9, curiosity ×0.15); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 120 s | 2 | face stimulus → emote exclaim → goto stimulus → face stimulus → wait (rest) → needs |  |
 | `splash_puddle` | The world senses Curlet walking up to a puddle: if it feels like it, it steps in and splashes (the splash clip's own events ring the water). | puddle landing within 1.2 u (chance 0.7, curiosity ×0.6); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 40 s | 1 | face stimulus → wait (look) → 0.8: (goto stimulus → face stimulus → anim splash → anim happy_bounce) → needs |  |
 | `play_in_leaves` | The world senses Curlet walking up to a pile of leaves: it trots over and sniffs it, bounces or giggles — piles are for playing in. | leaf_pile landing within 1.4 u (chance 0.75, curiosity ×0.7); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 45 s | 1 | face stimulus → goto stimulus → face stimulus → pick(3) → needs |  |
@@ -239,7 +290,14 @@ Need change per second while in each mode.
 | `notice_snow_release` | Snow slides off a branch nearby: Curlet looks up at the little fall, and about half the time trots over to sniff where it landed. | snow_release landing within 2.6 u (chance 0.8, curiosity ×0.5); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 24 s | 1 | face stimulus → emote question → wait (look) → 0.5: (goto stimulus → face stimulus → anim sniff) → needs |  |
 | `settle_in_snow` | Snow is settling on its coat out in the open: Curlet stops, sits down and watches the flakes come down while the load builds — until a good shake clears it. | snowfall landing within 2.5 u (chance 0.85, curiosity ×0.3); interrupts `wander`, `idle_sit`, `explore_object`, `sniff_flowers`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups`, `pond_play`, `drink_at_pond`, `greet_camera`, `tail_chase` | 110 s | 1 | face stimulus → emote exclaim → anim sit_rest → wait (rest) → anim look_around → needs |  |
 | `notice_gust` | A gust picks the fallen leaves off the ground and sends them drifting: Curlet turns to watch them scatter. | gust_leaf landing within 2.2 u (chance 0.75, curiosity ×0.6); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `watch_butterfly`, `hiccups` | 18 s | 1 | face stimulus → anim look_around → wait (look) → needs |  |
-| `spot_butterfly` | A butterfly drifts close by: Curlet watches it with a curious head-tilt — it treats every butterfly as a small mystery. | butterfly landing within 3 u (chance 0.8, curiosity ×0.85); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `hiccups` | 30 s | 1 | face stimulus → emote question → anim observe → needs |  |
+| `spot_butterfly` | A butterfly drifts close by: Curlet watches it with a curious head-tilt — it treats every butterfly as a small mystery. | butterfly landing within 3 u (chance 0.8, curiosity ×0.85); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `hiccups` | 30 s | 1 | face stimulus → 0.5: (anim double_take) → emote question → anim observe → needs |  |
+| `greet_friend` | A friend it has not seen for a while comes close: it turns to face them, a little note pops up and it greets them with a wave of its curl or a happy bounce — and the friend answers a beat later. | friend landing within 1.5 u (chance 0.8, curiosity ×0.25); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups` | 40 s | 1 | face stimulus → wait (still) → emote note → signature → needs |  |
+| `startle_thunder` | Thunder rolls a beat after the lightning: the friend jumps, looks up at the sky, then settles (a sleeping friend sleeps through it). | thunder landing within 3 u (chance 0.85, curiosity ×0); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups`, `tail_chase`, `pond_play`, `drink_at_pond`, `greet_camera` | 8 s | 2 | anim startle → emote exclaim → wait (still) → pick(2) → needs |  |
+| `brace_gust` | A gust arrives: the friend turns its face into the wind, squints and holds on while its leaf and ears flutter, then shakes itself off (or sneezes when the air tickles its nose). A sleeping friend sleeps through it. | gust landing within 3 u (chance 0.45, curiosity ×0.3); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups` | 30 s | 1 | face stimulus → wait (still) → pick(3) → needs |  |
+| `greet_cursor` | Living World: the cursor comes back after a while away and lands near an awake friend: it perks up, turns to you, a little note pops up and it waves (each body form its own way). | cursor landing within 2 u (chance 0.75, curiosity ×0.3); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups`, `drink_at_pond`, `pond_play`, `tail_chase`, `greet_camera` | 45 s | 1 | face camera → anim double_take → emote note → signature → needs |  |
+| `wonder_rainbow` | Living World: a rainbow comes out after the shower — the friend turns to it, takes a little breath and gasps, looks up wide-eyed and then melts into a glowing smile; a playful one bounces. | rainbow landing within 3 u (chance 0.9, curiosity ×0.4); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups`, `drink_at_pond`, `pond_play`, `greet_camera`, `tail_chase` | 120 s | 1 | face stimulus → wait (still) → anim wonder → 0.45: (anim happy_bounce) → wait (look) → needs |  |
+| `follow_gaze` | Living World: a friend nearby has noticed something — a beat later this one follows its look in its own way (a quiet glance, a double-take, or its own flourish), and a curious one trots over to see for itself. | shared landing within 2.6 u (chance 0.85, curiosity ×0.6); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups` | 20 s | 1 | face stimulus → pick(3) → 0.45: (goto stimulus → face stimulus → pick(3)) → needs |  |
+| `watch_sunset` | Living World: the golden hour — the friend stops what it was doing, turns toward the low sun, settles and watches it go down with soft eyes and one long contented sigh. | sunset landing within 3 u (chance 0.7, curiosity ×0.1); interrupts `wander`, `idle_sit`, `explore_object`, `groom`, `stargaze`, `rest_in_shade`, `sniff_flowers`, `watch_butterfly`, `hiccups`, `drink_at_pond` | 300 s | 1 | face stimulus → wait (still) → anim sunset_gaze → wait (rest) → 0.4: (anim yawn) → needs |  |
 <!-- bible:end reactions-table -->
 
 ### Causes and effects: stimuli (Milestone 02)

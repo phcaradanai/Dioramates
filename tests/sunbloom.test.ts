@@ -162,8 +162,10 @@ describe('Habitat 06: Sunbloom Desert', () => {
     expect(a.floating).toMatchObject({ initial: 3, cap: 24, ambientMax: 5 });
     expect(c.environment.surfaces.initial.filter((x) => H06_TILE_IDS.includes(x.tile as typeof H06_TILE_IDS[number]))).toHaveLength(0);
     expect(c.palette.colors.sun_sand_top?.hex).toMatch(/^#[0-9A-F]{6}$/i);
-    expect(Object.keys(c.palette.colors)).toHaveLength(248);
-    expect(Object.keys(c.materials.materials)).toHaveLength(164);
+    // ADR 0067 adds 31 terrain colors and 12 habitat material remaps to the shared catalog; ADR 0075 four moonlight colors;
+    // ADR 0078 four lava colors (core, hot glow, crust, basalt bed).
+    expect(Object.keys(c.palette.colors)).toHaveLength(299 + 13 * 12 + 4 + 4);
+    expect(Object.keys(c.materials.materials)).toHaveLength(176 + 195);
     for (const key of ['sun_sand_cap', 'sun_terracotta', 'sun_gold', 'sun_amber_glow', 'sun_coral_fabric', 'sun_ivory_fabric', 'sun_coral_fabric_rug', 'sun_bone_ivory', 'sun_cactus', 'sun_succulent_rose']) expect(c.materials.materials[key], 'material ' + key).toBeDefined();
     expect(c.materials.materials.sun_amber_glow).toMatchObject({ color: 'sun_flower_gold', emissive: 'sun_flower_gold' });
     for (const id of ['sun_nomad_retreat', 'sun_sun_temple', 'sun_oasis_reeds', 'sun_desert_bloom']) {

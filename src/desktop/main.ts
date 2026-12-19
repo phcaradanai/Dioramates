@@ -13,7 +13,10 @@ import { PocketWorld, type Framing } from '../world/world.ts';
 import type { CreatureAgent } from '../world/agent.ts';
 import { initPhysics } from '../world/characterPhysics.ts';
 import { preloadPropModels } from '../render/propModels.ts';
+import { applyTrialIncome, buildTrialGachaConfig, buildTrialEvents, buildTrialJournal, buildTrialPersonalities, buildTrialCelebrations, buildTrialProgression, legacyAcquisitionRetired, loadTrialProfile } from '../core/trialProfile.ts';
 import { mountPlayerUi, playerApiFor } from './player/index.ts';
+import { t as tr, setLocale, getLocale, getLocaleDefinition, resolveInitialLocale, subscribeLocale, formatNumber } from '../i18n/index.ts';
+import './player/localization.css';
 import { planHiddenReconcile } from '../core/runtimePolicy.ts';
 import { PerformanceRuntime } from '../world/performanceRuntime.ts';
 import {
@@ -26,7 +29,17 @@ type Phase = 'active' | 'unfocused' | 'hidden' | 'minimized' | 'legacy-ambient' 
 type WeatherScenario = 'clear' | 'rain' | 'autumn' | 'snow';
 interface Channel { requested: string; active: 'working' | 'approved'; fallback: boolean }
 interface Settings { framing?: Framing; zoom?: number; cameraRev?: number; cameraState?: unknown; quality?: string; frameCap?: string | number; performance?: Partial<PerformanceSettings>; backdrop?: string; clock?: 'accelerated' | 'local'; scene?: string; [k: string]: unknown }
-interface Init { settings: Settings; save: SaveState | null; channel: Channel; selftest: number; platform: string; version: string }
+interface SaveRecoveryInfo {
+  status: 'none' | 'ok' | 'missing' | 'recovered-from-backup' | 'unreadable' | 'io-error' | 'newer-schema' | 'migration-failed' | string;
+  quarantined?: string | null;
+  backupStatus?: string;
+  error?: string;
+  backupFile?: string | null;
+  foundVersion?: number;
+  supportedVersion?: number;
+  migrated?: { fromVersion: number; toVersion: number; steps?: string[]; backupFile?: string | null };
+}
+interface Init { trial?: string; settings: Settings; save: SaveState | null; saveRecovery?: SaveRecoveryInfo; channel: Channel; selftest: number; platform: string; version: string }
 interface DesktopApi {
   init(): Promise<Init>;
   setHit(hit: boolean): void;
@@ -34,6 +47,10 @@ interface DesktopApi {
   resizeBy(factor: number): void;
   saveSettings(patch: Settings): void;
   writeSave(state: SaveState): void;
+  writeSaveSync?(state: SaveState): { ok: boolean; error?: string };
+  rejectSave?(): Promise<{ status: string; quarantined?: string | null; error?: string }>;
+  snapshotSave?(tag: string): { ok: boolean; name?: string; reason?: string };
+  onSaveStatus?(cb: (s: { ok: boolean; error?: string }) => void): () => void;
   reportStats(stats: Record<string, unknown>): void;
   reportApplied(d: { changed: string[]; ms: number }): void;
   openMenu(): void;
@@ -41,6 +58,8 @@ interface DesktopApi {
   onSettings(cb: (s: Settings) => void): () => void;
   onWindowHidden?(cb: (hidden: boolean) => void): () => void;
   onWindowActivity?(cb: (a: { hidden: boolean; focused: boolean }) => void): () => void;
+  onFlushRequest?(cb: (request: { id: string; reason?: string }) => void): () => void;
+  ackFlush?(id: string, result: { ok: boolean; error?: string; skipped?: boolean }): void;
   onSelftest(cb: (d: { tier: string; phase: string; weather?: WeatherScenario; framing?: Framing; hour?: number; yaw?: number; view?: string; focus?: string; fpsCap?: string; cameraTour?: boolean; performance?: Partial<PerformanceSettings> & { persist?: boolean; reset?: boolean }; [k: string]: unknown }) => void): () => void;
 }
 
@@ -69,17 +88,26 @@ const local = <T,>(key: string, fallback: T): T => {
   }
 };
 const params = new URLSearchParams(location.search);
+/** Browser fallback only: a `?trial=gacha` page keeps its own save slot so trial dew/slots/Stardust never touch a normal browser-preview save. */
+const SAVE_KEY = params.get('trial') === 'gacha' ? 'pb.desktop.save.trial' : 'pb.desktop.save';
 const init: Init = api
   ? await api.init()
   : {
       settings: local<Settings>('pb.desktop.settings', {}),
-      save: local<SaveState | null>('pb.desktop.save', null),
+      save: local<SaveState | null>(SAVE_KEY, null),
       channel: { requested: params.get('channel') ?? 'working', active: params.get('channel') === 'approved' ? 'approved' : 'working', fallback: false },
       selftest: 0,
       platform: 'web',
       version: 'dev',
     };
 let settings: Settings = init.settings ?? {};
+// First launch: saved shell preference → system language (Thai systems get Thai, everything else
+// falls back to English). This happens before any copy is painted; the world is built once below.
+const initialLocale = resolveInitialLocale(settings.language, typeof navigator !== 'undefined' ? navigator.languages : undefined);
+setLocale(initialLocale);
+document.documentElement.lang = initialLocale;
+document.documentElement.dir = getLocaleDefinition(initialLocale).direction;
+if (settings.language !== initialLocale) saveSettings({ language: initialLocale });
 let channel = init.channel;
 const contentBase = () => (location.protocol === 'pb:' ? 'pb://app/content/' : channel.active === 'approved' ? '/approved/' : '/content/');
 
@@ -88,11 +116,14 @@ const activeSceneId = () => params.get('scene') ?? (typeof settings.scene === 's
 const worldMode = params.get('world') === 'lab' || params.get('world') === '4' || params.get('world') === 'stress';
 const first = worldMode ? await fetchWorldContent(contentBase()) : await fetchContent(contentBase(), undefined, activeSceneId());
 if (!first.content) {
-  $badge.textContent = 'Content invalid: ' + first.issues.map((i) => `${i.section}: ${i.message}`).join(' · ');
+  $badge.textContent = tr('shell.host.content_invalid_initial', { details: first.issues.map((i) => `${i.section}: ${i.message}`).join(' · ') });
   $badge.classList.add('show', 'error');
   throw new Error('content invalid');
 }
-let content: Content = first.content;
+// Isolated trial profile (candidate economy + gacha machines). Never the shipping default: it needs --trial=gacha / ?trial=gacha.
+const trialProfile = (params.get('trial') ?? init.trial) === 'gacha' ? loadTrialProfile() : null;
+const asTrial = (c: Content): Content => (trialProfile ? applyTrialIncome(c, trialProfile) : c);
+let content: Content = asTrial(first.content);
 let lastRaw = first.raw;
 const worldComposition = 'composition' in first ? first.composition ?? null : null;
 await Promise.all([initPhysics(), preloadPropModels(content)]);
@@ -109,9 +140,10 @@ const devRoster = import.meta.env.DEV && !api && (params.get('families') === 'se
       });
     })()
   : undefined;
-const world = new PocketWorld({ canvas, content, mode: 'desktop', transparent: true, tier: 'medium', save: init.save ?? undefined, devCreatureRoster: devRoster });
+const world = new PocketWorld({ canvas, content, mode: 'desktop', transparent: true, tier: 'medium', save: init.save ?? undefined, devCreatureRoster: devRoster, ...(trialProfile ? { gacha: buildTrialGachaConfig(content, trialProfile), progression: buildTrialProgression(trialProfile), journal: buildTrialJournal(trialProfile), events: buildTrialEvents(trialProfile), personalities: buildTrialPersonalities(trialProfile), celebrations: buildTrialCelebrations(trialProfile), retireLegacy: legacyAcquisitionRetired(trialProfile) } : {}) });
 if (devRoster) console.info(`[pb] development roster: ${devRoster.length} families (${params.get('stress') === '12' ? '12-creature stress' : 'seven-family'})`);
-(window as unknown as Record<string, unknown>).pb = { world, worldMode, worldComposition, runtime: { power: null as unknown, adaptive: null as unknown } };
+if (params.get('treeDisplay') === 'light') void world.setLighterTreeDisplay(true); // candidate, reversible (ADR 0048)
+(window as unknown as Record<string, unknown>).pb = { world, worldMode, worldComposition, trial: trialProfile ? trialProfile.id : null, runtime: { power: null as unknown, adaptive: null as unknown } };
 
 // ── user-controlled graphics, frame rate & desktop power (ADR 0040) ─────────────────────────────────────────────
 // One persisted PerformanceSettings object lives in the shell's settings.json (`performance`). A player who only has
@@ -145,12 +177,41 @@ const performanceBridge = {
 };
 (window as unknown as { pb: { performance?: typeof performanceBridge } }).pb.performance = performanceBridge;
 
-// An unreadable save never blocks play: the world started fresh, keep a copy of what could not be parsed.
-if (world.saveCorrupt) {
-  const raw = api ? JSON.stringify(init.save) : localStorage.getItem('pb.desktop.save');
-  if (raw) localStorage.setItem(`pb.desktop.save.corrupt-${Date.now()}`, raw);
-  toast('Your save could not be read. A copy was kept and a fresh start was made.', 8);
+// Save recovery: restore quietly when the shell found a verified backup; hold every write behind an explicit
+// gate when the shell reports an I/O error, a damaged primary, or the renderer rejects a primary. A fresh start
+// is offered only after the shell confirms a byte-verified quarantine copy exists.
+let saveRecovery: SaveRecoveryInfo = { ...(init.saveRecovery ?? { status: 'none' }) };
+if (world.saveCorrupt && api?.rejectSave) {
+  try {
+    const rejected = await api.rejectSave();
+    if (rejected.status === 'recovered-from-backup') {
+      // The shell durably restored the previous good backup over the rejected primary; reboot from it.
+      window.location.reload();
+      await new Promise<never>(() => {});
+    }
+    saveRecovery = {
+      status: rejected.status === 'io-error' ? 'io-error' : 'unreadable',
+      quarantined: rejected.quarantined ?? null,
+      error: rejected.error,
+    };
+  } catch (err) {
+    console.warn('[pb] could not check rejected save:', err);
+    saveRecovery = { status: 'io-error', quarantined: null, error: 'save recovery check failed' };
+  }
+} else if (world.saveCorrupt) {
+  // Browser / localStorage development fallback only.
+  const raw = localStorage.getItem(SAVE_KEY);
+  let copied = false;
+  if (raw) { try { localStorage.setItem(SAVE_KEY + '.corrupt-' + Date.now(), raw); copied = true; } catch { copied = false; } }
+  saveRecovery = { status: 'unreadable', quarantined: copied ? 'browser-local-copy' : null };
 }
+const newerSchema = saveRecovery.status === 'newer-schema';
+const migrationFailed = saveRecovery.status === 'migration-failed';
+const recoveryGate = saveRecovery.status === 'unreadable' || saveRecovery.status === 'io-error' || newerSchema || migrationFailed;
+// A fresh profile may only be created when the player confirms and a byte-verified quarantine copy exists. Newer-schema
+// and failed-migration primaries are never offered a fresh overwrite here: update/retry or return to the old version.
+const canStartFresh = saveRecovery.status === 'unreadable' && !!saveRecovery.quarantined;
+let saveReady = !recoveryGate && !world.saveCorrupt;
 
 // ───────────────────────────────────────────── settings
 let forcedPhase: 'legacy-ambient' | 'legacy-eco' | null = null;
@@ -166,7 +227,9 @@ function applySettings(): void {
   const d = content.desktop;
   const backdrop = settings.backdrop ?? 'transparent';
   if (world.backdropKey !== backdrop) world.setBackdrop(backdrop);
-  world.clock.mode = settings.clock === 'local' ? 'local' : content.environment.clock.mode;
+  world.clock.mode = settings.clock ?? content.environment.clock.mode;
+  world.clock.update(0);
+  world.applyLighting();
   updateBadge();
 }
 
@@ -212,9 +275,9 @@ function persistCameraIfChanged(now: number): void {
 }
 
 function updateBadge(): void {
-  const unapproved = channel.active !== 'approved';
-  $badge.textContent = channel.fallback ? 'approved set incomplete · showing working content' : unapproved ? 'candidate preview · not yet approved' : '';
-  $badge.classList.toggle('show', !!$badge.textContent);
+  // Content-channel / approval status belongs in the tray and Studio, never over the player's world or dock.
+  $badge.textContent = '';
+  $badge.classList.remove('show', 'dim');
 }
 
 function saveSettings(patch: Settings): void {
@@ -223,15 +286,29 @@ function saveSettings(patch: Settings): void {
   else localStorage.setItem('pb.desktop.settings', JSON.stringify(settings));
 }
 
+// Language switches are reactive: only copy and <html lang/dir> change. The world, save, camera,
+// renderer, audio and simulation are untouched. The shell/tray receive the same preference.
+subscribeLocale((locale) => {
+  document.documentElement.lang = locale;
+  document.documentElement.dir = getLocaleDefinition(locale).direction;
+  settings = { ...settings, language: locale };
+  saveSettings({ language: locale });
+  if (document.getElementById('pb-recovery-gate')) renderRecoveryGate();
+});
+
 applySettings();
 world.resize(innerWidth, innerHeight);
 bootCamera();
+// Presentation preset is a property of the same save/world. Restore Companion AFTER bootCamera(): restoring a saved
+// diorama camera state clears followId, which would otherwise leave the calm card over a static wide camera.
+if (!devRoster && world.player.view().settings.presentation === 'companion') world.setPresentation('companion');
 world.prewarm(); // every shader the day and night need, compiled now rather than at the first dusk
 addEventListener('resize', () => world.resize(innerWidth, innerHeight));
 
 // ───────────────────────────────────────────── points, save, offline accrual
 function rateNow(): number {
-  return world.ledger.rate || world.agents.reduce((s, a) => s + world.ledger.rateOf({ basePerMinute: content.creature.economy.basePointsPerMinute, rarity: variantRarity(content, a.species, a.variant), joy: a.brain.needs.joy, sleeping: false }), 0);
+  // The same earners the live tick counts: awake friends inside the usable awake-slot cap (no surplus income).
+  return world.passiveRatePerMinute();
 }
 
 let hudUntil = 0;
@@ -244,34 +321,213 @@ function toast(text: string, seconds = 5): void {
   clearTimeout((toast as unknown as { t?: number }).t);
   (toast as unknown as { t?: number }).t = window.setTimeout(() => $toast.classList.remove('show'), seconds * 1000);
 }
-function catchUp(): void {
-  const off = world.ledger.offline(Date.now(), rateNow());
-  if (off.minutes > 1 && off.points > 0) {
-    world.ledger.grant(off.points);
-    world.player.noteOffline(off.points, Math.round(off.minutes * 60));
-    toast(`Welcome back! +${off.points} dew while you were away`, 7);
-    showHud(8);
+// True only while a committed command is synchronously flushing its buffered events; those events must not rotate a redundant backup.
+let committingSyncEvents = false;
+
+/** Synchronous durable save used by the command boundary and offline grant. Returns only after shell acknowledgement. */
+function writeStateSync(state: SaveState): { ok: boolean; error?: string } {
+  if (!saveReady) return { ok: false, error: 'save recovery gate active' };
+  state.surface = world.surface.snapshot();
+  if (api) {
+    if (!api.writeSaveSync) return { ok: false, error: 'save bridge unavailable' };
+    try {
+      return api.writeSaveSync(state) ?? { ok: false, error: 'no save acknowledgement' };
+    } catch (err) { return { ok: false, error: String(err) }; }
   }
-  world.ledger.state.lastSeen = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); return { ok: true }; }
+  catch (err) { return { ok: false, error: String(err) }; }
+}
+
+// Authoritative world repair (2026-12-19): invalid legacy placements return to tile inventory and excess awake
+// monsters are recalled before anyone spawns. Keep a byte-verified copy of the original save first, then persist the
+// reconciled state once. Idempotent: a reconciled save changes nothing on the next launch.
+{
+  const repair = world.player.capacityRepairAtBoot;
+  const landRepair = world.player.landRepairAtBoot;
+  if ((repair || landRepair) && saveReady) {
+    const returnedCount = landRepair?.returnedTileIds.length ?? 0;
+    const restedCount = repair?.rested.length ?? 0;
+    const tag = restedCount > 0 ? 'capacity-repair' : 'land-repair';
+    let backed = false;
+    if (api?.snapshotSave) {
+      try { const r = api.snapshotSave(tag); backed = r.ok || r.reason === 'missing'; if (!r.ok) console.warn('[pb] world repair backup not made:', r.reason); } catch (err) { console.warn('[pb] world repair backup failed:', err); }
+    } else {
+      const raw = localStorage.getItem(SAVE_KEY);
+      try { if (raw) localStorage.setItem(`${SAVE_KEY}.pre-${tag}-${Date.now()}`, raw); backed = true; } catch { backed = false; }
+    }
+    // Without a verified copy the repair stays in memory (the shell's rotating backup still holds the previous file).
+    if (backed) { const w = writeStateSync(world.ledger.state); if (!w.ok) console.warn('[pb] world repair save failed:', w.error); }
+    if (restedCount > 0 && returnedCount > 0) toast(tr('shell.host.toast.world_reconciled', { rested: restedCount, tiles: returnedCount, capacity: repair!.capacity }), 10);
+    else if (restedCount > 0) toast(tr('shell.host.toast.capacity_rested', { count: restedCount, capacity: repair!.capacity }), 9);
+    else toast(tr('shell.host.toast.land_reconciled', { count: returnedCount }), 9);
+    console.info(`[pb] world repair: ${restedCount} friend(s) resting, ${returnedCount} invalid placement(s) returned to inventory, capacity ${repair?.capacity ?? landRepair?.unlockedLandSlots}${backed ? ', original save backed up' : ''}`);
+  }
+}
+
+function catchUp(): void {
+  // Credit every real elapsed gap once (including 30–60 s absences), preserving a future watermark if the OS clock
+  // stepped backwards. Only longer returns get the welcome-back report; short ones are credited silently.
+  const off = world.ledger.reconcileOffline(Date.now(), rateNow());
+  // A backwards system clock never re-opens offline income; tell the player plainly why offline dew is resting.
+  if (off.clockRollbackSeconds && off.clockRollbackSeconds >= 2) toast(tr('shell.host.toast.clock_rollback'), 8);
+  // Offline dew is value: write balance + advanced watermark synchronously before announcing it. If the write is
+  // temporarily unavailable, KEEP the grant in memory and let the existing periodic persist retry it. If the process
+  // dies first, disk still has the old watermark, so the next launch regrants instead of forfeiting the welcome-back dew.
+  let savePending = false;
+  const away = off.minutes > 1 && off.points > 0;
+  // Record the honest text memory first so the durable write below carries balance, watermark AND the journal line together.
+  if (away) world.player.noteOffline(off.points, Math.round(off.minutes * 60));
+  if (off.points > 0 && saveReady) savePending = !writeStateSync(world.ledger.state).ok;
+  if (away) {
+    toast(savePending ? tr('shell.host.toast.welcome_back_saving', { points: formatNumber(off.points, { maximumFractionDigits: 0 }) }) : tr('shell.host.toast.welcome_back', { points: formatNumber(off.points, { maximumFractionDigits: 0 }) }), 7);
+    showHud(8);
+  } else if (savePending) toast(tr('shell.host.toast.saving_delayed'), 7);
 }
 catchUp();
-mountPlayerUi(world, playerApiFor(world));
+// Commit-before-success boundary: value-bearing player commands block until the shell durably saves state + receipt.
+world.player.setCommitHook((state) => {
+  const ack = writeStateSync(state);
+  if (ack.ok) {
+    // The synchronous commit carries the latest state; pending debounced non-critical work is now durable too.
+    if (persistTimer !== null) { clearTimeout(persistTimer); persistTimer = null; }
+    saveDirty = false;
+    // runCommand flushes its buffered events synchronously before returning; clear right after this stack/task.
+    committingSyncEvents = true;
+    queueMicrotask(() => { committingSyncEvents = false; });
+  }
+  return ack;
+});
+const ui = mountPlayerUi(world, playerApiFor(world));
 
+/** Non-critical changes are coalesced briefly; value commands and exit/update/export paths still commit synchronously. */
+let persistTimer: number | null = null;
+let saveDirty = false;
+const PERSIST_DEBOUNCE_MS = 450;
 function persist(): void {
+  if (!saveReady) return; // never overwrite an unreadable/newer primary before recovery or an explicit fresh start
+  if (persistTimer !== null) { clearTimeout(persistTimer); persistTimer = null; }
+  saveDirty = false;
   const s = world.ledger.state;
   s.surface = world.surface.snapshot();
   if (api) api.writeSave(s);
-  else localStorage.setItem('pb.desktop.save', JSON.stringify(s));
+  else try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch { saveDirty = true; }
 }
+function schedulePersist(): void {
+  if (!saveReady) return;
+  saveDirty = true;
+  if (persistTimer !== null) return;
+  persistTimer = window.setTimeout(() => { persistTimer = null; persist(); }, PERSIST_DEBOUNCE_MS);
+}
+/**
+ * Force a synchronous durable commit of pending renderer state (used by quit, update, export/import and hide).
+ * Returns the shell acknowledgement so the main process never closes/installs/exports over unsaved progression.
+ */
+function flushSaveNow(force = false): { ok: boolean; error?: string; skipped?: boolean } {
+  if (persistTimer !== null) { clearTimeout(persistTimer); persistTimer = null; }
+  if (!saveReady) return { ok: false, error: 'save recovery gate active' };
+  if (!force && !saveDirty) return { ok: true, skipped: true };
+  if (api) {
+    const res = writeStateSync(world.ledger.state);
+    if (res.ok) saveDirty = false;
+    return res;
+  }
+  try {
+    const s = world.ledger.state;
+    s.surface = world.surface.snapshot();
+    localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+    saveDirty = false;
+    return { ok: true };
+  } catch (err) { return { ok: false, error: String(err) }; }
+}
+
+function openFreshGarden(): void {
+  saveReady = true;
+  document.getElementById('pb-recovery-gate')?.remove();
+  document.getElementById('pb-ui')?.removeAttribute('inert');
+  persist();
+  ui.refresh();
+  ui.toast(tr('shell.host.toast.fresh_garden_ready'), 8);
+}
+
+function renderRecoveryGate(): void {
+  document.getElementById('pb-recovery-gate')?.remove();
+  const ioError = saveRecovery.status === 'io-error';
+  const gate = document.createElement('div');
+  gate.id = 'pb-recovery-gate';
+  gate.className = 'pb-recovery-gate pb-panel';
+  gate.setAttribute('role', 'alertdialog');
+  gate.setAttribute('aria-modal', 'true');
+  gate.setAttribute('aria-labelledby', 'pb-recovery-title');
+  gate.setAttribute('aria-describedby', 'pb-recovery-body');
+  gate.setAttribute('data-recovery-status', saveRecovery.status);
+  const panel = document.createElement('div');
+  panel.className = 'pb-recovery-card';
+  const kicker = document.createElement('span');
+  kicker.className = 'pb-recovery-kicker';
+  kicker.textContent = ioError ? tr('shell.recovery.kicker.io') : newerSchema ? tr('shell.recovery.kicker.newer') : migrationFailed ? tr('shell.recovery.kicker.migration') : tr('shell.recovery.kicker.generic');
+  const title = document.createElement('h2');
+  title.id = 'pb-recovery-title';
+  title.textContent = ioError ? tr('shell.recovery.title.io') : newerSchema ? tr('shell.recovery.title.newer') : migrationFailed ? tr('shell.recovery.title.migration') : canStartFresh ? tr('shell.recovery.title.safe') : tr('shell.recovery.title.unchanged');
+  const body = document.createElement('p');
+  body.id = 'pb-recovery-body';
+  body.textContent = ioError
+    ? tr('shell.recovery.body.io')
+    : newerSchema
+      ? tr('shell.recovery.body.newer', { found: saveRecovery.foundVersion ?? '?', supported: saveRecovery.supportedVersion ?? '?' })
+      : migrationFailed
+        ? tr('shell.recovery.body.migration')
+        : canStartFresh ? tr('shell.recovery.body.safe') : tr('shell.recovery.body.unchanged');
+  const note = document.createElement('small');
+  note.textContent = ioError ? tr('shell.recovery.note.io') : newerSchema ? tr('shell.recovery.note.newer') : migrationFailed ? tr('shell.recovery.note.migration') : canStartFresh ? tr('shell.recovery.note.safe') : tr('shell.recovery.note.unchanged');
+  const action = document.createElement('button');
+  action.className = 'pb-recovery-start';
+  action.type = 'button';
+  if (canStartFresh) {
+    action.textContent = tr('shell.recovery.action.fresh');
+    action.addEventListener('click', openFreshGarden);
+  } else {
+    action.textContent = tr('shell.recovery.action.retry');
+    action.addEventListener('click', () => window.location.reload());
+  }
+  panel.append(kicker, title, body, note, action);
+  gate.append(panel);
+  document.body.append(gate);
+  document.getElementById('pb-ui')?.setAttribute('inert', '');
+  action.focus();
+}
+
+if (!saveReady) {
+  renderRecoveryGate();
+} else if (saveRecovery.status === 'recovered-from-backup') {
+  ui.toast(tr('shell.host.toast.restored_backup'), 9);
+  showHud(8);
+}
+if (saveReady && saveRecovery.migrated) {
+  ui.toast(tr('shell.host.toast.save_migrated'), 8);
+}
+api?.onSaveStatus?.((status) => {
+  if (!status.ok) { saveDirty = true; ui.toast(tr('shell.host.toast.save_failed'), 7); }
+});
 setInterval(persist, 20000);
-addEventListener('beforeunload', persist);
+// A graceful exit/reload checkpoints the current state even when the last value command already committed it; this
+// rotates the previous primary into last-good and refreshes recent checkpoint coverage.
+addEventListener('beforeunload', () => { flushSaveNow(true); });
+addEventListener('pagehide', () => { flushSaveNow(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaveNow(); });
+// The shell asks the renderer to commit pending state before quit, update installation, export/import, or closing.
+api?.onFlushRequest?.((request) => {
+  let result: { ok: boolean; error?: string; skipped?: boolean };
+  try { result = flushSaveNow(request?.reason === 'quit'); } catch (err) { result = { ok: false, error: String(err) }; }
+  api?.ackFlush?.(request.id, result);
+});
 world.on('points', () => showHud());
 
 // Player-driven progress (bought/hatched/placed/renamed/…) persists at once; point ticks ride the interval.
 // Click-through / always-on-top are shell window flags, so their changes are forwarded to the shell settings.
 let shellFlags = { clickThrough: world.player.view().settings.clickThrough, alwaysOnTop: world.player.view().settings.alwaysOnTop };
 world.player.on((e) => {
-  if (e.type !== 'points') persist();
+  // Transaction events fire just after their synchronous commit; that state is already on disk.
+  if (e.type !== 'points' && !committingSyncEvents) schedulePersist();
   if (e.type === 'changed') {
     const s = world.player.view().settings;
     if (s.clickThrough !== shellFlags.clickThrough || s.alwaysOnTop !== shellFlags.alwaysOnTop) {
@@ -287,7 +543,7 @@ async function reloadContent(): Promise<void> {
   const res = await fetchContent(contentBase(), undefined, activeSceneId());
   if (!res.content) {
     console.warn('[pb] content invalid, keeping last good', res.issues);
-    toast('Content has errors: keeping the last good version', 6);
+    toast(tr('shell.host.toast.content_errors'), 6);
     return;
   }
   const changed = SECTION_KEYS.filter((k) => JSON.stringify(res.raw[k]) !== JSON.stringify(lastRaw[k])) as SectionKey[];
@@ -298,11 +554,11 @@ async function reloadContent(): Promise<void> {
       await preloadPropModels(res.content, world.propFactory.representation);
     } catch (error) {
       console.warn('[pb] prop model could not load, keeping last good', error);
-      toast('A prop model could not load: keeping the last good version', 6);
+      toast(tr('shell.host.toast.prop_model_failed'), 6);
       return;
     }
   }
-  content = res.content;
+  content = asTrial(res.content);
   lastRaw = res.raw;
   world.setContent(content, changed);
   applySettings();
@@ -323,6 +579,7 @@ import.meta.hot?.on('pb:content-changed', (d: { channel: string }) => {
 api?.onSettings((s) => {
   const prevScene = settings.scene;
   settings = s;
+  if (typeof s.language === 'string' && s.language !== getLocale()) setLocale(s.language);
   applySettings();
   if (s.scene !== prevScene) queueReload();
 });
@@ -365,6 +622,7 @@ canvas.addEventListener('pointermove', (e) => {
   const [x, y] = ndc(e);
   const p = world.pick(x, y);
   hoverAgent = p.kind === 'creature' ? p.agent : null;
+  world.setCursor(p.kind === 'none' ? null : p.point);
   setHit(p.kind !== 'none' || world.backdropKey !== 'transparent');
   canvas.style.cursor = hit ? (hoverAgent ? 'pointer' : 'grab') : 'default';
   if (hit) {
@@ -375,6 +633,7 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('pointerleave', () => {
   if (drag) return;
   hoverAgent = null;
+  world.setCursor(null);
   setHit(false);
 });
 canvas.addEventListener('pointerdown', (e) => {
@@ -412,13 +671,19 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
   lastInteraction = performance.now();
-  if (e.ctrlKey && api) {
+  // Ctrl + mouse wheel resizes the window (existing behaviour, works while the window is unfocused: no key tracking).
+  // A trackpad pinch also arrives as a ctrlKey wheel but with small fractional deltas; notched wheels send ~100/120.
+  // Discriminate by magnitude so pinch = camera zoom and Ctrl+wheel = window resize (BL-0038 trade-off recorded).
+  if (e.ctrlKey && Math.abs(e.deltaY) >= 50 && api) {
     api.resizeBy(e.deltaY < 0 ? 1.06 : 1 / 1.06);
     return;
   }
   const [nx, ny] = ndc(e);
-  // Cursor-centred orthographic zoom: the world point under the pointer stays under the pointer.
-  world.worldCamera.zoomBy(Math.exp(e.deltaY * 0.0012), nx, ny);
+  // Cursor-centred orthographic zoom: the world point under the pointer stays under the pointer. Wheel line/page modes
+  // are normalised so a notched mouse wheel and a precision trackpad feel the same.
+  const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
+  const k = e.ctrlKey ? 0.01 : 0.0012; // pinch deltas are small
+  world.worldCamera.zoomBy(Math.exp(Math.max(-400, Math.min(400, e.deltaY * unit)) * k), nx, ny);
 }, { passive: false });
 canvas.addEventListener('dblclick', () => {
   lastInteraction = performance.now();
@@ -529,7 +794,7 @@ function report(now: number): void {
     adaptive: probe.adaptive,
     performance: diag,
     logical: world.logicalProbe(),
-    world: { mode: worldMode ? 'connected-4-habitat' : 'solo', habitats: world.habitats.length, tiles: world.chunks.length, creatures: world.agents.length, visibleChunks: (probe.adaptive as { visibleChunks?: number })?.visibleChunks ?? null },
+    world: { mode: worldMode ? 'connected-4-habitat' : 'solo', habitats: world.habitats.length, tiles: world.chunks.length, creatures: world.agents.length, visibleChunks: (probe.adaptive as { visibleChunks?: number })?.visibleChunks ?? null, wildlife: (world.runtimeProbe() as { wildlife?: unknown }).wildlife ?? null },
     hiddenPlan: lastHiddenPlan,
     hiddenState: { pageHidden: document.hidden, windowHidden, active: hiddenActive, timerRunning: hiddenTimer !== null, focused: windowFocused },
     tour: cameraTour.active ? { active: true, elapsedSeconds: +((now - cameraTour.start) / 1000).toFixed(2), movedMetres: +cameraTour.moved.toFixed(3), minVisible: cameraTour.minVisible, rangeX: [+cameraTour.range.minX.toFixed(3), +cameraTour.range.maxX.toFixed(3)], rangeZ: [+cameraTour.range.minZ.toFixed(3), +cameraTour.range.maxZ.toFixed(3)] } : { active: false },
@@ -554,9 +819,8 @@ function report(now: number): void {
 function updateHud(now: number): void {
   $points.textContent = String(world.ledger.state.points);
   const r = world.ledger.rate;
-  $rate.textContent = r ? `+${r < 10 ? r.toFixed(1) : Math.round(r)}/min` : '';
+  $rate.textContent = r ? tr('format.rate.per_minute', { rate: formatNumber(r < 10 ? r : Math.round(r), { minimumFractionDigits: r < 10 ? 1 : 0, maximumFractionDigits: r < 10 ? 1 : 0 }) }) : '';
   $pill.classList.toggle('show', content.desktop.hud.showPoints && (now < hudUntil || hit));
-  $badge.classList.toggle('dim', !hit);
 }
 
 function frame(now: number): void {
@@ -567,7 +831,7 @@ function frame(now: number): void {
   if (!tick.render || target === null) return;
   const rawGap = now - lastFrameTime;
   lastFrameTime = now;
-  if (rawGap > 60000) catchUp(); // laptop sleep etc.
+  if (rawGap > 250) catchUp(); // any abnormal visible-frame gap (>250 ms; normal 15 fps frame ≈67 ms) is reconciled once instead of dropping sub-second suspension dew
   phase = forcedPhase ?? (perf.policy.mode === 'unfocused' ? 'unfocused' : perf.policy.mode === 'hidden' ? 'active' : 'active');
   stepCameraTour(now);
   const dtSec = Math.max(0.0001, Math.min(0.1, tick.simDtMs / 1000));

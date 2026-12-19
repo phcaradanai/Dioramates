@@ -235,6 +235,7 @@ const FRAG_DEPTH = /* glsl */ `
 `;
 
 export interface ImpostorOptions {
+  glaze?: (shader: THREE.WebGLProgramParametersWithUniforms) => void;
   mode: ImpostorMode;
   recipe: ImpostorRecipe;
   color: THREE.Texture;
@@ -284,8 +285,9 @@ export function createImpostorMaterial(o: ImpostorOptions): THREE.MeshStandardMa
       .replace('#include <map_fragment>', FRAG_ALBEDO)
       .replace('#include <normal_fragment_begin>', FRAG_NORMAL)
       .replace('#include <dithering_fragment>', o.depthAware && o.mode !== 'billboard' ? FRAG_DEPTH : '#include <dithering_fragment>');
+    o.glaze?.(shader);
   });
-  mat.customProgramCacheKey = () => 'pb-impostor-v3';
+  mat.customProgramCacheKey = () => o.glaze ? 'pb-impostor-glaze' : 'pb-impostor-v3';
   return mat;
 }
 
@@ -329,16 +331,18 @@ vec3 pbMeshWind(vec3 wp, vec3 origin, float sc) {
  * Patch the 3D reference mesh of a hybrid object: the world shader (already applied by patchWorldShader) plus the
  * recipe's optional wind. Call from patchWorldShader's `extend`.
  */
-export function extendMeshShader(shader: THREE.WebGLProgramParametersWithUniforms, recipe: ImpostorRecipe): void {
+export function extendMeshShader(shader: THREE.WebGLProgramParametersWithUniforms, recipe: { motion: ImpostorRecipe['motion']; bake: Pick<ImpostorRecipe['bake'], 'height' | 'metersPerSourceUnit'> }, gain = 1): void {
   const m = recipe.motion;
   Object.assign(shader.uniforms, {
     uMeshMotion: { value: new THREE.Vector4(m.trunkBend, m.branchSway, m.crownStart, m.rootHold) },
-    uMeshWind: { value: new THREE.Vector4(1, 0, m.flutter, recipe.bake.height) },
+    // y = metres per mesh unit: the reference mesh is in source units (×metersPerSourceUnit to metres), so its world scale
+    // carries that factor. Heights and offsets are measured against the object's real scale, not the unit conversion.
+    uMeshWind: { value: new THREE.Vector4(gain, 1 / (recipe.bake.metersPerSourceUnit || 1), m.flutter, recipe.bake.height) },
   });
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nuniform vec4 uMeshMotion;\nuniform vec4 uMeshWind;\n')
     .replace('varying vec3 vPbWorld;', 'varying vec3 vPbWorld;\n' + MESH_WIND_VERT)
-    .replace('vPbWorld = pbWorld.xyz;', 'pbWorld.xyz += pbMeshWind(pbWorld.xyz, pbOrigin, length(modelMatrix[0].xyz));\nvPbWorld = pbWorld.xyz;');
+    .replace('vPbWorld = pbWorld.xyz;', 'pbWorld.xyz += pbMeshWind(pbWorld.xyz, pbOrigin, length(modelMatrix[0].xyz) * uMeshWind.y);\nvPbWorld = pbWorld.xyz;');
 }
 
 const quad = new THREE.PlaneGeometry(1, 1);

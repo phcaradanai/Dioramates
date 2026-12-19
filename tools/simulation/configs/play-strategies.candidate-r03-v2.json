@@ -1,0 +1,65 @@
+{
+  "$comment": "SIMULATION PLAYER-ARCHETYPE ASSUMPTIONS — not game rules and not approved economy values. v2 adds a collection-first player who voluntarily ring-fences part of each Dew credit for the trial experience menu. All strategies buy awake-slot entitlements in schedule order as soon as the spendable wallet allows, activate the highest-multiplier owned roster copies up to the plot/entitlement-limited usable cap, and use Stardust exchange.",
+  "schema": "dioramates.r03.play-strategies",
+  "schemaVersion": 1,
+  "version": "r03-strategies-v2.0.0",
+  "status": "simulation-policy-assumptions-not-game-rules",
+  "note": "Every Dew credit is split immediately: optionalShare to an optional-consumption fund, savingsShare to savings that are kept and never spent by the strategy, and the remainder to the spendable wallet that funds sequential awake-slot purchases and pulls. An optional fund buys the next item in its cycling menu as soon as it can afford it; experiences/festivals return no Dew, items or Stardust. 'creature-first' keeps buying Creature Eggs while any native variant is missing, then Habitat Capsules, then Style Capsules. 'interleaved' rotates creature -> habitat -> style each purchase, skipping complete machines. After a collection tier is complete its rolls yield runtime spare copies/Stardust; a completed machine is skipped. No strategy sells or converts Dew backwards, and none uses real money.",
+  "strategies": [
+    {
+      "id": "collection-first",
+      "label": "Collection-first",
+      "description": "All Dew goes to growth and needed pulls; no discretionary purchases; creature eggs first, then habitats, then styles.",
+      "expansionPolicy": "asap",
+      "pullPolicy": "creature-first",
+      "optionalShare": 0,
+      "savingsShare": 0,
+      "optionalMenu": "none",
+      "stardustExchange": true
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced",
+      "description": "Ring-fences 10% for a mixed creative/experience menu and 5% savings; interleaves machines so all collections progress together.",
+      "expansionPolicy": "asap",
+      "pullPolicy": "interleaved",
+      "optionalShare": 0.1,
+      "savingsShare": 0.05,
+      "optionalMenu": "mixed",
+      "stardustExchange": true
+    },
+    {
+      "id": "savings-creative",
+      "label": "Savings + creative",
+      "description": "Keeps 25% of every Dew credit as unspent savings and ring-fences 10% for the creative-duplicate menu; growth follows creature-first with the remaining 65%.",
+      "expansionPolicy": "asap",
+      "pullPolicy": "creature-first",
+      "optionalShare": 0.1,
+      "savingsShare": 0.25,
+      "optionalMenu": "creative",
+      "stardustExchange": true
+    },
+    {
+      "id": "experience-first",
+      "label": "Experience-first",
+      "description": "Ring-fences 30% for the trial experience/festival menu and 5% savings; growth uses the remaining 65% with interleaved pulls.",
+      "expansionPolicy": "asap",
+      "pullPolicy": "interleaved",
+      "optionalShare": 0.3,
+      "savingsShare": 0.05,
+      "optionalMenu": "experiences",
+      "stardustExchange": true
+    },
+    {
+      "id": "collection-experiences-10",
+      "label": "Collection-first + optional experiences (10%)",
+      "description": "PROVISIONAL ARCHETYPE, not a game rule: ring-fences 10% of every Dew credit for the seven trial-priced experiences (1,500..30,000) and buys the next affordable one; the remaining 90% funds scheduled awake-slot purchases and creature-first pulls exactly like collection-first. Celebrations return nothing.",
+      "expansionPolicy": "asap",
+      "pullPolicy": "creature-first",
+      "optionalShare": 0.1,
+      "savingsShare": 0,
+      "optionalMenu": "experiences",
+      "stardustExchange": true
+    }
+  ]
+}

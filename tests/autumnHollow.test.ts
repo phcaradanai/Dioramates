@@ -62,7 +62,8 @@ describe('Habitat 03: Autumn Hollow', () => {
     // H02 was not edited into an autumn scene and keeps its own atmosphere-free record.
     const sakura = parseSection('scene', JSON.parse(fs.readFileSync(path.resolve('content/scenes/sakura-retreat.json'), 'utf8')));
     expect(sakura.ok).toBe(true);
-    if (sakura.ok) expect(sakura.value.atmosphere).toBeUndefined();
+    // ADR 0075 lets it carry a moon profile; ADR 0077 adds only the koi school (atmosphere.marine): no season, leaves, hour or water look
+    if (sakura.ok) expect(Object.keys(sakura.value.atmosphere ?? {}).filter((k) => k !== 'moon' && k !== 'marine')).toEqual([]);
     const moonbell = parseSection('scene', JSON.parse(fs.readFileSync(path.resolve('content/scenes/moonbell-springs.json'), 'utf8')));
     expect(moonbell.ok).toBe(true);
     if (moonbell.ok) expect(moonbell.value.atmosphere).toBeUndefined();

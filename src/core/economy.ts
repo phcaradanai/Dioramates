@@ -3,14 +3,15 @@
  * and tile unlocks, plus the save that carries them. Pure roll functions and the Ledger are shared by
  * the player runtime (src/world/player.ts) and the tests; the UI consumes them through PlayerApi.
  *
- * Save v3 (User's Content & Collection V1): `collection` carries owned instances — tiles, objects
- * and skins — plus the capacity tier; v2's placedTiles/unplacedTiles migrate into tile instances.
- * Only active creatures occupy a world slot and produce. Old saves keep every point, unlock and
- * creature; a denied action never costs anything.
+ * Save v4 adds the bounded durable transaction receipt ledger on top of v3 (owned tile/object/skin
+ * instances, capacity tier, active creatures). v1/v2/v3 saves migrate additively; old saves keep every
+ * point, unlock, creature and egg, receipts start empty, and a denied action never costs anything.
  */
 import type { EconomyDefT } from './schema.ts';
-import type { OnboardingStep } from './playerApi.ts';
+import type { OnboardingStep, PlayerResult } from './playerApi.ts';
 import { Rng } from './rng.ts';
+import { newGachaState, normalizeGachaState, type GachaState } from './gacha.ts';
+import { normalizeJournalState, type JournalState } from './journal.ts';
 import type { SurfaceSnapshot } from './surfaces.ts';
 import { z } from 'zod';
 
@@ -36,6 +37,11 @@ export interface IncubatingEgg {
   /** epoch ms when the egg entered the slot */
   boughtAt: number;
   hatchMs: number;
+  /**
+   * Set by a Creature Egg machine draw: the outcome was decided (and recorded in the draw history) at purchase time, so
+   * hatching reveals it without re-rolling. `duplicate` marks a spare that may be traded for Stardust before it hatches.
+   */
+  fixed?: { species: string; variant: string; rarity: string; duplicate: boolean };
 }
 
 /** One owned tile. Starters reuse their authored tile id; rolled/bought tiles get fresh ids. */
@@ -72,13 +78,48 @@ export interface SkinInstance {
 export interface CollectionState {
   /** index into content.collection.capacities */
   tier: number;
+  /** Purchased awake-slot entitlements under the plot/slot progression model (absent = not migrated yet). */
+  slots?: number;
   tiles: TileInstance[];
   objects: ObjectInstance[];
   skins: SkinInstance[];
 }
 
+export const MAX_TRANSACTION_RECEIPTS = 128;
+
+/** One durable command receipt. The result and arguments are replayed for a repeated opId. */
+export interface TransactionReceipt {
+  opId: string;
+  kind: string;
+  /** Stable argument fingerprint; the same opId with different arguments is a conflict. */
+  fingerprint: string;
+  result: PlayerResult;
+  at: number;
+  seq: number;
+  /** Bounded JSON result payload for value-bearing commands whose caller needs the persisted outcome on replay. */
+  detail?: string;
+}
+
+/** Bounded idempotency ledger carried inside the save (v4+). */
+export interface TransactionState {
+  nextSeq: number;
+  receipts: TransactionReceipt[];
+}
+
+/** A hosted celebration currently under way (additive, optional): persisted so busy timing survives reload and recovers. */
+export interface ActiveCelebration {
+  id: string;
+  startedAt: number;
+  until: number;
+  guests: string[];
+}
+
+export function newTransactionState(): TransactionState {
+  return { nextSeq: 0, receipts: [] };
+}
+
 export interface SaveState {
-  version: 3;
+  version: 4;
   points: number;
   lifetime: number;
   lastSeen: number;
@@ -93,6 +134,18 @@ export interface SaveState {
   /** creature ids that have been colour-rolled at least once (reroll pricing) */
   recolored?: string[];
   settings: { quality?: 'eco' | 'balanced' | 'high'; frameCap?: 'auto' | '60' | '30' | '15'; sound: boolean; clickThrough: boolean; alwaysOnTop: boolean };
+  /** Durable operation receipts used for idempotent retry and commit-before-acknowledgement. */
+  transactions: TransactionState;
+  /** Additive R04 wallet/pity/history state. Older saves gain an empty state; no machine is live or sellable from its presence. */
+  gacha: GachaState;
+  /** Optional bonds/biography/milestones (additive); present only once a journal-enabled runtime has recorded something. */
+  journal?: JournalState;
+  /** Optional ongoing celebration (trial profile). Cleared when it ends or when its rule no longer exists. */
+  activeCelebration?: ActiveCelebration;
+  /** Opt-in automatic rendered-scene snapshots (off unless the player turns it on). */
+  autoSnapshots?: boolean;
+  /** Player-chosen presentation preset for the same world/save (default diorama; companion = close follow-cam with calm chrome). */
+  presentation?: 'diorama' | 'companion';
 }
 
 /** Any in-memory save the runtime can be handed: a complete v3, a legacy v2, or a partial. */
@@ -104,7 +157,7 @@ export type SaveStateAny = Partial<SaveState> & {
 
 export function newSave(now: number): SaveState {
   return {
-    version: 3,
+    version: 4,
     points: 0,
     lifetime: 0,
     lastSeen: now,
@@ -115,6 +168,8 @@ export function newSave(now: number): SaveState {
     collection: { tier: 0, tiles: [], objects: [], skins: [] },
     objectVariants: {},
     settings: { sound: true, clickThrough: true, alwaysOnTop: true },
+    transactions: newTransactionState(),
+    gacha: newGachaState(),
   };
 }
 
@@ -158,7 +213,10 @@ const SettingsSave = z.object({
 
 const IncubatorSave = z.object({
   slots: z.number().int().min(1),
-  eggs: z.array(z.object({ slot: z.number().int().min(0), eggId: z.string(), boughtAt: z.number(), hatchMs: z.number().positive() })),
+  eggs: z.array(z.object({
+    slot: z.number().int().min(0), eggId: z.string(), boughtAt: z.number(), hatchMs: z.number().positive(),
+    fixed: z.object({ species: z.string().min(1).max(80), variant: z.string().min(1).max(80), rarity: z.string().min(1).max(40), duplicate: z.boolean() }).optional(),
+  })),
 });
 
 /** v1 (passive-only milestone): unknown fields are preserved via passthrough. */
@@ -195,37 +253,58 @@ const SaveV2 = z
 
 type SaveV2Data = z.infer<typeof SaveV2>;
 
-const SaveV3 = z
-  .object({
-    version: z.literal(3),
-    points: z.number().finite(),
-    lifetime: z.number().finite(),
-    lastSeen: z.number(),
-    unlocks: z.array(z.string()),
-    creatures: z.array(CreatureSaveV3),
-    onboarding: z.enum(['welcome', 'first_egg', 'hatching', 'meet', 'spend', 'done']),
-    incubator: IncubatorSave,
-    collection: z.object({
-      tier: z.number().int().min(0),
-      tiles: z.array(
-        z.object({
-          id: z.string(),
-          defId: z.string(),
-          type: z.string(),
-          rarity: z.string(),
-          starter: z.boolean(),
-          origin: z.object({ col: z.number().int(), row: z.number().int(), level: z.number().int(), rot: z.number().int() }).optional(),
-          placed: z.object({ col: z.number().int(), row: z.number().int(), level: z.number().int() }).nullable(),
-        }),
-      ),
-      objects: z.array(z.object({ id: z.string(), defId: z.string(), object: z.string(), variant: z.string(), rarity: z.string(), placedAt: z.string().nullable() })),
-      skins: z.array(z.object({ id: z.string(), defId: z.string(), rarity: z.string(), equippedTo: z.string().nullable() })),
-    }),
-    objectVariants: z.record(z.string(), z.string()),
-    recolored: z.array(z.string()).optional(),
-    settings: SettingsSave,
-  })
-  .passthrough();
+const SaveV3Fields = z.object({
+  points: z.number().finite(),
+  lifetime: z.number().finite(),
+  lastSeen: z.number(),
+  unlocks: z.array(z.string()),
+  creatures: z.array(CreatureSaveV3),
+  onboarding: z.enum(['welcome', 'first_egg', 'hatching', 'meet', 'spend', 'done']),
+  incubator: IncubatorSave,
+  collection: z.object({
+    tier: z.number().int().min(0),
+    slots: z.number().int().min(0).max(1000).optional(),
+    tiles: z.array(
+      z.object({
+        id: z.string(),
+        defId: z.string(),
+        type: z.string(),
+        rarity: z.string(),
+        starter: z.boolean(),
+        origin: z.object({ col: z.number().int(), row: z.number().int(), level: z.number().int(), rot: z.number().int() }).optional(),
+        placed: z.object({ col: z.number().int(), row: z.number().int(), level: z.number().int() }).nullable(),
+      }),
+    ),
+    objects: z.array(z.object({ id: z.string(), defId: z.string(), object: z.string(), variant: z.string(), rarity: z.string(), placedAt: z.string().nullable() })),
+    skins: z.array(z.object({ id: z.string(), defId: z.string(), rarity: z.string(), equippedTo: z.string().nullable() })),
+  }),
+  objectVariants: z.record(z.string(), z.string()),
+  recolored: z.array(z.string()).optional(),
+  settings: SettingsSave,
+});
+
+/** v3 saves keep parsing exactly as before and migrate additively to v4 with an empty receipt ledger. */
+const SaveV3 = SaveV3Fields.extend({ version: z.literal(3) }).passthrough();
+type SaveV3Data = z.infer<typeof SaveV3>;
+
+const PlayerResultSchema = z.union([
+  z.object({ ok: z.literal(true) }),
+  z.object({ ok: z.literal(false), reason: z.enum(['poor', 'busy', 'owned', 'locked', 'unknown', 'full', 'blocked', 'storage', 'conflict']) }),
+]);
+const TransactionReceiptSchema = z.object({
+  opId: z.string().min(1).max(200),
+  kind: z.string().min(1).max(80),
+  fingerprint: z.string().min(1).max(2048),
+  result: PlayerResultSchema,
+  at: z.number().finite(),
+  seq: z.number().int().min(0),
+  detail: z.string().max(8192).optional(),
+});
+const TransactionStateSchema = z.object({
+  nextSeq: z.number().int().min(0),
+  receipts: z.array(TransactionReceiptSchema).max(MAX_TRANSACTION_RECEIPTS),
+});
+const SaveV4 = SaveV3Fields.extend({ version: z.literal(4), transactions: TransactionStateSchema }).passthrough();
 
 /** v2 roster → v3 roster: activate the first `creatureCapacity` (all when undefined), default skin. */
 function migrateCreatures(creatures: readonly SavedCreature[], opts: MigrationOpts): SavedCreature[] {
@@ -238,7 +317,7 @@ function migrateCreatures(creatures: readonly SavedCreature[], opts: MigrationOp
 }
 
 /** v2 → v3: placed and unplaced tiles become owned instances; the v2 fields are dropped. */
-function migrateV2ToV3(v2: SaveV2Data, opts: MigrationOpts): SaveState {
+function migrateV2ToV3(v2: SaveV2Data, opts: MigrationOpts): SaveV3Data {
   const tiles: TileInstance[] = [];
   for (const t of opts.sceneTiles ?? [])
     tiles.push({
@@ -299,20 +378,53 @@ function migrateV1ToV2(base: z.infer<typeof SaveV1>, opts: MigrationOpts): SaveV
   };
 }
 
+/** v3 → v4: additive only. Existing state is preserved byte-for-byte in meaning; the idempotency ledger starts empty. */
+function migrateV3ToV4(v3: SaveV3Data): SaveState {
+  return { ...(v3 as unknown as Record<string, unknown>), version: 4, transactions: newTransactionState(), gacha: newGachaState() } as unknown as SaveState;
+}
+
+const safeSaveKey = (k: unknown): k is string => typeof k === 'string' && k.length > 0 && k.length <= 80 && k !== '__proto__' && k !== 'constructor' && k !== 'prototype';
+
+/** Normalize the optional ongoing celebration; corrupt data is dropped without touching anything else. */
+export function normalizeActiveCelebration(raw: unknown): ActiveCelebration | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const r = raw as Record<string, unknown>;
+  if (!safeSaveKey(r.id) || typeof r.startedAt !== 'number' || !Number.isFinite(r.startedAt) || typeof r.until !== 'number' || !Number.isFinite(r.until)) return undefined;
+  if (r.until < r.startedAt) return undefined;
+  const guests = Array.isArray(r.guests) ? r.guests.filter((g): g is string => safeSaveKey(g)).slice(0, 64) : [];
+  return { id: r.id, startedAt: r.startedAt, until: r.until, guests: Array.from(new Set(guests)) };
+}
+
+/** Older v4 saves have no gacha field; corrupt optional wallet data is normalized without rejecting the core save. */
+function withNormalizedGacha(state: SaveState): SaveState {
+  const journal = (state as { journal?: unknown }).journal;
+  const out: SaveState = { ...state, gacha: normalizeGachaState((state as { gacha?: unknown }).gacha, 100), ...(journal !== undefined ? { journal: normalizeJournalState(journal) } : {}) };
+  const rawActive = (state as { activeCelebration?: unknown }).activeCelebration;
+  if (rawActive !== undefined) {
+    const active = normalizeActiveCelebration(rawActive);
+    if (active) out.activeCelebration = active; else delete out.activeCelebration;
+  }
+  if ((state as { autoSnapshots?: unknown }).autoSnapshots !== true) delete out.autoSnapshots;
+  if ((state as { presentation?: unknown }).presentation !== 'companion') delete out.presentation;
+  return out;
+}
+
 /**
- * Parse a raw save of any version (v3, v2, v1). Older saves migrate without losing points, unlocks,
- * creatures, eggs or settings; the scene's authored tiles become owned starter instances when the
- * caller passes them. Returns null when the save is unreadable: the caller backs it up and starts
- * fresh. Over-capacity rosters and boards are preserved and merely block new placements/activations.
+ * Parse a raw save of any version (v4, v3, v2, v1). Older saves migrate without losing points, unlocks,
+ * creatures, eggs, receipts or settings; the scene's authored tiles become owned starter instances when
+ * the caller passes them. Returns null when the save is unreadable: the caller backs it up and gates
+ * recovery. Over-capacity rosters and boards are preserved and merely block new placements/activations.
  */
 export function parseSave(raw: unknown, opts: MigrationOpts = {}): SaveState | null {
+  const v4 = SaveV4.safeParse(raw);
+  if (v4.success) return withNormalizedGacha(v4.data as unknown as SaveState);
   const v3 = SaveV3.safeParse(raw);
-  if (v3.success) return v3.data as SaveState;
+  if (v3.success) return migrateV3ToV4(v3.data);
   const v2 = SaveV2.safeParse(raw);
-  if (v2.success) return migrateV2ToV3(v2.data, opts);
+  if (v2.success) return migrateV3ToV4(migrateV2ToV3(v2.data, opts));
   const v1 = SaveV1.safeParse(raw);
   if (!v1.success) return null;
-  return migrateV2ToV3(migrateV1ToV2(v1.data, opts), opts);
+  return migrateV3ToV4(migrateV2ToV3(migrateV1ToV2(v1.data, opts), opts));
 }
 
 /**
@@ -339,32 +451,36 @@ function seedStarterInstances(state: SaveState, sceneTiles: MigrationOpts['scene
 
 /**
  * Normalize an in-memory save the runtime was handed directly (tests, Studio tools, a host that
- * skipped `parseSave`): complete v3 saves pass through, legacy v2/v2-shaped states migrate, and an
- * unreadable shape never crashes the boot — the collection simply starts empty, keeping any
+ * skipped `parseSave`): complete v4 saves pass through, v3/v2/v1-shaped states migrate additively,
+ * and an unreadable shape never crashes the boot — the collection simply starts empty, keeping any
  * salvageable points. Same tolerance as `parseSave`: over-capacity state is kept, not destroyed.
  */
 export function ensureCollection(state: SaveStateAny, opts: MigrationOpts = {}): SaveState {
   let out: SaveState;
-  const v3 = SaveV3.safeParse(state);
-  if (v3.success) out = v3.data as SaveState;
+  const v4 = SaveV4.safeParse(state);
+  if (v4.success) out = v4.data as unknown as SaveState;
   else {
-    const v2 = SaveV2.safeParse(state);
-    if (v2.success) out = migrateV2ToV3(v2.data, opts);
+    const v3 = SaveV3.safeParse(state);
+    if (v3.success) out = migrateV3ToV4(v3.data);
     else {
-      const v1 = SaveV1.safeParse(state);
-      if (v1.success) out = migrateV2ToV3(migrateV1ToV2(v1.data, opts), opts);
+      const v2 = SaveV2.safeParse(state);
+      if (v2.success) out = migrateV3ToV4(migrateV2ToV3(v2.data, opts));
       else {
-        const points = typeof state.points === 'number' && Number.isFinite(state.points) ? state.points : 0;
-        const fresh = newSave(typeof state.lastSeen === 'number' ? state.lastSeen : 0);
-        fresh.points = points;
-        fresh.lifetime = typeof state.lifetime === 'number' ? state.lifetime : points;
-        if (state.settings) fresh.settings = state.settings;
-        out = fresh;
+        const v1 = SaveV1.safeParse(state);
+        if (v1.success) out = migrateV3ToV4(migrateV2ToV3(migrateV1ToV2(v1.data, opts), opts));
+        else {
+          const points = typeof state.points === 'number' && Number.isFinite(state.points) ? state.points : 0;
+          const fresh = newSave(typeof state.lastSeen === 'number' ? state.lastSeen : 0);
+          fresh.points = points;
+          fresh.lifetime = typeof state.lifetime === 'number' ? state.lifetime : points;
+          if (state.settings) fresh.settings = state.settings;
+          out = fresh;
+        }
       }
     }
   }
   seedStarterInstances(out, opts.sceneTiles);
-  return out;
+  return withNormalizedGacha(out);
 }
 
 export interface Producer {
@@ -410,7 +526,8 @@ export class Ledger {
       this.state.points += whole;
       this.state.lifetime += whole;
     }
-    this.state.lastSeen = now;
+    // Wall-clock watermark only moves forward: a clock rollback must never re-open an offline window.
+    if (Number.isFinite(now) && now > this.state.lastSeen) this.state.lastSeen = now;
     this.popupIn -= dt;
     if (this.popupIn <= 0) {
       this.popupIn = this.nextPopup();
@@ -425,6 +542,20 @@ export class Ledger {
     const capped = Math.min(minutes, this.def.passive.offlineCapHours * 60);
     const points = Math.floor(capped * ratePerMinute * this.def.passive.offlineEfficiency);
     return { minutes, points };
+  }
+
+  /**
+   * Reconcile an elapsed wall-time gap (return from closed app, OS sleep or a long suspended frame): credit the
+   * offline amount once and advance the watermark monotonically. Sub-minute gaps are real time away and are
+   * credited too; rolling the clock back leaves the future watermark intact, so moving it forward again cannot
+   * grant the same offline window twice.
+   */
+  reconcileOffline(now: number, ratePerMinute: number): { minutes: number; points: number; clockRollbackSeconds?: number } {
+    const off = this.offline(now, ratePerMinute);
+    const rollback = Number.isFinite(now) && Number.isFinite(this.state.lastSeen) ? Math.max(0, this.state.lastSeen - now) : 0;
+    if (off.points > 0) this.grant(off.points);
+    if (Number.isFinite(now)) this.state.lastSeen = Number.isFinite(this.state.lastSeen) ? Math.max(this.state.lastSeen, now) : now;
+    return rollback > 0 ? { ...off, clockRollbackSeconds: rollback / 1000 } : off;
   }
 
   grant(points: number): void {
@@ -469,4 +600,14 @@ export function rollColor(variants: Record<string, { rarity: string }>, rarity: 
   const pool = ids.length ? ids : Object.keys(variants);
   const same = pool.filter((id) => variants[id].rarity === rarity);
   return rng.pick(same.length ? same : pool);
+}
+
+/**
+ * Fail-closed colour roll for paid acquisition: only ids accepted by the (mandatory) predicate AND belonging to the
+ * already-rolled rarity are candidates. Returns null when nothing is approved or that rarity has no approved variant —
+ * never falls back to provisional/planned art and never silently substitutes another rarity. Consumes no RNG on refusal.
+ */
+export function rollColorStrict(variants: Record<string, { rarity: string }>, rarity: string, rng: Rng, eligible: (id: string) => boolean): string | null {
+  const ids = Object.keys(variants).filter((id) => eligible(id) && variants[id].rarity === rarity);
+  return ids.length ? rng.pick(ids) : null;
 }

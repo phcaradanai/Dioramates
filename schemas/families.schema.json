@@ -49,6 +49,105 @@
         "bible"
       ]
     },
+    "design": {
+      "type": "object",
+      "properties": {
+        "coreVolumeRoot": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Target cube root of the core bounding volume in metres"
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "verticalSpan": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Fixed orthographic review height in metres"
+            },
+            "centerY": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Review camera target height in metres"
+            },
+            "yaw": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 90,
+              "description": "Three-quarter camera yaw in degrees"
+            }
+          },
+          "required": [
+            "verticalSpan",
+            "centerY",
+            "yaw"
+          ]
+        },
+        "face": {
+          "type": "object",
+          "properties": {
+            "eyeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "eyeHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "eyeSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mouthWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mouthDrop": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cheekWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cheekHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cheekSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cheekDrop": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "surfaceOffset": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "eyeWidth",
+            "eyeHeight",
+            "eyeSpacing",
+            "mouthWidth",
+            "mouthDrop",
+            "cheekWidth",
+            "cheekHeight",
+            "cheekSpacing",
+            "cheekDrop",
+            "surfaceOffset"
+          ]
+        }
+      },
+      "required": [
+        "coreVolumeRoot",
+        "review",
+        "face"
+      ],
+      "description": "Shared provisional designer-toy body and face proportions"
+    },
     "families": {
       "type": "object",
       "propertyNames": {
@@ -58,8 +157,59 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "design": {
+            "type": "object",
+            "properties": {
+              "core": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Authored core body width, height and depth in metres, excluding appendages"
+              },
+              "eyeLine": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 0.7,
+                "description": "Eye height from the bottom of this body, as a fraction of core height"
+              },
+              "mouthDrop": {
+                "description": "Override the shared mouth drop when a snout needs room",
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "core",
+              "eyeLine"
+            ]
+          },
           "label": {
             "type": "string"
+          },
+          "nameKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Catalog key for the body-form name, e.g. creature.curlet.name"
+          },
+          "descriptionKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Catalog key for the body-form concept sentence, e.g. creature.curlet.description"
           },
           "kind": {
             "type": "string",
@@ -84,6 +234,39 @@
             "required": [
               "glb",
               "prep"
+            ]
+          },
+          "travel": {
+            "type": "object",
+            "properties": {
+              "bodyRadius": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Body mesh clearance at solid objects, in metres"
+              },
+              "stride": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "drive": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "brake": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "bank": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "bodyRadius",
+              "stride",
+              "drive",
+              "brake",
+              "bank"
             ]
           },
           "locomotion": {
@@ -476,6 +659,11 @@
                 "label": {
                   "type": "string"
                 },
+                "nameKey": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+                  "description": "Catalog key for this native look, keyed by its stable slug: creature.<species>.variant.<slug>.name"
+                },
                 "rarity": {
                   "type": "string"
                 },
@@ -510,6 +698,7 @@
                 "id",
                 "slug",
                 "label",
+                "nameKey",
                 "rarity",
                 "approval",
                 "glb",
@@ -520,7 +709,10 @@
           }
         },
         "required": [
+          "design",
           "label",
+          "nameKey",
+          "descriptionKey",
           "kind",
           "locomotion",
           "speed",
@@ -532,6 +724,7 @@
   },
   "required": [
     "meta",
+    "design",
     "families"
   ]
 }

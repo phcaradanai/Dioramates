@@ -18,6 +18,8 @@ import { applyOpal, applySatin } from './celestipOptics.ts';
 import { applyJellyCoreOptics, applyJellyWaterOptics, applyPearlNacreOptics } from './puddlimOptics.ts';
 import { setAoRole } from './ao.ts';
 import type { CreatureRig } from './creatureRig.ts';
+import { eyeShape, mouthShape } from '../core/expression.ts';
+import { standardizeFace } from './creatureFaceDesign.ts';
 
 const DEG = Math.PI / 180;
 const clamp = THREE.MathUtils.clamp;
@@ -31,6 +33,7 @@ interface VariantTemplate {
 }
 
 const variantTemplates = new Map<string, VariantTemplate>();
+const designedTemplates = new WeakMap<VariantTemplate, { key: string; scene: THREE.Group }>();
 const pending = new Map<string, Promise<void>>();
 const loader = new GLTFLoader();
 
@@ -384,7 +387,20 @@ export class NativeVariantRig implements CreatureRig {
   private fam: FamilyDefT;
   private modelGroup: THREE.Group | null = null;
   private blob: THREE.Mesh;
+  private blobSize = new THREE.Vector2(0.32, 0.32);
+  private applyBlobScale(): void {
+    const fs = (this.blob.material as THREE.Material).userData.footScale ?? 1;
+    this.blob.scale.set(this.blobSize.x * fs, 1, this.blobSize.y * fs);
+  }
+  /** The model's own eyes and mouth, each on a holder at its centre so they can blink, squint, look and smile (V01). */
+  private eyes: { holder: THREE.Group; side: -1 | 1; rest: THREE.Vector3; w: number; h: number; closedDesign: boolean }[] = [];
+  private mouth: { holder: THREE.Group } | null = null;
   private disposed = false;
+  private designMaterials: THREE.Material[] = [];
+  private readonly design: boolean;
+  private readonly soles: {
+    mesh: THREE.Mesh; rest: THREE.Vector3; up: THREE.Vector3; forward: THREE.Vector3; phase: 0 | 1;
+  }[] = [];
   private heightVal = 0.72;
   private readonly v3 = new THREE.Vector3();
 
@@ -394,7 +410,9 @@ export class NativeVariantRig implements CreatureRig {
     content: Content,
     mats: CreatureMaterials,
     blobMaterial: THREE.Material,
+    design = true,
   ) {
+    this.design = design;
     this.species = species;
     this.variant = variant;
     this.content = content;
@@ -437,7 +455,7 @@ export class NativeVariantRig implements CreatureRig {
     return this.heightVal;
   }
   get worldHeight(): number {
-    return this.heightVal;
+    return this.heightVal * this.root.scale.y;
   }
 
   private mountTemplate(): void {
@@ -446,21 +464,128 @@ export class NativeVariantRig implements CreatureRig {
     if (this.modelGroup) this.modelGroup.removeFromParent();
     this.pickables.length = 0;
 
-    const clone = tpl.scene.clone(true);
+    let source = tpl.scene;
+    if (this.design) {
+      const standard = this.content.families.design.face;
+      const key = JSON.stringify([this.fam.design, standard]);
+      let cached = designedTemplates.get(tpl);
+      if (!cached || cached.key !== key) {
+        const scene = tpl.scene.clone(true);
+        standardizeFace(scene, this.fam, standard);
+        cached = { key, scene };
+        designedTemplates.set(tpl, cached);
+      }
+      source = cached.scene;
+    }
+    const clone = source.clone(true);
+    this.designMaterials.forEach((m) => m.dispose());
+    this.designMaterials = [];
+    let blush: THREE.MeshStandardMaterial | undefined;
+    clone.traverse((node) => {
+      const mesh = node as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      if (mesh.userData.designMaterial === 'eye') mesh.material = this.mats.eye;
+      if (mesh.userData.designMaterial === 'cheek') {
+        if (!blush) {
+          blush = this.mats.cheek.clone();
+          blush.vertexColors = true;
+          blush.transparent = true;
+          blush.depthWrite = false;
+          this.designMaterials.push(blush);
+        }
+        mesh.material = blush;
+      }
+    });
+    clone.updateMatrixWorld(true);
+    this.soles.length = 0;
     clone.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh) this.pickables.push(m);
+      if (!m.isMesh) return;
+      this.pickables.push(m);
+      const foot = /_foot_([fb]?[lr])$/i.exec(m.name)?.[1].toLowerCase();
+      if (foot && m.parent) {
+        // Before mounting, the clone is in rig metres. Transform displacement vectors
+        // into the mesh parent's local space once, preserving authored scale and rest pose.
+        const inverse = new THREE.Matrix3().setFromMatrix4(m.parent.matrixWorld).invert();
+        this.soles.push({
+          mesh: m, rest: m.position.clone(),
+          up: new THREE.Vector3(0, 1, 0).applyMatrix3(inverse),
+          forward: new THREE.Vector3(0, 0, 1).applyMatrix3(inverse),
+          phase: foot === 'l' || foot === 'fl' || foot === 'br' ? 0 : 1,
+        });
+      }
     });
     this.pivot.add(clone);
     this.modelGroup = clone;
+    this.mountFace(clone);
     this.heightVal = tpl.height;
     const size = tpl.box.getSize(new THREE.Vector3());
-    this.blob.scale.set(Math.max(0.2, size.x * 0.48), 1, Math.max(0.2, size.z * 0.48));
+    this.blobSize.set(Math.max(0.2, size.x * 0.48), Math.max(0.2, size.z * 0.48));
+    this.applyBlobScale();
     this.headWorld.set(0, this.heightVal, 0);
     this.budWorld.set(0, this.heightVal, 0);
   }
 
-  applyPose(pose: Pose, night: number, _reach: readonly number[] = [0, 0], _dt = 1 / 60): void {
+  /**
+   * Put each eye and the mouth on a holder at its own centre (non-destructive: at rest every transform is identity, so
+   * the approved model reads exactly as delivered). An eye that is already a closed design (a thin ^ or sleeping curve)
+   * keeps its shape and only follows the gaze.
+   */
+  private mountFace(clone: THREE.Group): void {
+    this.eyes = [];
+    this.mouth = null;
+    if (this.design) {
+      clone.traverse((node) => {
+        if (node.userData.designRole === 'mouth') this.mouth = { holder: node as THREE.Group };
+        if (node.userData.designRole !== 'eye') return;
+        this.eyes.push({
+          holder: node as THREE.Group, side: node.userData.designSide < 0 ? -1 : 1,
+          rest: node.position.clone(), w: node.userData.designWidth, h: node.userData.designHeight,
+          closedDesign: node.userData.closedDesign,
+        });
+      });
+      return;
+    }
+    clone.updateMatrixWorld(true);
+    const parts: THREE.Mesh[] = [];
+    clone.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && /_(eye_[lr]|mouth)$/i.test(m.name)) parts.push(m);
+    });
+    const box = new THREE.Box3();
+    for (const mesh of parts) {
+      const parent = mesh.parent;
+      if (!parent || !mesh.geometry) continue;
+      mesh.geometry.computeBoundingBox();
+      box.copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrix); // the mesh's box in its parent's space
+      if (box.isEmpty()) continue;
+      const centre = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const holder = new THREE.Group();
+      holder.name = `${mesh.name}:face`;
+      holder.position.copy(centre);
+      parent.add(holder);
+      mesh.position.sub(centre);
+      holder.add(mesh);
+      if (/_mouth$/i.test(mesh.name)) this.mouth = { holder };
+      else this.eyes.push({ holder, side: /_eye_l$/i.test(mesh.name) ? -1 : 1, rest: centre.clone(), w: Math.max(size.x, 1e-4), h: Math.max(size.y, 1e-4), closedDesign: size.y < size.x * 0.45 });
+    }
+  }
+
+  private faceFrom(pose: Pose): void {
+    for (const e of this.eyes) {
+      const s = eyeShape(pose, e.side, { blinkMin: 0.08, closedDesign: e.closedDesign });
+      e.holder.scale.set(s.sx, s.sy, 1);
+      e.holder.rotation.z = s.tilt;
+      e.holder.position.set(e.rest.x + s.gx * e.w, e.rest.y + s.gy * e.h, e.rest.z);
+    }
+    if (this.mouth) {
+      const m = mouthShape(pose, 0.9);
+      this.mouth.holder.scale.set(m.sx, m.sy, 1);
+    }
+  }
+
+  applyPose(pose: Pose, night: number, reach?: readonly number[], _dt = 1 / 60): void {
     const sq = this.fam.squash ?? { min: -0.14, max: 0.15, volume: 0.5 };
     const s = clamp(pose.squash ?? 0, sq.min, sq.max);
     const sy = 1 - s;
@@ -478,6 +603,16 @@ export class NativeVariantRig implements CreatureRig {
       clamp((pose.roll ?? 0) + gaitRoll, -leanMax, leanMax) * DEG,
     );
 
+    const gait = this.fam.gait;
+    if (gait) {
+      for (const sole of this.soles) {
+        const swing = (sole.phase ? pose.footR : pose.footL) ?? 0;
+        sole.mesh.position.copy(sole.rest)
+          .addScaledVector(sole.up, swing * gait.stepHeight)
+          .addScaledVector(sole.forward, (reach?.[sole.phase] ?? 0) * gait.stride / this.root.scale.z + swing * gait.stepForward);
+      }
+    }
+    this.faceFrom(pose);
     const k = clamp(1 - this.hop.position.y * 1.4, 0.35, 1);
     const mat = this.blob.material as THREE.MeshBasicMaterial;
     if (mat && 'opacity' in mat) mat.opacity = 0.28 * k;
@@ -517,6 +652,7 @@ export class NativeVariantRig implements CreatureRig {
 
   dispose(): void {
     this.disposed = true;
+    this.designMaterials.forEach((m) => m.dispose());
     this.haloMat.dispose();
     this.blob.geometry.dispose();
   }

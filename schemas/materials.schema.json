@@ -166,6 +166,87 @@
             "minItems": 2,
             "maxItems": 2
           },
+          "terrainFinish": {
+            "description": "An opaque, world-space surface finish driven by the shared procedural texture",
+            "type": "object",
+            "properties": {
+              "shade": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "patchScale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2,
+                "description": "Repeats per metre of the shared low-frequency patch field"
+              },
+              "grainScale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 4,
+                "description": "Repeats per metre of the shared fine-grain field"
+              },
+              "grain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.35,
+                "description": "Fine texture contrast"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.25,
+                "description": "Fine texture variation in roughness"
+              },
+              "vertex": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.25,
+                "description": "Strength of low-frequency vertex tint and bevel shading"
+              },
+              "strata": {
+                "description": "Compress the texture vertically on cut soil or stone walls",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "shore": {
+                "description": "Tint mixed in over the baked shoreline gradient on groundBake materials",
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "strength": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "color",
+                  "strength"
+                ]
+              }
+            },
+            "required": [
+              "shade",
+              "light",
+              "patchScale",
+              "grainScale",
+              "grain",
+              "roughness",
+              "vertex"
+            ]
+          },
           "note": {
             "type": "string"
           }
@@ -289,12 +370,253 @@
             "minItems": 2,
             "maxItems": 2
           },
+          "terrainFinish": {
+            "description": "An opaque, world-space surface finish driven by the shared procedural texture",
+            "type": "object",
+            "properties": {
+              "shade": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              "patchScale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2,
+                "description": "Repeats per metre of the shared low-frequency patch field"
+              },
+              "grainScale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 4,
+                "description": "Repeats per metre of the shared fine-grain field"
+              },
+              "grain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.35,
+                "description": "Fine texture contrast"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.25,
+                "description": "Fine texture variation in roughness"
+              },
+              "vertex": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.25,
+                "description": "Strength of low-frequency vertex tint and bevel shading"
+              },
+              "strata": {
+                "description": "Compress the texture vertically on cut soil or stone walls",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "shore": {
+                "description": "Tint mixed in over the baked shoreline gradient on groundBake materials",
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "strength": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "color",
+                  "strength"
+                ]
+              }
+            },
+            "required": [
+              "shade",
+              "light",
+              "patchScale",
+              "grainScale",
+              "grain",
+              "roughness",
+              "vertex"
+            ]
+          },
           "note": {
             "type": "string"
           }
         }
       },
       "description": "Creature surface finishes (rarity presentation)"
+    },
+    "gardens": {
+      "description": "Local scatter palette, tree glaze and prop material swaps by owning habitat",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "grass": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Palette key (preferred) or #rrggbb"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "flowers": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Palette key (preferred) or #rrggbb"
+            }
+          },
+          "crown": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "bark": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "dye": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "motion": {
+            "description": "Bend profile for metric tree meshes without an atlas motion recipe",
+            "type": "object",
+            "properties": {
+              "trunkBend": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "branchSway": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "flutter": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rootHold": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "crownStart": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "trunkBend",
+              "branchSway",
+              "flutter",
+              "rootHold",
+              "crownStart"
+            ]
+          },
+          "props": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "grass",
+          "flowers",
+          "crown",
+          "bark",
+          "dye",
+          "props"
+        ]
+      }
+    },
+    "terrainByHabitat": {
+      "description": "Habitat id to terrain material remaps; player reward remaps take precedence",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    },
+    "terrainToneMix": {
+      "description": "Weight of the procedural ramp over the material base color",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "terrainShore": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Width of sediment and damp ground from the waterline in metres"
+        },
+        "breakup": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25,
+          "description": "Maximum shoreline width perturbation in metres"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 15,
+          "description": "Spatial frequency of the broken shoreline"
+        }
+      },
+      "required": [
+        "width",
+        "breakup",
+        "scale"
+      ]
     }
   },
   "required": [

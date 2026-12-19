@@ -8,6 +8,7 @@
  *
  * Pure and renderer-free (it only reads THREE objects), so a test can pin the arithmetic.
  */
+import { SHADOW_ONLY_LAYER } from './layers.ts';
 import * as THREE from 'three';
 
 export interface DiagnosticsGroup {
@@ -26,6 +27,8 @@ export interface SceneDiagnostics {
   groups: DiagnosticsGroup[];
   total: { triangles: number; shadowTriangles: number; drawCalls: number; meshes: number };
 }
+
+const SHADOW_ONLY_MASK = 1 << SHADOW_ONLY_LAYER;
 
 export function trianglesOf(geometry: THREE.BufferGeometry): number {
   const index = geometry.index;
@@ -60,6 +63,10 @@ export function sceneDiagnostics(root: THREE.Object3D, groups: [THREE.Object3D, 
     const instanced = (o as THREE.InstancedMesh).isInstancedMesh ? (o as THREE.InstancedMesh).count : 0;
     const tris = trianglesOf(m.geometry) * (instanced || 1);
     const r = row(owner.get(o) ?? 'other');
+    if (m.layers.mask === SHADOW_ONLY_MASK) { // drawn only by the sun's shadow camera: shadow cost, no main-pass cost
+      if (castsShadows && m.castShadow) r.shadowTriangles += tris;
+      return;
+    }
     r.meshes++;
     r.instances += instanced;
     r.triangles += tris;

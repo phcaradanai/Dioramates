@@ -48,7 +48,7 @@ recorded implementation instead of writing a second one**.
 * A source that could not be read is recorded as `not-reviewed`, never described from guesswork.
 
 <!-- bible:begin technique-index -->
-> Generated from `content/techniques.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+> Generated from `content/techniques.json` (provisional, v4). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 | Technique | Category | Status | v | Sources |
 |---|---|---|---|---|
@@ -61,17 +61,32 @@ recorded implementation instead of writing a second one**.
 | `seasonal-habitat-atmosphere` | behavior-environment | trial | 2 | Dioramates PocketWorld, terrain waterParams, shared environment.vfx defaults (first-party); Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Shrine procedural generative model in Niwa — game-learning/technic V37 (2026-12-14, 67.5 s) (study-only) |
 | `snow-footprint-refill` | behavior-environment | trial | 1 | Pocket Biomes reactive surface memory (first-party) |
 | `stimulus-driven-reactions` | behavior-environment | trial | 2 | paulrobello/small-world (personality and sleepiness hysteresis, second-hand summary) (idea-only) |
+| `trodden-meadow-memory` | behavior-environment | trial | 1 |  |
 | `wind-scoured-dry-sand-footprints` | behavior-environment | trial | 1 | Dioramates reactive-surface-memory, H04 sand kind and existing dust bursts (first-party) |
+| `anticipation-double-take` | creature-expression-animation | trial | 1 |  |
+| `body-form-signature` | creature-expression-animation | trial | 1 |  |
+| `core-volume-face-projection` | creature-expression-animation | trial | 1 | Dioramates shared creature rigs and designer-toy standards (first-party) |
+| `creature-portrait-from-real-rig` | creature-expression-animation | trial | 1 |  |
+| `cursor-eye-contact` | creature-expression-animation | trial | 1 |  |
+| `friend-greeting-exchange` | creature-expression-animation | trial | 2 |  |
 | `gait-foot-lock` | creature-expression-animation | validated | 1 | Milestone 02 gait and inertia design (first-party; the spring is the standard damped spring) (first-party) |
+| `shared-attention-follow` | creature-expression-animation | trial | 1 |  |
 | `spring-secondary-motion` | creature-expression-animation | trial | 3 | Classic animation principles (anticipation, follow-through, settle) (first-party) |
-| `telegraphed-anticipation-hold-feedback` | creature-expression-animation | studied | 1 | how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s) (study-only); How do games make a level up feel satisfying — V13 (45.0 s) & How to make level ups feel good (5 steps) — V29 (40.5 s) (study-only); How to make spin wheels feel good (5 steps) — V31 (45.6 s) & How do games make mining feel satisfying — V16 (41.2 s) (study-only) |
+| `telegraphed-anticipation-hold-feedback` | creature-expression-animation | trial | 2 | how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s) (study-only); How do games make a level up feel satisfying — V13 (45.0 s) & How to make level ups feel good (5 steps) — V29 (40.5 s) (study-only); How to make spin wheels feel good (5 steps) — V31 (45.6 s) & How do games make mining feel satisfying — V16 (41.2 s) (study-only); Rare Pull Part 1 — game-learning/technic V68 (study-only); Your player pulls a legendary item — game-learning/technic V73 (study-only); How do games make In-App purchases feel worth it — game-learning/technic V15 (study-only) |
+| `world-moment-wonder` | creature-expression-animation | trial | 1 |  |
 | `ao-gbuffer-filter` | lighting-shadows-ao | validated | 2 | three.js GTAOPass (examples/jsm/postprocessing, r187) (adapted); scottstts/Threejs-Awesome-Graphics-Agent-Skills (idea-only); Milestone 02 isolation experiments (AO output switched to its normal buffer) (first-party) |
-| `canopy-modulated-sun-shafts` | lighting-shadows-ao | studied | 1 | A few of you asked how the sun rays in NOSTRA work, so this time I explain them completely.Every.mp4 — game-learning/technic V52 (2026-12-15, 72.64 s) (study-only) |
+| `canopy-modulated-sun-shafts` | lighting-shadows-ao | trial | 6 | A few of you asked how the sun rays in NOSTRA work, so this time I explain them completely.Every.mp4 — game-learning/technic V52 (2026-12-15, 72.64 s) (study-only); General Solar Position Calculations — NOAA Global Monitoring Division (idea-only); Custom clouds and day–night cycle — local game-learning environment video V50 (study-only) |
+| `dawn-ground-mist` | lighting-shadows-ao | trial | 1 |  |
+| `firefly-light-pools` | lighting-shadows-ao | trial | 1 |  |
 | `ground-shade-bake` | lighting-shadows-ao | trial | 1 | three.js docs: DataTexture (idea-only); Milestone 02 static-shadow-bake study (see static-shadow-bake) (first-party) |
+| `habitat-light-arc` | lighting-shadows-ao | trial | 1 |  |
 | `shadow-proxy-silhouette-bodies` | lighting-shadows-ao | studied | 1 | A sprite has no height, so NOSTRA gives every object an invisible body and casts its shadow from.mp4 — game-learning/technic V54 (2026-12-15, 60.82 s) (study-only); Dioramates Three.js GLB prop shadows, baked-depth-impostor trial and live render diagnostics (first-party) |
+| `soft-day-grade-hero-exempt` | lighting-shadows-ao | trial | 1 |  |
+| `toy-inner-contour` | lighting-shadows-ao | trial | 1 |  |
 | `baked-depth-impostor` | materials-gradients | trial | 2 | Octahedral and multi-view impostors, a widely used real-time technique (idea-only) |
 | `creature-focus-cutaway` | materials-gradients | trial | 1 | Ordered (Bayer) dithering, a textbook technique (idea-only) |
 | `restrained-vertex-gradients` | materials-gradients | studied | 1 | three.js docs: color management (idea-only); Pocket Biomes geometry.bakeAO (first-party) |
+| `world-space-terrain-finishes` | materials-gradients | trial | 2 | Dioramates ground-shade-bake and vertex-gradient techniques (adapted); Stylized environment (V50), How 2D Games Get Depth (V18), and How to make 2D to 3D with layer face (V19) (study-only); 8 palettes color is answome (V51) and the Fawndell trailer (V38) (study-only) |
 | `alternating-ab-desktop-perf` | performance-optimization | validated | 1 | Milestone 02 measurements (a stored baseline that was not reproducible, and a first A/B that did not reproduce) (first-party) |
 | `gpu-timer-query` | performance-optimization | validated | 1 | WebGL extension registry: EXT_disjoint_timer_query_webgl2 (idea-only) |
 | `grass-horizon-occlusion-culling` | performance-optimization | rejected | 1 | how to make look at how many blades it skips..mp4 — game-learning/technic V61 (2026-12-15, 39.49 s) (study-only); Dioramates live runtimeProbe and render diagnostics on research/technique-rnd (2026-12-16) (first-party) |
@@ -87,21 +102,26 @@ recorded implementation instead of writing a second one**.
 | `sunbloom-desert-geology-kit` | rounded-geometry | trial | 1 | Dioramates existing tile/level, PB materials, shared water/wind/sway and owner tree runtime library (first-party); Owner H06 Sunbloom Desert directive and Desert Fantasy Diorama Grid concept (mood only, no copied geometry) (first-party) |
 | `crown-lobe-foliage-cloud` | vegetation-placement | rejected | 1 | How to make those fluffy trees #gamedev #procedural #treeWishlist Waterfall Dreams on Steam!http.mp4 — game-learning/technic V62 (2026-12-15, 26.86 s) (study-only) |
 | `instanced-vegetation-clusters` | vegetation-placement | trial | 3 | three.js docs: InstancedMesh (idea-only); paulrobello/small-world (idea-only); Milestone 02 scatter experiments (uniform vs clumped, same seed, same camera) (first-party) |
+| `locked-camera-habitat-composition` | vegetation-placement | trial | 4 | Dioramates environment composition skill and shared placement resolver (first-party) |
 | `object-local-accumulation` | vegetation-placement | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
 | `spatial-integrity-placement-validation` | vegetation-placement | trial | 1 | Dioramates P0 Global Object Placement & Spatial Integrity + World Scale & Proportion Correction (ADR 0044) (first-party) |
-| `ambient-marine-silhouette-school` | water-wind-vfx | trial | 1 | Dioramates WaterSurface rects, AdaptiveRuntime effectScale/overview and shared Rng (first-party) |
+| `ambient-marine-silhouette-school` | water-wind-vfx | trial | 2 | Dioramates WaterSurface rects, AdaptiveRuntime effectScale/overview and shared Rng (first-party) |
 | `bounded-hearth-firelight` | water-wind-vfx | trial | 1 | Dioramates World presentation tick, adaptive effect/particle scales, shared wind vector, palette and HearthSchema (first-party) |
+| `connected-fluid-bodies` | water-wind-vfx | trial | 2 | Dioramates tile resolver, water and terrain modules (first-party) (first-party) |
 | `floating-debris` | water-wind-vfx | trial | 3 | Pocket Biomes pond and shared wind (first-party) |
-| `layered-waterfall-sheet` | water-wind-vfx | trial | 2 | So many layers go into making good VFX — waterfall breakdown (Unreal, @JangaFX) — game-learning/technic V39 (2026-12-14, 28.2 s) (study-only); Dioramates waterfall_sheet shader path and water surface (first-party) |
+| `layered-waterfall-sheet` | water-wind-vfx | trial | 3 | So many layers go into making good VFX — waterfall breakdown (Unreal, @JangaFX) — game-learning/technic V39 (2026-12-14, 28.2 s) (study-only); Dioramates waterfall_sheet shader path and water surface (first-party) |
 | `matte-ceramic-frozen-lake` | water-wind-vfx | trial | 1 | Dioramates shared WaterSurface, terrain waterParams and palette refs (first-party) |
+| `moving-lake-cells` | water-wind-vfx | trial | 2 |  |
 | `owner-material-snow-catch` | water-wind-vfx | trial | 2 | Winter in my game uses the same map and the same objects as summer — game-learning/technic V43 (2026-12-14, 74.2 s) (study-only); Your game’s rain is just grey lines. 7 weather effects — game-learning/technic V48 (2026-12-12, 90.7 s) (study-only); Dioramates reactive-surface-memory, snowCatch materials and nightEmissive (first-party) |
 | `procedural-caustic-light-network` | water-wind-vfx | studied | 1 | Fake underwater caustics in blender_mp4.mp4 — game-learning/technic V58 (2026-12-15, 34.56 s) (study-only); Dioramates existing water shader pb-water-v4 and base-noise primitives (src/render/water.ts) (first-party) |
 | `rain-ripple-field` | water-wind-vfx | trial | 2 | P03 local weather breakdown, video 17 (idea-only) |
 | `ripple-on-contact` | water-wind-vfx | trial | 4 | Pocket Biomes water shader (uRipples) (first-party) |
 | `shallow-water-caustic-network` | water-wind-vfx | trial | 1 | Dioramates shared runtime, H04 Coral Lagoon scene and first-party procedural builder (first-party); Prior first-party R&D procedural caustic note on research/technique-rnd (first-party) |
-| `shared-wind-field` | water-wind-vfx | trial | 2 | Project vertex wind (materials.ts) before P03 (idea-only); This grass knows where you are, and it only takes five tiny rules… — game-learning/technic V70 (2026-12-15, 61.72 s) (study-only) |
+| `shared-wind-field` | water-wind-vfx | trial | 3 | Project vertex wind (materials.ts) before P03 (idea-only); This grass knows where you are, and it only takes five tiny rules… — game-learning/technic V70 (2026-12-15, 61.72 s) (study-only) |
+| `storm-flash-and-rainbow` | water-wind-vfx | trial | 1 |  |
 | `stylized-planar-reflection` | water-wind-vfx | studied | 2 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only) |
 | `stylized-water-reflection-sheen` | water-wind-vfx | trial | 1 | The water in my game mirrors the trees and the characters next to it — game-learning/technic V41 (2026-12-14, 50.9 s) (study-only); Dioramates water shader, terrain waterParams and shared ripples/debris (first-party) |
+| `visible-breeze` | water-wind-vfx | trial | 1 |  |
 | `wind-driven-sand-field` | water-wind-vfx | trial | 1 | Dioramates shared World wind vector, ground queries, AdaptiveRuntime, marine pool pattern and Particles dust bursts (first-party) |
 <!-- bible:end technique-index -->
 
@@ -113,7 +133,7 @@ not verified) or `not-reviewed` (never read, so nothing may be claimed). `instal
 skills are registered in `content/skills.json` (ADR 0021); the validator rejects any other `yes`.
 
 <!-- bible:begin research-log -->
-> Generated from `content/techniques.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+> Generated from `content/techniques.json` (provisional, v4). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 | Source | Licence | Review | Installed | Outcome |
 |---|---|---|---|---|
@@ -142,7 +162,7 @@ skills are registered in `content/skills.json` (ADR 0021); the validator rejects
 ## Validated techniques
 
 <!-- bible:begin technique-validated -->
-> Generated from `content/techniques.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+> Generated from `content/techniques.json` (provisional, v4). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 #### Foot lock: where a foot is follows the body's real speed (`gait-foot-lock`, v1, creature-expression-animation)
 

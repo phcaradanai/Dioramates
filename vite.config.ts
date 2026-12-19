@@ -11,7 +11,7 @@ import {
   type Channel,
 } from './tools/content-io.ts';
 import { syncBible } from './tools/bible-gen.ts';
-import { SECTION_KEYS } from './src/core/content.ts';
+import { SECTION_KEYS, HABITAT_SCENES } from './src/core/content.ts';
 import type { SectionKey } from './src/core/schema.ts';
 
 /**
@@ -64,6 +64,21 @@ function pocketApi(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://x');
         if (!url.pathname.startsWith('/api/')) return next();
+        // Baseline captures are read-only Studio evidence. Resolve only registered habitat IDs.
+        const cameraBaseline = /^\/api\/habitat-camera-baseline\/([a-z0-9-]+)$/.exec(url.pathname)?.[1];
+        if (req.method === 'GET' && cameraBaseline) {
+          if (!Object.hasOwn(HABITAT_SCENES, cameraBaseline)) return send(res, 404, { error: 'Unknown habitat' });
+          if (url.searchParams.has('frame')) {
+            const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'reports/production/tile-ownership/before/manifest.json'), 'utf8')) as { rows: { scene: string; camera: unknown }[] };
+            const row = manifest.rows.find((entry) => entry.scene === cameraBaseline);
+            return row ? send(res, 200, row.camera) : send(res, 404, { error: 'Baseline frame unavailable' });
+          }
+          const file = path.join(ROOT, 'reports/production/tile-ownership/before', cameraBaseline + '.png');
+          if (!fs.existsSync(file)) return send(res, 404, { error: 'Baseline unavailable' });
+          res.setHeader('Content-Type', 'image/png');
+          res.setHeader('Cache-Control', 'no-store');
+          return res.end(fs.readFileSync(file));
+        }
         const parts = url.pathname.split('/').filter(Boolean).slice(1); // drop "api"
         try {
           // GET /api/content?channel=working|approved&scene=<id>
@@ -188,14 +203,37 @@ function pocketApi(): Plugin {
     },
     // Content/report files are data, not modules: never trigger a page reload for them.
     handleHotUpdate(ctx) {
+      if (path.resolve(ctx.file) === path.join(DIRS.working, 'registry.json')) {
+        ctx.server.ws.send({ type: 'full-reload' });
+        return [];
+      }
       if (inWatched(ctx.file)) return [];
     },
   };
 }
 
-export default defineConfig({
+/** Reference boards are huge source-study PNGs used only by Studio's library view. Keep them out of the runtime graph. */
+function referenceBoardSeparation(includeBoards: boolean): Plugin {
+  const virtual = path.join(ROOT, 'src/studio/collection/referenceAssets.ts');
+  const stub = path.join(ROOT, 'src/studio/collection/referenceAssets.runtime.ts');
+  return {
+    name: 'pocket-biomes-reference-board-separation',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (source !== './referenceAssets.ts' || !importer) return null;
+      if (path.resolve(path.dirname(importer.split('?')[0]), source) !== virtual) return null;
+      return includeBoards ? virtual : stub;
+    },
+  };
+}
+
+export default defineConfig(({ command, mode }) => {
+  // `vite`/`vite build --mode studio`: full Studio assets for authoring/preview. Plain `vite build` (desktop/package):
+  // the reference-board URL graph resolves to the empty module, so no mood-board PNG is emitted or shipped.
+  const includeReferenceBoards = command === 'serve' || mode === 'studio';
+  return {
+  plugins: [pocketApi(), referenceBoardSeparation(includeReferenceBoards)],
   base: './',
-  plugins: [pocketApi()],
   server: {
     host: '127.0.0.1',
     port: 5173,
@@ -220,5 +258,9 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Spawn-heavy CLI tests and long motion streams legitimately take 3-5 s alone; under parallel workers they can cross
+    // Vitest's 5 s default. A 20 s ceiling keeps timeouts for hangs without flaking on scheduler load.
+    testTimeout: 20_000,
   },
+  };
 });

@@ -186,23 +186,18 @@ describe('Habitat 01: Moonbell Springs', () => {
     const sc = scaleIssues(c, { slots });
     expect(sc.issues.filter((i) => i.severity === 'error')).toEqual([]);
 
-    // Owner tree swap contract: replacing placeholder_moonbell_tree visuals with a visual.mesh leaves physics/nav identical
-    const baseLayout = buildPhysicalLayout(c, tiles, slots);
-    const baseNav = new NavGrid(c, tiles, slots, baseLayout);
-
-    const swapped = loadMoonbell();
-    const tree = swapped.objects.objects.placeholder_moonbell_tree;
-    tree.parts = [];
-    tree.visual = {
-      mesh: 'assets/environment/tree-lab/tree_v4.fidelity.glb',
-      representation: 'mesh',
-      seasonal: false,
-      lod: { zoomStart: 1, zoomEnd: 2, pitchStartDeg: 8, pitchEndDeg: 20 },
-    };
-    const swappedLayout = buildPhysicalLayout(swapped, tiles, slots);
-    const swappedNav = new NavGrid(swapped, tiles, slots, swappedLayout);
-    expect(swappedLayout.colliders.length).toBe(baseLayout.colliders.length);
-    expect(swappedNav.walkableCount()).toBe(baseNav.walkableCount());
-    expect(swappedNav.components().length).toBe(1);
+    const grove = slots.find((slot) => slot.tileId === 'moonbell_grove' && slot.slotId === 'nw')!;
+    expect(grove.fill.object).toBe('hybrid_tree_birch');
+    expect(grove.fill.offset).toEqual([0.16, 0.14]);
+    expect(grove.fill.rot).toBe(45);
+    expect(c.objects.objects.placeholder_moonbell_tree).toBeUndefined();
+    const tree = c.objects.objects.hybrid_tree_birch;
+    expect(tree.parts).toEqual([]);
+    expect(tree.visual).toMatchObject({ mesh: 'assets/environment/tree-lab/tree_birch.runtime.glb', representation: 'mesh' });
+    const layout = buildPhysicalLayout(c, tiles, slots);
+    const trunk = layout.colliders.find((collider) => collider.id === 'moonbell_grove.nw');
+    expect(trunk).toMatchObject({ shape: 'cylinder', radius: 0.22, height: 1.7 });
+    const nav = new NavGrid(c, tiles, slots, layout);
+    expect(nav.components().length).toBe(1);
   });
 });

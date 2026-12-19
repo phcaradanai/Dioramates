@@ -255,11 +255,16 @@ describe('canonical composition layouts', () => {
   });
 });
 
-describe('the Secret Garden (P02)', () => {
-  const garden = state(base);
+describe('the Secret Garden (P02), parked byte-identical while the V01 creature-first layout is on stage', () => {
+  // The owner-curated P02 spec stays protected: activate the parked layout and assert every original number.
+  const secret = fresh();
+  activateComposition(secret.scene, 'secret-garden');
+  const garden = state(secret);
 
-  it('opens in Secret Garden without requiring a composition switch', () => {
-    expect(base.scene.compositions!.active).toBe('secret-garden');
+  it('is parked, not deleted, and the V01 creature-first layout is the active default', () => {
+    expect(base.scene.compositions!.active).toBe('v01-creature-first');
+    expect(base.scene.compositions!.layouts['secret-garden'].tiles).toBeDefined();
+    expect(secret.scene.compositions!.active).toBe('secret-garden');
   });
 
   it('plants one full-size landmark tree at the focus slot', () => {
@@ -321,5 +326,47 @@ describe('the Secret Garden (P02)', () => {
       ),
     );
     expect(hasStep).toBe(true);
+  });
+});
+
+describe('the V01 creature-first layout', () => {
+  const v01 = state(base);
+  const secret = fresh();
+  activateComposition(secret.scene, 'secret-garden');
+  const garden = state(secret);
+
+  it('seats the owner sakura on the back tile at 3.1 to 4.0 m, uniform scale, so it frames the garden instead of covering it', () => {
+    const trees = v01.slots.filter((slot) => base.objects.objects[slot.fill.object].category === 'tree');
+    expect(trees).toHaveLength(1);
+    const tree = trees[0]!;
+    expect(tree.fill.object).toBe('hybrid_tree_v3');
+    expect(tree.tileId).toBe('meadow_west');
+    expect(tree.slotId).toBe('c');
+    const height = base.objects.objects.hybrid_tree_v3.height * tree.scale;
+    expect(height).toBeGreaterThanOrEqual(3.1);
+    expect(height).toBeLessThanOrEqual(4.0);
+    expect(base.objects.objects.hybrid_tree_v3.height).toBeCloseTo(3.4, 1);
+    expect(v01.layout.colliders.some((collider) => collider.id === 'meadow_west.c')).toBe(true);
+  });
+
+  it('only thins repeated decoration and re-seats the one owner tree: nothing else was added, moved or replaced', () => {
+    const key = (s: SceneState['slots'][number]) => `${s.tileId}.${s.slotId}.${s.fill.object}`;
+    const before = new Set(garden.slots.map(key));
+    // the single deliberate move: the owner sakura goes from the front sakura tile to the back meadow tile
+    for (const slot of v01.slots) {
+      if (slot.fill.object === 'hybrid_tree_v3') continue;
+      expect(before.has(key(slot)), key(slot)).toBe(true);
+    }
+    expect(v01.slots.length).toBeLessThan(garden.slots.length);
+    expect(v01.slots.filter((s) => s.fill.object === 'mushroom_cluster').length).toBe(1);
+  });
+
+  it('keeps connected navigation, the spawn tile and the rest shelter reachable', () => {
+    expect(problems(base, v01)).toEqual([]);
+    const start = cellOnTile(v01.nav, v01.tiles.find((tile) => tile.id === 'log_rest')!);
+    expect(start).toBeDefined();
+    const rest = v01.pois.find((poi) => poi.id === 'sakura.s.rest_front');
+    expect(rest?.cell).toBeDefined();
+    expect(v01.nav.reachable(start!).has(rest!.cell!)).toBe(true);
   });
 });

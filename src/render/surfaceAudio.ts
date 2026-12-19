@@ -69,6 +69,55 @@ export class SurfaceAudio {
     source.stop(now + tail);
   }
 
+  /** A low thunder roll: looped noise through a falling low-pass, a slow swell and a long tail. Silent unless sound is on. */
+  thunder(power: number): void {
+    const ctx = this.context;
+    if (this.mute || this.volume === 0 || ctx?.state !== 'running' || power <= 0.05) return;
+    const now = ctx.currentTime;
+    const tail = 2.6;
+    const source = ctx.createBufferSource();
+    source.buffer = this.noise!;
+    source.loop = true;
+    source.playbackRate.value = 0.35;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(420, now);
+    filter.frequency.exponentialRampToValueAtTime(90, now + tail);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.9 * power, now + 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.35 * power, now + 0.9);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + tail);
+    source.connect(filter).connect(gain).connect(this.master!);
+    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+    source.start(now);
+    source.stop(now + tail);
+  }
+
+  private breezeGain: GainNode | null = null;
+  /** A soft, continuous wind swell: `level` 0..1 (the gust), eased. Silent unless sound is on; started on first use. */
+  breeze(level: number): void {
+    const ctx = this.context;
+    if (!ctx || ctx.state !== 'running') return;
+    const want = this.mute || this.volume === 0 ? 0 : Math.max(0, Math.min(1, level));
+    if (!this.breezeGain) {
+      if (want <= 0.01) return;
+      const source = ctx.createBufferSource();
+      source.buffer = this.noise!;
+      source.loop = true;
+      source.playbackRate.value = 0.6;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 520;
+      filter.Q.value = 0.7;
+      this.breezeGain = ctx.createGain();
+      this.breezeGain.gain.value = 0;
+      source.connect(filter).connect(this.breezeGain).connect(this.master!);
+      source.start();
+    }
+    this.breezeGain.gain.setTargetAtTime(want * 0.3, ctx.currentTime, 0.35);
+  }
+
   dispose(): void {
     this.doc.removeEventListener('pointerdown', this.unlock, true);
     this.doc.removeEventListener('keydown', this.unlock, true);

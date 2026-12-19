@@ -64,11 +64,11 @@ describe('hybrid 2.5D objects (ADR 0028)', () => {
     }));
   });
 
-  it('keeps the four original tree ids and registers all eleven measured owner trees', () => {
+  it('keeps the four original tree ids and registers all sixteen measured owner trees', () => {
     const ids = Object.keys(c.objects.objects).filter((id) => id.startsWith('hybrid_tree_')).sort();
     expect(ids).toEqual([
-      'hybrid_tree_cactus', 'hybrid_tree_coconut', 'hybrid_tree_crystal', 'hybrid_tree_dungeon',
-      'hybrid_tree_frozen', 'hybrid_tree_grape', 'hybrid_tree_hollow', 'hybrid_tree_molten',
+      'hybrid_tree_acacia', 'hybrid_tree_banyan', 'hybrid_tree_birch', 'hybrid_tree_cactus', 'hybrid_tree_coconut', 'hybrid_tree_crystal', 'hybrid_tree_dungeon',
+      'hybrid_tree_frozen', 'hybrid_tree_ginkgo', 'hybrid_tree_grape', 'hybrid_tree_hollow', 'hybrid_tree_joshua', 'hybrid_tree_molten',
       'hybrid_tree_mushroom', 'hybrid_tree_streampunk', 'hybrid_tree_tropiary', 'hybrid_tree_v1',
       'hybrid_tree_v2', 'hybrid_tree_v3', 'hybrid_tree_v4',
     ]);

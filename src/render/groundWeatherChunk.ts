@@ -48,6 +48,8 @@ export const META_HEIGHT_RANGE = 4;
 
 export const GROUND_WEATHER_DECL = /* glsl */ `
 uniform sampler2D uSurfaceMeta;
+uniform vec4 uTrail;
+uniform vec3 uTrailTint;
 uniform vec4 uRainLook;
 uniform vec4 uRainLook2;
 uniform vec4 uRippleLayers;
@@ -125,6 +127,14 @@ export const GROUND_WEATHER_BODY = /* glsl */ `
       // wetness: porous ground darkens, stone mostly turns glossy (specular first, albedo second)
       diffuseColor.rgb *= 1.0 - uRainLook2.x * damp * (0.2 + 0.8 * porosity);
       roughnessFactor = mix(roughnessFactor, uRainLook2.y, smoothstep(0.0, 0.4, damp) * (1.0 - 0.55 * porosity));
+      #ifndef PB_BLADE
+      // trodden path: where a creature walked, pressed grass lies flat and catches the sky, a lighter sage swath that
+      // fades as the meadow stands back up (field.a = recent grass pressure; uTrail.x = 0 everywhere but the habitats that ask)
+      if (uTrail.x > 0.0 && field.a > 0.003) {
+        float worn = smoothstep(0.03, 0.5, field.a + grain * 0.6 + blotch * 0.25) * smoothstep(0.0, 0.03, field.a) * uTrail.x * top;
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uTrailTint * 1.32, worn); // lighter: flattened blades catch the sky
+      }
+      #endif
       // standing water: a dark tint, so the puddle reads deeper than the wet ground around it
       diffuseColor.rgb = mix(diffuseColor.rgb, uPuddleTint * uPuddleLook.x, sheet * uPuddleLook.y);
       roughnessFactor = mix(roughnessFactor, uPuddleLook.w, sheet);
@@ -166,6 +176,9 @@ export const GROUND_WEATHER_BODY = /* glsl */ `
         // lit crests are clean white, shaded dips and drift flanks cool toward blue
         vec3 snowCol = uSnowTint * (0.94 + 0.3 * grain) * mix(vec3(1.0 - 0.5 * uSnowLook.z, 1.0 - 0.25 * uSnowLook.z, 1.0), vec3(1.04), litSnow);
         snowCol *= mix(vec3(1.0), vec3(0.88, 0.95, 1.08), thick * clamp(uRainLook.w * 3.0, 0.0, 1.0));
+        #ifdef PB_TERRAIN_FINISH
+          snowCol *= mix(vec3(1.0), terrainTint, 0.22) * (1.0 + terrainGrain * uTerrainFinish.z * 0.42);
+        #endif
         diffuseColor.rgb = mix(diffuseColor.rgb, snowCol, cov * mix(0.8, 1.0, thick));
         roughnessFactor = mix(roughnessFactor, 0.88, cov);
       }

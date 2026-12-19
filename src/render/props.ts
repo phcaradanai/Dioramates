@@ -2,6 +2,7 @@
  * Geometry from authored GLBs and part recipes is merged per material and shared by every placement
  * of a variant. Rendering is independent of the common placement, collider and anchor contract.
  */
+import { owningHabitat } from '../core/worldLayout.ts';
 import * as THREE from 'three';
 import type { Content, ObjectDefT, RepresentationT } from '../core/schema.ts';
 import type { ResolvedSlot } from '../core/tiles.ts';
@@ -20,6 +21,7 @@ export interface PropView {
   slot: ResolvedSlot;
   group: THREE.Group;
   pickables: THREE.Mesh[];
+  rotor?: { group: THREE.Group; speed: number };
   /** Representation actually drawn (hybrid objects only). */
   representation?: RepresentationT;
   autoMesh?: boolean;
@@ -29,6 +31,7 @@ interface CachedGeo {
   material: string;
   geometry: THREE.BufferGeometry;
   castShadow: boolean;
+  rotates: boolean;
 }
 
 export function geoStandards(content: Content): GeoStandards {
@@ -51,14 +54,18 @@ export class PropFactory {
     this.lib = lib;
     this.visuals = new VisualFactory(lib);
     this.blobMaterial = createBlobMaterial(content.environment.vfx.contactShadow.opacity, content.environment.vfx.contactShadow.softness);
+    this.blobMaterial.userData.footScale = content.environment.vfx.contactShadow.footScale;
   }
 
   setContent(content: Content): void {
+    // Tree materials hold local glaze uniforms. Recreate them when Studio edits the palette.
+    if (content.materials.gardens || this.content.materials.gardens) this.visuals.invalidate();
     this.content = content;
     this.clearCache();
     const u = this.blobMaterial.uniforms;
     u.uOpacity.value = content.environment.vfx.contactShadow.opacity;
     u.uSoft.value = content.environment.vfx.contactShadow.softness;
+    this.blobMaterial.userData.footScale = content.environment.vfx.contactShadow.footScale;
   }
 
   clearCache(): void {
@@ -74,6 +81,7 @@ export class PropFactory {
     const variant = def.variants[variantId] ?? def.variants[def.defaultVariant];
     const std = geoStandards(this.content);
     const byMat = new Map<string, { geos: THREE.BufferGeometry[]; cast: boolean }>();
+    const moving: typeof byMat = new Map();
     const authored = variant?.model ?? def.model;
     if (authored) {
       const toDesign = 1 / authored.metersPerUnit;
@@ -91,17 +99,18 @@ export class PropFactory {
     for (const part of parts) {
       const mat = variant?.materials?.[part.material] ?? part.material;
       const geos = buildPart(part, std, def.sway?.amount ?? 0, def.sway?.speed ?? 1);
-      const entry = byMat.get(mat) ?? { geos: [], cast: false };
+      const batch = part.id && def.rotor?.parts.includes(part.id) ? moving : byMat;
+      const entry = batch.get(mat) ?? { geos: [], cast: false };
       entry.geos.push(...geos);
       entry.cast = entry.cast || part.shadow !== false;
-      byMat.set(mat, entry);
+      batch.set(mat, entry);
     }
     const out: CachedGeo[] = [];
-    for (const [material, { geos, cast }] of byMat) {
+    for (const batch of [byMat, moving]) for (const [material, { geos, cast }] of batch) {
       const g = mergeAll(geos);
       bakeContactAO(g, 0, this.content.standards.geometry.vertexAO.ground * 0.8, 0.12);
       g.computeBoundingSphere();
-      out.push({ material, geometry: g, castShadow: cast });
+      out.push({ material, geometry: g, castShadow: cast, rotates: batch === moving });
     }
     this.cache.set(key, out);
     return out;
@@ -118,16 +127,26 @@ export class PropFactory {
     group.userData = { kind: 'prop', key, tileId: slot.tileId, slotId: slot.slotId, objectId: slot.fill.object };
     const pickables: THREE.Mesh[] = [];
     let representation: RepresentationT | undefined;
+    let rotor: PropView['rotor'];
+    const garden = this.content.materials.gardens?.[owningHabitat(this.content, slot.tileId)];
     if (def.visual) {
       representation = this.representation ?? def.visual.representation;
-      pickables.push(...this.visuals.fill(def, group, representation));
+      pickables.push(...this.visuals.fill(def, group, representation, garden));
     } else {
       for (const c of this.geometry(slot.fill.object, slot.variant)) {
-        const mesh = new THREE.Mesh(c.geometry, this.lib.get(c.material));
+        const mesh = new THREE.Mesh(c.geometry, this.lib.get(garden?.props[c.material] ?? c.material));
         mesh.castShadow = c.castShadow;
         mesh.receiveShadow = true;
         mesh.name = c.material;
-        group.add(mesh);
+        if (c.rotates && def.rotor) {
+          if (!rotor) {
+            rotor = { group: new THREE.Group(), speed: def.rotor.rate };
+            rotor.group.position.set(...def.rotor.pivot);
+            group.add(rotor.group);
+          }
+          mesh.position.copy(rotor.group.position).negate();
+          rotor.group.add(mesh);
+        } else group.add(mesh);
         pickables.push(mesh);
       }
     }
@@ -143,7 +162,7 @@ export class PropFactory {
       blob.name = 'blob';
       group.add(blob);
     }
-    return { key, tileId: slot.tileId, slotId: slot.slotId, objectId: slot.fill.object, variant: slot.variant, def, slot, group, pickables, representation };
+    return { key, tileId: slot.tileId, slotId: slot.slotId, objectId: slot.fill.object, variant: slot.variant, def, slot, group, pickables, representation, rotor };
   }
 
   /**
@@ -156,7 +175,7 @@ export class PropFactory {
       if (!v.def.visual) continue;
       for (const child of [...v.group.children]) if (child.userData.visual) v.group.remove(child);
       const next = rep ?? v.def.visual.representation;
-      v.pickables.splice(0, v.pickables.length, ...this.visuals.fill(v.def, v.group, next));
+      v.pickables.splice(0, v.pickables.length, ...this.visuals.fill(v.def, v.group, next, this.content.materials.gardens?.[owningHabitat(this.content, v.tileId)]));
       v.representation = next;
       v.autoMesh = undefined;
     }

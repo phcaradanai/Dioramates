@@ -1,27 +1,50 @@
 {
   "name": "pocket-biomes",
   "private": true,
-  "version": "0.1.0-mvp2",
-  "description": "Pocket Biomes: a cozy living diorama for the desktop. Production foundation (Master Bible, Studio, runtime, desktop preview).",
+  "version": "0.2.0",
+  "description": "Dioramates: a cozy living diorama for the desktop.",
+  "author": "Dioramates",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "studio": "vite --open /",
     "build": "vite build",
+    "build:studio": "vite build --mode studio --outDir dist-studio",
+    "bundle:verify": "node tools/verify-runtime-bundle.mjs",
     "desktop": "vite build && electron .",
+    "play": "node tools/play.mjs normal",
+    "play:trial": "node tools/play.mjs trial",
+    "play:trial:fresh": "node tools/play.mjs trial --fresh",
+    "play:trial:rich": "node tools/play.mjs trial --rich",
+    "install:local": "node tools/release/local-install.mjs",
+    "desktop:trial": "node tools/trial-launch.mjs",
     "desktop:fast": "electron .",
-    "dist": "vite build && electron-builder --win portable",
+    "dist": "node tools/release/release.mjs",
+    "dist:portable": "vite build && electron-builder --win portable --x64 --publish never",
+    "release:check": "node tools/release/release-check.mjs",
+    "release:verify": "node tools/release/verify-installer.mjs",
+    "release:icon": "node tools/release/make-icon.mjs",
+    "release:build-legacy-qa": "node tools/release/build-legacy-qa.mjs",
+    "release:install-e2e": "node tools/release/install-upgrade-e2e.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "validate": "node tools/validate.ts",
     "format": "node tools/format-content.ts",
     "format:check": "node tools/format-content.ts --check",
     "schemas:check": "node tools/gen-schemas.ts --check",
-    "check": "npm run typecheck && npm run validate && npm run format:check && npm run schemas:check && npm run bible:check && npm run skills:verify && npm test",
+    "i18n:extract": "node tools/i18n-extract.ts",
+    "i18n:check": "node tools/i18n-check.ts",
+    "i18n:report": "node tools/i18n-report.ts",
+    "check": "npm run typecheck && npm run validate && npm run format:check && npm run schemas:check && npm run bible:check && npm run skills:verify && npm run i18n:check && npm run sync:check && npm test",
     "schemas": "node tools/gen-schemas.ts",
     "bible:sync": "node tools/bible-sync.ts",
     "bible:check": "node tools/bible-sync.ts --check",
+    "sync:inventory": "node tools/synchronization/audit.ts",
+    "sync:docs": "node tools/synchronization/docs.mjs",
+    "sync:capture": "npm run build && node tools/synchronization/capture.mjs",
+    "sync:studio": "node tools/synchronization/studio-proof.mjs",
+    "sync:check": "node tools/synchronization/audit.ts --check && node tools/synchronization/docs.mjs --check && node tools/synchronization/verify-captures.mjs",
     "scale:report": "node tools/scale-report.ts",
     "skills:verify": "node tools/skills.ts verify",
     "skills:list": "node tools/skills.ts list",
@@ -55,9 +78,12 @@
   },
   "build": {
     "appId": "com.dioramates.pocketbiomes",
-    "productName": "Pocket Biomes",
+    "productName": "Dioramates",
+    "copyright": "Copyright © 2026 Dioramates",
+    "compression": "normal",
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "files": [
       "electron/**",
@@ -69,13 +95,42 @@
       {
         "from": "content",
         "to": "content"
+      },
+      {
+        "from": "locales",
+        "to": "locales"
       }
     ],
     "win": {
       "target": [
+        "nsis",
         "portable"
       ],
-      "artifactName": "PocketBiomes-${version}-${arch}.exe"
+      "artifactName": "Dioramates-${version}-${arch}.exe",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "guid": "dc6cbcbc-ca12-56e3-a8a6-ebf9eda908e0",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": "Dioramates",
+      "shortcutName": "Dioramates",
+      "uninstallDisplayName": "Dioramates",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Dioramates-Setup-${version}-${arch}.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": [
+        "en_US",
+        "th_TH"
+      ],
+      "multiLanguageInstaller": true,
+      "differentialPackage": false
     }
   },
   "devDependencies": {

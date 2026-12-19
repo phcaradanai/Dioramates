@@ -11,7 +11,28 @@ import { createImpostorMaterial, createImpostorMesh, createShadowProxy, extendMe
 import type { MaterialLibrary } from './materials.ts';
 import { patchWorldShader } from './materials.ts';
 
+import { SHADOW_ONLY_LAYER } from './layers.ts';
 export const REPRESENTATIONS: readonly RepresentationT[] = ['mesh', 'billboard', 'multiview', 'blend', 'layered', 'auto'];
+
+type Garden = NonNullable<Content['materials']['gardens']>[string];
+
+// Glaze the sampled albedo before snow, wetness, cloud shade and lighting. Preserve
+// painted occlusion and small highlights. Warm low-chroma wood gets the bark tone.
+function glazeTree(shader: THREE.WebGLProgramParametersWithUniforms, lib: MaterialLibrary, garden: Garden): void {
+  shader.uniforms.uCrown = { value: lib.color(garden.crown) };
+  shader.uniforms.uBark = { value: lib.color(garden.bark) };
+  shader.uniforms.uDye = { value: garden.dye };
+  shader.fragmentShader = 'uniform vec3 uCrown, uBark; uniform float uDye;\n' +
+    shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      {
+        vec3 ink = diffuseColor.rgb;
+        float luma = dot(ink, vec3(.2126, .7152, .0722));
+        float wood = smoothstep(.0, .12, ink.r - ink.b) * (1. - smoothstep(.10, .48, luma));
+        vec3 paint = mix(uCrown, uBark, wood);
+        float detail = luma / max(.08, dot(paint, vec3(.2126, .7152, .0722)));
+        diffuseColor.rgb = mix(ink, paint * sqrt(detail), uDye * (1. - smoothstep(.72, .98, luma)));
+      }`);
+}
 
 interface LoadedVisual {
   recipe: ImpostorRecipe;
@@ -113,28 +134,30 @@ export function preloadVisualMeshes(defs: Iterable<ObjectDefT>): Promise<void> |
   for (const def of defs) {
     const v = def.visual;
     if (!v) continue;
-    if (meshesByPath.has(v.mesh)) continue;
-    let load = meshPending.get(v.mesh);
-    if (!load) {
-      load = gltf
-        .loadAsync(`/${v.mesh}`)
-        .then(({ scene }) => {
-          scene.updateMatrixWorld(true);
-          const meshes: THREE.Mesh[] = [];
-          scene.traverse((n) => {
-            if (!(n instanceof THREE.Mesh)) return;
-            const m = new THREE.Mesh(n.geometry, n.material);
-            n.matrixWorld.decompose(m.position, m.quaternion, m.scale);
-            m.name = n.name;
-            meshes.push(m);
-          });
-          if (!meshes.length) throw new Error(`${v.mesh}: no meshes`);
-          meshesByPath.set(v.mesh, meshes);
-        })
-        .finally(() => meshPending.delete(v.mesh));
-      meshPending.set(v.mesh, load);
+    for (const path of v.shadowMesh ? [v.mesh, v.shadowMesh] : [v.mesh]) {
+      if (meshesByPath.has(path)) continue;
+      let load = meshPending.get(path);
+      if (!load) {
+        load = gltf
+          .loadAsync(`/${path}`)
+          .then(({ scene }) => {
+            scene.updateMatrixWorld(true);
+            const meshes: THREE.Mesh[] = [];
+            scene.traverse((n) => {
+              if (!(n instanceof THREE.Mesh)) return;
+              const m = new THREE.Mesh(n.geometry, n.material);
+              n.matrixWorld.decompose(m.position, m.quaternion, m.scale);
+              m.name = n.name;
+              meshes.push(m);
+            });
+            if (!meshes.length) throw new Error(`${path}: no meshes`);
+            meshesByPath.set(path, meshes);
+          })
+          .finally(() => meshPending.delete(path));
+        meshPending.set(path, load);
+      }
+      loads.add(load);
     }
-    loads.add(load);
   }
   if (loads.size) return Promise.all(loads).then(() => undefined);
 }
@@ -176,9 +199,13 @@ export interface VisualOptions {
   reproject: boolean;
   cutaway: boolean;
   wind: boolean;
+  /** Multiplier on the mesh wind's lean (1 = the recipe's own motion); a habitat's breeze may make its trees swing wider */
+  windGain: number;
   elevationCompensation: number;
   filter: AtlasFilter;
   anisotropy: number;
+  /** Candidate (off by default, ADR 0048): draw `shadowMesh` as the display mesh too, so a very heavy tree is drawn once at its lighter derivative. */
+  lighterDisplay: boolean;
 }
 
 export class VisualFactory {
@@ -186,7 +213,7 @@ export class VisualFactory {
   private meshMats = new Map<string, THREE.Material>();
   private proxies = new Map<string, ShadowProxy>();
   options: VisualOptions = {
-    depthAware: false, reproject: false, cutaway: false, wind: false, elevationCompensation: 1, filter: 'mipmap', anisotropy: 1,
+    depthAware: false, reproject: false, cutaway: false, wind: false, windGain: 1, elevationCompensation: 1, filter: 'mipmap', anisotropy: 1, lighterDisplay: false,
   };
   readonly lodOverrides = new Map<string, LodSettings>();
   private lib: MaterialLibrary;
@@ -204,19 +231,23 @@ export class VisualFactory {
   }
 
   /** Fill `group` with the display children of `def` in `rep`; returns the pickable meshes. Collision is untouched. */
-  fill(def: ObjectDefT, group: THREE.Group, rep: RepresentationT): THREE.Mesh[] {
+  fill(def: ObjectDefT, group: THREE.Group, rep: RepresentationT, garden?: Garden): THREE.Mesh[] {
     const v = def.visual;
     if (!v) throw new Error(`visual not loaded for ${def.label}`);
     const entry = v.recipe ? visuals.get(v.recipe) : undefined;
     const out: THREE.Mesh[] = [];
     const auto = rep === 'auto';
     if (rep === 'mesh' || (auto && entry) || !entry) {
-      const meshes = meshesByPath.get(v.mesh);
+      const lightDisplay = rep === 'mesh' && this.options.lighterDisplay && !!v.shadowMesh && meshesByPath.has(v.shadowMesh);
+      const meshes = meshesByPath.get(lightDisplay ? v.shadowMesh! : v.mesh);
       if (!meshes) throw new Error(`3D reference mesh not loaded for ${v.mesh}`);
+      const motion = entry?.recipe ?? (garden?.motion ? {
+        motion: garden.motion, bake: { height: def.height, metersPerSourceUnit: 1 },
+      } : undefined);
       for (const src of meshes) {
         const material = Array.isArray(src.material)
-          ? src.material.map((mat) => this.meshMaterial(mat, v.seasonal, entry?.recipe))
-          : this.meshMaterial(src.material, v.seasonal, entry?.recipe);
+          ? src.material.map((mat) => this.meshMaterial(mat, v.seasonal, motion, garden))
+          : this.meshMaterial(src.material, v.seasonal, motion, garden);
         const m = new THREE.Mesh(src.geometry, material);
         m.position.copy(src.position);
         m.quaternion.copy(src.quaternion);
@@ -228,15 +259,33 @@ export class VisualFactory {
         else out.push(m);
         group.add(m);
       }
+      const lighter = rep === 'mesh' && v.shadowMesh && !lightDisplay ? meshesByPath.get(v.shadowMesh) : undefined;
+      if (lighter) {
+        // The display mesh keeps its look but stops casting; the lighter derivative (same model, same pivot) casts for it.
+        for (const m of group.children) if (m.userData.visual && (m as THREE.Mesh).isMesh) (m as THREE.Mesh).castShadow = false;
+        for (const src of lighter) {
+          const s = new THREE.Mesh(src.geometry, src.material);
+          s.position.copy(src.position);
+          s.quaternion.copy(src.quaternion);
+          s.scale.copy(src.scale);
+          s.castShadow = true;
+          s.receiveShadow = false;
+          s.layers.set(SHADOW_ONLY_LAYER);
+          s.userData.visual = true;
+          s.userData.lod = 'shadow-caster';
+          group.add(s);
+        }
+      }
       if (!auto || !entry) return out;
     }
     if (!entry || !v.recipe) return out;
     const recipeId = v.recipe;
-    const key = `${recipeId}:${rep}`;
+    const key = `${recipeId}:${rep}:${garden?.crown ?? ''}:${garden?.bark ?? ''}:${garden?.dye ?? ''}`;
     let mat = this.mats.get(key);
     if (!mat) {
       filterColor(entry, this.options.filter, this.options.anisotropy);
       mat = createImpostorMaterial({
+        glaze: garden ? shader => glazeTree(shader, this.lib, garden) : undefined,
         mode: (auto ? 'multiview' : rep) as ImpostorMode,
         recipe: entry.recipe,
         color: entry.color,
@@ -274,8 +323,8 @@ export class VisualFactory {
     return out;
   }
 
-  private meshMaterial(src: THREE.Material, seasonal: boolean, recipe?: ImpostorRecipe): THREE.Material {
-    const key = `${recipe?.id ?? 'mesh-only'}:${src.uuid}:${seasonal}`;
+  private meshMaterial(src: THREE.Material, seasonal: boolean, recipe?: Parameters<typeof extendMeshShader>[1], garden?: Garden): THREE.Material {
+    const key = `${recipe?.bake.height ?? 'mesh-only'}:${src.uuid}:${seasonal}:${garden ? [garden.crown, garden.bark, garden.dye].join() : ''}`;
     let mat = this.meshMats.get(key);
     if (!mat) {
       const base = (src as THREE.MeshStandardMaterial).clone();
@@ -284,8 +333,12 @@ export class VisualFactory {
       base.defines.PB_WEATHER = ''; // crowns carry snow and wet
       if (seasonal) base.defines.PB_DECIDUOUS = '';
       const windOn = this.options.wind;
-      patchWorldShader(base, this.lib.uniforms, windOn && recipe ? (shader) => extendMeshShader(shader, recipe) : undefined);
-      base.customProgramCacheKey = () => `pb-mesh-hybrid-v2-${Number(windOn)}`;
+      const gain = this.options.windGain;
+      patchWorldShader(base, this.lib.uniforms, shader => {
+        if (windOn && recipe) extendMeshShader(shader, recipe, gain);
+        if (garden) glazeTree(shader, this.lib, garden);
+      });
+      base.customProgramCacheKey = () => `pb-mesh-hybrid-v3-${Number(windOn && !!recipe)}-${Number(!!garden)}`;
       mat = base;
       this.meshMats.set(key, mat);
     }

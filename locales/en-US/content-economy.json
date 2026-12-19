@@ -1,0 +1,14 @@
+{
+  "rarity.common.name": "Common",
+  "rarity.uncommon.name": "Uncommon",
+  "rarity.rare.name": "Rare",
+  "rarity.epic.name": "Epic",
+  "rarity.legendary.name": "Legendary",
+  "egg.meadow_egg.name": "Meadow Egg",
+  "egg.gilded_egg.name": "Gilded Egg",
+  "tile_unlock.expand_meadow.name": "Extra meadow slab",
+  "tile_unlock.expand_pond.name": "Second pond",
+  "tile_unlock.expand_path.name": "Path extension",
+  "capsule.habitat.name": "Habitat Capsule",
+  "capsule.style.name": "Style Capsule"
+}

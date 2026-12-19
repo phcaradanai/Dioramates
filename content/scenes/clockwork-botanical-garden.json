@@ -1,0 +1,414 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "clockwork-botanical-garden",
+    "title": "Clockwork Botanical Garden",
+    "version": 5,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.clockwork-botanical-garden.name",
+  "label": "Clockwork Botanical Garden",
+  "seed": 510,
+  "tiles": [
+    {
+      "id": "brass_clockmakers_tree",
+      "nameKey": "place.brass_clockmakers_tree.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "hybrid_tree_streampunk",
+          "variant": "original",
+          "rot": 45,
+          "scale": 0.95,
+          "offset": [-0.22, -0.18]
+        }
+      }
+    },
+    {
+      "id": "brass_watchmakers_gate",
+      "nameKey": "place.brass_watchmakers_gate.name",
+      "type": "path_end",
+      "x": 1,
+      "z": 0,
+      "rot": 2,
+      "level": 0,
+      "slots": {
+        "n": { "object": "garland_arch", "variant": "classic", "rot": -145, "scale": 0.9, "offset": [0, 0.05] }
+      }
+    },
+    {
+      "id": "brass_gear_topiary",
+      "nameKey": "place.brass_gear_topiary.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_tropiary", "variant": "original", "rot": 45, "scale": 0.88, "offset": [0, 0] },
+        "sw": { "object": "sun_sun_mosaic", "variant": "classic", "rot": 0, "scale": 0.8, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "brass_glasshouse",
+      "nameKey": "place.brass_glasshouse.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": { "c": { "object": "palm_house", "variant": "classic", "rot": 25, "scale": 1, "offset": [0, 0] } }
+    },
+    {
+      "id": "brass_brass_sundial",
+      "nameKey": "place.brass_brass_sundial.name",
+      "type": "path_tee",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": { "w": { "object": "orbit_dial", "variant": "classic", "rot": 0, "scale": 0.85, "offset": [0.12, 0] } }
+    },
+    {
+      "id": "brass_gear_lawn",
+      "nameKey": "place.brass_gear_lawn.name",
+      "type": "path_end",
+      "x": 2,
+      "z": 1,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "e": { "object": "frost_bench", "variant": "classic", "rot": -65, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "flower_patch", "variant": "yellow", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "brass_patina_pool",
+      "nameKey": "place.brass_patina_pool.name",
+      "type": "pond",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lily_pads", "variant": "pink", "rot": 0, "scale": 0.8, "offset": [0, 0] },
+        "ne": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0.2, -0.2] }
+      }
+    },
+    {
+      "id": "brass_sunflower_walk",
+      "nameKey": "place.brass_sunflower_walk.name",
+      "type": "path_end",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "s": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "brass_dome_gazebo",
+      "nameKey": "place.brass_dome_gazebo.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": -15, "scale": 1, "offset": [-0.1, -0.7] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "butter", "name": "Sprig", "spawnTile": "brass_brass_sundial" }
+  ],
+  "ambient": { "butterflies": 3, "fireflies": 7, "birds": 1, "clouds": 4 },
+  "scatterDensity": 0.49,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_streampunk",
+      "role": "Clockmaker’s Tree",
+      "source": "assets/models_mesh/trees/tree_streampunk_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_streampunk.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Steampunk Gear Tree with Amber Cores (primary)."
+    },
+    {
+      "object": "hybrid_tree_tropiary",
+      "role": "Gear Topiary",
+      "source": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_tropiary.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Low-Poly Cubic Topiary as the concept’s cubic hedge tree."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "autumn",
+    "startHour": 16.1,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 226,
+          "sunElevation": 48,
+          "sunColor": "brass_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "brass_sky",
+          "hemiGround": "brass_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 220,
+          "sunElevation": 36,
+          "sunColor": "brass_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "brass_sky",
+          "hemiGround": "brass_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 192,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.55,
+          "shadowIntensity": 0.45,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 188,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.6,
+          "shadowIntensity": 0.85,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 200,
+          "sunElevation": 34,
+          "sunColor": "brass_sun",
+          "sunIntensity": 3.2,
+          "shadowIntensity": 0.95,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 222,
+          "sunElevation": 56,
+          "sunColor": "brass_sun",
+          "sunIntensity": 3.5,
+          "shadowIntensity": 1,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 236,
+          "sunElevation": 34,
+          "sunColor": "brass_sun",
+          "sunIntensity": 3.4,
+          "shadowIntensity": 0.92,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 246,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 3.6,
+          "shadowIntensity": 0.9,
+          "hemiSky": "brass_sky",
+          "hemiGround": "glade_hemi_golden_ground",
+          "hemiIntensity": 1.11,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 252,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.9,
+          "shadowIntensity": 0.78,
+          "hemiSky": "brass_sky",
+          "hemiGround": "glade_hemi_sunset_ground",
+          "hemiIntensity": 1.17,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 254,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.9,
+          "shadowIntensity": 0.45,
+          "hemiSky": "brass_sky",
+          "hemiGround": "hemi_dusk_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 234,
+          "sunElevation": 30,
+          "sunColor": "brass_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "brass_sky",
+          "hemiGround": "brass_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 226,
+          "sunElevation": 48,
+          "sunColor": "brass_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "brass_sky",
+          "hemiGround": "brass_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "brass_sun", "strength": 0.075 },
+      "nightGrade": { "color": "brass_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.25, "cool": "brass_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "brass_petal" } },
+    "mist": {
+      "color": "brass_sky",
+      "density": 0.58,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.4
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 7 },
+      "bushes": 3,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.78, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "brass_surf",
+      "deep": "brass_deep",
+      "foam": "brass_sun",
+      "opacity": 0.91,
+      "roughness": 0.14,
+      "envIntensity": 1.07,
+      "reflectionColor": "brass_sky",
+      "reflectionStrength": 0.29,
+      "waveSpeed": 0.48,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.25,
+      "causticTint": "brass_sun",
+      "drift": { "strength": 0.32, "scale": 3.2, "speed": 0.34, "swirl": 0.06 }
+    },
+    "floating": {
+      "initial": 2,
+      "ambientMax": 5,
+      "leafColors": ["brass_grass", "brass_crown"],
+      "petalColors": ["brass_petal", "brass_sun"]
+    }
+  }
+}

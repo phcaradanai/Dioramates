@@ -15,14 +15,44 @@ import { z } from 'zod';
 import { CREATURE_WEATHER_DEFAULT, CreatureWeatherSchema, DRYING_DEFAULT, FOLIAGE_DEFAULT, FoliageSchema, GROUND_SURFACE_DEFAULT, GrassDef, GroundSurfaceSchema, GroundWeatherSchema, LeafLitterSchema, PETAL_DEFAULT, PetalSchema, TEMPERATURE_DEFAULT, WindDef } from './envSchema.ts';
 import { PlacementDef, SPATIAL_DEFAULT, SpatialStandardsSchema } from './spatialSchema.ts';
 import { FloatingSchema, WaterLayersSchema } from './waterSchema.ts';
+import { CapacityRuleSchema } from './capacity.ts';
 
 // ───────────────────────────────────────────────────────────── primitives
 export const Vec2 = z.tuple([z.number(), z.number()]);
 export const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
 export const Hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'expected #rrggbb');
 const kebab = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case id');
+/**
+ * Dotted localization key into the locale catalogs (e.g. `creature.curlet.name`, `habitat.forest.tile.forest_clearing.name`).
+ * Content definitions carry the stable keys; `locales/<locale>/*.json` carry the player-facing text.
+ *
+ * Enforcement: the schema validates the *shape* of every key that is present and requires it on the families and economy
+ * definitions (an old review-queue candidate never contained an unkeyed families/economy snapshot). Collection, tile-type
+ * and Curlet-colour fields stay optional here so older candidates keep parsing; `validateContentLocalization` in
+ * `src/i18n/content-validation.ts` (run by `npm run i18n:check`, part of `npm run check`) requires the keys on the
+ * working content for every player-facing definition. Adding a creature/habitat/tile/reward therefore needs data +
+ * catalogs only, never a core engine change.
+ */
+export const LocalizationKey = z
+  .string()
+  .regex(/^[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)+$/, 'dotted localization key (lowercase segments, e.g. creature.curlet.name)')
+  .describe('Stable dotted localization key in the locale catalogs; player-facing text lives there, never in engine code');
 /** A palette key (preferred) or a literal #rrggbb (discouraged; flagged by the palette audit). */
 export const ColorRef = z.string().min(1).describe('Palette key (preferred) or #rrggbb');
+
+/** Tuning for one wildlife kind (environment.vfx.wildlife.<kind>); see src/core/wildlife.ts for the meaning of each field. */
+export const WildlifeKindSchema = z.object({
+  speed: z.number().min(0).max(4),
+  restSeconds: Vec2,
+  awaySeconds: Vec2,
+  hoverHeight: Vec2,
+  hopArc: z.number().min(0).max(1),
+  hopSeconds: z.number().min(0.2).max(4),
+  splashStrength: z.number().min(0).max(1),
+  activity: z.enum(['day', 'night', 'any']),
+  stormMax: z.number().min(0).max(1),
+  colors: z.array(ColorRef).min(1).max(3).describe('Ordered slots: [body, accent, wing-or-belly]'),
+});
 export const Status = z.enum(['provisional', 'candidate', 'approved', 'rejected', 'deprecated']);
 export const Rarity = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary']);
 export type RarityId = z.infer<typeof Rarity>;
@@ -176,6 +206,20 @@ export const MaterialDef = z.object({
   snowCatch: z.boolean().optional().describe('Carries snow on its upward-facing parts, following the snow load of the crown or plant it belongs to (flowers, bushes, reeds); stone, moss, wood and cutaway foliage always do'),
   cutaway: z.boolean().optional().describe('Foliage that may be cut open (dithered) where it hangs between the camera and the creature, so a creature behind a tree crown stays visible'),
   waterFlow: Vec2.optional().describe('Animated cascade flow speed [u, v] in the shared world shader (waterfalls and spring sheets)'),
+  terrainFinish: z.object({
+    shade: ColorRef,
+    light: ColorRef,
+    patchScale: z.number().positive().max(2).describe('Repeats per metre of the shared low-frequency patch field'),
+    grainScale: z.number().positive().max(4).describe('Repeats per metre of the shared fine-grain field'),
+    grain: z.number().min(0).max(0.35).describe('Fine texture contrast'),
+    roughness: z.number().min(0).max(0.25).describe('Fine texture variation in roughness'),
+    vertex: z.number().min(0).max(0.25).describe('Strength of low-frequency vertex tint and bevel shading'),
+    strata: z.number().min(0).max(2).optional().describe('Compress the texture vertically on cut soil or stone walls'),
+    shore: z.object({
+      color: ColorRef,
+      strength: z.number().min(0).max(1),
+    }).optional().describe('Tint mixed in over the baked shoreline gradient on groundBake materials'),
+  }).optional().describe('An opaque, world-space surface finish driven by the shared procedural texture'),
   note: z.string().optional(),
 });
 export type MaterialDefT = z.infer<typeof MaterialDef>;
@@ -183,6 +227,27 @@ export const MaterialsSchema = z.object({
   ...doc,
   materials: z.record(z.string(), MaterialDef),
   finishes: z.record(z.string(), MaterialDef).describe('Creature surface finishes (rarity presentation)'),
+  gardens: z.record(kebab, z.object({
+    grass: z.tuple([ColorRef, ColorRef]),
+    flowers: z.array(ColorRef).min(2),
+    crown: ColorRef,
+    bark: ColorRef,
+    dye: z.number().min(0).max(1),
+    motion: z.object({
+      trunkBend: z.number().min(0).max(1), branchSway: z.number().min(0).max(1),
+      flutter: z.number().min(0).max(1), rootHold: z.number().min(0).max(1), crownStart: z.number().min(0).max(1),
+    }).optional().describe('Bend profile for metric tree meshes without an atlas motion recipe'),
+    props: z.record(z.string(), z.string()),
+  })).optional().describe('Local scatter palette, tree glaze and prop material swaps by owning habitat'),
+  terrainByHabitat: z.record(z.string(), z.record(z.string(), z.string())).optional()
+    .describe('Habitat id to terrain material remaps; player reward remaps take precedence'),
+  terrainToneMix: z.number().min(0).max(1).optional()
+    .describe('Weight of the procedural ramp over the material base color'),
+  terrainShore: z.object({
+    width: z.number().positive().max(1).describe('Width of sediment and damp ground from the waterline in metres'),
+    breakup: z.number().min(0).max(0.25).describe('Maximum shoreline width perturbation in metres'),
+    scale: z.number().positive().max(15).describe('Spatial frequency of the broken shoreline'),
+  }).optional(),
 });
 
 // ───────────────────────────────────────────────────────────── tiles
@@ -196,6 +261,7 @@ export const SurfaceDef = z.object({
 });
 export const TileTypeDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the tile label (starter and placed tiles show this to the player), e.g. tile.meadow.name. Optional in the schema so older review-queue candidates keep parsing; required on the working content by content localization validation (i18n:check).'),
   description: z.string().optional(),
   cells: z.array(z.string()).describe('Surface codes, rows north→south, columns west→east'),
   cap: z.string().describe('Material for the top cap'),
@@ -218,6 +284,7 @@ export const TilesSchema = z.object({
   }),
   scatter: z.object({
     grassPerCell: z.number(),
+    grassHeight: z.number().min(0.05).max(2).default(1).describe('Height of every grass tuft against its modelled 30 cm blade (1 = original). Short grass keeps the creatures\' feet in view'),
     flowersPerCell: z.number(),
     pebblesPerCell: z.number(),
     grassMaterials: z.array(z.string()),
@@ -342,6 +409,7 @@ export type RepresentationT = z.infer<typeof Representation>;
 const PropVisual = z.object({
   recipe: z.string().regex(/^assets\/environment\/visuals\/[a-z0-9_-]+\/impostor\.json$/).optional().describe('Optional baked impostor recipe (tools/trees/bake.mjs); absent means mesh-only display'),
   mesh: z.string().regex(/^assets\/environment\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.glb$/).describe('Source-faithful textured 3D reference/fallback, metres, ground pivot'),
+  shadowMesh: z.string().regex(/^assets\/environment\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.glb$/).optional().describe('Optional lighter derivative of the same model, same metres/pivot, used only to cast the sun shadow in mesh representation so a very heavy display mesh is not drawn twice. Never changes how the prop looks, only what the shadow map renders'),
   representation: Representation.describe('Default representation; the Studio and the desktop may override it for display'),
   seasonal: z.boolean().default(false).describe('Foliage takes the autumn tint'),
   lod: z
@@ -358,6 +426,7 @@ const PropVisual = z.object({
 export type PropVisualT = z.infer<typeof PropVisual>;
 export const VariantDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for this look when it is shown to the player; required for every variant of a player-addressable object (checked by content localization validation)'),
   rarity: Rarity.optional().describe('Optional capsule rarity; absent means unassigned and is never rolled or priced'),
   materials: z.record(z.string(), z.string()).optional(),
   particles: ParticleDef.optional(),
@@ -386,8 +455,17 @@ export const HearthSchema = z.object({
 });
 export type HearthDefT = z.infer<typeof HearthSchema>;
 export const ObjectDef = z.object({
+  rotor: z.object({
+    parts: z.array(z.string().min(1)).min(1),
+    pivot: Vec3,
+    axis: z.enum(['x', 'y', 'z']),
+    rate: z.number().describe('Still-air radians per second'),
+    wind: z.number().describe('Additional radians per metre of local air motion'),
+    response: z.number().positive().describe('Seconds for angular velocity to approach the moving wind'),
+  }).optional().describe('Rigid ornamental motion on named parts, inside the fixed prop envelope'),
   hearth: HearthSchema.optional().describe('Optional runtime-owned fire effect anchored at the prop origin (visual only; omitted = none)'),
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the object name when it is shown to the player; required for player-addressable objects (restylable built-in looks, object rewards, paid/legacy object variants) — checked by content localization validation'),
   category: ObjectCategory,
   description: z.string().optional(),
   scale: z.number().positive().default(1).describe('Metric scale: design size to metres (1 u = 1 m). Multiplies geometry, footprint, anchors, particles and height of every placement of this object; a placement scale multiplies it again. `height` and the parts stay in design units, so the real height is height x scale'),
@@ -435,6 +513,7 @@ export const SlotFill = z.object({
 });
 export type SlotFillT = z.infer<typeof SlotFill>;
 export const TilePlacement = z.object({
+  nameKey: LocalizationKey.optional(),
   id: z.string(),
   type: z.string(),
   x: z.number().int(),
@@ -495,6 +574,73 @@ export const SceneAtmosphere = z.object({
     mode: z.enum(['clear', 'rain', 'snow']),
     intensity: z.number().min(0).max(1),
   }).optional().describe('Opening weather preview for this habitat (applied through the shared setPreview path after defaultSeason; Studio/Desktop previews still override it; omitted = shared weather cycle)'),
+  mist: z.object({
+    color: ColorRef.describe('Mist colour: pale and a little warmer than the dawn sky'),
+    density: z.number().min(0).max(1).describe('How opaque the mist is at the ground at its peak (0 = none)'),
+    height: z.number().min(0.05).max(2).describe('Thickness (m): the height over which the mist thins to a third'),
+    scale: z.number().min(0.1).max(5).describe('Patch scale (1/m): higher = smaller drifting patches'),
+    drift: z.number().min(0).max(1).describe('Drift speed of the patches (m/s)'),
+    hours: z.tuple([z.number().min(0).max(24), z.number().min(0).max(24), z.number().min(0).max(24)]).describe('Clock hours: mist starts gathering, is thickest, has burnt off'),
+    rain: z.number().min(0).max(1).optional().describe('Mist that rolls in with the rain: opacity at full rain (any hour); omitted = 0, rain thins the dawn mist instead'),
+  }).optional().describe('Art & Feeling First: low ground mist at dawn for this habitat (Forest Glade). Omitted = none'),
+  breeze: z.object({
+    trees: z.object({
+      gain: z.number().min(0).max(30).describe('How wide the trees lean and swing downwind, as a multiple of their recipe motion'),
+    }).optional().describe('Let this habitat\'s trees move in the shared wind (vertex motion only; owner models and their look are untouched). Omitted = trees stand still'),
+    bushes: z.number().min(0).max(10).optional().describe('Multiplier on how far bushes and other slow plants lean in the wind and gusts (1 = as authored)'),
+    streaks: z.object({
+      count: z.number().int().min(1).max(16).describe('Most air streaks at once'),
+      color: ColorRef.describe('Streak colour: a pale, airy white'),
+      opacity: z.number().min(0).max(1),
+      width: z.number().min(0.005).max(0.3).describe('Ribbon width at its widest (m)'),
+      length: z.number().min(0.05).max(1).describe('Trail length as a fraction of the path'),
+      curl: z.number().min(0).max(1).describe('Radius of the loop each streak makes on its way (m)'),
+      height: Vec2.describe('Height over the ground [min, max] (m)'),
+      travel: z.number().min(0.5).max(12).describe('How far a streak travels (m)'),
+      life: z.number().min(0.5).max(10).describe('Seconds a streak lives'),
+    }).optional().describe('Soft air streaks that ride each gust across the island. Omitted = none'),
+    creatures: z.object({
+      lean: z.number().min(0).max(25).describe('Degrees a friend leans into a full gust that hits its face'),
+      roll: z.number().min(0).max(20).describe('Degrees it braces sideways against a gust from the side'),
+      flutter: z.number().min(0).max(30).describe('Degrees its leaf, curl, ears and tail flutter in a gust'),
+      squint: z.number().min(0).max(1).describe('How far its eyes narrow facing into a gust'),
+    }).optional().describe('Friends feel the wind: lean, brace, flutter and squint with the gust where they stand. Omitted = none'),
+    sound: z.number().min(0).max(1).optional().describe('Volume of a soft wind swell that follows each gust (only when game sound is on). Omitted = none'),
+  }).optional().describe('Art & Feeling First (technique visible-breeze): make the wind felt in this habitat. Omitted = as before'),
+  weather: z.object({
+    storm: z.object({
+      minRain: z.number().min(0.1).max(1).describe('Rain level at and above which lightning can strike'),
+      every: Vec2.describe('Seconds between strikes at full rain [min, max]; lighter storms strike less often'),
+      thunderDelay: Vec2.describe('Seconds between a flash and its thunder [min, max]'),
+      flash: z.number().min(0).max(3).describe('How much a strike brightens the whole scene (exposure boost at the peak)'),
+    }).optional(),
+    rainbow: z.object({
+      afterRain: z.number().min(0).max(1).describe('The shower must have reached this rain level for a rainbow to follow'),
+      fadeIn: z.number().min(0.5).max(30),
+      hold: z.number().min(0).max(120),
+      fadeOut: z.number().min(0.5).max(60),
+      opacity: z.number().min(0).max(1).describe('Peak opacity of the rainbow'),
+      radius: z.number().min(1).max(12).describe('Radius (m) of the arc behind the island'),
+    }).optional(),
+  }).optional().describe('Art & Feeling First (technique storm-flash-and-rainbow): lightning and thunder in heavy rain, a rainbow after a shower. Omitted = neither'),
+  night: z.object({
+    pool: z.object({
+      radius: z.number().min(0.05).max(1.5).describe('Radius (m) of the warm pool of light a firefly casts on the ground under it'),
+      strength: z.number().min(0).max(2).describe('Brightness of the pool (additive; 0 = none)'),
+      color: ColorRef.describe('Pool colour: warmer than the firefly itself, the lamp-light the night gathers around'),
+    }).optional(),
+  }).optional().describe('Art & Feeling First: warm light at night for this habitat (Forest Glade). Omitted = the shared night, nothing added'),
+  moon: z.object({
+    intensity: z.number().min(0).max(2).describe('Multiplier on environment.solar.moon.intensity for this habitat (0 = no direct moonlight)'),
+    color: ColorRef.optional().describe('Moonlight colour with the moon high; omitted = environment.solar.moon.color'),
+    horizonColor: ColorRef.optional().describe('Moonlight colour with the moon near the horizon; omitted = environment.solar.moon.horizonColor'),
+    rays: z.number().min(0).max(2).optional().describe('Multiplier on the moonlight scattering in this habitat (default 1)'),
+  }).optional().describe('Dual celestial orbit (ADR 0075): this habitat\'s moonlight character. The moon always follows the shared orbit; only colour and strength vary. Omitted = the shared moonlight'),
+  trail: z.object({
+    recovery: z.number().min(0.01).max(2).describe('How fast pressed grass stands back up here (per second); overrides environment.surfaces.grassRecovery for this habitat only'),
+    strength: z.number().min(0).max(1).describe('How strongly a trodden swath shows on the grass ground (0 = invisible)'),
+    tint: ColorRef.describe('Multiplier colour for trodden grass ground: lighter and warmer than the meadow, the sheen of flattened blades'),
+  }).optional().describe('Art & Feeling First: the meadow remembers where a creature walked for a while (Forest Glade). Omitted = the shared behaviour, nothing drawn'),
   startHour: z.number().min(0).max(24).optional().describe('Initial clock hour for this habitat (the shared clock still advances)'),
   leaves: SceneLeafOverride.optional().describe('Per-habitat overrides for the shared falling-leaf field (still pooled, instanced and quality-scaled)'),
   floating: FloatingSchema.partial().optional().describe('Per-habitat overrides for the shared floating-debris pool'),
@@ -510,17 +656,62 @@ export const SceneAtmosphere = z.object({
     waveSpeed: z.number().min(0).max(6).optional().describe('Per-habitat override of the shared ambient wave speed; omitted = environment.vfx.water.waveSpeed'),
     waveScale: z.number().min(0.05).max(8).optional().describe('Per-habitat override of the shared ambient wave scale; omitted = environment.vfx.water.waveScale'),
     rippleStrength: z.number().min(0).max(8).optional().describe('Per-habitat override of the shared ripple normal strength; omitted = environment.vfx.water.rippleStrength'),
+    radiance: z.number().min(0).max(1).optional().describe('Light emitted by luminous currents, modulated by depth and moving ripples'),
     causticStrength: z.number().min(0).max(1).optional().describe('Authored strength (0..1) of the procedural caustic light network in the lit shallows; omitted = 0 (off, older scenes unchanged). The runtime multiplies it by the water quality factor'),
     causticScale: z.number().min(2).max(12).optional().describe('Spatial frequency of the caustic filament network in world metres; omitted = 5.2'),
     causticSpeed: z.number().min(0).max(4).optional().describe('Animation speed of the caustic network (0 = frozen still); omitted = 1.35'),
     causticTint: ColorRef.optional().describe('Palette colour (or #hex) of the caustic light; omitted = sun_warm'),
+    drift: z.object({
+      strength: z.number().min(0).max(1).describe('How bright the drifting cell outlines are (0 = off)'),
+      scale: z.number().min(1).max(20).describe('Cells per metre'),
+      speed: z.number().min(0).max(3).describe('How fast the cell outlines wobble and re-knit'),
+      swirl: z.number().min(-0.5).max(0.5).describe('Turn rate of the whole pattern about the pond centre (rad/s): a lazy eddy'),
+    }).optional().describe('Drifting cell outlines that make still water visibly move (technique moving-lake-cells); omitted = off'),
     frozen: z.boolean().optional().describe('Render the closed water tiles as a stylised frozen lake (matte ceramic ice: pale frost edge to deeper aqua centre, frost streaks and sparse cracks). Visual only: tiles stay blocked water for physics/navigation; omitted or false = ordinary liquid water'),
   }).optional().describe('Per-habitat pond look overrides (palette colours + reflection sheen); global vfx.water remains the default'),
   marine: z.object({
     fish: z.number().int().min(0).max(24).optional().describe('Small fish silhouettes swimming inside this world\'s water rects (0..24). Omitted or 0 = no fish mesh is created, so older scenes pay nothing'),
     speed: z.number().min(0).max(4).optional().describe('Multiplier on the gentle swim cadence (0 = still fish); omitted = 1'),
     colors: z.array(ColorRef).max(4).optional().describe('Palette colours (or #hex) assigned to the fish in order; omitted = coral_gold, coral_peach, coral_aqua'),
+    wander: z.object({
+      tailWagRad: z.number().min(0).max(1).describe('Tail wag amplitude about the tail joint (radians) at full swimming speed; a resting fish wags less'),
+      tailHz: z.number().min(0.2).max(4).describe('Tail beat rate (Hz) while the fish is swimming'),
+      bodyLength: z.number().min(0.05).max(0.8).optional().describe('Koi length in metres, nose to tail tip (omitted = 0.3). Koi are flat from above so the body fits the 8.5 cm water column'),
+    }).optional().describe('Omitted = the original gentle elliptical swim (every existing scene). Present = wandering koi: they roam the whole pond on a non-repeating path with a tail wave'),
   }).optional().describe('Optional per-habitat marine life: one pooled opaque InstancedMesh of tiny fish, visual only (no collision, navigation, save fields or POIs)'),
+  light: z.object({
+    timeKeys: z.array(z.lazy(() => TimeKey)).min(2).optional().describe('This habitat\'s own day-cycle light keys (sun, sky, hemisphere, exposure, night by hour); omitted = environment.timeKeys'),
+    dayGrade: z.object({ color: ColorRef, strength: z.number().min(0).max(0.5) }).optional().describe('Habitat day grade; omitted = environment.dayGrade'),
+    nightGrade: z.object({ color: ColorRef, strength: z.number().min(0).max(1) }).optional().describe('Habitat night grade; omitted = environment.nightGrade'),
+    gradeChroma: z.number().min(0).max(1).optional().describe('Share of each lit colour\'s own hue kept inside the grade (0 = the original luminance-only grade; higher keeps greens and pinks readable at night); omitted = 0'),
+    cloudShadow: z.object({
+      opacity: z.number().min(0).max(0.6).describe('Darkening at a cloud shadow centre (replaces environment.vfx.clouds.shadowOpacity for this habitat)'),
+      cool: ColorRef.describe('Colour left under the cloud: the cool skylight where the sun is blocked'),
+    }).optional().describe('Moving cloud shadows for this habitat; omitted = the shared neutral shadow'),
+    heroNight: z.number().min(0).max(1).optional().describe('Share of the night grade that reaches creatures (1 = the full grade, the original); omitted = 1'),
+  }).optional().describe('Optional per-habitat light profile (Art & Feeling First golden scene). Omitted = the shared environment light, exactly as before'),
+  sunShafts: z.object({
+    color: ColorRef.describe('Warm sunlit air where the shafts leave the canopy'),
+    tipColor: ColorRef.optional().describe('Paler sunlit air at the dissolving far end of each shaft; omitted = color'),
+    strength: z.number().min(0).max(0.5).describe('Brightness per unit of direct sunlight (0 = off)'),
+    maxLength: z.number().positive().max(8).describe('Maximum shaft length in metres before it fades into the clearing'),
+    canopyHeight: z.number().min(0).max(1).describe('Aperture height interpolated from the lower to the upper canopy bound'),
+    shimmer: z.number().min(0).max(1).optional().describe('How much the silk strands gently breathe and drift in brightness; omitted = 0 keeps them still'),
+    sway: z.number().min(0).max(0.35).optional().describe('Gentle sideways sway of the far end of each shaft in metres; omitted = 0'),
+    motes: z.object({
+      perBeam: z.number().int().min(0).max(16).describe('Glowing dust motes suspended in each shaft (0 = none)'),
+      size: z.number().min(0.02).max(0.3).describe('Diameter of the largest mote in metres'),
+      brightness: z.number().min(0).max(2).describe('Glow brightness per unit of shaft intensity'),
+      color: ColorRef.optional().describe('Mote glow colour; omitted = tipColor when present, else color'),
+    }).optional().describe('Warm motes drifting only inside the lit shafts; omitted = no motes'),
+    beams: z.array(z.object({
+      offset: z.number().min(-1.8).max(1.8).describe('Cross-sun offset as a fraction of the canopy radius; negative values sit toward the camera and values past ±1 place an authored light lane beside the crown'),
+      width: z.number().positive().max(0.65).describe('Half-width of the soft ribbon at its far end, as a fraction of the canopy radius'),
+      gain: z.number().min(0).max(1).describe('Relative brightness of this aperture'),
+      height: z.number().min(0).max(1).optional().describe('Aperture height for this ribbon, interpolated from the lower to upper canopy bound; omitted = canopyHeight'),
+      reach: z.number().min(0.25).max(1).optional().describe('Fraction of the available shaft length this ribbon travels; omitted = 1'),
+    })).min(1).max(5),
+  }).optional().describe('Optional stylized daylight shafts through canopy gaps in solo habitats'),
   windSand: z.object({
     density: z.number().int().min(0).max(160).optional().describe('Pooled drifting sand grains (integer 0..160). Omitted or 0 = no geometry or draw call is allocated, so older scenes pay nothing'),
     speed: z.number().min(0.2).max(3).optional().describe('Multiplier on the gentle wind-driven drift cadence (0.2..3; omitted = 1)'),
@@ -532,6 +723,7 @@ export const SceneAtmosphere = z.object({
 export type SceneAtmosphereT = z.infer<typeof SceneAtmosphere>;
 
 export const SceneSchema = z.object({
+  nameKey: LocalizationKey.optional(),
   ...doc,
   label: z.string(),
   seed: z.number().int(),
@@ -540,15 +732,28 @@ export const SceneSchema = z.object({
     z.object({ id: z.string(), species: z.string(), variant: z.string(), name: z.string(), spawnTile: z.string() }),
   ),
   ambient: z.object({ butterflies: z.number().int(), fireflies: z.number().int(), birds: z.number().int(), clouds: z.number().int() }),
+  // Optional visiting wildlife counts (src/core/wildlife.ts). Omitted or 0 = none: no geometry, no draw call, no RNG use.
+  wildlife: z
+    .object({
+      dragonfly: z.number().int().min(0).max(4).default(0),
+      frog: z.number().int().min(0).max(4).default(0),
+      bee: z.number().int().min(0).max(6).default(0),
+    })
+    .optional()
+    .describe('Visiting wildlife per kind (dragonflies hover over water, frogs hop between pond surfaces, bees visit blossom)'),
   scatterDensity: z.number().min(0).max(3),
   treeSelection: z.array(TreeSelection).optional().describe('Selected owner tree asset(s) and their sources for this habitat (Mandatory Tree Asset Reuse Policy)'),
   atmosphere: SceneAtmosphere.optional().describe('Optional seasonal atmosphere profile (season/hour, shared leaf/floating/water overrides); omitted = shared world defaults'),
+  sceneByHabitat: z.record(kebab, kebab).optional().describe('Source scene IDs of composed habitat instances'),
+  waterByHabitat: z.record(kebab, SceneAtmosphere.shape.water.unwrap()).optional()
+    .describe('Connected garden water profiles derived from member scenes. Sky and weather stay global.'),
   compositions: Compositions.optional(),
 });
 
 // ───────────────────────────────────────────────────────────── creature
 export const CreatureVariant = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for this colour-story look, e.g. creature.curlet.variant.peach.name (legacy save variant ids stay the record keys). Optional so older candidate snapshots keep parsing; required on the working content by content localization validation.'),
   rarity: Rarity,
   finish: z.string(),
   colors: z.object({
@@ -653,6 +858,15 @@ export const CreatureSchema = z.object({
         minTurnDeg: z.number().min(0).describe('Already within this many degrees of that: no turn (deg)'),
       })
       .default({ enabled: false, chance: 0.75, delay: 1.1, lookLead: 0.35, offsetDeg: [8, 32], turnTime: 0.5, turnSpeed: 150, minTurnDeg: 14 }),
+    crowd: z
+      .object({
+        enabled: z.boolean().describe('Friends that walk into each other spring apart (equal and opposite) instead of passing through or dragging along'),
+        spacing: z.number().min(1).describe('Personal space as a multiple of the two capsule radii: below it they start to part'),
+        push: z.number().min(0).describe('Speed (m/s) a full overlap pushes them apart'),
+        decay: z.number().positive().describe('How fast the bounce dies out (1/s): bigger is stiffer, smaller is bouncier'),
+        restResist: z.number().min(0).max(1).describe('How much a friend resting or asleep resists being pushed: 1 never moves, 0 moves like an awake one'),
+      })
+      .default({ enabled: false, spacing: 1.15, push: 1.1, decay: 7, restResist: 0.85 }),
   }),
   economy: z.object({ basePointsPerMinute: z.number() }),
   defaultVariant: z.string(),
@@ -756,7 +970,8 @@ export type StepT =
   | { do: 'needs'; energy?: number; curiosity?: number; joy?: number }
   | { do: 'chance'; p: number; then: StepT[] }
   | { do: 'pick'; options: StepT[][] }
-  | { do: 'special'; name: string; duration?: number };
+  | { do: 'special'; name: string; duration?: number }
+  | { do: 'signature'; else?: StepT[] };
 export const StepDef: z.ZodType<StepT> = z.lazy(() =>
   z.union([
     z.object({ do: z.literal('goto'), target: z.enum(['poi', 'random', 'explore', 'player', 'entity', 'stimulus']), tag: z.string().optional(), radius: z.number().optional(), near: z.number().optional(), speed: z.number().optional() }),
@@ -768,6 +983,7 @@ export const StepDef: z.ZodType<StepT> = z.lazy(() =>
     z.object({ do: z.literal('chance'), p: z.number().min(0).max(1), then: z.array(StepDef) }),
     z.object({ do: z.literal('pick'), options: z.array(z.array(StepDef)) }),
     z.object({ do: z.literal('special'), name: z.string(), duration: z.number().optional() }),
+    z.object({ do: z.literal('signature'), else: z.array(StepDef).optional() }).describe("This body form's own flourish (behavior.signatures[family]); `else` when it has none"),
   ]),
 );
 export const BehaviorDef = z.object({
@@ -799,9 +1015,9 @@ export const BehaviorDef = z.object({
 });
 export type BehaviorDefT = z.infer<typeof BehaviorDef>;
 /** What in the world can set a reaction off (Bible 05, causal behaviour): a stimulus lands near the creature and it may notice. */
-export const STIMULI = ['leaf', 'petal', 'rain', 'puddle', 'leaf_pile', 'snow', 'snow_release', 'gust_leaf', 'butterfly', 'snowfall'] as const;
+export const STIMULI = ['leaf', 'petal', 'rain', 'puddle', 'leaf_pile', 'snow', 'snow_release', 'gust_leaf', 'butterfly', 'snowfall', 'friend', 'thunder', 'gust', 'rainbow', 'sunset', 'shared', 'cursor'] as const;
 export const ReactionTrigger = z.object({
-  stimuli: z.array(z.enum(STIMULI)).min(1).describe('What in the world sets it off: a leaf or petal reaching the ground, rain setting in (the world passes the nearest reachable shelter as the position), a puddle / leaf pile / settling snow it walked up to, a crown shaking off its snow, leaves a gust picked up off the ground, a butterfly drifting close, snowfall settling on the creature itself (the sky above it is the position)'),
+  stimuli: z.array(z.enum(STIMULI)).min(1).describe('What in the world sets it off: a leaf or petal reaching the ground, rain setting in (the world passes the nearest reachable shelter as the position), a puddle / leaf pile / settling snow it walked up to, a crown shaking off its snow, leaves a gust picked up off the ground, a butterfly drifting close, snowfall settling on the creature itself (the sky above it is the position), a friend it has not greeted for a while coming close (the friend is the position; the friend answers a moment later), the rainbow appearing after a shower or the sun reaching the golden hour (a point toward it), a nearby friend noticing something (`shared`: the thing it noticed), the cursor coming back after a while away (`cursor`: the cursor)'),
   radius: z.number().positive().describe('How close to the creature it has to land to be noticed (u)'),
   chance: z.number().min(0).max(1).describe('Probability that a stimulus within range is noticed, before curiosity and distance'),
   curiosity: z.number().min(0).max(1).describe('How much its curiosity scales that chance: 0 = not at all; 1 = a bored creature notices nothing and a curious one twice as often'),
@@ -826,6 +1042,40 @@ export const BehaviorSchema = z.object({
     z.string(),
     z.object({ description: z.string(), cooldown: z.number(), priority: z.number(), steps: z.array(StepDef), sleeping: z.array(StepDef).optional(), trigger: ReactionTrigger.optional() }),
   ),
+  signatures: z.record(z.string(), z.object({
+    label: z.string().describe('The personality the flourish shows (matches the body form\'s talent)'),
+    tempo: z.number().min(0.6).max(1.5).describe('Playback rate of this body form\'s gestures: >1 brisk, <1 slow and soft'),
+    steps: z.array(StepDef).min(1).describe('The flourish a `signature` step plays'),
+  })).optional().describe('Art & Feeling First: each body form\'s own way of greeting and being happy, keyed by family. Omitted = every family the same'),
+  living: z.object({
+    company: z.object({
+      reply: z.tuple([z.number().positive(), z.number().positive()]),
+      chance: z.number().min(0).max(1),
+      tired: z.number().min(0).max(1),
+      distance: z.number().positive(),
+      play: z.object({ lead: z.array(StepDef), answer: z.array(StepDef) }),
+      settle: z.object({ lead: z.array(StepDef), answer: z.array(StepDef) }),
+      playfulTouch: z.array(StepDef),
+      quietTouch: z.array(StepDef),
+    }).optional().describe('Optional call and response after both friends accept a greeting, plus touch follow-through'),
+    discoveries: z.record(kebab, z.object({
+      tags: z.array(z.string()).min(1),
+      chance: z.number().min(0).max(1),
+      steps: z.array(StepDef).min(1),
+    })).optional().describe('Local gestures after investigating a matching point of interest'),
+    shared: z.object({
+      stimuli: z.array(z.enum(STIMULI)).describe('What a friend notices that the friends near it turn to look at too'),
+      radius: z.number().positive().describe('How far away a friend still follows the look (m)'),
+      delay: z.tuple([z.number().nonnegative(), z.number().nonnegative()]).describe('Seconds before a friend follows the look: [min, max]'),
+    }).optional().describe('Joint attention: one friend notices something, the others follow its gaze a beat later'),
+    cursor: z.object({
+      radius: z.number().positive().describe('How close to the cursor (on the ground) a friend keeps eye contact with it (m)'),
+      greetAfter: z.number().nonnegative().describe('Seconds the cursor has to have been away for its return to earn a greeting'),
+    }).optional().describe('Cursor awareness: idle, awake friends near the cursor follow it with their eyes; it is the lowest gaze priority'),
+    rainbow: z.number().min(0).max(1).optional().describe('Rainbow visibility at which friends notice it (one `rainbow` stimulus per rainbow)'),
+    staging: z.number().min(0).max(0.6).optional().describe('For a far-away moment (rainbow, sunset): how much of its turn a friend keeps toward the viewer, so the face still reads (0 = turns its back fully to the spectacle)'),
+    sunsetLabel: z.string().optional().describe('The time-of-day key label at which friends may pause to watch the sun go down (one `sunset` stimulus per evening)'),
+  }).optional().describe('Living World samples (ADR 0066): world moments and the player that friends react to. Omitted = none of it'),
 });
 export type BehaviorDocT = z.infer<typeof BehaviorSchema>;
 
@@ -920,7 +1170,80 @@ const SurfaceDefWeather = z.object({
   },
   ...GROUND_SURFACE_DEFAULT,
 });
+export const AtmosphericSunlightSchema = z.object({
+  tiers: z.record(z.enum(['low', 'medium', 'high']), z.object({
+    steps: z.number().int().min(0).max(32),
+    resolution: z.number().min(0).max(0.75),
+    particles: z.number().min(0).max(1),
+    samples: z.number().int().min(0).max(4),
+  })),
+  connectedLimit: z.object({ steps: z.number().int().min(1).max(32), resolution: z.number().positive().max(0.75) }),
+  softness: z.number().positive().max(0.25),
+  edge: z.number().positive(),
+  depthTolerance: z.number().positive(),
+  weatherCutoff: z.number().positive().max(1),
+  daylightFade: z.number().positive().max(1),
+  middayStrength: z.number().min(0).max(1),
+  canopyClearance: z.number().min(0).max(2)
+    .describe('Metres the sampling volume extends above the tallest measured object, so shafts start above the canopy'),
+  groundFade: z.number().positive().max(1.5).describe('Metres above the terrain over which scattering fades in'),
+  topFade: z.number().positive().max(2).describe('Metres below the volume top over which scattering fades out'),
+  moonlight: z.number().min(0).max(1).describe('Default night scattering as a fraction of a profile\'s daytime strength (before the far dimmer moon intensity)'),
+  moonTint: z.string().regex(/^#[0-9a-fA-F]{6}$/).describe('Default cool tint of night rays and motes (replaces the warm daytime tint, then × moon colour)'),
+  minStrength: z.number().min(0).max(0.5).describe('Below this volume intensity the shafts cannot be seen in the final frame, so the pass is skipped (developer ray views still draw them)'),
+  windDrift: z.number().min(0).max(1),
+  particleThreshold: z.number().min(0).max(0.69),
+  particleSize: z.number().positive().max(0.1),
+  profiles: z.record(kebab, z.object({
+    strength: z.number().min(0).max(3),
+    density: z.number().min(0).max(2),
+    height: z.number().positive().max(5).describe('Minimum volume height above the terrain; the measured canopy can raise it'),
+    length: z.number().positive().max(12).describe('Minimum marched distance along the view ray; a taller volume lengthens it to reach the ground'),
+    tint: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    particles: z.number().int().min(0).max(96),
+    particleTint: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    moonlight: z.number().min(0).max(1).optional().describe('Moonlight scattering strength here; omitted = strength × atmosphericSunlight.moonlight'),
+    moonTint: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional().describe('Cool tint of night rays and motes here; omitted = atmosphericSunlight.moonTint'),
+    directSky: z.boolean().optional().describe('False blocks the shared directional light within this sheltered habitat'),
+  })),
+});
+export type AtmosphericSunlightT = z.infer<typeof AtmosphericSunlightSchema>;
+
+
+export const SolarConfigSchema = z.object({
+  artisticArc: z.object({
+    sunriseHour: z.number().min(0).max(12).describe('Local hour the artistic sun crosses the eastern horizon'),
+    sunsetHour: z.number().min(12).max(24).describe('Local hour it crosses the western horizon; solar noon is midway'),
+    peakElevation: z.number().min(10).max(90).describe('Elevation in degrees at solar noon, due south of the zenith'),
+    reference: z.array(z.tuple([z.number().min(0).max(24), z.number().min(-90).max(90)])).min(2)
+      .describe('Artistic [hour, elevation°] targets the continuous arc must pass within the validator tolerance'),
+    tolerance: z.number().positive().max(10).describe('Allowed degrees between the arc and each reference target'),
+    palette: z.object({
+      sunrise: z.number().min(0).max(12).describe('Hour of the colour keys\' sunrise'),
+      sunset: z.number().min(12).max(24).describe('Hour of the colour keys\' sunset'),
+    }).optional().describe('Where the authored colour keys put sunrise and sunset: the clock is remapped so they land on the arc\'s real horizon crossings. Omitted = no remap'),
+  }).describe('Default 24-hour sun path: a tilted great circle from the east horizon, over the south, to the west horizon'),
+  studioKeyFollow: z.number().min(0).max(1)
+    .describe('How far the image-based key softbox climbs toward a sun that is above it (0 = fixed elevation, 1 = with the sun)'),
+  studioKeyStep: z.number().min(1).max(20).describe('Degrees between re-bakes of the image-based key elevation'),
+  fullLightElevation: z.number().positive().max(40),
+  twilightElevation: z.number().min(-24).negative(),
+  shadowIntervalMs: z.number().min(0).max(250),
+  shadowChangeDegrees: z.number().positive().max(2),
+  overcastFill: z.number().min(0).max(1),
+  moon: z.object({
+    fullElevation: z.number().positive().max(1).describe('Moon height (world-up component) at which its light reaches full strength'),
+    intensity: z.number().min(0).max(1).describe('Direct moonlight intensity at full strength (the sun key is ~3)'),
+    color: ColorRef.describe('Moonlight with the moon high: silver white / pale blue'),
+    horizonColor: ColorRef.describe('Moonlight with the moon low: cool lavender / soft indigo'),
+  }).describe('The moon shares the sun\'s orbit exactly opposite it (ADR 0075); only its light is configured here'),
+});
+export type SolarConfigT = z.infer<typeof SolarConfigSchema>;
+
+
 export const EnvironmentSchema = z.object({
+  solar: SolarConfigSchema.optional(),
+  atmosphericSunlight: AtmosphericSunlightSchema.optional(),
   ...doc,
   clock: z.object({
     mode: z.enum(['accelerated', 'local', 'fixed']),
@@ -968,10 +1291,29 @@ export const EnvironmentSchema = z.object({
     })
     .default({ density: 0 })
     .describe('Atmospheric depth: every world material drifts toward the sky horizon colour with distance, so layered depth reads without moving anything'),
+  toy: z.object({
+    ink: z.string().regex(/^#[0-9a-f]{6}$/i),
+    edge: z.number().min(0.01).max(1),
+    strength: z.number().min(0).max(1),
+    shade: z.number().min(0).max(1),
+    spawnGap: z.number().nonnegative(),
+    dockLift: z.number().min(0).max(0.1),
+    glanceSeconds: z.number().positive(),
+    rustle: z.number().min(0).max(1),
+  }).optional(),
+  dayGrade: z
+    .object({
+      color: ColorRef.describe('Warm tint the lit colours drift toward by day (luminance-normalised)'),
+      strength: z.number().min(0).max(0.5).describe('0 = no grade; the share of every daytime lit colour replaced by its luminance in the tint: lowers saturation and warms the whole world together'),
+    })
+    .default({ color: '#FFE6C8', strength: 0 })
+    .describe('V01 soft day grade: one shared, reversible colour pass so greens, pinks and browns sit in one muted, warm palette (0 = off)'),
   nightGrade: z
     .object({
       color: ColorRef.describe('Moonlight tint the lit colours drift toward at night (luminance-normalised)'),
       strength: z.number().min(0).max(1).describe('0 = no grade; 1 = fully monochrome tint at full night'),
+      chroma: z.number().min(0).max(1).optional()
+        .describe('Share of each lit colour\'s own hue kept inside the night grade (ADR 0075: no uniform blue wash; 0 = luminance-only). Applied with the night, so daytime is unchanged; a habitat light profile\'s gradeChroma overrides it'),
     })
     .default({ color: 'night_grade', strength: 0.5 })
     .describe('Night colour grade in the world shader. Emissive light (bud, fireflies, glowcaps) is excluded so it stays warm.'),
@@ -1101,6 +1443,12 @@ export const EnvironmentSchema = z.object({
     fireflies: z.object({ color: ColorRef, size: z.number(), speed: z.number(), budAttraction: z.number() }),
     butterflies: z.object({ colors: z.array(ColorRef), speed: z.number(), landChance: z.number() }),
     birds: z.object({ visitEvery: Vec2, stay: Vec2, colors: z.array(ColorRef) }),
+    // Habitat wildlife (src/core/wildlife.ts): per-kind tuning. colors are ordered [body, accent, wing/belly]; a scene opts in by count only.
+    wildlife: z.object({
+      dragonfly: WildlifeKindSchema,
+      frog: WildlifeKindSchema,
+      bee: WildlifeKindSchema,
+    }).optional().describe('Visiting wildlife tuning shared by every habitat that asks for it (scene.wildlife chooses the counts)'),
     clouds: z.object({ speed: z.number(), height: z.number(), scale: z.number(), shadowOpacity: z.number(), area: z.number() }),
     water: z.object({
       shallow: ColorRef,
@@ -1113,7 +1461,7 @@ export const EnvironmentSchema = z.object({
     }).extend(WaterLayersSchema.shape),
     floating: FloatingSchema.default(() => FloatingSchema.parse({})),
     emotes: z.object({ scale: z.number(), rise: z.number(), life: z.number() }),
-    contactShadow: z.object({ opacity: z.number(), softness: z.number() }),
+    contactShadow: z.object({ opacity: z.number(), softness: z.number(), footScale: z.number().positive().default(1).describe('Scale of the soft shadow under a creature against its old size: below 1 keeps it inside the feet') }),
     dust: z.object({ enabled: z.boolean(), opacity: z.number() }),
   }),
 });
@@ -1125,7 +1473,7 @@ export const EconomySchema = z.object({
   currency: z.object({ id: z.string(), name: z.string(), plural: z.string(), icon: z.string() }),
   rarities: z.record(
     z.string(),
-    z.object({ label: z.string(), color: ColorRef, weight: z.number(), pointsMultiplier: z.number(), order: z.number().int() }),
+    z.object({ label: z.string(), nameKey: LocalizationKey.describe('Catalog key for the rarity name, e.g. rarity.common.name'), color: ColorRef, weight: z.number(), pointsMultiplier: z.number(), order: z.number().int() }),
   ),
   passive: z.object({
     moodBonus: z.number().describe('Extra multiplier at full joy'),
@@ -1138,6 +1486,7 @@ export const EconomySchema = z.object({
     z.string(),
     z.object({
       label: z.string(),
+      nameKey: LocalizationKey.describe('Catalog key for the egg name, e.g. egg.meadow_egg.name'),
       cost: z.number(),
       hatchMinutes: z.number(),
       pool: z.array(z.object({ species: z.string(), weight: z.number() })),
@@ -1147,7 +1496,7 @@ export const EconomySchema = z.object({
   ),
   colorGacha: z.object({ cost: z.number(), rerollCost: z.number(), status: Status, note: z.string() }),
   objectVariants: z.array(z.object({ object: z.string(), variant: z.string(), cost: z.number(), status: Status })),
-  tileUnlocks: z.array(z.object({ id: z.string(), label: z.string(), type: z.string(), cost: z.number(), status: Status })),
+  tileUnlocks: z.array(z.object({ id: z.string(), label: z.string(), nameKey: LocalizationKey.describe('Catalog key for the shop tile unlock name, e.g. tile_unlock.expand_meadow.name'), type: z.string(), cost: z.number(), status: Status })),
   incubator: z.object({
     startSlots: z.number().int().min(1),
     maxSlots: z.number().int().min(1),
@@ -1156,6 +1505,7 @@ export const EconomySchema = z.object({
   onboarding: z.object({
     firstEgg: z.string().describe('Egg id granted free during onboarding'),
     firstEggHatchMinutes: z.number().positive(),
+    firstCreature: z.object({ species: z.string(), rarity: z.string() }).optional().describe('Game Bible: the first egg of a new player always hatches this friend (Common Curlet), a variant they have not met'),
   }),
   hatchNames: z.array(z.string().min(1)).min(1).describe('Name pool for hatched creatures, first unused name wins'),
 });
@@ -1238,6 +1588,16 @@ export const DesktopSchema = z.object({
     alwaysOnTop: z.boolean(),
     clickThrough: z.enum(['smart', 'always', 'never']),
     showInTaskbar: z.boolean(),
+    presets: z
+      .array(z.object({ id: z.string(), label: z.string(), size: Vec2 }))
+      .min(1)
+      .default([
+        { id: 'mini', label: 'Mini', size: [480, 460] },
+        { id: 'standard', label: 'Standard', size: [640, 600] },
+        { id: 'max', label: 'Max', size: [960, 720] },
+      ])
+      .describe('Fixed window presets in logical pixels (V02): the player switches between these instead of resizing freely. Each preset has its own designed layout; the shell never opens a preset that does not fit the monitor work area (it steps down and says so)'),
+    defaultPreset: z.string().default('standard').describe('Preset id a new player starts with'),
   }),
   camera: z.object({
     framing: z.enum(['diorama', 'cozy', 'creature']),
@@ -1454,6 +1814,8 @@ const AnatomyId = z.string().regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/);
 const AnatomyOption = z.array(AnatomyId).min(1).describe('Socket options this family allows; use "none" if absent');
 export const BodyFamilyDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the body-form name, e.g. creature.curlet.name. Optional in the schema for older candidate snapshots; required on the working content by content localization validation (i18n:check).'),
+  descriptionKey: LocalizationKey.optional().describe('Catalog key for the body-form concept sentence, e.g. creature.curlet.description. Optional for older candidate snapshots; required by content localization validation.'),
   status: CatalogStatus,
   concept: z.string().describe('Silhouette and character of the family in one or two sentences'),
   anatomy: z.object({
@@ -1483,13 +1845,21 @@ export type BodyFamilyT = z.infer<typeof BodyFamilyDef>;
 export const HabitatTileDef = z.object({
   id: AnatomyId.describe('Stable logical tile id inside the habitat (tile rewards reuse these ids)'),
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the authored tile name, e.g. habitat.forest.tile.forest_clearing.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).'),
   tile: z.string().optional().describe('Registry tile type (tiles.types) this logical tile is bound to; required for every tile of a playable/provisional habitat, forbidden for planned ones'),
   description: z.string().describe('Role and look of this tile in the habitat'),
+  descriptionKey: LocalizationKey.optional().describe('Catalog key for the authored tile description, e.g. habitat.forest.tile.forest_clearing.description. Optional for older candidate snapshots; required by content localization validation.'),
 });
 export type HabitatTileT = z.infer<typeof HabitatTileDef>;
+export const CatalogApproval = z.object({
+  status: z.literal('approved'),
+  registry: z.string().min(1).describe('Human approval record reference for this exact art/catalog entry; never set by an agent'),
+}).describe('Explicit human approval evidence required before an entry may be sold in a paid random pool');
 export const HabitatDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the habitat theme name, e.g. habitat.forest.name. Optional in the schema for older candidate snapshots; required on the working content by content localization validation (i18n:check).'),
   status: CatalogStatus,
+  approval: CatalogApproval.optional(),
   theme: z.string().describe('One-line theme statement'),
   atmosphere: z.string().describe('Mood, light and colour intent'),
   materials: z.array(z.string()).min(1).describe('Existing material registry keys the theme draws from (validated against materials.materials)'),
@@ -1503,8 +1873,10 @@ export const HabitatDef = z.object({
 export type HabitatT = z.infer<typeof HabitatDef>;
 export const SkinDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the skin name, e.g. skin.morning-peach.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).'),
   rarity: Rarity,
   status: CatalogStatus,
+  approval: CatalogApproval.optional(),
   bodies: z.array(kebab).min(1).describe('Body family ids the design fits; equipping requires the creature species to be one of them'),
   family: SkinGroup,
   concept: z.string().describe('The named visually distinct design concept'),
@@ -1536,6 +1908,7 @@ export const SkinDef = z.object({
 export type SkinT = z.infer<typeof SkinDef>;
 export const TileRewardDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the capsule tile reward name, e.g. tile_reward.forest_clearing.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).'),
   rarity: Rarity,
   habitat: kebab.describe('habitat the tile belongs to (habitats key; must not be planned)'),
   tile: z.string().describe('Registry tile type id (tiles.types) the reward places'),
@@ -1544,21 +1917,26 @@ export const TileRewardDef = z.object({
     .optional()
     .describe('Material remap for the placed tile; topology is unchanged. Both materials must exist in the registry.'),
   status: CatalogStatus.describe('playable/provisional rewards can be rolled; planned ones never'),
+  approval: CatalogApproval.optional(),
 });
 export type TileRewardT = z.infer<typeof TileRewardDef>;
 export const ObjectRewardDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the capsule decoration reward name, e.g. decor_reward.flower_white.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).'),
   rarity: Rarity,
   object: z.string().describe('objects.objects key'),
   variant: z.string().describe('Variant of that object the reward places'),
   status: CatalogStatus,
+  approval: CatalogApproval.optional(),
 });
 export type ObjectRewardT = z.infer<typeof ObjectRewardDef>;
 export const CapsuleDef = z.object({
   label: z.string(),
+  nameKey: LocalizationKey.optional().describe('Catalog key for the capsule name, e.g. capsule.habitat.name. Optional in the schema for older candidate snapshots; required by content localization validation (i18n:check).'),
   cost: z.number().int().min(0).describe('Dew cost of one capsule'),
   rarityWeights: z.record(kebab, z.number().min(0)).describe('Roll: pick a rarity tier by these weights (they must sum to exactly 100), then uniformly among the acquirable rewards of this capsule kind and tier; every weighted tier needs at least one acquirable entry'),
   note: z.string().optional(),
+  saleEnabled: z.boolean().optional().describe('Explicit switch allowing this capsule to be sold; requires complete human-approved pools for every weighted rarity'),
 });
 export const CollectionSchema = z.object({
   ...doc,
@@ -1571,16 +1949,34 @@ export const CollectionSchema = z.object({
     habitat: CapsuleDef.describe('Habitat capsule: rolls a tile or decoration'),
     style: CapsuleDef.describe('Style capsule: rolls a skin'),
   }),
+  capsuleReveal: z.object({
+    egg: z.number().int().min(300).max(1000).describe('Neutral Creature Egg buildup in milliseconds'),
+    standard: z.number().int().min(300).max(1000).describe('Common and Uncommon capsule buildup in milliseconds'),
+    rare: z.number().int().min(300).max(1000).describe('Rare capsule buildup in milliseconds'),
+    epic: z.number().int().min(300).max(1000).describe('Epic capsule buildup in milliseconds'),
+    legendary: z.number().int().min(300).max(1000).describe('Legendary capsule buildup in milliseconds'),
+    holdMs: z.number().int().min(80).max(300),
+    openMs: z.number().int().min(60).max(220),
+    settleMs: z.number().int().min(240).max(800),
+    shards: z.object({
+      standard: z.number().int().min(0).max(16),
+      rare: z.number().int().min(0).max(16),
+      epic: z.number().int().min(0).max(16),
+      legendary: z.number().int().min(0).max(16),
+    }),
+  }).optional().describe('Presentation only. Older collection snapshots without a recipe show the result directly.'),
   capacities: z
     .array(
       z.object({
-        tiles: z.number().int().min(1).describe('Tile capacity at this tier'),
-        creatures: z.number().int().min(1).describe('Creature roster capacity at this tier'),
-        cost: z.number().int().min(0).describe('Dew cost to reach this tier from the previous; the first tier must be 0'),
+        tiles: z.number().int().min(1).describe('Cumulative unlocked land slots at this expansion tier'),
+        creatures: z.number().int().min(1).describe('Deprecated legacy field kept only so historical save migrations still parse; runtime monster capacity is derived solely from currently placed tiles'),
+        cost: z.number().int().min(0).describe('Dew cost to purchase this land expansion from the previous tier; the first tier must be 0'),
       }),
     )
-    .length(4)
-    .describe('Starter and three expansion tiers, from 9 tiles / 3 creatures to 36 / 12'),
+    .min(1)
+    .max(16)
+    .describe('World land expansion tiers in purchase order: cumulative unlocked land slots and their Dew price. Extra tiers extend the world without code changes; prices are preserved from the approved economy.'),
+  habitatCapacity: CapacityRuleSchema,
   exchangeDew: z.record(kebab, z.number().int().min(0)).describe('Dew granted for exchanging a duplicate, by rarity; one entry per economy.rarities key'),
 });
 export type CollectionT = z.infer<typeof CollectionSchema>;
@@ -1606,6 +2002,7 @@ export const NativeVariantDef = z.object({
   id: z.string().describe('Stable board/variant ID, e.g. CUR-001 or PIP-009'),
   slug: z.string(),
   label: z.string(),
+  nameKey: LocalizationKey.describe('Catalog key for this native look, keyed by its stable slug: creature.<species>.variant.<slug>.name'),
   rarity: z.string(),
   approval: z.enum(['approved', 'provisional']).describe('approved = human visually approved; provisional = R2/unapproved runtime test asset'),
   glb: z.string().describe('Runtime GLB URL relative to the web root, e.g. assets/creature/variants/curlet/CUR-001.runtime.glb'),
@@ -1617,7 +2014,14 @@ export const NativeVariantDef = z.object({
 export type NativeVariantDefT = z.infer<typeof NativeVariantDef>;
 
 export const FamilyDef = z.object({
+  design: z.object({
+    core: z.tuple([z.number().positive(), z.number().positive(), z.number().positive()]).describe('Authored core body width, height and depth in metres, excluding appendages'),
+    eyeLine: z.number().min(0.3).max(0.7).describe('Eye height from the bottom of this body, as a fraction of core height'),
+    mouthDrop: z.number().positive().optional().describe('Override the shared mouth drop when a snout needs room'),
+  }),
   label: z.string(),
+  nameKey: LocalizationKey.describe('Catalog key for the body-form name, e.g. creature.curlet.name'),
+  descriptionKey: LocalizationKey.describe('Catalog key for the body-form concept sentence, e.g. creature.curlet.description'),
   kind: z.enum(['curlet', 'glb']).describe('"curlet" is the procedural CurletRig (content/creatures/curlet*.json); "glb" is a FamilyRig over a frozen runtime model'),
   model: z
     .object({
@@ -1625,6 +2029,11 @@ export const FamilyDef = z.object({
       prep: z.string().describe('Prep report beside it (collider, sockets, bounds); tools/validate.ts checks the collider against it'),
     })
     .optional(),
+  travel: z.object({
+    bodyRadius: z.number().positive().describe('Body mesh clearance at solid objects, in metres'),
+    stride: z.number().positive(), drive: z.number().positive(),
+    brake: z.number().positive(), bank: z.number().nonnegative(),
+  }).optional(),
   locomotion: z.enum(['hop', 'waddle', 'stomp', 'glide', 'flutter', 'inch']),
   speed: z
     .object({
@@ -1693,6 +2102,20 @@ export type FamilyPartDefT = z.infer<typeof FamilyPartDef>;
 
 export const FamiliesSchema = z.object({
   ...doc,
+  design: z.object({
+    coreVolumeRoot: z.number().positive().describe('Target cube root of the core bounding volume in metres'),
+    review: z.object({
+      verticalSpan: z.number().positive().describe('Fixed orthographic review height in metres'),
+      centerY: z.number().nonnegative().describe('Review camera target height in metres'),
+      yaw: z.number().min(0).max(90).describe('Three-quarter camera yaw in degrees'),
+    }),
+    face: z.object({
+      eyeWidth: z.number().positive(), eyeHeight: z.number().positive(), eyeSpacing: z.number().positive(),
+      mouthWidth: z.number().positive(), mouthDrop: z.number().positive(),
+      cheekWidth: z.number().positive(), cheekHeight: z.number().positive(),
+      cheekSpacing: z.number().positive(), cheekDrop: z.number().positive(), surfaceOffset: z.number().positive(),
+    }),
+  }).describe('Shared provisional designer-toy body and face proportions'),
   families: z.record(kebab, FamilyDef).describe('Body families by species id: curlet plus the six frozen GLB families'),
 });
 export type FamiliesT = z.infer<typeof FamiliesSchema>;

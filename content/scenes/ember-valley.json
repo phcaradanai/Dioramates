@@ -1,0 +1,406 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "ember-valley",
+    "title": "Ember Valley",
+    "version": 3,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.ember-valley.name",
+  "label": "Ember Valley",
+  "seed": 472,
+  "tiles": [
+    {
+      "id": "forge_molten_falls",
+      "nameKey": "place.forge_molten_falls.name",
+      "type": "spring_source",
+      "x": 0,
+      "z": 0,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "c": { "object": "woodland_waterfall", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0.02] },
+        "nw": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "forge_anvil_bridge",
+      "nameKey": "place.forge_anvil_bridge.name",
+      "type": "stream_straight",
+      "x": 1,
+      "z": 0,
+      "rot": 3,
+      "level": 0,
+      "slots": { "c": { "object": "wooden_bridge", "variant": "oak", "rot": 0, "scale": 1, "offset": [0, 0] } }
+    },
+    {
+      "id": "forge_fire_pool",
+      "nameKey": "place.forge_fire_pool.name",
+      "type": "pond_inlet",
+      "x": 2,
+      "z": 0,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "s": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0.1] }
+      }
+    },
+    {
+      "id": "forge_basalt_spires",
+      "nameKey": "place.forge_basalt_spires.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_crystal_cliff", "variant": "classic", "rot": 30, "scale": 0.9, "offset": [0, 0] },
+        "se": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "forge_cinder_tree",
+      "nameKey": "place.forge_cinder_tree.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_molten", "variant": "original", "rot": 45, "scale": 0.9, "offset": [-0.1, -0.3] }
+      }
+    },
+    {
+      "id": "forge_coal_bed",
+      "nameKey": "place.forge_coal_bed.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "hybrid_tree_molten",
+          "variant": "original",
+          "rot": 63,
+          "scale": 0.88,
+          "offset": [0.12, -0.25]
+        },
+        "ne": { "object": "flower_patch", "variant": "yellow", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "forge_hot_spring",
+      "nameKey": "place.forge_hot_spring.name",
+      "type": "pond",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "autumn_rocks", "variant": "classic", "rot": 0, "scale": 0.8, "offset": [-0.15, -0.15] },
+        "se": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 0.8, "offset": [0.2, 0.2] }
+      }
+    },
+    {
+      "id": "forge_copper_forge",
+      "nameKey": "place.forge_copper_forge.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_hearth_base", "variant": "classic", "rot": 35, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "autumn_rocks", "variant": "classic", "rot": 0, "scale": 0.8, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "forge_kiln_hollow",
+      "nameKey": "place.forge_kiln_hollow.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 20, "scale": 1.25, "offset": [0, 0] },
+        "nw": { "object": "autumn_rocks", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "se": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 60, "scale": 0.8, "offset": [0, 0] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "maple", "name": "Sprig", "spawnTile": "forge_copper_forge" }
+  ],
+  "ambient": { "butterflies": 0, "fireflies": 15, "birds": 1, "clouds": 2 },
+  "scatterDensity": 0.1,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_molten",
+      "role": "Cinder Tree",
+      "source": "assets/models_mesh/trees/tree_molten_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_molten.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Molten Crystal Tree (two placements), authored lava glow kept."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "summer",
+    "startHour": 17.98,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 250,
+          "sunElevation": 48,
+          "sunColor": "forge_sky",
+          "sunIntensity": 0.58,
+          "shadowIntensity": 0.6,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_stone",
+          "hemiIntensity": 1.04,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 244,
+          "sunElevation": 36,
+          "sunColor": "forge_sky",
+          "sunIntensity": 0.58,
+          "shadowIntensity": 0.6,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_stone",
+          "hemiIntensity": 1.04,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 216,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.46,
+          "shadowIntensity": 0.45,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.16,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 212,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.16,
+          "shadowIntensity": 0.85,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.01,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 224,
+          "sunElevation": 34,
+          "sunColor": "forge_sun",
+          "sunIntensity": 2.66,
+          "shadowIntensity": 0.95,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 246,
+          "sunElevation": 56,
+          "sunColor": "forge_sun",
+          "sunIntensity": 2.9,
+          "shadowIntensity": 1,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 260,
+          "sunElevation": 34,
+          "sunColor": "forge_sun",
+          "sunIntensity": 2.82,
+          "shadowIntensity": 0.92,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.01,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 270,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 2.99,
+          "shadowIntensity": 0.9,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.45,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 276,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.41,
+          "shadowIntensity": 0.78,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.52,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 278,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.75,
+          "shadowIntensity": 0.45,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_petal",
+          "hemiIntensity": 1.16,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 258,
+          "sunElevation": 30,
+          "sunColor": "forge_sky",
+          "sunIntensity": 0.58,
+          "shadowIntensity": 0.6,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_stone",
+          "hemiIntensity": 1.04,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 250,
+          "sunElevation": 48,
+          "sunColor": "forge_sky",
+          "sunIntensity": 0.58,
+          "shadowIntensity": 0.6,
+          "hemiSky": "forge_sky",
+          "hemiGround": "forge_stone",
+          "hemiIntensity": 1.04,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "forge_sun", "strength": 0.075 },
+      "nightGrade": { "color": "forge_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.16, "cool": "forge_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "forge_petal" } },
+    "mist": {
+      "color": "forge_sky",
+      "density": 0.23,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.14
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 4 },
+      "bushes": 2,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.18, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "forge_surf",
+      "deep": "forge_deep",
+      "foam": "forge_petal",
+      "opacity": 0.99,
+      "roughness": 0.28,
+      "envIntensity": 0.42,
+      "reflectionColor": "forge_sky",
+      "reflectionStrength": 0.19,
+      "waveSpeed": 0.28,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.35,
+      "causticTint": "forge_petal",
+      "drift": { "strength": 0.56, "scale": 3.2, "speed": 0.63, "swirl": 0.06 },
+      "radiance": 0.85
+    },
+    "floating": { "initial": 0, "ambientMax": 0, "shoreRate": 0 },
+    "moon": { "intensity": 0.75, "rays": 0.6 }
+  }
+}

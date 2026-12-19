@@ -87,6 +87,14 @@ Worlds are composed from modular, connected habitats, and the capacity is bounde
   spawn by its habitat, places tiles by slot origin, sums ambient populations and uses one shared global
   season/weather. The source scenes and their content remain untouched; existing solo habitats and their
   saves keep working.
+- **Rendered-world bounds are not monster capacity.** The four-habitat / 6×6 bound above is the composition
+  and rendering limit for the approved connected-world layout. The player's purchasable land slots, starting
+  3×3 area, approved expansion prices/progression and dynamic active-monster capacity are governed solely by
+  the authoritative rules in [Bible 08](08-economy-rarity-gacha.md#authoritative-world-expansion-tile-ownership-and-monster-capacity).
+  Land tiers extend into that grid by content data (`src/core/land.ts`), and maximum active monsters depends
+  only on valid tiles currently placed in unlocked land (`src/core/capacity.ts`) — never on purchased land,
+  owned tiles, inventory, composed habitats, completed plots or permanent slot entitlements. Future larger
+  worlds extend the content grid and land tiers without hardcoding the current habitat or tile counts.
 
 ### 3. Free Navigation
 

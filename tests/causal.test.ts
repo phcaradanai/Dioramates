@@ -178,7 +178,8 @@ describe('the reaction, run by the real brain', () => {
         expect(body.calls.lastIndexOf('face:stimulus')).toBeLessThan(body.calls.indexOf('clip:sniff'));
       }
     }
-    const step = behavior.reactions.notice_leaf.steps.find((s) => s.do === 'chance') as Extract<StepT, { do: 'chance' }>;
+    // the walk-over chance (the step whose branch goes to the leaf), not the occasional double-take gate before it
+    const step = behavior.reactions.notice_leaf.steps.find((s) => s.do === 'chance' && s.then.some((t) => t.do === 'goto')) as Extract<StepT, { do: 'chance' }>;
     expect(walked / N).toBeGreaterThan(step.p - 0.1);
     expect(walked / N).toBeLessThan(step.p + 0.1);
   });

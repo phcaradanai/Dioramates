@@ -60,6 +60,10 @@ export class Ambient {
   private ffHome: Float32Array = new Float32Array();
   private ffPos: Float32Array = new Float32Array();
   private ffSeed: Float32Array = new Float32Array();
+  private pools: THREE.InstancedMesh | null = null;
+  private poolAlpha: Float32Array = new Float32Array();
+  private poolCfg = { radius: 0, strength: 0 };
+  private readonly poolMatrix = new THREE.Matrix4();
   private disposables: { dispose(): void }[] = [];
   birdVisitEvery: [number, number] = [55, 140];
   birdStay: [number, number] = [8, 20];
@@ -72,7 +76,7 @@ export class Ambient {
     this.group.name = 'ambient';
   }
 
-  build(opts: { butterflies: number; fireflies: number; birds: number; butterflyColors: THREE.Color[]; birdColors: THREE.Color[]; fireflyColor: THREE.Color; fireflySize: number; bounds: THREE.Box3 }): void {
+  build(opts: { butterflies: number; fireflies: number; birds: number; butterflyColors: THREE.Color[]; birdColors: THREE.Color[]; fireflyColor: THREE.Color; fireflySize: number; bounds: THREE.Box3; pool?: { radius: number; strength: number; color: THREE.Color } | null }): void {
     this.clear();
     const bodyMat = new THREE.MeshStandardMaterial({ color: 0x4a3b52, roughness: 0.6 });
     this.disposables.push(bodyMat);
@@ -169,7 +173,11 @@ export class Ambient {
             float blink = 0.5 + 0.5 * sin(uTime * (0.9 + fract(seed * 7.3) * 1.4) + seed * 11.0);
             vA = 0.22 + 0.78 * smoothstep(0.1, 1.0, blink);
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = uSize * uScale / -mv.z * (0.6 + 0.4 * vA);
+            // perspective: shrink with distance; orthographic (the World Camera): a fixed metric size, uSize metres across.
+            // The perspective-only formula drew them ~2 px wide from the ortho camera's 72 m stand-off — invisible.
+            bool ortho = projectionMatrix[2][3] == 0.0;
+            float px = ortho ? uSize * projectionMatrix[1][1] * uScale * 0.5556 : uSize * uScale / -mv.z;
+            gl_PointSize = px * (0.6 + 0.4 * vA);
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: /* glsl */ `
@@ -191,6 +199,37 @@ export class Ambient {
       this.fireflies.name = 'fireflies';
       this.group.add(this.fireflies);
       this.disposables.push(g, this.ffMat);
+      if (opts.pool && opts.pool.strength > 0) {
+        // a soft warm pool of light on the ground under each firefly: one additive disc per firefly, no light, no shadow pass
+        const disc = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2);
+        this.poolAlpha = new Float32Array(n);
+        disc.setAttribute('poolAlpha', new THREE.InstancedBufferAttribute(this.poolAlpha, 1).setUsage(THREE.DynamicDrawUsage));
+        const pm = new THREE.ShaderMaterial({
+          uniforms: { uColor: { value: opts.pool.color.clone() } },
+          vertexShader: /* glsl */ `
+            attribute float poolAlpha; varying float vA; varying vec2 vUv;
+            void main() { vA = poolAlpha; vUv = position.xz; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }`,
+          fragmentShader: /* glsl */ `
+            uniform vec3 uColor; varying float vA; varying vec2 vUv;
+            void main() { float d = length(vUv); float f = pow(max(0.0, 1.0 - d), 2.2); gl_FragColor = vec4(uColor * f * vA, 0.0); }`,
+          transparent: true,
+          depthWrite: false,
+          // colour adds, alpha is left alone: the desktop window is transparent, and a pool must never make it opaque
+          blending: THREE.CustomBlending,
+          blendEquation: THREE.AddEquation,
+          blendSrc: THREE.OneFactor,
+          blendDst: THREE.OneFactor,
+          blendSrcAlpha: THREE.ZeroFactor,
+          blendDstAlpha: THREE.OneFactor,
+        });
+        this.pools = new THREE.InstancedMesh(disc, pm, n);
+        this.pools.frustumCulled = false;
+        this.pools.renderOrder = 5;
+        this.pools.name = 'firefly-pools';
+        this.poolCfg = { radius: opts.pool.radius, strength: opts.pool.strength };
+        this.group.add(this.pools);
+        this.disposables.push(disc, pm);
+      }
     }
   }
 
@@ -374,6 +413,31 @@ export class Ambient {
         }
         this.fireflies.geometry.attributes.position.needsUpdate = true;
       }
+      if (this.pools) {
+        const night = this.ffMat.uniforms.uNight.value as number;
+        this.pools.visible = this.fireflies.visible;
+        if (this.pools.visible) {
+          const n = this.ffSeed.length, r = this.poolCfg.radius;
+          for (let i = 0; i < n; i++) {
+            const s = this.ffSeed[i], k = i * 3;
+            const x = this.ffPos[k], y = this.ffPos[k + 1], z = this.ffPos[k + 2];
+            const groundAt = env.heightAt(x, z);
+            if (groundAt === undefined) { this.poolAlpha[i] = 0; continue; } // over the island's edge: nothing to light
+            const ground = groundAt;
+            const above = Math.max(0, y - ground);
+            // the same blink as the point sprite, so the pool breathes with its firefly; a lower firefly lights a smaller, brighter pool
+            const blink = 0.5 + 0.5 * Math.sin(time * (0.9 + ((s * 7.3) % 1) * 1.4) + s * 11);
+            const a = 0.22 + 0.78 * Math.min(1, Math.max(0, (blink - 0.1) / 0.9));
+            const near = Math.max(0, 1 - above / 1.3);
+            this.poolAlpha[i] = this.poolCfg.strength * night * a * (0.35 + 0.65 * near);
+            const sc = r * (0.7 + 0.5 * Math.min(1, above / 0.9));
+            this.poolMatrix.makeScale(sc, 1, sc).setPosition(x, ground + 0.015, z);
+            this.pools.setMatrixAt(i, this.poolMatrix);
+          }
+          this.pools.instanceMatrix.needsUpdate = true;
+          (this.pools.geometry.attributes.poolAlpha as THREE.InstancedBufferAttribute).needsUpdate = true;
+        }
+      }
     }
   }
 
@@ -385,6 +449,8 @@ export class Ambient {
     if (this.fireflies) this.group.remove(this.fireflies);
     this.fireflies = null;
     this.ffMat = null;
+    if (this.pools) this.group.remove(this.pools);
+    this.pools = null;
     this.disposables.forEach((d) => d.dispose());
     this.disposables = [];
   }

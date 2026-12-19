@@ -1,0 +1,139 @@
+{
+  "$comment": "R03 / BL-0026 Continuation 18 runtime-parity evidence matrix. Synthetic full-base primary + actual catalog snapshot, 10,000 paired seeds per evaluated configuration. Offline arms 10%, 12.5% (runtime trial) and 15% (candidate upper range), all with the runtime trial 168 h cap. Experience spending is a provisional simulated-player archetype. No value here is approved production balance.",
+  "schema": "dioramates.r03.simulation-matrix",
+  "schemaVersion": 1,
+  "matrixVersion": "r03-matrix-v3.0.0-runtime-parity",
+  "candidateFile": "generous-direction.candidate-r03-v3.json",
+  "strategiesFile": "play-strategies.candidate-r03-v2.json",
+  "syntheticFixtureFile": "../fixtures/synthetic-full-base.v1.json",
+  "seeds": {
+    "start": 1,
+    "count": 10000
+  },
+  "horizonDays": 365,
+  "primaryFixture": "synthetic-full-base-v1",
+  "actualFixture": "actual-catalog-snapshot-2026-12-16",
+  "main": {
+    "fixtures": [
+      "synthetic-full-base-v1",
+      "actual-catalog-snapshot-2026-12-16"
+    ],
+    "playHoursPerDay": [
+      4,
+      8
+    ],
+    "strategies": [
+      "collection-first",
+      "balanced",
+      "collection-experiences-10"
+    ],
+    "offlineEfficiencies": [
+      0.1,
+      0.125,
+      0.15
+    ]
+  },
+  "sensitivities": {
+    "label": "One-factor sensitivity arms at synthetic full-base, 8 h/day, collection-first, offline 15%, runtime seed 1..10,000 paired. Baseline = parity candidate as configured.",
+    "fixture": "synthetic-full-base-v1",
+    "reference": {
+      "playHoursPerDay": 8,
+      "strategy": "collection-first",
+      "offlineEfficiency": 0.15
+    },
+    "arms": [
+      {
+        "id": "candidate-as-configured",
+        "label": "Parity candidate as configured (reference: 15% offline, 168 h cap, trial slot schedule)",
+        "override": {}
+      },
+      {
+        "id": "offline-cap-uncapped-daily",
+        "label": "Offline cap removed (null): identical for daily patterns because each gap is <168 h",
+        "override": {
+          "income": {
+            "offlineCapHours": null
+          }
+        }
+      },
+      {
+        "id": "offline-cap-8h-legacy-anchor",
+        "label": "Offline capped at 8 h/day (legacy anchor)",
+        "override": {
+          "income": {
+            "offlineCapHours": 8
+          }
+        }
+      },
+      {
+        "id": "slot-prices-free",
+        "label": "Awake-slot prices zero (costScale 0)",
+        "override": {
+          "expansion": {
+            "costScale": 0
+          }
+        }
+      },
+      {
+        "id": "slot-prices-x4",
+        "label": "Awake-slot prices x4 (240..2,840 each; total 11,600)",
+        "override": {
+          "expansion": {
+            "costScale": 4
+          }
+        }
+      },
+      {
+        "id": "slot-prices-x16",
+        "label": "Awake-slot prices x16 (960..11,360 each; total 46,400)",
+        "override": {
+          "expansion": {
+            "costScale": 16
+          }
+        }
+      },
+      {
+        "id": "stardust-exchange-off",
+        "label": "Stardust exchange disabled (duplicates/spares still return Stardust)",
+        "override": {
+          "duplicates": {
+            "exchange": {
+              "enabled": false
+            }
+          }
+        }
+      },
+      {
+        "id": "creature-spares-hatched",
+        "label": "Duplicate creature eggs are hatched (extra roster copies, never recycled) instead of traded pre-hatch",
+        "override": {
+          "duplicates": {
+            "sparePolicies": {
+              "creature": "hatch"
+            }
+          }
+        }
+      },
+      {
+        "id": "habitat-spares-recycled-immediately",
+        "label": "Every duplicate habitat spare is recycled unplaced for Stardust immediately (no kept duplicate tile copies)",
+        "override": {
+          "duplicates": {
+            "sparePolicies": {
+              "habitat": "recycle-immediately"
+            }
+          }
+        }
+      },
+      {
+        "id": "pity-legacy-natural-then-floor",
+        "label": "Legacy pity approximation (natural full roll then floor) instead of runtime reroll-above-floor",
+        "override": {
+          "rules": {
+            "pity": "legacy-natural-then-floor"
+          }
+        }
+      }
+    ]
+  }
+}

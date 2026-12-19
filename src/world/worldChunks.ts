@@ -87,7 +87,7 @@ export function buildWorldChunks(
   const H = (id: string) => {
     let h = byHabitat.get(id);
     if (!h) {
-      h = { id, label: habitatLabel?.(id) ?? id, sceneId: id, tileIds: [], spawnTileIds: [], bounds: emptyBox(), fitPoints: [], center: [0, 0] };
+      h = { id, label: habitatLabel?.(id) ?? id, sceneId: content.scene.sceneByHabitat?.[id] ?? id, tileIds: [], spawnTileIds: [], bounds: emptyBox(), fitPoints: [], center: [0, 0] };
       byHabitat.set(id, h);
     }
     return h;

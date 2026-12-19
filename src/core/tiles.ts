@@ -10,6 +10,7 @@
  */
 import type { Content, TilePlacementT, StandardsT, TilesT, SlotFillT } from './schema.ts';
 import { placementSurfaces } from './spatialSchema.ts';
+import { connectFluidTiles, FLUID_CODES, type FluidConnection } from './fluidBodies.ts';
 
 export type Side = 'n' | 'e' | 's' | 'w';
 export const SIDES: readonly Side[] = ['n', 'e', 's', 'w'];
@@ -104,6 +105,8 @@ export interface ResolvedTile {
   level: number;
   /** Frozen lake tile (`tags: frozen-lake`): pond water cells are solid ice at the water line. */
   frozenLake?: boolean;
+  /** Connected-fluid record per shared side (ADR 0078): joined, waterfall or refused. Absent when no side has water. */
+  fluid?: Partial<Record<Side, FluidConnection>>;
 }
 
 export interface ResolvedSlot {
@@ -152,6 +155,19 @@ export function resolveTiles(content: Pick<Content, 'standards' | 'tiles' | 'sce
     };
     out.push(rt);
     byCoord.set(key, rt);
+  }
+  // Connected fluid bodies (ADR 0078): adjacent compatible water tiles open their bank and merge. Every consumer of
+  // resolveTiles (terrain, physics, nav, placement, validation) then reads the same effective water.
+  // one pass per fluid code: water and lava never mix (a tile's cells hold one code at a time, and each pass reads only its own)
+  for (const code of FLUID_CODES) {
+    connectFluidTiles(out, byCoord, {
+      cellsPerSide: std.tile.cellsPerSide,
+      cellSize: std.tile.size / std.tile.cellsPerSide,
+      halfSize: std.tile.size / 2,
+      slots: std.tile.slots,
+      maxStepLevels: std.tile.maxStepLevels,
+      codes: [code],
+    });
   }
   return { tiles: out, byCoord, issues };
 }
@@ -275,7 +291,8 @@ export function checkConnections(content: Pick<Content, 'standards' | 'tiles'>, 
       const levelDiff = nb.level - t.level;
       let mismatches = edgeMismatches(ea, eb, compat);
       let reason: string | undefined;
-      if (Math.abs(levelDiff) > 0) {
+      // A connected waterfall (ADR 0078) is the one level step water may make: both sides are the same body of water.
+      if (Math.abs(levelDiff) > 0 && t.fluid?.[side]?.state !== 'fall') {
         // A level step is only allowed where both sides are solid ground (no water on a cliff edge).
         const n = ea.length;
         const stepBad: number[] = [];

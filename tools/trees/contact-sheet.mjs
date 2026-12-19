@@ -26,9 +26,13 @@ const NAMES = {
   grape: 'Sea Grape Tree', hollow: 'Enchanted Twisted Hollow Tree', mushroom: 'Alien Mushroom Tree Sculptures',
   crystal: 'Glowing Crystal Tree in Indigo Bloom', frozen: 'Frozen Crystal Weeping Willow', molten: 'Molten Crystal Tree',
   streampunk: 'Steampunk Gear Tree with Amber Cores', tropiary: 'Low-Poly Cubic Green Topiary Tree',
+  birch: 'Silver Birch Tree', acacia: 'Stylized Low-Poly Acacia Tree', banyan: 'Majestic Stylized Banyan Tree',
+  ginkgo: 'Golden Ginkgo Tree', joshua: 'Stylized Joshua Tree in Bloom',
 };
-const NEW_IDS = new Set(['crystal', 'frozen', 'molten', 'streampunk', 'tropiary']);
-const ORDER = ['v1', 'v2', 'v3', 'v4', 'cactus', 'coconut', 'dungeon', 'grape', 'hollow', 'mushroom', 'crystal', 'frozen', 'molten', 'streampunk', 'tropiary'];
+// Owner models delivered after the 2026-12-15 library: birch, then the four of the 2026-12-18 habitat art correction.
+const NEW_IDS = new Set(['birch', 'acacia', 'banyan', 'ginkgo', 'joshua']);
+const ORDER = ['v1', 'v2', 'v3', 'v4', 'cactus', 'coconut', 'dungeon', 'grape', 'hollow', 'mushroom', 'crystal', 'frozen', 'molten', 'streampunk', 'tropiary',
+  'birch', 'acacia', 'banyan', 'ginkgo', 'joshua'];
 
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const fmtBytes = (n) => (n / 1e6).toFixed(2) + ' MB';
@@ -74,9 +78,9 @@ svg.push(`<rect width="100%" height="100%" fill="${bg}"/>`);
 const sans = `font-family="Segoe UI, Selawik, Arial, Helvetica, sans-serif"`;
 const mono = `font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace"`;
 // header
-svg.push(`<text x="${MARGIN}" y="58" ${sans} font-size="38" font-weight="700" fill="${ink}">Owner Tree Asset Library <tspan fill="#9a6a1f">·</tspan> 15 raw models</text>`);
+svg.push(`<text x="${MARGIN}" y="58" ${sans} font-size="38" font-weight="700" fill="${ink}">Owner Tree Asset Library <tspan fill="#9a6a1f">·</tspan> ${ORDER.length} raw models</text>`);
 svg.push(`<text x="${MARGIN}" y="90" ${sans} font-size="18" fill="${sub}">Pocket Biomes · visual asset-selection contact sheet · untouched owner GLBs from assets/models_mesh/trees · renders are read-only Workbench views of the raw models</text>`);
-svg.push(`<text x="${SHEET_W - MARGIN}" y="58" text-anchor="end" ${sans} font-size="16" font-weight="600" fill="#2c5f45">RUNTIME DERIVATIVES READY · 15 / 15</text>`);
+svg.push(`<text x="${SHEET_W - MARGIN}" y="58" text-anchor="end" ${sans} font-size="16" font-weight="600" fill="#2c5f45">RUNTIME DERIVATIVES READY · ${ORDER.length} / ${ORDER.length}</text>`);
 svg.push(`<text x="${SHEET_W - MARGIN}" y="83" text-anchor="end" ${sans} font-size="14" fill="${faint}">registry tools/trees/sources.json · new five marked NEW</text>`);
 svg.push(`<line x1="${MARGIN}" y1="${HEADER_H - 8}" x2="${SHEET_W - MARGIN}" y2="${HEADER_H - 8}" stroke="${rule}" stroke-width="2"/>`);
 
@@ -114,7 +118,7 @@ const footerY = GRID_TOP + ROWS * (IMG + LABEL_H) + (ROWS - 1) * GAP_Y + 20;
 const footerH = 78;
 svg.push(`<line x1="${MARGIN}" y1="${footerY}" x2="${SHEET_W - MARGIN}" y2="${footerY}" stroke="${rule}" stroke-width="1.5"/>`);
 svg.push(`<text x="${MARGIN}" y="${footerY + 26}" ${sans} font-size="14" fill="${sub}">Render provenance: Blender 5.3 headless · tools/trees/render_orig.py · BLENDER_WORKBENCH, STUDIO light, TEXTURE colour, orthographic three-quarter view, 900×900 PNG · raw GLBs imported read-only and left untouched.</text>`);
-svg.push(`<text x="${MARGIN}" y="${footerY + 48}" ${sans} font-size="14" fill="${faint}">Composed by tools/trees/contact-sheet.mjs · 5×3 grid, registry order · provisional asset-selection evidence only; not a placement assignment, rarity or approval. Names for v1–v4/cactus/coconut/dungeon/grape/hollow/mushroom follow their owner reference titles.</text>`);
+svg.push(`<text x="${MARGIN}" y="${footerY + 48}" ${sans} font-size="14" fill="${faint}">Composed by tools/trees/contact-sheet.mjs · ${COLS}×${ROWS} grid, registry order · provisional asset-selection evidence only; not a placement assignment, rarity or approval. Names for v1–v4/cactus/coconut/dungeon/grape/hollow/mushroom follow their owner reference titles.</text>`);
 svg.push(`<text x="${SHEET_W - MARGIN}" y="${footerY + 26}" text-anchor="end" ${mono} font-size="13" fill="${faint}">full report: reports/trees/OWNER-TREE-LIBRARY-2026-12-15.md</text>`);
 svg.push('</svg>');
 

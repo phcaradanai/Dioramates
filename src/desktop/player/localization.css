@@ -1,0 +1,275 @@
+/*
+ * DIORAMATES localization typography (Thai).
+ *
+ * Locally bundled OFL font: Noto Sans Thai (variable, weights 100–900). No network request and no
+ * system-font dependency: Thai renders with the same metrics on every Windows machine, online or
+ * offline. Latin glyphs continue to use the existing Segoe UI Variable stack (art-directed for the
+ * cozy toybox UI), so mixed Thai/English copy stays visually cohesive.
+ *
+ * Thai needs more vertical room than Latin: stacked vowels and tone marks sit above the consonant
+ * and below the base line. The `html[lang^='th']` overrides below raise line-height where the
+ * English layout was deliberately tight, remove Latin tracking, and raise sub-11px supporting copy
+ * to a readable Thai size. They are scoped to Thai only — the English visual identity is unchanged.
+ * Layout/overflow evidence for mini, standard and max presets lives in docs/localization/.
+ */
+@font-face {
+  font-family: 'Dioramates Thai';
+  src: url('/fonts/NotoSansThai-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ── Thai font stack: Segoe handles Latin, Dioramates Thai handles Thai + marks. ───────────── */
+html[lang^='th'] #pb-ui {
+  --tb-font: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', 'Dioramates Thai', 'Noto Sans Thai', 'Leelawadee UI', ui-rounded, system-ui, sans-serif;
+  --pb-font: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', 'Dioramates Thai', 'Noto Sans Thai', 'Leelawadee UI', ui-rounded, system-ui, sans-serif;
+  font-family: var(--tb-font);
+  line-height: 1.55;
+}
+html[lang^='th'] #hud {
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', 'Dioramates Thai', 'Noto Sans Thai', 'Leelawadee UI', ui-rounded, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+html[lang^='th'] #pb-recovery-gate.pb-recovery-gate {
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', 'Dioramates Thai', 'Noto Sans Thai', 'Leelawadee UI', ui-rounded, system-ui, sans-serif;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+/* Thai is a script without case and with its own mark-spacing rules; Latin tracking/uppercase
+   transforms look cramped or wrong on Thai words. */
+html[lang^='th'] #pb-ui *,
+html[lang^='th'] #pb-ui *::before,
+html[lang^='th'] #pb-ui *::after,
+html[lang^='th'] #pb-recovery-gate *,
+html[lang^='th'] #hud * {
+  letter-spacing: normal !important;
+}
+html[lang^='th'] #pb-ui .pb-new,
+html[lang^='th'] #pb-recovery-gate .pb-recovery-kicker {
+  text-transform: none;
+}
+
+/* ── Readable supporting copy: never below 11.5px for Thai marks in the player overlay. ─────── */
+html[lang^='th'] #pb-ui small,
+html[lang^='th'] #pb-ui .pb-section,
+html[lang^='th'] #pb-ui .pb-tag,
+html[lang^='th'] #pb-ui .pb-pill small,
+html[lang^='th'] #pb-ui .pb-chip,
+html[lang^='th'] #pb-ui .pb-new,
+html[lang^='th'] #pb-ui .pb-count,
+html[lang^='th'] #pb-ui .pb-own,
+html[lang^='th'] #pb-ui .pb-odds-item,
+html[lang^='th'] #pb-ui .pb-section-count,
+html[lang^='th'] #pb-ui .pb-tab-count {
+  font-size: max(11.5px, 1em) !important;
+  line-height: 1.45 !important;
+}
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-sub,
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-bond,
+html[lang^='th'] #pb-ui .pb-talent,
+html[lang^='th'] #pb-ui .pb-tag,
+html[lang^='th'] #pb-ui .pb-chip,
+html[lang^='th'] #pb-ui .pb-dock .pb-dock-label {
+  font-size: 11.5px !important;
+}
+html[lang^='th'] #pb-ui .pb-dock .pb-dock-label {
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+html[lang^='th'] #pb-recovery-gate .pb-recovery-kicker { font-size: 11px; }
+html[lang^='th'] #pb-recovery-gate small { font-size: 11.5px; line-height: 1.55; }
+
+/* ── Room for Thai vowels and tone marks above/below consonants. ───────────────────────────── */
+html[lang^='th'] #pb-ui .pb-sheet-head h3,
+html[lang^='th'] #pb-ui .pb-card h3,
+html[lang^='th'] #pb-ui .pb-moment-label h4,
+html[lang^='th'] #pb-ui .pb-hatchcard h4,
+html[lang^='th'] #pb-ui .pb-profile-name b,
+html[lang^='th'] #pb-ui .pb-profile-name input,
+html[lang^='th'] #pb-ui .pb-machine-title b,
+html[lang^='th'] #pb-ui .pb-companion-name,
+html[lang^='th'] #pb-recovery-gate h2 {
+  line-height: 1.38 !important;
+}
+html[lang^='th'] #pb-ui .pb-companion-kicker {
+  line-height: 1.45 !important;
+  font-size: 11px !important;
+}
+html[lang^='th'] #pb-ui .pb-shop-grid > .pb-row .pb-grow b,
+html[lang^='th'] #pb-ui .pb-snap-cap b,
+html[lang^='th'] #pb-ui .pb-badge b,
+html[lang^='th'] #pb-ui .pb-memory .pb-grow b,
+html[lang^='th'] #pb-ui .pb-memory b,
+html[lang^='th'] #pb-ui .pb-fold-title,
+html[lang^='th'] #pb-ui .pb-hatchcard em,
+html[lang^='th'] #pb-ui .pb-empty-state b,
+html[lang^='th'] #pb-ui .pb-chip,
+html[lang^='th'] #pb-ui .pb-btn,
+html[lang^='th'] #pb-ui button,
+html[lang^='th'] #pb-ui summary,
+html[lang^='th'] #pb-ui label {
+  line-height: 1.45 !important;
+}
+html[lang^='th'] #pb-ui .pb-muted-note,
+html[lang^='th'] #pb-ui .pb-empty,
+html[lang^='th'] #pb-ui .pb-empty-state small,
+html[lang^='th'] #pb-ui .pb-shop-grid > .pb-row .pb-grow small,
+html[lang^='th'] #pb-ui .pb-machine-title small,
+html[lang^='th'] #pb-ui .pb-machine-blurb,
+html[lang^='th'] #pb-ui .pb-machine-found,
+html[lang^='th'] #pb-ui .pb-machine-notes,
+html[lang^='th'] #pb-ui .pb-bond-card .pb-grow small,
+html[lang^='th'] #pb-ui .pb-fold-summary small,
+html[lang^='th'] #pb-ui .pb-fold-body .pb-grow small,
+html[lang^='th'] #pb-ui .pb-row-actions .pb-muted-note,
+html[lang^='th'] #pb-ui .pb-switch-row small,
+html[lang^='th'] #pb-ui .pb-danger-zone small,
+html[lang^='th'] #pb-ui .pb-card p,
+html[lang^='th'] #pb-ui .pb-quirk,
+html[lang^='th'] #pb-ui .pb-about,
+html[lang^='th'] #pb-ui .pb-perf-hint,
+html[lang^='th'] #pb-ui .pb-why,
+html[lang^='th'] #pb-ui .pb-why > p,
+html[lang^='th'] #pb-ui .pb-pity small,
+html[lang^='th'] #pb-ui .pb-plots small,
+html[lang^='th'] #pb-ui .pb-settle-note,
+html[lang^='th'] #pb-ui .pb-presentation-note,
+html[lang^='th'] #pb-ui .pb-trial-banner > p,
+html[lang^='th'] #pb-ui .pb-companion-line,
+html[lang^='th'] #pb-ui .pb-companion-dew,
+html[lang^='th'] #pb-ui .pb-inline-toast,
+html[lang^='th'] #pb-ui .pb-snap-cap small {
+  line-height: 1.6 !important;
+}
+html[lang^='th'] #pb-ui .pb-status,
+html[lang^='th'] #pb-ui .pb-sheet-head .pb-status {
+  line-height: 1.45 !important;
+}
+
+/* Thai labels are longer than their English counterparts; let pill/pill-like controls grow rather
+   than clip marks, and keep button copy centred. */
+html[lang^='th'] #pb-ui button,
+html[lang^='th'] #pb-ui .pb-chip,
+html[lang^='th'] #pb-ui .pb-status,
+html[lang^='th'] #pb-ui .pb-pill,
+html[lang^='th'] #pb-ui .pb-tag {
+  overflow: visible;
+  text-overflow: clip;
+}
+html[lang^='th'] #pb-ui .pb-toast {
+  white-space: normal;
+  max-width: min(92%, 420px);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+/* Placement hint: the base rule is anchored at left:50% with auto width, so the pill inherits only half the
+   window and its action buttons wrap into narrow vertical stacks (and it sits across the resource pills at the
+   top-left). In Thai the sentence + two actions are longer, so give the hint an explicit centred width BELOW the
+   HUD row and clear of the camera rail, let the sentence wrap naturally, and keep each action on one line. */
+html[lang^='th'] #pb-ui .pb-hint {
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(512px, calc(100% - 128px));
+  max-width: none;
+  padding: 7px 10px 7px 14px;
+  border-radius: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 8px;
+  text-align: left;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[lang^='th'] #pb-ui .pb-hint button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 4px 10px;
+  min-height: 30px;
+  line-height: 1.3 !important;
+}
+
+/* Mixed Thai/English copy: keep Latin runs on the same baseline and permit natural breaks. */
+html[lang^='th'] #pb-ui {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-break: auto;
+  font-kerning: normal;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Real-Electron geometry corrections (Mini 480×460) ──────────────────────────────────────────────────────────
+   Measured on the running app: the taller Thai line boxes add ~8px in the Graphics tab, pushing the Adaptive
+   On/Off row just below the Mini sheet edge. Reclaim that space from two paddings (only in Thai + Mini); English
+   geometry and all Standard/Max layouts stay untouched. */
+html[lang^='th'] body[data-pb-layout='mini'] #pb-ui .pb-sheet[data-panel='settings'] .pb-sheet-head {
+  margin-bottom: var(--sp-xs);
+}
+html[lang^='th'] body[data-pb-layout='mini'] #pb-ui .pb-sheet[data-panel='settings'] .pb-tabs {
+  margin-bottom: var(--sp-xs);
+}
+
+/* Thai switch rows: the shared toggle rule pairs a legacy `left: 19px` with the toybox `translateX(18px)`, so the
+   checked knob was drawn outside the 46px track and inflated the row's scroll width (horizontal scrollbar on Mini
+   Window). Keep the knob inside the track and let the row's text column shrink/wrap; the toggle itself never
+   shrinks. This is scoped to Thai so the existing English appearance is not changed. */
+html[lang^='th'] #pb-ui .pb-toggle {
+  overflow: hidden;
+}
+html[lang^='th'] #pb-ui .pb-toggle[aria-checked='true']::after {
+  left: 3px !important;
+}
+html[lang^='th'] #pb-ui .pb-switch-row {
+  max-width: 100%;
+  min-width: 0;
+}
+html[lang^='th'] #pb-ui .pb-switch-row .pb-grow {
+  flex: 1 1 0;
+  min-width: 0;
+}
+html[lang^='th'] #pb-ui .pb-switch-row .pb-toggle {
+  flex: 0 0 auto;
+}
+
+/* Collection cards at Standard are four-across; the English single-line subtitle "Pipkin · Resting" just fits, but
+   its Thai counterpart "Pipkin — พักผ่อนอยู่" was being cut mid-word with an ellipsis on every resting friend (and
+   "Original / Cinderpuff" on native-look cards). Let Thai names/subtitles wrap onto a second centred line instead:
+   natural word breaks, no clipped marks, cards in the same grid row stretch to equal height. */
+html[lang^='th'] #pb-ui .pb-ccard b,
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-sub {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  /* Break at the natural spaces around "—" first ("Cinderpuff —" / "พักผ่อนอยู่", "Curlet —" / "+5.0/นาที");
+     only split inside a single over-long word/name when it cannot fit a line at all. `anywhere` greedily split
+     "+5.0/" from "นาที" and "พัก" from "ผ่อนอยู่" on the narrow four-across cards. */
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-align: center;
+  max-width: 100%;
+}
+html[lang^='th'] #pb-ui .pb-ccard b {
+  line-height: 1.3 !important;
+}
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-sub {
+  line-height: 1.35 !important;
+  padding-inline: 2px;
+}
+/* Friend cards render the translated subtitle as two unbreakable halves (family + separator / state), so the
+   only break opportunity is the space the template already places between them. */
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-sub > .pb-card-sub-lead,
+html[lang^='th'] #pb-ui .pb-ccard .pb-ccard-sub > .pb-card-sub-state {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: top;
+}

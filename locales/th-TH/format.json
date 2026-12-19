@@ -1,0 +1,14 @@
+{
+  "format.duration.compact.seconds": "{seconds} วิ",
+  "format.duration.compact.minutes": "{minutes} น.",
+  "format.duration.compact.hours_minutes": "{hours} ชม. {minutes} น.",
+  "format.duration.long.seconds": "{seconds} วินาที",
+  "format.duration.long.minutes": "{minutes} นาที",
+  "format.duration.long.hours": "{hours} ชั่วโมง",
+  "format.duration.long.hours_minutes": "{hours} ชั่วโมง {minutes} นาที",
+  "format.duration.long.days": "{days} วัน",
+  "format.duration.long.days_hours": "{days} วัน {hours} ชั่วโมง",
+  "format.rate.per_minute": "+{rate}/นาที",
+  "format.relative.today": "วันนี้ {time}",
+  "format.relative.yesterday": "เมื่อวาน {time}"
+}

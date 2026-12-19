@@ -18,7 +18,8 @@ try {
   await mkdir(artifacts, { recursive: true });
   await Promise.all([cp(DIRS.working, join(sandbox, 'content'), { recursive: true }), cp(DIRS.bible, join(sandbox, 'bible'), { recursive: true })]);
   for (const key of Object.keys(DIRS)) DIRS[key] = join(sandbox, key === 'working' ? 'content' : key);
-  const { default: config } = await import('../../vite.config.ts');
+  const { default: viteConfig } = await import('../../vite.config.ts');
+  const config = typeof viteConfig === 'function' ? await viteConfig({ command: 'serve', mode: 'development' }) : viteConfig;
   const paths = new Map(Object.values(CONTENT_FILES).map((file) => [`/content/${file}`, join(DIRS.working, file)]));
   studio = await createServer({
     ...config, configFile: false,
@@ -36,7 +37,7 @@ try {
           } catch (error) { next(error); }
         });
       },
-    }, ...config.plugins],
+    }, ...(config.plugins ?? [])],
   });
   await studio.listen();
   const base = studio.resolvedUrls.local[0].replace(/\/$/, '');

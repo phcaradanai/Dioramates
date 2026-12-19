@@ -46,6 +46,7 @@ export const CHAPTERS: { file: string; title: string }[] = [
   { file: '14-production-toolchain.md', title: 'Production Toolchain' },
   { file: '15-physical-world.md', title: 'Physical World' },
   { file: '16-world-architecture-camera-performance.md', title: 'World Architecture, Camera and Performance Philosophy' },
+  { file: '17-visual-direction-living-diorama.md', title: 'Visual Direction: The Living Collectible Diorama' },
   { file: 'decisions/README.md', title: 'Decisions (ADRs)' },
 ];
 
@@ -137,6 +138,7 @@ function stepsSummary(steps: StepT[]): string {
         case 'chance': return `${num(s.p, 2)}: (${stepsSummary(s.then)})`;
         case 'pick': return `pick(${s.options.length})`;
         case 'special': return `special ${s.name}`;
+        case 'signature': return 'signature';
       }
     })
     .join(' → ');
@@ -156,6 +158,19 @@ export interface Block {
 }
 
 export const BLOCKS: Block[] = [
+  {
+    id: 'creature-design-standard',
+    file: '05-creature-identity-behavior.md',
+    build: (c) => {
+      const d = c.families.design;
+      return `${source(c, 'families')}\n\nTarget core volume root: ${num(d.coreVolumeRoot)} m.\n\n${table(
+        ['Family', 'Authored core W × H × D (m)', 'Eye line', 'Mouth drop'],
+        Object.entries(c.families.families).map(([id, f]) => [tick(id), vec(f.design.core), num(f.design.eyeLine), num(f.design.mouthDrop ?? d.face.mouthDrop)]),
+      )}\n\n${table(['Face proportion', 'Value'], Object.entries(d.face).map(([key, value]) => [tick(key), num(value)]))}\n\n${table(
+        ['Review camera', 'Value'], Object.entries(d.review).map(([key, value]) => [tick(key), num(value)]),
+      )}`;
+    },
+  },
   // ── README
   {
     id: 'status-table',
@@ -262,6 +277,25 @@ export const BLOCKS: Block[] = [
         tick(k), m.extends ?? '', m.type ?? '', m.color ?? '', m.roughness ?? '', m.metalness ?? '', m.sheen ?? '', m.clearcoat ?? '', m.emissive ? `${m.emissive} × ${m.emissiveIntensity ?? 1}` : '', m.wind ?? '', m.note ?? '',
       ]);
       return `${source(c, 'materials')}\n\n${table(['Material', 'Extends', 'Type', 'Colour', 'Roughness', 'Metalness', 'Sheen', 'Clearcoat', 'Emissive', 'Wind', 'Note'], rows)}`;
+    },
+  },
+  {
+    id: 'terrain-finishes',
+    file: '03-geometry-material-color.md',
+    build: (c) => {
+      const recipes = Object.entries(c.materials.materials).flatMap(([id, material]) => {
+        const f = material.terrainFinish;
+        return f ? [[tick(id), f.shade, f.light, f.patchScale, f.grainScale, f.grain, f.roughness, f.vertex, f.strata ?? '', f.shore ? `${f.shore.color} × ${f.shore.strength}` : '']] : [];
+      });
+      const remaps = Object.entries(c.materials.terrainByHabitat ?? {}).map(([habitat, materials]) => [
+        tick(habitat), Object.entries(materials).map(([from, to]) => `${from} → ${to}`).join(', '),
+      ]);
+      return [
+        source(c, 'materials'),
+        table(['Material', 'Shade', 'Light', 'Patch scale', 'Grain scale', 'Grain', 'Roughness', 'Vertex', 'Wall strata', 'Shore'], recipes),
+        table(['Habitat', 'Terrain material remaps'], remaps),
+        kv('materials', { terrainToneMix: c.materials.terrainToneMix, terrainShore: c.materials.terrainShore }),
+      ].filter(Boolean).join('\n\n');
     },
   },
   {
@@ -469,8 +503,31 @@ export const BLOCKS: Block[] = [
   {
     id: 'wind-grass-shadows',
     file: '07-lighting-camera-environment.md',
-    build: (c) => `${source(c, 'environment')}\n\n${kv('environment', { wind: c.environment.wind, grass: c.environment.grass, shadows: c.environment.shadows, fill: c.environment.fill })}`,
+    build: (c) => `${source(c, 'environment')}\n\n${kv('environment', { toy: c.environment.toy, dayGrade: c.environment.dayGrade, wind: c.environment.wind, grass: c.environment.grass, shadows: c.environment.shadows, fill: c.environment.fill })}`,
   },
+  {
+    id: 'solar-orbit',
+    file: '07-lighting-camera-environment.md',
+    build: (c) => [source(c, 'environment'), c.environment.solar ? kv('environment', c.environment.solar, ['solar']) : ''].join('\n\n'),
+  },
+  {
+    id: 'atmospheric-sunlight',
+    file: '07-lighting-camera-environment.md',
+    build: (c) => {
+      const config = c.environment.atmosphericSunlight;
+      if (!config) return source(c, 'environment');
+      const { tiers, profiles, ...settings } = config;
+      const tierRows = Object.entries(tiers).map(([id, tier]) => [tick(id), tier.steps, tier.resolution, tier.particles, tier.samples]);
+      const profileRows = Object.entries(profiles).map(([id, p]) => [tick(id), p.strength, p.density, p.height, p.length, p.tint, p.particles, p.particleTint, p.moonlight ?? 0, p.directSky === false ? 'blocked' : 'open']);
+      return [
+        source(c, 'environment'),
+        kv('environment', settings, ['atmosphericSunlight']),
+        table(['Tier', 'Steps', 'Buffer scale', 'Particle fraction', 'Scene MSAA'], tierRows),
+        table(['Scene', 'Strength', 'Density', 'Height (m)', 'Reach (m)', 'Tint', 'Motes', 'Mote tint', 'Moon', 'Direct sky'], profileRows),
+      ].join('\n\n');
+    },
+  },
+
   {
     id: 'backdrops-grade',
     file: '07-lighting-camera-environment.md',
@@ -539,11 +596,18 @@ export const BLOCKS: Block[] = [
         const odds = Object.entries(x.rarityWeights).map(([r, w]) => `${r} ${num((100 * w) / total, 1)}%`).join(', ');
         return [tick(k), x.label, num(x.cost), odds, x.note ?? ''];
       });
-      const tierRows = c.collection.capacities.map((t, i) => [String(i), num(t.tiles), num(t.creatures), num(t.cost)]);
+      let previousSlots = 0;
+      const tierRows = c.collection.capacities.map((t, i) => {
+        const added = Math.max(0, t.tiles - previousSlots);
+        previousSlots = Math.max(previousSlots, t.tiles);
+        return [String(i), num(t.tiles), num(added), num(t.cost)];
+      });
       const exRows = Object.entries(c.economy.rarities)
         .sort((a, b) => a[1].order - b[1].order)
         .map(([r]) => [tick(r), num(c.collection.exchangeDew[r] ?? 0)]);
-      return `${source(c, 'collection', 'economy')}\n\n**Capsules** (roll a rarity tier by weights, then uniformly among that tier's acquirable entries)\n\n${table(['Capsule', 'Label', 'Cost', 'Rarity odds', 'Note'], capRows)}\n\n**Capacity tiers**\n\n${table(['Tier', 'Tiles', 'Creatures', 'Cost'], tierRows)}\n\n**Duplicate exchange (dew)**\n\n${table(['Rarity', 'Dew'], exRows)}`;
+      const reveal = c.collection.capsuleReveal;
+      const revealTable = reveal ? `\n\n**Capsule reveal**\n\n${kv('collection', reveal, ['capsuleReveal'])}` : '';
+      return `${source(c, 'collection', 'economy')}\n\n**Capsules** (roll a rarity tier by weights, then uniformly among that tier's acquirable entries)\n\n${table(['Capsule', 'Label', 'Cost', 'Rarity odds', 'Note'], capRows)}\n\n**Land expansion tiers** (purchased land ownership only; every tier unlocks empty land slots and never grants monsters, places tiles or adds monster capacity by itself)\n\n${table(['Tier', 'Unlocked land slots', 'Slots added', 'Cost'], tierRows)}\n\n**Duplicate exchange (dew)**\n\n${table(['Rarity', 'Dew'], exRows)}${revealTable}`;
     },
   },
   {

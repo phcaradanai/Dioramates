@@ -4,8 +4,10 @@
  * Materials are cached by key and updated IN PLACE when content changes (Studio live editing).
  */
 import * as THREE from 'three';
+import { shadeShelteredDirectionalLight } from './solarShelter.ts';
 import type { Content, MaterialDefT } from '../core/schema.ts';
 import { FOLIAGE_Y_SCALE } from '../core/foliage.ts';
+import { makeTerrainTexture, TERRAIN_FINISH_BODY, TERRAIN_FINISH_DECL } from './terrainFinish.ts';
 import { WIND_CHUNK, WIND_UNIFORMS } from './windChunk.ts';
 import { GROUND_WEATHER_BODY, GROUND_WEATHER_DECL, createGroundWeatherUniforms, type GroundWeatherUniforms } from './groundWeatherChunk.ts';
 
@@ -35,8 +37,16 @@ export interface WorldUniforms {
   uShake: { value: THREE.Vector4[] };
   /** per cloud shadow: x, z (on ground, already projected along the sun), radius, strength */
   uClouds: { value: THREE.Vector4[] };
+  uSolarShelters: { value: THREE.Vector4[] };
+  uSolarShelterCount: { value: number };
   /** night grade: rgb = luminance-normalised tint, a = amount (0 by day) */
   uGrade: { value: THREE.Vector4 };
+  /** Creatures and other heroes: the night grade only. The soft day grade never mutes the companions (V01). */
+  uGradeHero: { value: THREE.Vector4 };
+  /** Share of the lit colour's own hue kept inside the grade (0 = the original luminance-only grade). Per-scene light profile. */
+  uGradeChroma: { value: number };
+  /** Colour left under a cloud shadow (white = the original neutral darkening; cooler = only blue skylight remains). */
+  uCloudCool: { value: THREE.Color };
   /** baked ground light (src/core/ground.ts): rgb = multiplier / 2 over the diorama's footprint */
   uGround: { value: THREE.Texture };
   /** x0, z0, 1/width, 1/depth of that footprint in world units */
@@ -53,6 +63,13 @@ export interface WorldUniforms {
   uSurfaceRect: { value: THREE.Vector4 };
   /** x = ground field live, y = exposed object wetness, z = exposed object snow, w = debug field. */
   uSurfaceLook: { value: THREE.Vector4 };
+  /** Trodden-path memory on grass ground (scene.atmosphere.trail): x = strength (0 = off, every other habitat). */
+  uTrail: { value: THREE.Vector4 };
+  uTrailTint: { value: THREE.Color };
+  /** dawn ground mist: rgb colour, w amount (0 = none) */
+  uMist: { value: THREE.Vector4 };
+  /** mist shape: x thickness (m), y ground level (m), z patch scale (1/m), w drift speed (m/s) */
+  uMistShape: { value: THREE.Vector4 };
   uSurfaceMeta: GroundWeatherUniforms['uSurfaceMeta'];
   uRainLook: GroundWeatherUniforms['uRainLook'];
   uRainLook2: GroundWeatherUniforms['uRainLook2'];
@@ -86,7 +103,12 @@ export function createWorldUniforms(): WorldUniforms {
     uFoliageRect: { value: new THREE.Vector4(0, 0, 1, 1) },
     uShake: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -100, 0)) },
     uClouds: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 1, 0)) },
+    uSolarShelters: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) },
+    uSolarShelterCount: { value: 0 },
     uGrade: { value: new THREE.Vector4(1, 1, 1, 0) },
+    uGradeHero: { value: new THREE.Vector4(1, 1, 1, 0) },
+    uGradeChroma: { value: 0 },
+    uCloudCool: { value: new THREE.Color(1, 1, 1) },
     uGround: { value: new THREE.Texture() },
     uGroundRect: { value: new THREE.Vector4(0, 0, 1, 1) },
     uFocus: { value: new THREE.Vector4(0, 0, 0, 0) },
@@ -95,6 +117,10 @@ export function createWorldUniforms(): WorldUniforms {
     uSurface: { value: new THREE.Texture() },
     uSurfaceRect: { value: new THREE.Vector4(0, 0, 1, 1) },
     uSurfaceLook: { value: new THREE.Vector4() },
+    uTrail: { value: new THREE.Vector4() },
+    uTrailTint: { value: new THREE.Color(1, 1, 1) },
+    uMist: { value: new THREE.Vector4(1, 1, 1, 0) },
+    uMistShape: { value: new THREE.Vector4(0.35, 0, 0.9, 0.05) },
     ...createGroundWeatherUniforms(),
     uPuddleThreshold: { value: 0 },
     uSnowLook: { value: new THREE.Vector4(0.3, 0.8, 0.28, 0.11) },
@@ -108,9 +134,12 @@ export function createWorldUniforms(): WorldUniforms {
 }
 
 /** Set the night grade from a tint colour (linear) and amount; the tint is normalised to unit luminance. */
-export function setGrade(u: WorldUniforms, tint: THREE.Color, amount: number): void {
+export function setGrade(u: WorldUniforms, tint: THREE.Color, amount: number, hero?: { tint: THREE.Color; amount: number }): void {
   const l = Math.max(1e-4, tint.r * 0.2126 + tint.g * 0.7152 + tint.b * 0.0722);
   u.uGrade.value.set(tint.r / l, tint.g / l, tint.b / l, amount);
+  const h = hero ?? { tint, amount };
+  const hl = Math.max(1e-4, h.tint.r * 0.2126 + h.tint.g * 0.7152 + h.tint.b * 0.0722);
+  u.uGradeHero.value.set(h.tint.r / hl, h.tint.g / hl, h.tint.b / hl, h.amount);
 }
 
 const VERT_HEADER = /* glsl */ `
@@ -201,7 +230,11 @@ vec3 pbWindOffset(vec3 wp, vec3 origin, float h) {
     off.xz += dir * pressure * h * 0.34;
   }
   #endif
-  // impulse shakes (tree bumped, clicked, bird landing)
+  // impulse shakes (tree bumped, clicked, bird landing): a damped rock about the plant's root. It used to be added as a
+  // sideways offset growing with height (w * h * 6), which sheared tall reeds and flowers several metres when a creature
+  // walked into them, so they looked like they swelled. Now the same lean is a rotation about the root: every vertex keeps
+  // its distance from the root (no stretch), and the angle is capped so even a hard bump stays a gentle rock.
+  vec2 shk = vec2(0.0);
   for (int i = 0; i < 4; i++) {
     vec4 s = uShake[i];
     float age = uTime - s.z;
@@ -210,8 +243,19 @@ vec3 pbWindOffset(vec3 wp, vec3 origin, float h) {
       float d = length(dd);
       float fall = 1.0 - smoothstep(0.0, 1.0, d);
       float osc = sin(age * 15.0) * exp(-age * 3.2);
-      off.xz += vec2(0.7071, 0.7071) * osc * fall * s.w * w * h * 6.0;
+      shk += vec2(0.7071, 0.7071) * osc * fall * s.w * 6.0;
     }
+  }
+  float shkL = length(shk);
+  if (shkL > 1e-5) {
+    vec3 v0 = wp - origin;
+    vec3 cur = v0 + off;
+    float r = max(length(cur), 1e-4);
+    // same small-angle lean as before (tip offset ~ w * h * |shk|), as an angle, capped at ~17 degrees
+    float ang = min(shkL * w * h / r, 0.3);
+    vec2 sd = shk / shkL;
+    cur = pbRootRotate(cur, vec3(sd.y, 0.0, -sd.x), ang);
+    off = cur - v0;
   }
   return off;
 }
@@ -236,9 +280,26 @@ vec4 mvPosition = viewMatrix * pbWorld;
 gl_Position = projectionMatrix * mvPosition;
 `;
 
+export const CLOUD_SHADE_GLSL = /* glsl */ `
+float pbCloudShade(vec3 wp) {
+  float s = 1.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 c = uClouds[i];
+    if (c.w > 0.0) {
+      float d = distance(wp.xz, c.xy) / c.z;
+      s *= 1.0 - c.w * (1.0 - smoothstep(0.25, 1.0, d));
+    }
+  }
+  return s;
+}
+`;
+
 const FRAG_HEADER = /* glsl */ `
 uniform vec4 uClouds[4];
 uniform vec4 uGrade;
+uniform vec4 uGradeHero;
+uniform float uGradeChroma;
+uniform vec3 uCloudCool;
 varying vec3 vPbWorld;
 varying vec3 vPbBend;
 uniform vec4 uBendTint;
@@ -254,18 +315,32 @@ uniform vec3 uAutumnTint;
 uniform vec4 uSeason;
 uniform vec4 uHaze;
 uniform float uTime;
+uniform vec4 uMist;
+uniform vec4 uMistShape;
+float pbMistHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float pbMistNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(pbMistHash(i), pbMistHash(i + vec2(1.0, 0.0)), f.x), mix(pbMistHash(i + vec2(0.0, 1.0)), pbMistHash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+// Dawn ground mist (ADR 0063): thickest at the ground, thinning with height, in slow drifting patches. The tile sides
+// below ground level stay clear so the island keeps its edge.
+vec3 pbMist(vec3 col, vec3 wp) {
+  if (uMist.w <= 0.0) return col;
+  vec2 mp = wp.xz * uMistShape.z + vec2(1.0, 0.6) * uTime * uMistShape.w * uMistShape.z;
+  float n = pbMistNoise(mp) * 0.62 + pbMistNoise(mp * 2.3 + vec2(7.1, 3.4) - vec2(0.4, 0.9) * uTime * uMistShape.w) * 0.38;
+  float h = max(0.0, wp.y - uMistShape.y);
+  float m = uMist.w * exp(-h / uMistShape.x) * smoothstep(uMistShape.y - 0.18, uMistShape.y - 0.02, wp.y) * (0.12 + 0.88 * smoothstep(0.36, 0.74, n));
+  return mix(col, uMist.rgb, clamp(m, 0.0, 0.85));
+}
 #ifdef PB_GROUND
 uniform sampler2D uGround;
 uniform vec4 uGroundRect;
 uniform sampler2D uSurface;
 uniform vec4 uSurfaceRect;
 ${GROUND_WEATHER_DECL}
-// baked contact shadows, shade pools and turf patchwork: one texel per fragment, texel = multiplier / 2
-vec3 pbGroundMul(vec3 wp) {
-  vec2 uv = ( wp.xz - uGroundRect.xy ) * uGroundRect.zw;
-  return texture2D( uGround, uv ).rgb * 2.0;
-}
 #endif
+${TERRAIN_FINISH_DECL}
 #ifdef PB_WATERFLOW
 uniform vec2 uWaterFlow;
 float pbWfHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -312,23 +387,25 @@ float pbCutaway(vec3 wp) {
 vec3 pbGrade(vec3 lit) {
   if (uGrade.a <= 0.0) return lit;
   float l = dot(lit, vec3(0.2126, 0.7152, 0.0722));
-  return mix(lit, l * uGrade.rgb, uGrade.a);
+  // chroma 0 = the original luminance-only grade; >0 keeps part of the lit hue under the tint (colour survives at night)
+  return mix(lit, mix(l * uGrade.rgb, lit * uGrade.rgb, uGradeChroma), uGrade.a);
 }
-float pbCloudShade(vec3 wp) {
-  float s = 1.0;
-  for (int i = 0; i < 4; i++) {
-    vec4 c = uClouds[i];
-    if (c.w > 0.0) {
-      float d = distance(wp.xz, c.xy) / c.z;
-      s *= 1.0 - c.w * (1.0 - smoothstep(0.25, 1.0, d));
-    }
-  }
-  return s;
+vec3 pbGradeHero(vec3 lit) {
+  if (uGradeHero.a <= 0.0) return lit;
+  float l = dot(lit, vec3(0.2126, 0.7152, 0.0722));
+  return mix(lit, mix(l * uGradeHero.rgb, lit * uGradeHero.rgb, uGradeChroma), uGradeHero.a);
+}
+${CLOUD_SHADE_GLSL}
+// cloud shadow as colour: darkening plus a shift toward the cool skylight that remains where the sun is blocked
+vec3 pbCloudMul(vec3 wp) {
+  float s = pbCloudShade(wp);
+  return vec3(s) * mix(uCloudCool, vec3(1.0), s);
 }
 `;
 
 const WEATHER_FRAGMENT = /* glsl */ `
   #include <normal_fragment_maps>
+${TERRAIN_FINISH_BODY}
   #if defined(PB_GROUND) || defined(PB_WEATHER) || defined(PB_CUTAWAY)
     float up = inverseTransformDirection(normal, viewMatrix).y;
     float top = smoothstep(0.26, 0.82, up);
@@ -382,23 +459,28 @@ ${GROUND_WEATHER_BODY}
 
 /** Patch a standard material with the world shader; `extend` runs after it (hybrid 2.5D impostors replace the projection and the albedo/normal). */
 export function patchWorldShader(mat: THREE.Material, u: WorldUniforms, extend?: (shader: THREE.WebGLProgramParametersWithUniforms) => void): void {
+  // Hero materials (creatures) compile their own program variant (cache key below) so the soft day grade can skip them.
   mat.onBeforeCompile = (shader) => {
+    const gradeFn = mat.userData.pbHero ? 'pbGradeHero' : 'pbGrade';
     Object.assign(shader.uniforms, u);
     const wf = mat.userData.pbWaterFlow as { value: THREE.Vector2 } | undefined;
     if (wf) shader.uniforms.uWaterFlow = wf;
+    const terrain = mat.userData.pbTerrain as Record<string, THREE.IUniform> | undefined;
+    if (terrain) Object.assign(shader.uniforms, terrain);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n' + VERT_HEADER)
       .replace('#include <project_vertex>', PB_VERT_PROJECT);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + FRAG_HEADER)
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n#ifdef PB_CUTAWAY\nif ( pbCutaway( vPbWorld ) > pbBayer( gl_FragCoord.xy ) ) discard;\n#endif')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n#ifdef PB_GROUND\ndiffuseColor.rgb *= pbGroundMul( vPbWorld );\n#endif\n#ifdef PB_WATERFLOW\n{\n  vec2 wfCoord = vec2((vPbWorld.x + vPbWorld.z) * 14.0, vPbWorld.y * 5.2 - uTime * uWaterFlow.y);\n  float s1 = pbWfNoise(wfCoord);\n  float s2 = pbWfNoise(vec2(wfCoord.x * 1.85 + 3.7, wfCoord.y * 1.45 - uTime * uWaterFlow.y * 0.45));\n  float streak = smoothstep(0.46, 0.84, s1 * 0.62 + s2 * 0.38);\n  float splashFoam = (1.0 - smoothstep(-0.04, 0.16, vPbWorld.y)) * (0.55 + 0.45 * s2);\n  float crestFoam = smoothstep(0.55, 0.78, vPbWorld.y) * (0.35 + 0.65 * s1);\n  float foamAmt = clamp(streak * 0.55 + splashFoam * 0.8 + crestFoam * 0.45, 0.0, 0.92);\n  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.98, 1.0), foamAmt);\n}\n#endif')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n#ifdef PB_GROUND\nvec4 pbBakedGround = texture2D( uGround, (vPbWorld.xz - uGroundRect.xy) * uGroundRect.zw );\ndiffuseColor.rgb *= pbBakedGround.rgb * 2.0;\n#endif\n#ifdef PB_WATERFLOW\n{\n  vec2 wfCoord = vec2((vPbWorld.x + vPbWorld.z) * 14.0, vPbWorld.y * 5.2 - uTime * uWaterFlow.y);\n  float s1 = pbWfNoise(wfCoord);\n  float s2 = pbWfNoise(vec2(wfCoord.x * 1.85 + 3.7, wfCoord.y * 1.45 - uTime * uWaterFlow.y * 0.45));\n  float streak = smoothstep(0.46, 0.84, s1 * 0.62 + s2 * 0.38);\n  float splashFoam = (1.0 - smoothstep(-0.04, 0.16, vPbWorld.y)) * (0.55 + 0.45 * s2);\n  float crestFoam = smoothstep(0.55, 0.78, vPbWorld.y) * (0.35 + 0.65 * s1);\n  float foamAmt = clamp(streak * 0.55 + splashFoam * 0.8 + crestFoam * 0.45, 0.0, 0.92);\n  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.98, 1.0), foamAmt);\n}\n#endif')
       .replace('#include <normal_fragment_maps>', WEATHER_FRAGMENT)
       // cloud shade + night grade act on reflected light only: emissive glow stays warm and bright
-      .replace('#include <opaque_fragment>', 'outgoingLight = pbGrade( ( outgoingLight - totalEmissiveRadiance ) * pbCloudShade( vPbWorld ) ) + totalEmissiveRadiance;\nif ( uHaze.w > 0.0 ) outgoingLight = mix( outgoingLight, uHaze.rgb, 1.0 - exp( -uHaze.w * distance( cameraPosition, vPbWorld ) ) );\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', 'outgoingLight = ' + gradeFn + '( ( outgoingLight - totalEmissiveRadiance ) * pbCloudMul( vPbWorld ) ) + totalEmissiveRadiance;\nif ( uHaze.w > 0.0 ) outgoingLight = mix( outgoingLight, uHaze.rgb, 1.0 - exp( -uHaze.w * distance( cameraPosition, vPbWorld ) ) );\noutgoingLight = pbMist( outgoingLight, vPbWorld );\n#include <opaque_fragment>');
+    shader.fragmentShader = shadeShelteredDirectionalLight(shader.fragmentShader, "vPbWorld");
     extend?.(shader);
   };
-  mat.customProgramCacheKey = () => (extend ? 'pb-world-v11-ext' : 'pb-world-v11');
+  mat.customProgramCacheKey = () => `${extend ? 'pb-world-v16-ext' : 'pb-world-v16'}${mat.userData.pbHero ? '-hero' : ''}`;
 }
 
 export type PbMaterial = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
@@ -425,6 +507,7 @@ export class MaterialLibrary {
   private cache = new Map<string, Tracked>();
   private creatureCache = new Map<string, CreatureMaterials>();
   private night = 0;
+  private terrainTexture?: THREE.DataTexture;
   content: Content;
   readonly uniforms: WorldUniforms;
 
@@ -481,6 +564,42 @@ export class MaterialLibrary {
       if (wantGround) mat.defines.PB_GROUND = '';
       else delete mat.defines.PB_GROUND;
       mat.needsUpdate = true; // the define changes the program
+    }
+    const finish = def.terrainFinish;
+    if (finish) {
+      this.terrainTexture ??= makeTerrainTexture();
+      const terrain = (mat.userData.pbTerrain as {
+        uTerrainGrain: { value: THREE.Texture };
+        uTerrainShade: { value: THREE.Color };
+        uTerrainLight: { value: THREE.Color };
+        uTerrainShore: { value: THREE.Color };
+        uTerrainFinish: { value: THREE.Vector4 };
+        uTerrainEdge: { value: THREE.Vector3 };
+      } | undefined) ?? {
+        uTerrainGrain: { value: this.terrainTexture },
+        uTerrainShade: { value: new THREE.Color() },
+        uTerrainLight: { value: new THREE.Color() },
+        uTerrainShore: { value: new THREE.Color() },
+        uTerrainFinish: { value: new THREE.Vector4() },
+        uTerrainEdge: { value: new THREE.Vector3() },
+      };
+      // Use linear ratios so vertex AO and contact shade continue to multiply the authored tones.
+      const ratio = (ref: string) => {
+        const c = this.color(ref);
+        return c.setRGB(c.r / Math.max(0.001, mat.color.r), c.g / Math.max(0.001, mat.color.g), c.b / Math.max(0.001, mat.color.b));
+      };
+      terrain.uTerrainShade.value.copy(ratio(finish.shade));
+      terrain.uTerrainLight.value.copy(ratio(finish.light));
+      terrain.uTerrainShore.value.copy(finish.shore ? ratio(finish.shore.color) : new THREE.Color(1, 1, 1));
+      terrain.uTerrainFinish.value.set(finish.patchScale, finish.grainScale, finish.grain, finish.roughness);
+      terrain.uTerrainEdge.value.set(finish.shore?.strength ?? 0, finish.strata ?? 0, this.content.materials.terrainToneMix ?? 1);
+      mat.userData.pbTerrain = terrain;
+    } else delete mat.userData.pbTerrain;
+    if (!!finish !== (mat.defines?.PB_TERRAIN_FINISH !== undefined)) {
+      mat.defines = { ...mat.defines };
+      if (finish) mat.defines.PB_TERRAIN_FINISH = '';
+      else delete mat.defines.PB_TERRAIN_FINISH;
+      mat.needsUpdate = true;
     }
     const wantCutaway = !!def.cutaway;
     if (wantCutaway !== (mat.defines?.PB_CUTAWAY !== undefined)) {
@@ -559,6 +678,7 @@ export class MaterialLibrary {
     const mk = (key: string, def: MaterialDefT): PbMaterial => {
       const t = this.build(def);
       t.mat.name = `${id}:${key}`;
+      t.mat.userData.pbHero = true;
       this.cache.set(`__creature:${id}:${key}`, t);
       return t.mat;
     };
@@ -605,6 +725,7 @@ export class MaterialLibrary {
   }
 
   dispose(): void {
+    this.terrainTexture?.dispose();
     for (const t of this.cache.values()) t.mat.dispose();
     this.cache.clear();
     this.creatureCache.clear();

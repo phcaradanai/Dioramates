@@ -83,6 +83,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Catalog key for the rarity name, e.g. rarity.common.name"
+          },
           "color": {
             "type": "string",
             "minLength": 1,
@@ -102,6 +107,7 @@
         },
         "required": [
           "label",
+          "nameKey",
           "color",
           "weight",
           "pointsMultiplier",
@@ -159,6 +165,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Catalog key for the egg name, e.g. egg.meadow_egg.name"
+          },
           "cost": {
             "type": "number"
           },
@@ -205,6 +216,7 @@
         },
         "required": [
           "label",
+          "nameKey",
           "cost",
           "hatchMinutes",
           "pool",
@@ -287,6 +299,11 @@
           "label": {
             "type": "string"
           },
+          "nameKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Catalog key for the shop tile unlock name, e.g. tile_unlock.expand_meadow.name"
+          },
           "type": {
             "type": "string"
           },
@@ -307,6 +324,7 @@
         "required": [
           "id",
           "label",
+          "nameKey",
           "type",
           "cost",
           "status"
@@ -348,6 +366,22 @@
         "firstEggHatchMinutes": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "firstCreature": {
+          "description": "Game Bible: the first egg of a new player always hatches this friend (Common Curlet), a variant they have not met",
+          "type": "object",
+          "properties": {
+            "species": {
+              "type": "string"
+            },
+            "rarity": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "species",
+            "rarity"
+          ]
         }
       },
       "required": [

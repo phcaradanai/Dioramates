@@ -27,7 +27,14 @@ export function loadManifest(root = ROOT): AssetManifest {
 }
 
 export function manifestText(manifest: AssetManifest): string {
-  return `${JSON.stringify(manifest, null, 2)}\n`;
+  // Keep top-level metadata readable while canonicalising every asset entry to one compact JSON line. This keeps the
+  // manifest below the 10 MiB per-file publication threshold as the local asset store grows and makes regeneration
+  // diffs reviewable one asset per line. The output is deterministic and remains a single ordinary JSON document.
+  const { assets, ...metadata } = manifest;
+  const metadataBody = JSON.stringify(metadata, null, 2).slice(0, -1);
+  const rows = assets.map((asset) => `    ${JSON.stringify(asset)}`).join(',\n');
+  const assetsBlock = assets.length ? `[\n${rows}\n  ]` : '[]';
+  return `${metadataBody},\n  "assets": ${assetsBlock}\n}\n`;
 }
 
 /**

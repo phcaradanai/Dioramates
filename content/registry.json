@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "standards": "standards.json",
+    "palette": "palette.json",
+    "materials": "materials.json",
+    "tiles": "tiles.json",
+    "objects": "objects.json",
+    "scene": null,
+    "creature": "creatures/curlet.json",
+    "animation": "creatures/curlet.anim.json",
+    "behavior": "creatures/curlet.behavior.json",
+    "environment": "environment.json",
+    "economy": "economy.json",
+    "collection": "collection.json",
+    "families": "creatures/families.json",
+    "desktop": "desktop.json",
+    "techniques": "techniques.json",
+    "skills": "skills.json"
+  },
+  "defaultScene": "forest-glade",
+  "habitats": {
+    "forest-glade": { "label": "Curlet's Secret Garden", "file": "scenes/forest-glade.json" },
+    "moonbell-springs": { "label": "Moonbell Springs", "file": "scenes/moonbell-springs.json" },
+    "sakura-retreat": { "label": "Sakura Retreat", "file": "scenes/sakura-retreat.json" },
+    "autumn-hollow": { "label": "Autumn Hollow", "file": "scenes/autumn-hollow.json" },
+    "coral-lagoon": { "label": "Coral Lagoon", "file": "scenes/coral-lagoon.json" },
+    "frostveil-village": { "label": "Frostveil Village", "file": "scenes/frostveil-village.json" },
+    "sunbloom-desert": { "label": "Sunbloom Desert", "file": "scenes/sunbloom-desert.json" },
+    "forgotten-hollow": { "label": "Forgotten Hollow", "file": "scenes/forgotten-hollow.json" },
+    "oasis-ruins-sanctuary": { "label": "Oasis Ruins Sanctuary", "file": "scenes/oasis-ruins-sanctuary.json" },
+    "countryside-waterfall-village": {
+      "label": "Countryside Waterfall Village",
+      "file": "scenes/countryside-waterfall-village.json"
+    },
+    "fantasy-tea-garden": { "label": "Fantasy Tea Garden", "file": "scenes/fantasy-tea-garden.json" },
+    "frostland-kingdom": { "label": "Frostland Kingdom", "file": "scenes/frostland-kingdom.json" },
+    "pastel-french-garden": { "label": "Pastel French Garden", "file": "scenes/pastel-french-garden.json" },
+    "golden-oasis": { "label": "Golden Oasis", "file": "scenes/golden-oasis.json" },
+    "enchanted-twilight-forest": {
+      "label": "Enchanted Twilight Forest",
+      "file": "scenes/enchanted-twilight-forest.json"
+    },
+    "mossy-sanctuary": { "label": "Mossy Sanctuary", "file": "scenes/mossy-sanctuary.json" },
+    "ember-valley": { "label": "Ember Valley", "file": "scenes/ember-valley.json" },
+    "alien-lunar-garden": { "label": "Alien Lunar Garden", "file": "scenes/alien-lunar-garden.json" },
+    "clockwork-botanical-garden": {
+      "label": "Clockwork Botanical Garden",
+      "file": "scenes/clockwork-botanical-garden.json"
+    },
+    "crystal-cavern": { "label": "Crystal Cavern", "file": "scenes/crystal-cavern.json" }
+  }
+}

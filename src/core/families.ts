@@ -7,6 +7,7 @@ import type { Content, FamilyDefT } from './schema.ts';
 import { physicalMotion } from './physical.ts';
 import { restPose, sampleClip, type Pose } from './anim.ts';
 import { footReach, gaitReach } from './gait.ts';
+import { creatureDesignScale } from './creatureDesign.ts';
 
 /** The preview states every family can be posed in without the Animator (Studio preview, review sheets). */
 export const PREVIEW_STATES = ['idle', 'walk', 'turn', 'hop', 'sleep', 'interact', 'happy'] as const;
@@ -34,12 +35,13 @@ export interface FamilyMotion {
 export function familyMotion(c: Pick<Content, 'families' | 'creature'>, species: string): FamilyMotion {
   const f = familyDef(c, species);
   const m = c.creature.motion;
+  const scale = creatureDesignScale(c, species);
   return {
     walkSpeed: m.walkSpeed * f.speed.walk,
     hopHeight: m.hopHeight * f.speed.hop,
     turnRate: m.turnRate * f.speed.turn,
-    radius: f.collider.radius,
-    height: f.collider.height,
+    radius: f.collider.radius * scale,
+    height: f.collider.height * scale,
   };
 }
 
@@ -73,6 +75,15 @@ export function variantRarity(c: Pick<Content, 'families' | 'creature'>, species
  * set is still provisional) keeps its whole pool - `rollColor` already ignores a filter that would empty it, so
  * existing egg behaviour for those species is unchanged.
  */
+/**
+ * Paid-pool filter: ALWAYS returns a predicate (never undefined), so a family with only provisional variants
+ * yields an empty eligible pool instead of falling back to its full artwork set. Use for eggs, hatching and
+ * paid colour rolls; legacy display helpers may keep using approvedVariantFilter with fallback.
+ */
+export function strictApprovedVariantFilter(pool: Record<string, { approval?: 'approved' | 'provisional' }>): (id: string) => boolean {
+  return (id) => pool[id]?.approval === 'approved';
+}
+
 export function approvedVariantFilter(pool: Record<string, { approval?: 'approved' | 'provisional' }>): ((id: string) => boolean) | undefined {
   const entries = Object.entries(pool);
   if (!entries.some(([, v]) => v.approval !== undefined)) return undefined;

@@ -1,0 +1,18 @@
+{
+  "ui.reveal.hatch.aria": "ไข่กำลังฟักออกมา",
+  "ui.reveal.hatch.newFriend": "เพื่อนใหม่!",
+  "ui.reveal.hatch.detail": "{variant}{first, select, yes { · ลุคแรกที่ได้พบ} other {}}",
+  "ui.reveal.hatch.newLook": "ลุคใหม่",
+  "ui.reveal.hatch.hello": "ไปทักทาย",
+  "ui.reveal.hatch.resting": "ตอนนี้ {name} กำลังพักอยู่ วางแผ่นพื้นเพิ่มในที่ดินที่ปลดล็อกเพื่อเพิ่มความจุสัตว์เลี้ยง",
+  "ui.reveal.hatch.skipAria": "ข้ามไปพบเพื่อนใหม่เลย",
+  "ui.reveal.greeting.even": "{name}… {name} {emote}",
+  "ui.reveal.greeting.odd": "{name}เอ๊ย! {emote}",
+  "ui.reveal.greeting.fallbackName": "ตัวน้อย",
+  "ui.reveal.emote.0": "…งืด ๆ!",
+  "ui.reveal.emote.1": "เจี๊ยบ ๆ!",
+  "ui.reveal.emote.2": "*ดุ๊กดิ๊กดีใจ*",
+  "ui.reveal.emote.3": "หืม! กลิ่นใหม่นี่นา!",
+  "ui.reveal.emote.4": "หยาดน้ำค้างเหรอ? ของเราหรือเปล่า?",
+  "ui.reveal.emote.5": "โอ๊ะ! สวัสดี สวัสดี!"
+}

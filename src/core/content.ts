@@ -1,3 +1,4 @@
+import registry from '../../content/registry.json' with { type: 'json' };
 /**
  * Content registry: where each canonical section lives on disk and how it is parsed.
  * Used identically by the runtime, the Studio, Electron and the CLI tools.
@@ -5,24 +6,10 @@
 import { z } from 'zod';
 import { SECTION_SCHEMAS, type Content, type SectionKey } from './schema.ts';
 
-export const CONTENT_FILES: Record<SectionKey, string> = {
-  standards: 'standards.json',
-  palette: 'palette.json',
-  materials: 'materials.json',
-  tiles: 'tiles.json',
-  objects: 'objects.json',
-  scene: 'scenes/forest-glade.json',
-  creature: 'creatures/curlet.json',
-  animation: 'creatures/curlet.anim.json',
-  behavior: 'creatures/curlet.behavior.json',
-  environment: 'environment.json',
-  economy: 'economy.json',
-  collection: 'collection.json',
-  families: 'creatures/families.json',
-  desktop: 'desktop.json',
-  techniques: 'techniques.json',
-  skills: 'skills.json',
-};
+const sectionFiles: Record<SectionKey, string | null> = registry.sections;
+export const CONTENT_FILES = Object.fromEntries(Object.entries(sectionFiles).map(([key, file]) => [
+  key, key === 'scene' ? registry.habitats[registry.defaultScene as keyof typeof registry.habitats].file : file!,
+])) as Record<SectionKey, string>;
 
 export const SECTION_KEYS = Object.keys(CONTENT_FILES) as SectionKey[];
 
@@ -78,15 +65,8 @@ export function parseContent(raw: Partial<Record<SectionKey, unknown>>): {
   return { content: issues.length ? null : (out as Content), issues };
 }
 
-export const HABITAT_SCENES = {
-  'forest-glade': { label: "Curlet's Secret Garden", file: 'scenes/forest-glade.json' },
-  'moonbell-springs': { label: 'Moonbell Springs', file: 'scenes/moonbell-springs.json' },
-  'sakura-retreat': { label: 'Sakura Retreat', file: 'scenes/sakura-retreat.json' },
-  'autumn-hollow': { label: 'Autumn Hollow', file: 'scenes/autumn-hollow.json' },
-  'coral-lagoon': { label: 'Coral Lagoon', file: 'scenes/coral-lagoon.json' },
-  'frostveil-village': { label: 'Frostveil Village', file: 'scenes/frostveil-village.json' },
-  'sunbloom-desert': { label: 'Sunbloom Desert', file: 'scenes/sunbloom-desert.json' },
-} as const;
+export const HABITAT_SCENES = registry.habitats;
+export const DEFAULT_HABITAT = registry.defaultScene;
 export type HabitatSceneId = keyof typeof HABITAT_SCENES;
 
 export function sceneFileFor(sceneId: string | null | undefined): string {

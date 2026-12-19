@@ -79,6 +79,7 @@ export class LitterLift {
     this.budget = Math.min(2, this.budget + cfg.liftPerSecond * dt);
     const all = surface.cells, n = all.length, d = surface.data;
     if (!n || this.budget < 1) return 0;
+    this.cursor %= n;
     let lifted = 0;
     const room = 1 - cfg.liftThreshold;
     for (let k = 0; k < Math.min(cells, n) && this.budget >= 1; k++) {

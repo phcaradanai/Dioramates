@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { CreatureDefT } from '../core/schema.ts';
 import type { Pose } from '../core/anim.ts';
+import { proceduralCurletDesignScale } from '../core/creatureDesign.ts';
 import type { CreatureMaterials } from './materials.ts';
 import { bakeAO, bladeGeo, ensureColor, mergeAll, setSway, sphereGeo, torusGeo } from './geometry.ts';
 import { setAoRole } from './ao.ts';
@@ -178,7 +179,7 @@ export class CurletRig implements CreatureRig {
   readonly budWorld = new THREE.Vector3();
   /** body height in world units (the rig's own `height` is in rig space, before `def.scale`) */
   get worldHeight(): number {
-    return this.height * this.def.scale;
+    return this.height * this.root.scale.y;
   }
   readonly headWorld = new THREE.Vector3();
   /** belly patch mesh of the current build (a coat clone rides on it), null when the species has none */
@@ -191,7 +192,15 @@ export class CurletRig implements CreatureRig {
   private coatClones: THREE.Material[] = [];
   private pattern?: CoatPattern;
 
-  constructor(def: CreatureDefT, mats: CreatureMaterials, blobMaterial: THREE.Material, pattern?: CoatPattern) {
+  /** How big the soft contact shadow is against its authored size (environment.vfx.contactShadow.footScale). */
+  private footScale(): number {
+    return (this.blob.material as THREE.Material).userData.footScale ?? 1;
+  }
+
+  private readonly designCore?: number;
+
+  constructor(def: CreatureDefT, mats: CreatureMaterials, blobMaterial: THREE.Material, pattern?: CoatPattern, designCore?: number) {
+    this.designCore = designCore;
     this.def = def;
     this.mats = mats;
     this.pattern = pattern;
@@ -310,7 +319,7 @@ export class CurletRig implements CreatureRig {
     this.ry = d.body.height / (2 - 0.82 * flat);
     this.yOffset = (1 - 0.82 * flat) * this.ry;
     this.height = d.body.height;
-    this.root.scale.setScalar(d.scale);
+    this.root.scale.setScalar(d.scale * (this.designCore === undefined ? 1 : proceduralCurletDesignScale(d, this.designCore)));
     const bodyGeo = prep(sphereGeo(this.rx, this.ry, this.rz, { pear: d.body.pear, flat }, d.body.segments));
     bodyGeo.translate(0, this.yOffset, 0);
     bakeAO(bodyGeo, 0.22, 0.35);
@@ -455,7 +464,7 @@ export class CurletRig implements CreatureRig {
     this.halo.visible = false;
     setAoRole(this.halo, 'skip');
 
-    this.blob.scale.set(this.rx * 1.25, 1, this.rz * 1.25);
+    this.blob.scale.set(this.rx * 1.25 * this.footScale(), 1, this.rz * 1.25 * this.footScale());
     this.haloMat.uniforms.uColor.value.copy(this.mats.bud.color);
     this.budLight.color.copy(this.mats.bud.color);
     this.updateCurl(d.curl.rest, 0, 0);
@@ -686,7 +695,7 @@ export class CurletRig implements CreatureRig {
     this.root.localToWorld(this.headWorld);
     // contact shadow shrinks while airborne
     const bs = 1 - Math.min(0.6, lift * 1.6);
-    this.blob.scale.set(this.rx * 1.25 * bs, 1, this.rz * 1.25 * bs);
+    this.blob.scale.set(this.rx * 1.25 * bs * this.footScale(), 1, this.rz * 1.25 * bs * this.footScale());
   }
 
   /** Where a foot is in the world right now (diagnostics and the motion strip: the planted-foot check reads this). */

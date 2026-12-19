@@ -88,6 +88,11 @@ A gain is only claimed with its metric, its tiers and its method (ADR 0019). The
 - [ ] `npm run check` passes: typecheck, validation, canonical formatting, generated schemas, Bible sync, tests.
 - [ ] No literal colours, no unknown references, no validator errors; warnings explained.
 - [ ] Numbers live in content; the Bible chapter's generated block shows them.
+- [ ] **Localization:** every player-facing name, description, line and UI string added or changed has complete Thai
+  (`th-TH`) and English (`en-US`) catalog copy, explicit stable localization keys in the definition (`nameKey`,
+  `descriptionKey`, …), valid interpolation/ICU parameters and no hardcoded player-facing text. `npm run i18n:extract`,
+  `npm run i18n:check` (inside `npm run check`) and `npm run i18n:report` pass/are refreshed. Neither translation
+  existence nor automated parity is human linguistic or visual approval: record those human review steps separately.
 
 **A tile type**
 
@@ -118,6 +123,69 @@ A gain is only claimed with its metric, its tiers and its method (ADR 0019). The
 **A standard change**
 
 - [ ] Proposed as a candidate with screenshots; approved by a human; never edited in place after approval.
+
+**A player-facing feature or content item (localization Definition of Done)**
+
+- [ ] Every player-visible surface is catalog-driven in both Thai and English: headings, buttons, tabs, tooltips,
+  `title`/aria-label, toasts, dialogs, empty/loading/error/recovery copy, tray and native Electron dialogs, content
+  names/descriptions, gacha/shop/reward text, dialogue, events, achievements and player-facing diagnostics. Only
+  approved brand/canonical/acronym or developer-only literals are exempt.
+- [ ] Copy uses semantic keys, named parameters and locale-aware plural/format helpers — whole sentences, never
+  concatenated translated fragments. Translated display text is not used as an identifier, save field, branch or lookup;
+  new dynamic data carries stable IDs or structured message refs, with legacy text still readable.
+- [ ] Thai copy follows [the Localization Standard](../docs/localization/LOCALIZATION_STANDARD.md) and
+  [GLOSSARY.md](../docs/localization/GLOSSARY.md): warm original Thai voice, consistent terminology, natural word order,
+  classifiers/plurals, preserved canonical identities and emotional nuance. Thai fits Mini/Standard/Max, tooltips,
+  buttons/chips and error states without clipping vowels/tone marks, overlap, unreadable size or truncation.
+- [ ] Language switching is immediate and reactive without world rebuild, restart or save mutation; preference persists
+  in shell settings; first-launch system detection and English fallback work; native endonyms are shown.
+- [ ] Typography uses the locally bundled Thai face (or an explicitly evaluated/licensed addition) with Thai-only
+  overrides; offline rendering, mixed Thai/English and Thai name input are verified. New Canvas/Three.js/texture text
+  needs an equivalent Thai-capable path and evidence.
+- [ ] Automated gates pass: `npm run check` including `i18n:check`, relevant locale/content/shell tests, and real
+  Electron English regression checks. Real rendered Thai + English screenshots cover affected sizes/modes (normal,
+  minimum, compact idle/Companion, expanded world, relevant scaling) and the surfaces in
+  [VISUAL_VERIFICATION.md](../docs/localization/VISUAL_VERIFICATION.md).
+- [ ] Human review status is explicit: Thai linguistic review and visual acceptance remain pending/recorded separately
+  from automated results; do not mark content or translations approved because coverage is 100%.
+
+**Persistent player data, updates and release candidates (PLAYER PROGRESSION IS SACRED)**
+
+- [ ] Read and follow the [Save and Release Standard](../docs/persistence/SAVE_AND_RELEASE_STANDARD.md) and
+  [ADR 0070](decisions/0070-persistence-release-architecture.md). Player-owned state is persisted from the actual
+  implemented save contract; no transient renderer/world objects are serialized and no gameplay is invented.
+- [ ] Any new persisted field is added to the versioned envelope/payload contract with additive defaults, runtime
+  normalization, round-trip and migration tests. Stable IDs — never translated names, labels, positions or indices — are
+  the identity; renames/removals keep ownership or use an explicit human-approved mapping/migration with no silent
+  deletion or rarity change.
+- [ ] Any save-shape change bumps the save schema version independently of the app SemVer and automatically-generated
+  content digest; all older supported versions have a deterministic, validated, grant-free sequential migration with
+  pre-migration backup, failure preservation and idempotent retry tests. A newer-schema save is protected by a localized
+  retry/update screen and is never quarantined or overwritten; a fresh profile is offered only after verified quarantine
+  of an unreadable primary and explicit player confirmation.
+- [ ] Value commands/offline grants keep commit-before-acknowledgement; other changes are debounced/periodic, never
+  serialized per frame. Writes are atomic, backups rotating and bounded (last-good, checkpoints, daily, pre-migration,
+  pre-update, pre-import), corrupt bytes are preserved, recovery picks the newest valid compatible copy and tells the
+  player in Thai and English, and no recovery path silently resets.
+- [ ] Offline progression, receipts, currency, creatures, habitat/ownership, memories and settings survive legacy
+  migration, export/import, restart, upgrade, uninstall/reinstall and interrupted saves. Compensation/conversions (if
+  ever approved) are explicit, versioned, audited and non-duplicating; install/migration time is never creation time.
+- [ ] Portable exports contain only strict backup metadata + save data + embedded verified snapshot pictures (no logs,
+  secrets, shell settings or machine paths); imports validate size/schema/integrity, require explicit confirmation,
+  keep a pre-import/quarantine copy, preserve the existing save on failure and continue the imported identity/revision.
+  Never describe local saves as tamper-proof or as cloud sync.
+- [ ] App version is `package.json` SemVer only and agrees across Electron, PE metadata, installer artifact, tray
+  tooltip/menu/dialog, About & Updates, release manifest and release notes. Tray and About show only real capabilities;
+  new Thai/English copy passes `i18n:check` and has recorded human-review status (not claimed approved).
+- [ ] `npm run check` and the persistence/performance microbenchmark are green. The real production pipeline produces
+  the NSIS installer; `npm run release:check` records manifest/notes/artifact facts truthfully (including `NotSigned`
+  and unconfigured online feed status). Real installed verification covers clean install/relaunch, in-place upgrade,
+  legacy-save migration, corrupt-primary recovery, uninstall-preserve + reinstall-recover and interrupted save using
+  isolated test profiles — never a real player/developer production save. If real install testing is unavailable it is
+  a release blocker, not a pass.
+- [ ] Full FPS/soak evidence for the candidate is either recorded or explicitly listed as an open release-readiness item;
+  persistence microbenchmarks/backup bounds are not presented as an FPS claim. Signing credentials, hosted update feed
+  and any online self-service update are tracked as separate blockers/setup, never fabricated.
 
 ## Files and formats
 

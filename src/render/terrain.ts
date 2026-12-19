@@ -8,13 +8,16 @@
  */
 import * as THREE from 'three';
 import type { Content } from '../core/schema.ts';
+import { owningHabitat } from '../core/worldLayout.ts';
 import { atmosphereFloating } from '../core/atmosphere.ts';
 import { type ResolvedTile, cellCenterLocal, cellSize, rotateLocal, waterOpenEdges, waterRect } from '../core/tiles.ts';
 import { pondProfile, tileWaterLayout, type Rect2D, type TileWaterLayout } from '../core/physical.ts';
 import { Rng, hashString } from '../core/rng.ts';
+import { terrainMaterialKey, tintTerrainVertices } from './terrainFinish.ts';
 import { bakeAO, discGeo, ensureColor, mergeAll, roundedBoxGeo, roundedRectHole, roundedRectPath, setSway, softSlab } from './geometry.ts';
 import type { MaterialLibrary } from './materials.ts';
 import { CAUSTIC_DEFAULTS, ICE_DEFAULTS, WaterSurface, type WaterParams } from './water.ts';
+import { buildLavaSurface, hexToUnit, lavaColors, lavaOpenSides, lavaRect, type LavaSurface } from './lava.ts';
 
 export interface TileView {
   id: string;
@@ -22,6 +25,8 @@ export interface TileView {
   /** meshes used for picking the tile in the Studio */
   pickables: THREE.Mesh[];
   water?: WaterSurface;
+  /** animated lava surface of a closed lava pool (ADR 0078, provisional) */
+  lava?: LavaSurface;
 }
 
 function shapeRect(x0: number, z0: number, x1: number, z1: number, r: number): THREE.Shape {
@@ -113,6 +118,31 @@ function openAngleFor(open: TileWaterLayout['open']): number {
   return Math.PI / 2;
 }
 
+/**
+ * Four bank bands around a hole inside a tile cap (ADR 0078). An open side gets no band, so the water or lava reaches the
+ * seam and the neighbour continues it. Bands narrower than 4 cm are skipped.
+ */
+function capBandGeos(
+  half: number,
+  hole: { x0: number; z0: number; x1: number; z1: number },
+  open: { n: boolean; e: boolean; s: boolean; w: boolean },
+  thickness: number,
+  bevel: number,
+  creaseDeg: number,
+): THREE.BufferGeometry[] {
+  const out: THREE.BufferGeometry[] = [];
+  const bx0 = Math.max(-half, hole.x0), bz0 = Math.max(-half, hole.z0);
+  const bx1 = Math.min(half, hole.x1), bz1 = Math.min(half, hole.z1);
+  const band = (x0: number, z0: number, x1: number, z1: number) => {
+    if (x1 - x0 > 0.04 && z1 - z0 > 0.04) out.push(softSlab(shapeRect(x0, z0, x1, z1, 0.04), thickness, bevel, creaseDeg));
+  };
+  if (!open.n) band(-half, -half, half, bz0);
+  if (!open.s) band(-half, bz1, half, half);
+  if (!open.w) band(-half, bz0, bx0, bz1);
+  if (!open.e) band(bx1, bz0, half, bz1);
+  return out;
+}
+
 function shelfSlabsForRect(
   outer: Rect2D,
   inner: Rect2D,
@@ -136,13 +166,14 @@ function shelfSlabsForRect(
   return out;
 }
 
-export function waterParams(content: Content, lib: MaterialLibrary): WaterParams {
+export function waterParams(content: Content, lib: MaterialLibrary, tileId?: string): WaterParams {
   const w = content.environment.vfx.water;
   // A habitat may carry its own atmosphere profile (H03 Autumn Hollow): season look and water/debris values live in
   // the scene file and override only this world's copy, leaving the shared environment content untouched.
   const atmo = content.scene.atmosphere;
   const floating = atmosphereFloating(content.environment.vfx.floating, atmo);
-  const ow = atmo?.water;
+  const local = tileId ? content.scene.waterByHabitat?.[owningHabitat(content, tileId)] : undefined;
+  const ow = local ?? atmo?.water;
   const frozen = ow?.frozen === true;
   return {
     shallow: lib.color(ow?.shallow ?? w.shallow),
@@ -157,10 +188,12 @@ export function waterParams(content: Content, lib: MaterialLibrary): WaterParams
     waveScale: ow?.waveScale ?? w.waveScale,
     rippleStrength: ow?.rippleStrength ?? w.rippleStrength,
     // Opt-in procedural caustic light network (H04+). Omitted strength = 0, so older scenes render unchanged.
+    radiance: ow?.radiance ?? 0,
     causticStrength: ow?.causticStrength ?? 0,
     causticScale: ow?.causticScale ?? CAUSTIC_DEFAULTS.scale,
     causticSpeed: ow?.causticSpeed ?? CAUSTIC_DEFAULTS.speed,
     causticTint: lib.color(ow?.causticTint ?? CAUSTIC_DEFAULTS.tint, CAUSTIC_DEFAULTS.fallbackTint),
+    ...(ow?.drift ? { drift: { ...ow.drift } } : {}),
     layers: w,
     floating,
     leafColors: floating.leafColors.map((c) => lib.color(c)),
@@ -181,6 +214,11 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
   const pond = pondProfile(std);
   const geoStd = content.standards.geometry;
   const type = content.tiles.types[t.typeId];
+  const recipe = (key: string) => terrainMaterialKey(content, t, key, world.materials);
+  const capKey = recipe(type.cap), bodyKey = recipe(type.body), shelfKey = recipe('sand');
+  const capFinish = lib.resolveDef(capKey).terrainFinish;
+  const bodyFinish = lib.resolveDef(bodyKey).terrainFinish;
+  const shelfFinish = lib.resolveDef(shelfKey).terrainFinish;
   const S = std.size - std.gap;
   const half = S / 2;
   const cs = cellSize(content.standards);
@@ -199,16 +237,20 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     rect = { x0: (wr.c0 - n / 2) * cs, z0: (wr.r0 - n / 2) * cs, x1: (wr.c1 + 1 - n / 2) * cs, z1: (wr.r1 + 1 - n / 2) * cs };
   }
   const grow = (g: number) => (rect ? { x0: rect.x0 - g, z0: rect.z0 - g, x1: rect.x1 + g, z1: rect.z1 + g } : null);
+  // a closed lava pool is cut out of the cap like a pond (lava never counts as water)
+  const lava = rect ? null : lavaRect(t.cells, n, cs);
 
   // ── cap
   const capThickness = std.capThickness + (wl ? pond.capExtra : 0);
   const capGeos: THREE.BufferGeometry[] = [];
-  if (!wl || !wl.isOpen) {
+  const lavaSides = lava ? lavaOpenSides(t.cells) : null;
+  if (lava && lavaSides && (lavaSides.n || lavaSides.e || lavaSides.s || lavaSides.w)) {
+    // lava joined to a neighbour (ADR 0078): bank bands around the pool; open sides stay bare so the lava reaches the seam
+    capGeos.push(...capBandGeos(half, { x0: lava.x0 - bankOuter, z0: lava.z0 - bankOuter, x1: lava.x1 + bankOuter, z1: lava.z1 + bankOuter }, lavaSides, capThickness, std.capBevel, geoStd.creaseAngleDeg));
+  } else if (!wl || !wl.isOpen) {
     const capShape = shapeRect(-half, -half, half, half, std.cornerRadius);
-    if (rect) {
-      const h = grow(bankOuter)!;
-      capShape.holes.push(holeRect(h.x0, h.z0, h.x1, h.z1, Math.min(0.32, (h.x1 - h.x0) / 2)));
-    }
+    const pit = rect ? grow(bankOuter)! : lava ? { x0: lava.x0 - bankOuter, z0: lava.z0 - bankOuter, x1: lava.x1 + bankOuter, z1: lava.z1 + bankOuter } : null;
+    if (pit) capShape.holes.push(holeRect(pit.x0, pit.z0, pit.x1, pit.z1, Math.min(0.32, (pit.x1 - pit.x0) / 2)));
     capGeos.push(softSlab(capShape, capThickness, std.capBevel, geoStd.creaseAngleDeg));
   } else if ((wl.open.n && wl.open.s) || (wl.open.w && wl.open.e)) {
     // Through-stream (two opposite edges open): two clean rounded side-bank slabs.
@@ -222,6 +264,10 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
       if (nh > 0.08) capGeos.push(softSlab(shapeRect(-half, -half, half, c.z0, Math.min(std.cornerRadius, nh * 0.42)), capThickness, std.capBevel, geoStd.creaseAngleDeg));
       if (sh > 0.08) capGeos.push(softSlab(shapeRect(-half, c.z1, half, half, Math.min(std.cornerRadius, sh * 0.42)), capThickness, std.capBevel, geoStd.creaseAngleDeg));
     }
+  } else if (Number(wl.open.n) + Number(wl.open.e) + Number(wl.open.s) + Number(wl.open.w) >= 2 && rect) {
+    // Corner of a connected lake (two adjacent open sides, ADR 0078): four bank bands around the water hole. Open sides
+    // get no cap, so the water reaches the seam and the neighbour continues it.
+    capGeos.push(...capBandGeos(half, grow(bankOuter)!, wl.open, capThickness, std.capBevel, geoStd.creaseAngleDeg));
   } else {
     // Single open edge (spring_source or pond_inlet): canonical North-open rounded U/crescent slab rotated to match.
     const isBasin = wl.shape === 'basin' && wl.capRects.length > 1;
@@ -240,14 +286,37 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
   for (const g of capGeos) {
     ensureColor(g);
     bakeAO(g, 0.12, geoStd.vertexAO.downFacing);
+    tintTerrainVertices(g, t, capFinish);
     setSway(g, 0);
   }
-  const cap = new THREE.Mesh(mergeAll(capGeos), lib.get(world.materials?.[type.cap] ?? type.cap));
+  const cap = new THREE.Mesh(mergeAll(capGeos), lib.get(capKey));
   cap.castShadow = true;
   cap.receiveShadow = true;
   cap.name = 'cap';
   group.add(cap);
   pickables.push(cap);
+
+  // closed lava pool: a dark basalt bed under an animated lava surface at the water level
+  let lavaView: LavaSurface | undefined;
+  if (lava) {
+    // the bed grows past closed borders only; an open border meets the neighbour's bed at the seam exactly
+    const lo = lavaSides ?? { n: false, e: false, s: false, w: false };
+    const bedGeo = softSlab(
+      shapeRect(lo.w ? lava.x0 : lava.x0 - 0.04, lo.n ? lava.z0 : lava.z0 - 0.04, lo.e ? lava.x1 : lava.x1 + 0.04, lo.s ? lava.z1 : lava.z1 + 0.04, 0.12),
+      pond.bedThickness, 0.015, geoStd.creaseAngleDeg,
+    );
+    bedGeo.translate(0, pond.bedTop, 0);
+    ensureColor(bedGeo);
+    const bedCol = bedGeo.attributes.color as THREE.BufferAttribute;
+    const [bedR, bedG, bedB] = hexToUnit(content.palette.colors.lava_bed.hex);
+    for (let i = 0; i < bedCol.count; i++) bedCol.setXYZ(i, bedR, bedG, bedB);
+    const bed = new THREE.Mesh(bedGeo, lib.get('soil'));
+    bed.receiveShadow = true;
+    bed.name = 'lava-bed';
+    group.add(bed);
+    lavaView = buildLavaSurface(lava, -std.waterDepth, lavaColors(content.palette.colors));
+    group.add(lavaView.mesh);
+  }
 
   // ── body: soil block down to the shared base plane (recessed beneath open-edge water channels)
   const bodyBottom = -std.baseDepth - t.origin[1];
@@ -269,8 +338,9 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
   for (const g of bodyGeos) {
     ensureColor(g);
     bakeAO(g, content.standards.geometry.vertexAO.ground * 0.9, 0.2);
+    tintTerrainVertices(g, t, bodyFinish);
   }
-  const body = new THREE.Mesh(mergeAll(bodyGeos), lib.get(world.materials?.[type.body] ?? type.body));
+  const body = new THREE.Mesh(mergeAll(bodyGeos), lib.get(bodyKey));
   body.castShadow = true;
   body.receiveShadow = true;
   body.name = 'body';
@@ -288,7 +358,8 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     shelfGeo.translate(0, pond.shelfTop, 0);
     ensureColor(shelfGeo);
     bakeAO(shelfGeo, 0.25, 0.3);
-    const shelf = new THREE.Mesh(mergeAll([shelfGeo]), lib.get('sand'));
+    tintTerrainVertices(shelfGeo, t, shelfFinish);
+    const shelf = new THREE.Mesh(mergeAll([shelfGeo]), lib.get(shelfKey));
     shelf.receiveShadow = true;
     shelf.castShadow = true;
     shelf.name = 'shelf';
@@ -300,7 +371,7 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     ensureColor(bedGeo);
     const bedCol = bedGeo.attributes.color as THREE.BufferAttribute;
     for (let i = 0; i < bedCol.count; i++) bedCol.setXYZ(i, 0.62, 0.62, 0.62);
-    const bed = new THREE.Mesh(mergeAll([bedGeo]), lib.get('sand'));
+    const bed = new THREE.Mesh(mergeAll([bedGeo]), lib.get(shelfKey));
     bed.receiveShadow = true;
     bed.name = 'bed';
     group.add(bed);
@@ -323,7 +394,7 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
         radius: Math.min(0.26, (inner.x1 - inner.x0) / 2),
         y: t.origin[1] - std.waterDepth,
       },
-      waterParams(content, lib),
+      waterParams(content, lib, t.id),
       world.uniforms,
     );
     group.add(water.mesh);
@@ -342,7 +413,8 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
       shelfGeo.translate(0, pond.shelfTop, 0);
       ensureColor(shelfGeo);
       bakeAO(shelfGeo, 0.25, 0.3);
-      const shelf = new THREE.Mesh(shelfGeo, lib.get('sand'));
+      tintTerrainVertices(shelfGeo, t, shelfFinish);
+      const shelf = new THREE.Mesh(shelfGeo, lib.get(shelfKey));
       shelf.receiveShadow = true;
       shelf.castShadow = true;
       shelf.name = 'shelf';
@@ -360,14 +432,17 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     ensureColor(bedGeo);
     const bedCol = bedGeo.attributes.color as THREE.BufferAttribute;
     for (let i = 0; i < bedCol.count; i++) bedCol.setXYZ(i, 0.62, 0.68, 0.72);
-    const bed = new THREE.Mesh(bedGeo, lib.get('sand'));
+    const bed = new THREE.Mesh(bedGeo, lib.get(shelfKey));
     bed.receiveShadow = true;
     bed.name = 'bed';
     group.add(bed);
 
     // Continuous water plane
     let wGeo: THREE.BufferGeometry;
-    if ((wl.open.n && wl.open.s) || (wl.open.w && wl.open.e)) {
+    // A straight channel, or a corner of a connected lake (two adjacent open sides, ADR 0078): the rectangle already
+    // reaches every open border, so it is the water plane. Only a single open side uses the inlet outline below.
+    const openCount = Number(wl.open.n) + Number(wl.open.e) + Number(wl.open.s) + Number(wl.open.w);
+    if ((wl.open.n && wl.open.s) || (wl.open.w && wl.open.e) || openCount >= 2) {
       const m = wl.meshRects[0];
       wGeo = new THREE.ShapeGeometry(shapeRect(m.x0, m.z0, m.x1, m.z1, 0.02), 8);
       wGeo.rotateX(-Math.PI / 2);
@@ -391,7 +466,7 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     const pw = wl.primaryWater;
     const flowLocal = type.waterFlow ?? [0, 0];
     const flowWorld = rotateLocal(flowLocal[0], flowLocal[1], t.placement.rot);
-    const wp = waterParams(content, lib);
+    const wp = waterParams(content, lib, t.id);
     wp.flow = flowWorld;
     wp.openEdges = [wl.open.n ? 1 : 0, wl.open.e ? 1 : 0, wl.open.s ? 1 : 0, wl.open.w ? 1 : 0];
     wp.extraRects = wl.waterRects.slice(1).map((r) => ({
@@ -432,7 +507,7 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
         const px = THREE.MathUtils.clamp(lx + rng.range(-1, 1) * path.jitter, -half + rad + 0.04, half - rad - 0.04);
         const pz = THREE.MathUtils.clamp(lz + rng.range(-1, 1) * path.jitter, -half + rad + 0.04, half - rad - 0.04);
         g.translate(px, -path.height * 0.45, pz);
-        const m = rng.pick(path.materials);
+        const m = recipe(rng.pick(path.materials));
         (stones[m] ??= []).push(g);
       }
     }
@@ -444,7 +519,7 @@ export function buildTile(t: ResolvedTile, content: Content, lib: MaterialLibrar
     mesh.name = 'path';
     group.add(mesh);
   }
-  return { id: t.id, group, pickables, water };
+  return { id: t.id, group, pickables, water, lava: lavaView };
 }
 
 /**
@@ -462,7 +537,8 @@ export function buildSeams(tiles: ResolvedTile[], content: Content, lib: Materia
   const pond = pondProfile(std);
   const bodyTop = (t: ResolvedTile) => {
     const oe = waterOpenEdges(t.cells);
-    if (oe.n || oe.e || oe.s || oe.w) return t.origin[1] + pond.bedTop - pond.bedThickness;
+    const lo = lavaOpenSides(t.cells);
+    if (oe.n || oe.e || oe.s || oe.w || lo.n || lo.e || lo.s || lo.w) return t.origin[1] + pond.bedTop - pond.bedThickness;
     return t.origin[1] - (std.capThickness + (waterRect(t.cells) ? 0.12 : 0)) * 0.55;
   };
   const bottom = -std.baseDepth;
@@ -492,6 +568,7 @@ export function buildSeams(tiles: ResolvedTile[], content: Content, lib: Materia
 }
 
 export function disposeTile(v: TileView): void {
+  v.lava?.dispose();
   v.group.traverse((o) => {
     if ((o as THREE.Mesh).isMesh && o !== v.water?.mesh) (o as THREE.Mesh).geometry.dispose();
   });

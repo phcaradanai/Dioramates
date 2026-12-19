@@ -54,4 +54,45 @@ a `Date:` line and the sections Context, Decision, Consequences. The index below
 | [0042](0042-frostveil-village-winter-runtime.md) | Frostveil Village opt-in winter atmosphere, ceramic ice and one bounded hearth field | provisional technical candidate (art/content not approved) |
 | [0043](0043-sunbloom-desert-wind-sand.md) | Sunbloom Desert wind-shaped sand, bounded wind grains and shared warm-cloth sway | provisional technical candidate (art/content not approved) |
 | [0044](0044-spatial-integrity.md) | Spatial integrity: one placement path, one validator, derived ground anchors | implemented technical candidate; corrected layouts are provisional review candidates awaiting owner approval |
+| [0045](0045-save-v4-transaction-receipts.md) | Durable save receipts and commit-before-success acknowledgement | accepted (technical) |
+| [0046](0046-fail-closed-paid-reward-approval.md) | Fail-closed human-approval gates for paid random rewards | accepted (technical safety policy) |
+| [0047](0047-shadow-only-lighter-caster.md) | Shadow-only lighter caster for the heavy fidelity trees | provisional (technical; no art change) |
+| [0048](0048-lighter-display-candidate.md) | Reversible lighter display mesh for the heavy fidelity trees (candidate, off by default) | provisional candidate. Not enabled; the source-faithful mesh stays the default (ADR 0030). Enabling is an art-fidelity decision for the owner. |
+| [0049](0049-trial-reconciliation-c18.md) | Trial-profile Bible reconciliation — earning cap, memories, companion preset, legacy retirement | provisional, isolated trial profile only (`--trial=gacha` + isolated user profile). Not approved balance, art or release. Human decisions on wording, prices, blueprint rewards and final policy remain open. |
+| [0050](0050-desktop-startup-diagnostics-and-local-runtime.md) | Desktop startup diagnostics, normal-ACL local runtime and safe trial launcher | Accepted (engineering implementation; candidate unsigned, no release or art/economy approval implied) |
+| [0051](0051-separate-snapshot-media-store.md) | Separate bounded snapshot media store for desktop memories | Accepted (engineering implementation for the real desktop runtime; candidate still unsigned, no release/art approval implied) |
+| [0052](0052-fail-closed-rolled-rarity.md) | Fail closed on unavailable rolled rarity — no silent color substitution | Accepted (engineering correctness fix; shipping/trial behavior when data is complete is unchanged; candidate unsigned, no balance approval implied) |
+| [0053](0053-runtime-reference-board-separation.md) | Keep Studio reference-board images out of the desktop runtime build | Accepted (engineering bundle separation; no art/wording/balance approval implied; candidate unsigned) |
+| [0054](0054-v01-visual-recovery.md) | V01 visual & experience recovery (soft day grade, creature portraits, parked Secret Garden) | provisional (artistic: awaiting Human review); the technical choices are accepted |
+| [0055](0055-living-glade.md) | Living Glade | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0056](0056-glade-light-arc.md) | Forest Glade light arc (Art & Feeling First) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0057](0057-friend-greeting-readable-emotes.md) | Friend greeting and readable emotes (Art & Feeling First, slice 2) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0058](0058-glade-trodden-meadow.md) | Forest Glade trodden meadow (Art & Feeling First, slice 3) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0059](0059-glade-firefly-light-pools.md) | Forest Glade firefly light pools and visible fireflies (Art & Feeling First, slice 4) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0060](0060-body-form-signatures.md) | Body-form signatures (Art & Feeling First, slice 5) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0061](0061-forest-glade-sun-shafts.md) | Forest Glade sun shafts | Proposed 2026-12-18 · Pending human art approval. |
+| [0062](0062-silken-sun-rays.md) | Silken sun rays refinement | Proposed 2026-12-18 · Pending human art approval. Trial only; extends and supersedes the rendering details of [ADR 0061](0061-forest-glade-sun-shafts.md). No approved standard changes. |
+| [0063](0063-glade-dawn-mist.md) | Forest Glade dawn ground mist (Art & Feeling First, slice 6) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0064](0064-video-techniques-weather-water.md) | Techniques from three learning videos: storm, rainbow, moving lake (and why not the fluffy trees) | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0065](0065-wind-you-can-feel.md) | Wind you can feel in the Forest Glade | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0066](0066-capsule-reveal.md) | Capsule reveal timing | Proposed 2026-12-18 · Pending human art approval. |
+| [0067](0067-natural-terrain-finishes.md) | Natural terrain finishes across the habitats | Proposed 2026-12-18 · Pending human art approval. |
+| [0068](0068-living-world-samples.md) | Living World golden samples | Proposed 2026-12-18 · Pending Human Art Approval |
+| [0069](0069-localization-architecture.md) | Localization architecture — catalogs, typed engine, content keys and Thai typography | Accepted (engineering implementation) 2026-12-18. Thai linguistic polish and rendered visual quality |
+| [0070](0070-persistence-release-architecture.md) | Persistence, save versioning, installer and update boundary | Accepted (engineering implementation) 2026-12-18. Not a release approval, signature approval or publication |
+| [0071](0071-living-gardens.md) | Garden palettes and companion encounters | Proposed 2026-12-18 · Human art and Thai review pending |
+| [0072](0072-habitat-art-correction.md) | Each garden is built around its own owner tree and its own nine-tile layout | Proposed 2026-12-18 · candidate pending human art approval and native Thai review |
+| [0073](0073-shadow-map-atmospheric-sunlight.md) | Orbital sunlight and shadow-map scattering | Proposed. Technical trial and human review pending. |
+| [0074](0074-three-dimensional-solar-arc.md) | The artistic sun travels a three-dimensional arc over the habitat | Proposed 2026-12-19. Candidate pending human visual approval; supersedes the artistic-orbit part of ADR 0073. |
+| [0075](0075-dual-celestial-orbit.md) | The moon travels the sun's orbit, opposite it, through the same light and scattering pass | Proposed 2026-12-19. Candidate pending human visual approval; extends ADR 0074. |
+| [0076](0076-authoritative-world-expansion-tile-placement-and-monster-capacity.md) | Authoritative world expansion, tile ownership/placement and dynamic monster capacity | Accepted as binding Product Owner correction, 2026-12-19. Supersedes conflicting earlier interpretations of E01/E04 and the R05 trial plot/slot/edition model. Technical implementation on `fix/authoritative-world-capacity`; human Thai/visual acceptance remains a separate pending review (not an approval claim). |
+| [0077](0077-living-collectible-visual-direction.md) | Living Collectible Diorama visual direction (proposed standard, Sakura Retreat as benchmark) | Proposed 2026-12-19. Candidate pending human art direction approval. Nothing is approved; `approved/` and `assets/golden/` are unchanged. Supersedes nothing; extends chapters 02, 04, 05, 06, 07 and 16 with a visual-direction layer. |
+| [0078](0078-connected-fluid-bodies.md) | Connected fluid bodies, waterfalls and lava pools | Proposed trial (implementation in the `main` working tree, not yet committed). Not approved: human visual and art review, and native Thai review of the lava copy, are pending. Nothing in `approved/` or `assets/golden/` changed. ADR 0077 belongs to the parallel visual-direction work and is not affected. |
+| [0079](0079-shared-content-registry.md) | Shared content registry and synchronized Studio | Implemented for technical synchronization. Art and language approval remain human decisions. |
+| [0080](0080-creature-body-and-face-standards.md) | Creature body scale and facial standards | Proposed. Runtime implementation is available for human art review. |
+| [0081](0081-gameplay-camera-habitat-composition.md) | Habitat composition for the gameplay camera | Proposed art direction. Human visual review remains pending. |
+| [0082](0082-functional-habitat-orientation.md) | Functional habitat orientation | Proposed art direction. Human visual review remains pending. |
+| [0083](0083-targeted-camera-orientation.md) | Targeted fixed-camera orientation corrections | Proposed art direction. Human visual review remains pending. |
+| [0084](0084-tile-ownership-and-functional-orientation.md) | Tile ownership and functional orientation | Proposed. Runtime and visual evidence recorded, human review pending. |
+| [0085](0085-habitat-wildlife.md) | Habitat wildlife (dragonflies, frogs, bees) on the shared runtime | Proposed. Technical implementation and runtime evidence recorded for the Sakura Retreat benchmark. Human art review and any wildlife approval are pending. No art approval is implied. |
 <!-- bible:end adr-index -->

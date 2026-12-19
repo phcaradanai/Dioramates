@@ -1,0 +1,114 @@
+import { _electron } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { newSave } from '../../src/core/economy.ts';
+const ROOT = process.cwd();
+const OUT = path.join(ROOT, 'reports', 'production', 'r01-transactions');
+const VIS = path.join(OUT, 'visual');
+fs.mkdirSync(VIS, { recursive: true });
+const stage = path.join(os.tmpdir(), `pb-txn-stage-${Date.now()}`);
+const profile = path.join(stage, 'profile'); fs.mkdirSync(profile, { recursive: true });
+const low = spawnSync('icacls', [stage, '/setintegritylevel', '(OI)(CI)Low', '/T', '/Q'], { encoding: 'utf8', windowsHide: true });
+if (low.status !== 0) throw new Error('icacls failed: ' + low.stderr);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const report = { at: new Date().toISOString(), stage, runtime: 'Electron 45.7.0 dev runtime on built dist/, --no-sandbox, isolated Low-integrity stage profile', checks: [], shots: [], logs: [], interactions: [] };
+const check = (name, ok, detail) => { report.checks.push({ name, ok: !!ok, detail }); if (!ok) console.error('CHECK FAILED', name, JSON.stringify(detail)); };
+const primaryFile = path.join(profile, 'save.json');
+const backupFile = path.join(profile, 'save.backup.json');
+const json = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const viewOf = (page) => page.evaluate(() => window.pb.world.player.view());
+const summarize = (v) => ({ points: v.points, slots: v.incubatorSlots, eggs: v.eggs.length, creatures: v.creatures.length, rate: v.ratePerMinute });
+const shot = async (page, name) => { await sleep(250); const p = path.join(VIS, name + '.png'); await page.screenshot({ path: p }); report.shots.push(path.relative(ROOT, p)); };
+async function launch() {
+  const app = await _electron.launch({ args: ['.', '--no-sandbox'], cwd: ROOT, env: { ...process.env, PB_USER_DATA: profile }, timeout: 90000 });
+  const page = await app.firstWindow();
+  page.on('console', (m) => { if (m.type() === 'error') report.logs.push({ kind: 'console-error', text: m.text().slice(0, 600) }); });
+  page.on('pageerror', (e) => report.logs.push({ kind: 'pageerror', text: String(e).slice(0, 600) }));
+  await page.locator('#pb-ui .pb-pill').waitFor({ state: 'visible', timeout: 90000 });
+  await sleep(1800);
+  return { app, page };
+}
+const files = () => fs.readdirSync(profile).filter((f) => f.startsWith('save') && f.endsWith('.json')).sort();
+let app = null, page = null, pid = null;
+try {
+  // A real pre-v4 legacy save: shell loads raw v3 untouched; renderer migrates to v4 in memory.
+  const legacy = newSave(Date.now());
+  legacy.version = 3; delete legacy.transactions; legacy.points = 5000; legacy.lifetime = 5000; legacy.onboarding = 'done'; legacy.lastSeen = Date.now();
+  const legacyRaw = JSON.stringify(legacy, null, 2);
+  fs.writeFileSync(primaryFile, legacyRaw);
+  ({ app, page } = await launch());
+  pid = await app.evaluate(() => process.pid);
+  const before = await viewOf(page);
+  report.pre = { view: summarize(before), rendererVersion: await page.evaluate(() => window.pb.world.ledger.state.version), diskVersion: json(primaryFile).version, diskHasTransactions: 'transactions' in json(primaryFile) };
+  check('shell loads raw legacy v3 save untouched while renderer migrates in memory to v4', report.pre.diskVersion === 3 && !report.pre.diskHasTransactions && report.pre.rendererVersion === 4 && before.points === 5000, report.pre);
+  await page.locator('#pb-ui .pb-dock').getByRole('button', { name: 'Shop', exact: true }).click();
+  await page.locator('#pb-ui .pb-sheet').waitFor({ state: 'visible', timeout: 10000 }); await sleep(350);
+  const eggRow = page.locator('#pb-ui .pb-sheet [data-shop-key="egg:meadow_egg"]');
+  await eggRow.waitFor({ state: 'visible', timeout: 10000 });
+  const eggItem = before.shop.find((i) => i.key === 'egg:meadow_egg');
+  const eggBtn = eggRow.locator('button.pb-buy'); report.eggButtonBefore = await eggBtn.innerText();
+  check('Shop renders the real purchase action for Meadow Egg with enough dew', await eggBtn.isEnabled() && eggItem && !eggItem.locked, { button: report.eggButtonBefore, item: eggItem });
+  const clickAt = Date.now();
+  await eggBtn.click();
+  // No polling for a save: the click handler can only show success after the synchronous commit has returned.
+  const diskAfterEgg = json(primaryFile);
+  const liveAfterEgg = await viewOf(page);
+  const receiptEgg = diskAfterEgg.transactions?.receipts?.at(-1);
+  report.afterEgg = { latencyMs: Date.now() - clickAt, view: summarize(liveAfterEgg), diskVersion: diskAfterEgg.version, points: diskAfterEgg.points, eggs: diskAfterEgg.incubator.eggs.length, receipt: receiptEgg, toast: await page.locator('#pb-ui .pb-sheet .pb-inline-toast').innerText().catch(() => ''), backupEqualsRawLegacy: fs.existsSync(backupFile) && fs.readFileSync(backupFile, 'utf8') === legacyRaw };
+  report.interactions.push({ action: 'real click: buy Meadow Egg', ...report.afterEgg });
+  check('real UI purchase: primary save is already durable v4 immediately after click', diskAfterEgg.version === 4 && diskAfterEgg.points === 5000 - eggItem.cost && diskAfterEgg.incubator.eggs.length === 1 && liveAfterEgg.points === diskAfterEgg.points && liveAfterEgg.eggs.length === 1, report.afterEgg);
+  check('committed receipt is stored atomically with the purchase', receiptEgg?.kind === 'buy' && receiptEgg?.fingerprint === 'buy:["egg:meadow_egg"]' && receiptEgg?.result?.ok === true && /^auto:/.test(receiptEgg?.opId), receiptEgg);
+  check('first migrated v4 write rotates the raw legacy v3 save byte-for-byte into backup', report.afterEgg.backupEqualsRawLegacy && fs.readdirSync(profile).filter((f) => f.endsWith('.tmp')).length === 0, { files: files(), backupEqualsRawLegacy: report.afterEgg.backupEqualsRawLegacy });
+  await shot(page, '01-live-purchase-committed');
+  const slotRow = page.locator('#pb-ui .pb-sheet [data-shop-key="incubator:slot"]');
+  await slotRow.waitFor({ state: 'visible', timeout: 10000 });
+  const slotItem = liveAfterEgg.shop.find((i) => i.key === 'incubator:slot');
+  const slotBtn = slotRow.locator('button.pb-buy'); report.slotButtonBefore = await slotBtn.innerText();
+  await slotBtn.click();
+  const diskAfterSlot = json(primaryFile); const liveAfterSlot = await viewOf(page); const receiptSlot = diskAfterSlot.transactions.receipts.at(-1);
+  report.afterSlot = { view: summarize(liveAfterSlot), points: diskAfterSlot.points, slots: diskAfterSlot.incubator.slots, receipt: receiptSlot, toast: await page.locator('#pb-ui .pb-sheet .pb-inline-toast').innerText().catch(() => '') };
+  report.interactions.push({ action: 'real click: buy incubator slot', ...report.afterSlot });
+  check('Shop shows clear inline success feedback for each real purchase', /Meadow Egg — yours\./.test(report.afterEgg.toast) && /incubator|more room|slot/i.test(report.afterSlot.toast), { egg: report.afterEgg.toast, slot: report.afterSlot.toast });
+  check('second real UI purchase commits expanded incubator slot and receipt', liveAfterSlot.incubatorSlots === 2 && liveAfterSlot.eggs.length === 1 && diskAfterSlot.incubator.slots === 2 && diskAfterSlot.points === diskAfterEgg.points - slotItem.cost && receiptSlot.kind === 'buy' && receiptSlot.result.ok === true, report.afterSlot);
+  await shot(page, '02-two-live-purchases-committed');
+  const slotOp = receiptSlot.opId;
+  const bytesBeforeReplay = fs.readFileSync(primaryFile);
+  const replayInSession = await page.evaluate(({ key, op }) => window.pb.world.player.buy(key, op), { key: 'incubator:slot', op: slotOp });
+  const conflictInSession = await page.evaluate(({ op }) => window.pb.world.player.buy('egg:meadow_egg', op), { op: slotOp });
+  const diskAfterReplay = fs.readFileSync(primaryFile);
+  check('in-session replay returns stored success without rewrite; conflicting reuse is rejected', JSON.stringify(replayInSession) === JSON.stringify({ ok: true }) && conflictInSession.reason === 'conflict' && Buffer.compare(diskAfterReplay, bytesBeforeReplay) === 0, { replayInSession, conflictInSession });
+  const stateBeforeKill = summarize(await viewOf(page)); const pointsBeforeKill = (await viewOf(page)).points; const bytesBeforeKill = fs.readFileSync(primaryFile);
+  report.beforeKill = { pid, state: stateBeforeKill, points: pointsBeforeKill, files: files(), saveBytes: bytesBeforeKill.length };
+  // Abrupt OS process termination, no renderer beforeunload / graceful app.quit.
+  process.kill(pid, 'SIGKILL');
+  await sleep(1800); try { await app.close(); } catch {} app = null; page = null;
+  const onDiskAfterKill = json(primaryFile);
+  check('SIGKILL leaves a complete valid save containing both receipts and purchases', onDiskAfterKill.version === 4 && onDiskAfterKill.points === pointsBeforeKill && onDiskAfterKill.incubator.slots === 2 && onDiskAfterKill.incubator.eggs.length === 1 && onDiskAfterKill.transactions.receipts.length === 2 && onDiskAfterKill.transactions.receipts.at(-1).opId === slotOp, { points: onDiskAfterKill.points, slots: onDiskAfterKill.incubator.slots, eggs: onDiskAfterKill.incubator.eggs.length, receipts: onDiskAfterKill.transactions.receipts.map((r) => r.opId), files: files() });
+  // Relaunch the same profile after the abrupt kill.
+  ({ app, page } = await launch());
+  const afterRelaunch = await viewOf(page); const stateAfterRelaunch = summarize(afterRelaunch);
+  report.afterRelaunch = { state: stateAfterRelaunch, points: afterRelaunch.points };
+  check('relaunch restores exact committed points, slots, eggs and receipts after abrupt kill', JSON.stringify(stateAfterRelaunch) === JSON.stringify(stateBeforeKill) && afterRelaunch.points === pointsBeforeKill && Buffer.compare(fs.readFileSync(primaryFile), bytesBeforeKill) === 0, report.afterRelaunch);
+  const replayAfterRelaunch = await page.evaluate(({ key, op }) => window.pb.world.player.buy(key, op), { key: 'incubator:slot', op: slotOp });
+  const afterReplay = await viewOf(page); const diskAfterRelaunchReplay = fs.readFileSync(primaryFile);
+  report.replayAfterRelaunch = { result: replayAfterRelaunch, state: summarize(afterReplay), points: afterReplay.points };
+  check('retrying the same committed opId after kill/relaunch is idempotent: same success, no charge, no state/disk rewrite', JSON.stringify(replayAfterRelaunch) === JSON.stringify({ ok: true }) && afterReplay.points === pointsBeforeKill && JSON.stringify(summarize(afterReplay)) === JSON.stringify(stateBeforeKill) && Buffer.compare(diskAfterRelaunchReplay, bytesBeforeKill) === 0, report.replayAfterRelaunch);
+  const conflictAfterRelaunch = await page.evaluate(({ op }) => window.pb.world.player.buy('egg:meadow_egg', op), { op: slotOp });
+  check('reusing the opId for different arguments after relaunch is rejected without side effects', conflictAfterRelaunch.reason === 'conflict' && (await viewOf(page)).points === pointsBeforeKill, conflictAfterRelaunch);
+  // A new operation id is a new intentional purchase: now there is a second incubator slot.
+  const freshOp = await page.evaluate(({ op }) => window.pb.world.player.buy('egg:meadow_egg', op), { op: 'op-after-relaunch' });
+  const afterNewOp = await viewOf(page); const diskAfterNewOp = json(primaryFile); const lastReceipt = diskAfterNewOp.transactions.receipts.at(-1);
+  report.afterNewOp = { result: freshOp, state: summarize(afterNewOp), points: afterNewOp.points, receipt: lastReceipt };
+  check('a fresh opId after relaunch applies exactly once: second egg purchased and third receipt appended', JSON.stringify(freshOp) === JSON.stringify({ ok: true }) && afterNewOp.eggs.length === 2 && afterNewOp.points === pointsBeforeKill - eggItem.cost && diskAfterNewOp.incubator.eggs.length === 2 && lastReceipt.opId === 'op-after-relaunch' && lastReceipt.seq === 2 && diskAfterNewOp.transactions.receipts.length === 3, report.afterNewOp);
+  await shot(page, '03-after-kill-relaunch-new-purchase');
+  const replayNew = await page.evaluate(({ op }) => window.pb.world.player.buy('egg:meadow_egg', op), { op: 'op-after-relaunch' });
+  check('new operation is also idempotent on replay', JSON.stringify(replayNew) === JSON.stringify({ ok: true }) && (await viewOf(page)).points === afterNewOp.points && (await viewOf(page)).eggs.length === 2, replayNew);
+  report.logs = report.logs.filter((l) => !/Target closed|ERR_FAILED|SIGKILL/i.test(l.text));
+  report.passed = report.checks.every((c) => c.ok) && report.logs.length === 0;
+} catch (e) { report.passed = false; report.failure = String(e?.stack ?? e); try { if (page) await shot(page, 'zz-failure'); } catch {} }
+finally { if (app) { try { await app.evaluate(({ app: ea }) => ea.quit()); } catch {} await sleep(500); try { await app.close(); } catch {} } }
+fs.writeFileSync(path.join(OUT, 'transaction-evidence.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify({ passed: report.passed, checks: report.checks, shots: report.shots, failure: report.failure, logs: report.logs }, null, 2));
+process.exit(report.passed ? 0 : 1);

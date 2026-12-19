@@ -448,86 +448,41 @@ function treeDerivative(content: Content, path: string): string | undefined {
   });
 }
 
-async function buildTreeGroup(content: Content, thumbnail: boolean, signal: AbortSignal): Promise<PreviewAsset | null> {
-  if (thumbnail) return null;
-  const loaded: GLTF[] = [];
+async function buildTreeGroup(content: Content, _thumbnail: boolean, signal: AbortSignal): Promise<PreviewAsset | null> {
+  const resources = createResources(content);
   const root = new THREE.Group();
-  const labels: THREE.Texture[] = [];
-  const owned: (() => void)[] = [];
-  let shadowTexture: THREE.CanvasTexture | undefined;
+  const impostors = new Map<THREE.Object3D, THREE.Box3>();
   try {
-    const trees = await Promise.all(treeSources.map(async (source) => {
-      const path = `assets/environment/tree-lab/tree_${source.runtimeId}.runtime.glb`;
-      const url = `/${path.split('/').map(encodeURIComponent).join('/')}`;
-      const response = await fetch(new URL(url, document.baseURI), { signal });
-      if (!response.ok) throw new Error(`Tree runtime mesh unavailable (${response.status}): ${source.runtimeId}`);
-      const gltf = await loader.parseAsync(await response.arrayBuffer(), new URL('.', response.url || new URL(url, document.baseURI).href).href);
-      if (signal.aborted) { releaseGltf(gltf); signal.throwIfAborted(); }
-      loaded.push(gltf);
-      const model = new THREE.Group();
-      model.scale.setScalar(1 / content.standards.scale.metersPerUnit);
-      model.add(gltf.scene);
-      visibleBounds(model, localBox);
-      if (localBox.isEmpty()) throw new Error(`Tree runtime mesh has no visible geometry: ${source.runtimeId}`);
-      return { source, model, bounds: localBox.clone(), height: localBox.max.y - localBox.min.y };
+    const trees = Object.entries(content.objects.objects).filter(([, object]) => object.category === 'tree' && !['deprecated', 'rejected'].includes(object.status ?? ''));
+    if (!trees.length) { resources.dispose(); return null; }
+    const slots: ResolvedSlot[] = trees.map(([id, object]) => ({
+      tileId: 'preview', slotId: id, fill: { object: id }, pos: [0, 0, 0], yaw: 0,
+      scale: object.scale ?? 1, variant: object.defaultVariant,
     }));
-    const largestWidth = Math.max(...trees.map(({ bounds }) => Math.max(bounds.max.x - bounds.min.x, bounds.max.z - bounds.min.z)));
-    const spacing = Math.max(1.3, largestWidth + 0.65);
-    const shadowCanvas = document.createElement('canvas');
-    shadowCanvas.width = shadowCanvas.height = 128;
-    const context = shadowCanvas.getContext('2d')!;
-    const gradient = context.createRadialGradient(64, 64, 4, 64, 64, 62);
-    gradient.addColorStop(0, 'rgba(15,18,14,0.28)');
-    gradient.addColorStop(0.55, 'rgba(15,18,14,0.12)');
-    gradient.addColorStop(1, 'rgba(15,18,14,0)');
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 128, 128);
-    shadowTexture = new THREE.CanvasTexture(shadowCanvas);
-    shadowTexture.colorSpace = THREE.SRGBColorSpace;
-    trees.forEach(({ source, model, bounds, height }, index) => {
-      const columns = Math.ceil(trees.length / 2);
-      const x = ((index % columns) - (columns - 1) / 2) * spacing;
-      const z = (Math.floor(index / columns) - 0.5) * spacing;
-      model.position.set(x - (bounds.min.x + bounds.max.x) / 2, -bounds.min.y, z - (bounds.min.z + bounds.max.z) / 2);
+    await prepareProps(content, slots, false);
+    signal.throwIfAborted();
+    const models = slots.map((slot) => {
+      const model = buildProp(resources, slot, false, impostors);
+      const bounds = new THREE.Box3();
+      subjectBounds(model, impostors, bounds);
+      return { model, bounds };
+    }).filter(({ bounds }) => !bounds.isEmpty());
+    if (!models.length) { resources.dispose(); return null; }
+    const spacing = Math.max(...models.map(({ bounds }) => {
+      const size = bounds.getSize(new THREE.Vector3());
+      return Math.max(size.x, size.z);
+    })) + 0.65;
+    const columns = Math.ceil(Math.sqrt(models.length));
+    const rows = Math.ceil(models.length / columns);
+    models.forEach(({ model, bounds }, index) => {
+      const center = bounds.getCenter(new THREE.Vector3());
+      model.position.set(((index % columns) - (columns - 1) / 2) * spacing - center.x,
+        -bounds.min.y, (Math.floor(index / columns) - (rows - 1) / 2) * spacing - center.z);
       root.add(model);
-      const radius = Math.max(bounds.max.x - bounds.min.x, bounds.max.z - bounds.min.z, 0.6) * 0.7;
-      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-      owned.push(() => { shadow.geometry.dispose(); shadow.material.dispose(); });
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.set(x, 0.003, z);
-      root.add(shadow);
-      const labelCanvas = document.createElement('canvas');
-      labelCanvas.width = 384; labelCanvas.height = 96;
-      const labelContext = labelCanvas.getContext('2d')!;
-      labelContext.font = '600 40px system-ui, sans-serif';
-      labelContext.textAlign = 'center';
-      labelContext.fillStyle = '#24272c';
-      labelContext.fillText(source.name, 192, 58);
-      const texture = new THREE.CanvasTexture(labelCanvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      labels.push(texture);
-      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-      owned.push(() => sprite.material.dispose());
-      sprite.scale.set(0.9, 0.225, 1);
-      sprite.position.set(x, Math.max(height, bounds.max.y - bounds.min.y) + 0.25, z);
-      root.add(sprite);
     });
-    return { root, label: 'Trees · all', note: 'Fifteen runtime derivatives at the authored metric scale; source GLBs are not loaded.',
-      bounds: (out) => visibleBounds(root, out), dispose() {
-        for (const gltf of loaded) releaseGltf(gltf);
-        for (const dispose of owned) dispose();
-        for (const texture of labels) texture.dispose();
-        shadowTexture?.dispose();
-        root.clear();
-      } };
-  } catch (error) {
-    for (const gltf of loaded) releaseGltf(gltf);
-    for (const dispose of owned) dispose();
-    for (const texture of labels) texture.dispose();
-    shadowTexture?.dispose();
-    root.clear();
-    throw error;
-  }
+    return { root, label: 'Registered trees', note: models.length + ' runtime tree objects at their authored scales.',
+      bounds: (out) => subjectBounds(root, impostors, out), dispose: resources.dispose };
+  } catch (error) { resources.dispose(); throw error; }
 }
 
 async function buildModel(content: Content, spec: PreviewSpec, thumbnail: boolean, signal: AbortSignal): Promise<PreviewAsset | null> {

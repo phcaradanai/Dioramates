@@ -1,0 +1,36 @@
+import { _electron } from 'playwright-core';
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawnSync } from 'node:child_process';
+import { newSave } from '../../src/core/economy.ts'; import { loadContent } from '../../tests/helpers.ts';
+const ROOT = process.cwd(); const OUT = path.join(ROOT, 'reports', 'production', 'r04-eligibility'); fs.mkdirSync(path.join(OUT, 'visual'), { recursive: true });
+const stage = path.join(os.tmpdir(), `pb-elig-stage-${Date.now()}`); const profile = path.join(stage, 'profile'); fs.mkdirSync(profile, { recursive: true });
+const low = spawnSync('icacls', [stage, '/setintegritylevel', '(OI)(CI)Low', '/T', '/Q'], { encoding: 'utf8', windowsHide: true }); if (low.status !== 0) throw new Error('icacls failed');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const report = { at: new Date().toISOString(), runtime: 'Electron 45.7.0 dev runtime on built dist/, --no-sandbox, isolated Low-integrity profile', checks: [], logs: [], shots: [] };
+const check = (name, ok, detail) => { report.checks.push({ name, ok: !!ok, detail }); if (!ok) console.error('CHECK FAILED', name, JSON.stringify(detail)); };
+const c = loadContent(); const now = Date.now(); const save = newSave(now); save.points = 5000; save.lifetime = 5000; save.lastSeen = now; save.onboarding = 'done';
+const spawnTile = c.scene.creatures[0]?.spawnTile ?? c.scene.tiles[0]?.id ?? '';
+save.creatures = [['curlet', 'CUR-001', 'Sprig'], ['pipkin', 'PIP-001', 'Clover'], ['puddlim', 'PUD-001', 'Pebble']].map(([species, variant, name], i) => ({ id: `fixture-${i}`, species, variant, rarity: c.families.families[species].variants[variant].rarity, name, spawnTile, isNew: false, active: true, skinId: null }));
+fs.writeFileSync(path.join(profile, 'save.json'), JSON.stringify(save, null, 2));
+let app = null, page = null;
+try {
+  app = await _electron.launch({ args: ['.', '--no-sandbox'], cwd: ROOT, env: { ...process.env, PB_USER_DATA: profile }, timeout: 90000 });
+  page = await app.firstWindow(); page.on('console', (m) => { if (m.type() === 'error') report.logs.push(m.text().slice(0, 500)); }); page.on('pageerror', (e) => report.logs.push(String(e).slice(0, 500)));
+  await page.locator('#pb-ui .pb-pill').waitFor({ state: 'visible', timeout: 90000 }); await sleep(3500);
+  const live = await page.evaluate(() => { const v = window.pb.world.player.view(); return { points: v.points, capsules: v.shop.filter((i) => i.kind === 'habitat' || i.kind === 'style').map((i) => ({ key: i.key, locked: i.locked, lockedReason: i.lockedReason, odds: i.odds ?? null })), eggs: v.shop.filter((i) => i.kind === 'egg' && i.odds).map((i) => ({ key: i.key, locked: i.locked })), colors: v.shop.filter((i) => i.kind === 'color').length }; }); report.view = live;
+  check('Shop view offers zero unapproved capsule odds and clearly locks both machines', live.capsules.length === 2 && live.capsules.every((x) => x.locked === true && x.odds === null && /not on sale yet.*new treasures/i.test(x.lockedReason ?? '')), live.capsules);
+  check('Approved native creature eggs remain on sale with disclosed odds; owned approved creatures keep colour offers', live.eggs.length >= 1 && live.eggs.every((e) => !e.locked) && live.colors === 3, { eggs: live.eggs, colors: live.colors });
+  await page.locator('#pb-ui .pb-dock').getByRole('button', { name: 'Shop', exact: true }).click(); await page.locator('#pb-ui .pb-sheet').waitFor({ state: 'visible', timeout: 10000 }); await sleep(450);
+  const rows = await page.evaluate(() => { const sheet = document.querySelector('#pb-ui .pb-sheet'); const read = (key) => { const row = sheet.querySelector(`.pb-row[data-shop-key="${key}"]`); return row ? { state: row.dataset.state, text: row.innerText, buyButtons: row.querySelectorAll('button.pb-buy').length, sectionOdds: row.closest('.pb-shop-section')?.querySelectorAll('details.pb-odds').length ?? 0 } : null; }; return { habitat: read('capsule:habitat'), style: read('capsule:style'), egg: read('egg:meadow_egg'), sections: [...sheet.querySelectorAll('.pb-shop-section')].map((s) => ({ key: s.dataset.shopSection, odds: s.querySelectorAll('details.pb-odds').length })) }; }); report.rendered = rows;
+  check('Rendered Shop shows both capsule rows as calm Locked states with no price button, odds disclosure or provisional reward advertisement', rows.habitat?.state === 'locked' && rows.style?.state === 'locked' && rows.habitat.buyButtons === 0 && rows.style.buyButtons === 0 && rows.habitat.sectionOdds === 0 && rows.style.sectionOdds === 0 && /Not on sale yet — new treasures are on the way/.test(rows.habitat.text) && /Not on sale yet — new treasures are on the way/.test(rows.style.text), rows);
+  check('Approved Meadow Egg row is purchasable with its section Rarity odds disclosure still present', rows.egg?.state === 'ok' && rows.egg.buyButtons === 1 && rows.egg.sectionOdds === 1, rows.egg);
+  const shot = path.join(OUT, 'visual', '01-shop-approved-rewards-only.png'); await page.screenshot({ path: shot }); report.shots.push(path.relative(ROOT, shot));
+  const before = await page.evaluate(() => { const v = window.pb.world.player.view(); return { points: v.points, inventory: JSON.stringify(v.inventory) }; });
+  const blocked = await page.evaluate(() => ({ habitat: window.pb.world.player.buy('capsule:habitat', 'e2e-probe-habitat'), style: window.pb.world.player.buy('capsule:style', 'e2e-probe-style') }));
+  const after = await page.evaluate(() => { const v = window.pb.world.player.view(); return { points: v.points, inventory: JSON.stringify(v.inventory) }; }); report.blocked = { results: blocked, before, after };
+  check('Direct paid-capsule attempts are rejected locked with no dew deduction and no new inventory', blocked.habitat?.reason === 'locked' && blocked.style?.reason === 'locked' && after.points === before.points && after.inventory === before.inventory, report.blocked);
+  // Approved egg buy still works end-to-end through the real UI and durable v4 transaction.
+  await page.locator('#pb-ui .pb-sheet .pb-row[data-shop-key="egg:meadow_egg"] button.pb-buy').click(); await sleep(450); const bought = await page.evaluate(() => { const v = window.pb.world.player.view(); return { points: v.points, eggs: v.eggs.length, feedback: document.querySelector('#pb-ui .pb-sheet .pb-inline-toast')?.textContent ?? '' }; }); report.bought = bought;
+  check('Real UI purchase of an approved egg still succeeds and confirms inline', bought.eggs === 1 && before.points - bought.points >= 35 && before.points - bought.points <= 45 && /Meadow Egg — yours\./.test(bought.feedback), bought);
+  report.passed = report.checks.every((x) => x.ok) && report.logs.length === 0;
+} catch (e) { report.passed = false; report.failure = String(e?.stack ?? e); }
+finally { if (app) { try { await app.evaluate(({ app: ea }) => ea.quit()); } catch {} await sleep(500); try { await app.close(); } catch {} } }
+fs.writeFileSync(path.join(OUT, 'eligibility-evidence.json'), JSON.stringify(report, null, 2)); console.log(JSON.stringify({ passed: report.passed, checks: report.checks, shots: report.shots, failure: report.failure, logs: report.logs }, null, 2)); process.exit(report.passed ? 0 : 1);

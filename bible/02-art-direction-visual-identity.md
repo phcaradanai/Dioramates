@@ -62,7 +62,7 @@ words cannot disagree.
 | Palette lightness window | 0.28 to 0.985 | OKLCH: no crushed blacks or blown whites |
 | Creature signature features (max) | 1 | Silhouette shapes a viewer should remember |
 | Creature detail features (max) | 4 | Small features that must not change the silhouette |
-| Night grade strength | 0.42 | Moonlit tint; emissive light stays warm |
+| Night grade strength | 0.3 | Moonlit tint; emissive light stays warm |
 <!-- bible:end look-in-numbers -->
 
 ## Originality tests
@@ -126,3 +126,8 @@ mesh or as a baked impostor of that mesh; the impostor must be indistinguishable
 
 *Superseded (kept for history):* the rule "everything is built from the same few rounded primitives" described procedural builders;
 it still holds for procedural props, and user-supplied models are exempt (ADR 0027).
+## Living Designer Toy Diorama · Forest Glade trial
+
+Pending Human Art Approval. On a quiet jade lawn, a companion rounds the fallen log to visit a friend. The pink tree anchors the rear corner. Leave the lane from the log to the pond open and separate the companions on arrival. Let the eye find a face first, then the action, then the moving foliage. Preserve the original silhouette and painted features.
+
+The trial uses an inward plum contour and a soft change of tone across the upper and lower planes. Review at desktop scale against light and dark backgrounds. Compare the eye line, contact with the lawn, limb separation, and how the camera follows a friend behind the tree. A contour that turns the body into a flat sticker or obscures the cheeks is too strong. See [the review package](../reports/production/living-glade/index.html) and [ADR 0055](decisions/0055-living-glade.md).

@@ -1,5 +1,9 @@
 # 04 · Modular Tile and Object
 
+The shared [content registry](../docs/production/CONTENT_REGISTRY.md) identifies the registered scenes and
+section files. The generated [habitat catalog](../docs/production/HABITAT_CATALOG.md) and
+[asset registry](../docs/production/ASSET_REGISTRY.md) record active and parked assignments.
+
 Tiles and objects are the building blocks of every diorama. The standard exists so that **any tile can sit next to
 any compatible tile, in any rotation, and the creature can walk across the seam**, and so that cosmetic variants
 can be swapped without breaking placement or navigation.
@@ -16,6 +20,29 @@ can be swapped without breaking placement or navigation.
 - **Origin and anchors:** a tile's origin is its centre at its level height, so rotating a tile spins it in place.
   A slot's fill `offset` is a tile-local `[x, z]` added to the slot anchor *before* the tile rotation, so an
   offset rotates with the tile.
+
+## Composing for the gameplay view
+
+The locked three-quarter view is the first reading of a habitat. Compare the current placement with the
+last integrated revision and earlier authored views. Keep successful tree trunks, roots, branches, hollow
+openings and decorative details visible. Preserve correctly placed assets.
+
+Choose each building or shelter angle from its own facade, entrance and accessible approach. Keep
+sculptures and decorations legible while leaving creatures, neighboring tiles and walking space visible.
+Avoid category-wide rotations. Change only the slots that improve the view and pass the connection checks.
+
+Waterfalls and lava falls pour along their authored local +Z direction into their receiving channels or
+pools. Span channels with bridge decks and preserve paths, building approaches and interactive access.
+Reject changes that obscure important features, break a connection or reduce visual quality.
+
+Use matched gameplay-camera captures for each habitat and check shared navigation, spatial clearance and
+representative creature routes. Lab Studio shows the recorded baseline beside the live shared world and
+retains the interactive preview. Tile-local rotations and offsets travel with freely moved tiles. Existing
+gardens retain their saved tile positions and choices.
+
+The [matched gameplay views](../reports/production/habitat-facades/index.html) and
+[asset record](../reports/production/habitat-facades/selection.json) document the review. The art direction
+remains provisional pending human review. See [ADR 0083](decisions/0083-targeted-camera-orientation.md).
 
 <!-- bible:begin tile-standard -->
 > Generated from `content/standards.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
@@ -76,8 +103,9 @@ their cost), so a seam that matches visually is also continuous for the creature
 | `a` | sand | Beach sand | yes | yes | 1 | grass 0, flowers 0, pebbles 0 |
 | `n` | snow | Soft packed snow | yes | yes | 1.03 | grass 0, flowers 0, pebbles 0 |
 | `d` | desert_sand | Sun-warmed dune sand | yes | yes | 1.02 | grass 0, flowers 0, pebbles 0 |
+| `l` | lava | Lava | no | no | 0 | grass 0, flowers 0, pebbles 0 |
 
-**Cell codes allowed to face each other across a tile edge:** `g` ↔ `g`, `g` ↔ `s`, `s` ↔ `s`, `p` ↔ `p`, `w` ↔ `w`, `a` ↔ `a`, `a` ↔ `w`, `n` ↔ `n`, `n` ↔ `w`, `d` ↔ `d`, `d` ↔ `w`
+**Cell codes allowed to face each other across a tile edge:** `g` ↔ `g`, `g` ↔ `s`, `s` ↔ `s`, `p` ↔ `p`, `w` ↔ `w`, `a` ↔ `a`, `a` ↔ `w`, `n` ↔ `n`, `n` ↔ `w`, `d` ↔ `d`, `d` ↔ `w`, `l` ↔ `l`
 <!-- bible:end surfaces -->
 
 ## Tile types
@@ -129,6 +157,7 @@ Cells are listed north to south, rows separated by `/`; edges are read clockwise
 | `succulent_garden` | Succulent Garden | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
 | `fossil_excavation` | Fossil Excavation | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
 | `nomad_retreat` | Nomad Retreat | `dddd/dddd/dddd/dddd` | dddd dddd dddd dddd | sunbloom, desert, sand | sun_sand_cap / sun_sandstone_body |  |
+| `lava_pool` | Lava Pool | `gssg/slls/slls/gssg` | gssg gssg gssg gssg | lava, hazard | grass_cap / soil |  |
 <!-- bible:end tile-types -->
 
 ### Adding a tile type
@@ -166,13 +195,13 @@ The default variant is bold.
 |---|---|---|---|---|---|---|
 | `hybrid_tree_v1` | tree | r 0.25, blocks | 3.6 | rest_front, rest_back, perch | **green** |  |
 | `hybrid_tree_v2` | tree | r 0.25, blocks | 3.6 | rest_front, rest_back, perch | **green** |  |
-| `hybrid_tree_v3` | tree | r 0.25, blocks | 3.4 | perch | **green** |  |
+| `hybrid_tree_v3` | tree | r 0.9, blocks | 3.4 | perch | **green** |  |
 | `hybrid_tree_v4` | tree | r 0.25, blocks | 3.6 | rest_front, rest_back, perch | **green** |  |
 | `hybrid_tree_cactus` | tree | r 0.578, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_coconut` | tree | r 2.131, blocks | 3.8 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
-| `hybrid_tree_dungeon` | tree | r 2.205, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_dungeon` | tree | r 0.79, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_grape` | tree | r 1.924, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
-| `hybrid_tree_hollow` | tree | r 2.226, blocks | 3.7 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_hollow` | tree | r 0.84, blocks | 3.7 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_mushroom` | tree | r 1.698, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `tree_round` | tree | r 0.13, blocks | 2.3 | rest_front, rest_back, perch | **green**, autumn, sakura |  |
 | `tree_pine` | tree | r 0.08, blocks | 1.6 | perch | **green** |  |
@@ -194,7 +223,11 @@ The default variant is bold.
 | `lavender_berry_bush` | flower | r 0.18 | 0.29 |  | **lavender** | provisional |
 | `stepping_stones` | decor | r 0.3 | 0.05 |  | **cream** | provisional |
 | `whisperwood_pine` | tree | r 0.25, blocks | 3.6 | rest_front, perch | **green** | provisional |
-| `placeholder_moonbell_tree` | tree | r 0.24, blocks | 3.35 | rest_front, perch | **lavender** | provisional |
+| `hybrid_tree_birch` | tree | r 0.24, blocks | 3.35 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0, rest_front, perch | **original** | provisional |
+| `hybrid_tree_acacia` | tree | r 0.54, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0, rest_front, perch | **original** | provisional |
+| `hybrid_tree_banyan` | tree | r 1.04, blocks | 3.8 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0, rest_front, perch | **original** | provisional |
+| `hybrid_tree_ginkgo` | tree | r 0.26, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0, rest_front, perch | **original** | provisional |
+| `hybrid_tree_joshua` | tree | r 0.34, blocks | 3.3 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0, rest_front, perch | **original** | provisional |
 | `sakura_retreat_tree` | tree | r 0.25, blocks | 3.4 | rest_front, perch | **original** | provisional |
 | `bamboo_spring` | decor | r 0.46, blocks | 1.35 | observe | **classic** | provisional |
 | `bamboo_cluster` | bush | r 0.24 | 1.64 |  | **classic** | provisional |
@@ -208,9 +241,9 @@ The default variant is bold.
 | `sakura_moss_mound` | flower | r 0.3 | 0.28 |  | **sage** | provisional |
 | `sakura_garden_rocks` | decor | r 0.22, blocks | 0.32 |  | **mossy** | provisional |
 | `sakura_ornamental_tree` | decor | r 0.12, blocks | 1.16 |  | **blossom** | provisional |
-| `hybrid_tree_crystal` | tree | r 1.26, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_crystal` | tree | r 0.89, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_frozen` | tree | r 0.999, blocks | 3.7 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
-| `hybrid_tree_molten` | tree | r 1.226, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
+| `hybrid_tree_molten` | tree | r 0.84, blocks | 3.5 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_streampunk` | tree | r 1.097, blocks | 3.4 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `hybrid_tree_tropiary` | tree | r 0.277, blocks | 3.8 | leaf-fall_0, rain-drip_0, snow-cap_0, insect-perch_0, creature-shelter_0 | **original** | provisional |
 | `autumn_maple_tree` | tree | r 0.26, blocks | 3.6 | rest_front, rest_back, perch | **maple** | provisional |
@@ -270,6 +303,11 @@ The default variant is bold.
 | `sun_sun_temple` | decor | r 0.57, blocks | 0.997 | observe | **classic** | provisional |
 | `sun_nomad_retreat` | decor | r 0.56, blocks | 0.97 | rest, observe | **classic** | provisional |
 | `sun_saguaro` | tree | r 0.58, blocks | 3.4 | rest_front | **original** | provisional |
+| `barley_mill` | decor | r 0.52, blocks | 1.8 | observe | **classic** | provisional |
+| `orbit_dial` | decor | r 0.49, blocks | 1.43 | observe | **classic** | provisional |
+| `aurora_keep` | decor | r 0.66, blocks | 2 | observe | **classic** | provisional |
+| `garland_arch` | decor | r 0.61, blocks | 1.56 | observe | **classic** | provisional |
+| `palm_house` | decor | r 0.65, blocks | 1.67 | observe | **classic** | provisional |
 <!-- bible:end objects-table -->
 
 ### Tree variants
@@ -294,7 +332,7 @@ meadow and a planted pond. Curlet can cross the same modular ground to reach the
 dragged, rotated and re-levelled in the Studio; seams and navigation re-validate live.
 
 <!-- bible:begin scene-layout -->
-> Generated from `content/scenes/forest-glade.json` (provisional, v4). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+> Generated from `content/scenes/forest-glade.json` (provisional, v5). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 **Curlet's Secret Garden** (seed 7), 9 tiles
 
@@ -309,16 +347,16 @@ dragged, rotated and re-levelled in the Studio; seams and navigation re-validate
 | Check | Result |
 |---|---|
 | Tiles | 9 |
-| Placed objects | 18 |
+| Placed objects | 14 |
 | Seams checked | 12 |
 | Broken seams | 0 |
-| Walkable cells | 409 |
+| Walkable cells | 400 |
 | Navigation islands | 1 |
-| Points of interest | 28 |
-| Walk-to points reachable from spawn | 22 |
+| Points of interest | 23 |
+| Walk-to points reachable from spawn | 18 |
 | Variant swaps proven neutral | 15 |
-| Palette colours / outside limits | 248 / 0 |
-| Validator errors / warnings | 0 / 37 |
+| Palette colours / outside limits | 463 / 0 |
+| Validator errors / warnings | 0 / 38 |
 <!-- bible:end scene-layout -->
 
 Composition rules for any scene:
@@ -331,6 +369,14 @@ Composition rules for any scene:
   spawn; the validator warns when not.
 - Put the tallest silhouettes at the back and the lowest, softest details at the front.
 - Expansion follows the standard: add tiles on the grid, and the new edges either match or the validator says why.
+
+### Fixed-camera orientation and tile ownership
+
+- Review each landmark against its previous placement and the locked gameplay view. Show the entrance and distinctive details when the approach and surrounding space allow it. Keep successful tree, sculpture and decoration angles.
+- Follow the authored flow of waterfalls and lava falls toward their receiving pools. Preserve bridge spans, path continuity and access to interactive objects. Reject a change that blocks a route or obscures a neighbouring landmark or creature.
+- Each static object belongs to one tile and one slot. Its ground anchor and any modelled foundation travel with that tile. Roofs, branches and other overhanging geometry may cross tile boundaries naturally. Keep the original proportions and use a natural ground contact.
+- An owned decoration stays associated with its tile while the tile is in inventory. Moving or replacing a tile restores the decoration with its owner. Return the decoration to inventory before exchanging its tile. Connected water may span tiles while each tile retains its identity.
+- Compare matched gameplay captures and individual tiles after a targeted change. Review navigation, ground contact and placement, movement, replacement and removal. Flag uncertain cases for human review. Technical checks do not approve art.
 
 ### Comparing forest layouts
 

@@ -1,0 +1,12 @@
+{
+  "resource.dew.name": "Dewdrop",
+  "resource.dew.plural": "Dewdrops",
+  "resource.dew.amount": "{amount} dew",
+  "resource.stardust.name": "Stardust",
+  "resource.stardust.amount": "{amount} Stardust",
+  "resource.ticket.name": "Wish ticket",
+  "resource.ticket.plural": "Wish tickets",
+  "resource.ticket.amount": "{amount, plural, one {# wish ticket} other {# wish tickets}}",
+  "resource.wish.name": "Wish",
+  "resource.wish.plural": "Wishes"
+}

@@ -13,6 +13,8 @@ import { skillIssues, skillStats } from './skills.ts';
 import { scaleIssues, type CreatureMeasure } from './scale.ts';
 import { approvedVariantFilter, familyIssues, variantPool } from './families.ts';
 import { validateLayout, type SpatialReport } from './placement.ts';
+import { capsuleSaleIssues } from './collection.ts';
+import { artisticSunDirection, elevationOf } from './solar.ts';
 
 /**
  * The spatial-integrity gate (ADR 0044) as validation issues: ground contact, overlap, clearance, navigation, density
@@ -71,6 +73,9 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
     colorRef(`materials.${k}`, m.color);
     colorRef(`materials.${k}`, m.emissive);
     colorRef(`materials.${k}`, m.sheenColor);
+    colorRef(`materials.${k}.terrainFinish.shade`, m.terrainFinish?.shade);
+    colorRef(`materials.${k}.terrainFinish.light`, m.terrainFinish?.light);
+    colorRef(`materials.${k}.terrainFinish.shore`, m.terrainFinish?.shore?.color);
     if (m.extends && !c.materials.materials[m.extends]) err(`materials.${k}`, `extends unknown material "${m.extends}"`);
   }
   for (const [k, f] of Object.entries(c.materials.finishes)) colorRef(`finishes.${k}`, f.sheenColor);
@@ -83,8 +88,13 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
   for (const ref of [c.environment.fill.color, c.environment.vfx.fireflies.color, c.environment.vfx.water.shallow, c.environment.vfx.water.deep, c.environment.vfx.water.foam])
     colorRef('environment', ref);
   for (const ref of [...c.environment.vfx.butterflies.colors, ...c.environment.vfx.birds.colors]) colorRef('environment.vfx', ref);
+  if (c.environment.vfx.wildlife) for (const kind of ['dragonfly', 'frog', 'bee'] as const) for (const ref of c.environment.vfx.wildlife[kind].colors) colorRef(`environment.vfx.wildlife.${kind}`, ref);
+  if (c.scene.wildlife && Object.values(c.scene.wildlife).some((n) => (n ?? 0) > 0) && !c.environment.vfx.wildlife) err('scene.wildlife', 'counts are set but environment.vfx.wildlife tuning is missing');
   for (const ref of [c.environment.weather.rainColor, c.environment.weather.snowColor, c.environment.weather.overcastColor]) colorRef('environment.weather', ref);
   for (const ref of c.tiles.scatter.flowerColors) colorRef('tiles.scatter', ref);
+  const moonLight = c.environment.solar?.moon;
+  for (const ref of [moonLight?.color, moonLight?.horizonColor]) colorRef('environment.solar.moon', ref);
+  for (const ref of [c.scene.atmosphere?.moon?.color, c.scene.atmosphere?.moon?.horizonColor]) colorRef('scene.atmosphere.moon', ref);
   for (const r of Object.values(c.economy.rarities)) colorRef('economy.rarities', r.color);
 
   // ── palette limits (OKLCH)
@@ -105,10 +115,27 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
     for (let r = 1; r < 4; r++) for (const m of validateTileType(`${tk}@rot${r}`, rotateCells(t.cells, r), c)) err('tiles', m);
   }
   c.tiles.path.materials.forEach((m) => mat('tiles.path', m));
+  for (const [id, garden] of Object.entries(c.materials.gardens ?? {})) {
+    const area = 'materials.gardens.' + id;
+    for (const ref of [...garden.grass, ...garden.flowers, garden.crown, garden.bark]) colorRef(area, ref);
+    for (const [from, to] of Object.entries(garden.props)) {
+      mat(area, from);
+      mat(area, to);
+    }
+  }
+  for (const [habitat, remaps] of Object.entries(c.materials.terrainByHabitat ?? {})) {
+    for (const [from, to] of Object.entries(remaps)) {
+      mat(`materials.terrainByHabitat.${habitat}`, from);
+      mat(`materials.terrainByHabitat.${habitat}`, to);
+    }
+  }
   c.tiles.scatter.grassMaterials.forEach((m) => mat('tiles.scatter', m));
   const checkParts = (area: string, parts: PartDefT[]) => parts.forEach((p) => mat(area, p.material));
   for (const [ok, o] of Object.entries(c.objects.objects)) {
     checkParts(`objects.${ok}`, o.parts);
+    for (const part of o.rotor?.parts ?? []) {
+      if (o.parts.filter(p => p.id === part).length !== 1) err(`objects.${ok}.rotor`, `expected one part named ${part}`);
+    }
     if (!o.variants[o.defaultVariant]) err(`objects.${ok}`, `defaultVariant "${o.defaultVariant}" missing`);
     for (const [vk, v] of Object.entries(o.variants)) {
       for (const [from, to] of Object.entries(v.materials ?? {})) {
@@ -183,6 +210,7 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
         if (s.do === 'goto' && s.target === 'poi' && s.tag) tagsNeeded.add(s.tag);
         if (s.do === 'chance') collect(s.then);
         if (s.do === 'pick') s.options.forEach(collect);
+        if (s.do === 'signature' && s.else) collect(s.else);
       });
     Object.values(c.behavior.behaviors).forEach((b) => collect(b.steps));
     for (const tag of tagsNeeded)
@@ -218,7 +246,22 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
       if (s.do === 'anim' && !c.animation.clips[s.clip]) err(area, `unknown clip "${s.clip}"`);
       if (s.do === 'chance') clipRefs(area, s.then);
       if (s.do === 'pick') s.options.forEach((o) => clipRefs(area, o));
+      if (s.do === 'signature' && s.else) clipRefs(area, s.else);
     });
+  const living = c.behavior.living;
+  if (living?.company) {
+    const { play, settle, playfulTouch, quietTouch, reply } = living.company;
+    if (reply[1] < reply[0]) err('behavior.living.company', 'reply interval is reversed');
+    for (const steps of [play.lead, play.answer, settle.lead, settle.answer, playfulTouch, quietTouch])
+      clipRefs('behavior.living.company', steps);
+  }
+  for (const [id, visit] of Object.entries(living?.discoveries ?? {}))
+    clipRefs(`behavior.living.discoveries.${id}`, visit.steps);
+  for (const [fam, sig] of Object.entries(c.behavior.signatures ?? {})) {
+    if (!Object.hasOwn(c.families.families, fam)) err(`behavior.signatures.${fam}`, `unknown body form "${fam}"`);
+    if (sig.steps.some((s) => s.do === 'signature')) err(`behavior.signatures.${fam}`, 'a signature cannot play itself');
+    clipRefs(`behavior.signatures.${fam}`, sig.steps);
+  }
   for (const [bk, b] of Object.entries(c.behavior.behaviors)) clipRefs(`behavior.${bk}`, b.steps);
   for (const [rk, r] of Object.entries(c.behavior.reactions)) {
     clipRefs(`reaction.${rk}`, r.steps);
@@ -410,12 +453,17 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
       if (w > 0 && !(skins ? acquirableSkins(r) : acquirableHabitatRewards(r)))
         err(area, `rarity "${r}" has weight but no acquirable ${skins ? 'skin' : 'tile or decoration'}`);
     }
+    // Paid random pools are fail-closed: offering a capsule for sale requires complete explicit human-approved rewards.
+    if (cap.saleEnabled === true) {
+      for (const issue of capsuleSaleIssues(c, ck as 'habitat' | 'style')) err(area, `saleEnabled true but ${issue}`);
+    }
   }
   const themes = new Set(Object.values(cat.tileRewards).filter((r) => r.status !== 'planned').map((r) => r.habitat));
   if (themes.size < 2) err('collection.capsules.habitat', `only ${themes.size} habitat theme(s) can occur in the habitat capsule; more than one is required`);
   for (let i = 0; i < cat.capacities.length; i++) {
     const t = cat.capacities[i];
-    if (t.tiles !== 9 * (i + 1) || t.creatures !== 3 * (i + 1)) err('collection.capacities', `tier ${i} must add nine tile slots and three creature slots`);
+    if (i === 0 && t.tiles !== cat.habitatCapacity.tilesPerHabitat) err('collection.capacities', `starter tier must unlock exactly one capacity group (${cat.habitatCapacity.tilesPerHabitat}) of land slots`);
+    if (i > 0 && t.tiles <= cat.capacities[i - 1]!.tiles) err('collection.capacities', `tier ${i} must unlock more land slots than tier ${i - 1}`);
     if ((i === 0 && t.cost !== 0) || (i > 0 && t.cost <= 0)) err('collection.capacities', 'the first tier must cost 0 and every later tier more than 0');
   }
   if (cat.capacities[0] && cat.capacities[0].tiles < c.scene.tiles.length)
@@ -432,6 +480,17 @@ export function validateContent(c: Content, opts: { measure?: CreatureMeasure } 
   const hours = c.environment.timeKeys.map((k) => k.hour);
   if (hours[0] !== 0 || hours[hours.length - 1] !== 24) err('environment.timeKeys', 'time keys must start at 0 and end at 24');
   if (hours.some((h, i) => i && h <= hours[i - 1])) err('environment.timeKeys', 'time keys must be strictly increasing');
+  const arc = c.environment.solar?.artisticArc;
+  if (arc) {
+    if (arc.palette && arc.palette.sunset <= arc.palette.sunrise) err('environment.solar.artisticArc.palette', 'sunset must be after sunrise');
+    if (arc.sunsetHour <= arc.sunriseHour) err('environment.solar.artisticArc', 'sunsetHour must be after sunriseHour');
+    else for (const [hour, target] of arc.reference) {
+      const elevation = elevationOf(artisticSunDirection(arc, hour));
+      if (Math.abs(elevation - target) > arc.tolerance) {
+        err('environment.solar.artisticArc', `the sun is at ${elevation.toFixed(1)}° at ${hour} h, not within ${arc.tolerance}° of the ${target}° reference`);
+      }
+    }
+  }
   if (!c.environment.camera.presets[c.environment.camera.default]) err('environment.camera', `default preset "${c.environment.camera.default}" missing`);
   if (c.desktop.quality.default !== 'auto' && !c.desktop.quality.tiers[c.desktop.quality.default])
     err('desktop.quality', `default tier "${c.desktop.quality.default}" missing`);

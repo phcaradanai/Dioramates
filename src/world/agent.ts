@@ -3,6 +3,7 @@
  * the render rig. One agent per creature in the scene.
  */
 import * as THREE from 'three';
+import { owningHabitat } from '../core/worldLayout.ts';
 import type { Content, StepT } from '../core/schema.ts';
 import { Animator, type Pose } from '../core/anim.ts';
 import { Brain, type BrainHost } from '../core/brain.ts';
@@ -17,7 +18,7 @@ import { noticeBlock, noticeChance } from '../core/stimulus.ts';
 import { familyMotion } from '../core/families.ts';
 import type { CreatureWeather } from '../core/creatureWeather.ts';
 import type { CreatureRig } from '../render/creatureRig.ts';
-import { PHYSICS_DT, type PhysicsCharacter } from './characterPhysics.ts';
+import { PHYSICS_DT, CHARACTER_SKIN, type PhysicsCharacter } from './characterPhysics.ts';
 import type { PhysicalWorld, Support } from './physicalWorld.ts';
 
 type GotoStep = Extract<StepT, { do: 'goto' }>;
@@ -25,6 +26,8 @@ type GotoStep = Extract<StepT, { do: 'goto' }>;
 /** How far (m) below the feet the touchdown probe looks for the support Rapier called ground (its grounded reach is ~0.05 m). */
 const LANDING_REACH = 0.1;
 const GROUND_DROP_MAX = 0.12;
+/** Seconds a walk keeps playing through a slow tick while the creature is still being driven (no walk/idle flicker). */
+const WALK_HOLD = 0.18;
 
 /** How close (m) the walk comes to an uphill waypoint before it stops and hops the seam instead of stepping it up. */
 const SEAM_HOP_APPROACH = 0.5;
@@ -73,6 +76,7 @@ export interface WorldContact {
 
 export interface AgentWorld {
   nav: NavGrid;
+  navFor?(species: string): NavGrid;
   physical: PhysicalWorld;
   pois: Poi[];
   time: number;
@@ -85,7 +89,15 @@ export interface AgentWorld {
   emote(kind: string, agent: CreatureAgent): void;
   event(name: string, agent: CreatureAgent): void;
   surfaceContact?(agent: CreatureAgent, contact: WorldContact): void;
+  /** Optional (scene.atmosphere.breeze.creatures): how friends feel the wind; with `windAt`, the wind where they stand. */
+  breeze?: { lean: number; roll: number; flutter: number; squint: number } | null;
+  windAt?(x: number, z: number): { x: number; z: number; gust: number };
+  /** Living World (ADR 0066): a stimulus just started a reaction — friends nearby may follow the look. */
+  noticed?(agent: CreatureAgent, kind: string, point: THREE.Vector3): void;
 }
+
+/** Pose channels the wind layer touches (restored after presentation). */
+const BREEZE_CHANNELS = ['lean', 'roll', 'curlSway', 'leaf', 'tailWag', 'eyeOpen'] as const;
 
 export class CreatureAgent implements BrainHost {
   readonly id: string;
@@ -107,6 +119,11 @@ export class CreatureAgent implements BrainHost {
   private commandedSpeed = 0;
   private blockedFor = 0;
   private bumpCollider: string | null = null;
+  /** Bounce velocity (m/s) from a friend that walked into this one; decays on its own (see `nudge`). */
+  private slowFor = 0;
+  private walkingClip = false;
+  private nudgeX = 0;
+  private nudgeZ = 0;
   private turnRate = 0;
   /** 0..1 progress of the crouch before it sets off from rest */
   private windup = 0;
@@ -206,11 +223,12 @@ export class CreatureAgent implements BrainHost {
     this.rng = new Rng(opts.seed);
     this.anim = new Animator(opts.content.animation, opts.seed + 1);
     this.brain = new Brain(opts.content.behavior, opts.seed + 2);
+    this.applySignature(opts.content);
     this.pos.set(opts.spawn.x, opts.spawn.y, opts.spawn.z);
     this.prevPos.copy(this.pos);
     this.physical = this.world.physical.createCharacter(this.pos.x, this.pos.y, this.pos.z, this.motion);
     this.jumpMotion = scaledJumpMotion(this.jumpMotion, this.motion.hopHeight / opts.content.creature.motion.hopHeight);
-    this.yaw = this.rng.range(-0.6, 0.6);
+    this.yaw = this.rng.range(-0.6, 0.6) + opts.content.environment.camera.presets[opts.content.environment.camera.default].yaw * Math.PI / 180;
     this.pose = this.anim.pose;
     this.jumpLayer = new JumpPoseLayer(opts.content.animation);
     this.anim.onEvent = (name) => {
@@ -225,6 +243,7 @@ export class CreatureAgent implements BrainHost {
     this.motion = familyMotion(content, this.species);
     this.anim.setDef(content.animation);
     this.brain.setDef(content.behavior);
+    this.applySignature(content);
     this.jumpLayer.setDef(content.animation);
     if (oldMotion.radius !== this.motion.radius || oldMotion.height !== this.motion.height) this.rebindPhysical();
   }
@@ -259,7 +278,7 @@ export class CreatureAgent implements BrainHost {
     if (this.jumpState !== 'grounded' || !this.physical.grounded || this.poseOverride || this.speed > 0.1) return refuse('busy');
     if (jumpMotionIssue(m)) return refuse('tuning');
     if (!Number.isFinite(x) || !Number.isFinite(z)) return refuse('target');
-    const world = this.world.physical, nav = this.world.nav, cfg = world.config;
+    const world = this.world.physical, nav = this.routeGrid, cfg = this.physical.config;
     const { x: ox, y: oy, z: oz } = this.pos;
     const dist = Math.hypot(x - ox, z - oz);
     if (dist < m.minReach || dist > m.maxReach) return refuse('reach');
@@ -312,7 +331,7 @@ export class CreatureAgent implements BrainHost {
   private stepSeamHop(wp: readonly [number, number, number], dist: number): boolean {
     if (dist > SEAM_HOP_APPROACH) return true;
     if (this.path === this.seamTriedRoute && this.pathIdx === this.seamTriedIdx) return true;
-    const nav = this.world.nav;
+    const nav = this.routeGrid;
     const to = nav.cellAt(wp[0], wp[2]);
     const from = nav.cellAt(this.pos.x, this.pos.z);
     if (!from?.walkable || !to?.walkable || to.level - from.level !== 1) return true;
@@ -350,7 +369,7 @@ export class CreatureAgent implements BrainHost {
   private resumeSeamRoute(seam: SeamHop): void {
     if (this.brain.current !== seam.step) return;
     if (Math.hypot(this.pos.x - seam.tookOff[0], this.pos.z - seam.tookOff[1]) < 0.15) return;
-    const nav = this.world.nav;
+    const nav = this.routeGrid;
     const start = this.cellHere();
     const destCell = nav.cellAt(seam.dest[0], seam.dest[1]);
     if (!start || !destCell?.walkable) return;
@@ -370,6 +389,10 @@ export class CreatureAgent implements BrainHost {
         break;
       }
     }
+  }
+
+  private get routeGrid(): NavGrid {
+    return this.world.navFor?.(this.species) ?? this.world.nav;
   }
 
   /**
@@ -447,18 +470,38 @@ export class CreatureAgent implements BrainHost {
 
   // ───────────────────────────────────────────── BrainHost
 
+  /** Capsule radius (m): how much room this friend takes up. */
+  get bodyRadius(): number {
+    return this.physical.config.radius;
+  }
+
+  /** 0 for an awake friend; near 1 for one that is resting or asleep and should not be shoved around. */
+  get restingShare(): number {
+    return !this.path.length && (this.idleKind === 'rest' || this.idleKind === 'sleep') ? 1 : 0;
+  }
+
+  /** Spring away: add bounce velocity (m/s). Ignored mid-hop. */
+  nudge(vx: number, vz: number): void {
+    if (this.jumpState !== 'grounded') return;
+    this.nudgeX += vx;
+    this.nudgeZ += vz;
+    const m = Math.hypot(this.nudgeX, this.nudgeZ);
+    const cap = this.motion.walkSpeed * 2.2;
+    if (m > cap) { this.nudgeX *= cap / m; this.nudgeZ *= cap / m; }
+  }
+
   isNight(): boolean {
     return this.world.isNight();
   }
 
   private cellHere(): NavCell | undefined {
-    const nav = this.world.nav;
+    const nav = this.routeGrid;
     const c = nav.cellAt(this.pos.x, this.pos.z);
     return c?.walkable ? c : nav.nearestWalkable(this.pos.x, this.pos.z, 1.5);
   }
 
   goto(step: GotoStep): boolean {
-    const nav = this.world.nav;
+    const nav = this.routeGrid;
     const start = this.cellHere();
     if (!start) return false;
     const reach = nav.reachable(start);
@@ -469,9 +512,14 @@ export class CreatureAgent implements BrainHost {
     this.stopDist = step.near ?? 0;
     this.poi = null;
     if (step.target === 'poi') {
-      const cands = this.world.pois.filter((p) => (!step.tag || p.tags.includes(step.tag)) && p.cell && reach.has(p.cell));
+      const cands = this.world.pois.filter((p) => (!step.tag || p.tags.includes(step.tag)) && p.cell && reach.has(nav.get(p.cell.gx, p.cell.gz)!));
       if (!cands.length) return false;
-      const scored = cands.map((p) => {
+      const habitat = owningHabitat(this.content, start.tileId);
+      const local = this.brain.current?.id === 'explore_object'
+        ? this.content.behavior.living?.discoveries?.[habitat] : undefined;
+      const favorites = local && this.rng.chance(local.chance)
+        ? cands.filter(p => owningHabitat(this.content, p.tileId) === habitat && local.tags.some(tag => p.tags.includes(tag))) : [];
+      const scored = (favorites.length ? favorites : cands).map((p) => {
         const d = Math.hypot(p.x - this.pos.x, p.z - this.pos.z);
         const used = this.poiUse.get(p.id) ?? -1e9;
         const recency = Math.max(0, 1 - (this.world.time - used) / 240);
@@ -481,7 +529,8 @@ export class CreatureAgent implements BrainHost {
       const poi = scored[0].p;
       this.poi = poi;
       this.poiUse.set(poi.id, this.world.time);
-      dest = poi.cell!;
+      if (favorites.length && local) this.brain.continueWith(local.steps);
+      dest = nav.get(poi.cell!.gx, poi.cell!.gz)!;
       destPoint = [poi.x, poi.z];
       this.finalYaw = poi.facing;
     } else if (step.target === 'random' || step.target === 'explore') {
@@ -502,9 +551,32 @@ export class CreatureAgent implements BrainHost {
     } else if (step.target === 'stimulus') {
       if (!this.hasStimulus) return false;
       const s = this.stimulus;
-      dest = nav.cellAt(s.x, s.z);
-      if (!dest?.walkable || !reach.has(dest)) dest = [...reach].sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z))[0];
-      destPoint = [s.x, s.z];
+      if (step.near && this.brain.current?.id === 'greet_friend') {
+        // Walk to an open spot beside the inviter. Stopping short of the final waypoint
+        // alone can send a short route around a fence and straight through the friend's spot.
+        const camera = this.world.cameraPosition;
+        const dx = camera.x - s.x, dz = camera.z - s.z;
+        const len = Math.hypot(dx, dz) || 1;
+        let best = Infinity;
+        for (const cell of reach) {
+          const x = cell.x - s.x, z = cell.z - s.z;
+          const distance = Math.hypot(x, z);
+          if (distance < step.near || distance > step.near + nav.cs * nav.sub) continue;
+          const travel = Math.hypot(cell.x - this.pos.x, cell.z - this.pos.z);
+          const score = travel + Math.abs(x * dx + z * dz) / len + distance - step.near;
+          // Prefer a direct view but allow an approach around low scenery.
+          const cost = score + (nav.lineOfSight(cell.x, cell.z, s.x, s.z, 0) ? 0 : step.near);
+          if (cost >= best) continue;
+          dest = cell;
+          best = cost;
+        }
+        if (!dest || dest === start) return true; // already together or no safe approach: answer in place
+        this.stopDist = 0;
+      } else {
+        dest = nav.cellAt(s.x, s.z);
+        if (!dest?.walkable || !reach.has(dest)) dest = [...reach].sort((a, b) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(b.x - s.x, b.z - s.z))[0];
+        destPoint = [s.x, s.z];
+      }
       this.lookAt = s.clone();
       this.lookTimer = 4;
     } else if (step.target === 'entity') {
@@ -543,6 +615,45 @@ export class CreatureAgent implements BrainHost {
     return this.blockedStop;
   }
 
+  /** Walk to a spot (nearest reachable cell) and stay around there: a gathering. Returns whether a path exists. */
+  gatherAt(x: number, y: number, z: number, holdSeconds: number): boolean {
+    this.stimulus.set(x, y, z);
+    this.hasStimulus = true;
+    this.brain.interrupt(holdSeconds);
+    this.poi = null;
+    return this.goto({ do: 'goto', target: 'stimulus', speed: 0.9 } as Parameters<CreatureAgent['goto']>[0]);
+  }
+
+  /** A passing glance yields to scripted gaze, sleep and jump anticipation. */
+  noticeFriend(other: CreatureAgent, duration: number): void {
+    if (this.lookTimer || this.brain.sleeping || this.jumpState !== 'grounded' || this.poseOverride) return;
+    this.glanceAt(other.pos.x, other.pos.y + other.motion.height / 2, other.pos.z, duration);
+  }
+
+  /** A glance that yields like noticeFriend's (scripted gaze, sleep, hops, pose preview): true if it took. */
+  glanceIfFree(p: THREE.Vector3, seconds: number): boolean {
+    if (this.lookTimer || this.brain.sleeping || this.jumpState !== 'grounded' || this.poseOverride) return false;
+    this.glanceAt(p.x, p.y, p.z, seconds);
+    return true;
+  }
+
+  /** Where the cursor invites the eyes (null = nowhere); the lowest gaze priority, under every scripted look. */
+  private cursorGaze: THREE.Vector3 | null = null;
+  private cursorLooking = false;
+  private cursorHold = 0;
+  private readonly cursorLook = new THREE.Vector3();
+  /** Living World: the world offers the cursor (or the camera, when the cursor is on this friend). Returns whether it is looking at it. */
+  setCursorGaze(p: THREE.Vector3 | null): boolean {
+    this.cursorGaze = p;
+    return this.cursorLooking;
+  }
+
+  /** Turn the head toward a point for a moment (a friend nearby, something interesting). */
+  glanceAt(x: number, y: number, z: number, seconds: number): void {
+    this.lookAt = new THREE.Vector3(x, y, z);
+    this.lookTimer = seconds;
+  }
+
   face(target: 'poi' | 'camera' | 'entity' | 'water' | 'random' | 'stimulus'): void {
     let yaw: number | null = null;
     const toward = (x: number, z: number) => Math.atan2(x - this.pos.x, z - this.pos.z);
@@ -579,7 +690,17 @@ export class CreatureAgent implements BrainHost {
   }
 
   playClip(name: string): number {
-    return this.anim.play(name);
+    return this.anim.play(name, this.tempo);
+  }
+
+  /** Gesture playback rate of this body form (behavior.signatures[species].tempo; 1 = the authored speed). */
+  tempo = 1;
+
+  /** This body form's own flourish and tempo (Art & Feeling First, ADR 0060); none = the shared gestures at authored speed. */
+  private applySignature(content: Content): void {
+    const sig = content.behavior.signatures && Object.hasOwn(content.behavior.signatures, this.species) ? content.behavior.signatures[this.species] : undefined;
+    this.brain.signature = sig?.steps ?? null;
+    this.tempo = sig?.tempo ?? 1;
   }
 
   clipDone(): boolean {
@@ -613,8 +734,15 @@ export class CreatureAgent implements BrainHost {
     return this.perceiveStimulus(kind, position.x, position.y, position.z, clamp(strength, 0, 1));
   }
 
+  /** Why the last stimulus was not taken: busy (a behaviour it would not put down, a reaction, mid-hop) or it chose not to; null = taken. */
+  lastMiss: 'busy' | 'ignored' | null = null;
+
   private perceiveStimulus(kind: string, x: number, y: number, z: number, chanceScale: number): boolean {
+    // busy (worth trying again soon) only when a listening reaction was blocked by what it is doing; a declined roll, or
+    // nothing listening, is 'ignored' — one roll per moment, never one per retry
+    this.lastMiss = 'busy';
     if (this.paused || this.jumpState !== 'grounded') return false;
+    let declined = false, blocked = false;
     const dist = Math.hypot(x - this.pos.x, z - this.pos.z);
     const cur = this.brain.current;
     const state = { dist, curiosity: this.brain.needs.curiosity, sleeping: this.brain.sleeping, current: cur ? { kind: cur.kind, id: cur.id } : null };
@@ -627,9 +755,11 @@ export class CreatureAgent implements BrainHost {
       const block = noticeBlock(t, state);
       if (block) {
         if (block !== 'far') seen.missed[block]++;
+        if (block === 'reacting' || block === 'busy') blocked = true;
         continue;
       }
       if (!this.rng.chance(noticeChance(t, state) * chanceScale)) {
+        declined = true;
         seen.missed.roll++;
         continue;
       }
@@ -638,10 +768,14 @@ export class CreatureAgent implements BrainHost {
         this.hasStimulus = true;
         this.poi = null; // what it looks at now is the stimulus, not the object it was visiting
         seen.noticed++;
+        this.world.noticed?.(this, kind, this.stimulus);
+        this.lastMiss = null;
         return true;
       }
       seen.missed.cooldown++; // the reaction's own cooldown (or a reaction in progress) said no
+      blocked = true;
     }
+    this.lastMiss = declined || !blocked ? 'ignored' : 'busy';
     return false;
   }
 
@@ -660,6 +794,7 @@ export class CreatureAgent implements BrainHost {
   update(dt: number, presentation = true): void {
     this.prevPos.copy(this.pos);
     const motion = this.motion;
+    const travelProfile = this.content.families.families[this.species]?.travel;
     const jumping = this.jumpState !== 'grounded';
     let aiDt = dt;
     if (this.aiInterval > 0) {
@@ -705,7 +840,7 @@ export class CreatureAgent implements BrainHost {
     } else this.windup = 0;
     this.stepJumpBefore(dt);
     if (this.jumpState === 'anticipation') this.windup = clamp(this.jumpClock / Math.max(1e-6, this.jumpTuning.anticipation.time), 0, 1);
-    this.commandedSpeed = damp(this.commandedSpeed, wantSpeed, wantSpeed > this.commandedSpeed ? 4 : 7, dt);
+    this.commandedSpeed = damp(this.commandedSpeed, wantSpeed, wantSpeed > this.commandedSpeed ? travelProfile?.drive ?? 4 : travelProfile?.brake ?? 7, dt);
     this.settleToCamera(dt);
     const prevYaw = this.yaw;
     if (this.targetYaw !== null) {
@@ -725,7 +860,15 @@ export class CreatureAgent implements BrainHost {
     // Facing eases toward the route, but translation follows the checked segment, not a curved shortcut through a corner.
     const travel = dist ? Math.min(dist, this.commandedSpeed * dt) / dist : 0;
     const driveX = jumping ? this.jumpDriveX : dx * travel, driveZ = jumping ? this.jumpDriveZ : dz * travel;
-    this.physical.advance(driveX, driveZ);
+    // a bounce from a friend adds to the walk and fades quickly: they spring apart, nothing is dragged
+    let bounceX = 0, bounceZ = 0;
+    if (this.nudgeX !== 0 || this.nudgeZ !== 0) {
+      bounceX = this.nudgeX * dt; bounceZ = this.nudgeZ * dt;
+      const fade = Math.exp(-this.content.creature.motion.crowd.decay * dt);
+      this.nudgeX *= fade; this.nudgeZ *= fade;
+      if (Math.abs(this.nudgeX) + Math.abs(this.nudgeZ) < 1e-3) this.nudgeX = this.nudgeZ = 0;
+    }
+    this.physical.advance(driveX + bounceX, driveZ + bounceZ);
     const { feet, velocity, wall } = this.physical;
     this.pos.set(feet.x, feet.y, feet.z);
     this.stepJumpAfter(dt);
@@ -740,7 +883,7 @@ export class CreatureAgent implements BrainHost {
       }
     } else this.blockedFor = 0;
     if (this.speed > 0.002) {
-      const cell = this.world.nav.cellAt(this.pos.x, this.pos.z);
+      const cell = this.routeGrid.cellAt(this.pos.x, this.pos.z);
       if (cell) this.visits.set(cell.key, (this.visits.get(cell.key) ?? 0) + dt);
     }
     if (wall && !this.poseOverride) {
@@ -756,7 +899,7 @@ export class CreatureAgent implements BrainHost {
       this.bumpCollider = hit.colliderId;
     } else if (this.commandedSpeed < 0.03 || this.speed > this.commandedSpeed * 0.8) this.bumpCollider = null;
     if (this.pos.y < this.world.physical.fallLimit) {
-      const safe = this.world.nav.nearestWalkable(this.pos.x, this.pos.z, Infinity);
+      const safe = this.routeGrid.nearestWalkable(this.pos.x, this.pos.z, Infinity);
       if (safe) this.teleport(safe);
     }
 
@@ -766,15 +909,36 @@ export class CreatureAgent implements BrainHost {
     // base clip from locomotion / idle state
     let base = 'idle';
     if (this.jumpState !== 'grounded') base = 'idle'; // the hop is the physical translation: no gait, no rest pose under it
-    else if (this.speed > 0.06 && this.physical.grounded) base = 'walk';
+    else if ((this.speed > 0.06 || (this.walkingClip && this.slowFor < WALK_HOLD && this.commandedSpeed > 0.05)) && this.physical.grounded) base = 'walk';
     else if (this.idleKind === 'rest') base = 'rest';
     else if (this.idleKind === 'sleep') base = 'sleep';
+    // a step that stalls for a tick must not flick walk→idle→walk: it leaves the walk only after a real pause
+    this.slowFor = this.speed > 0.06 ? 0 : this.slowFor + dt;
+    this.walkingClip = base === 'walk';
     this.anim.setBase(base);
 
     // gaze
+    const free = !this.path.length && this.jumpState === 'grounded' && (this.idleKind === 'look' || this.idleKind === 'still') && !this.brain.sleeping;
     if (this.lookTimer > 0) {
       this.lookTimer = Math.max(0, this.lookTimer - dt);
       if (!this.lookTimer) this.lookAt = null;
+      this.cursorLooking = false;
+    } else if (this.cursorGaze && free) {
+      // eye contact with the cursor: eyes and head follow it; held a moment off to the side, the body turns to it too
+      this.lookAt = this.cursorLook.set(this.cursorGaze.x, this.cursorGaze.y + 0.15, this.cursorGaze.z);
+      this.cursorLooking = true;
+      this.cursorHold += dt;
+      const yawTo = wrapAngle(Math.atan2(this.cursorGaze.x - this.pos.x, this.cursorGaze.z - this.pos.z) - this.yaw);
+      if (this.cursorHold > 0.9 && this.targetYaw === null && this.brain.current?.kind !== 'reaction' && Math.abs(yawTo) > 0.55) {
+        this.targetYaw = this.yaw + yawTo * 0.8;
+        this.settleDecided = true;
+        this.settleTo = null;
+        this.cursorHold = 0;
+      }
+    } else if (this.cursorLooking) {
+      this.cursorLooking = false;
+      this.cursorHold = 0;
+      this.lookAt = null;
     } else if (!this.path.length && this.idleKind === 'look' && this.rng.chance(dt * 0.25)) {
       const e = this.world.nearestEntity(this.pos.x, this.pos.z, 2.5);
       this.lookAt = e ? e.clone() : this.rng.chance(0.4) ? this.world.cameraPosition.clone() : null;
@@ -803,13 +967,20 @@ export class CreatureAgent implements BrainHost {
       speed: hopping ? 0 : this.speed,
       accel: hopping ? 0 : this.accel,
       turn: this.turnRate,
-      stride: motion.walkSpeed * (this.content.animation.clips.walk?.duration ?? 0.6),
+      stride: (travelProfile?.stride ?? 1) * motion.walkSpeed * (this.content.animation.clips.walk?.duration ?? 0.6),
       energy: n.energy,
       joy: n.joy,
       curiosity: n.curiosity,
       look,
       windup: this.windup,
     });
+    // Lean into a moving turn. The animator's pose is reused, so restore it after presentation.
+    const restRoll = pose.roll;
+    if (travelProfile && !hopping && base === 'walk') {
+      pose.roll = (restRoll ?? 0) - travelProfile.bank * clamp(this.turnRate / motion.turnRate, -1, 1)
+        * clamp(this.speed / motion.walkSpeed, 0, 1);
+    }
+    const windSaved = this.applyBreeze(pose, dt);
     this.jumpLayer.apply(pose, this.jumpTuning, {
       phase: this.jumpState, anticipation: this.windup, vy: this.physical.vy,
       launchSpeed: this.jumpPlan?.launchSpeed ?? 0, landing: this.jumpLanding,
@@ -819,9 +990,44 @@ export class CreatureAgent implements BrainHost {
     this.rig.root.rotation.y = this.yaw;
     this.poseApplications++;
     this.rig.applyPose(pose, this.world.night, this.anim.reach, dt);
+    pose.roll = restRoll;
+    if (windSaved) for (let i = 0; i < BREEZE_CHANNELS.length; i++) pose[BREEZE_CHANNELS[i]] = windSaved[i];
     this.settleOnSupport(dt);
     if (this.shakeClock > 0) this.stepShake(dt);
     this.emitContacts();
+  }
+
+  private readonly windSaved: number[] = [];
+  private windClock = 0;
+  /**
+   * The wind on the body (ADR 0065): lean into a gust that hits the face, brace sideways against one from the side, leaf,
+   * curl, ears and tail flutter, eyes narrow facing into it. Added on top of the animator's pose; the caller restores the
+   * touched channels after presentation. Returns null when there is no breeze.
+   */
+  private applyBreeze(pose: Record<string, number>, dt: number): number[] | null {
+    const bc = this.world.breeze;
+    if (!bc || !this.world.windAt || this.shakeClock > 0) return null;
+    const w = this.world.windAt(this.pos.x, this.pos.z);
+    const drift = Math.hypot(w.x, w.z);
+    if (drift < 1e-6) return null;
+    const f = clamp(w.gust + 0.12, 0, 1.2);
+    const dx = w.x / drift, dz = w.z / drift;
+    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+    const front = dx * fx + dz * fz; // > 0: the wind comes from behind
+    const side = dx * fz - dz * fx;
+    this.windClock += dt;
+    const saved = this.windSaved;
+    for (let i = 0; i < BREEZE_CHANNELS.length; i++) saved[i] = pose[BREEZE_CHANNELS[i]] ?? 0;
+    const t = this.windClock;
+    const ph = this.id.length * 1.7;
+    const flick = Math.sin(t * 11 + ph) * 0.6 + Math.sin(t * 17.3 + ph * 2.1) * 0.4;
+    pose.lean = (pose.lean ?? 0) + Math.max(0, -front) * f * bc.lean - Math.max(0, front) * f * bc.lean * 0.3;
+    pose.roll = (pose.roll ?? 0) + side * f * bc.roll;
+    pose.curlSway = (pose.curlSway ?? 0) + (side * 0.6 + flick * 0.5) * f * bc.flutter;
+    pose.leaf = (pose.leaf ?? 0) + (Math.max(0, -front) * 0.7 + flick * 0.4) * f * bc.flutter;
+    pose.tailWag = (pose.tailWag ?? 0) + flick * f * bc.flutter / 40;
+    pose.eyeOpen = (pose.eyeOpen ?? 1) * (1 - bc.squint * clamp(w.gust, 0, 1) * Math.max(0, -front));
+    return saved;
   }
 
   /**
@@ -839,7 +1045,11 @@ export class CreatureAgent implements BrainHost {
       const sb = ground.supportAt(b.x, this.pos.y + 0.1, b.z, 0.1 + GROUND_DROP_MAX);
       if (sa && sb) target = clamp(this.pos.y - Math.max(sa.y, sb.y), 0, GROUND_DROP_MAX);
     }
-    this.groundDrop += (target - this.groundDrop) * Math.min(1, dt * 14);
+    const drop = target - this.groundDrop;
+    const contact = Math.min(Math.max(0, drop), CHARACTER_SKIN);
+    this.groundDrop += contact + (drop - contact) * Math.min(1, dt * 14);
+    // Keep the posed sole within the contact tolerance during a grounded step.
+    if (this.physical.grounded) this.groundDrop = Math.max(this.groundDrop, 0.001);
     this.rig.root.position.y = this.pos.y - this.groundDrop;
   }
 
@@ -948,7 +1158,7 @@ export class CreatureAgent implements BrainHost {
     this.physical.vy = vy;
     const here = this.world.physical.layout.sample(this.pos.x, this.pos.z);
     if (this.physical.intersectsStatic() || (here && (!here.walkable || this.pos.y < here.y - 0.02))) {
-      const safe = this.world.nav.nearestWalkable(this.pos.x, this.pos.z, Infinity);
+      const safe = this.routeGrid.nearestWalkable(this.pos.x, this.pos.z, Infinity);
       if (safe) this.teleport(safe);
     }
     this.bumpCollider = null;

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "live": false,
+  "title": "R05 progression capacity trial rules",
+  "source": "docs/production/BACKLOG.md BL-0017 approved-direction summary; R03 coarse model. Not approved for live runtime.",
+  "rules": {
+    "schemaVersion": 1,
+    "plotSide": 3,
+    "slotsPerPlot": 3,
+    "editions": {
+      "demo": {
+        "maxPlots": 2,
+        "maxTiles": 18,
+        "activeCap": 4
+      },
+      "ea": {
+        "maxPlots": 4,
+        "maxTiles": 36,
+        "activeCap": 12
+      }
+    }
+  },
+  "humanDecisionsPending": [
+    "Demo/EA availability and naming",
+    "Conversion of existing legacy joint capacity tiers into separate plot/slot entitlements",
+    "Starter slot grant and purchased slot grant schedule",
+    "How completed plots are identified in real layouts and what tile adjacency/theme rules apply"
+  ]
+}

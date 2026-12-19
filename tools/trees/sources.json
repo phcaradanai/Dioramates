@@ -133,5 +133,50 @@
   "reference": "assets/references/trees/Low-Poly Cubic Green Topiary Tree.png",
   "sha256": "994f22c2d930e25e2cc3ae7c7ef10540a44e9ad2cc940ce715d270c94d2c25de",
   "bytes": 82132444
+ },
+ {
+  "id": "birch",
+  "runtimeId": "birch",
+  "name": "silver birch",
+  "file": "assets/models_mesh/trees/tree_birch_v1.glb",
+  "reference": "assets/references/trees/Stylized silver birch tree.png",
+  "sha256": "f21f8242cbcc480627f67528e605cccbdb5c2be9b3241b7518ff7c7b4e92516d",
+  "bytes": 66884184
+ },
+ {
+  "id": "acacia",
+  "runtimeId": "acacia",
+  "name": "acacia",
+  "file": "assets/models_mesh/trees/tree_acacia_v1.glb",
+  "reference": "assets/references/trees/Stylized Low-Poly Acacia Tree.png",
+  "sha256": "30542cb821516b3cd23418cbf0581853464170d788e09c450eec6dbd37f9a69b",
+  "bytes": 77761296
+ },
+ {
+  "id": "banyan",
+  "runtimeId": "banyan",
+  "name": "banyan",
+  "file": "assets/models_mesh/trees/tree_banyan_v1.glb",
+  "reference": "assets/references/trees/Majestic Stylized Banyan Tree.png",
+  "sha256": "dcc046ba7dd97bf3bdc9faf10e3629ab08c8ba0a9a70c0a11220df909ae7e60e",
+  "bytes": 83989144
+ },
+ {
+  "id": "ginkgo",
+  "runtimeId": "ginkgo",
+  "name": "golden ginkgo",
+  "file": "assets/models_mesh/trees/tree_ginkgo_v1.glb",
+  "reference": "assets/references/trees/Golden Ginkgo Tree in Miniature.png",
+  "sha256": "9b5f4bd4d7c49dddafe5bb05b9bf16aef559fcf1173b7d30982b6f94b0d04743",
+  "bytes": 73613812
+ },
+ {
+  "id": "joshua",
+  "runtimeId": "joshua",
+  "name": "joshua tree",
+  "file": "assets/models_mesh/trees/tree_joshua_v1.glb",
+  "reference": "assets/references/trees/Stylized Joshua Tree in Bloom.png",
+  "sha256": "a2996a0a724ef16a62e866e61be8b5b2a5982882676e76a1054597e507c421bd",
+  "bytes": 79989372
  }
 ]

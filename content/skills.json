@@ -3,7 +3,7 @@
   "meta": {
     "id": "skills",
     "title": "Specialist skill registry",
-    "version": 1,
+    "version": 3,
     "status": "provisional",
     "bible": "13-hybrid-pipeline-and-skills.md",
     "notes": "Project-scope third-party agent skills (ADR 0021): where each came from (repository, pinned commit, licence), what was inspected, what was left out, and what it was actually used for. Status ladder: installed, used (a real task, with evidence), validated (a with/without benchmark improved the result). Installing is not validating. Whether this registry is a standard is a human decision like every other section."
@@ -1215,6 +1215,22 @@
             "reports/screenshots/collection-library/habitat.png"
           ],
           "result": "The browser opens the same Studio workspace as a user; the check drives browsing, inspection and handoff controls."
+        },
+        {
+          "task": "Add a real gameplay UI/UX-checked Electron evidence flow for the authoritative tile/capacity correction (English trial runtime + legacy shipping reconciliation + Thai live language switch).",
+          "implementation": [
+            "tools/evidence/world-capacity-e2e.mjs",
+            "tools/evidence/world-capacity-thai-capture.mjs",
+            "src/desktop/player/index.ts",
+            "locales/en-US/ui-habitat.json",
+            "locales/th-TH/ui-habitat.json"
+          ],
+          "evidence": [
+            "reports/production/world-capacity/evidence.json",
+            "reports/production/world-capacity/thai-visual.json",
+            "docs/production/QA/WORLD-CAPACITY-CORRECTION.md"
+          ],
+          "result": "Built desktop Electron runtime on isolated Low-integrity profiles, --trial=gacha for acceptance: clicked Collection Wake for 3 and 6 monsters, drew actual Habitat Gacha draws (new tile went to inventory only), used Replace Tile chooser, saw Expand Land / Replace Tile / Cancel, bought land via dialog (net points delta consistent with 350 after passive accrual), clicked real placement spots to 17/18 and 18/18, inspected the removal warning and Cancel, confirmed recall of 3 monsters, restored the tile and woke them again, graceful quit/relaunch matched all ownership/progression/land/inventory/world; shipping legacy save returned invalid placements to inventory and recalled 4. 36/36 checks + Thai 5/5 checks, 16 screenshots, 0 console/page errors. Human visual/Thai approval is not claimed."
         }
       ],
       "overlaps": ["gamedev-game-testing"],
@@ -1244,6 +1260,23 @@
             "reports/screenshots/collection-library/comparison.png"
           ],
           "result": "Inventory and presentation were implemented separately, then exercised as one workspace."
+        },
+        {
+          "task": "Iterate the authoritative world correction through implementation, regression gates and real Electron acceptance until every required check passed.",
+          "implementation": [
+            "src/core/capacity.ts",
+            "src/core/land.ts",
+            "src/world/player.ts",
+            "src/desktop/player/index.ts",
+            "src/desktop/main.ts",
+            "tools/evidence/world-capacity-e2e.mjs"
+          ],
+          "evidence": [
+            "reports/production/world-capacity/evidence.json",
+            "reports/production/world-capacity/thai-visual.json",
+            "docs/production/QA/WORLD-CAPACITY-CORRECTION.md"
+          ],
+          "result": "Repeated loop: full suite exposed 4 failures (localization reference count, old fake description, player reset expectation, tracked-file manifest before commit); fixed source/tests and reran targeted suites. First real Electron runs exposed UI evidence-harness timing/expectation issues (spot list must be opened via List spots; net Dew delta 349 reflects 350 charge plus 1 accrued; disk owned count includes Gacha draws; backup is migrated envelope) and the legacy trial test's expected rested list. Each was rechecked in actual output, harness assertions corrected without weakening gameplay checks, final Electron run passed 36/36 + Thai 5/5 and final repo gate is recorded in the status register."
         }
       ],
       "overlaps": ["gamedev-verification", "gamedev-visual-iteration"],
@@ -1298,6 +1331,17 @@
         "treeHash": "36bddce03e5b3f3a0573edd70b2b8a9113307e9262c467022a0c29f1573561f5"
       },
       "uses": [
+        {
+          "task": "Natural surface finish for seven habitats",
+          "implementation": [
+            "src/render/terrainFinish.ts",
+            "src/render/materials.ts",
+            "content/materials.json",
+            "content/palette.json"
+          ],
+          "evidence": ["reports/screenshots/natural-surfaces/comparison.jpg"],
+          "result": "Used one mipmapped linear data texture and cached opaque standard-material variants for artist-authored tonal ramps, bevels and grain. Retained existing weather shading and geometry."
+        },
         {
           "task": "P02: Keep the live tree's opaque material fidelity and compare the habitat under matched day, golden-hour and night light.",
           "implementation": ["content/scenes/forest-glade.json"],
@@ -1372,9 +1416,9 @@
       "path": "skills/threejs-lighting",
       "role": "Environment Artist",
       "summary": "Light, shadow and probe reasoning for the miniature scene.",
-      "status": "installed",
-      "loadedVia": "not-yet",
-      "inspection": { "bodyRead": "not-yet", "scriptsRead": [] },
+      "status": "used",
+      "loadedVia": "read-file",
+      "inspection": { "bodyRead": "outline", "scriptsRead": [] },
       "exclude": [],
       "install": {
         "files": 1,
@@ -1382,9 +1426,31 @@
         "scripts": 0,
         "treeHash": "7a017bf0a9ae91653d286a913fa0bb4d61d08cc2ab2c93d2f5b0677879cfabbd"
       },
-      "uses": [],
+      "uses": [
+        {
+          "task": "Dynamic atmospheric sunlight trial",
+          "implementation": ["src/render/sunScattering.ts", "src/render/lighting.ts"],
+          "evidence": ["docs/production/QA/ATMOSPHERIC-SUNLIGHT.md"],
+          "result": "Reused the directional light, shadow camera, map and proxies without adding another light."
+        },
+        {
+          "task": "Three-dimensional solar arc and top-down sunlight fix",
+          "implementation": ["src/render/lighting.ts", "src/core/solar.ts", "src/render/solarDebug.ts"],
+          "evidence": ["reports/production/solar-elevation/result.json", "docs/production/QA/SOLAR-ELEVATION.md"],
+          "result": "Loaded after implementation as a review: target in the scene graph, shadow near/far covering casters at the 16 m light distance, on-demand shadow refresh and environmentRotation for the IBL all already matched; no change was needed beyond the zenith-safe shadow camera up vector."
+        },
+        {
+          "task": "Dual celestial orbit and dynamic moonlight (ADR 0075)",
+          "implementation": ["src/core/solar.ts", "src/render/lighting.ts", "src/render/sunScattering.ts"],
+          "evidence": ["reports/production/celestial-orbit/result.json", "docs/production/QA/CELESTIAL-ORBIT.md"],
+          "result": "Guided the one-light design: the moon reuses the same DirectionalLight, target and shadow map switched by intensity (no second shadow-casting light, so no material recompile), shadow.intensity follows moon visibility, and environmentRotation turns the IBL to the moon side across twilight."
+        }
+      ],
       "overlaps": ["light-a-threejs-workspace", "blender-lighting-lookdev"],
-      "limitations": ["Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer."]
+      "limitations": [
+        "Written for three r186 and WebGPU/TSL-first; this project stays on WebGLRenderer.",
+        "This text-only skill ships no scripts. The trial used the installed WebGL directional-light and shadow-map API guidance."
+      ]
     },
     "threejs-shaders": {
       "source": "cloudai-threejs",
@@ -1392,7 +1458,7 @@
       "role": "Technical Artist",
       "summary": "GLSL and onBeforeCompile reasoning for the shared world shader (surface-state sampling).",
       "status": "used",
-      "loadedVia": "skill-tool",
+      "loadedVia": "read-file",
       "inspection": { "bodyRead": "outline", "scriptsRead": [] },
       "exclude": [],
       "install": {
@@ -1413,6 +1479,12 @@
           "implementation": ["src/render/windChunk.ts", "src/render/groundWeatherChunk.ts", "src/render/materials.ts"],
           "evidence": ["reports/p03/wp1/wind-parity.json", "reports/p03/wp3/v2-C-1-snow-cover.png"],
           "result": "Compared the GLSL wind sample against the CPU and inspected snow coverage in the product shader."
+        },
+        {
+          "task": "Dynamic atmospheric sunlight trial",
+          "implementation": ["src/render/sunScatteringShaders.ts"],
+          "evidence": ["docs/production/QA/ATMOSPHERIC-SUNLIGHT.md"],
+          "result": "Added comparison-depth sampling, clip-space reconstruction and a depth-limited alpha-safe resolve."
         }
       ],
       "overlaps": ["shader-programming"],
@@ -1539,7 +1611,7 @@
       "role": "Technical Artist",
       "summary": "Draw-call, memory and frame-time reasoning for the long-run budgets.",
       "status": "used",
-      "loadedVia": "skill-tool",
+      "loadedVia": "read-file",
       "inspection": { "bodyRead": "full", "scriptsRead": [] },
       "exclude": [],
       "install": {
@@ -1575,6 +1647,12 @@
             "reports/spatial-integrity/render-after.json"
           ],
           "result": "No per-frame all-object pairwise checks; SpatialIndex caches resolved metadata and revalidates incrementally. Headless Studio comparisons stayed near 60 fps with fewer props/triangles in the corrected habitats."
+        },
+        {
+          "task": "Dynamic atmospheric sunlight trial",
+          "implementation": ["src/render/sunScattering.ts", "tools/evidence/atmospheric-sunlight-e2e.mjs"],
+          "evidence": ["docs/production/QA/ATMOSPHERIC-SUNLIGHT.md"],
+          "result": "Bounded the volume raster area, used reduced buffers and collected warmed tier comparisons from Electron GPU queries."
         }
       ],
       "overlaps": ["gamedev-performance", "performance-optimization", "optimize-threejs-games"],
@@ -1766,6 +1844,12 @@
             "reports/screenshots/collection-library/comparison.png"
           ],
           "result": "Selection, camera controls and motion previews give immediate feedback without changing runtime game state."
+        },
+        {
+          "task": "Living World golden samples (ADR 0068): anticipation before reactions, eased overshoot that returns exactly to rest, small-tier feedback (emotes) only, no shake or hit-stop on a cozy creature",
+          "implementation": ["content/creatures/curlet.anim.json", "content/creatures/curlet.behavior.json"],
+          "evidence": ["reports/production/art-creature/living-world-samples.png", "tests/livingWorld.test.ts"],
+          "result": "Applied the skill's anticipation (ease-in) → overshoot (out/elastic) → settle pattern to double_take/wonder/melt; every channel starts and ends at rest (tested). Deliberately skipped shake and hit-stop: they would read as violence in a cozy idle game."
         }
       ],
       "overlaps": ["animation-systems"],
@@ -1976,6 +2060,21 @@
             "reports/spatial-integrity/studio-runtime/spatial-inspector.png"
           ],
           "result": "32/32 interaction checks passed with zero console errors; screenshots of overlays, validation, previews, auto-fix, undo/redo, scale lineup and drag preview retained for owner review. Independent visual QA was unavailable (provider usage limit), see VISUAL-REVIEW.md."
+        },
+        {
+          "task": "Prove the authoritative world/capacity correction with inspected real-runtime results, before/after state and honest unresolved gates.",
+          "implementation": [
+            "tools/evidence/world-capacity-e2e.mjs",
+            "tools/evidence/world-capacity-thai-capture.mjs",
+            "docs/production/QA/WORLD-CAPACITY-CORRECTION.md",
+            "bible/decisions/0076-authoritative-world-expansion-tile-placement-and-monster-capacity.md"
+          ],
+          "evidence": [
+            "reports/production/world-capacity/evidence.json",
+            "reports/production/world-capacity/thai-visual.json",
+            "docs/production/QA/WORLD-CAPACITY-CORRECTION.md"
+          ],
+          "result": "Verification combined automated `npm run check` gates with direct actual-output evidence: reports/production/world-capacity/evidence.json records 36 checks/details/steps and 14 English screenshots; thai-visual.json records 5 checks/2 Thai screenshots with live language switch and no overflow. The report separates human Thai/visual acceptance, installer/release QA and legacy trial-spend policy as NOT VERIFIED/pending rather than claiming done."
         }
       ],
       "overlaps": ["iterate-until-verified"],
@@ -2032,6 +2131,24 @@
           "implementation": ["tests/physicalWorld.test.ts", "tests/contact.test.ts"],
           "evidence": ["reports/m04/PROGRESS.md"],
           "result": "Deterministic cases use production placement and the real capsule rather than a hand-authored scene substitute."
+        },
+        {
+          "task": "Authoritative world expansion, tile placement/replacement/removal and dynamic monster capacity: deterministic loop tests and breaking-failure regressions.",
+          "implementation": [
+            "src/core/capacity.ts",
+            "src/core/land.ts",
+            "src/world/player.ts",
+            "tests/authoritativeWorld.test.ts",
+            "tests/playerUiFake.test.ts",
+            "tests/bibleReconciliation.test.ts",
+            "tests/bibleReconciliation18.test.ts"
+          ],
+          "evidence": [
+            "tests/authoritativeWorld.test.ts",
+            "reports/production/world-capacity/evidence.json",
+            "docs/production/QA/WORLD-CAPACITY-CORRECTION.md"
+          ],
+          "result": "Loop tests exercise known state -> real action -> resulting authoritative state -> feedback/event -> rollback: capacity table 0..90 placed tiles, Gacha inventory-only grant, approved land-only purchase, locked/occupied placement rejection, atomic replacement, 17->18 and 26->27 thresholds, 18->17 and 9->8 recall/restore, legacy boot reconciliation and commit/host failure with no duplicate/delete. Old conflicting tests were rewritten/replaced; real Electron final run passed 36/36 checks with zero renderer errors."
         }
       ],
       "overlaps": ["test-playable-web-games"],
@@ -2205,6 +2322,15 @@
       },
       "uses": [
         {
+          "task": "Validate natural surface finishes at matched runtime cameras",
+          "implementation": ["tools/evidence/natural-surfaces.mjs", "tests/terrainFinish.test.ts"],
+          "evidence": [
+            "reports/screenshots/natural-surfaces/comparison.jpg",
+            "reports/screenshots/natural-surfaces/comparison.json"
+          ],
+          "result": "Compared eight matched Electron pairs and asserted tile ids, cells, transforms, vertices, triangles and camera values. Used a fitted world view for the connected Lab."
+        },
+        {
           "task": "Check optimization against matched-pose renders and inspect desktop-size composition candidates.",
           "implementation": ["tools/production/browser-proof.mjs", "src/production/composition.ts"],
           "evidence": ["reports/production/readiness.md"],
@@ -2250,6 +2376,92 @@
             "reports/spatial-integrity/VISUAL-REVIEW.md"
           ],
           "result": "Matched 1280x800 captures of all seven habitats before/after were produced and hash-checked as different (see VISUAL-REVIEW.md); independent visual QA was unavailable (provider usage limit), so artistic correction remains provisional for human review."
+        },
+        {
+          "task": "Compare silhouettes, crossings and gestures in thirteen provisional gardens using Electron.",
+          "implementation": ["src/world/world.ts", "src/render/props.ts", "tests/livingGardens.test.ts"],
+          "evidence": [
+            "reports/production/living-gardens/gardens.jpg",
+            "reports/production/living-gardens/weather.jpg",
+            "reports/production/living-gardens/companions.jpg",
+            "reports/production/living-gardens/runtime.json"
+          ],
+          "result": "Varied stream directions and tree placement after thumbnail review. Checked two moving landmarks in rain and captured controlled play, rest and touch. No skill scripts or full pass isolation. Human review pending."
+        },
+        {
+          "task": "Recover and validate the thirteen provisional Living gardens and their four 36-tile compositions in the built Electron runtime.",
+          "implementation": [
+            "tools/living-gardens/validate-runtime.mjs",
+            "tools/living-gardens/validate-static.ts",
+            "tests/livingGardens.test.ts"
+          ],
+          "evidence": [
+            "reports/production/living-gardens/recovery/runtime-solo.json",
+            "reports/production/living-gardens/recovery/runtime-connected.json",
+            "reports/production/living-gardens/recovery/static-validation.json",
+            "reports/production/living-gardens/recovery/solo/clockwork-botanical-garden.png",
+            "reports/production/living-gardens/recovery/connected/G1.png"
+          ],
+          "result": "Fixed 960x720 high-quality views of all 13 gardens and four fitted 36-tile groups, with real-RAF frame/GPU samples, 0 renderer errors, seam elevation checks and cross-habitat runtime checks. No clay/per-layer/flicker pass, no skill scripts run and no full soak; human art and Thai review remain pending."
+        },
+        {
+          "task": "Verify Lab Studio and desktop scene synchronization",
+          "implementation": [
+            "src/studio/collection/habitatPreview.ts",
+            "tools/synchronization/capture.mjs",
+            "tools/synchronization/studio-proof.mjs"
+          ],
+          "evidence": ["reports/production/project-sync"],
+          "result": "Captured all registered scenes in the built desktop runtime with isolated QA rosters and exercised all live Lab scene inspectors and the available composition selector. Human art acceptance remains pending."
+        },
+        {
+          "task": "Compare all native creatures at matched metric front and three-quarter runtime cameras.",
+          "implementation": ["src/studio/panels/creatureStandards.ts", "tools/creatures/capture-design.mjs"],
+          "evidence": ["reports/production/creature-standards/manifest.json"],
+          "result": "Captured authored and standardized views of all 60 native variants in isolated Electron. Human art review remains pending."
+        },
+        {
+          "task": "Review functional asset orientations across the registered habitats using matched gameplay frames and shared physical navigation.",
+          "implementation": [
+            "tools/visual-direction/functional-refinement.mjs",
+            "tools/visual-direction/functional-report.mjs",
+            "tests/habitatFunctionalOrientation.test.ts"
+          ],
+          "evidence": [
+            "reports/production/habitat-function/index.html",
+            "reports/production/habitat-function/selection.json"
+          ],
+          "result": "Compared 20 matched desktop views and checked waterfall flow, bridge span and connected entrance approaches. The scope was placement and orientation. Shader isolation and performance were outside this review."
+        },
+        {
+          "task": "Review targeted fixed-camera habitat orientation corrections.",
+          "implementation": [
+            "tools/visual-direction/capture.mjs",
+            "tools/visual-direction/facade-audit.mjs",
+            "tools/visual-direction/facade-report.mjs"
+          ],
+          "evidence": [
+            "reports/production/habitat-facades/index.html",
+            "reports/production/habitat-facades/selection.json",
+            "reports/production/habitat-facades/placement-audit.json"
+          ],
+          "result": "Compared all 20 matched desktop views against historical placements. Three targeted changes were retained. Trials were rejected for path orientation, physical route failure and gazebo obstruction."
+        },
+        {
+          "task": "Review fixed-camera orientation and tile ownership across registered habitats.",
+          "implementation": [
+            "tools/visual-direction/tile-ownership-proof.mjs",
+            "tools/visual-direction/tile-ownership-audit.ts",
+            "tools/visual-direction/tile-ownership-lifecycle.mjs",
+            "tools/visual-direction/tile-ownership-ui.mjs"
+          ],
+          "evidence": [
+            "reports/production/tile-ownership/audit.json",
+            "reports/production/tile-ownership/tiles/manifest.json",
+            "reports/production/tile-ownership/lifecycle/manifest.json",
+            "reports/production/tile-ownership/ui/manifest.json"
+          ],
+          "result": "Matched desktop captures cover 20 habitats and six changed tiles. A shrub overhang remains for human review. No visual-validation scripts were run."
         }
       ],
       "overlaps": ["gamedev-visual-iteration", "gamedev-game-testing"],

@@ -1,0 +1,14 @@
+{
+  "rarity.common.name": "ทั่วไป",
+  "rarity.uncommon.name": "ไม่ธรรมดา",
+  "rarity.rare.name": "หายาก",
+  "rarity.epic.name": "มหากาพย์",
+  "rarity.legendary.name": "ระดับตำนาน",
+  "egg.meadow_egg.name": "ไข่ทุ่งหญ้า",
+  "egg.gilded_egg.name": "ไข่เคลือบทอง",
+  "tile_unlock.expand_meadow.name": "แผ่นทุ่งหญ้าเพิ่ม",
+  "tile_unlock.expand_pond.name": "สระน้ำหลังที่สอง",
+  "tile_unlock.expand_path.name": "ต่อทางเดิน",
+  "capsule.habitat.name": "แคปซูลถิ่นอาศัย",
+  "capsule.style.name": "แคปซูลแฟชั่น"
+}

@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 1,
+  "id": "r06-trial-profile-v1",
+  "status": "trial-not-approved",
+  "label": "Trial economy",
+  "banner": "Trial economy — prices, odds and some rewards are not final.",
+  "approval": "Isolated development/trial profile for Product Owner evaluation. Values are the E11 candidate trial values (DECISION_REGISTER) and the R03 direction candidate; nothing here is Human-approved production balance. Reward art flagged provisional is eligible ONLY inside this trial (runtime-labelled TRIAL-FIXTURE, never written to approved/ or to content). Activated only by the --trial=gacha launch flag or ?trial=gacha page parameter; the shipping runtime ignores this file.",
+  "income": {
+    "basePointsPerMinute": 5,
+    "rarityMultipliers": {
+      "common": 1,
+      "uncommon": 1.05,
+      "rare": 1.1,
+      "epic": 1.2,
+      "legendary": 1.3
+    },
+    "offlineEfficiency": 0.15,
+    "offlineCapHours": 168,
+    "note": "300 Dewdrops/hour common reference (5/min); offline 10-15% trial (12.5%); the R03 candidate pays offline with no cap beyond the real absence, approximated here by a 7-day cap."
+  },
+  "gacha": {
+    "historyLimit": 100,
+    "eggHatchMinutes": 2.5,
+    "eggIncubation": "optional",
+    "starterTickets": {
+      "creature": 1
+    },
+    "stardust": {
+      "duplicateReturns": {
+        "common": 1,
+        "uncommon": 2,
+        "rare": 4,
+        "epic": 10,
+        "legendary": 25
+      },
+      "exchangeCosts": {
+        "common": 10,
+        "uncommon": 20,
+        "rare": 40,
+        "epic": 100,
+        "legendary": 250
+      }
+    },
+    "machines": {
+      "creature": {
+        "label": "Creature Egg",
+        "blurb": "A mystery egg that hatches a friend. Duplicates stay as eggs you can hatch or trade for Stardust.",
+        "kind": "creature",
+        "dewCost": 600,
+        "weights": {
+          "common": 50,
+          "uncommon": 28,
+          "rare": 15,
+          "epic": 6,
+          "legendary": 1
+        },
+        "pity": {
+          "epic": 20,
+          "legendary": 60
+        },
+        "newFirst": true,
+        "counterScope": "machine",
+        "duplicate": "keep"
+      },
+      "habitat": {
+        "label": "Habitat Capsule",
+        "blurb": "Pick a theme, then draw a tile or decoration. Spare copies can be placed or recycled.",
+        "kind": "habitat",
+        "dewCost": 420,
+        "weights": {
+          "common": 50,
+          "uncommon": 28,
+          "rare": 15,
+          "epic": 6,
+          "legendary": 1
+        },
+        "pity": {
+          "rare": 10,
+          "epic": 20,
+          "legendary": 60
+        },
+        "newFirst": true,
+        "counterScope": "theme",
+        "duplicate": "keep"
+      },
+      "style": {
+        "label": "Style Capsule",
+        "blurb": "A look for your friends. Once you own it, every friend it fits can wear it. A look you already own turns into Stardust.",
+        "kind": "style",
+        "dewCost": 600,
+        "weights": {
+          "common": 50,
+          "uncommon": 28,
+          "rare": 15,
+          "epic": 6,
+          "legendary": 1
+        },
+        "newFirst": true,
+        "counterScope": "machine",
+        "duplicate": "recycle"
+      }
+    }
+  },
+  "progression": {
+    "edition": "ea",
+    "rules": {
+      "schemaVersion": 1,
+      "plotSide": 3,
+      "slotsPerPlot": 3,
+      "editions": {
+        "demo": {
+          "maxPlots": 2,
+          "maxTiles": 18,
+          "activeCap": 4
+        },
+        "ea": {
+          "maxPlots": 4,
+          "maxTiles": 36,
+          "activeCap": 12
+        }
+      }
+    },
+    "starterSlots": 1,
+    "slotPrices": [
+      60,
+      90,
+      100,
+      120,
+      140,
+      200,
+      260,
+      320,
+      400,
+      500,
+      710
+    ]
+  },
+  "journal": {
+    "levels": [
+      {
+        "id": "new",
+        "label": "Just met",
+        "at": 0
+      },
+      {
+        "id": "friend",
+        "label": "Friends",
+        "at": 10
+      },
+      {
+        "id": "close",
+        "label": "Close friends",
+        "at": 35
+      },
+      {
+        "id": "best",
+        "label": "Best buddies",
+        "at": 90
+      }
+    ],
+    "defaultCooldownSeconds": 600,
+    "repeatCounts": [
+      10,
+      50,
+      200
+    ],
+    "dailyMomentCap": 5,
+    "entryLimit": 300,
+    "hatchPoints": 3,
+    "activeMinutesPerPoint": 15,
+    "moments": {
+      "poke": {
+        "points": 1,
+        "first": "{name} gave you a curious look when you said hello.",
+        "again": "You have said hello to {name} {n} times.",
+        "cooldownSeconds": 20
+      },
+      "pet": {
+        "points": 2,
+        "first": "{name} leaned in for the first pat.",
+        "again": "{n} pats shared with {name}.",
+        "cooldownSeconds": 20
+      },
+      "tickle": {
+        "points": 2,
+        "first": "{name} giggled at the first tickle.",
+        "again": "{n} tickles shared with {name}.",
+        "cooldownSeconds": 20
+      },
+      "call": {
+        "points": 1,
+        "first": "{name} came running when you called.",
+        "cooldownSeconds": 60
+      },
+      "drink_at_pond": {
+        "points": 1,
+        "first": "{name} took a first sip at the pond.",
+        "liking": "sipping at the pond"
+      },
+      "pond_play": {
+        "points": 1,
+        "first": "{name} splashed in the pond for the first time.",
+        "liking": "splashing in the pond"
+      },
+      "sniff_flowers": {
+        "points": 1,
+        "first": "{name} found the flowers and gave them a good sniff.",
+        "liking": "sniffing flowers"
+      },
+      "stargaze": {
+        "points": 2,
+        "first": "{name} stayed up to watch the stars.",
+        "liking": "stargazing"
+      },
+      "watch_butterfly": {
+        "points": 1,
+        "first": "{name} watched a butterfly drift by.",
+        "liking": "watching butterflies"
+      },
+      "spot_butterfly": {
+        "points": 1,
+        "first": "{name} spotted a butterfly and froze with delight.",
+        "liking": "watching butterflies"
+      },
+      "tail_chase": {
+        "points": 1,
+        "first": "{name} chased their own tail until dizzy.",
+        "liking": "chasing their tail"
+      },
+      "hiccups": {
+        "points": 1,
+        "first": "{name} got the hiccups. Adorable."
+      },
+      "groom": {
+        "points": 1,
+        "first": "{name} took a moment to tidy up."
+      },
+      "nap": {
+        "points": 1,
+        "first": "{name} curled up for a first nap.",
+        "liking": "napping"
+      },
+      "rest_in_shade": {
+        "points": 1,
+        "first": "{name} found a cool, shady spot to rest.",
+        "liking": "resting in the shade"
+      },
+      "explore_object": {
+        "points": 1,
+        "first": "{name} went exploring and found something interesting.",
+        "liking": "exploring"
+      },
+      "greet_camera": {
+        "points": 2,
+        "first": "{name} waved at you."
+      },
+      "play_in_leaves": {
+        "points": 2,
+        "first": "{name} played in the fallen leaves.",
+        "liking": "playing in the leaves"
+      },
+      "notice_leaf": {
+        "points": 1,
+        "first": "{name} noticed a leaf drifting down."
+      },
+      "shelter_from_rain": {
+        "points": 1,
+        "first": "{name} ducked out of the rain.",
+        "liking": "watching the rain"
+      },
+      "splash_puddle": {
+        "points": 1,
+        "first": "{name} splashed in a puddle.",
+        "liking": "splashing in puddles"
+      },
+      "notice_snow": {
+        "points": 1,
+        "first": "{name} met the snow for the first time.",
+        "liking": "snowy days"
+      }
+    },
+    "achievements": [
+      {
+        "id": "first_hello",
+        "label": "First hello",
+        "description": "A creature hatched in your garden.",
+        "when": {
+          "counter": "hatched",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "first_friend",
+        "label": "A new friend",
+        "description": "One creature became a friend.",
+        "when": {
+          "bondLevel": "friend",
+          "creatures": 1
+        }
+      },
+      {
+        "id": "circle_of_friends",
+        "label": "Circle of friends",
+        "description": "Three creatures are friends with you.",
+        "when": {
+          "bondLevel": "friend",
+          "creatures": 3
+        }
+      },
+      {
+        "id": "best_buddy",
+        "label": "Best buddies",
+        "description": "A bond grew into best buddies.",
+        "when": {
+          "bondLevel": "best",
+          "creatures": 1
+        }
+      },
+      {
+        "id": "pond_splash",
+        "label": "Splash!",
+        "description": "Someone played in the pond.",
+        "when": {
+          "counter": "pond_play",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "tickle_time",
+        "label": "Tickle time",
+        "description": "You made someone giggle.",
+        "when": {
+          "counter": "tickle",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "star_watchers",
+        "label": "Star watchers",
+        "description": "Someone stayed up for the stars.",
+        "when": {
+          "counter": "stargaze",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "garden_grows",
+        "label": "The garden grows",
+        "description": "You finished a second plot.",
+        "when": {
+          "counter": "plots",
+          "atLeast": 2
+        }
+      },
+      {
+        "id": "little_moments",
+        "label": "Fifty little moments",
+        "description": "Fifty small things happened together.",
+        "when": {
+          "counter": "moments",
+          "atLeast": 50
+        }
+      },
+      {
+        "id": "garden_visitor",
+        "label": "Visitors welcome",
+        "description": "The garden had its first few visits.",
+        "when": {
+          "counter": "events",
+          "atLeast": 3
+        }
+      },
+      {
+        "id": "all_weathers",
+        "label": "Every kind of day",
+        "description": "Four different kinds of visit.",
+        "when": {
+          "counter": "eventKinds",
+          "atLeast": 4
+        }
+      },
+      {
+        "id": "friends_of_friends",
+        "label": "Friends of their own",
+        "description": "Two of your friends became friends.",
+        "when": {
+          "counter": "friendships",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "garden_circle",
+        "label": "A circle of friends",
+        "description": "Three friendships have bloomed in your garden.",
+        "when": {
+          "counter": "friendships",
+          "atLeast": 3
+        }
+      },
+      {
+        "id": "first_celebration",
+        "label": "Let's celebrate",
+        "description": "You hosted your first celebration.",
+        "when": {
+          "counter": "celebrations",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "party_planner",
+        "label": "Party planner",
+        "description": "You hosted three different kinds of celebration.",
+        "when": {
+          "counter": "celebrationKinds",
+          "atLeast": 3
+        }
+      },
+      {
+        "id": "theme_blueprint",
+        "label": "Blueprint found",
+        "description": "You collected every tile of a theme and discovered its blueprint.",
+        "when": {
+          "counter": "blueprints",
+          "atLeast": 1
+        }
+      },
+      {
+        "id": "garden_cartographer",
+        "label": "Garden cartographer",
+        "description": "Three theme blueprints are yours.",
+        "when": {
+          "counter": "blueprints",
+          "atLeast": 3
+        }
+      }
+    ],
+    "friendship": {
+      "points": 1,
+      "cooldownSeconds": 300,
+      "first": "{a} and {b} sat down together for the first time.",
+      "again": "{a} and {b} have kept each other company {n} times.",
+      "levels": [
+        {
+          "label": "New friends",
+          "at": 1
+        },
+        {
+          "label": "Good friends",
+          "at": 4
+        },
+        {
+          "label": "Inseparable",
+          "at": 12
+        }
+      ],
+      "rangeMeters": 1.8,
+      "dwellSeconds": 7,
+      "lineCooldownSeconds": 600,
+      "maxPairs": 256
+    },
+    "album": {
+      "manualLimit": 18,
+      "autoLimit": 16,
+      "maxImageChars": 150000
+    }
+  },
+  "events": {
+    "firstAfterSeconds": 150,
+    "gapSeconds": [
+      720,
+      1500
+    ],
+    "retrySeconds": 90,
+    "minGift": 6,
+    "events": [
+      {
+        "id": "soft_rain",
+        "label": "A little rain",
+        "line": "A soft rain visited the garden and everyone watched it fall.",
+        "toast": "A soft rain drifts in. The garden is drinking it up.",
+        "weight": 3,
+        "dryOnly": true,
+        "effect": {
+          "weather": {
+            "mode": "rain",
+            "intensity": 0.55,
+            "seconds": 75
+          }
+        },
+        "giftMinutes": 2
+      },
+      {
+        "id": "snow_flurry",
+        "label": "Snowflakes",
+        "line": "A flurry of snowflakes drifted down, just for a minute.",
+        "toast": "Snowflakes drift in, just for a little while.",
+        "weight": 1,
+        "dryOnly": true,
+        "effect": {
+          "weather": {
+            "mode": "snow",
+            "intensity": 0.5,
+            "seconds": 60
+          }
+        },
+        "giftMinutes": 2
+      },
+      {
+        "id": "dew_shower",
+        "label": "Dew shower",
+        "line": "Dewdrops sparkled over the garden like a tiny shower of stars.",
+        "toast": "Dewdrops sparkle all around.",
+        "weight": 3,
+        "effect": {
+          "dewBurst": 6
+        },
+        "giftMinutes": 4
+      },
+      {
+        "id": "golden_hour",
+        "label": "Golden hour",
+        "line": "The garden glowed golden at sunset.",
+        "toast": "The whole garden glows golden.",
+        "weight": 4,
+        "hours": [
+          17,
+          19.5
+        ],
+        "giftMinutes": 3
+      },
+      {
+        "id": "firefly_night",
+        "label": "Firefly night",
+        "line": "Fireflies gathered after dark and the garden twinkled.",
+        "toast": "Fireflies are gathering. How pretty.",
+        "weight": 4,
+        "hours": [
+          20,
+          24
+        ],
+        "giftMinutes": 3
+      },
+      {
+        "id": "quiet_morning",
+        "label": "Quiet morning",
+        "line": "A quiet, dewy morning. Everything felt fresh.",
+        "toast": "A quiet, dewy morning in the garden.",
+        "weight": 4,
+        "hours": [
+          5,
+          9.5
+        ],
+        "giftMinutes": 3
+      }
+    ]
+  },
+  "personalities": {
+    "curlet": {
+      "talent": "Gardener",
+      "summary": "Curious, dreamy and a little clumsy. Easily startled, instantly delighted. Treats every flower as a friend and every butterfly as a mystery.",
+      "traits": [
+        "curious",
+        "gentle",
+        "dreamy",
+        "clumsy"
+      ],
+      "likes": [
+        "sniffing flowers",
+        "napping under big trees",
+        "watching ripples",
+        "butterflies"
+      ],
+      "quirks": [
+        "Sneezes petals after sniffing flowers too eagerly.",
+        "Spins after its own tail puff and gets dizzy.",
+        "Hiccups when surprised.",
+        "Stargazes on clear nights, bud glowing."
+      ],
+      "bias": {
+        "sniff_flowers": 1.5,
+        "watch_butterfly": 1.25,
+        "rest_in_shade": 1.15
+      }
+    },
+    "pipkin": {
+      "talent": "Explorer",
+      "summary": "Bouncy, bold and a little nosy. Pipkin has never met a corner it didn't want to peek around, and takes the long way everywhere, just in case.",
+      "traits": [
+        "bold",
+        "bouncy",
+        "nosy",
+        "restless"
+      ],
+      "likes": [
+        "new places",
+        "hopping over little gaps",
+        "being first to notice anything",
+        "a good rummage"
+      ],
+      "quirks": [
+        "Stops mid-hop to check you're still watching.",
+        "Thumps a back foot when something is exciting.",
+        "Falls asleep suddenly, right in the middle of an adventure."
+      ],
+      "bias": {
+        "explore_object": 1.6,
+        "wander": 1.25,
+        "nap": 0.9
+      }
+    },
+    "puddlim": {
+      "talent": "Water Lover",
+      "summary": "Calm, slippery and secretly very silly. Puddlim is happiest anywhere it can hear water, and will find a puddle you didn't know you had.",
+      "traits": [
+        "calm",
+        "playful",
+        "dreamy",
+        "splashy"
+      ],
+      "likes": [
+        "splashing",
+        "puddles and rain",
+        "slow floaty swims",
+        "a long cool drink"
+      ],
+      "quirks": [
+        "Blows a tiny bubble when it's pleased.",
+        "Does a happy wiggle-waddle after every splash.",
+        "Pretends not to notice it is soaking wet."
+      ],
+      "bias": {
+        "pond_play": 1.7,
+        "drink_at_pond": 1.5,
+        "groom": 1.1
+      }
+    },
+    "cinderpuff": {
+      "talent": "Comforter",
+      "summary": "Warm as fresh toast and twice as comforting. Cinderpuff likes to sit close, puff gently, and make any spot feel safe.",
+      "traits": [
+        "warm",
+        "steady",
+        "affectionate",
+        "sleepy"
+      ],
+      "likes": [
+        "sunny spots",
+        "cozy naps",
+        "sitting beside friends",
+        "warm evenings"
+      ],
+      "quirks": [
+        "Puffs out a little ember-sparkle when content.",
+        "Pats the ground beside it to invite you to sit.",
+        "Hums quietly when settled."
+      ],
+      "bias": {
+        "nap": 1.35,
+        "rest_in_shade": 1.3,
+        "groom": 1.25,
+        "greet_camera": 1.3,
+        "wander": 0.85
+      }
+    },
+    "nimbus": {
+      "talent": "Dreamer",
+      "summary": "Drifts through the garden half in a daydream. Nimbus counts clouds, forgets why it came, and is perfectly happy anyway.",
+      "traits": [
+        "dreamy",
+        "gentle",
+        "wandering",
+        "soft-hearted"
+      ],
+      "likes": [
+        "watching clouds",
+        "stargazing",
+        "quiet rain",
+        "butterflies"
+      ],
+      "quirks": [
+        "Floats a little off the ground when happily lost in thought.",
+        "Sneezes a tiny drizzle.",
+        "Stares at nothing and smiles."
+      ],
+      "bias": {
+        "stargaze": 1.6,
+        "watch_butterfly": 1.4,
+        "idle_sit": 1.3,
+        "nap": 1.15,
+        "wander": 0.85
+      }
+    },
+    "noctule": {
+      "talent": "Night Wanderer",
+      "summary": "Light-footed and a little shy by day, bright-eyed after dusk. Noctule collects the quiet hours and keeps them safe.",
+      "traits": [
+        "shy",
+        "watchful",
+        "gentle",
+        "nocturnal"
+      ],
+      "likes": [
+        "moonlit walks",
+        "fireflies",
+        "quiet corners",
+        "the stars coming out"
+      ],
+      "quirks": [
+        "Wraps its wings around itself like a blanket when shy.",
+        "Listens with both ears turned toward the sky.",
+        "Brightens a little as the stars appear."
+      ],
+      "bias": {
+        "stargaze": 1.6,
+        "rest_in_shade": 1.3,
+        "nap": 1.2,
+        "wander": 0.9
+      }
+    },
+    "grubbin": {
+      "talent": "Treasure Finder",
+      "summary": "Slow, steady and absolutely certain there is something good under that leaf. Grubbin is never wrong for long.",
+      "traits": [
+        "patient",
+        "determined",
+        "curious",
+        "proud"
+      ],
+      "likes": [
+        "digging",
+        "shiny pebbles",
+        "little treasures",
+        "a warm patch of earth"
+      ],
+      "quirks": [
+        "Sniffs out something nobody asked for, then looks very proud.",
+        "Inches over to inspect anything shiny.",
+        "Naps on top of its latest find."
+      ],
+      "bias": {
+        "explore_object": 1.5,
+        "sniff_flowers": 1.3,
+        "wander": 0.85,
+        "rest_in_shade": 1.1
+      }
+    }
+  },
+  "celebrations": {
+    "celebrations": [
+      {
+        "id": "picnic",
+        "label": "Garden picnic",
+        "blurb": "A blanket, a few snacks and everyone together.",
+        "dewCost": 1500,
+        "seconds": 75,
+        "bondPoints": 2,
+        "line": "{names} had a little picnic in the garden.",
+        "effect": {
+          "emotes": [
+            "heart",
+            "note"
+          ],
+          "petals": 0,
+          "sparkles": 0,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      },
+      {
+        "id": "garden_party",
+        "label": "Garden party",
+        "blurb": "Music, petals and a lot of happy wiggling.",
+        "dewCost": 3000,
+        "seconds": 90,
+        "bondPoints": 3,
+        "line": "{names} threw a garden party.",
+        "effect": {
+          "emotes": [
+            "note",
+            "heart",
+            "sparkle"
+          ],
+          "petals": 8,
+          "sparkles": 0,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      },
+      {
+        "id": "birthday",
+        "label": "Birthday party",
+        "blurb": "A celebration for someone special. Everyone brings sparkle.",
+        "dewCost": 5000,
+        "seconds": 100,
+        "bondPoints": 4,
+        "line": "{names} celebrated a birthday together.",
+        "effect": {
+          "emotes": [
+            "sparkle",
+            "star",
+            "heart",
+            "note"
+          ],
+          "petals": 0,
+          "sparkles": 10,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      },
+      {
+        "id": "blossom",
+        "label": "Blossom walk",
+        "blurb": "A slow walk under falling petals.",
+        "dewCost": 8000,
+        "seconds": 110,
+        "bondPoints": 5,
+        "line": "{names} wandered under the falling blossoms.",
+        "effect": {
+          "emotes": [
+            "heart",
+            "sparkle"
+          ],
+          "petals": 24,
+          "sparkles": 0,
+          "gather": false
+        }
+      },
+      {
+        "id": "lantern",
+        "label": "Lantern evening",
+        "blurb": "Warm lights as the day winds down. Best at dusk.",
+        "dewCost": 12000,
+        "seconds": 120,
+        "bondPoints": 6,
+        "hours": [
+          17,
+          24
+        ],
+        "line": "{names} gathered for a lantern evening.",
+        "effect": {
+          "emotes": [
+            "star",
+            "sparkle",
+            "heart"
+          ],
+          "petals": 0,
+          "sparkles": 14,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      },
+      {
+        "id": "stargazing",
+        "label": "Stargazing night",
+        "blurb": "Lie back and count the stars together. Evenings only.",
+        "dewCost": 15000,
+        "seconds": 130,
+        "bondPoints": 6,
+        "hours": [
+          19,
+          5
+        ],
+        "line": "{names} lay back and watched the stars together.",
+        "effect": {
+          "emotes": [
+            "star",
+            "sparkle",
+            "question"
+          ],
+          "petals": 0,
+          "sparkles": 16,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      },
+      {
+        "id": "grand_festival",
+        "label": "Grand festival",
+        "blurb": "Everything at once: music, blossoms, sparkles and every friend.",
+        "dewCost": 30000,
+        "seconds": 180,
+        "bondPoints": 10,
+        "line": "{names} celebrated a grand festival in the garden.",
+        "effect": {
+          "emotes": [
+            "note",
+            "heart",
+            "sparkle",
+            "star"
+          ],
+          "petals": 30,
+          "sparkles": 20,
+          "gather": true,
+          "gatherSpacing": 0.45
+        }
+      }
+    ]
+  },
+  "legacy": {
+    "eggs": "retired",
+    "colorReroll": "retired",
+    "capsules": "retired",
+    "hatchOwnedEggs": "preserved"
+  }
+}

@@ -1,9 +1,14 @@
 # Dependencies & build output
 node_modules/
 dist/
+dist-studio/
 dist-electron/
 .vite/
 release/
+.trial-profile/
+!/tools/release/
+!/reports/production/release/
+!/docs/release/
 *.tsbuildinfo
 
 # Logs & OS noise

@@ -1,0 +1,17 @@
+{
+  "ui.incubator.title": "Incubator",
+  "ui.incubator.subtitle": "Eggs waiting to meet you",
+  "ui.incubator.empty.title": "No eggs yet",
+  "ui.incubator.empty.body": "The Shop sells Meadow Eggs — each one hatches a new friend.",
+  "ui.incubator.empty.bodyGacha": "Wish on the Creature Egg machine, or pick one up in the Shop.",
+  "ui.incubator.egg.progress": "{percent} · {time}",
+  "ui.incubator.egg.incubationAria": "{name} incubation",
+  "ui.incubator.egg.hatch": "Tap to hatch",
+  "ui.incubator.egg.trade": "Trade for {amount}",
+  "ui.incubator.egg.tradeTitle": "A spare egg: trade it for Stardust instead of hatching it",
+  "ui.incubator.egg.traded": "Traded for {amount}.",
+  "ui.incubator.egg.incubating": "{name} is incubating — about {time}.",
+  "ui.incubator.findAnother": "Find another egg",
+  "ui.incubator.buy": "Buy {name}",
+  "ui.incubator.buyAria": "Buy {name} for {amount}"
+}

@@ -58,27 +58,105 @@
 }
 #hud .badge {
   position: absolute;
+  top: 10px;
   right: 10px;
-  bottom: 10px;
-  padding: 3px 8px;
-  border-radius: 8px;
-  font-size: 10px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #6b5a8a;
-  background: rgba(246, 240, 255, 0.82);
+  background: rgba(246, 240, 255, 0.94);
   opacity: 0;
-  transition: opacity 0.6s ease;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
 }
 #hud .badge.show {
-  opacity: 0.9;
-}
-#hud .badge.show.dim {
-  opacity: 0.35;
+  opacity: 0.95;
+  visibility: visible;
 }
 #hud .badge.error {
-  color: #9b2c2c;
-  background: rgba(255, 236, 236, 0.95);
+  color: #8f2626;
+  background: rgba(255, 236, 236, 0.96);
   left: 10px;
   white-space: normal;
+  text-align: left;
+}
+
+/* ── save recovery gate: shown only when no verified backup could be read. It pauses writes until the
+   player explicitly chooses a fresh garden; the underlying UI is inert and dimmed behind this card. */
+#pb-recovery-gate.pb-recovery-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 40%, rgba(66, 46, 40, 0.5), rgba(39, 28, 25, 0.74));
+  font: 600 12px/1.45 ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  color: #4a3a35;
+}
+#pb-recovery-gate .pb-recovery-card {
+  width: min(320px, 100%);
+  box-sizing: border-box;
+  padding: 20px 22px 18px;
+  text-align: center;
+  background: #fffaf2;
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(24, 14, 11, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  animation: pb-recovery-in 0.24s ease-out;
+}
+#pb-recovery-gate .pb-recovery-kicker {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(111, 183, 214, 0.16);
+  color: #46616c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#pb-recovery-gate h2 {
+  margin: 9px 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #3f302c;
+}
+#pb-recovery-gate p {
+  margin: 0 0 9px;
+  font-weight: 500;
+  color: #6b5a52;
+}
+#pb-recovery-gate small {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #8d7a72;
+}
+#pb-recovery-gate .pb-recovery-start {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #5aa7c7;
+  box-shadow: 0 3px 8px rgba(60, 40, 30, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+#pb-recovery-gate .pb-recovery-start:hover { background: #4d9bbb; transform: translateY(-1px); }
+#pb-recovery-gate .pb-recovery-start:focus-visible { outline: 2px solid #2f6f86; outline-offset: 2px; }
+@keyframes pb-recovery-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pb-recovery-gate .pb-recovery-card { animation: none; }
+  #pb-recovery-gate .pb-recovery-start { transition: none; }
 }

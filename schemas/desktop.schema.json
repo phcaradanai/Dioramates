@@ -117,6 +117,72 @@
         },
         "showInTaskbar": {
           "type": "boolean"
+        },
+        "presets": {
+          "default": [
+            {
+              "id": "mini",
+              "label": "Mini",
+              "size": [
+                480,
+                460
+              ]
+            },
+            {
+              "id": "standard",
+              "label": "Standard",
+              "size": [
+                640,
+                600
+              ]
+            },
+            {
+              "id": "max",
+              "label": "Max",
+              "size": [
+                960,
+                720
+              ]
+            }
+          ],
+          "description": "Fixed window presets in logical pixels (V02): the player switches between these instead of resizing freely. Each preset has its own designed layout; the shell never opens a preset that does not fit the monitor work area (it steps down and says so)",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "size": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "size"
+            ]
+          }
+        },
+        "defaultPreset": {
+          "default": "standard",
+          "description": "Preset id a new player starts with",
+          "type": "string"
         }
       },
       "required": [

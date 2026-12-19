@@ -301,6 +301,12 @@ export class Animator {
     // ── mood bias
     const sleepy = pose.eyeSleep ?? 0;
     pose.eyeOpen *= 0.8 + 0.2 * clamp(input.energy * 1.6, 0, 1);
+    // the face follows the mood, not one pair of eyes all day: curious is a little wider; a very happy friend, standing
+    // or sitting, narrows its eyes in contentment (never while a clip is already playing its own face)
+    if (!this.action) {
+      pose.eyeOpen *= 1 + clamp(input.curiosity - 0.6, 0, 0.4) * 0.35;
+      if (input.speed < 0.05) pose.eyeHappy = Math.max(pose.eyeHappy ?? 0, clamp((input.joy - 0.82) * 2.2, 0, 0.45));
+    }
     pose.mouthSmile += (input.joy - 0.5) * 0.45;
     pose.cheekGlow += (input.joy - 0.5) * 0.2;
     // posture: a tired creature sits flatter and its leaf droops

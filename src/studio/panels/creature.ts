@@ -31,6 +31,7 @@ export const creatureWorkspace: Workspace = {
     const viewCard = [
       card(
         'Review views',
+        button('Compare body and facial standards', () => ctx.go('creature-standards'), { kind: 'chip' }),
         h('div', { class: 'chips' },
           checkbox(vp.lineupOn, (v) => vp.setLineup(v), 'Variant lineup'),
           checkbox(w.silhouette, (v) => (w.silhouette = v), 'Silhouette (flat ink)'),

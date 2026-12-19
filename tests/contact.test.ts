@@ -130,7 +130,10 @@ function agentIn(c: Content) {
 describe('the agent hands its contacts to the world', () => {
   it('a walk delivers step prints where the feet are, sized from the anatomy', () => {
     const { agent, sent, run } = agentIn(fresh());
-    expect(agent.goto({ do: 'goto', target: 'random' })).toBe(true);
+    // Use a measured length of open lawn. A random destination beside the new
+    // sakura root can be less than a metre away and finish before five contacts.
+    agent.teleport(agent.world.nav.nearestWalkable(1, 2, Infinity)!);
+    agent.trialWalk(3, 2);
     run(8);
     const steps = sent.filter((s) => s.kind === 'step');
     expect(steps.length).toBeGreaterThan(4);
@@ -231,6 +234,28 @@ describe('world transitions reach the creature through context()', () => {
     expect(agent.context('rain', new THREE.Vector3(2, 0, 2), 7)).toBe(true); // clamped, not a certainty exploit
   });
 
+  it('a friend coming close starts the greeting (faces them, a note, greet/bounce), never while asleep (Art & Feeling First)', () => {
+    const c = fresh();
+    c.behavior.reactions.greet_friend.trigger!.chance = 1;
+    c.behavior.reactions.greet_friend.trigger!.curiosity = 0;
+    const { agent, run } = agentIn(c);
+    run(0.1);
+    agent.paused = false;
+    agent.brain.sleeping = true;
+    expect(agent.context('friend', new THREE.Vector3(agent.pos.x + 0.8, 0.4, agent.pos.z))).toBe(false);
+    agent.brain.sleeping = false;
+    expect(agent.context('friend', new THREE.Vector3(agent.pos.x + 3, 0.4, agent.pos.z))).toBe(false); // too far to be a meeting
+    expect(agent.context('friend', new THREE.Vector3(agent.pos.x + 0.8, 0.4, agent.pos.z))).toBe(true);
+    expect(agent.brain.current?.id).toBe('greet_friend');
+    const steps = JSON.stringify(c.behavior.reactions.greet_friend.steps);
+    expect(steps).toContain('"target":"stimulus"');
+    expect(steps).toContain('"kind":"note"');
+  });
+
+  it('emotes are big enough to read at the closest zoom (a 15 cm heart at 0.2 was a 3 cm speck)', () => {
+    expect(loadContent().environment.vfx.emotes.scale).toBeGreaterThanOrEqual(0.5);
+  });
+
   it('the shipped leaf flow still reacts through perceive()', () => {
     const c = fresh();
     c.behavior.reactions.notice_leaf.trigger!.chance = 1;
@@ -250,6 +275,7 @@ describe('world transitions reach the creature through context()', () => {
       ['play_in_leaves', 'leaf_pile'],
       ['notice_snow', 'snow'],
       ['spot_butterfly', 'butterfly'],
+      ['greet_friend', 'friend'],
     ];
     for (const [id, kind] of pairs) {
       const r = b.reactions[id];

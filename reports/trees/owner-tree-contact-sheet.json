@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-15T08:48:55.164Z",
+ "generatedAt": "2026-12-18T16:57:32.523Z",
  "generator": "tools/trees/contact-sheet.mjs",
  "output": {
   "file": "reports/trees/owner-tree-contact-sheet.jpg",
   "width": 2760,
-  "height": 2158,
-  "bytes": 978349,
-  "sha256": "25c6cbec331f70465149e4818d45340db0219c2a5b8c30000518d2ce7a63fedd"
+  "height": 2812,
+  "bytes": 1271664,
+  "sha256": "86bb26a3c777b023ecae3a6df9230e76982ec096b66ce06530e2f32459ccd0c5"
  },
  "render": {
   "tool": "tools/trees/render_orig.py",
@@ -16,10 +16,10 @@
   "resolution": "900x900 PNG",
   "view": "three_quarter",
   "tagRule": "raw basename minus extension and spaces",
-  "rawDir": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw"
+  "rawDir": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders"
  },
  "columns": 5,
- "rows": 3,
+ "rows": 4,
  "cells": [
   {
    "position": [
@@ -36,8 +36,8 @@
    "runtimeBytes": 11253784,
    "runtimeTriangles": 119998,
    "heightM": 3.6,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_broadleaf_v1-three_quarter.png",
-   "renderSha256": "c26b6fca1ed21e320f423a18fb7a1296f6215c2e6ab0815b8e6b829127fff5eb"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_broadleaf_v1-three_quarter.png",
+   "renderSha256": "0187e5d4b9d5828d84d5934025ca3cc2ccc20a3383b2858d839bed8f268bbec6"
   },
   {
    "position": [
@@ -54,8 +54,8 @@
    "runtimeBytes": 10667028,
    "runtimeTriangles": 120000,
    "heightM": 3.6,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_maple_v1-three_quarter.png",
-   "renderSha256": "24de0289f5da50fd789be2ebd7dbd3386e80942ebed5e9f38a0cf770b6c4ff9c"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_maple_v1-three_quarter.png",
+   "renderSha256": "828c90aeddf00c4351fe594cbc4a2b847db4d812dc3184cfae835106bc8ed502"
   },
   {
    "position": [
@@ -72,8 +72,8 @@
    "runtimeBytes": 12553532,
    "runtimeTriangles": 119998,
    "heightM": 3.4,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_sakura_v1-three_quarter.png",
-   "renderSha256": "ae0861502d40c747293f84ba31d257ff8140fae76a447c43736824feb419ad43"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_sakura_v1-three_quarter.png",
+   "renderSha256": "341a0894945db60a0db9332975c899f34627562146667b7522f4928f60938944"
   },
   {
    "position": [
@@ -90,8 +90,8 @@
    "runtimeBytes": 10414728,
    "runtimeTriangles": 120000,
    "heightM": 3.6,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_pine_v1-three_quarter.png",
-   "renderSha256": "3f7c14e9ec0eb193fc70f38e89ed96aef7ae052d3d065e0a7104cd9221915a6d"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_pine_v1-three_quarter.png",
+   "renderSha256": "c4fb3ef66bd96b6e4bf5e594749073e0a921460d187bb927e8d51c8a56b25eb1"
   },
   {
    "position": [
@@ -108,8 +108,8 @@
    "runtimeBytes": 10066428,
    "runtimeTriangles": 119998,
    "heightM": 3.4,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_cactus_v1-three_quarter.png",
-   "renderSha256": "2f8778e108c4fd99c3d1594435646d6e15d7abb8c81dc8274ab36c3dfe240fdd"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_cactus_v1-three_quarter.png",
+   "renderSha256": "4f706ff020d7c0657d6dccbb0c06e9d2f1689feeb4e57f9516c6da2ad0d9003a"
   },
   {
    "position": [
@@ -126,8 +126,8 @@
    "runtimeBytes": 9989440,
    "runtimeTriangles": 120000,
    "heightM": 3.8,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_coconut_v1-three_quarter.png",
-   "renderSha256": "71906a6808ba159187e6fb57683ef0a207f2f4f4bbd8428964f3d2ffadc1eb10"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_coconut_v1-three_quarter.png",
+   "renderSha256": "7f4a04002988c32c838484656227f1dacb25127d142d87c5e95176b9ebc840b6"
   },
   {
    "position": [
@@ -144,8 +144,8 @@
    "runtimeBytes": 11042232,
    "runtimeTriangles": 120000,
    "heightM": 3.5,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_dungeon_v1-three_quarter.png",
-   "renderSha256": "60d0c9bc72b2492784fb7609ef3b120b3553e1136a41624c30c405e41d7ff465"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_dungeon_v1-three_quarter.png",
+   "renderSha256": "b03d9043039414982890985dc844add8227544069980cea20c54660b86d6776c"
   },
   {
    "position": [
@@ -162,8 +162,8 @@
    "runtimeBytes": 10780412,
    "runtimeTriangles": 119998,
    "heightM": 3.4,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_grape_v1-three_quarter.png",
-   "renderSha256": "f98adc72ceee0083969e4f163700b08f8a6ea8e3447ba6ad943d53b976b53165"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_grape_v1-three_quarter.png",
+   "renderSha256": "2082e484475c32784d11fce90c021567d9c2287942cd600f6e34adb03dcacf74"
   },
   {
    "position": [
@@ -180,8 +180,8 @@
    "runtimeBytes": 10219212,
    "runtimeTriangles": 119998,
    "heightM": 3.7,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_hollow_v1-three_quarter.png",
-   "renderSha256": "001db590207a335476bea68b69efc65fedb3f9fdad78b246049d151f5bdec327"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_hollow_v1-three_quarter.png",
+   "renderSha256": "a053f878580422a9142ffb0e90f9cac363c5087e9647338fad8361af3f62ee66"
   },
   {
    "position": [
@@ -198,8 +198,8 @@
    "runtimeBytes": 10189568,
    "runtimeTriangles": 119998,
    "heightM": 3.4,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_mushroom_v1-three_quarter.png",
-   "renderSha256": "9444a0803cee2a21bf2e797d31ced3a6952f4d08c722a531240a988b29c85b65"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_mushroom_v1-three_quarter.png",
+   "renderSha256": "dcbd939e3c7abe132ce3b254bf202c9645ed8bf7f0a2c225ee8e10b02b6245fd"
   },
   {
    "position": [
@@ -216,8 +216,8 @@
    "runtimeBytes": 10771576,
    "runtimeTriangles": 120000,
    "heightM": 3.5,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_crystal_v1-three_quarter.png",
-   "renderSha256": "7d5aa70998e4828f259f31a2f125da281373dac1fe4e0ba7009b135acea66ffc"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_crystal_v1-three_quarter.png",
+   "renderSha256": "41e9adfd3a90beaab58c07a7523ebf353e10771792b5ca44395afed0ba67521e"
   },
   {
    "position": [
@@ -234,8 +234,8 @@
    "runtimeBytes": 11699524,
    "runtimeTriangles": 119998,
    "heightM": 3.7,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_frozen_v1-three_quarter.png",
-   "renderSha256": "af284abac3669948db6321eaa7d3625071539bff39325a266f92da613fd68d0b"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_frozen_v1-three_quarter.png",
+   "renderSha256": "ef04d7b302c51c147a573ce97283ea55799a2341706741f3b47557f44d6811fb"
   },
   {
    "position": [
@@ -252,8 +252,8 @@
    "runtimeBytes": 10638992,
    "runtimeTriangles": 120000,
    "heightM": 3.5,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_molten_v1-three_quarter.png",
-   "renderSha256": "b448da1395229cfee9bfca29dc187378bf3382a77012ea773e4ee95d8a2a84f3"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_molten_v1-three_quarter.png",
+   "renderSha256": "0a5fd593bbd7b1fab8affda335318cc5a5a06f01cc4f473b4bb9406fb1769904"
   },
   {
    "position": [
@@ -270,8 +270,8 @@
    "runtimeBytes": 10822276,
    "runtimeTriangles": 119998,
    "heightM": 3.4,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_streampunk_v1-three_quarter.png",
-   "renderSha256": "344470b4c9700e8c83fe7e98d154d0a8e6496549a7aaba8888e3ec485abe4232"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_streampunk_v1-three_quarter.png",
+   "renderSha256": "5917cb6bfcd8d05a29e4a0bf8fc76c4eca4c4dc102d14b6c6917ce08b7aa91e8"
   },
   {
    "position": [
@@ -288,8 +288,98 @@
    "runtimeBytes": 11801632,
    "runtimeTriangles": 119999,
    "heightM": 3.8,
-   "renderFile": "C:\\Users\\phcar\\Dioramates-recovery\\20261215-1520-tree-contact\\raw\\tree_tropiary_v1-three_quarter.png",
-   "renderSha256": "fa17dda5f654086ac81857209b31ad172f8fc4ecf582afa13e3cada46c30009c"
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_tropiary_v1-three_quarter.png",
+   "renderSha256": "a11dbdb8359b939dd885c63abd47f7dcbd0b4305a9f66978b7b4d0cdb3d2bad8"
+  },
+  {
+   "position": [
+    0,
+    3
+   ],
+   "humanName": "Silver Birch Tree",
+   "registryId": "birch",
+   "objectId": "hybrid_tree_birch",
+   "rawFile": "assets/models_mesh/trees/tree_birch_v1.glb",
+   "rawSha256": "f21f8242cbcc480627f67528e605cccbdb5c2be9b3241b7518ff7c7b4e92516d",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_birch.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10296384,
+   "runtimeTriangles": 120000,
+   "heightM": 3.35,
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_birch_v1-three_quarter.png",
+   "renderSha256": "7086375a3c33c4e63df3a8d0b4ede5a4d091a5d71be3e6f3f0a5acd1edaa647e"
+  },
+  {
+   "position": [
+    1,
+    3
+   ],
+   "humanName": "Stylized Low-Poly Acacia Tree",
+   "registryId": "acacia",
+   "objectId": "hybrid_tree_acacia",
+   "rawFile": "assets/models_mesh/trees/tree_acacia_v1.glb",
+   "rawSha256": "30542cb821516b3cd23418cbf0581853464170d788e09c450eec6dbd37f9a69b",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_acacia.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 11072624,
+   "runtimeTriangles": 120000,
+   "heightM": 3.5,
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_acacia_v1-three_quarter.png",
+   "renderSha256": "2092c15edeb292c3436d581aa24cb8d92a9eaf33fab005aa187af26d8bdb5042"
+  },
+  {
+   "position": [
+    2,
+    3
+   ],
+   "humanName": "Majestic Stylized Banyan Tree",
+   "registryId": "banyan",
+   "objectId": "hybrid_tree_banyan",
+   "rawFile": "assets/models_mesh/trees/tree_banyan_v1.glb",
+   "rawSha256": "dcc046ba7dd97bf3bdc9faf10e3629ab08c8ba0a9a70c0a11220df909ae7e60e",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_banyan.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 13805272,
+   "runtimeTriangles": 119998,
+   "heightM": 3.8,
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_banyan_v1-three_quarter.png",
+   "renderSha256": "62daaddde8a32ed87d50398a43451e06f8ff4cedf9c9a1ba0bdd779d1ca55771"
+  },
+  {
+   "position": [
+    3,
+    3
+   ],
+   "humanName": "Golden Ginkgo Tree",
+   "registryId": "ginkgo",
+   "objectId": "hybrid_tree_ginkgo",
+   "rawFile": "assets/models_mesh/trees/tree_ginkgo_v1.glb",
+   "rawSha256": "9b5f4bd4d7c49dddafe5bb05b9bf16aef559fcf1173b7d30982b6f94b0d04743",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_ginkgo.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10722652,
+   "runtimeTriangles": 120000,
+   "heightM": 3.4,
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_ginkgo_v1-three_quarter.png",
+   "renderSha256": "1a21ba74cbf3d6aab416a5b1745a6909be75bf33cdb8329cb05a377d3ec45cf1"
+  },
+  {
+   "position": [
+    4,
+    3
+   ],
+   "humanName": "Stylized Joshua Tree in Bloom",
+   "registryId": "joshua",
+   "objectId": "hybrid_tree_joshua",
+   "rawFile": "assets/models_mesh/trees/tree_joshua_v1.glb",
+   "rawSha256": "a2996a0a724ef16a62e866e61be8b5b2a5982882676e76a1054597e507c421bd",
+   "runtimeFile": "public/assets/environment/tree-lab/tree_joshua.runtime.glb",
+   "runtimeStatus": "runtime ready; mesh-only derivative",
+   "runtimeBytes": 10766260,
+   "runtimeTriangles": 120000,
+   "heightM": 3.3,
+   "renderFile": "C:\\Users\\phcar\\AppData\\Local\\Temp\\claude\\s\\419592755670\\scratchpad\\treerenders\\tree_joshua_v1-three_quarter.png",
+   "renderSha256": "83e3512c44eecd0543e2f800b8a95db52190059bfa4bfaafad7dd57766081b98"
   }
  ]
 }

@@ -63,6 +63,18 @@ describe('litter lift', () => {
     expect(before - after).toBeCloseTo(target.emitted * cfg.liftTake, 4);
   });
 
+  it('continues scanning when a rebuilt habitat has fewer surface cells', () => {
+    const compact = ground();
+    const content = withTiles([{}, { x: 1 }]);
+    const expanded = new SurfaceState(content, resolveTiles(content).tiles);
+    expect(expanded.cells.length).toBeGreaterThan(compact.cells.length);
+    const lift = new LitterLift();
+    const target = stormy(() => true);
+    lift.step(1, expanded, LEAF_LITTER_DEFAULT, target, compact.cells.length);
+    for (const cell of compact.cells) compact.deposit(cell.x, cell.z, 'leaf', 1);
+    expect(lift.step(1, compact, LEAF_LITTER_DEFAULT, target)).toBeGreaterThan(0);
+  });
+
   it('leaves the litter alone when the pool refuses the particle, and when the air is calm', () => {
     const s = ground();
     for (const c of s.cells.slice(0, 40)) s.deposit(c.x, c.z, 'petal', 1);

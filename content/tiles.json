@@ -64,6 +64,14 @@
       "ground": true,
       "cost": 1.02,
       "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
+    },
+    "l": {
+      "id": "lava",
+      "label": "Lava",
+      "walkable": false,
+      "ground": false,
+      "cost": 0,
+      "scatter": { "grass": 0, "flowers": 0, "pebbles": 0 }
     }
   },
   "edgeCompat": [
@@ -77,7 +85,8 @@
     ["n", "n"],
     ["n", "w"],
     ["d", "d"],
-    ["d", "w"]
+    ["d", "w"],
+    ["l", "l"]
   ],
   "path": {
     "stonesPerCell": 1,
@@ -87,7 +96,8 @@
     "materials": ["path_stone", "path_stone_alt"]
   },
   "scatter": {
-    "grassPerCell": 3.2,
+    "grassPerCell": 0.8,
+    "grassHeight": 0.18,
     "flowersPerCell": 0.4,
     "pebblesPerCell": 0.18,
     "grassMaterials": ["grass_tuft_a", "grass_tuft_b"],
@@ -95,7 +105,7 @@
     "clumping": {
       "enabled": true,
       "fieldScale": 0.95,
-      "grass": { "spacing": 0.5, "floor": 0.45, "perClump": [5, 11], "radius": 0.078, "singles": 0.3, "lush": 0.35 },
+      "grass": { "spacing": 0.5, "floor": 0.12, "perClump": [2, 5], "radius": 0.06, "singles": 0.08, "lush": 0.2 },
       "flowers": { "spacing": 1, "chance": 0.8, "perDrift": [4, 8], "radius": 0.12, "accent": 0.2 }
     },
     "detail": { "grassBlade": [8, 4], "petal": [8, 6], "pebble": [8, 6] }
@@ -111,6 +121,7 @@
   "types": {
     "meadow": {
       "label": "Meadow",
+      "nameKey": "tile.meadow.name",
       "description": "Plain grass slab. The default building block; every slot is available.",
       "cells": ["gggg", "gggg", "gggg", "gggg"],
       "cap": "grass_cap",
@@ -119,6 +130,7 @@
     },
     "path_straight": {
       "label": "Path, straight",
+      "nameKey": "tile.path_straight.name",
       "description": "Two-cell-wide stepping-stone path running north-south (rotate for east-west).",
       "cells": ["gppg", "gppg", "gppg", "gppg"],
       "cap": "grass_cap",
@@ -127,6 +139,7 @@
     },
     "path_end": {
       "label": "Path, end",
+      "nameKey": "tile.path_end.name",
       "description": "Path enters from the north edge and ends in the middle of the tile.",
       "cells": ["gppg", "gppg", "gggg", "gggg"],
       "cap": "grass_cap",
@@ -135,6 +148,7 @@
     },
     "path_corner": {
       "label": "Path, corner",
+      "nameKey": "tile.path_corner.name",
       "description": "Path enters from the north edge and leaves through the east edge.",
       "cells": ["gppg", "gppp", "gppp", "gggg"],
       "cap": "grass_cap",
@@ -143,6 +157,7 @@
     },
     "path_tee": {
       "label": "Path, tee",
+      "nameKey": "tile.path_tee.name",
       "description": "Path north-south with a branch to the east.",
       "cells": ["gppg", "gppp", "gppp", "gppg"],
       "cap": "grass_cap",
@@ -151,6 +166,7 @@
     },
     "pond": {
       "label": "Pond",
+      "nameKey": "tile.pond.name",
       "description": "A small closed pond. Water cells must form a rectangle that does not touch the tile border (v1 rule).",
       "cells": ["gssg", "swws", "swws", "gssg"],
       "cap": "grass_cap",
@@ -159,6 +175,7 @@
     },
     "spring_source": {
       "label": "Spring source",
+      "nameKey": "tile.spring_source.name",
       "description": "Headwater pool framed by a north grass bank, flowing seamlessly out the south edge into a stream.",
       "cells": ["gggg", "swws", "swws", "swws"],
       "waterShape": "stream",
@@ -169,6 +186,7 @@
     },
     "stream_straight": {
       "label": "Stream, straight",
+      "nameKey": "tile.stream_straight.name",
       "description": "Flowing two-cell-wide stream running north-south (rotate for east-west) with walkable banks on both sides.",
       "cells": ["swws", "swws", "swws", "swws"],
       "waterShape": "stream",
@@ -179,6 +197,7 @@
     },
     "pond_inlet": {
       "label": "Pond, inlet",
+      "nameKey": "tile.pond_inlet.name",
       "description": "Crescent basin fed seamlessly by a north stream inlet, leaving walkable shoreline around west, south and east.",
       "cells": ["swws", "swws", "swws", "gssg"],
       "waterShape": "basin",
@@ -189,6 +208,7 @@
     },
     "palm_cape": {
       "label": "Palm Cape",
+      "nameKey": "tile.palm_cape.name",
       "description": "H04 open warm-sand headland with generous walkable ground for the existing owner coconut palms and coral accents.",
       "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -197,6 +217,7 @@
     },
     "tidal_cove": {
       "label": "Tidal Cove",
+      "nameKey": "tile.tidal_cove.name",
       "description": "H04 rounded shallow turquoise tidal cove cut into warm sand, ringed by a walkable sandy bank for coastal rocks.",
       "cells": ["aaaa", "awwa", "awwa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -205,6 +226,7 @@
     },
     "sea_arch_shoal": {
       "label": "Sea Arch Shoal",
+      "nameKey": "tile.sea_arch_shoal.name",
       "description": "H04 rounded tide pool set in sand beneath the sculptural coastal sea arch; the waterline is walkable sand all round.",
       "cells": ["aaaa", "awwa", "awwa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -213,6 +235,7 @@
     },
     "shell_beach": {
       "label": "Shell Beach",
+      "nameKey": "tile.shell_beach.name",
       "description": "H04 open shell-strewn sandy beach with sparse pebbles and driftwood; no grass or standing water.",
       "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -221,6 +244,7 @@
     },
     "coral_lagoon": {
       "label": "Coral Lagoon",
+      "nameKey": "tile.coral_lagoon.name",
       "description": "H04 open-edged shallow lagoon basin with a curved sandy shore and broad pool. Rotate clockwise one quarter-turn for the instance that opens east into Coastal Pier.",
       "cells": ["awwa", "awwa", "awwa", "aaaa"],
       "waterShape": "basin",
@@ -230,6 +254,7 @@
     },
     "coastal_pier": {
       "label": "Coastal Pier",
+      "nameKey": "tile.coastal_pier.name",
       "description": "H04 open-edged shallow lagoon basin matching Coral Lagoon across the seam. Placed rotated three quarter-turns so its curved pool opens west toward the pier.",
       "cells": ["awwa", "awwa", "awwa", "aaaa"],
       "waterShape": "basin",
@@ -239,6 +264,7 @@
     },
     "sunlit_sandbar": {
       "label": "Sunlit Sandbar",
+      "nameKey": "tile.sunlit_sandbar.name",
       "description": "H04 spacious dry sunlit sandbar: all sixteen cells walkable warm sand, no vegetation or standing water.",
       "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -247,6 +273,7 @@
     },
     "coral_garden": {
       "label": "Coral Garden",
+      "nameKey": "tile.coral_garden.name",
       "description": "H04 shallow rounded tide pool in sand, surrounded by dry banks that carry rounded coral clusters, marine vegetation and tide-pool ornaments.",
       "cells": ["aaaa", "awwa", "awwa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -255,6 +282,7 @@
     },
     "seashell_retreat": {
       "label": "Seashell Retreat",
+      "nameKey": "tile.seashell_retreat.name",
       "description": "H04 open warm-sand clearing for the hero pink scallop-shell creature shelter, with generous walkable ground and resting space.",
       "cells": ["aaaa", "aaaa", "aaaa", "aaaa"],
       "cap": "lagoon_sand_cap",
@@ -263,6 +291,7 @@
     },
     "frost_grove": {
       "label": "Frost Grove",
+      "nameKey": "tile.frost_grove.name",
       "description": "H05 open snowfield with generous walkable soft snow for the existing owner evergreen pines, snow pillows and berry tufts.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -271,6 +300,7 @@
     },
     "crystal_cliff": {
       "label": "Crystal Cliff",
+      "nameKey": "tile.crystal_cliff.name",
       "description": "H05 elevated alpine snow terrace carrying the sculptural snowy ice-crystal cliff formation. Placed on level 1 with accessible single-level snow steps to neighboring tiles.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -279,6 +309,7 @@
     },
     "frozen_willow": {
       "label": "Frozen Willow",
+      "nameKey": "tile.frozen_willow.name",
       "description": "H05 elevated snow terrace for the owner supplied Frozen Crystal Weeping Willow, ringed with tiny ice crystals and snowy rocks.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -287,6 +318,7 @@
     },
     "alpine_cottage": {
       "label": "Alpine Cottage",
+      "nameKey": "tile.alpine_cottage.name",
       "description": "H05 snow clearing around a warm timber-and-cream alpine cottage with glowing amber windows and rounded snowy roof.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -295,6 +327,7 @@
     },
     "snow_plaza": {
       "label": "Snow Plaza",
+      "nameKey": "tile.snow_plaza.name",
       "description": "H05 open level snow gathering square with natural rounded stone pavers, lanterns and a little snowy gateway.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -303,6 +336,7 @@
     },
     "snowy_slope": {
       "label": "Snowy Slope",
+      "nameKey": "tile.snowy_slope.name",
       "description": "H05 elevated soft snow hill terrace with rounded drifts and a wooden alpine sled; adjacent tiles are one gentle step below.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -311,6 +345,7 @@
     },
     "frost_lake": {
       "label": "Frost Lake",
+      "nameKey": "tile.frost_lake.name",
       "description": "H05 rounded frozen lake surface within a walkable snow bank; the shared water boundary still blocks entry while the top renders as stylized ice.",
       "cells": ["nnnn", "nwwn", "nwwn", "nnnn"],
       "waterShape": "pond",
@@ -320,6 +355,7 @@
     },
     "warm_hearth": {
       "label": "Warm Hearth",
+      "nameKey": "tile.warm_hearth.name",
       "description": "H05 level snow garden around the shared warm hearth: rounded fire ring, amber flame/embers/smoke, benches and cozy creature resting ground.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -328,6 +364,7 @@
     },
     "igloo_retreat": {
       "label": "Igloo Retreat",
+      "nameKey": "tile.igloo_retreat.name",
       "description": "H05 snowy clearing for the rounded block-built igloo shelter with a warm amber interior and cushion; generous soft snow approach in front.",
       "cells": ["nnnn", "nnnn", "nnnn", "nnnn"],
       "cap": "frost_snow_cap",
@@ -336,6 +373,7 @@
     },
     "sunbloom_grove": {
       "label": "Sunbloom Grove",
+      "nameKey": "tile.sunbloom_grove.name",
       "description": "H06 open sandy grove beneath the owner broadleaf shade tree and flowering saguaro, with original low cacti and desert blooms.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -344,6 +382,7 @@
     },
     "sandstone_canyon": {
       "label": "Sandstone Canyon",
+      "nameKey": "tile.sandstone_canyon.name",
       "description": "H06 elevated layered sandstone canyon landmark built from rounded terracotta, peach and sandstone strata; terrace level +1 with accessible lower neighbors.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -352,6 +391,7 @@
     },
     "sun_temple": {
       "label": "Sun Temple",
+      "nameKey": "tile.sun_temple.name",
       "description": "H06 elevated ancient sun-stone sanctuary with rounded pilasters, access stairs, golden sunburst halo, warm glowing doorway and swaying sun banners.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -360,6 +400,7 @@
     },
     "golden_dunes": {
       "label": "Golden Dunes",
+      "nameKey": "tile.golden_dunes.name",
       "description": "H06 wind-sculpted golden sand crest at level +1 with smooth asymmetric dune overlays and gentle walkable terrace slopes.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -368,6 +409,7 @@
     },
     "sun_plaza": {
       "label": "Sun Plaza",
+      "nameKey": "tile.sun_plaza.name",
       "description": "H06 generous open sandy gathering plaza with a circular terracotta-and-gold sun mosaic, rounded sandstone pavers and fragmentary columns.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -376,6 +418,7 @@
     },
     "hidden_oasis": {
       "label": "Hidden Oasis",
+      "nameKey": "tile.hidden_oasis.name",
       "description": "H06 isolated small turquoise oasis within a rounded sand bank, tiny fish, gentle caustics/reflections, reeds and rocks; secondary landmark.",
       "cells": ["dddd", "dwwd", "dwwd", "dddd"],
       "waterShape": "pond",
@@ -385,6 +428,7 @@
     },
     "succulent_garden": {
       "label": "Succulent Garden",
+      "nameKey": "tile.succulent_garden.name",
       "description": "H06 sculptural desert garden of sage and teal agave rosettes, flowering round barrel cacti, small saguaros, pebbles and golden blooms.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -393,6 +437,7 @@
     },
     "fossil_excavation": {
       "label": "Fossil Excavation",
+      "nameKey": "tile.fossil_excavation.name",
       "description": "H06 sand drift archaeological dig with a partially uncovered rounded ivory rib cage, friendly reptile skull, loose bone and ruin fragments.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
@@ -401,11 +446,21 @@
     },
     "nomad_retreat": {
       "label": "Nomad Retreat",
+      "nameKey": "tile.nomad_retreat.name",
       "description": "H06 cozy rounded terracotta adobe shelter under a gently swaying patterned ivory-and-coral fabric canopy, warm doorway, pottery and woven rug.",
       "cells": ["dddd", "dddd", "dddd", "dddd"],
       "cap": "sun_sand_cap",
       "body": "sun_sandstone_body",
       "tags": ["sunbloom", "desert", "sand"]
+    },
+    "lava_pool": {
+      "label": "Lava Pool",
+      "nameKey": "tile.lava_pool.name",
+      "description": "A closed pool of molten rock. Lava cells must form a rectangle that does not touch the tile border (same rule as ponds). Provisional: not joined to neighbouring lava yet.",
+      "cells": ["gssg", "slls", "slls", "gssg"],
+      "cap": "grass_cap",
+      "body": "soil",
+      "tags": ["lava", "hazard"]
     }
   }
 }

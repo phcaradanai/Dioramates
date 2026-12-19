@@ -9,15 +9,21 @@
     "notes": "Defaults for the corner window. Per-user overrides are stored in Electron userData/settings.json, never here."
   },
   "window": {
-    "width": 460,
-    "height": 430,
-    "minSize": [260, 240],
+    "width": 640,
+    "height": 600,
+    "minSize": [480, 460],
     "maxSize": [1400, 1200],
     "corner": "bottom-right",
     "margin": 18,
     "alwaysOnTop": true,
     "clickThrough": "smart",
-    "showInTaskbar": false
+    "showInTaskbar": false,
+    "presets": [
+      { "id": "mini", "label": "Mini", "size": [480, 460] },
+      { "id": "standard", "label": "Standard", "size": [640, 600] },
+      { "id": "max", "label": "Max", "size": [960, 720] }
+    ],
+    "defaultPreset": "standard"
   },
   "camera": { "framing": "diorama", "zoom": 1, "zoomRange": [0.6, 6], "revision": 4 },
   "quality": {

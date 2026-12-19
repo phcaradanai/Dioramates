@@ -161,7 +161,7 @@ export class Sky {
       const travel = time * cfg.speed * wind.speed + s.phase * cfg.area;
       const along = ((travel % cfg.area) + cfg.area) % cfg.area - half;
       const across = s.x * half * 0.6;
-      v.set(this.cloudCenter.x + dx * along - dz * across, this.cloudCenter.z + dz * along + dx * across, s.r, cfg.shadowOpacity * day * Math.min(1, light.sunDir.y * 2.5));
+      v.set(this.cloudCenter.x + dx * along - dz * across, this.cloudCenter.z + dz * along + dx * across, s.r, (content.scene.atmosphere?.light?.cloudShadow?.opacity ?? cfg.shadowOpacity) * day * Math.min(1, light.sunDir.y * 2.5));
     }
   }
 

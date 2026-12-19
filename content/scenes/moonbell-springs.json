@@ -3,10 +3,10 @@
   "meta": {
     "id": "moonbell-springs",
     "title": "Moonbell Springs",
-    "version": 1,
+    "version": 4,
     "status": "provisional",
     "bible": "04-tiles-objects.md",
-    "notes": "Habitat 01: Moonbell Springs (3x3 modular diorama). Water flows seamlessly from A2 Silver Spring through B2 Moonbell Crossing (spanned by an arched wooden footbridge flanked by warm lanterns) into C2 Crescent Pond. A1 Moonbell Grove uses temporary placeholder_moonbell_tree pending owner-supplied Moonbell Tree GLB (ADR 0027); A3 Whisperwood reuses owner-supplied tree_pine _v1.glb via whisperwood_pine. Provisional pending human visual approval."
+    "notes": "Habitat 01: Moonbell Springs (3x3 modular diorama). Water flows seamlessly from A2 Silver Spring through B2 Moonbell Crossing (spanned by an arched wooden footbridge flanked by warm lanterns) into C2 Crescent Pond. A1 Moonbell Grove uses the owner-supplied silver birch (tree_birch_v1.glb) at the original landmark location; A3 Whisperwood reuses owner-supplied tree_pine _v1.glb via whisperwood_pine. Provisional pending human visual approval."
   },
   "label": "Moonbell Springs",
   "seed": 19,
@@ -19,7 +19,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "nw": { "object": "placeholder_moonbell_tree", "variant": "lavender", "rot": 28, "offset": [0.16, 0.14] },
+        "nw": { "object": "hybrid_tree_birch", "variant": "original", "rot": 45, "offset": [0.16, 0.14] },
         "w": { "object": "rock_cluster", "variant": "mossy", "rot": 35, "scale": 0.7, "offset": [-0.08, 0.4] },
         "sw": { "object": "moonbell_sprout", "variant": "lavender", "rot": 15, "scale": 1.15, "offset": [-0.06, 0.18] },
         "ne": { "object": "moonbell_sprout", "variant": "lavender", "rot": -45, "scale": 1.05, "offset": [0.18, -0.06] },
@@ -47,7 +47,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "ne": { "object": "whisperwood_pine", "variant": "green", "rot": -45, "scale": 0.88, "offset": [-0.04, -0.04] },
+        "ne": { "object": "whisperwood_pine", "variant": "green", "rot": 45, "scale": 0.88, "offset": [-0.04, -0.04] },
         "e": { "object": "log_mossy", "variant": "oak", "rot": -32, "scale": 0.74, "offset": [-0.06, 0.24] },
         "s": { "object": "stump", "variant": "oak", "rot": 20, "scale": 0.72, "offset": [-0.1, 0.1] },
         "w": { "object": "flower_patch", "variant": "white", "rot": 40, "scale": 0.62, "offset": [-0.14, 0.08] },
@@ -139,7 +139,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "nw": { "object": "cozy_nest", "variant": "ivory", "rot": 180, "offset": [0.6, 0.7] },
+        "nw": { "object": "cozy_nest", "variant": "ivory", "rot": 50, "offset": [0.3, 0.45] },
         "w": {
           "object": "lavender_berry_bush",
           "variant": "lavender",
@@ -165,13 +165,13 @@
   "scatterDensity": 0.55,
   "treeSelection": [
     {
-      "object": "placeholder_moonbell_tree",
-      "role": "Moonbell grove landmark (provisional placeholder)",
-      "source": "none — no Moonbell tree exists among the 15 owner-supplied tree models",
-      "runtime": "procedural primitive placeholder in content/objects.json",
-      "representation": "parts placeholder",
+      "object": "hybrid_tree_birch",
+      "role": "Moonbell grove landmark",
+      "source": "assets/models_mesh/trees/tree_birch_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_birch.runtime.glb",
+      "representation": "mesh",
       "status": "provisional",
-      "note": "Missing owner asset reported to the project owner; not replaced with generated tree geometry (Mandatory Tree Asset Reuse Policy)."
+      "note": "Silver birch selected from the owner tree library at the owner’s request to remove the provisional sculpture. Original slot, rotation, height and obstruction dimensions are retained."
     },
     {
       "object": "whisperwood_pine",

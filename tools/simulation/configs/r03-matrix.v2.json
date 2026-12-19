@@ -1,0 +1,124 @@
+{
+  "$comment": "R03 / BL-0014 simulation experiment matrix. The primary benchmark runs 10,000 independent seeds for EVERY evaluated configuration on the clearly labeled synthetic full-base fixture, plus the same matrix on the actual catalog snapshot derived from content/. No live economy value is read as a candidate and no configuration here is production-locked.",
+  "schema": "dioramates.r03.simulation-matrix",
+  "schemaVersion": 1,
+  "matrixVersion": "r03-matrix-v2.0.0",
+  "candidateFile": "generous-direction.candidate-r03-v2.json",
+  "strategiesFile": "play-strategies.candidate-r03-v1.json",
+  "syntheticFixtureFile": "../fixtures/synthetic-full-base.v1.json",
+  "seeds": {
+    "start": 1,
+    "count": 10000
+  },
+  "horizonDays": 365,
+  "primaryFixture": "synthetic-full-base-v1",
+  "actualFixture": "actual-catalog-snapshot-2026-12-16",
+  "main": {
+    "fixtures": [
+      "synthetic-full-base-v1",
+      "actual-catalog-snapshot-2026-12-16"
+    ],
+    "playHoursPerDay": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "strategies": [
+      "collection-first",
+      "balanced",
+      "savings-creative",
+      "experience-first"
+    ],
+    "offlineEfficiencies": [
+      0,
+      0.1,
+      0.15
+    ]
+  },
+  "sensitivities": {
+    "label": "One-factor sensitivity arms at the diligent reference cell: synthetic full base, 8 h/day, collection-first, offline 15%. Each arm is a separate evaluated configuration and is run on the same 10,000 seeds.",
+    "fixture": "synthetic-full-base-v1",
+    "reference": {
+      "playHoursPerDay": 8,
+      "strategy": "collection-first",
+      "offlineEfficiency": 0.15
+    },
+    "arms": [
+      {
+        "id": "candidate-as-configured",
+        "label": "Candidate as configured (reference)",
+        "override": {}
+      },
+      {
+        "id": "creature-egg-650",
+        "label": "Creature Egg price 650 (approved 650 alternative to evaluate)",
+        "override": {
+          "machines": {
+            "creature": {
+              "cost": 650
+            }
+          }
+        }
+      },
+      {
+        "id": "offline-cap-8h-legacy-anchor",
+        "label": "Offline capped at 8 h (legacy anchor, modeling alternative)",
+        "override": {
+          "income": {
+            "offlineCapHours": 8
+          }
+        }
+      },
+      {
+        "id": "expansion-fees-free",
+        "label": "Expansion fees zero (costScale 0)",
+        "override": {
+          "expansion": {
+            "costScale": 0
+          }
+        }
+      },
+      {
+        "id": "expansion-fees-x4",
+        "label": "Expansion fees ×4 (1400 / 3200 / 6400)",
+        "override": {
+          "expansion": {
+            "costScale": 4
+          }
+        }
+      },
+      {
+        "id": "expansion-fees-x16",
+        "label": "Expansion fees ×16 (5600 / 12800 / 25600)",
+        "override": {
+          "expansion": {
+            "costScale": 16
+          }
+        }
+      },
+      {
+        "id": "stardust-exchange-off",
+        "label": "Stardust exchange disabled (duplicates still return Stardust)",
+        "override": {
+          "duplicates": {
+            "exchange": {
+              "enabled": false
+            }
+          }
+        }
+      },
+      {
+        "id": "lucky-events-deterministic-mean",
+        "label": "Lucky events deterministic (same expected 100% hourly total, no 3% windfall variance)",
+        "override": {
+          "income": {
+            "luckyEvents": {
+              "mode": "deterministic"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

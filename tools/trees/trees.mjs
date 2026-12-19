@@ -17,4 +17,10 @@ export const TREES = {
   molten: { height: 3.5, rootHold: 0.13, crownStart: 0.34, crownRadius: 1.3, leafColour: [2, 3], trunkScale: 0.25, branchScale: 0.25, flutterScale: 0, branches: 10 },
   streampunk: { height: 3.4, rootHold: 0.12, crownStart: 0.4, crownRadius: 1.3, leafColour: [2, 3], trunkScale: 0, branchScale: 0, flutterScale: 0, branches: 10 },
   tropiary: { height: 3.8, rootHold: 0.12, crownStart: 0.34, crownRadius: 1.15, leafColour: [0.12, 0.3], trunkScale: 0.35, branchScale: 0.4, flutterScale: 0.6, branches: 10 },
+  birch: { height: 3.35, rootHold: 0.12, crownStart: 0.34, crownRadius: 1.0, leafColour: [0.12, 0.32], branches: 10 },
+  // Owner trees added 2026-12-18 (habitat art correction): flat-topped savanna acacia, aerial-root banyan, golden ginkgo, joshua.
+  acacia: { height: 3.5, rootHold: 0.12, crownStart: 0.5, crownRadius: 1.5, leafColour: [0.12, 0.3], branches: 10 },
+  banyan: { height: 3.8, rootHold: 0.16, crownStart: 0.42, crownRadius: 1.6, leafColour: [0.12, 0.3], trunkScale: 0.4, branchScale: 0.6, branches: 12 },
+  ginkgo: { height: 3.4, rootHold: 0.12, crownStart: 0.34, crownRadius: 1.15, leafColour: [0.12, 0.3], branches: 10 },
+  joshua: { height: 3.3, rootHold: 0.14, crownStart: 0.4, crownRadius: 1.0, leafColour: [0.12, 0.3], trunkScale: 0.3, branchScale: 0.3, flutterScale: 0.2, branches: 8 },
 };

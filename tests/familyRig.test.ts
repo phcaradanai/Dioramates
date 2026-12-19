@@ -79,9 +79,10 @@ describe.each(ids)('FamilyRig %s', (id) => {
     const b = rig.solidBounds();
     expect(b.min.y).toBeGreaterThan(-0.01);
     expect(b.min.y).toBeLessThan(0.01);
-    expect(b.max.y).toBeLessThanOrEqual(f.collider.height + 0.01);
+    const motion = familyMotion(c, id);
+    expect(b.max.y).toBeLessThanOrEqual(motion.height + 0.01);
     expect(b.max.y).toBeLessThanOrEqual(c.standards.scale.creature.maxHeight * c.standards.scale.metersPerUnit);
-    expect(rig.worldHeight).toBeCloseTo(f.collider.height, 1);
+    expect(rig.worldHeight).toBeCloseTo(motion.height, 1);
   });
 
   it('keeps its feet on the ground through idle, walk and sleep, and lifts them in a hop', () => {

@@ -1,0 +1,17 @@
+{
+  "ui.incubator.title": "ตู้ฟักไข่",
+  "ui.incubator.subtitle": "ไข่ที่รอจะได้พบคุณ",
+  "ui.incubator.empty.title": "ยังไม่มีไข่เลย",
+  "ui.incubator.empty.body": "ในร้านค้ามีไข่ทุ่งหญ้าวางขาย — ฟักออกมาเป็นเพื่อนใหม่ได้ทุกฟองเลย",
+  "ui.incubator.empty.bodyGacha": "ลองขอพรจากเครื่องไข่สิ่งมีชีวิตดูสิ หรือจะแวะซื้อจากร้านค้าก็ได้",
+  "ui.incubator.egg.progress": "{percent} · อีก {time}",
+  "ui.incubator.egg.incubationAria": "กำลังฟัก {name}",
+  "ui.incubator.egg.hatch": "แตะเพื่อฟัก",
+  "ui.incubator.egg.trade": "แลกเป็น {amount}",
+  "ui.incubator.egg.tradeTitle": "ไข่สำรอง: แลกเป็นฝุ่นดาวแทนการฟักก็ได้นะ",
+  "ui.incubator.egg.traded": "แลกเป็น {amount} แล้ว",
+  "ui.incubator.egg.incubating": "{name} กำลังฟักอยู่ — อีกประมาณ {time}",
+  "ui.incubator.findAnother": "หาไข่ฟองใหม่",
+  "ui.incubator.buy": "ซื้อ {name}",
+  "ui.incubator.buyAria": "ซื้อ {name} ในราคา {amount}"
+}

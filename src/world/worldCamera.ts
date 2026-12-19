@@ -106,6 +106,15 @@ export class WorldCameraController {
   revision = 0;
   /** Last measured projected pixels per world metre (for the Lab / adaptive runtime). */
   pixelsPerMetre = 1;
+  /** Screen pixels on the right covered by a side panel (Max layout). The view centre slides into the free area; the
+   *  player's camera state (target, zoom, follow) is untouched and is not saved with it. Eased, never a jump. */
+  /** Fraction of the viewport reserved below the fitted scene. No change to the saved target. */
+  dockLift = 0;
+  viewInsetRight = 0;
+  desiredViewInsetRight = 0;
+  setViewInsetRight(px: number): void {
+    this.desiredViewInsetRight = Number.isFinite(px) ? Math.max(0, Math.min(this.width * 0.6, px)) : 0;
+  }
 
   constructor(config: WorldCameraConfig) {
     this.config = { ...config };
@@ -228,7 +237,10 @@ export class WorldCameraController {
     const cam = this.camera;
     const aspect = this.aspect;
     const halfH = this.viewHeight / 2, halfW = halfH * aspect;
-    cam.left = -halfW; cam.right = halfW; cam.top = halfH; cam.bottom = -halfH;
+    const shift = this.width > 0 ? (this.viewInsetRight * halfW) / this.width : 0;
+    cam.left = -halfW + shift; cam.right = halfW + shift;
+    const lift = this.dockLift * this.viewHeight * Math.min(1, this.viewHeight / this.habitatHeight);
+    cam.top = halfH - lift; cam.bottom = -halfH - lift;
     cam.near = CAMERA_NEAR; cam.far = CAMERA_FAR; cam.zoom = 1;
     cam.position.set(
       this.target.x + this.basis.dir[0] * CAMERA_EYE_DISTANCE,
@@ -276,6 +288,8 @@ export class WorldCameraController {
     if (kt >= 1) this.target.copy(this.desiredTarget); else this.target.lerp(this.desiredTarget, kt);
     this.target.y = 0;
     this.viewHeight += (this.desiredViewHeight - this.viewHeight) * kh;
+    this.viewInsetRight += (this.desiredViewInsetRight - this.viewInsetRight) * kh;
+    if (Math.abs(this.viewInsetRight - this.desiredViewInsetRight) < 0.5) this.viewInsetRight = this.desiredViewInsetRight;
     if (Math.abs(this.viewHeight - this.desiredViewHeight) < 1e-4) this.viewHeight = this.desiredViewHeight;
     this.apply();
     const visible = this.countVisibleChunks();
@@ -314,6 +328,7 @@ export class WorldCameraController {
   /** Free world-space pan from a screen drag in CSS pixels (screen y grows downward). */
   panByPixels(dxPx: number, dyPx: number): void {
     if (!this.worldReady) return;
+    if (!this.followId) this.movedSinceRelease = true;
     this.followId = null;
     const [x, z] = panTargetForDrag([this.desiredTarget.x, this.desiredTarget.z], dxPx, dyPx, this.desiredViewHeight, this.height, this.yawDeg, this.pitchDeg);
     this.desiredTarget.set(x, 0, z);
@@ -348,6 +363,7 @@ export class WorldCameraController {
     const oldH = this.desiredViewHeight;
     const newH = Math.min(this.maxHeight, Math.max(this.minHeight, oldH * factor));
     if (Math.abs(newH - oldH) < 1e-5) return;
+    if (!this.followId) this.movedSinceRelease = true;
     if (!this.followId && ndcX !== undefined && ndcY !== undefined) {
       const anchor = this.screenToGround(ndcX, ndcY, new THREE.Vector3());
       // Use the *current* displayed camera for the anchor; the target adjustment below uses the desired step.
@@ -380,10 +396,42 @@ export class WorldCameraController {
     this.revision++;
   }
 
+  /** The player's last manual view, remembered when a follow starts so Companion/follow can hand it back. */
+  private manualView: CameraState | null = null;
+  /** The player moved the free camera after a follow was released: a later follow must remember the new view. */
+  private movedSinceRelease = false;
+
+  /** True while a remembered manual view exists to resume. */
+  get canResumeManualView(): boolean {
+    return this.manualView !== null;
+  }
+
+  /**
+   * Leave follow and go back to exactly the view the player had before following (target + zoom), or the habitat
+   * view if there is none. Never snaps by default: the same damped interpolation as every other camera move.
+   */
+  resumeManualView(snap = false): void {
+    const m = this.manualView;
+    this.manualView = null;
+    if (m) this.restoreState(m, snap);
+    else this.reset(snap);
+  }
+
+  /** Stop following without moving: the camera stays where it is and becomes freely pannable again. */
+  stopFollow(): void {
+    if (!this.followId) return;
+    this.followId = null;
+    this.revision++;
+  }
+
   /** Centre on a creature; optionally follow it (panning cancels follow). */
   focusCreature(id: string, follow = true, snap = false): boolean {
     const p = this.followResolver?.(id);
     if (!p) return false;
+    // Remember the manual view the first time follow starts (not on retargeting between followed creatures).
+    // A stop-then-follow without moving the camera keeps the view from before the first follow; moving it makes the new view "mine".
+    if (follow && !this.followId && this.worldReady && (!this.manualView || this.movedSinceRelease)) this.manualView = this.saveState();
+    if (follow) this.movedSinceRelease = false;
     this.followId = follow ? id : null;
     this.desiredTarget.set(p.x, 0, p.z);
     this.desiredViewHeight = Math.min(this.closeHeight, Math.max(this.minHeight, this.closeHeight));
@@ -396,6 +444,7 @@ export class WorldCameraController {
   /** World overview: all connected tiles simultaneously, centred. */
   focusWorld(snap = false): void {
     if (!this.worldReady) return;
+    this.movedSinceRelease = true;
     this.followId = null;
     const f = fitViewHeight(this.fitPoints.map((p) => [p.x, p.y, p.z] as const), this.yawDeg, this.pitchDeg, this.aspect, this.config.margin);
     this.desiredTarget.set(f.target[0], 0, f.target[1]);
@@ -423,6 +472,7 @@ export class WorldCameraController {
 
   /** Return to the default gameplay view (primary/default habitat at habitat-fit height). */
   reset(snap = false): void {
+    this.movedSinceRelease = true;
     this.followId = null;
     this.lastHabitatId = this.defaultHabitatId;
     if (this.defaultHabitatId) {

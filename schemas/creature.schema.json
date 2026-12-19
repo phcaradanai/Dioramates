@@ -562,6 +562,50 @@
             "turnSpeed",
             "minTurnDeg"
           ]
+        },
+        "crowd": {
+          "default": {
+            "enabled": false,
+            "spacing": 1.15,
+            "push": 1.1,
+            "decay": 7,
+            "restResist": 0.85
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Friends that walk into each other spring apart (equal and opposite) instead of passing through or dragging along"
+            },
+            "spacing": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Personal space as a multiple of the two capsule radii: below it they start to part"
+            },
+            "push": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Speed (m/s) a full overlap pushes them apart"
+            },
+            "decay": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "How fast the bounce dies out (1/s): bigger is stiffer, smaller is bouncier"
+            },
+            "restResist": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much a friend resting or asleep resists being pushed: 1 never moves, 0 moves like an awake one"
+            }
+          },
+          "required": [
+            "enabled",
+            "spacing",
+            "push",
+            "decay",
+            "restResist"
+          ]
         }
       },
       "required": [
@@ -595,6 +639,11 @@
         "properties": {
           "label": {
             "type": "string"
+          },
+          "nameKey": {
+            "description": "Catalog key for this colour-story look, e.g. creature.curlet.variant.peach.name (legacy save variant ids stay the record keys). Optional so older candidate snapshots keep parsing; required on the working content by content localization validation.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
           },
           "rarity": {
             "type": "string",

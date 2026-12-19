@@ -304,3 +304,14 @@ The mandatory owner-tree policy was applied to Habitat 03 without generating any
 | `autumn_golden_tree` | A3 `autumn_woodland` (c, nw, ne) | same owner maple | same runtime / `blend` | .94 → 3.38 m, .88 → 3.17 m, .86 → 3.10 m | Golden-weighted leaf particles (rate 5.4), shake true; same collider contract. Uniform scale/placement/golden leaf weighting only — **not** new species geometry or a colour redesign. |
 
 `content/scenes/autumn-hollow.json → treeSelection[]` records both objects, owner source, runtime, blend, provisional status and notes. Tests (`tests/autumnHollow.test.ts`) assert: tree objects reference owner `tree_maple_v1.glb`, **no maple/sakura/tree GLB exists under `public/assets/environment/autumn/`**, runtime derivative exists, and swapping the visual representation leaves colliders/nav intact. Owner raw file hash unchanged. The concept's one rounded hero + three smaller yellow trees are approximated by placement/scale of the one owner maple; the A3 grove therefore reads denser and warmer than the concept — recorded as a visual gap in `reports/autumn-hollow/VISUAL-REVIEW.md`, not hidden. Evidence: `reports/autumn-hollow/AUTUMN-HOLLOW-REPORT.md`, `reports/autumn-hollow/studio-shots/studio-autumn-day.png`, `reports/autumn-hollow/visual/concept-vs-studio-day.jpg`.
+
+## Addendum 2026-12-18 — 20 owner trees
+
+The library now holds **20** owner models. Silver birch (`hybrid_tree_birch`) arrived with the Moonbell Grove fix.
+Acacia, banyan, golden ginkgo and joshua arrived with the habitat art correction
+([ADR 0072](../../bible/decisions/0072-habitat-art-correction.md)). All five went through the same `tools/trees/`
+pipeline, and their raw GLBs are byte-identical. `source-inspection.json`, `integration-table.{json,md}` and the
+contact sheet (`owner-tree-contact-sheet.jpg`, 5×4 grid, new five marked NEW) were regenerated. The current
+identity, dimensions, materials, habitat fit and scene usage of all 20 is in
+[`reports/production/habitat-art-correction/tree-inventory.json`](../production/habitat-art-correction/tree-inventory.json)
+and the inventory table in [docs/production/habitat-art-correction](../../docs/production/habitat-art-correction/README.md#1-tree-asset-inventory).

@@ -1,0 +1,26 @@
+# ADR 0051: Separate bounded snapshot media store for desktop memories
+
+Status: Accepted (engineering implementation for the real desktop runtime; candidate still unsigned, no release/art approval implied)
+Date: 2026-12-17
+
+## Context
+
+Continuation 18 stored real rendered-scene JPEG snapshots as data URLs inside `SaveState.journal.snapshots`. Continuation 19's canon directive asks to verify separate snapshot storage and storage budgets and protect favourite memories. Embedded pictures inflated the main save and its rotated backup, increased atomic-write and IPC payload sizes, and made picture integrity inseparable from journal metadata.
+
+## Decision
+
+- The Electron shell persists picture bytes in a separate content-addressed media store at `<userData>/snapshots/snap-<sha256(snapshotId)[:24]>.<jpg|png|webp>`. `save.json` and `save.backup.json` contain only small snapshot metadata plus `media: {version:1,file,sha256,bytes}`. No untrusted caption/id text is used in a filename.
+- The renderer/Player API is unchanged: `pb:init` hydrates sidecars into ordinary in-memory data URLs before the world loads; every save (synchronous command commit and periodic write) offloads image data URLs to verified sidecar files and saves the stripped metadata state. Legacy saves with embedded images remain readable untouched and are offloaded transparently on their next successful save.
+- Sidecars are written atomically (temp + fsync + rename via `writeFileAtomic` in `save-store`, used by `snapshot-store`) before the main save commits. Existing sidecars are reused only when length and SHA-256 match. If sidecar writing fails, the save fails and the renderer rolls back value-bearing snapshot commands; no save is committed referencing a missing or wrong picture.
+- Hard engineering budgets: single decoded picture ≤192,000 bytes (the existing 256,000-character data-URL hard ceiling); ≤48 snapshots per saved state (existing journal hard limit); media directory ≤192 files / 40 MiB including live, previous-good backup and quarantined reference sets. The candidate album rules (18 manual + 16 auto, ≤150,000 image characters each) remain the user-facing normal bounds and keep typical usage far below the directory budget. Budget overflow is explicit (`snapshot media storage budget exceeded`), never silent eviction of referenced pictures.
+- Garbage collection runs only after a successful save. It deletes only generated `snap-<24hex>.<ext>` files not referenced by any `save*.json` in the profile (live, previous backup, quarantine evidence). Thus a snapshot removed from the live save remains available for a backup that still references it; once a later save rotates that backup away it becomes an orphan and is collected. Unknown files and other directory contents are never touched.
+- Reference discovery fails closed: if the profile cannot be listed, any `save*.json` cannot be read, any save contains damaged/unparseable JSON (including a damaged quarantine), or a snapshot carries a malformed media reference, the reference set is **unknown, not empty**. GC then returns `{removed:0, referenced:null, aborted:true}` and logs a skipped-cleanup warning without deleting anything. Orphans may remain while damaged evidence is unresolved; restoring readable evidence or removing the damaged extra file restores normal collection. With unknown references, budget enforcement deletes nothing and an over-budget save is refused explicitly.
+- Budget refusal rolls back sidecars newly written by that refused attempt (the main save is not committed and existing files that were merely reused are never in that rollback list). Repeated refused saves therefore cannot accumulate leaked orphans. A referenced favourite remains byte-for-byte intact and hydratable after an over-budget attempt.
+- Hydration verifies length/hash on every launch. Missing/corrupt sidecars skip only that picture record and emit a startup-log warning; journal text memories and other pictures stay. Favourite/auto flags and width/height metadata survive offload/hydration; favourites remain protected by the existing album rules and are never selected for automatic eviction.
+- The non-Electron browser/localStorage development fallback keeps the bounded embedded representation (no desktop file-system store available). Core save tests for embedded snapshots remain valid; Electron desktop uses the separate store.
+
+## Consequences
+
+- Desktop `save.json` stays tiny (final rebuilt-runtime real capture: 6,052-byte metadata-only save with one snapshot, compared with a 15,867-byte verified sidecar and a 21,179-character renderer in-memory image data URL); pictures survive relaunch and favourites exactly (real installed-runtime e2e 11/11 checks).
+- Album pictures now have a second local file to back up; missing media degrades to text memory rather than corrupting the save. No cloud upload, encryption or durable multi-generation media backup is claimed; the previous-good backup and quarantine reference sets retain referenced sidecars until rotated.
+- Engineering budgets are constants in the shell store mirrored to the journal hard ceilings; product-facing album limits remain in the trial profile/content and may be tuned only by Human decision.

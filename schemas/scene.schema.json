@@ -5,6 +5,11 @@
   "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
   "type": "object",
   "properties": {
+    "nameKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+      "description": "Stable dotted localization key in the locale catalogs; player-facing text lives there, never in engine code"
+    },
     "$schema": {
       "type": "string"
     },
@@ -62,6 +67,11 @@
       "items": {
         "type": "object",
         "properties": {
+          "nameKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+            "description": "Stable dotted localization key in the locale catalogs; player-facing text lives there, never in engine code"
+          },
           "id": {
             "type": "string"
           },
@@ -208,6 +218,30 @@
         "clouds"
       ]
     },
+    "wildlife": {
+      "description": "Visiting wildlife per kind (dragonflies hover over water, frogs hop between pond surfaces, bees visit blossom)",
+      "type": "object",
+      "properties": {
+        "dragonfly": {
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "frog": {
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "bee": {
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      }
+    },
     "scatterDensity": {
       "type": "number",
       "minimum": 0,
@@ -297,6 +331,423 @@
           "required": [
             "mode",
             "intensity"
+          ]
+        },
+        "mist": {
+          "description": "Art & Feeling First: low ground mist at dawn for this habitat (Forest Glade). Omitted = none",
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Mist colour: pale and a little warmer than the dawn sky"
+            },
+            "density": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How opaque the mist is at the ground at its peak (0 = none)"
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 2,
+              "description": "Thickness (m): the height over which the mist thins to a third"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5,
+              "description": "Patch scale (1/m): higher = smaller drifting patches"
+            },
+            "drift": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Drift speed of the patches (m/s)"
+            },
+            "hours": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 24
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Clock hours: mist starts gathering, is thickest, has burnt off"
+            },
+            "rain": {
+              "description": "Mist that rolls in with the rain: opacity at full rain (any hour); omitted = 0, rain thins the dawn mist instead",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "color",
+            "density",
+            "height",
+            "scale",
+            "drift",
+            "hours"
+          ]
+        },
+        "breeze": {
+          "description": "Art & Feeling First (technique visible-breeze): make the wind felt in this habitat. Omitted = as before",
+          "type": "object",
+          "properties": {
+            "trees": {
+              "description": "Let this habitat's trees move in the shared wind (vertex motion only; owner models and their look are untouched). Omitted = trees stand still",
+              "type": "object",
+              "properties": {
+                "gain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "How wide the trees lean and swing downwind, as a multiple of their recipe motion"
+                }
+              },
+              "required": [
+                "gain"
+              ]
+            },
+            "bushes": {
+              "description": "Multiplier on how far bushes and other slow plants lean in the wind and gusts (1 = as authored)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "streaks": {
+              "description": "Soft air streaks that ride each gust across the island. Omitted = none",
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16,
+                  "description": "Most air streaks at once"
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Streak colour: a pale, airy white"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0.005,
+                  "maximum": 0.3,
+                  "description": "Ribbon width at its widest (m)"
+                },
+                "length": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1,
+                  "description": "Trail length as a fraction of the path"
+                },
+                "curl": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Radius of the loop each streak makes on its way (m)"
+                },
+                "height": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Height over the ground [min, max] (m)"
+                },
+                "travel": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 12,
+                  "description": "How far a streak travels (m)"
+                },
+                "life": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 10,
+                  "description": "Seconds a streak lives"
+                }
+              },
+              "required": [
+                "count",
+                "color",
+                "opacity",
+                "width",
+                "length",
+                "curl",
+                "height",
+                "travel",
+                "life"
+              ]
+            },
+            "creatures": {
+              "description": "Friends feel the wind: lean, brace, flutter and squint with the gust where they stand. Omitted = none",
+              "type": "object",
+              "properties": {
+                "lean": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 25,
+                  "description": "Degrees a friend leans into a full gust that hits its face"
+                },
+                "roll": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20,
+                  "description": "Degrees it braces sideways against a gust from the side"
+                },
+                "flutter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "Degrees its leaf, curl, ears and tail flutter in a gust"
+                },
+                "squint": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "How far its eyes narrow facing into a gust"
+                }
+              },
+              "required": [
+                "lean",
+                "roll",
+                "flutter",
+                "squint"
+              ]
+            },
+            "sound": {
+              "description": "Volume of a soft wind swell that follows each gust (only when game sound is on). Omitted = none",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "weather": {
+          "description": "Art & Feeling First (technique storm-flash-and-rainbow): lightning and thunder in heavy rain, a rainbow after a shower. Omitted = neither",
+          "type": "object",
+          "properties": {
+            "storm": {
+              "type": "object",
+              "properties": {
+                "minRain": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1,
+                  "description": "Rain level at and above which lightning can strike"
+                },
+                "every": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Seconds between strikes at full rain [min, max]; lighter storms strike less often"
+                },
+                "thunderDelay": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Seconds between a flash and its thunder [min, max]"
+                },
+                "flash": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "How much a strike brightens the whole scene (exposure boost at the peak)"
+                }
+              },
+              "required": [
+                "minRain",
+                "every",
+                "thunderDelay",
+                "flash"
+              ]
+            },
+            "rainbow": {
+              "type": "object",
+              "properties": {
+                "afterRain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "The shower must have reached this rain level for a rainbow to follow"
+                },
+                "fadeIn": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 30
+                },
+                "hold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 120
+                },
+                "fadeOut": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 60
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Peak opacity of the rainbow"
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 12,
+                  "description": "Radius (m) of the arc behind the island"
+                }
+              },
+              "required": [
+                "afterRain",
+                "fadeIn",
+                "hold",
+                "fadeOut",
+                "opacity",
+                "radius"
+              ]
+            }
+          }
+        },
+        "night": {
+          "description": "Art & Feeling First: warm light at night for this habitat (Forest Glade). Omitted = the shared night, nothing added",
+          "type": "object",
+          "properties": {
+            "pool": {
+              "type": "object",
+              "properties": {
+                "radius": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1.5,
+                  "description": "Radius (m) of the warm pool of light a firefly casts on the ground under it"
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "Brightness of the pool (additive; 0 = none)"
+                },
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Pool colour: warmer than the firefly itself, the lamp-light the night gathers around"
+                }
+              },
+              "required": [
+                "radius",
+                "strength",
+                "color"
+              ]
+            }
+          }
+        },
+        "moon": {
+          "description": "Dual celestial orbit (ADR 0075): this habitat's moonlight character. The moon always follows the shared orbit; only colour and strength vary. Omitted = the shared moonlight",
+          "type": "object",
+          "properties": {
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2,
+              "description": "Multiplier on environment.solar.moon.intensity for this habitat (0 = no direct moonlight)"
+            },
+            "color": {
+              "description": "Moonlight colour with the moon high; omitted = environment.solar.moon.color",
+              "type": "string",
+              "minLength": 1
+            },
+            "horizonColor": {
+              "description": "Moonlight colour with the moon near the horizon; omitted = environment.solar.moon.horizonColor",
+              "type": "string",
+              "minLength": 1
+            },
+            "rays": {
+              "description": "Multiplier on the moonlight scattering in this habitat (default 1)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "intensity"
+          ]
+        },
+        "trail": {
+          "description": "Art & Feeling First: the meadow remembers where a creature walked for a while (Forest Glade). Omitted = the shared behaviour, nothing drawn",
+          "type": "object",
+          "properties": {
+            "recovery": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 2,
+              "description": "How fast pressed grass stands back up here (per second); overrides environment.surfaces.grassRecovery for this habitat only"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How strongly a trodden swath shows on the grass ground (0 = invisible)"
+            },
+            "tint": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Multiplier colour for trodden grass ground: lighter and warmer than the meadow, the sheen of flattened blades"
+            }
+          },
+          "required": [
+            "recovery",
+            "strength",
+            "tint"
           ]
         },
         "startHour": {
@@ -668,6 +1119,12 @@
               "minimum": 0,
               "maximum": 8
             },
+            "radiance": {
+              "description": "Light emitted by luminous currents, modulated by depth and moving ripples",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
             "causticStrength": {
               "description": "Authored strength (0..1) of the procedural caustic light network in the lit shallows; omitted = 0 (off, older scenes unchanged). The runtime multiplies it by the water quality factor",
               "type": "number",
@@ -690,6 +1147,42 @@
               "description": "Palette colour (or #hex) of the caustic light; omitted = sun_warm",
               "type": "string",
               "minLength": 1
+            },
+            "drift": {
+              "description": "Drifting cell outlines that make still water visibly move (technique moving-lake-cells); omitted = off",
+              "type": "object",
+              "properties": {
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "How bright the drifting cell outlines are (0 = off)"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 20,
+                  "description": "Cells per metre"
+                },
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "How fast the cell outlines wobble and re-knit"
+                },
+                "swirl": {
+                  "type": "number",
+                  "minimum": -0.5,
+                  "maximum": 0.5,
+                  "description": "Turn rate of the whole pattern about the pond centre (rad/s): a lazy eddy"
+                }
+              },
+              "required": [
+                "strength",
+                "scale",
+                "speed",
+                "swirl"
+              ]
             },
             "frozen": {
               "description": "Render the closed water tiles as a stylised frozen lake (matte ceramic ice: pale frost edge to deeper aqua centre, frost streaks and sparse cracks). Visual only: tiles stay blocked water for physics/navigation; omitted or false = ordinary liquid water",
@@ -722,8 +1215,333 @@
                 "minLength": 1,
                 "description": "Palette key (preferred) or #rrggbb"
               }
+            },
+            "wander": {
+              "description": "Omitted = the original gentle elliptical swim (every existing scene). Present = wandering koi: they roam the whole pond on a non-repeating path with a tail wave",
+              "type": "object",
+              "properties": {
+                "tailWagRad": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Tail wag amplitude about the tail joint (radians) at full swimming speed; a resting fish wags less"
+                },
+                "tailHz": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 4,
+                  "description": "Tail beat rate (Hz) while the fish is swimming"
+                },
+                "bodyLength": {
+                  "description": "Koi length in metres, nose to tail tip (omitted = 0.3). Koi are flat from above so the body fits the 8.5 cm water column",
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 0.8
+                }
+              },
+              "required": [
+                "tailWagRad",
+                "tailHz"
+              ]
             }
           }
+        },
+        "light": {
+          "description": "Optional per-habitat light profile (Art & Feeling First golden scene). Omitted = the shared environment light, exactly as before",
+          "type": "object",
+          "properties": {
+            "timeKeys": {
+              "description": "This habitat's own day-cycle light keys (sun, sky, hemisphere, exposure, night by hour); omitted = environment.timeKeys",
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "hour": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "sunAzimuth": {
+                    "type": "number"
+                  },
+                  "sunElevation": {
+                    "type": "number"
+                  },
+                  "sunColor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "sunIntensity": {
+                    "type": "number"
+                  },
+                  "shadowIntensity": {
+                    "type": "number"
+                  },
+                  "hemiSky": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "hemiGround": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "hemiIntensity": {
+                    "type": "number"
+                  },
+                  "envIntensity": {
+                    "type": "number"
+                  },
+                  "skyTop": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "skyBottom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "exposure": {
+                    "type": "number"
+                  },
+                  "night": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "hour",
+                  "label",
+                  "sunAzimuth",
+                  "sunElevation",
+                  "sunColor",
+                  "sunIntensity",
+                  "shadowIntensity",
+                  "hemiSky",
+                  "hemiGround",
+                  "hemiIntensity",
+                  "envIntensity",
+                  "skyTop",
+                  "skyBottom",
+                  "exposure",
+                  "night"
+                ]
+              }
+            },
+            "dayGrade": {
+              "description": "Habitat day grade; omitted = environment.dayGrade",
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Palette key (preferred) or #rrggbb"
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5
+                }
+              },
+              "required": [
+                "color",
+                "strength"
+              ]
+            },
+            "nightGrade": {
+              "description": "Habitat night grade; omitted = environment.nightGrade",
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Palette key (preferred) or #rrggbb"
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "color",
+                "strength"
+              ]
+            },
+            "gradeChroma": {
+              "description": "Share of each lit colour's own hue kept inside the grade (0 = the original luminance-only grade; higher keeps greens and pinks readable at night); omitted = 0",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cloudShadow": {
+              "description": "Moving cloud shadows for this habitat; omitted = the shared neutral shadow",
+              "type": "object",
+              "properties": {
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.6,
+                  "description": "Darkening at a cloud shadow centre (replaces environment.vfx.clouds.shadowOpacity for this habitat)"
+                },
+                "cool": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Colour left under the cloud: the cool skylight where the sun is blocked"
+                }
+              },
+              "required": [
+                "opacity",
+                "cool"
+              ]
+            },
+            "heroNight": {
+              "description": "Share of the night grade that reaches creatures (1 = the full grade, the original); omitted = 1",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "sunShafts": {
+          "description": "Optional stylized daylight shafts through canopy gaps in solo habitats",
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Warm sunlit air where the shafts leave the canopy"
+            },
+            "tipColor": {
+              "description": "Paler sunlit air at the dissolving far end of each shaft; omitted = color",
+              "type": "string",
+              "minLength": 1
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5,
+              "description": "Brightness per unit of direct sunlight (0 = off)"
+            },
+            "maxLength": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 8,
+              "description": "Maximum shaft length in metres before it fades into the clearing"
+            },
+            "canopyHeight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Aperture height interpolated from the lower to the upper canopy bound"
+            },
+            "shimmer": {
+              "description": "How much the silk strands gently breathe and drift in brightness; omitted = 0 keeps them still",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "sway": {
+              "description": "Gentle sideways sway of the far end of each shaft in metres; omitted = 0",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.35
+            },
+            "motes": {
+              "description": "Warm motes drifting only inside the lit shafts; omitted = no motes",
+              "type": "object",
+              "properties": {
+                "perBeam": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16,
+                  "description": "Glowing dust motes suspended in each shaft (0 = none)"
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 0.02,
+                  "maximum": 0.3,
+                  "description": "Diameter of the largest mote in metres"
+                },
+                "brightness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "Glow brightness per unit of shaft intensity"
+                },
+                "color": {
+                  "description": "Mote glow colour; omitted = tipColor when present, else color",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "perBeam",
+                "size",
+                "brightness"
+              ]
+            },
+            "beams": {
+              "minItems": 1,
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "offset": {
+                    "type": "number",
+                    "minimum": -1.8,
+                    "maximum": 1.8,
+                    "description": "Cross-sun offset as a fraction of the canopy radius; negative values sit toward the camera and values past ±1 place an authored light lane beside the crown"
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 0.65,
+                    "description": "Half-width of the soft ribbon at its far end, as a fraction of the canopy radius"
+                  },
+                  "gain": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Relative brightness of this aperture"
+                  },
+                  "height": {
+                    "description": "Aperture height for this ribbon, interpolated from the lower to upper canopy bound; omitted = canopyHeight",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "reach": {
+                    "description": "Fraction of the available shaft length this ribbon travels; omitted = 1",
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "offset",
+                  "width",
+                  "gain"
+                ]
+              }
+            }
+          },
+          "required": [
+            "color",
+            "strength",
+            "maxLength",
+            "canopyHeight",
+            "beams"
+          ]
         },
         "windSand": {
           "description": "Optional per-habitat wind-driven sand: one pooled opaque InstancedMesh of tiny warm grains skimming the ground inside the world bounds, visual only (no collision, navigation, save fields or POIs)",
@@ -757,6 +1575,159 @@
               "type": "string",
               "minLength": 1
             }
+          }
+        }
+      }
+    },
+    "sceneByHabitat": {
+      "description": "Source scene IDs of composed habitat instances",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "waterByHabitat": {
+      "description": "Connected garden water profiles derived from member scenes. Sky and weather stay global.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "shallow": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "deep": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "foam": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palette key (preferred) or #rrggbb"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 0.5
+          },
+          "envIntensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2.5
+          },
+          "reflectionColor": {
+            "description": "Warm canopy/sky sheen colour layered over the water's IBL reflection",
+            "type": "string",
+            "minLength": 1
+          },
+          "reflectionStrength": {
+            "description": "Strength of the Fresnel-weighted stylized reflection sheen (0 = off, the default for older scenes)",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "waveSpeed": {
+            "description": "Per-habitat override of the shared ambient wave speed; omitted = environment.vfx.water.waveSpeed",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "waveScale": {
+            "description": "Per-habitat override of the shared ambient wave scale; omitted = environment.vfx.water.waveScale",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 8
+          },
+          "rippleStrength": {
+            "description": "Per-habitat override of the shared ripple normal strength; omitted = environment.vfx.water.rippleStrength",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "radiance": {
+            "description": "Light emitted by luminous currents, modulated by depth and moving ripples",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "causticStrength": {
+            "description": "Authored strength (0..1) of the procedural caustic light network in the lit shallows; omitted = 0 (off, older scenes unchanged). The runtime multiplies it by the water quality factor",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "causticScale": {
+            "description": "Spatial frequency of the caustic filament network in world metres; omitted = 5.2",
+            "type": "number",
+            "minimum": 2,
+            "maximum": 12
+          },
+          "causticSpeed": {
+            "description": "Animation speed of the caustic network (0 = frozen still); omitted = 1.35",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "causticTint": {
+            "description": "Palette colour (or #hex) of the caustic light; omitted = sun_warm",
+            "type": "string",
+            "minLength": 1
+          },
+          "drift": {
+            "description": "Drifting cell outlines that make still water visibly move (technique moving-lake-cells); omitted = off",
+            "type": "object",
+            "properties": {
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "How bright the drifting cell outlines are (0 = off)"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Cells per metre"
+              },
+              "speed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "How fast the cell outlines wobble and re-knit"
+              },
+              "swirl": {
+                "type": "number",
+                "minimum": -0.5,
+                "maximum": 0.5,
+                "description": "Turn rate of the whole pattern about the pond centre (rad/s): a lazy eddy"
+              }
+            },
+            "required": [
+              "strength",
+              "scale",
+              "speed",
+              "swirl"
+            ]
+          },
+          "frozen": {
+            "description": "Render the closed water tiles as a stylised frozen lake (matte ceramic ice: pale frost edge to deeper aqua centre, frost streaks and sparse cracks). Visual only: tiles stay blocked water for physics/navigation; omitted or false = ordinary liquid water",
+            "type": "boolean"
           }
         }
       }
@@ -813,6 +1784,11 @@
                 "items": {
                   "type": "object",
                   "properties": {
+                    "nameKey": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$",
+                      "description": "Stable dotted localization key in the locale catalogs; player-facing text lives there, never in engine code"
+                    },
                     "id": {
                       "type": "string"
                     },

@@ -29,18 +29,23 @@ bytes, SHA-256, category, runtime/test/Studio requirements, dependency (`require
 | **source-asset** | Raw owner GLBs (`assets/models_mesh/`), `.blend`/source GLBs/parts/maps/boards under `assets/creature/` and `assets/environment/`, concept/reference binary art | No | **Yes** | Source/re-bake/Studio preview; tests; not needed by the shipped runtime directly |
 | **runtime-asset-local** | Essential runtime GLBs above 10 MiB: 9 files in `public/assets/environment/tree-lab/` (4 fidelity + 5 large runtime GLBs, 274.95 MiB) | No | **Yes** | Required for full forest/hybrid runtime fidelity and tests |
 | **reference-asset** | Third-party mood references and concept art under `assets/references/` and `assets/concepts/` (45 files, 52.14 MiB) | No | **Yes** | Studio reference viewing; rights/size hygiene keeps them local |
-| **generated-evidence** | `reports/**` not selected; `assets/creature/collection-boards/**`; generated boards/renders/videos | No | Bulk: no (`--all` to restore). **233 files (72.3 MB) referenced by included skill/technique tests are promoted per-entry to default restore** | Reproducible or archival. Promoted evidence exists locally before `npm run check`; it is still never published |
+| **generated-evidence** | `reports/**` not selected; binary report attachments (screenshots, renders, contact sheets, recordings); `assets/creature/collection-boards/**`; generated boards/renders/videos | No | Bulk: no (`--all` to restore). Evidence referenced by included skill/technique tests is promoted per-entry to default restore | Reproducible or archival. Promoted evidence exists locally before `npm run check`; it is still never published |
 | **pending-review** | `candidates/**` (68 files, 23.54 MiB) | No | No (`--all`/`--category pending-review`) | Unapproved candidates are never published; local review only |
 | **recovery-archive** | `assets/creature/variants-recovery/**`, `assets/creature/collection-boards-recovery/**` (555 files, 206.64 MiB) | No | No (`--all` to restore) | Archival recovery copies only |
 | **private-config / generated (untracked, ignored)** | `.omp/config.yml.bak`, balanced global snapshot/effective settings, `reports/tmp/`, `tmp/`, `dist/`, `release/`, `node_modules/`, local saves/profiles | **Never** | Never from assets tool | Machine-local; rebuild/reinstall |
 | **recovery archives (external)** | `C:\Users\phcar\Dioramates-recovery\20261215-1155-pre-consolidation` (34.57 GB) and `…\20261215-1325-pre-publishing` (15.73 GB) | **Never** | Restore source only | Local/private backup; not in Git |
 
-Selected reports published as lightweight QA evidence: `reports/consolidation/**`, `reports/moonbell-springs/**`,
-the four `reports/screenshots/desktop-{eco,low,medium,high}.png` baselines, `reports/e2e-hotreload.json`,
+**Binary report attachments are local-only (policy correction 2026-12-20).** Every extension listed in
+`reportExcludeBinaryExtensions` — screenshots/renders, contact sheets, recordings and other binary report attachments —
+is excluded as `generated-evidence`, including inside selected report prefixes and even if an older explicit image entry
+still appears in policy history. Published report material is Markdown (`reports/**/*.md`) plus selected numeric/text
+records explicitly listed in `reportIncludeFiles` (for example `reports/e2e-hotreload.json`,
 `reports/e2e-clickthrough.json`, `reports/perf-desktop.json`, the six `reports/art-production/*-q4-approval-registry.json`
-approval records, `reports/art-production/creature-integration/egg-hatch-sample.json`, and all `reports/**/*.md`
-handover documents (including `reports/m03/PROGRESS.md`, `reports/m02/PROGRESS.md`). Approval records and asset
-manifests are deliberately included even though they live under excluded evidence directories.
+approval records, `reports/art-production/creature-integration/egg-hatch-sample.json`, selected desktop/Studio summary
+JSON and the `reports/trees/`, `reports/learning/`, `reports/tools/` text records). The earlier 2026-12-15/16 notes in
+this file and in [PUBLISHING.md](PUBLISHING.md) describe the history of that selection; they are superseded where they
+say binary screenshots, sheets or captures are still published. Approval records and the asset manifest remain included.
+The 10 MiB per-file review threshold, 100 MiB hard limit and 200 MiB snapshot target are unchanged.
 
 ## 3. Threshold and inclusion rules
 
@@ -70,7 +75,7 @@ manifests are deliberately included even though they live under excluded evidenc
 | **BLEND sources** | `assets/creature/**/*.blend`, `assets/environment/moonbell/*.blend` (348 tracked `.blend`, 173 MiB) | **Excluded** (`source-asset`) | Restore by default | Editable sources stay local; derived runtime artifacts are published only when small. Keep `.blend1` backups ignored. |
 | **Textures / material maps / atlases** | `assets/creature/materials` images, collection boards; `public/assets/environment/visuals/**` color/nd atlases (19.1 MiB total) | Runtime atlases ≤10 MiB **included**; source maps/boards **excluded** | Restore by default / optional | Do not upscale or recompress approved assets for publishing; exclusions are restored byte-identical. |
 | **References / concept art** | `assets/references/**`, `assets/concepts/**` (45 files, 52.14 MiB) | **Excluded** (`reference-asset`) | Restore by default | Third-party mood references; keep local for rights and size. Do not upload to public GitHub/LFS/cloud. |
-| **Screenshots / QA renders / videos** | `reports/p03/**`, `p03_1/**`, `art-production/**`, `hybrid/**`, `tree-motion/**`, `screenshots/**` (bulk), `assets/creature/collection-boards/**` | **Excluded** bulk; only selected lightweight evidence (~16 MB) included | Optional (`--all`); recovery archive | Generated/reproducible evidence stays local. Videos never enter the lightweight remote. No new videos in Git; keep them in the local archive or reference externally. |
+| **Screenshots / QA renders / videos** | `reports/p03/**`, `p03_1/**`, `art-production/**`, `hybrid/**`, `tree-motion/**`, any binary attachment under `reports/**`, `assets/creature/collection-boards/**` | **Excluded** — report Markdown and selected numeric/text records only | Optional (`--all`); recovery archive | Generated/reproducible visual evidence stays local. Screenshots/renders/contact sheets/recordings never enter the lightweight remote. No new videos in Git; keep them in the local archive or reference externally. |
 | **Runtime content/config/approval records** | `content/**`, `schemas/**`, `approved/**`, approval registries, `assets/golden/**` (currently empty) | **Included** | n/a | Source of truth; approval is human-only. No art approval or design changes are made by publishing. |
 | **Generated / scratch / private** | `dist/`, `release/`, `node_modules/`, `tmp/`, `reports/tmp/`, browser profiles, saves/settings, `.omp` local backups | **Never** | Not restored as assets | Ignored; rebuild (`npm ci`, `npm run build`, `npm run dist`) or keep local. Never commit credentials/profiles. |
 | **Recovery bundles / archives** | `*.bundle`, tar/zip archives, `C:\Users\phcar\Dioramates-recovery\*` | **Never** | External verified checkpoint | Keep at least the two verified checkpoints; do not upload to GitHub/cloud. |
@@ -157,7 +162,7 @@ art/gameplay/content changes are made by the workflow.
 
 | Tier | Contents | Location | Approx. size | Incremental cost |
 |---|---|---|---:|---:|
-| **Public lightweight GitHub** | Source/docs/config/tests/selected evidence/small runtime + manifest | `github.com/phcaradanai/Dioramates` `main` | **~160–170 MB** (target <200 MB) | **$0** (public GitHub repo within free limits; no LFS, no paid storage) |
+| **Public lightweight GitHub** | Source/docs/config/tests/Markdown and selected numeric-text reports/small runtime + manifest | `github.com/phcaradanai/Dioramates` `main` | **Under 200 MiB target** (2026-12-20 audit: 198.03 MiB / 207.65 MB) | **$0** (public GitHub repo within free limits; no LFS, no paid storage) |
 | **Working production repo** | Full tracked tree + complete local Git history + ignored local config/build outputs | `C:\Users\phcar\Projects\performance-idle\Dioramates` | ~3.5 GB working tree + ~4.45 GiB pack + node_modules/dist/release (~2.6 GB generated) | existing disk |
 | **Local asset store (optional export)** | Excluded production assets + manifest | e.g. `D:\Dioramates-assets` via `assets:export`; or use recovery checkpoint `worktree/` as source | ~1.5 GB required; ~3.35 GB all | existing disk; no cloud fees |
 | **Recovery checkpoints (private)** | Old pre-consolidation + new pre-publishing worktree, bundles, mirror clones, audit | `C:\Users\phcar\Dioramates-recovery\` | 34.57 GB + 15.73 GB = **50.30 GB** | existing disk (534.5 GB free); **$0 incremental** |

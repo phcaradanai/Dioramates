@@ -17,6 +17,7 @@
  * count follows the caller's particle budget); debris keeps moving but is capped by `vfx.floating.cap`.
  */
 import * as THREE from 'three';
+import { shadeShelteredDirectionalLight } from './solarShelter.ts';
 import { Rng, hashString } from '../core/rng.ts';
 import {
   DebrisPool,
@@ -44,11 +45,11 @@ export const ICE_DEFAULTS = {
   deep: '#6ab8e4',
   glint: '#e7fbff',
   crack: '#daf6ff',
-  programKey: 'pb-ice-v1',
+  programKey: 'pb-ice-v1-solar',
 } as const;
 const ICE_ROUGHNESS = 0.38;
 const ICE_ENV_INTENSITY = 0.78;
-export const WATER_PROGRAM_KEY = 'pb-water-v5';
+export const WATER_PROGRAM_KEY = 'pb-water-v6';
 
 export interface WaterParams {
   shallow: THREE.Color;
@@ -63,6 +64,8 @@ export interface WaterParams {
   reflection?: THREE.Color;
   /** 0..1 strength of the stylized reflection sheen; 0 for scenes without an atmosphere profile. */
   reflectionStrength?: number;
+  /** Emissive contribution from depth and moving crests. Disabled by default. */
+  radiance?: number;
   /** 0..1 authored strength of the procedural caustic network; omitted = 0 (off). Quality-scaled inside WaterSurface. */
   causticStrength?: number;
   /** Spatial frequency of the caustic filament web (world metres); omitted = CAUSTIC_DEFAULTS.scale. */
@@ -71,6 +74,8 @@ export interface WaterParams {
   causticSpeed?: number;
   /** Resolved palette colour of the caustic light; omitted = warm fallback. */
   causticTint?: THREE.Color;
+  /** Opt-in drifting cell pattern (a still lake that visibly moves); omitted = off. */
+  drift?: { strength: number; scale: number; speed: number; swirl: number };
   waveSpeed: number;
   waveScale: number;
   rippleStrength: number;
@@ -204,7 +209,7 @@ export class WaterSurface {
       mat.name = 'ice';
       const u = this.uniforms;
       mat.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, u, { uTime: world.uTime });
+        Object.assign(shader.uniforms, u, { uTime: world.uTime, uSolarShelters: world.uSolarShelters, uSolarShelterCount: world.uSolarShelterCount });
         shader.vertexShader = shader.vertexShader
           .replace('#include <common>', '#include <common>\nvarying vec3 vIceWorld;')
           .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvIceWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -213,6 +218,7 @@ export class WaterSurface {
           .replace('#include <color_fragment>', `#include <color_fragment>\n${ICE_COLOR}`)
           .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (iceMilk - 0.5) * 0.07, 0.18, 1.0);`)
           .replace('#include <opaque_fragment>', `outgoingLight += uIceGlint * iceShimmer * 0.12;\n#include <opaque_fragment>`);
+        shader.fragmentShader = shadeShelteredDirectionalLight(shader.fragmentShader, "vIceWorld");
       };
       mat.customProgramCacheKey = () => ICE_DEFAULTS.programKey;
       this.material = mat;
@@ -223,6 +229,7 @@ export class WaterSurface {
       return;
     }
     this.uniforms = {
+      uRadiance: { value: params.radiance ?? 0 },
       uShallow: { value: params.shallow.clone() },
       uDeep: { value: params.deep.clone() },
       uFoam: { value: params.foam.clone() },
@@ -243,6 +250,8 @@ export class WaterSurface {
       uCausticScale: { value: params.causticScale ?? CAUSTIC_DEFAULTS.scale },
       uCausticSpeed: { value: params.causticSpeed ?? CAUSTIC_DEFAULTS.speed },
       uCausticColor: { value: (params.causticTint ?? DEFAULT_CAUSTIC_COLOR).clone() },
+      // Drifting cell pattern: strength, scale (cells per metre), wobble speed, eddy turn rate (rad/s). Strength 0 = off.
+      uDrift: { value: new THREE.Vector4(params.drift?.strength ?? 0, params.drift?.scale ?? 6, params.drift?.speed ?? 0.6, params.drift?.swirl ?? 0.05) },
     };
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
@@ -259,6 +268,8 @@ export class WaterSurface {
       Object.assign(shader.uniforms, u, {
         uTime: world.uTime,
         uClouds: world.uClouds,
+        uSolarShelters: world.uSolarShelters,
+        uSolarShelterCount: world.uSolarShelterCount,
         uWind: world.uWind,
         uWindField: world.uWindField,
         uWindTurb: world.uWindTurb,
@@ -271,14 +282,16 @@ export class WaterSurface {
         .replace('#include <color_fragment>', `#include <color_fragment>\n${COLOR}`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${NORMAL}`)
         .replace('#include <opaque_fragment>', `outgoingLight *= wCloud(vWaterWorld);
+outgoingLight += uRadiance * wcol * (0.65 + 0.35 * depthT + min(wcrest, 1.0) * 0.45);
 // Stylized reflection sheen (H03 atmosphere): Fresnel-weighted warm canopy/sky glow riding the ripple normals,
 // layered over the material's IBL reflection. No extra render pass, no screen-space blur; strength 0 disables it.
 float wFres = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
 float wCanopy = 0.68 + 0.32 * sin(vWaterWorld.x * 6.5 + uTime * 0.55) * sin(vWaterWorld.z * 5.5 - uTime * 0.4);
 outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
 #include <opaque_fragment>`);
+      shader.fragmentShader = shadeShelteredDirectionalLight(shader.fragmentShader, "vWaterWorld");
     };
-    mat.customProgramCacheKey = () => 'pb-water-v5';
+    mat.customProgramCacheKey = () => WATER_PROGRAM_KEY;
     this.material = mat;
     this.mesh = new THREE.Mesh(geometry, mat);
     this.mesh.receiveShadow = true;
@@ -316,6 +329,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
       this.floating = p.floating;
       return;
     }
+    this.uniforms.uRadiance.value = p.radiance ?? 0;
     (this.uniforms.uShallow.value as THREE.Color).copy(p.shallow);
     (this.uniforms.uDeep.value as THREE.Color).copy(p.deep);
     (this.uniforms.uFoam.value as THREE.Color).copy(p.foam);
@@ -326,6 +340,7 @@ outgoingLight += uReflect * uReflectStrength * (0.28 + 0.72 * wFres) * wCanopy;
     this.uniforms.uCausticScale.value = p.causticScale ?? CAUSTIC_DEFAULTS.scale;
     this.uniforms.uCausticSpeed.value = p.causticSpeed ?? CAUSTIC_DEFAULTS.speed;
     (this.uniforms.uCausticColor.value as THREE.Color).copy(p.causticTint ?? DEFAULT_CAUSTIC_COLOR);
+    (this.uniforms.uDrift.value as THREE.Vector4).set(p.drift?.strength ?? 0, p.drift?.scale ?? 6, p.drift?.speed ?? 0.6, p.drift?.swirl ?? 0.05);
     this.material.roughness = p.roughness ?? 0.18;
     this.material.envMapIntensity = p.envMapIntensity ?? 0.9;
     this.material.opacity = p.opacity;
@@ -525,6 +540,7 @@ const COMMON = /* glsl */ `
 varying vec3 vWaterWorld;
 uniform float uTime;
 ${WIND_UNIFORMS}
+uniform float uRadiance;
 uniform vec3 uShallow, uDeep, uFoam;
 uniform vec3 uReflect;
 uniform float uReflectStrength;
@@ -532,6 +548,7 @@ uniform float uCausticStrength; // effective strength: authored strength x water
 uniform float uCausticScale;    // spatial frequency in world metres
 uniform float uCausticSpeed;    // time multiplier of the drifting filament web
 uniform vec3 uCausticColor;     // warm light tint resolved from the palette
+uniform vec4 uDrift;            // drifting cells: strength, cells per metre, wobble speed, eddy turn rate (rad/s)
 uniform vec4 uRect;
 uniform float uRadius;
 uniform vec3 uWave;
@@ -596,6 +613,21 @@ float wCloud(vec3 wp) { float s = 1.0; for (int i = 0; i < 4; i++) { vec4 c = uC
 // layer (1 - |2n - 1|) sharpen into bright filaments. Squared filaments plus their cross-product form a soft web.
 // Built only from this shader's wNoise/wHash: no texture, no extra pass, no extra material. p and t already carry
 // the content-driven scale and animation speed, so a zero speed freezes the web and strength 0 never samples it.
+// Drifting cells (technique moving-lake-cells): the bright outline between moving Voronoi cells (F2 - F1), the
+// stylised read of a still lake's surface. Each cell centre wobbles on its own phase, so the lines slide and re-knit.
+float wCellEdge(vec2 p, float t) {
+  vec2 i = floor(p), f = fract(p);
+  float d1 = 8.0, d2 = 8.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(float(x), float(y));
+    vec2 o = vec2(wHash(i + g), wHash(i + g + 17.3));
+    o = 0.5 + 0.38 * sin(t + 6.2831 * o);
+    vec2 r = g + o - f;
+    float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+  }
+  return 1.0 - smoothstep(0.02, 0.09, sqrt(d2) - sqrt(d1));
+}
 float wCaustic(vec2 p, float t) {
   vec2 warp = vec2(wNoise(p * 0.61 + vec2(t * 0.07, 4.2)), wNoise(p * 0.61 + vec2(11.3, -t * 0.06))) - 0.5;
   vec2 q = p + warp * 1.15;
@@ -674,6 +706,19 @@ if (uCausticStrength > 0.0) {
   float wca = wCaustic(wp * uCausticScale, uTime * uCausticSpeed);
   float wcaMask = (1.0 - depthT) * (1.0 - foam * 0.9);
   wcol += uCausticColor * (wca * wcaMask * uCausticStrength * 0.9);
+}
+
+// Opt-in drifting cells: the whole pattern turns slowly about the pond centre (a lazy eddy, rigid so it never winds up),
+// lightly warped, its lines in the foam colour and faded at the shore foam and in the deep middle. Strength 0 = unchanged.
+if (uDrift.x > 0.0) {
+  float wda = uTime * uDrift.w;
+  vec2 wdq = mat2(cos(wda), sin(wda), -sin(wda), cos(wda)) * wrel;
+  wdq += (vec2(wNoise(wdq * 1.7 + uTime * 0.05), wNoise(wdq * 1.7 + 9.1 - uTime * 0.04)) - 0.5) * 0.25;
+  float wde = wCellEdge(wdq * uDrift.y, uTime * uDrift.z) * 0.85 + wCellEdge(wdq * uDrift.y * 2.1 + 5.3, uTime * uDrift.z * 1.3) * 0.15;
+  float wdm = uDrift.x * (1.0 - foam);
+  // the cell bodies dip a little darker so the bright outlines read, as in a top-down stylised lake
+  wcol *= 1.0 - 0.18 * wdm * (1.0 - wde) * (1.0 - depthT * 0.5);
+  wcol = mix(wcol, uFoam, wde * wdm * mix(1.0, 0.6, depthT));
 }
 
 // rings brighten into foam-white along the crest; wind roughness shades the patches

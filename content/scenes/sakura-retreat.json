@@ -3,7 +3,7 @@
   "meta": {
     "id": "sakura-retreat",
     "title": "Sakura Retreat",
-    "version": 1,
+    "version": 4,
     "status": "provisional",
     "bible": "04-tiles-objects.md",
     "notes": "Habitat 02: Sakura Retreat, a pastel Japanese garden diorama built to the approved 2026-12-15 concept (assets/concepts/habitats/h02-sakura-retreat/Sakura-Retreat-concept.png, SHA-256 697d47e7...11000). Nine reusable modular tiles in 3x3 row-major order: Sakura Grove, Bamboo Spring, Sakura Pavilion / Lantern Garden, Vermilion Crossing, Peaceful Meadow / Zen Garden, Koi Pond, Cozy Retreat. Terrain reuses the existing meadow/spring_source/stream_straight/pond_inlet bases; water flows seamlessly from Bamboo Spring (A2) under the Vermilion Crossing bridge (B2) into the Koi Pond (C2). The hero Sakura Grove tree is the owner-supplied tree_sakura_v1.glb via sakura_retreat_tree; small blossom accents reuse the owner-supplied Sakura through a uniform-scale ornamental derivative (`sakura_ornamental_tree`, tree_sakura_ornamental.runtime.glb) — no generated Sakura tree geometry; every other new prop is a reusable Blender-authored designer-toy GLB in public/assets/environment/sakura. Existing anchorless stepping stones and new anchorless flora/rock ornaments keep every rest and observation POI reachable. Provisional pending human visual approval; no art approval is implied by technical validation."
@@ -22,8 +22,8 @@
         "c": {
           "object": "sakura_retreat_tree",
           "variant": "original",
-          "rot": -6,
-          "offset": [-0.14, -0.08],
+          "rot": 45,
+          "offset": [-0.14, -0.22],
           "scale": 0.885
         },
         "sw": { "object": "sakura_garden_rocks", "variant": "mossy", "rot": 25, "scale": 0.82, "offset": [-0.04, 0.06] },
@@ -77,7 +77,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 0, "scale": 1, "offset": [0.02, 0.03] },
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 15, "scale": 1, "offset": [-0.46, 0.03] },
         "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 45, "scale": 1, "offset": [0.03, 0.05] },
         "ne": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 15, "scale": 1.05, "offset": [0, 0.04] },
         "w": { "object": "sakura_moss_mound", "variant": "sage", "rot": -30, "scale": 0.85, "offset": [-0.02, -0.22] },
@@ -110,7 +110,7 @@
         "ne": {
           "object": "sakura_ornamental_tree",
           "variant": "blossom",
-          "rot": 22,
+          "rot": 45,
           "scale": 0.95,
           "offset": [-0.02, 0.03]
         },
@@ -139,14 +139,14 @@
         "nw": {
           "object": "sakura_ornamental_tree",
           "variant": "blossom",
-          "rot": 15,
+          "rot": 63,
           "scale": 0.86,
           "offset": [0.04, 0.01]
         },
         "ne": {
           "object": "sakura_ornamental_tree",
           "variant": "blossom",
-          "rot": -20,
+          "rot": 27,
           "scale": 0.82,
           "offset": [-0.04, 0.01]
         },
@@ -255,7 +255,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": 180, "scale": 0.96, "offset": [-0.04, 0.1] },
+        "c": { "object": "cozy_tea_hut", "variant": "classic", "rot": 15, "scale": 0.96, "offset": [0, -0.6] },
         "nw": { "object": "sakura_moss_mound", "variant": "sage", "rot": 15, "scale": 1.05, "offset": [0, 0.03] },
         "n": {
           "object": "sakura_blossom_cluster",
@@ -275,6 +275,7 @@
     { "id": "curlet-1", "species": "curlet", "variant": "sakura", "name": "Hana", "spawnTile": "peaceful_meadow" }
   ],
   "ambient": { "butterflies": 4, "fireflies": 14, "birds": 2, "clouds": 3 },
+  "wildlife": { "dragonfly": 2, "frog": 2, "bee": 3 },
   "scatterDensity": 0.48,
   "treeSelection": [
     {
@@ -295,5 +296,14 @@
       "status": "provisional",
       "note": "Allowed optimized derivative created by tools/trees/sakura_ornamental.mjs at 1.16 m accent height; Peaceful Meadow uses a low blossom cluster like the concept, and Zen Garden/Cozy Retreat keep their hero props legible; no Sakura tree geometry authored in Blender or img2threejs."
     }
-  ]
+  ],
+  "atmosphere": {
+    "moon": { "intensity": 1, "rays": 1.4 },
+    "marine": {
+      "fish": 4,
+      "speed": 3.5,
+      "colors": ["koi_white", "koi_orange", "koi_dark"],
+      "wander": { "tailWagRad": 0.35, "tailHz": 1.6, "bodyLength": 0.3 }
+    }
+  }
 }

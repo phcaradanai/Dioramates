@@ -57,6 +57,8 @@ export interface Policy {
   reportIncludePrefixes: string[];
   reportExcludePrefixes?: string[];
   reportExcludeNote?: string;
+  /** Binary evidence extensions under reports/ that always stay local-only, even inside selected report prefixes. */
+  reportExcludeBinaryExtensions?: string[];
   reportIncludeSuffixes: string[];
   reportIncludeFiles: string[];
   publicAssetMaxBytes: number;
@@ -188,6 +190,11 @@ export function classifyTrackedPath(relPath: string, size: number, policy: Polic
   if (p.startsWith('reports/')) {
     if ((policy.reportExcludePrefixes ?? []).some((prefix) => p.startsWith(prefix))) {
       return excluded('generated-evidence', 'bulk QA renders inside selected report directories', 'bulk per-angle QA renders are local-only even when their parent report is selected');
+    }
+    // Screenshots, renders, contact sheets and recordings are generated evidence. The lightweight snapshot keeps
+    // report Markdown and selected numeric/text records, not heavy binary attachments.
+    if ((policy.reportExcludeBinaryExtensions ?? []).includes(extLower(p))) {
+      return excluded('generated-evidence', 'report binary attachment', 'screenshots, renders, contact sheets and recordings under reports/ are local-only generated evidence');
     }
     if (policy.reportIncludePrefixes.some((prefix) => p.startsWith(prefix))) return included('selected-report-evidence');
     if (policy.reportIncludeSuffixes.some((suffix) => p.endsWith(suffix))) return included('selected-report-markdown');
@@ -375,7 +382,9 @@ export const FORBIDDEN_PUBLISH_PATTERNS: { kind: string; regex: RegExp; descript
   { kind: 'key-file', regex: /\.(pem|key|p12|pfx|keystore|jks)$/i, description: 'private key / keystore' },
   { kind: 'profile-or-save', regex: /(^|\/)(save\.json|settings\.json|Local State|Preferences|Cookies|Login Data|Trust Tokens[^/]*|tmp-profile|profile-\d+|profiles\/|global-config\.snapshot\.yml|effective-settings\.json|config\.yml\.bak)(\/|$)/i, description: 'local save/profile/config snapshot' },
   { kind: 'backup-archive', regex: /\.(bundle|tar|tgz|zip|7z|rar)$/i, description: 'recovery bundle/archive' },
-  { kind: 'generated-output', regex: /(^|\/)(node_modules|dist|release|tmp)\//, description: 'generated output or scratch' },
+  // `release` is only generated output at the repository root. Legitimate source/docs trees such as tools/release/,
+  // docs/release/ and reports/production/release/ use that word as a namespace and must not be blocked by filename.
+  { kind: 'generated-output', regex: /^release\/|(^|\/)(node_modules|dist|tmp)\//, description: 'generated output or scratch' },
 ];
 
 export function forbiddenPaths(files: TrackedFile[]): { path: string; kind: string; description: string }[] {

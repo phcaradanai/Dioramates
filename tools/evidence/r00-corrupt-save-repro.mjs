@@ -1,0 +1,40 @@
+import { _electron } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+const ROOT = process.cwd();
+const SRC = process.argv[2];
+const OUT = path.join(ROOT, 'reports', 'production', 'r00-baseline');
+const stage = path.join(os.tmpdir(), `pb-r00-corrupt-${Date.now()}`);
+const profile = path.join(stage, 'profile');
+fs.mkdirSync(profile, { recursive: true });
+fs.copyFileSync(path.join(SRC, 'save.json'), path.join(profile, 'save.json'));
+fs.copyFileSync(path.join(SRC, 'settings.json'), path.join(profile, 'settings.json'));
+const good = JSON.parse(fs.readFileSync(path.join(profile, 'save.json'), 'utf8'));
+const beforeHash = JSON.parse(fs.readFileSync(path.join(profile, 'save.json'), 'utf8'));
+const trunc = JSON.stringify(good).slice(0, Math.floor(JSON.stringify(good).length / 2));
+fs.writeFileSync(path.join(profile, 'save.json'), trunc);
+const ic = spawnSync('icacls', [stage, '/setintegritylevel', '(OI)(CI)Low', '/T', '/Q'], { encoding: 'utf8', windowsHide: true });
+if (ic.status !== 0) throw new Error('icacls failed');
+const app = await _electron.launch({ args: ['.', '--no-sandbox'], cwd: ROOT, env: { ...process.env, PB_USER_DATA: profile }, timeout: 90000 });
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const report = { at: new Date().toISOString(), purpose: 'Reproduce current behavior with truncated primary save in isolated profile', original: { creatures: good.creatures.map(c => c.name), points: good.points, onboarding: good.onboarding }, filesBefore: fs.readdirSync(profile).filter(f => f.includes('save')).sort() };
+try {
+  const page = await app.firstWindow();
+  await page.locator('#pb-ui .pb-pill').waitFor({ state: 'visible', timeout: 90000 });
+  await sleep(2500);
+  report.afterLaunch = await page.evaluate(() => { const v = window.pb.world.player.view(); return { creatures: v.creatures.map(c => c.name), points: v.points, onboarding: v.onboarding, toast: document.querySelector('#toast')?.textContent ?? '' }; });
+  report.filesAfterLaunch = fs.readdirSync(profile).filter(f => f.includes('save')).sort();
+  const card = page.locator('#pb-ui .pb-card');
+  if (await card.getByRole('button', { name: 'Start with a free egg' }).isVisible().catch(() => false)) { await card.getByRole('button', { name: 'Start with a free egg' }).click(); await sleep(1000); }
+  report.filesAfterAction = fs.readdirSync(profile).filter(f => f.includes('save')).sort();
+  const primary = fs.readFileSync(path.join(profile, 'save.json'), 'utf8');
+  report.primaryAfterAction = (() => { try { const s = JSON.parse(primary); return { validJson: true, points: s.points, creatures: s.creatures?.map(c => c.name), onboarding: s.onboarding, bytes: primary.length }; } catch { return { validJson: false, bytes: primary.length }; } })();
+  report.backupExists = fs.existsSync(path.join(profile, 'save.backup.json'));
+  const corrupt = fs.readdirSync(profile).filter(f => f.startsWith('save.corrupt-'));
+  report.corruptBackup = corrupt.map(f => ({ name: f, bytes: fs.statSync(path.join(profile, f)).size }));
+  await page.screenshot({ path: path.join(OUT, 'visual', 'repro-corrupt-save-started-fresh.png') });
+} finally { try { await app.evaluate(({ app: ea }) => ea.quit()); } catch {} await sleep(500); try { await app.close(); } catch {} }
+fs.writeFileSync(path.join(OUT, 'corrupt-save-repro.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));

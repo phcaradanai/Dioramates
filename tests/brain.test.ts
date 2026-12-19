@@ -292,3 +292,32 @@ describe('weather stimulus reactions (WP5)', () => {
     expect(behavior.reactions.notice_gust.trigger?.stimuli).toContain('gust_leaf');
   });
 });
+
+describe('body-form signatures (Art & Feeling First, slice 5, ADR 0060)', () => {
+  const sigs = behavior.signatures!;
+  const families = Object.keys(loadContent().families.families);
+  it('every body form has its own flourish and tempo, labelled with its talent', () => {
+    expect(Object.keys(sigs).sort()).toEqual([...families].sort());
+    const talents: Record<string, string> = { curlet: 'Gardener', pipkin: 'Explorer', puddlim: 'Water Lover', cinderpuff: 'Comforter', nimbus: 'Dreamer', noctule: 'Night Wanderer', grubbin: 'Treasure Finder' };
+    for (const [fam, s] of Object.entries(sigs)) expect(s.label, fam).toBe(talents[fam]);
+    const shapes = new Set(Object.values(sigs).map((s) => JSON.stringify([s.tempo, s.steps])));
+    expect(shapes.size).toBe(families.length);
+    expect(new Set(Object.values(sigs).map((s) => s.tempo)).size).toBeGreaterThan(4);
+  });
+  it('a greeting plays the body form\'s own flourish, and the shared gestures when it has none', () => {
+    const run = (signature: StepT[] | null) => {
+      const brain = new Brain(behavior, 3);
+      brain.signature = signature;
+      const host = new MockHost();
+      expect(brain.react('greet_friend', host)).toBe(true);
+      simulate(brain, host, 8);
+      return host.calls;
+    };
+    const pipkin = run(sigs.pipkin.steps);
+    expect(pipkin).toContain('emote:exclaim');
+    expect(pipkin).toContain('clip:peek');
+    const plain = run(null).filter((c) => c.startsWith('clip:'));
+    expect(plain.some((c) => c === 'clip:greet' || c === 'clip:happy_bounce')).toBe(true);
+    expect(plain).not.toContain('clip:peek');
+  });
+});

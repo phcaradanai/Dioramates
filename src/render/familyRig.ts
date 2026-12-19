@@ -8,6 +8,7 @@
  * holder group at its pivot with the mesh offset by −pivot, so mesh-local coordinates equal rig space at rest.
  */
 import * as THREE from 'three';
+import { eyeShape } from '../core/expression.ts';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Content, CreatureDefT, FamilyDefT, FamilyPartDefT } from '../core/schema.ts';
 import type { Pose } from '../core/anim.ts';
@@ -18,6 +19,7 @@ import { setAoRole } from './ao.ts';
 import { COAT_PATTERN_GLSL, COAT_PATTERN_ID, type CoatPattern } from './coatPattern.ts';
 import { CR_COAT_COLOR, CR_COAT_ROUGHNESS } from './creature.ts';
 import type { CreatureRig } from './creatureRig.ts';
+import { standardizeFace } from './creatureFaceDesign.ts';
 
 export { PREVIEW_STATES };
 export type { PreviewPose, PreviewState };
@@ -152,6 +154,7 @@ interface FootRig extends Holder {
 
 interface EyeRig extends Holder {
   side: number;
+  closedDesign?: boolean;
 }
 
 interface PartRig extends Holder {
@@ -202,9 +205,11 @@ export class FamilyRig implements CreatureRig {
   private readonly wx = { value: new THREE.Vector4() };
   private readonly wxLook = { value: new THREE.Vector4() };
   private readonly v3 = new THREE.Vector3();
+  private readonly design: boolean;
   private snowSites: { mesh: THREE.Mesh; idx: Uint32Array }[] = [];
 
-  constructor(species: string, content: Content, mats: CreatureMaterials, blobMaterial: THREE.Material, pattern?: CoatPattern) {
+  constructor(species: string, content: Content, mats: CreatureMaterials, blobMaterial: THREE.Material, pattern?: CoatPattern, design = true) {
+    this.design = design;
     this.species = species;
     this.content = content;
     this.fam = familyDef(content, species);
@@ -245,7 +250,7 @@ export class FamilyRig implements CreatureRig {
     return this.tpl ? this.tpl.box.max.y : this.fam.collider.height;
   }
   get worldHeight(): number {
-    return this.height;
+    return this.height * this.root.scale.y;
   }
 
   // ───────────────────────────────────────────── build
@@ -353,6 +358,43 @@ export class FamilyRig implements CreatureRig {
       if (used.has(m)) continue;
       const h = mount([m], this.pivot, coat, undefined, new THREE.Vector3());
       this.pickables.push(...h.meshes);
+    }
+    if (this.design) {
+      // Work in the detached pivot's authored metre coordinates.
+      this.pivot.removeFromParent();
+      this.pivot.position.set(0, 0, 0);
+      this.pivot.rotation.set(0, 0, 0);
+      this.pivot.scale.setScalar(1);
+      standardizeFace(this.pivot, f, this.content.families.design.face);
+      this.eyes = []; this.cheeks = []; this.mouth = null;
+      const groups = this.pivot.children.filter((n) => n.userData.designRole);
+      let blush: THREE.MeshStandardMaterial | undefined;
+      for (const group of groups) {
+        const role = group.userData.designRole;
+        const wrapper = new THREE.Group();
+        wrapper.position.copy(group.position);
+        group.position.set(0, 0, 0);
+        wrapper.add(group); this.pivot.add(wrapper); this.built.push(wrapper);
+        const meshes: THREE.Mesh[] = [];
+        group.traverse((node) => {
+          const mesh = node as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          meshes.push(mesh);
+          if (mesh.userData.designMaterial === 'eye') mesh.material = this.mats.eye;
+          if (mesh.userData.designMaterial === 'cheek') {
+            if (!blush) {
+              blush = this.mats.cheek.clone(); blush.vertexColors = true;
+              blush.transparent = true; blush.depthWrite = false; this.clones.push(blush);
+            }
+            mesh.material = blush;
+          }
+        });
+        const h = { holder: wrapper, meshes, rest: wrapper.position.clone() };
+        if (role === 'eye') this.eyes.push({ ...h, side: group.userData.designSide, closedDesign: group.userData.closedDesign });
+        else if (role === 'mouth') this.mouth = h;
+        else if (role === 'cheek') this.cheeks.push(h);
+      }
+      this.hop.add(this.pivot);
     }
     const sp = t.sockets.get('head_top');
     this.headTop.copy(sp ?? new THREE.Vector3(0, t.box.max.y, 0));
@@ -485,10 +527,15 @@ export class FamilyRig implements CreatureRig {
     const openBase = g('eyeOpen', 1) * (1 - g('eyeSleep')) * (1 - g('eyeHappy'));
     const peek = g('peek');
     for (const e of this.eyes) {
+      if (e.closedDesign) {
+        e.holder.position.copy(e.rest);
+        continue;
+      }
       let open = openBase;
       if (e.side < 0 && peek > 0) open = Math.max(open, peek * 1.05);
       const happy = g('eyeHappy') * (e.side < 0 ? 1 - peek : 1);
       e.holder.scale.set(1 + happy * 0.12, Math.max(face.blinkMin, Math.min(1.3, open)), 1);
+      e.holder.rotation.z = eyeShape(p, e.side < 0 ? -1 : 1, { blinkMin: face.blinkMin }).tilt;
       e.holder.position.set(e.rest.x + g('lookX') * face.look, e.rest.y + g('lookY') * face.look * 0.6, e.rest.z);
     }
     const blush = 0.75 + g('cheekGlow', 0.35) * 0.5;
@@ -521,7 +568,8 @@ export class FamilyRig implements CreatureRig {
     this.headWorld.set(0, this.height * 1.25 + this.hop.position.y, 0);
     this.root.localToWorld(this.headWorld);
     const bs = 1 - Math.min(0.6, lift * 1.6);
-    this.blob.scale.set(this.blobR.x * 1.25 * bs, 1, this.blobR.y * 1.25 * bs);
+    const fs = (this.blob.material as THREE.Material).userData.footScale ?? 1;
+    this.blob.scale.set(this.blobR.x * 1.25 * bs * fs, 1, this.blobR.y * 1.25 * bs * fs);
   }
 
   private stepParts(p: Pose, lean: number, lift: number, dt: number): void {

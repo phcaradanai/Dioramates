@@ -35,7 +35,9 @@ describe('physics with the hybrid grove', () => {
       let blocked = 0;
       for (let k = 0; k < 16; k++) {
         const dx = Math.cos((k * Math.PI) / 8), dz = Math.sin((k * Math.PI) / 8);
-        const sx = x + dx * 0.8, sz = z + dz * 0.8;
+        // Start outside the full measured root flare, including the character's clearance.
+        const start = Math.max(0.8, (target.shape === 'cylinder' ? target.radius : 0) + nav.clearance + nav.cs);
+        const sx = x + dx * start, sz = z + dz * start;
         const surface = layout.sample(sx, sz);
         if (!nav.cellAt(sx, sz)?.walkable || !surface?.walkable) continue;
         const cap = physical.createCharacter(sx, surface.y, sz);

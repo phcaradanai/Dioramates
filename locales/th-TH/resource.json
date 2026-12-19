@@ -1,0 +1,12 @@
+{
+  "resource.dew.name": "หยาดน้ำค้าง",
+  "resource.dew.plural": "หยาดน้ำค้าง",
+  "resource.dew.amount": "{amount} หยาดน้ำค้าง",
+  "resource.stardust.name": "ฝุ่นดาว",
+  "resource.stardust.amount": "{amount} ฝุ่นดาว",
+  "resource.ticket.name": "ตั๋วขอพร",
+  "resource.ticket.plural": "ตั๋วขอพร",
+  "resource.ticket.amount": "{amount} ตั๋วขอพร",
+  "resource.wish.name": "คำขอพร",
+  "resource.wish.plural": "คำขอพร"
+}

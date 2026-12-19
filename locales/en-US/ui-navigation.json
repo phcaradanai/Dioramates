@@ -1,0 +1,14 @@
+{
+  "ui.nav.home": "Home",
+  "ui.nav.eggs": "Eggs",
+  "ui.nav.wishes": "Wishes",
+  "ui.nav.collection": "Collection",
+  "ui.nav.habitat": "Habitat",
+  "ui.nav.journal": "Journal",
+  "ui.nav.shop": "Shop",
+  "ui.nav.settings": "Settings",
+  "ui.nav.dock.aria": "Dioramates panels",
+  "ui.nav.collection.tabsAria": "Collection sections",
+  "ui.nav.tab.critters": "Critters",
+  "ui.nav.tab.journal": "Journal"
+}

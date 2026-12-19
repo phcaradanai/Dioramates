@@ -293,10 +293,17 @@
                     "snow_release",
                     "gust_leaf",
                     "butterfly",
-                    "snowfall"
+                    "snowfall",
+                    "friend",
+                    "thunder",
+                    "gust",
+                    "rainbow",
+                    "sunset",
+                    "shared",
+                    "cursor"
                   ]
                 },
-                "description": "What in the world sets it off: a leaf or petal reaching the ground, rain setting in (the world passes the nearest reachable shelter as the position), a puddle / leaf pile / settling snow it walked up to, a crown shaking off its snow, leaves a gust picked up off the ground, a butterfly drifting close, snowfall settling on the creature itself (the sky above it is the position)"
+                "description": "What in the world sets it off: a leaf or petal reaching the ground, rain setting in (the world passes the nearest reachable shelter as the position), a puddle / leaf pile / settling snow it walked up to, a crown shaking off its snow, leaves a gust picked up off the ground, a butterfly drifting close, snowfall settling on the creature itself (the sky above it is the position), a friend it has not greeted for a while coming close (the friend is the position; the friend answers a moment later), the rainbow appearing after a shower or the sun reaching the golden hour (a point toward it), a nearby friend noticing something (`shared`: the thing it noticed), the cursor coming back after a while away (`cursor`: the cursor)"
               },
               "radius": {
                 "type": "number",
@@ -345,6 +352,279 @@
           "priority",
           "steps"
         ]
+      }
+    },
+    "signatures": {
+      "description": "Art & Feeling First: each body form's own way of greeting and being happy, keyed by family. Omitted = every family the same",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The personality the flourish shows (matches the body form's talent)"
+          },
+          "tempo": {
+            "type": "number",
+            "minimum": 0.6,
+            "maximum": 1.5,
+            "description": "Playback rate of this body form's gestures: >1 brisk, <1 slow and soft"
+          },
+          "steps": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "description": "The flourish a `signature` step plays"
+          }
+        },
+        "required": [
+          "label",
+          "tempo",
+          "steps"
+        ]
+      }
+    },
+    "living": {
+      "description": "Living World samples (ADR 0066): world moments and the player that friends react to. Omitted = none of it",
+      "type": "object",
+      "properties": {
+        "company": {
+          "description": "Optional call and response after both friends accept a greeting, plus touch follow-through",
+          "type": "object",
+          "properties": {
+            "reply": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tired": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "distance": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "play": {
+              "type": "object",
+              "properties": {
+                "lead": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "answer": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                }
+              },
+              "required": [
+                "lead",
+                "answer"
+              ]
+            },
+            "settle": {
+              "type": "object",
+              "properties": {
+                "lead": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "answer": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                }
+              },
+              "required": [
+                "lead",
+                "answer"
+              ]
+            },
+            "playfulTouch": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "quietTouch": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "reply",
+            "chance",
+            "tired",
+            "distance",
+            "play",
+            "settle",
+            "playfulTouch",
+            "quietTouch"
+          ]
+        },
+        "discoveries": {
+          "description": "Local gestures after investigating a matching point of interest",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "tags": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "chance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "steps": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            },
+            "required": [
+              "tags",
+              "chance",
+              "steps"
+            ]
+          }
+        },
+        "shared": {
+          "description": "Joint attention: one friend notices something, the others follow its gaze a beat later",
+          "type": "object",
+          "properties": {
+            "stimuli": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "leaf",
+                  "petal",
+                  "rain",
+                  "puddle",
+                  "leaf_pile",
+                  "snow",
+                  "snow_release",
+                  "gust_leaf",
+                  "butterfly",
+                  "snowfall",
+                  "friend",
+                  "thunder",
+                  "gust",
+                  "rainbow",
+                  "sunset",
+                  "shared",
+                  "cursor"
+                ]
+              },
+              "description": "What a friend notices that the friends near it turn to look at too"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "How far away a friend still follows the look (m)"
+            },
+            "delay": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Seconds before a friend follows the look: [min, max]"
+            }
+          },
+          "required": [
+            "stimuli",
+            "radius",
+            "delay"
+          ]
+        },
+        "cursor": {
+          "description": "Cursor awareness: idle, awake friends near the cursor follow it with their eyes; it is the lowest gaze priority",
+          "type": "object",
+          "properties": {
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "How close to the cursor (on the ground) a friend keeps eye contact with it (m)"
+            },
+            "greetAfter": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds the cursor has to have been away for its return to earn a greeting"
+            }
+          },
+          "required": [
+            "radius",
+            "greetAfter"
+          ]
+        },
+        "rainbow": {
+          "description": "Rainbow visibility at which friends notice it (one `rainbow` stimulus per rainbow)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "staging": {
+          "description": "For a far-away moment (rainbow, sunset): how much of its turn a friend keeps toward the viewer, so the face still reads (0 = turns its back fully to the spectacle)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "sunsetLabel": {
+          "description": "The time-of-day key label at which friends may pause to watch the sun go down (one `sunset` stimulus per evening)",
+          "type": "string"
+        }
       }
     }
   },
@@ -571,6 +851,25 @@
             "do",
             "name"
           ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "do": {
+              "type": "string",
+              "const": "signature"
+            },
+            "else": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "do"
+          ],
+          "description": "This body form's own flourish (behavior.signatures[family]); `else` when it has none"
         }
       ]
     }

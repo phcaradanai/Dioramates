@@ -399,6 +399,7 @@ export class SurfaceView {
     const { opacity, trackStyle } = this.marks.geometry.attributes;
     const trackScale = state.config.look.trackScale;
     const snowTrackScale = state.config.look.snowTrackScale;
+    const trackOpacity = state.config.look.trackOpacity ?? 1;
     for (const mark of state.marks) {
       if (mark.alpha < 0.02) continue;
       const snow = mark.kind === 'snow';
@@ -415,7 +416,7 @@ export class SurfaceView {
         : this.trackColors[mark.kind];
       this.marks.setColorAt(marks, tint);
       this.trackStyles[marks] = snow ? 255 : mark.kind === 'soil' ? 0 : 128;
-      opacity.setX(marks++, mark.alpha);
+      opacity.setX(marks++, snow ? mark.alpha : mark.alpha * trackOpacity);
     }
     if (marks) trackStyle.needsUpdate = true;
     if (changed) this.texture.needsUpdate = true;

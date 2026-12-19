@@ -67,7 +67,7 @@ describe('H04 production caustic water term', () => {
   it('defaults to zero effective caustics with content defaults and bumps the shader program cache key', () => {
     const s = surface();
     const u = uniformsOf(s);
-    expect(s.material.customProgramCacheKey()).toBe('pb-water-v5');
+    expect(s.material.customProgramCacheKey()).toBe('pb-water-v6');
     expect(s.baseCausticStrength).toBe(0);
     expect(u.uCausticStrength.value).toBe(0);
     expect(u.uCausticScale.value).toBeCloseTo(CAUSTIC_DEFAULTS.scale, 6);
@@ -330,5 +330,89 @@ describe('H04 marine fish silhouettes', () => {
     expect(school.hasMesh).toBe(false);
     school.dispose();
     idle.dispose();
+  });
+});
+
+describe('wandering koi (scene.atmosphere.marine.wander)', () => {
+  const pond: PondRect = { cx: 1, cz: 2, hx: 0.9, hz: 0.7, radius: 0.3, y: -0.075 };
+  const inPond = (x: number, z: number) =>
+    Math.abs(x - pond.cx) <= pond.hx - 0.16 + 1e-6 && Math.abs(z - pond.cz) <= pond.hz - 0.16 + 1e-6;
+
+  it('keeps every wandering koi inside the water for a long run, with no shore contact', () => {
+    const lanes = buildFishLanes([pond], 4, 11, true);
+    expect(lanes.length).toBe(4);
+    for (const lane of lanes) {
+      expect(lane.wander).toBeDefined();
+      for (let k = 0; k < 2000; k++) {
+        const p = fishPose(lane, k * 0.6);
+        expect(inPond(p.x, p.z)).toBe(true);
+        expect(p.y).toBeLessThan(lane.surfaceY);
+        expect(p.y).toBeGreaterThan(lane.surfaceY - 0.085);
+      }
+    }
+  });
+
+  it('roams most of the pond rather than looping on the spot, at a believable swimming pace', () => {
+    const lanes = buildFishLanes([pond], 4, 11, true);
+    for (const lane of lanes) {
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      let total = 0, prev = fishPose(lane, 0, 3.5), n = 0;
+      for (let k = 1; k <= 600; k++) {
+        const p = fishPose(lane, k * 0.5, 3.5);
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+        minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+        total += Math.hypot(p.x - prev.x, p.z - prev.z);
+        prev = p; n++;
+      }
+      // Five minutes of clock: the path covers well over half of the swimmable width and depth.
+      expect(maxX - minX).toBeGreaterThan(0.6 * (pond.hx - 0.16));
+      expect(maxZ - minZ).toBeGreaterThan(0.6 * (pond.hz - 0.16));
+      const meanSpeed = total / (n * 0.5);
+      expect(meanSpeed).toBeGreaterThan(0.08);
+      expect(meanSpeed).toBeLessThan(0.6);
+    }
+  });
+
+  it('does not repeat within a short window, is deterministic, and reports a heading and speed for the tail', () => {
+    const [lane] = buildFishLanes([pond], 1, 5, true);
+    expect(fishPose(lane, 40)).toEqual(fishPose(lane, 40));
+    const a = fishPose(lane, 30), b = fishPose(lane, 90);
+    expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(0.05);
+    for (let k = 0; k < 50; k++) {
+      const p = fishPose(lane, k * 1.7);
+      expect(Number.isFinite(p.yaw)).toBe(true);
+      expect(p.speed).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('uses the koi model (one bent mesh, per-koi wave) only when wander is set, and keeps the default school as before', () => {
+    const c = fresh();
+    const lib = libOf(c);
+    const rect = { ...pond };
+    const waters = [{
+      rect,
+      contains: (x: number, z: number, m: number) => Math.abs(x - rect.cx) <= rect.hx - m && Math.abs(z - rect.cz) <= rect.hz - m,
+      ripple: () => false,
+    }] as unknown as Parameters<MarineLife['configure']>[2];
+    c.scene.atmosphere = { marine: { fish: 3, speed: 1, colors: ['coral_gold'] } };
+    const plain = new MarineLife();
+    plain.configure(c, lib, waters);
+    expect(plain.group.children).toHaveLength(1);
+    expect(plain.swimsAsKoi).toBe(false);
+    plain.clear();
+
+    c.scene.atmosphere = { marine: { fish: 3, speed: 1, colors: ['coral_gold'], wander: { tailWagRad: 0.35, tailHz: 1.6 } } };
+    const koi = new MarineLife();
+    koi.configure(c, lib, waters);
+    expect(koi.group.children).toHaveLength(1);
+    expect(koi.swimsAsKoi).toBe(true);
+    koi.update(1 / 60, 3, { quality: 1, overview: false });
+    expect(koi.active).toBe(3);
+    koi.update(1 / 60, 3, { quality: 1, overview: true });
+    expect(koi.active).toBe(0);
+    expect((koi.group.children[0] as THREE.InstancedMesh).visible).toBe(false);
+    koi.clear();
+    expect(koi.group.children).toHaveLength(0);
+    expect(koi.swimsAsKoi).toBe(false);
   });
 });

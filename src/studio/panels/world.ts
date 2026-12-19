@@ -20,13 +20,18 @@ export const lightingWorkspace: Workspace = {
   render(ctx) {
     const { store, vp } = ctx;
     const w = vp.world;
+    const timingWasOn = w.gpu.enabled;
+    w.gpu.enable(true);
+    ctx.own(() => w.gpu.enable(timingWasOn));
     let focus = 'timeKeys';
 
     const hourVal = h('b', { class: 'val' });
-    const hourSlider = h('input', { type: 'range', min: '0', max: '24', step: '0.05', class: 'wide' }) as HTMLInputElement;
+    const hourSlider = h('input', { type: 'range', min: '0', max: String(1439 / 60), step: String(1 / 60), class: 'wide' }) as HTMLInputElement;
     const setHour = (v: number) => {
+      w.clock.mode = "fixed";
+      w.clock.fixedHour = v;
       w.clock.hour = v;
-      if (vp.paused || w.clock.paused) w.applyLighting();
+      w.applyLighting();
     };
     hourSlider.addEventListener('input', () => setHour(parseFloat(hourSlider.value)));
     const strip = h('canvas', { class: 'daystrip', height: 26 }) as HTMLCanvasElement;
@@ -67,13 +72,48 @@ export const lightingWorkspace: Workspace = {
     });
 
     const quick: [string, number][] = [['Dawn', 6.1], ['Morning', 9], ['Noon', 12.5], ['Afternoon', 15.5], ['Golden', 17.6], ['Dusk', 19.2], ['Night', 22.5], ['Midnight', 0.5]];
+    const orbitData = h('span', { class: 'muted' });
+    const diagram = h('canvas', { width: 120, height: 76 }) as HTMLCanvasElement;
+    const paintDirections = () => {
+      const g = diagram.getContext('2d');
+      if (!g) return;
+      const { width, height } = diagram;
+      g.clearRect(0, 0, width, height);
+      g.font = '10px sans-serif';
+      g.fillStyle = '#74666a';
+      g.fillText('N', 56, 12); g.fillText('S', 56, 73);
+      g.fillText('W', 19, 42); g.fillText('E', 93, 42);
+      const { x, z } = w.solar.direction;
+      for (const [dx, dz, tint] of [[x, z, '#ba6727'], [-x, -z, '#776b88']] as const) {
+        g.strokeStyle = tint;
+        g.lineWidth = 2;
+        g.beginPath(); g.moveTo(60, 38); g.lineTo(60 + 25 * dx, 38 + 25 * dz); g.stroke();
+        g.fillStyle = tint;
+        g.beginPath(); g.arc(60 + 25 * dx, 38 + 25 * dz, 3, 0, Math.PI * 2); g.fill();
+      }
+    };
+    let latitude = 0;
+    let longitude = 0;
+    const orbitCard = card('Solar orbit debugger',
+      row('Solar angles', orbitData),
+      row('Sun and shadow directions', diagram),
+      row('Scattering view', selectField(['final', 'rays', 'occlusion', 'shadow', 'ground', 'particles', 'off'], 'final',
+        (mode) => w.setAtmosphereDebug({ mode: mode as 'final' | 'rays' | 'occlusion' | 'shadow' | 'ground' | 'particles' | 'off' }))),
+      row('Weather override', selectField(['cycle', 'clear', 'rain', 'snow'], 'cycle', (mode) =>
+        w.setWeatherPreview(mode === 'cycle' ? null : mode as 'clear' | 'rain' | 'snow', 1))),
+      row('Latitude', numberField({ value: 0, min: -90, max: 90, step: 0.01, onInput: (v) => { latitude = v; } })),
+      row('Longitude', numberField({ value: 0, min: -180, max: 180, step: 0.01, onInput: (v) => { longitude = v; } })),
+      row('Trajectory', button('Use these coordinates', () => w.setSolarLocation({ latitude, longitude })),
+        button('Use artistic orbit', () => w.setSolarLocation(null))),
+    );
+    const clockMode = selectField(['accelerated', 'local', 'fixed'], w.clock.mode, (v) => { w.clock.mode = v as typeof w.clock.mode; w.clock.update(0); w.applyLighting(); });
     const timeCard = card(
       'Time of day',
       row('Hour', hourSlider, hourVal),
       strip,
       h('div', { class: 'chips' }, quick.map(([l, hr]) => button(l, () => setHour(hr), { kind: 'chip' }))),
       row('Clock', checkbox(w.clock.paused, (v) => (w.clock.paused = v), 'hold time'), h('span', { class: 'mini-num' }, 'cycle ×', numberField({ value: w.clock.speed, min: 0, max: 30, step: 0.5, onInput: (v) => (w.clock.speed = v) }))),
-      row('Mode', selectField(['accelerated', 'local', 'fixed'], w.clock.mode, (v) => (w.clock.mode = v as typeof w.clock.mode)), h('small', { class: 'muted' }, ' preview only; default lives in environment.clock')),
+      row('Mode', clockMode, h('small', { class: 'muted' }, ' preview only; default lives in environment.clock')),
     );
 
     const camBody = h('div');
@@ -93,7 +133,7 @@ export const lightingWorkspace: Workspace = {
       const opts: [string, string][] = [
         ...env.timeKeys.map((k, i) => [`timeKeys.${i}`, `Time key: ${k.label} (${k.hour}h)`] as [string, string]),
         ['timeKeys', 'All time keys'], ['nightGrade', 'Night grade'], ['shadows', 'Shadows'], ['fill', 'Fill light'], ['wind', 'Wind'], ['grass', 'Grass'],
-        ['vfx', 'VFX (leaves, fireflies, butterflies, birds, clouds, water)'], ['camera', 'Camera presets'], ['backdrops', 'Backdrops'], ['clock', 'Clock defaults'],
+        ['vfx', 'VFX (leaves, fireflies, butterflies, birds, clouds, water)'], ['camera', 'Camera presets'], ['backdrops', 'Backdrops'], ['clock', 'Clock defaults'], ['solar', 'Solar orbit'], ['atmosphericSunlight', 'Atmospheric sunlight'],
       ];
       clear(inspHost, row('Edit', selectField(opts, focus, (v) => { focus = v; drawInspector(); })), inspectorCard(store, 'environment', focus.split('.').map((p) => (/^\d+$/.test(p) ? +p : p))));
     };
@@ -104,7 +144,14 @@ export const lightingWorkspace: Workspace = {
       if (acc < 0.1) return;
       acc = 0;
       if (document.activeElement !== hourSlider) hourSlider.value = String(w.clock.hour);
-      hourVal.textContent = `${fmt(w.clock.hour, 2)}h · night ${fmt(w.night, 2)}`;
+      if (clockMode.value !== w.clock.mode) clockMode.value = w.clock.mode;
+      const minute = Math.floor(w.clock.hour * 60 + 1e-6) % 1440;
+      const clockLabel = String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+      hourVal.textContent = clockLabel + " · night " + fmt(w.night, 2);
+      orbitData.textContent = "Sun az " + fmt(w.solar.azimuth, 1) + "° el " + fmt(w.solar.elevation, 1)
+        + "° · Moon el " + fmt(w.solar.moon.elevation, 1) + "° · light " + w.solar.active
+        + " · GPU " + (Number.isFinite(w.stats.gpuMs) ? fmt(w.stats.gpuMs!, 2) + " ms" : "unavailable");
+      paintDirections();
       drawStrip();
     });
     ctx.watch((e) => {
@@ -113,7 +160,7 @@ export const lightingWorkspace: Workspace = {
     drawCam();
     drawInspector();
     queueMicrotask(drawStrip);
-    return h('div', null, timeCard, card('Camera & backdrop', camBody), inspHost);
+    return h('div', null, timeCard, orbitCard, card('Camera & backdrop', camBody), inspHost);
   },
 };
 

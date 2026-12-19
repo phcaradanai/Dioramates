@@ -1,6 +1,13 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 
 export const PHYSICS_DT = 1 / 60;
+
+/**
+ * A character walks against the world, never against another character: two kinematic capsules in contact made each
+ * other stall every second tick (a twitch, and a drag along each other). Friends part by the soft bounce of
+ * `crowd` (world.crowdStep) instead, which springs them apart and lets them pass without sticking.
+ */
+const SOLID_ONLY = RAPIER.QueryFilterFlags.EXCLUDE_KINEMATIC;
 export const CHARACTER_SKIN = 0.02;
 /** Horizontal reach (m) used to let the controller's autostep trigger at slow walking speeds. */
 const STEP_PROBE = 0.06;
@@ -118,7 +125,7 @@ export class PhysicsCharacter {
     this.desired.y = this.vy * PHYSICS_DT;
     this.desired.z = dz;
     const wasGrounded = this.grounded;
-    this.controller.computeColliderMovement(this.collider, this.desired, undefined, undefined, filter);
+    this.controller.computeColliderMovement(this.collider, this.desired, SOLID_ONLY, undefined, filter);
     let move = this.controller.computedMovement();
     // Rapier only autosteps when translation is left over after reaching the obstacle's skin. A creature
     // walking slower than ~1.2 m/s covers less than the skin per tick, so it stalled at every ledge. Probe a
@@ -129,16 +136,43 @@ export class PhysicsCharacter {
       this.probe.x = dx * k;
       this.probe.y = this.desired.y;
       this.probe.z = dz * k;
-      this.controller.computeColliderMovement(this.collider, this.probe, undefined, undefined, filter);
+      this.controller.computeColliderMovement(this.collider, this.probe, SOLID_ONLY, undefined, filter);
       const m = this.controller.computedMovement();
       if (m.y > 0.01 && !this.touchesBoundary()) move = m;
       else {
-        this.controller.computeColliderMovement(this.collider, this.desired, undefined, undefined, filter);
+        this.controller.computeColliderMovement(this.collider, this.desired, SOLID_ONLY, undefined, filter);
         move = this.controller.computedMovement();
       }
     }
+    // A fast descent over a seam can miss the lower tile on a grazing cast.
+    // Recheck the proposed capsule against fixed geometry before committing the landing.
+    let landed = false;
+    if (move.y < -CHARACTER_SKIN) {
+      const end = this.probe;
+      end.x = this.feet.x + move.x;
+      end.z = this.feet.z + move.z;
+      end.y = this.feet.y + this.offset + move.y;
+      const blocked = () => this.world.intersectionWithShape(end, this.identity, this.queryShape,
+        RAPIER.QueryFilterFlags.ONLY_FIXED, undefined, undefined, undefined, filter) !== null;
+      if (blocked()) {
+        end.y -= move.y;
+        if (blocked()) {
+          move.x = move.y = move.z = 0;
+        } else {
+          let clear = 0, hit = move.y;
+          while (clear - hit > CHARACTER_SKIN / 16) {
+            const mid = (clear + hit) / 2;
+            end.y = this.feet.y + this.offset + mid;
+            if (blocked()) hit = mid;
+            else clear = mid;
+          }
+          move.y = Math.min(0, clear + CHARACTER_SKIN);
+          landed = true;
+        }
+      }
+    }
     // While rising, contact within the skin (the takeoff tick) is not support; only a descending capsule lands.
-    this.grounded = this.controller.computedGrounded() && !(this.jumping && this.vy > 0);
+    this.grounded = (landed || this.controller.computedGrounded()) && !(this.jumping && this.vy > 0);
     this.landingSpeed = this.grounded && !wasGrounded ? -this.vy : 0;
     if (this.grounded) {
       this.vy = 0;

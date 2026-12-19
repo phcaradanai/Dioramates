@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "r04-gacha-trial-v1",
+  "status": "candidate-not-live",
+  "effective": "none — documentation/policy direction only; not read by validator, runtime, simulator or UI",
+  "approval": "Trial direction pending Human decision on final machine names, prices, odds, pity, legacy reroll and currency conversions. Nothing in this file enables a live sale or approves art/economy.",
+  "rarities": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "expectedStardust": {
+    "duplicateReturns": {
+      "common": 1,
+      "uncommon": 2,
+      "rare": 4,
+      "epic": 10,
+      "legendary": 25
+    },
+    "exchangeCosts": {
+      "common": 10,
+      "uncommon": 20,
+      "rare": 40,
+      "epic": 100,
+      "legendary": 250
+    }
+  },
+  "machines": {
+    "creature": {
+      "kind": "creature",
+      "counterScope": "machine",
+      "dewCost": null,
+      "weights": null,
+      "pity": {
+        "epic": 20,
+        "legendary": 60
+      },
+      "newFirst": true,
+      "notes": "Boundary counts draws without epic-or-better; legendary-priority at simultaneous due; natural/higher rewards reset lower counters. Final weights/price pending."
+    },
+    "habitat": {
+      "kind": "habitat",
+      "counterScope": "theme",
+      "dewCost": null,
+      "weights": null,
+      "pity": {
+        "rare": 10,
+        "epic": 20,
+        "legendary": 60
+      },
+      "newFirst": true,
+      "notes": "Counters are independent for each Human-approved theme. Final weights/price/theme reward approvals pending."
+    },
+    "style": {
+      "kind": "style",
+      "counterScope": "machine",
+      "dewCost": null,
+      "weights": null,
+      "pity": null,
+      "newFirst": true,
+      "notes": "Shared wardrobe concept only. Trial direction did not settle Style pity thresholds or odds; engine supports configurable pity, but none is claimed here."
+    }
+  },
+  "legacy": "Existing Dew colour reroll is left untouched in live runtime; retirement/isolation requires explicit owner decision."
+}

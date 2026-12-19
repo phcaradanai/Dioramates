@@ -4,6 +4,7 @@
  * scene). No rendering, no three.js, no store: everything here is Node-safe.
  */
 import type { Content, SlotFillT, TilePlacementT } from './schema.ts';
+import type { ObjectInstance } from './economy.ts';
 
 type SceneT = Content['scene'];
 
@@ -60,14 +61,27 @@ export function mergeScene(
   placed: readonly TilePlacementT[],
   variants: Record<string, string>,
   removedStarterIds: readonly string[] = [],
+  objects: readonly Pick<ObjectInstance, 'object' | 'variant' | 'placedAt'>[] = [],
+  slotKeys: readonly string[] = [],
 ): SceneT {
-  if (!placed.length && !removedStarterIds.length && !Object.keys(variants).length) return scene;
+  if (!placed.length && !removedStarterIds.length && !Object.keys(variants).length && !objects.some((o) => o.placedAt)) return scene;
   const removed = new Set(removedStarterIds);
+  const owned = new Map(objects.filter((o) => o.placedAt).map((o) => [o.placedAt!, o]));
   const tiles = [...scene.tiles.filter((tile) => !removed.has(tile.id)), ...placed].map((t) => {
     let slots: Record<string, SlotFillT> | undefined;
-    for (const [key, fill] of Object.entries(t.slots)) {
+    for (const key of slotKeys) {
+      const o = owned.get(`${t.id}:${key}`);
+      if (o && !t.slots[key]) slots = { ...(slots ?? t.slots), [key]: { object: o.object, variant: o.variant } };
+    }
+    for (const [key, fill] of Object.entries(slots ?? t.slots)) {
       const v = variants[`${t.id}:${key}`];
       if (v && v !== fill.variant) slots = { ...(slots ?? t.slots), [key]: { ...fill, variant: v } };
+    }
+    // An owned instance supplies its own look while preserving the tile's selected look underneath.
+    for (const key of slotKeys) {
+      const o = owned.get(`${t.id}:${key}`);
+      const fill = (slots ?? t.slots)[key];
+      if (o && fill?.object === o.object && fill.variant !== o.variant) slots = { ...(slots ?? t.slots), [key]: { ...fill, variant: o.variant } };
     }
     return slots ? { ...t, slots } : t;
   });

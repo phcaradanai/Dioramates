@@ -3,7 +3,7 @@
   "meta": {
     "id": "sunbloom-desert",
     "title": "Sunbloom Desert",
-    "version": 1,
+    "version": 4,
     "status": "provisional",
     "bible": "04-tiles-objects.md",
     "notes": "Habitat 06: Sunbloom Desert, original provisional fantasy desert habitat following the owner's H06 Sunbloom directive and attached Desert Fantasy Diorama Grid concept (inspiration only). Exactly nine independently reusable tiles row-major: A1 Sunbloom Grove, A2 Sandstone Canyon, A3 Sun Temple, B1 Golden Dunes, B2 Sun Plaza, B3 Hidden Oasis, C1 Succulent Garden, C2 Fossil Excavation, C3 Nomad Retreat. Reuses existing 2 m slabs, integer level terraces, shared sand marks, PB shader water and wind vertex sway. Raised map: A2/A3 sandstone ridge level1 and separate B1 dune crest level1 (+.25 m), each approached from lower sand by existing one-level movement. B2 Sun Plaza is an open geometric sun-mosaic gathering plain, not a reconstructed Frostveil village. Primary landmarks are the layered cliff canyon and ancient Sun Temple. Owner tree reused unchanged: two Flowering Saguaro Cactus placements are the only tree-scale vegetation. Owner broadleaf and tropical palm were trialled in actual Studio but removed because unchanged crowns occluded the canyon/plaza; no generated replacement trees or palms were made. This oasis/shade-canopy scale gap is reported for owner review. Fifteen original procedural props provide only missing non-tree geometry. Art/content provisional, not human approved."
@@ -19,12 +19,12 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "ne": { "object": "sun_saguaro", "variant": "original", "rot": 8, "scale": 0.94, "offset": [0, 0] },
+        "ne": { "object": "sun_saguaro", "variant": "original", "rot": 45, "scale": 0.94, "offset": [0, 0] },
         "sw": { "object": "sun_cactus_round", "variant": "classic", "rot": 15, "scale": 1.05, "offset": [0, 0] },
         "s": { "object": "sun_desert_bloom", "variant": "classic", "rot": 18, "scale": 1.12, "offset": [0.02, 0] },
         "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": -28, "scale": 1, "offset": [0, 0.02] },
         "e": { "object": "sun_saguaro_small", "variant": "classic", "rot": -12, "scale": 1, "offset": [0.02, 0] },
-        "w": { "object": "sun_saguaro", "variant": "original", "rot": -12, "scale": 0.92, "offset": [-0.1, 0.18] }
+        "w": { "object": "sun_saguaro", "variant": "original", "rot": 48, "scale": 0.92, "offset": [-0.1, 0.18] }
       }
     },
     {
@@ -48,7 +48,7 @@
       "rot": 0,
       "level": 1,
       "slots": {
-        "c": { "object": "sun_sun_temple", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "c": { "object": "sun_sun_temple", "variant": "classic", "rot": 45, "scale": 1, "offset": [-0.34, -0.1] },
         "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 12, "scale": 1.06, "offset": [-0.02, 0.02] },
         "se": { "object": "sun_succulent_rosette", "variant": "classic", "rot": -18, "scale": 0.8, "offset": [0.02, 0] }
       }
@@ -155,7 +155,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "sun_nomad_retreat", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "c": { "object": "sun_nomad_retreat", "variant": "classic", "rot": 45, "scale": 1, "offset": [-0.24, -0.24] },
         "ne": {
           "object": "sun_succulent_rosette",
           "variant": "classic",

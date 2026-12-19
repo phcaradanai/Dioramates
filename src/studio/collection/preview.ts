@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Content } from '../../core/schema.ts';
 import type { PreviewSpec } from './catalog.ts';
 import { loadPreviewAsset, visibleBounds, type PreviewAsset, type PreviewPart } from './previewAssets.ts';
+import { habitatThumbnail, mountHabitatPreview } from './habitatPreview.ts';
 
 export interface CollectionPreview {
   show(specs: PreviewSpec[], mode?: 'normalized' | 'metric'): Promise<void>;
@@ -49,7 +50,7 @@ const THUMBNAIL_LIMIT = 48;
 const thumbnailCaches = new WeakMap<Content, Map<string, string>>();
 
 function specKey(spec: PreviewSpec) {
-  return JSON.stringify([spec.kind, spec.id, spec.variant, spec.url, spec.skin, spec.part]);
+  return JSON.stringify([spec.kind, spec.id, spec.variant, spec.url, spec.skin, spec.part, spec.composition, spec.cameraStudy]);
 }
 
 function createStage(canvas: HTMLCanvasElement, pixelRatio: number): Stage {
@@ -131,7 +132,7 @@ function paragraph(text: string) {
   return p;
 }
 
-export function createCollectionPreview(host: HTMLElement, content: Content): CollectionPreview {
+function createModelCollectionPreview(host: HTMLElement, content: Content): CollectionPreview {
   const lifetime = new AbortController();
   const metersPerUnit = content.standards.scale.metersPerUnit;
   let disposed = false;
@@ -552,6 +553,71 @@ export function createCollectionPreview(host: HTMLElement, content: Content): Co
       thumbStage?.dispose();
       wire.dispose();
       if (viewport.parentNode === host) host.replaceChildren();
+    },
+  };
+}
+
+/** Scene cards use PocketWorld. Object and creature cards retain the shared model inspector. */
+export function createCollectionPreview(host: HTMLElement, content: Content): CollectionPreview {
+  const lifetime = new AbortController();
+  let view = new AbortController();
+  let model: CollectionPreview | undefined;
+  let children: CollectionPreview[] = [];
+  let cleanups: (() => void)[] = [];
+  let queue = Promise.resolve();
+  const thumbnails = new Map<string, Promise<string | null>>();
+  function clearViews() {
+    view.abort();
+    for (const cleanup of cleanups) cleanup();
+    for (const child of children) child.dispose();
+    cleanups = []; children = [];
+    model?.dispose(); model = undefined;
+    host.replaceChildren();
+    view = new AbortController();
+  }
+  return {
+    async show(specs, mode) {
+      if (lifetime.signal.aborted) return;
+      clearViews();
+      if (!specs.some((spec) => spec.kind === 'habitat')) {
+        model = createModelCollectionPreview(host, content);
+        await model.show(specs, mode);
+        return;
+      }
+      const grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))';
+      host.append(grid);
+      for (const spec of specs.slice(0, 4)) {
+        const cell = document.createElement('section');
+        grid.append(cell);
+        if (spec.kind === 'habitat') cleanups.push(mountHabitatPreview(cell, content, spec, view.signal));
+        else {
+          const child = createModelCollectionPreview(cell, content);
+          children.push(child);
+          await child.show([spec], mode);
+        }
+      }
+    },
+    thumbnail(spec) {
+      if (lifetime.signal.aborted) return Promise.resolve(null);
+      if (spec.kind !== 'habitat') {
+        model ??= createModelCollectionPreview(document.createElement('div'), content);
+        return model.thumbnail(spec);
+      }
+      const key = specKey(spec);
+      let result = thumbnails.get(key);
+      if (!result) {
+        result = queue.then(() => habitatThumbnail(content, spec, lifetime.signal)).catch(() => null);
+        thumbnails.set(key, result);
+        queue = result.then(() => undefined);
+      }
+      return result;
+    },
+    dispose() {
+      if (lifetime.signal.aborted) return;
+      lifetime.abort();
+      clearViews();
+      thumbnails.clear();
     },
   };
 }

@@ -1,0 +1,22 @@
+{
+  "ui.onboarding.welcome.title": "A tiny world in your corner",
+  "ui.onboarding.welcome.body": "A little world that keeps you company. Dewdrops gather while you watch — and while you are away.",
+  "ui.onboarding.welcome.cta": "Start with a free egg",
+  "ui.onboarding.firstEgg.title": "Your first egg",
+  "ui.onboarding.firstEgg.body": "A {eggName}, on the house. It is settling in on the windowsill of your world — give it a little time to hatch.",
+  "ui.onboarding.firstEgg.cta": "Take the egg",
+  "ui.onboarding.hatching.title": "Shh… incubating",
+  "ui.onboarding.hatching.body": "Something small is dreaming inside. Tap the egg when it is ready.",
+  "ui.onboarding.hatching.bodyWithEggs": "Something small is dreaming inside. Tap the egg when it is ready — {summary}.",
+  "ui.onboarding.hatching.cta": "Open the incubator",
+  "ui.onboarding.meet.title": "Name your new friend",
+  "ui.onboarding.meet.body": "A new little friend has hatched! Every critter here gets a name — this corner of the world is theirs too.",
+  "ui.onboarding.meet.nameAria": "Name your critter",
+  "ui.onboarding.meet.nameCta": "That is their name!",
+  "ui.onboarding.spend.title": "Dew well spent",
+  "ui.onboarding.spend.body": "Dewdrops bring eggs, more world and fresh looks. Spend them on whatever you like — nothing here expires.",
+  "ui.onboarding.spend.cta": "Peek at the shop",
+  "ui.onboarding.spend.titleWish": "A free wish is waiting",
+  "ui.onboarding.spend.bodyWish": "You have a ticket for a {machine}. Open Wishes to use it — dew can wait, and nothing here expires.",
+  "ui.onboarding.spend.ctaWish": "Open Wishes"
+}

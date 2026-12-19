@@ -18,6 +18,7 @@ import { initPhysics } from '../world/characterPhysics.ts';
 import { preloadPropModels } from '../render/propModels.ts';
 import { sceneWorkspace } from './panels/scene.ts';
 import { creatureWorkspace, animationWorkspace } from './panels/creature.ts';
+import { creatureStandardsWorkspace } from './panels/creatureStandards.ts';
 import { behaviorWorkspace } from './panels/behavior.ts';
 import { lightingWorkspace, lookWorkspace, objectsWorkspace } from './panels/world.ts';
 import { perfWorkspace, desktopWorkspace, dataWorkspace } from './panels/system.ts';
@@ -29,7 +30,7 @@ import { productionWorkspace } from './panels/production.ts';
 import { collectionLibraryWorkspace } from './panels/collectionLibrary.ts';
 import { worldLabWorkspace } from './panels/worldLab.ts';
 
-const WORKSPACES: Workspace[] = [bibleWorkspace, sceneWorkspace, collectionLibraryWorkspace, objectsWorkspace, creatureWorkspace, animationWorkspace, behaviorWorkspace, lightingWorkspace, weatherWorkspace, lookWorkspace, worldLabWorkspace, perfWorkspace, hybridWorkspace, desktopWorkspace, techniquesWorkspace, reviewWorkspace, dataWorkspace, ...(import.meta.env.DEV ? [productionWorkspace] : [])];
+const WORKSPACES: Workspace[] = [bibleWorkspace, sceneWorkspace, collectionLibraryWorkspace, objectsWorkspace, creatureWorkspace, creatureStandardsWorkspace, animationWorkspace, behaviorWorkspace, lightingWorkspace, weatherWorkspace, lookWorkspace, worldLabWorkspace, perfWorkspace, hybridWorkspace, desktopWorkspace, techniquesWorkspace, reviewWorkspace, dataWorkspace, ...(import.meta.env.DEV ? [productionWorkspace] : [])];
 
 async function boot(): Promise<void> {
   const app = document.getElementById('app')!;
@@ -81,7 +82,7 @@ async function boot(): Promise<void> {
   const redoBtn = button('↷', () => store.redo(), { kind: 'ghost', title: 'Redo (Ctrl+Shift+Z)' });
   const saveBtn = button('Save', () => save(), { kind: 'primary', title: 'Save changed sections to content/ (Ctrl+S): the desktop window updates live' });
   const top = h('header', { class: 'top' },
-    h('div', { class: 'brand' }, h('span', { class: 'logo' }), h('b', null, 'Pocket Biomes'), h('small', null, 'Studio')),
+    h('div', { class: 'brand' }, h('span', { class: 'logo' }), h('b', null, 'Dioramates'), h('small', null, 'Studio')),
     wsTitle,
     h('div', { class: 'top-actions' }, undoBtn, redoBtn, dirtyEl, saveBtn),
     h('div', { class: 'top-meta' }, statusPill, h('a', { class: 'btn ghost', href: sceneParam ? `/desktop.html?scene=${encodeURIComponent(sceneParam)}` : '/desktop.html', target: '_blank', title: 'The desktop runtime page (same world, same content)' }, 'Desktop ↗')),

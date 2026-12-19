@@ -1,0 +1,443 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "pastel-french-garden",
+    "title": "Pastel French Garden",
+    "version": 3,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.pastel-french-garden.name",
+  "label": "Pastel French Garden",
+  "seed": 396,
+  "tiles": [
+    {
+      "id": "rose_ivory_gazebo",
+      "nameKey": "place.rose_ivory_gazebo.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sakura_pavilion", "variant": "classic", "rot": 0, "scale": 1, "offset": [-0.12, 0.12] }
+      }
+    },
+    {
+      "id": "rose_topiary_terrace",
+      "nameKey": "place.rose_topiary_terrace.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "hybrid_tree_tropiary",
+          "variant": "original",
+          "rot": 45,
+          "scale": 0.9,
+          "offset": [0.05, -0.12]
+        },
+        "sw": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "se": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_topiary_walk",
+      "nameKey": "place.rose_topiary_walk.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_tropiary", "variant": "original", "rot": 63, "scale": 0.9, "offset": [0, 0.15] },
+        "ne": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "se": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_lily_basin",
+      "nameKey": "place.rose_lily_basin.name",
+      "type": "pond",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lily_pads", "variant": "pink", "rot": 0, "scale": 0.8, "offset": [0, 0] },
+        "nw": { "object": "bush_round", "variant": "blossom", "rot": 0, "scale": 0.7, "offset": [-0.2, -0.2] },
+        "se": { "object": "bush_round", "variant": "blossom", "rot": 0, "scale": 0.7, "offset": [0.2, 0.2] },
+        "ne": { "object": "bush_round", "variant": "blossom", "rot": 0, "scale": 0.7, "offset": [0.2, -0.2] },
+        "sw": { "object": "bush_round", "variant": "blossom", "rot": 0, "scale": 0.7, "offset": [-0.2, 0.2] }
+      }
+    },
+    {
+      "id": "rose_rose_parterre",
+      "nameKey": "place.rose_rose_parterre.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.85, "offset": [0, 0] },
+        "sw": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.85, "offset": [0, 0] },
+        "c": { "object": "flower_patch", "variant": "pink", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_lilac_parterre",
+      "nameKey": "place.rose_lilac_parterre.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "sakura_blossom_cluster", "variant": "blush", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.85, "offset": [0, 0] },
+        "sw": { "object": "bush_round", "variant": "green", "rot": 0, "scale": 0.85, "offset": [0, 0] },
+        "c": { "object": "flower_patch", "variant": "lilac", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_lovers_bench",
+      "nameKey": "place.rose_lovers_bench.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_bench", "variant": "classic", "rot": 25, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_sculpture_lawn",
+      "nameKey": "place.rose_sculpture_lawn.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "orbit_dial", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "ne": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "dream_flower_cluster", "variant": "starlight", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rose_lavender_arch",
+      "nameKey": "place.rose_lavender_arch.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "garland_arch", "variant": "classic", "rot": 35, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "lavender_berry_bush", "variant": "lavender", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "lavender_berry_bush", "variant": "lavender", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "sakura", "name": "Sprig", "spawnTile": "rose_lovers_bench" }
+  ],
+  "ambient": { "butterflies": 3, "fireflies": 7, "birds": 1, "clouds": 4 },
+  "scatterDensity": 0.54,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_tropiary",
+      "role": "Topiary Terrace",
+      "source": "assets/models_mesh/trees/tree_tropiary_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_tropiary.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Low-Poly Cubic Green Topiary Tree (mirrored pair)."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "spring",
+    "startHour": 15.5,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 218,
+          "sunElevation": 48,
+          "sunColor": "rose_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rose_sky",
+          "hemiGround": "rose_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 212,
+          "sunElevation": 36,
+          "sunColor": "rose_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rose_sky",
+          "hemiGround": "rose_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 184,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.55,
+          "shadowIntensity": 0.45,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 180,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.6,
+          "shadowIntensity": 0.85,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 192,
+          "sunElevation": 34,
+          "sunColor": "rose_sun",
+          "sunIntensity": 3.2,
+          "shadowIntensity": 0.95,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 214,
+          "sunElevation": 56,
+          "sunColor": "rose_sun",
+          "sunIntensity": 3.5,
+          "shadowIntensity": 1,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 228,
+          "sunElevation": 34,
+          "sunColor": "rose_sun",
+          "sunIntensity": 3.4,
+          "shadowIntensity": 0.92,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 238,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 3.6,
+          "shadowIntensity": 0.9,
+          "hemiSky": "rose_sky",
+          "hemiGround": "glade_hemi_golden_ground",
+          "hemiIntensity": 1.11,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 244,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.9,
+          "shadowIntensity": 0.78,
+          "hemiSky": "rose_sky",
+          "hemiGround": "glade_hemi_sunset_ground",
+          "hemiIntensity": 1.17,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 246,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.9,
+          "shadowIntensity": 0.45,
+          "hemiSky": "rose_sky",
+          "hemiGround": "hemi_dusk_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 226,
+          "sunElevation": 30,
+          "sunColor": "rose_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rose_sky",
+          "hemiGround": "rose_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 218,
+          "sunElevation": 48,
+          "sunColor": "rose_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rose_sky",
+          "hemiGround": "rose_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "rose_sun", "strength": 0.075 },
+      "nightGrade": { "color": "rose_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.25, "cool": "rose_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "rose_petal" } },
+    "mist": {
+      "color": "rose_sky",
+      "density": 0.58,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.4
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 7 },
+      "bushes": 3,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.78, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "rose_surf",
+      "deep": "rose_deep",
+      "foam": "rose_sun",
+      "opacity": 0.91,
+      "roughness": 0.14,
+      "envIntensity": 1.07,
+      "reflectionColor": "rose_sky",
+      "reflectionStrength": 0.29,
+      "waveSpeed": 0.48,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.25,
+      "causticTint": "rose_sun",
+      "drift": { "strength": 0.32, "scale": 3.2, "speed": 0.34, "swirl": 0.06 }
+    },
+    "sunShafts": {
+      "color": "rose_sun",
+      "tipColor": "glade_ray_champagne",
+      "strength": 0.12,
+      "maxLength": 4.8,
+      "canopyHeight": 0.62,
+      "shimmer": 0.6,
+      "sway": 0.085,
+      "motes": { "perBeam": 8, "size": 0.125, "brightness": 1.45, "color": "glade_ray_mote" },
+      "beams": [
+        { "offset": 0.3, "width": 0.14, "gain": 0.45, "reach": 0.86, "height": 0.64 },
+        { "offset": 0.02, "width": 0.24, "gain": 0.6, "reach": 0.97, "height": 0.62 },
+        { "offset": -0.9, "width": 0.26, "gain": 0.85, "reach": 0.9, "height": 0.35 },
+        { "offset": -1.1, "width": 0.32, "gain": 1, "reach": 1, "height": 0.35 },
+        { "offset": -1.48, "width": 0.28, "gain": 0.78, "reach": 0.96, "height": 0.34 }
+      ]
+    },
+    "marine": { "fish": 2, "speed": 0.65, "colors": ["sun_flower_gold", "sun_flower_peach"] },
+    "floating": {
+      "initial": 2,
+      "ambientMax": 5,
+      "leafColors": ["rose_grass", "rose_crown"],
+      "petalColors": ["rose_petal", "rose_sun"]
+    }
+  }
+}

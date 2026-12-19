@@ -9,6 +9,11 @@
  */
 import type { Content, SceneAtmosphereT, SceneT, TilePlacementT } from './schema.ts';
 
+/** Local scene key for a tile, including repeated instances of a habitat in the Lab. */
+export function owningHabitat(content: Content, id: string): string {
+  return content.scene.meta.id === 'world-lab' && id.includes(':') ? id.split(':', 1)[0].split('#', 1)[0] : content.scene.meta.id;
+}
+
 export interface HabitatSlotDef {
   scene: string;
   origin: [number, number];
@@ -104,11 +109,17 @@ export function composeWorldContent(
 ): { content: Content; composition: WorldComposition } {
   const { capacity } = worldLayoutConfig(base);
   const issues = checkWorldCapacity(habitats, capacity);
+  const waterByHabitat: NonNullable<SceneT['waterByHabitat']> = {};
   const tiles: TilePlacementT[] = [];
   const creatures: SceneT['creatures'] = [];
   const composed: ComposedHabitat[] = [];
   let butterflies = 0, fireflies = 0, birds = 0, clouds = 0, scatter = 0, seed = 7;
+  // wildlife is summed per kind across member habitats; the renderer caps each kind, and absent everywhere means absent here
+  const wildlifeSum = { dragonfly: 0, frog: 0, bee: 0 };
+  let anyWildlife = false;
   for (const h of habitats) {
+    const water = h.scene.atmosphere?.water;
+    if (water && base.materials.gardens?.[h.sceneId]) waterByHabitat[h.sceneId] = water;
     const ids: string[] = [];
     for (const t of h.scene.tiles) {
       const id = `${h.id}:${t.id}`;
@@ -122,6 +133,12 @@ export function composeWorldContent(
     fireflies += h.scene.ambient.fireflies;
     birds += h.scene.ambient.birds;
     clouds += h.scene.ambient.clouds;
+    if (h.scene.wildlife) {
+      wildlifeSum.dragonfly += h.scene.wildlife.dragonfly ?? 0;
+      wildlifeSum.frog += h.scene.wildlife.frog ?? 0;
+      wildlifeSum.bee += h.scene.wildlife.bee ?? 0;
+      anyWildlife = true;
+    }
     scatter += h.scene.scatterDensity;
     seed += h.scene.seed;
     composed.push({ id: h.id, label: h.label, sceneId: h.sceneId, origin: [...h.origin] as [number, number], tileIds: ids, tiles: h.scene.tiles.length, creatures: h.scene.creatures.length });
@@ -141,8 +158,11 @@ export function composeWorldContent(
     tiles,
     creatures,
     ambient: { butterflies, fireflies, birds, clouds },
+    ...(anyWildlife ? { wildlife: wildlifeSum } : {}),
     scatterDensity: habitats.length ? scatter / habitats.length : base.scene.scatterDensity,
     ...(atmosphere ? { atmosphere } : {}),
+    sceneByHabitat: Object.fromEntries(composed.map(({ id, sceneId }) => [id, sceneId])),
+    ...(Object.keys(waterByHabitat).length ? { waterByHabitat } : {}),
   } as SceneT;
   const composition: WorldComposition = { scene, habitats: composed, issues, totalTiles: tiles.length };
   return { content: { ...base, scene }, composition };

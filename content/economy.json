@@ -10,11 +10,46 @@
   },
   "currency": { "id": "dew", "name": "Dewdrop", "plural": "Dewdrops", "icon": "droplet" },
   "rarities": {
-    "common": { "label": "Common", "color": "rarity_common", "weight": 55, "pointsMultiplier": 1, "order": 0 },
-    "uncommon": { "label": "Uncommon", "color": "rarity_uncommon", "weight": 28, "pointsMultiplier": 1.25, "order": 1 },
-    "rare": { "label": "Rare", "color": "rarity_rare", "weight": 12, "pointsMultiplier": 1.6, "order": 2 },
-    "epic": { "label": "Epic", "color": "rarity_epic", "weight": 4, "pointsMultiplier": 2.2, "order": 3 },
-    "legendary": { "label": "Legendary", "color": "rarity_legendary", "weight": 1, "pointsMultiplier": 3, "order": 4 }
+    "common": {
+      "label": "Common",
+      "nameKey": "rarity.common.name",
+      "color": "rarity_common",
+      "weight": 55,
+      "pointsMultiplier": 1,
+      "order": 0
+    },
+    "uncommon": {
+      "label": "Uncommon",
+      "nameKey": "rarity.uncommon.name",
+      "color": "rarity_uncommon",
+      "weight": 28,
+      "pointsMultiplier": 1.25,
+      "order": 1
+    },
+    "rare": {
+      "label": "Rare",
+      "nameKey": "rarity.rare.name",
+      "color": "rarity_rare",
+      "weight": 12,
+      "pointsMultiplier": 1.6,
+      "order": 2
+    },
+    "epic": {
+      "label": "Epic",
+      "nameKey": "rarity.epic.name",
+      "color": "rarity_epic",
+      "weight": 4,
+      "pointsMultiplier": 2.2,
+      "order": 3
+    },
+    "legendary": {
+      "label": "Legendary",
+      "nameKey": "rarity.legendary.name",
+      "color": "rarity_legendary",
+      "weight": 1,
+      "pointsMultiplier": 3,
+      "order": 4
+    }
   },
   "passive": {
     "moodBonus": 0.25,
@@ -26,6 +61,7 @@
   "eggs": {
     "meadow_egg": {
       "label": "Meadow Egg",
+      "nameKey": "egg.meadow_egg.name",
       "cost": 40,
       "hatchMinutes": 2.5,
       "pool": [
@@ -41,6 +77,7 @@
     },
     "gilded_egg": {
       "label": "Gilded Egg",
+      "nameKey": "egg.gilded_egg.name",
       "cost": 120,
       "hatchMinutes": 3,
       "pool": [
@@ -68,12 +105,37 @@
     { "object": "bush_round", "variant": "berry", "cost": 80, "status": "provisional" }
   ],
   "tileUnlocks": [
-    { "id": "expand_meadow", "label": "Extra meadow slab", "type": "meadow", "cost": 260, "status": "provisional" },
-    { "id": "expand_pond", "label": "Second pond", "type": "pond", "cost": 480, "status": "provisional" },
-    { "id": "expand_path", "label": "Path extension", "type": "path_straight", "cost": 120, "status": "provisional" }
+    {
+      "id": "expand_meadow",
+      "label": "Extra meadow slab",
+      "nameKey": "tile_unlock.expand_meadow.name",
+      "type": "meadow",
+      "cost": 260,
+      "status": "provisional"
+    },
+    {
+      "id": "expand_pond",
+      "label": "Second pond",
+      "nameKey": "tile_unlock.expand_pond.name",
+      "type": "pond",
+      "cost": 480,
+      "status": "provisional"
+    },
+    {
+      "id": "expand_path",
+      "label": "Path extension",
+      "nameKey": "tile_unlock.expand_path.name",
+      "type": "path_straight",
+      "cost": 120,
+      "status": "provisional"
+    }
   ],
   "incubator": { "startSlots": 1, "maxSlots": 3, "slotCost": 90 },
-  "onboarding": { "firstEgg": "meadow_egg", "firstEggHatchMinutes": 0.34 },
+  "onboarding": {
+    "firstEgg": "meadow_egg",
+    "firstEggHatchMinutes": 0.34,
+    "firstCreature": { "species": "curlet", "rarity": "common" }
+  },
   "hatchNames": [
     "Pip",
     "Bramble",

@@ -1,0 +1,18 @@
+{
+  "ui.reveal.hatch.aria": "An egg is hatching",
+  "ui.reveal.hatch.newFriend": "New friend!",
+  "ui.reveal.hatch.detail": "{variant}{first, select, yes { · first of its look} other {}}",
+  "ui.reveal.hatch.newLook": "New look",
+  "ui.reveal.hatch.hello": "Say hello",
+  "ui.reveal.hatch.resting": "{name} is resting for now. Place more tiles in unlocked land to raise monster capacity.",
+  "ui.reveal.hatch.skipAria": "Skip to your new friend",
+  "ui.reveal.greeting.even": "{name}… {name}. {emote}",
+  "ui.reveal.greeting.odd": "{name}! {emote}",
+  "ui.reveal.greeting.fallbackName": "little one",
+  "ui.reveal.emote.0": "…mrrp!",
+  "ui.reveal.emote.1": "peep peep!",
+  "ui.reveal.emote.2": "*happy wiggle*",
+  "ui.reveal.emote.3": "hm! new smell!",
+  "ui.reveal.emote.4": "dew? for me?",
+  "ui.reveal.emote.5": "oh! hello, hello!"
+}

@@ -3,10 +3,10 @@
   "meta": {
     "id": "techniques",
     "title": "Technique Library",
-    "version": 1,
+    "version": 4,
     "status": "provisional",
     "bible": "11-technique-library.md",
-    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section. 2026-12-16 H04 Coral Lagoon: four new trial recipes (lagoon-sand-basin-kit, shallow-water-caustic-network, sand-footprint-wet-surface, ambient-marine-silhouette-school) plus reuse evidence appended to reactive-surface-memory v3, floating-debris v3 and seasonal-habitat-atmosphere v2. No new validated status. 2026-12-16 final single-main cleanup (from research/technique-rnd): added four researched/rejected knowledge records — shadow-proxy-silhouette-bodies (studied), canopy-modulated-sun-shafts (studied), grass-horizon-occlusion-culling (rejected), crown-lobe-foliage-cloud (rejected) — and procedural-caustic-light-network as studied archived-research metadata only (prototype not present in main runtime; no trial implementation adopted); extended shared-wind-field sources with V70. No new validated and no new trial; the previous 46 records and all validated recipes are unchanged."
+    "notes": "Reusable production techniques. A technique is only 'validated' when it measurably improved THIS project and its code, parameters, example images and limits are recorded here. Third-party sources are studied for ideas; nothing is copied. Status of the library as a standard is a human decision like every other section. 2026-12-16 H04 Coral Lagoon: four new trial recipes (lagoon-sand-basin-kit, shallow-water-caustic-network, sand-footprint-wet-surface, ambient-marine-silhouette-school) plus reuse evidence appended to reactive-surface-memory v3, floating-debris v3 and seasonal-habitat-atmosphere v2. No new validated status. 2026-12-16 final single-main cleanup (from research/technique-rnd): added four researched/rejected knowledge records — shadow-proxy-silhouette-bodies (studied), canopy-modulated-sun-shafts (studied), grass-horizon-occlusion-culling (rejected), crown-lobe-foliage-cloud (rejected) — and procedural-caustic-light-network as studied archived-research metadata only (prototype not present in main runtime; no trial implementation adopted); extended shared-wind-field sources with V70. No new validated and no new trial; the previous 46 records and all validated recipes are unchanged. 2026-12-19: added the locked-camera habitat composition trial with matched runtime evidence and placement checks. 2026-12-19: refined the camera composition trial to preserve source-to-pool flow and connected walking approaches. The revised evidence remains pending human review."
   },
   "techniques": {
     "reactive-surface-memory": {
@@ -436,6 +436,91 @@
       "evidence": [],
       "measured": [],
       "limitations": ["Studied only; promote after the creature and tile rebuilds."]
+    },
+    "world-space-terrain-finishes": {
+      "title": "World-space terrain tone, filtered grain and shoreline sediment",
+      "category": "materials-gradients",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-18",
+      "summary": "Mix palette tones through one procedural, mipmapped texture, then multiply the existing vertex tint and contact shade. A broken sediment gradient reads the water shape from the ground bake alpha. Optional wall strata, shore colour and habitat remaps make the recipes reusable without adding meshes or changing tile logic.",
+      "tags": ["terrain", "palette", "vertex-colors", "procedural-texture", "shoreline", "contact-shadows"],
+      "sources": [
+        {
+          "name": "Dioramates ground-shade-bake and vertex-gradient techniques",
+          "license": "project-owned",
+          "use": "adapted",
+          "note": "Reuses baked vertex AO and the shared RGB contact shade. Uses the previous alpha capacity for the shoreline field."
+        },
+        {
+          "name": "Stylized environment (V50), How 2D Games Get Depth (V18), and How to make 2D to 3D with layer face (V19)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Read the Learning Index analyses and sampled the clips. Local light/shade pockets and layered values make form and contact legible."
+        },
+        {
+          "name": "8 palettes color is answome (V51) and the Fawndell trailer (V38)",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Warm/cool and analogous palette relationships, with broad painterly ground masses as visual reference."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Material ramp, filter scales and strength",
+          "where": "content/materials.json → materials.*.terrainFinish",
+          "note": "Defines palette shade and light, world patch and grain scales, micro roughness, bevel tint, optional wall strata and shoreline color."
+        },
+        {
+          "name": "Source habitat material remaps and sediment width",
+          "where": "content/materials.json → terrainByHabitat / terrainShore",
+          "note": "Land looks follow habitat ownership even in the connected runtime. The shoreline uses the registered water footprint."
+        },
+        {
+          "name": "gardens",
+          "where": "content/materials.json",
+          "note": "Local palettes keep tree source meshes intact."
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/render/terrainFinish.ts",
+          "src/render/materials.ts",
+          "src/render/groundTex.ts",
+          "src/render/terrain.ts",
+          "content/materials.json",
+          "src/render/visual.ts",
+          "src/render/impostor.ts",
+          "src/render/scatter.ts",
+          "src/render/props.ts"
+        ],
+        "usage": "Opt a terrain material in with terrainFinish and named palette colors. Inherit a material and map its base key in terrainByHabitat to change a habitat. Existing groundBake materials share one baked contact shade and the shoreline alpha channel. Use the same owning tile ID for scatter, canopy, bark and object remaps as for the terrain."
+      },
+      "evidence": [
+        "reports/screenshots/natural-surfaces/comparison.jpg",
+        "reports/screenshots/natural-surfaces/before/forest-glade.png",
+        "reports/screenshots/natural-surfaces/after/forest-glade.png",
+        "reports/screenshots/natural-surfaces/after/connected.png",
+        "reports/production/living-gardens/gardens.jpg"
+      ],
+      "measured": [
+        {
+          "metric": "Terrain topology across the paired captures",
+          "before": "7 × 9 solo tiles and 36 connected tiles",
+          "after": "Same tile IDs, cell grids, origins, camera, mesh counts, vertices and triangles",
+          "method": "Comparison of real Electron scene and geometry probes at 960 × 720, 13:00 clear daylight."
+        },
+        {
+          "metric": "Visible image change",
+          "before": "Original desktop build at 0a1b7c59",
+          "after": "15,092–85,729 changed shared-opaque pixels per habitat pair, including 80,789 in the connected Lab",
+          "method": "Per-channel delta of at least 8 in the matched capture pairs. Includes incidental ambient motion. Visual review plus unchanged topology establishes the render-only scope."
+        }
+      ],
+      "limitations": [
+        "Visual trial. Evidence is fixed clear daylight on the native desktop at Max size, with seven solo habitats and the connected Lab. Broader weather, camera and performance qualification is in BL-0050."
+      ],
+      "decision": "0067-natural-terrain-finishes.md"
     },
     "ground-shade-bake": {
       "title": "Baked ground light: contact shadows, canopy shade and turf patchwork in one texture",
@@ -1155,8 +1240,8 @@
       "title": "One travelling wind field sampled identically on CPU and GPU, with a damped bend texture for creature push",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 2,
-      "updated": "2026-12-16",
+      "version": 3,
+      "updated": "2026-12-18",
       "summary": "A single WindField (travelling front plus two-octave turbulence, gust events on an envelope) is sampled by a CPU function and by a GLSL chunk built from the same constants, so grass, flowers, trees, impostors, rain and leaves agree on direction and timing. Creatures push low plants through a 0.125 m RGBA8 bend texture advanced by a damped spring on the CPU and uploaded only while it is active. Grass bends by a root-pinned, length-preserving rotation (angle mapped linearly from bend magnitude, clamped with wind tilt to ~65 deg from rest) instead of additive shear, so blades lean without stretching.",
       "tags": ["wind", "vegetation", "shader", "spring", "parity"],
       "sources": [
@@ -1182,9 +1267,11 @@
           "src/render/scatter.ts",
           "src/render/foliage.ts",
           "src/world/world.ts",
-          "tools/production/p03-wind-parity.ts"
+          "tools/production/p03-wind-parity.ts",
+          "src/render/props.ts",
+          "content/objects.json"
         ],
-        "usage": "WindField.configure(environment.wind, seed) then step(dt) each frame; copy wind.values into uWind, uWindField, uWindTurb. Pass every agent as a Pusher to BendField.step; upload the bend texture only when step returns true. Grass deforms by a root-pinned rotation: theta = angleDeg * min(bendMagnitude, 1) clamped so wind tilt plus bend stays within angleDeg of rest, and the vertex rotates about the root; a blade-constant fold (kv = offset / (weight * |v|)) keeps each blade rigid through the bend. A class gate on grassK (step(0.9, grassK)) disables the per-vertex softness fade for grass so a blade rotates as one rigid body, while flower heads keep the authored fade; pusher strength blends with agent speed through pushIdle and pushWalkSpeed."
+        "usage": "WindField.configure(environment.wind, seed) then step(dt) each frame; copy wind.values into uWind, uWindField, uWindTurb. Pass every agent as a Pusher to BendField.step; upload the bend texture only when step returns true. Grass deforms by a root-pinned rotation: theta = angleDeg * min(bendMagnitude, 1) clamped so wind tilt plus bend stays within angleDeg of rest, and the vertex rotates about the root; a blade-constant fold (kv = offset / (weight * |v|)) keeps each blade rigid through the bend. A class gate on grassK (step(0.9, grassK)) disables the per-vertex softness fade for grass so a blade rotates as one rigid body, while flower heads keep the authored fade; pusher strength blends with agent speed through pushIdle and pushWalkSpeed. Group the moving parts under their local pivot. Ease rotor speed toward the local breeze and gust target."
       },
       "parameters": [
         {
@@ -1196,6 +1283,11 @@
           "name": "Spring stiffness, damping, pusher cap, cell size, bend angle",
           "where": "environment.grass.spring",
           "note": "k 15, c 5.6, 0.6 s hold at 0.22 hold rate, angleDeg 65, pushIdle 0.35, pushWalkSpeed 0.4, 4 pushers, 0.125 m cells, 64x64 window."
+        },
+        {
+          "name": "rotor",
+          "where": "content/objects.json",
+          "note": "Part IDs, pivot, axis, base speed, wind gain and response time."
         }
       ],
       "evidence": [
@@ -1207,7 +1299,9 @@
         "reports/p03_1/A/fix/length-sweep.json",
         "reports/p03_1/A/fix/length-plot.png",
         "reports/p03_1/A/fix/sheet-before-after-closeup.png",
-        "reports/p03_1/A/fix/a-native.mp4"
+        "reports/p03_1/A/fix/a-native.mp4",
+        "reports/production/living-gardens/weather.jpg",
+        "reports/production/living-gardens/runtime.json"
       ],
       "measured": [
         {
@@ -1527,8 +1621,8 @@
       "title": "Layered waterfall sheet: stretched flow, dual noise, foam pool and splash",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 2,
-      "updated": "2026-12-15",
+      "version": 3,
+      "updated": "2026-12-19",
       "summary": "A falling-water sheet reads as layers rather than a flat blue ribbon: a bent and UV-stretched sheet with two scrolling noises and opacity/foam breakup over a turquoise impact pool, plus bright foam puffs. Sakura Retreat maps this onto the existing shared `waterfall_sheet` (PB_WATERFLOW) at the bamboo spout, a `basin_water` pool disc and `waterfall_foam` blobs.",
       "tags": ["water", "waterfall", "foam", "flow", "sakura", "bamboo-spring", "layered-vfx"],
       "sources": [
@@ -1544,9 +1638,10 @@
         "files": [
           "src/render/materials.ts",
           "public/assets/environment/sakura/bamboo_spring.glb",
-          "tools/assets/build_sakura_retreat_props.py"
+          "tools/assets/build_sakura_retreat_props.py",
+          "src/render/waterfall.ts"
         ],
-        "usage": "Use material `waterfall_sheet` (color water_shallow, waterFlow [0,-1.6]) on a bent thin sheet pouring from the bamboo spout into a `basin_water` disc; place `waterfall_foam` blobs at the impact point; the shared water tile beneath supplies ripple rings. Keep foam/water volumes separated vertically so coplanar faces do not z-fight."
+        "usage": "Use material `waterfall_sheet` (color water_shallow, waterFlow [0,-1.6]) on a bent thin sheet pouring from the bamboo spout into a `basin_water` disc; place `waterfall_foam` blobs at the impact point; the shared water tile beneath supplies ripple rings. Keep foam/water volumes separated vertically so coplanar faces do not z-fight. Connected water (ADR 0078): buildFallSheets(tiles, content, lib) builds one vertical plane per one-level step between joined water and uses the same lib.get(\"waterfall_sheet\") material over the shared seam, so the pool spills with the same flow and foam; no second shader. Evidence: reports/production/water-network/09-waterfall-level-step-zoom.png."
       },
       "parameters": [
         {
@@ -1570,7 +1665,8 @@
         "reports/sakura-retreat/studio-shots/studio-sakura-day.png",
         "reports/autumn-hollow/blender-qa/woodland_waterfall-angles.png",
         "reports/autumn-hollow/studio-shots/studio-autumn-front.png",
-        "reports/autumn-hollow/studio-shots/studio-autumn-day.png"
+        "reports/autumn-hollow/studio-shots/studio-autumn-day.png",
+        "reports/production/water-network/09-waterfall-level-step-zoom.png"
       ],
       "measured": [
         {
@@ -1590,7 +1686,8 @@
         "V39 is a teaching breakdown with no downloadable code; the project uses its existing single-material flow shader rather than a multi-pass Unreal material.",
         "No per-layer pixel/performance benchmark against V39; rainbow and refraction passes were not added.",
         "Splash foam is static geometry with scrolling shader flow, not a simulated fluid.",
-        "H03 waterfall foam still binds shared waterfall_foam (cool white); warm autumn_water_foam is used by reflecting water/tonal palette, not bound to foam geometry. UV sheet exists in the GLB but the current prop runtime animates flow from world position."
+        "H03 waterfall foam still binds shared waterfall_foam (cool white); warm autumn_water_foam is used by reflecting water/tonal palette, not bound to foam geometry. UV sheet exists in the GLB but the current prop runtime animates flow from world position.",
+        "Connected-seam sheets are 0.25 m tall: a clear read only at close range; no separate before/after frame measurement for them"
       ],
       "decision": "0034-sakura-retreat-habitat-02.md"
     },
@@ -1801,11 +1898,11 @@
     "telegraphed-anticipation-hold-feedback": {
       "title": "Anticipation → hold → payoff timing for reward, hatch and impact feedback",
       "category": "creature-expression-animation",
-      "status": "studied",
-      "version": 1,
-      "updated": "2026-12-15",
-      "summary": "Short game-feel breakdowns converge on the same timing grammar: telegraph the coming beat, build with accelerating/converging motion, hold briefly before release, land a fast payoff, then show concrete reward/stat feedback. Preserved for future interaction polish; H02 does not modify progression, hatch, dialogue or combat systems.",
-      "tags": ["game-feel", "anticipation", "timing", "feedback", "backlog", "study"],
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-18",
+      "summary": "A capsule lifts and wobbles, its seam glows during a short hold, then the shell splits and a ring carries the eye to the reward. Rare, Epic and Legendary pulls scale the buildup, glow and shard count. The Creature Egg uses a neutral cue until hatch.",
+      "tags": ["game-feel", "anticipation", "timing", "feedback", "capsule"],
       "sources": [
         {
           "name": "how to make hatching egg — game-learning/technic V26 (2026-12-14, 51.0 s)",
@@ -1824,22 +1921,48 @@
           "license": "unknown",
           "use": "study-only",
           "note": "Observed wind-up reverse motion, eased deceleration, decelerating ticks, near-pointer suspense, jackpot burst; mining cracks telegraph, chips/dust, crunch, pick bounce/shake, break into chunks, drops + ore glint."
+        },
+        {
+          "name": "Rare Pull Part 1 — game-learning/technic V68",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed hue shifts, a lit seam and a six-beat reference board. Borrowed the rarity cue and opening grammar."
+        },
+        {
+          "name": "Your player pulls a legendary item — game-learning/technic V73",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed staged tension, release ring and reward payoff. Used the sequence and the expanding ring."
+        },
+        {
+          "name": "How do games make In-App purchases feel worth it — game-learning/technic V15",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Observed the transition from opening feedback to a visible named reward with a clear outcome."
         }
       ],
       "parameters": [
         {
-          "name": "Feedback timing channels",
-          "where": "not implemented in H02",
-          "note": "Future: anticipation motion, hold frames, squash/stretch, rings/light, decelerating ticks, stat tick-in, reward reveal."
+          "name": "Capsule buildup and effects",
+          "where": "content/collection.json → capsuleReveal",
+          "note": "Buildup by rarity, shared hold/open/settle times, and bounded shard counts."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        "reports/screenshots/gacha-reveal/legendary-hold.png",
+        "reports/screenshots/gacha-reveal/legendary-payoff.png",
+        "reports/screenshots/gacha-reveal/legendary-settled.png",
+        "reports/screenshots/gacha-reveal/reduced-motion.png"
+      ],
       "measured": [],
       "limitations": [
-        "Observed from social-media breakdown reels; frame counts mentioned in captions are the author’s recommendations, not verified universal values.",
-        "Audio narration not transcribed; only visible captions/visuals reported.",
-        "Deliberately not integrated: unrelated to Habitat 02 production; existing Dioramates egg/collection flows were not regressed or redesigned."
-      ]
+        "Trial at the Standard desktop size in Electron. Timing and legibility were reviewed visually. Audio, broader desktop sizing and performance are outside this verification.",
+        "The video captions prescribe authoring values. The in-game timings and FX counts use the local content recipe."
+      ],
+      "implementation": {
+        "files": ["src/desktop/player/index.ts", "src/desktop/player/wishReveal.css", "content/collection.json"],
+        "usage": "Complete a real draw in the isolated Wishes profile. The player overlay stages the confirmed receipt. Skip and operating-system reduced motion go straight to the same result."
+      }
     },
     "seasonal-habitat-atmosphere": {
       "title": "Content-driven per-habitat seasonal atmosphere profile",
@@ -2430,8 +2553,8 @@
       "title": "Bounded ambient fish silhouettes in one pooled instanced draw",
       "category": "water-wind-vfx",
       "status": "trial",
-      "version": 1,
-      "updated": "2026-12-16",
+      "version": 2,
+      "updated": "2026-12-19",
       "summary": "Optional scene.atmosphere.marine.fish spawns a small deterministic school of pastel opaque fish silhouettes under the lagoon surface. One InstancedMesh per hydrated world, low-poly rounded body plus tapered tail, animated in pure deterministic lanes; no collision, navigation, save state, points or POIs are added. Absent/zero config allocates nothing and older scenes pay no mesh cost.",
       "tags": ["fish", "marine", "ambient", "instancing", "quality-scaling", "non-gameplay", "trial"],
       "sources": [
@@ -2442,8 +2565,14 @@
         }
       ],
       "implementation": {
-        "files": ["src/render/marine.ts", "src/core/schema.ts", "src/world/world.ts", "tests/marine.test.ts"],
-        "usage": "Set scene.atmosphere.marine {fish:0..24, speed?:0..4 multiplier default1, colors?:up to4 palette refs}. buildFishLanes(rects,count,seed) keeps lanes inside usable water rects minus.16 m; MarineLife.configure builds at most one InstancedMesh; update(dt,time,env) uses pure fishPose and active count round(authored×clamp(effectScale)) unless overview hides it. World rebuilds/disposes with diorama content."
+        "files": [
+          "src/render/marine.ts",
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "tests/marine.test.ts",
+          "tools/evidence/water-network-e2e.mjs"
+        ],
+        "usage": "Set scene.atmosphere.marine {fish:0..24, speed?:0..4 multiplier default1, colors?:up to4 palette refs}. buildFishLanes(rects,count,seed) keeps lanes inside usable water rects minus.16 m; MarineLife.configure builds at most one InstancedMesh; update(dt,time,env) uses pure fishPose and active count round(authored×clamp(effectScale)) unless overview hides it. World rebuilds/disposes with diorama content. Connected water (ADR 0078): buildFishLanesForBodies(bodies, count, seed) gives each joined body orbits that cross its seams (every orbit point keeps a 0.16 m margin from the body shore), falling back to the rect-confined lane; a single rect keeps the original school. PocketWorld.fishBodies() supplies the bodies from fluidBodies()."
       },
       "parameters": [
         {
@@ -2462,7 +2591,9 @@
         "reports/coral-lagoon/studio-shots/studio-coral-detail-coral_garden.png",
         "reports/coral-lagoon/studio-shots/studio-coral-caustics-a.png",
         "reports/coral-lagoon/studio-shots/studio-report.json",
-        "tests/marine.test.ts"
+        "tests/marine.test.ts",
+        "reports/production/water-network/coral-lagoon/03-lake-2x2.png",
+        "reports/production/water-network/coral-lagoon/result.json"
       ],
       "measured": [
         {
@@ -2475,7 +2606,8 @@
       "limitations": [
         "Fish are tiny simplified pastel silhouettes for ambient life, not rigged species, schools with inter-agent avoidance, edible forage or collectibles. They use existing water rect bounds and are deliberately subtle at full-habitat framing.",
         "No collision/navigation/animation save data; the runtime multiplier is not an interpolated LOD geometry reduction. Overview hides the single instanced group.",
-        "This record stays trial: runtime unit tests and live screenshots/telemetry demonstrate presence/cost, but no user enjoyment or isolated GPU benchmark was measured."
+        "This record stays trial: runtime unit tests and live screenshots/telemetry demonstrate presence/cost, but no user enjoyment or isolated GPU benchmark was measured.",
+        "Coral-lagoon school changed: multi-tile bodies now use the body-spanning lanes (intended, deterministic)"
       ]
     },
     "alpine-snow-terrace-kit": {
@@ -3221,35 +3353,175 @@
       ]
     },
     "canopy-modulated-sun-shafts": {
-      "title": "Canopy/cloud-modulated sun shafts from directional light visibility",
+      "title": "Dual celestial orbit with shadow-map atmospheric scattering",
       "category": "lighting-shadows-ao",
-      "status": "studied",
-      "version": 1,
-      "updated": "2026-12-16",
-      "summary": "Sample light visibility toward the sun through a height/occlusion field so gaps between canopies become soft warm shafts, with cloud cover opening/closing beams and dust visible only inside lit volumes. Studied from a 2D top-down game; architectural and art-direction risk keep it backlog-only.",
-      "tags": ["lighting", "sun-rays", "volumetric", "god-rays", "clouds", "dust", "studied", "backlog"],
+      "status": "trial",
+      "version": 6,
+      "updated": "2026-12-19",
+      "summary": "An invisible local-time sun travels a three-dimensional arc (east horizon, near-zenith noon, west horizon) and the moon travels the same path exactly opposite it. One directional light, one shadow map and one scattering pass follow whichever body is above the horizon. Bounded volumes reaching above the measured canopy integrate shadow visibility and the shared cloud field, then resolve against camera depth with preserved desktop alpha; faint moon shafts below a visibility floor skip the pass.",
+      "tags": [
+        "celestial-orbit",
+        "clouds",
+        "depth",
+        "lighting",
+        "local-time",
+        "moonlight",
+        "pcf",
+        "pollen",
+        "solar-orbit",
+        "sun-rays"
+      ],
       "sources": [
         {
           "name": "A few of you asked how the sun rays in NOSTRA work, so this time I explain them completely.Every.mp4 — game-learning/technic V52 (2026-12-15, 72.64 s)",
           "license": "unknown",
           "use": "study-only",
           "note": "Observed time-lapse shafts, split raw-light buffer, dust/cloud captions and a NeoEngine_FieldAtmosphere.js 32-step excerpt. No code copied; exact final ray pipeline not fully shown."
+        },
+        {
+          "name": "General Solar Position Calculations — NOAA Global Monitoring Division",
+          "url": "https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF",
+          "license": "n/a (U.S. government reference)",
+          "use": "idea-only",
+          "note": "Fractional-year, declination and equation-of-time approximation evaluated with explicit coordinates and local UTC offset."
+        },
+        {
+          "name": "Custom clouds and day–night cycle — local game-learning environment video V50",
+          "license": "unknown",
+          "use": "study-only",
+          "note": "Studied the visible progression between daylight, twilight and night and the changing cloud contrast."
         }
       ],
       "parameters": [
         {
-          "name": "Source shader excerpt (observed only, not implemented)",
-          "where": "V52 21.19 s",
-          "note": "32-step loop toward sun uM.xy through hAt(...) minus t/uM.z, with uOcc/uMapPx and shCloud fields packed into RGBA. Runtime cost and final composition unverified."
+          "name": "Solar orbit",
+          "where": "environment.solar",
+          "note": "Controls the authored transit, horizon fades, the moon opposite the sun (fullElevation, intensity, silver and lavender colours) and the shadow update budget. Geographic preview takes explicit coordinates."
+        },
+        {
+          "name": "Quality",
+          "where": "environment.atmosphericSunlight.tiers",
+          "note": "Bound the sample count, reduced resolution and pollen count per tier."
+        },
+        {
+          "name": "Habitat volume",
+          "where": "environment.atmosphericSunlight.profiles",
+          "note": "Select the height, reach, density, tint and optional moonlight for each scene."
+        },
+        {
+          "name": "Diagnostics",
+          "where": "PocketWorld.setAtmosphereDebug",
+          "note": "Inspect the rays, particles, occlusion field, surface lighting and final composite."
+        },
+        {
+          "name": "Arc and key",
+          "where": "environment.solar.artisticArc, studioKeyFollow, studioKeyStep",
+          "note": "Sunrise, sunset and noon elevation with the owner reference table; the image-based key climbs with a high sun."
+        },
+        {
+          "name": "Moon per habitat",
+          "where": "scene.atmosphere.moon, environment.atmosphericSunlight.moonlight, moonTint, minStrength",
+          "note": "Intensity, colour and ray strength of the moon per scene; night shafts below minStrength skip the pass."
         }
       ],
-      "evidence": ["docs/techniques/analyses/2026-12-16-p0-p1-rendering-water.md"],
-      "measured": [],
+      "evidence": [
+        "reports/production/atmospheric-sunlight/baseline/studio-golden.png",
+        "reports/production/atmospheric-sunlight/solo/sky-golden.png",
+        "reports/production/atmospheric-sunlight/solo/debug-rays.png",
+        "reports/production/atmospheric-sunlight/result.json",
+        "docs/production/QA/ATMOSPHERIC-SUNLIGHT.md",
+        "reports/production/atmospheric-sunlight/orbit-board.jpg",
+        "reports/production/atmospheric-sunlight/tree-board.jpg",
+        "reports/production/solar-elevation/result.json",
+        "reports/production/solar-elevation/side-board.jpg",
+        "reports/production/solar-elevation/before-after.jpg",
+        "reports/production/solar-elevation/review-board.jpg",
+        "docs/production/QA/SOLAR-ELEVATION.md",
+        "reports/production/celestial-orbit/result.json",
+        "reports/production/celestial-orbit/gameplay-board.jpg",
+        "reports/production/celestial-orbit/side-board.jpg",
+        "reports/production/celestial-orbit/before-after.jpg",
+        "reports/production/celestial-orbit/hollow-moon-shafts.jpg",
+        "docs/production/QA/CELESTIAL-ORBIT.md",
+        "reports/production/celestial-orbit/gpu-ab/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "Solo High GPU frame time",
+          "before": "3.85 ms with scattering disabled",
+          "after": "5.24 ms with scattering active",
+          "method": "Electron 45.7 AMD Radeon 860M, Max viewport, same orbit hour. Average of two warmed 60-frame GPU medians per ABBA condition."
+        },
+        {
+          "metric": "Connected local High GPU frame time",
+          "before": "8.13 ms with scattering disabled",
+          "after": "9.82 ms with scattering active",
+          "method": "Electron 45.7 AMD Radeon 860M, Max viewport, same orbit hour. Average of two warmed 60-frame GPU medians per ABBA condition."
+        },
+        {
+          "metric": "Desktop coverage at golden hour",
+          "before": "547763 fully transparent pixels",
+          "after": "0 alpha changes and 0 chroma plate leaks",
+          "method": "Matched native Electron PNG capture with scattering toggled in the same frozen state."
+        },
+        {
+          "metric": "Sun elevation at 07:30 / 09:00 / 10:30 / 12:00",
+          "before": "14.7° / 33.2° / 49.3° / 58.6° (latitude-31 orbit)",
+          "after": "22.4° / 44.8° / 67.0° / 85.0° (artisticArc; owner targets 22 / 45 / 68 / 85)",
+          "method": "solarDebugReport in native Electron, Sakura Retreat, readback from the live light, shadow camera and atmosphere shadow matrix (0.000° apart)."
+        },
+        {
+          "metric": "Medium scattering GPU cost (final minus off)",
+          "before": "≈0.7 ms (main, same session)",
+          "after": "≈1.6 ms (full-height march)",
+          "method": "atmospheric-sunlight-e2e same-session A/B, Electron 45.7, AMD Radeon 860M, 960×720, warmed 60-frame GPU medians. High unchanged (≈2.2 → ≈2.0 ms)."
+        },
+        {
+          "metric": "Moon elevation / azimuth at 21:00 / 00:00 / 03:00",
+          "before": "28.3° / 75° · 61.8° / 30° · 50.6° / 305° (separate lunar orbit)",
+          "after": "44.8° / 95° · 85.0° / 180° · 44.8° / 265° (opposite the sun, dot −1 every minute)",
+          "method": "solarDebugReport in native Electron, Sakura Retreat, compared with a replay of the previous lunar orbit through the debug override."
+        },
+        {
+          "metric": "Night scattering GPU cost at 00:00, Medium / High (Sakura)",
+          "before": "≈0 / ≈0 ms (pre-moon build 6d5b4720: no night pass)",
+          "after": "≈2.6 / ≈6.4 ms (moon shafts through the same single pass; day 12:00 ≈2.6 / ≈6.5 ms, same draw calls)",
+          "method": "celestial-orbit-e2e, Electron 45.7, AMD Radeon 860M, 960×720, ABBA warmed 60-frame GPU medians, one session."
+        },
+        {
+          "metric": "High scattering GPU cost at 12:00 (Sakura)",
+          "before": "+5.77 / +5.66 ms (6d5b4720)",
+          "after": "+5.39 / +4.77 ms (this branch); no regression from the moon work",
+          "method": "celestial-gpu-ab, two runs per build interleaved current/previous/previous/current, ABBA within each run."
+        }
+      ],
       "limitations": [
-        "No Dioramates prototype; orthographic fixed World Camera currently skips composer and allows AO as only post; transparent desktop makes additive overdraw risky.",
-        "Art direction is soft matte pastel daylight; dramatic volumetric shafts could drift from palette and brighten transparency/tonemapping.",
-        "Would need daylight/time/weather coupling, visibility data, alpha-overdraw budget and Desktop validation before any trial."
-      ]
+        "The shadow-caster budget and proxy resolution determine which occluders are visible to the pass.",
+        "Low and effective overview with shadows disabled skip scattering. Motes and shafts preserve the desktop silhouette.",
+        "Comparison-depth tap spacing can remain visible in thin bright strands, especially in the rays-only view.",
+        "Beauty target preserves display encoding through the pinned Three.js r187 WebGL display-output target contract.",
+        "At high sun middayStrength (artistic multiplier) dims shafts to 36 %; at low sun the crown shadow boundary can appear as a pale sheet in the air behind the tree.",
+        "Each 5° step of the image-based key re-bakes the studio PMREM (≈23 ms measured, one frame).",
+        "The moon is always full and always opposite the sun: no lunar phase or moonrise offset, also in geographic preview.",
+        "Moon shafts are very faint (Forgotten Hollow +0.1–0.2 luma over the frame) yet cost the full pass; habitats with weak moon profiles fall below the visibility floor and skip it."
+      ],
+      "implementation": {
+        "files": [
+          "src/core/solar.ts",
+          "src/render/lighting.ts",
+          "src/render/sunScattering.ts",
+          "src/render/sunScatteringShaders.ts",
+          "src/world/world.ts",
+          "tools/evidence/atmospheric-sunlight-e2e.mjs",
+          "src/render/solarShelter.ts",
+          "src/render/solarDebug.ts",
+          "tools/evidence/solar-elevation-e2e.mjs",
+          "tools/evidence/celestial-orbit-e2e.mjs",
+          "tools/evidence/celestial-gpu-ab.mjs"
+        ],
+        "usage": "The shared PocketWorld uses environment.atmosphericSunlight profiles by source scene ID and the normal Low, Medium and High graphics tiers."
+      },
+      "decision": "0074-three-dimensional-solar-arc.md"
     },
     "crown-lobe-foliage-cloud": {
       "title": "Crown-lobe foliage clouds (procedural dense leaf canopy)",
@@ -3281,6 +3553,1140 @@
         "Source is promotional trailer/breakdown with no implementation detail; recreating it would also risk new geometry cost against desktop idle budgets.",
         "Not adopted for any bush/moss prop either; Dioramates has no approved gap for a new generated foliage asset."
       ]
+    },
+    "soft-day-grade-hero-exempt": {
+      "title": "Soft day grade shared with the night grade, creatures exempt",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-17",
+      "summary": "One reversible world-shader grade slot carries a warm luminance tint by day and the moonlight tint by night; creature materials use a separate hero uniform that only ever carries the night grade, so the habitat settles into one muted warm palette while the companions keep their full colour.",
+      "tags": ["grade", "colour", "saturation", "creatures", "reversible"],
+      "sources": [],
+      "implementation": {
+        "files": ["src/render/materials.ts", "src/world/world.ts", "src/core/schema.ts", "content/environment.json"],
+        "usage": "Set environment.dayGrade {color, strength}; strength 0 restores the previous look exactly. Mark any material that must not be muted with userData.pbHero before first compile."
+      },
+      "parameters": [
+        { "name": "dayGrade.strength", "where": "environment.dayGrade", "note": "0..0.5; 0.20 in the V01 candidate" },
+        {
+          "name": "dayGrade.color",
+          "where": "environment.dayGrade",
+          "note": "palette key or #rrggbb, luminance-normalised"
+        }
+      ],
+      "evidence": [
+        "reports/production/v01-visual/before/01-idle-460x430.png",
+        "reports/production/v01-visual/after/01-idle-460x430.png",
+        "reports/production/v01-visual/before/06-backdrop-cream-460.png",
+        "reports/production/v01-visual/after/06-backdrop-cream-460.png"
+      ],
+      "measured": [
+        {
+          "metric": "Daytime scene read (visual, agent review only)",
+          "before": "Saturated lime grass and pink canopy compete with the creatures",
+          "after": "Greens and pinks sit in one muted warm palette; creatures keep their colour",
+          "method": "Real Electron captures of the same seeded profile, same window size, before = main beb890ab, after = feat/v01-visual-recovery; no pixel metric, Human art review pending"
+        }
+      ],
+      "limitations": [
+        "Subjective until a Human reviews",
+        "one extra shader program for hero materials",
+        "effect applies to world shader materials only (not sky, water shader or particles)",
+        "not A/B-measured for GPU time."
+      ],
+      "decision": "0054-v01-visual-recovery.md"
+    },
+    "creature-portrait-from-real-rig": {
+      "title": "Creature portraits drawn from the real rig by the shared renderer",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-17",
+      "summary": "A small transparent portrait of any species and variant: the real rig at rest, rendered once into a float target by the same renderer, tone-mapped with the world's neutral operator in JS, cached, and retried while models are still loading. Lists, the collection grid and the hatch reveal show faces instead of text.",
+      "tags": ["portrait", "ui", "render-target", "collection"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/render/portrait.ts",
+          "src/world/world.ts",
+          "src/desktop/player/index.ts",
+          "src/desktop/player/ui.css"
+        ],
+        "usage": "world.creaturePortrait(species, variant, skinVariant?, size) returns a PNG data URL or null (not ready: never cached, retry)."
+      },
+      "parameters": [
+        { "name": "size", "where": "creaturePortrait argument", "note": "120 list cell, 176 row, 256 reveal" },
+        {
+          "name": "coverage threshold",
+          "where": "src/render/portrait.ts",
+          "note": "0.12 of the frame; below it the model is treated as still loading"
+        }
+      ],
+      "evidence": [
+        "reports/production/v01-visual/after/04-panel-collection-460.png",
+        "reports/production/v01-visual/after/03-panel-collection-640.png"
+      ],
+      "measured": [
+        {
+          "metric": "Collection row content",
+          "before": "Text list with a colour swatch",
+          "after": "Real creature face per row and per discovered look",
+          "method": "Real Electron capture, seeded three-creature profile"
+        }
+      ],
+      "limitations": [
+        "Needs WebGL float render targets (returns null otherwise and the swatch stays)",
+        "one 3/4 pose, no expression variants",
+        "Curlet sculpt and GLB families are retried for up to ~6 s after boot",
+        "first draw of each creature costs a small offscreen render."
+      ],
+      "decision": "0054-v01-visual-recovery.md"
+    },
+    "toy-inner-contour": {
+      "title": "Tinted inner contour for moving vinyl bodies",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "Use grazing view normals inside the opaque creature surface to deepen the edge in plum. A soft upper and lower lighting band separates the round volume from the meadow without extruding geometry.",
+      "tags": ["creature", "readability", "shader"],
+      "sources": [],
+      "implementation": {
+        "files": ["src/render/toyStyle.ts", "src/world/world.ts", "content/environment.json"],
+        "usage": "Attach after rig loading. Set strength and shade to zero to compare unmodified fragment lighting. Retain each material’s prior shader hook."
+      },
+      "parameters": [
+        { "name": "toy.edge", "where": "environment.toy", "note": "Facing cosine above which the edge disappears" }
+      ],
+      "evidence": [
+        "reports/production/living-glade/D/mini-B-matched.png",
+        "reports/production/living-glade/D/mini-C-matched.png",
+        "reports/production/living-glade/D/mini-D-matched.png"
+      ],
+      "measured": [
+        {
+          "metric": "Standard draw calls on first sampled frame",
+          "before": "227",
+          "after": "227",
+          "method": "Packaged Forest Glade, Medium, three companions. See A and D standard.json."
+        }
+      ],
+      "limitations": [
+        "Screen coverage varies with curvature and render scale. Fine facial details need Human Art Approval."
+      ],
+      "decision": "0055-living-glade.md"
+    },
+    "habitat-light-arc": {
+      "title": "Habitat light arc: warm key, cool fill, sun-led evening, colour-keeping night",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "A per-habitat light profile (scene.atmosphere.light) gives the golden scene its own day-cycle keys. Colour temperature follows the sun (peach sunrise, near-neutral noon, amber golden hour, apricot sunset) against a complementary cool sky fill; the flat studio environment light is lowered in the evening so the sun casts long shadows; the night grade keeps part of each colour's hue (gradeChroma) instead of a monochrome wash; cloud shadows darken toward the cool skylight that remains under a cloud.",
+      "tags": [
+        "time-of-day",
+        "colour-temperature",
+        "golden-hour",
+        "cloud-shadows",
+        "night",
+        "per-habitat",
+        "reversible"
+      ],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/render/materials.ts",
+          "src/render/sky.ts",
+          "content/scenes/forest-glade.json",
+          "content/palette.json"
+        ],
+        "usage": "Add scene.atmosphere.light {timeKeys, dayGrade, nightGrade, gradeChroma, cloudShadow, heroNight}. Omit it to keep the shared environment light exactly (other habitats are byte-identical). Diagnose a flat day first with tools/evidence/art-glade-probe.mjs (renders one hour with each light term switched off)."
+      },
+      "parameters": [
+        {
+          "name": "timeKeys[].envIntensity",
+          "where": "scene.atmosphere.light",
+          "note": "0.14-0.18 at golden hour/sunset vs 0.28 at noon: the neutral studio IBL was >50% of the evening light and erased the time of day"
+        },
+        {
+          "name": "gradeChroma",
+          "where": "scene.atmosphere.light",
+          "note": "0..1, 0.55 in the Glade; 0 = the original luminance-only grade"
+        },
+        {
+          "name": "cloudShadow.opacity / cool",
+          "where": "scene.atmosphere.light",
+          "note": "0.3 and glade_cloud_cool in the Glade (shared default 0.13 neutral)"
+        }
+      ],
+      "evidence": [
+        "reports/production/art-glade/before-after-day-cycle.png",
+        "reports/production/art-glade/cloud-shadows-sequence.png",
+        "reports/production/art-glade/reel-original/afternoon-to-night-original.webm",
+        "reports/production/art-glade/reel-golden/afternoon-to-night-golden.webm",
+        "reports/production/art-glade/look-metrics.json"
+      ],
+      "measured": [
+        {
+          "metric": "Light contribution at 17:36 (probe, mean scene value)",
+          "before": "all lights 90; without sun 73; without environment 50; without shadows 94",
+          "after": "the sun and long shadows now read in the captures",
+          "method": "tools/evidence/art-glade-probe.mjs, real Electron, High"
+        },
+        {
+          "metric": "Mean scene brightness by hour (dawn/morning/noon/golden/sunset/night)",
+          "before": "117 / 143 / 156 / 134 / 115 / 65",
+          "after": "113 / 135 / 145 / 112 / 95 / 74",
+          "method": "opaque pixels of the same real-Electron capture, same save and camera; look-metrics.json"
+        },
+        {
+          "metric": "Frame rate, draw calls, triangles (High, Standard 640x600, 2 paired runs x 3 hours)",
+          "before": "59.0-60.0 fps, 227-253 calls, 1.90-1.91 M tris, GPU P50 9.9-11.1 ms",
+          "after": "59.9-60.1 fps, 226-255 calls, 1.90-1.91 M tris, GPU P50 9.9-11.0 ms (golden-hour GPU P95 17.9 vs 14.8/16.3)",
+          "method": "art-glade-capture.mjs --perf vs --original on the same build"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "one window size and one GPU measured",
+        "Forest Glade only; other habitats not rolled out",
+        "dawn (06:12) changed little",
+        "water shader keeps its own neutral cloud shade"
+      ],
+      "decision": "0056-glade-light-arc.md"
+    },
+    "friend-greeting-exchange": {
+      "title": "Friend greeting exchange: action, then a delayed answer",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-18",
+      "summary": "Two awake friends that have not greeted for a while come close (1.5 m): one notices through the shared stimulus system (a new 'friend' stimulus), faces the friend, pops a note and plays greet / happy bounce / greet+giggle; the friend answers after a short variable delay on the world clock (action → reaction timing), so a meeting reads as a small social exchange instead of two creatures standing side by side. Paired with readable emotes: the shared emote scale 0.2 drew a 15 cm heart as a 3 cm speck and the mint note vanished on green grass.",
+      "tags": ["creature-personality", "social", "staging", "timing", "emotes", "readability"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/render/fx.ts",
+          "content/creatures/curlet.behavior.json",
+          "content/environment.json",
+          "src/core/brain.ts",
+          "src/world/agent.ts",
+          "content/creatures/curlet.anim.json"
+        ],
+        "usage": "A reaction whose trigger listens for 'friend' (greet_friend) is all it takes; the world's senseFriend picks the nearest awake friend within 1.5 m, respects the reaction's cooldown for both friends and queues the answer. Remove the reaction to switch it off. A returned greeting can start paired play or rest. Choose by energy and personality. Touch and roster changes can break the pair."
+      },
+      "parameters": [
+        {
+          "name": "reactions.greet_friend.cooldown",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "40 s between greetings for each friend"
+        },
+        {
+          "name": "vfx.emotes.scale",
+          "where": "content/environment.json",
+          "note": "0.2 → 0.6 (a heart is now about 9 cm, a tenth of creature height)"
+        },
+        {
+          "name": "living.company",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "Reply delay range, chance, tired threshold, distance and both roles."
+        }
+      ],
+      "evidence": [
+        "reports/production/art-creature/friend-greeting-before-after.png",
+        "reports/production/art-creature/original-reel/original-reel.webm",
+        "reports/production/art-creature/new-reel/new-reel.webm",
+        "reports/production/living-gardens/companions.jpg",
+        "reports/production/living-gardens/runtime.json"
+      ],
+      "measured": [
+        {
+          "metric": "Friends meeting in the close-up shot (same build, same save, greeting removed at runtime for the before)",
+          "before": "no exchange; notes and hearts not visible",
+          "after": "greet within 0.75 s of meeting, the friend answers 0.4-0.5 s later, note and hearts readable",
+          "method": "tools/evidence/art-creature-film.mjs --frames --fast vs --original"
+        },
+        {
+          "metric": "Frame rate (High, Standard window, 600 frames after a 30 s recording)",
+          "before": "59.99 fps, 159 calls, 1.84 M tris, GPU P50 6.9 ms",
+          "after": "59.99 fps, 210 calls, 1.88 M tris, GPU P50 6.2 ms",
+          "method": "art-creature-film.mjs --perf; calls/tris differ because the creatures stood elsewhere at measurement time (behaviour diverges), not a same-frame pair"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "the greeting applies to every habitat (creature behaviour is shared), not only Forest Glade",
+        "emote scale is global: larger emotes also show in celebrations and sleep zzz",
+        "one window size measured"
+      ],
+      "decision": "0057-friend-greeting-readable-emotes.md"
+    },
+    "trodden-meadow-memory": {
+      "title": "Trodden meadow memory: the grass remembers where a creature walked",
+      "category": "behavior-environment",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "The shared surface field already records grass pressure under every footstep, but it recovered at 1.4/s (gone in under a second) and the ankle-high blades it flattens are too small to read. A per-habitat trail profile (scene.atmosphere.trail) slows recovery to 0.06/s (about 17 s) and the ground shader lifts the pressed cells 1.32× toward a pale sage tint (flattened blades catch the sky), so a walk leaves a soft lighter swath that fades as the meadow stands back up.",
+      "tags": ["cause-and-effect", "grass", "footsteps", "surface-memory", "per-habitat", "reversible"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/render/groundWeatherChunk.ts",
+          "src/render/materials.ts",
+          "content/scenes/forest-glade.json",
+          "content/palette.json"
+        ],
+        "usage": "Add scene.atmosphere.trail {recovery, strength, tint}. Omit it to keep the shared behaviour (nothing drawn). Uses the existing surface texture's alpha (grass pressure): no new texture, pass or save field."
+      },
+      "parameters": [
+        { "name": "trail.recovery", "where": "scene.atmosphere", "note": "0.06/s in the Glade (shared 1.4/s)" },
+        { "name": "trail.strength", "where": "scene.atmosphere", "note": "0.6" },
+        { "name": "trail.tint", "where": "scene.atmosphere", "note": "glade_trail #F2F7C8, lifted 1.32× in the shader" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/trodden-path-overview.png",
+        "reports/production/art-creature/trodden-path-before-after.png",
+        "reports/production/art-creature/original-walk-reel/original-walk-reel.webm",
+        "reports/production/art-creature/new-walk-reel/new-walk-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "Surface cells holding grass pressure after one walk log → pond",
+          "before": "2-3 cells (max 0.65)",
+          "after": "24-26 cells (max 0.88-0.99)",
+          "method": "art-creature-film.mjs --walk, surface.data grass channel > 0.05, real Electron"
+        },
+        {
+          "metric": "Frame rate after a 30 s walk recording (High, Standard window)",
+          "before": "60.01 fps, 249 calls, 1.90 M tris, GPU P50 7.07 ms",
+          "after": "60.03 fps, 233 calls, 1.90 M tris, GPU P50 7.23 ms",
+          "method": "art-creature-film.mjs --perf; not a same-frame pair"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "0.5 m surface cells: a soft swath, not individual footprints",
+        "subtle by design at the default zoom",
+        "Forest Glade only",
+        "the pond ripple still needs a foot within 0.3 m of the water"
+      ],
+      "decision": "0058-glade-trodden-meadow.md"
+    },
+    "firefly-light-pools": {
+      "title": "Firefly light pools: warm night light without lights",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "Each firefly casts a soft warm pool on the ground under it: one additive disc per firefly (one instanced draw), radius and brightness following the firefly's height and its own blink, colour warmer than the firefly (amber against lime), so the night gathers around small lamps instead of being one even moonlit wash. No light sources, no shadow passes. Colour adds but alpha is never written, so the transparent desktop window cannot turn opaque under a pool; no pool is drawn where there is no ground. Ships with a fix for the fireflies themselves: their point size assumed a perspective camera, and from the orthographic World Camera's 72 m stand-off they were drawn about 2 px wide — invisible in every habitat since ADR 0038.",
+      "tags": ["night", "warm-light", "fireflies", "additive", "orthographic", "per-habitat", "transparent-window"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/render/ambient.ts",
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "content/scenes/forest-glade.json",
+          "content/palette.json"
+        ],
+        "usage": "Add scene.atmosphere.night.pool {radius, strength, color}. Omit it for no pools. The firefly size fix is shared by all habitats."
+      },
+      "parameters": [
+        { "name": "night.pool.radius", "where": "scene.atmosphere", "note": "0.6 m" },
+        { "name": "night.pool.strength", "where": "scene.atmosphere", "note": "1.1" },
+        { "name": "night.pool.color", "where": "scene.atmosphere", "note": "glade_firefly_pool #FFB85C" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/night-light-before-after.png",
+        "reports/production/art-creature/night-original-reel/night-original-reel.webm",
+        "reports/production/art-creature/night-new-reel/night-new-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "Firefly size on screen, default view (ortho camera 72 m away)",
+          "before": "0.24 × 540 / 72 ≈ 1.8 px",
+          "after": "0.24 m × p11 0.196 × 300 ≈ 14 px glow",
+          "method": "art-creature-film.mjs result.fireflies, real Electron"
+        },
+        {
+          "metric": "Frame rate at night after a 25 s recording (High, Standard window)",
+          "before": "59.52 fps, 206 calls, 1.88 M tris, GPU P50 7.55 ms",
+          "after": "59.66 fps, 206 calls, 1.88 M tris, GPU P50 7.15 ms",
+          "method": "art-creature-film.mjs --perf --hour=21, --original vs new on the same build"
+        },
+        {
+          "metric": "Opaque near-black pixels on the transparent window at night",
+          "before": "a dark blob off the island edge (first pool build)",
+          "after": "0",
+          "method": "overview.png alpha scan"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "pools light the ground only, not creatures or props",
+        "fireflies wander the whole island, not clustered around the tree or the pond",
+        "Forest Glade pools only; the firefly size fix changes every habitat at night"
+      ],
+      "decision": "0059-glade-firefly-light-pools.md"
+    },
+    "body-form-signature": {
+      "title": "Body-form signatures: one flourish and one tempo per family",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "Personality you can see. Before, the seven body forms differed in gait and (in the trial profile only) in how often they chose behaviours, which a player cannot read; every family greeted, was petted and idled with the same gestures at the same speed. Now each body form has a short signature (2–3 existing clips plus its own emote) and a gesture tempo (Pipkin brisk 1.2×, Nimbus dreamy 0.75×). A `signature` step plays it in the friend greeting, petting, greeting the camera and, sometimes, while idling; a step's `else` keeps the shared gestures for any body form without one. No new clips, rigs or art.",
+      "tags": ["personality", "creature", "gesture", "tempo", "behaviour", "per-family"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "content/creatures/curlet.behavior.json",
+          "src/core/brain.ts",
+          "src/world/agent.ts",
+          "src/core/schema.ts",
+          "src/core/validate.ts"
+        ],
+        "usage": "behavior.signatures[family] = {label, tempo, steps}; put {\"do\":\"signature\",\"else\":[...]} where a body form should be itself."
+      },
+      "parameters": [
+        { "name": "curlet", "where": "behavior.signatures", "note": "Gardener 1.0×: sniff, dew, curl_wiggle" },
+        { "name": "pipkin", "where": "behavior.signatures", "note": "Explorer 1.2×: exclaim, peek, look_around" },
+        { "name": "puddlim", "where": "behavior.signatures", "note": "Water Lover 0.9×: bubble, splash, giggle" },
+        {
+          "name": "cinderpuff",
+          "where": "behavior.signatures",
+          "note": "Comforter 0.8×: heart, curl_wiggle, stillness"
+        },
+        { "name": "nimbus", "where": "behavior.signatures", "note": "Dreamer 0.75×: star, stargaze, stillness" },
+        { "name": "noctule", "where": "behavior.signatures", "note": "Night Wanderer 1.1×: peek, sparkle, giggle" },
+        { "name": "grubbin", "where": "behavior.signatures", "note": "Treasure Finder 0.85×: sniff, question, observe" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/personality-before-after.png",
+        "reports/production/art-creature/sig-before-reel/sig-before-reel.webm",
+        "reports/production/art-creature/sig-after-reel/sig-after-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "Gestures when Curlet, Pipkin and Puddlim meet (first 4 s)",
+          "before": "curlet greet→giggle, pipkin greet, all at 1.0×",
+          "after": "curlet sniff→curl_wiggle 1.0×, pipkin peek→look_around 1.2×, puddlim splash→giggle 0.9×",
+          "method": "art-creature-film.mjs result.actions, --nosig vs new, same build and save"
+        },
+        {
+          "metric": "Frame rate over a 40 s recording (High, Standard window)",
+          "before": "59.54 fps, GPU P50 6.98 ms",
+          "after": "60.01 fps, GPU P50 6.70 ms",
+          "method": "art-creature-film.mjs --perf"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "reuses the shared clip library: no new motion is authored, so Cinderpuff and Curlet share curl_wiggle",
+        "only Curlet, Pipkin and Puddlim were filmed (the Glade trial roster); the other four are checked by tests only",
+        "tempo speeds every one-shot gesture of the body form, including reactions that are not part of the signature"
+      ],
+      "decision": "0060-body-form-signatures.md"
+    },
+    "dawn-ground-mist": {
+      "title": "Dawn ground mist in the world shader",
+      "category": "lighting-shadows-ao",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "A low mist that belongs to the hour: it gathers before sunrise, is thickest just after it and burns off by mid-morning. It is computed in the shared world shader after lighting, so it adds no pass, no draw call and no transparency on the desktop window. Its density falls off exponentially with height above the land's typical ground level, it is broken into slowly drifting patches by two octaves of value noise, and the tile sides below ground level stay clear so the island keeps its edge. It is lit at runtime by the same sky and sun as the ground (blue-grey before sunrise, warmer after it) and thins in rain or snow. It is off in neutral-light portraits.",
+      "tags": ["mist", "fog", "dawn", "time-of-day", "world-shader", "per-habitat"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/render/materials.ts",
+          "src/world/world.ts",
+          "src/core/atmosphere.ts",
+          "src/core/schema.ts",
+          "content/scenes/forest-glade.json",
+          "content/palette.json"
+        ],
+        "usage": "scene.atmosphere.mist {color, density, height, scale, drift, hours:[start, peak, end]}. Omit it for none."
+      },
+      "parameters": [
+        { "name": "mist.density", "where": "scene.atmosphere", "note": "0.75" },
+        { "name": "mist.height", "where": "scene.atmosphere", "note": "0.35 m" },
+        { "name": "mist.scale", "where": "scene.atmosphere", "note": "0.65 /m patches" },
+        { "name": "mist.drift", "where": "scene.atmosphere", "note": "0.06 m/s" },
+        { "name": "mist.hours", "where": "scene.atmosphere", "note": "4.4 → 6.4 → 9.2" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/dawn-mist-before-after.png",
+        "reports/production/art-creature/mist-reel-before/mist-reel-before.webm",
+        "reports/production/art-creature/mist-reel/mist-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "Dawn timelapse 04:48→09:24 over 30 s (High, Standard window)",
+          "before": "60.00 fps, 251 calls, 1.907 M tris, GPU P50 4.67 ms",
+          "after": "59.99 fps, 253 calls, 1.910 M tris, GPU P50 4.66 ms",
+          "method": "art-creature-film.mjs --sweep --perf, --nomist vs new on the same build (calls/tris vary with the creatures and sun-shaft state)"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "the pond does not take the mist (water has its own shader)",
+        "one ground level per island: on a stepped island, raised tiles would get thinner mist",
+        "Forest Glade only"
+      ],
+      "decision": "0063-glade-dawn-mist.md"
+    },
+    "storm-flash-and-rainbow": {
+      "title": "Storm flash, delayed thunder and the rainbow after a shower",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "From learning video V48 ('7 weather effects'). In heavy rain, lightning strikes at irregular intervals: a quick double flicker of the whole scene's exposure, then thunder a beat later (0.7–1.6 s, the strike's distance). The thunder is a synthesized low rumble, silent unless sound is on, and a `thunder` stimulus makes every awake friend startle and look up (a sleeping one sleeps through it). Rain also brings the ground mist in. When a real shower ends in daylight, a soft rainbow (one half-ring, pastel hue ramp, faded feet, normal alpha so it is see-through on the transparent window, no depth write) fades in behind the island, holds and fades away; rain returning or the sun setting clears it. Pure seeded `WeatherMoments` drives it; nothing allocates per frame.",
+      "tags": ["weather", "storm", "lightning", "thunder", "rainbow", "rain-mist", "creature-reaction", "per-habitat"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/weatherMoments.ts",
+          "src/render/rainbow.ts",
+          "src/render/surfaceAudio.ts",
+          "src/world/world.ts",
+          "src/core/schema.ts",
+          "content/creatures/curlet.behavior.json",
+          "content/scenes/forest-glade.json"
+        ],
+        "usage": "scene.atmosphere.weather {storm {minRain, every, thunderDelay, flash}, rainbow {afterRain, fadeIn, hold, fadeOut, opacity, radius}}; scene.atmosphere.mist.rain for rain mist."
+      },
+      "parameters": [
+        { "name": "storm.minRain", "where": "scene.atmosphere.weather", "note": "0.6" },
+        { "name": "storm.every", "where": "scene.atmosphere.weather", "note": "7–16 s at full rain" },
+        { "name": "storm.flash", "where": "scene.atmosphere.weather", "note": "exposure ×2.6 at the peak" },
+        { "name": "rainbow.opacity", "where": "scene.atmosphere.weather", "note": "0.45" },
+        { "name": "mist.rain", "where": "scene.atmosphere", "note": "0.45" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/weather-water-before-after.png",
+        "reports/production/art-creature/storm-after-reel/storm-after-reel.webm",
+        "reports/production/art-creature/shower-after-reel/shower-after-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "30 s of heavy rain (0.9) at 15:00",
+          "before": "0 strikes, 0 startles, 60.02 fps",
+          "after": "2 strikes, 2 thunder claps, 4 friend startles, 60.03 fps",
+          "method": "art-creature-film.mjs --rain=0.9 --perf, --noweather vs new"
+        },
+        {
+          "metric": "Shower 0.8 that stops after 8 s (32 s run)",
+          "before": "no rainbow, 59.99 fps",
+          "after": "rainbow at full strength by the end, 60.04 fps",
+          "method": "art-creature-film.mjs --rain=0.8 --clear-at=8 --perf"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "the rainbow stands over the desktop behind the island (the window is transparent): it is see-through, but it is outside the island",
+        "no lightning bolt is drawn, only the flash",
+        "hail and the heatwave shimmer from the video are not built (backlog)",
+        "Forest Glade only"
+      ],
+      "decision": "0064-video-techniques-weather-water.md"
+    },
+    "moving-lake-cells": {
+      "title": "Moving lake: drifting cell outlines on still water",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-18",
+      "summary": "From learning video V36 ('moving water lake'). Still water read as a flat pale fill. An opt-in layer in the existing water shader draws the bright outlines between moving Voronoi cells (F2 − F1), with each cell centre wobbling on its own phase so the lines slide and re-knit. A second finer octave adds detail. The whole pattern turns slowly about the pond centre (a rigid lazy eddy, so it never winds up), lightly noise-warped, in the foam colour; the cell bodies dip slightly darker so the lines read. It is faded at the shore foam and in the deep middle. Forest Glade also turns on the existing caustics (0.25) and warm reflection sheen (0.18). Strength 0 = unchanged, and no new program or pass is added.",
+      "tags": ["water", "lake", "pond", "stylized", "voronoi", "animation", "per-habitat"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/render/water.ts",
+          "src/render/terrain.ts",
+          "src/core/schema.ts",
+          "content/scenes/forest-glade.json"
+        ],
+        "usage": "scene.atmosphere.water.drift {strength, scale (cells/m), speed, swirl (rad/s)}. A luminous current can use the existing depth and crest terms to emit light even in shadow."
+      },
+      "parameters": [
+        { "name": "drift.strength", "where": "scene.atmosphere.water", "note": "0.6" },
+        { "name": "drift.scale", "where": "scene.atmosphere.water", "note": "3.2 cells/m" },
+        { "name": "drift.speed", "where": "scene.atmosphere.water", "note": "0.7" },
+        { "name": "drift.swirl", "where": "scene.atmosphere.water", "note": "0.06 rad/s" },
+        {
+          "name": "atmosphere.water.radiance",
+          "where": "content/scenes/ember-valley.json",
+          "note": "Optional emission in the lit water shader. Omit to keep unlit emission off."
+        }
+      ],
+      "evidence": [
+        "reports/production/art-creature/weather-water-before-after.png",
+        "reports/production/art-creature/pond-before-reel/pond-before-reel.webm",
+        "reports/production/art-creature/pond-after-reel/pond-after-reel.webm",
+        "reports/production/living-gardens/gardens.jpg"
+      ],
+      "measured": [
+        {
+          "metric": "Frame rate with the pond on screen (storm/shower runs, High, Standard window)",
+          "before": "59.99–60.02 fps",
+          "after": "60.03–60.04 fps",
+          "method": "art-creature-film.mjs --perf"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "the Glade water colours themselves are unchanged (still pale)",
+        "Forest Glade only"
+      ],
+      "decision": "0064-video-techniques-weather-water.md"
+    },
+    "visible-breeze": {
+      "title": "Wind you can feel: swinging trees, air streaks, bracing friends",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "The shared wind field already moved the grass and flowers, but nothing else showed it: the owner tree's mesh wind was off in the game (and mis-scaled for meshes stored in source units, so even when on, the crown barely moved), and bushes swayed only 0.02. Four layers now run on the same field, for one habitat (`scene.atmosphere.breeze`):\n- **Trees and bushes:** the tree's mesh wind is switched on with a gain (motion only; the owner model and its look are untouched). Its height is measured against the object's real scale (×1/metersPerSourceUnit). Bushes get a multiplier on the slow plant class.\n- **Air streaks:** up to N thin ribbon trails ride each gust downwind and make one lazy loop-the-loop. They are born only while a gust blows and only over land; one instanced draw with the path computed in the vertex shader, normal alpha and no depth write.\n- **Friends:** they lean into a gust hitting the face, brace sideways against one from the side, and flutter their leaf, curl, ears and tail. Their eyes narrow facing into it. This is added on top of the animator's pose and restored after presentation. A new `gust` stimulus triggers the shared `brace_gust` reaction: face the wind, hold, then shake off, sneeze or bounce.\n- **Sound:** a soft looped wind swell follows the gust envelope, but only when game sound is on.",
+      "tags": ["wind", "gust", "trees", "bushes", "streaks", "creature-reaction", "audio", "per-habitat"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/render/windStreaks.ts",
+          "src/render/impostor.ts",
+          "src/render/visual.ts",
+          "src/world/agent.ts",
+          "src/world/world.ts",
+          "src/render/surfaceAudio.ts",
+          "src/core/schema.ts",
+          "content/scenes/forest-glade.json",
+          "content/creatures/curlet.behavior.json"
+        ],
+        "usage": "scene.atmosphere.breeze {trees {gain}, bushes, streaks {count, color, opacity, width, length, curl, height, travel, life}, creatures {lean, roll, flutter, squint}, sound}."
+      },
+      "parameters": [
+        { "name": "trees.gain", "where": "scene.atmosphere.breeze", "note": "10" },
+        { "name": "bushes", "where": "scene.atmosphere.breeze", "note": "4× the slow plant class" },
+        {
+          "name": "streaks.count",
+          "where": "scene.atmosphere.breeze",
+          "note": "6, life 2.8 s, travel 4.2 m, loop 0.22 m"
+        },
+        {
+          "name": "creatures",
+          "where": "scene.atmosphere.breeze",
+          "note": "lean 10°, roll 7°, flutter 16°, squint 0.6"
+        },
+        { "name": "sound", "where": "scene.atmosphere.breeze", "note": "0.6" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/wind-before-after.png",
+        "reports/production/art-creature/breeze-before-reel/breeze-before-reel.webm",
+        "reports/production/art-creature/breeze-after-reel/breeze-after-reel.webm",
+        "reports/production/art-creature/breeze-close-reel/breeze-close-reel.webm"
+      ],
+      "measured": [
+        {
+          "metric": "Tree crown swing in a gust (centroid x, 400 px wide view, 8 s)",
+          "before": "2.3 px (light drift only)",
+          "after": "10.3 px swing downwind and back",
+          "method": "art-creature-film.mjs --gust=30 --wide --frames, --nobreeze vs new"
+        },
+        {
+          "metric": "Friends reacting to 4 gusts (3 friends)",
+          "before": "no gust stimulus",
+          "after": "9 heard, 2 noticed (others busy, reacting or the chance roll)",
+          "method": "perceived.brace_gust counters"
+        },
+        {
+          "metric": "Frame rate, gust every 8 s, 24 s",
+          "before": "60.00 fps, 255 calls, GPU 5.64 ms",
+          "after": "60.06 fps, 255 calls, GPU 5.39 ms",
+          "method": "art-creature-film.mjs --perf"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "the tree shadow (separate shadow mesh) does not sway with the crown",
+        "a streak can drift a little past the island edge over the desktop (see-through)",
+        "the wind sound was not recorded in the evidence (sound is off in the harness)",
+        "the shared mesh-wind scale fix also changes the Studio hybrid-panel wind preview (it was mis-scaled there too)",
+        "Forest Glade only"
+      ],
+      "decision": "0065-wind-you-can-feel.md"
+    },
+    "anticipation-double-take": {
+      "title": "Double-take before acting: anticipation that reads as thought",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "A cold start (stimulus → clip) reads as robotic. A 1.15 s authored beat before the action — blink, eyes snap wide, recoil-and-stretch, then a curious head tilt — makes the creature look like it noticed and thought. Every channel returns to rest so it chains into the next clip; each body form plays it at its own tempo. It is a surprise, so it must stay occasional: always-on it played 1.5 times per friend per minute in Forest Glade; gated (leaf 0.3, butterfly 0.5) it plays 0.5.",
+      "tags": ["anticipation", "timing", "creature-personality", "expression"],
+      "sources": [],
+      "implementation": {
+        "files": ["content/creatures/curlet.anim.json", "content/creatures/curlet.behavior.json"],
+        "usage": "Wrap { do: 'anim', clip: 'double_take' } in a chance step after the face step of a reaction to something unexpected; never on a behaviour the creature chose."
+      },
+      "parameters": [
+        {
+          "name": "clips.double_take",
+          "where": "content/creatures/curlet.anim.json",
+          "note": "eyeOpen 0.25→1.28, squash +0.07→−0.13, lean −9°, roll 11° tilt"
+        }
+      ],
+      "evidence": [
+        "reports/production/art-creature/living-world-samples.png",
+        "reports/production/art-creature/live-take/result.json",
+        "reports/production/art-creature/live-take-before/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "Leaf landing near a friend (close camera)",
+          "before": "turns, question mark, sniffs (live-take-before)",
+          "after": "turns, double-take with wide eyes and tilt, then sniffs",
+          "method": "art-creature-film.mjs --live=take --frames"
+        },
+        {
+          "metric": "Double-takes per friend per minute (Forest Glade, 2.7 min, no staged events)",
+          "before": "1.5 (always on)",
+          "after": "0.5 (gated)",
+          "method": "art-creature-film.mjs live-soak-glade 160, counted from the action log"
+        },
+        {
+          "metric": "Frame rate (High, Standard window, 600 frames)",
+          "before": "60.04 fps, 223 calls, GPU P50 6.9 ms",
+          "after": "60.03 fps, 222 calls, GPU P50 6.3 ms",
+          "method": "art-creature-film.mjs --perf vs --perf --nolive (same build, one run each)"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "creature behaviour is shared: applies to every habitat",
+        "one window size, one machine",
+        "frequency measured in Forest Glade only"
+      ],
+      "decision": "0068-living-world-samples.md"
+    },
+    "shared-attention-follow": {
+      "title": "Joint attention: friends follow each other's look",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "When one friend's reaction to a small world event starts, each awake friend within a radius gets a delayed 'shared' stimulus at the same point (0.35-0.8 s later) and answers in its own way (a glance, a double-take, or a question mark and its own flourish); a curious one walks over. A friend too busy still glances. The cue that the world is shared, and timing that never fires in unison.",
+      "tags": ["social", "timing", "joint-attention", "stimulus"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/world/agent.ts",
+          "content/creatures/curlet.behavior.json",
+          "content/creatures/curlet.anim.json"
+        ],
+        "usage": "behavior.living.shared {stimuli, radius, delay} plus a reaction listening for 'shared' (follow_gaze). 'shared' must not be in shared.stimuli (no cascade)."
+      },
+      "parameters": [
+        {
+          "name": "living.shared",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "stimuli leaf/petal/butterfly/snow_release/gust_leaf, radius 2.6 m, delay 0.35-0.8 s"
+        }
+      ],
+      "evidence": [
+        "reports/production/art-creature/living-world-samples.png",
+        "reports/production/art-creature/live-take/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "A leaf noticed by Pipkin",
+          "before": "other friends ignore it (live-take-before)",
+          "after": "Puddlim double-takes 0.7 s later and comes over",
+          "method": "art-creature-film.mjs --live=take --follow-reactor=notice_leaf"
+        },
+        {
+          "metric": "Frame rate (High, Standard window, 600 frames)",
+          "before": "60.04 fps, 223 calls, GPU P50 6.9 ms",
+          "after": "60.03 fps, 222 calls, GPU P50 6.3 ms",
+          "method": "art-creature-film.mjs --perf vs --perf --nolive (same build, one run each)"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "creature behaviour is shared: applies to every habitat",
+        "one window size, one machine"
+      ],
+      "decision": "0068-living-world-samples.md"
+    },
+    "cursor-eye-contact": {
+      "title": "Cursor eye contact, return greeting and a petting melt",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "The cursor's point on the diorama is a gaze target at the lowest priority (under every scripted look, never while walking, asleep or hopping); held off to one side the body turns. On the friend itself it means the player, so the friend looks at the camera. A return after a while away is a 'cursor' stimulus for the nearest free friend; hover-to-pet plays an authored melt (lean in, eyes ^ ^, blush, nuzzle).",
+      "tags": ["player", "cursor", "gaze", "touch", "expression"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/world/agent.ts",
+          "content/creatures/curlet.behavior.json",
+          "content/creatures/curlet.anim.json",
+          "src/desktop/main.ts",
+          "src/studio/viewport.ts"
+        ],
+        "usage": "Hosts call world.setCursor(point|null) on pointer move/leave; behavior.living.cursor {radius, greetAfter}; reaction greet_cursor; pet steps use clip melt."
+      },
+      "parameters": [
+        {
+          "name": "living.cursor",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "radius 1.6 m, greetAfter 20 s"
+        },
+        { "name": "clips.melt", "where": "content/creatures/curlet.anim.json", "note": "2.6 s, heart at 0.9 s" }
+      ],
+      "evidence": [
+        "reports/production/art-creature/living-world-samples.png",
+        "reports/production/art-creature/live-cursor/result.json",
+        "reports/production/art-creature/live-cursor-before/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "Real mouse near and on Curlet",
+          "before": "0 frames of eye contact; pet plays the flourish",
+          "after": "160-290 frames of eye contact, return greeting, pet melts",
+          "method": "art-creature-film.mjs --live=cursor vs --nolive"
+        },
+        {
+          "metric": "Frame rate (High, Standard window, 600 frames)",
+          "before": "60.04 fps, 223 calls, GPU P50 6.9 ms",
+          "after": "60.03 fps, 222 calls, GPU P50 6.3 ms",
+          "method": "art-creature-film.mjs --perf vs --perf --nolive (same build, one run each)"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "creature behaviour is shared: applies to every habitat",
+        "one window size, one machine",
+        "a cursor on the island anywhere keeps it 'present': only leaving the window counts as away",
+        "the existing pick can give the pet to the friend nearer the camera when two overlap on screen"
+      ],
+      "decision": "0068-living-world-samples.md"
+    },
+    "world-moment-wonder": {
+      "title": "World moments the creatures share: rainbow wonder and golden-hour sunset",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-18",
+      "summary": "A rainbow or the golden hour is a once-only world stimulus: each friend gets it a moment apart, and a friend busy at that instant is retried every 0.5 s (only when blocked, never after a declined roll, so the authored chance holds). The look target is staged three-quarters toward the viewer so the gasp or the soft smile stays readable.",
+      "tags": ["mood", "weather", "staging", "timing"],
+      "sources": [],
+      "implementation": {
+        "files": [
+          "src/core/schema.ts",
+          "src/world/world.ts",
+          "src/world/agent.ts",
+          "content/creatures/curlet.behavior.json",
+          "content/creatures/curlet.anim.json"
+        ],
+        "usage": "behavior.living {rainbow, sunsetLabel, staging} plus reactions listening for 'rainbow' (wonder_rainbow) and 'sunset' (watch_sunset)."
+      },
+      "parameters": [
+        { "name": "living.rainbow", "where": "content/creatures/curlet.behavior.json", "note": "0.35 visibility" },
+        {
+          "name": "living.sunsetLabel",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "'Golden hour' time key"
+        },
+        {
+          "name": "living.staging",
+          "where": "content/creatures/curlet.behavior.json",
+          "note": "0.4 of the turn kept toward the viewer"
+        }
+      ],
+      "evidence": [
+        "reports/production/art-creature/living-world-samples.png",
+        "reports/production/art-creature/live-rainbow/result.json",
+        "reports/production/art-creature/live-sunset/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "Friends reacting to the rainbow (3 friends)",
+          "before": "0 (no stimulus)",
+          "after": "3 of 3 gasp, 0.5-3.3 s apart (1 of 3 before busy-retry)",
+          "method": "art-creature-film.mjs --live=rainbow"
+        },
+        {
+          "metric": "Friends pausing at the golden hour",
+          "before": "0",
+          "after": "2 of 3 (chance 0.7)",
+          "method": "art-creature-film.mjs --live=sunset"
+        },
+        {
+          "metric": "Frame rate (High, Standard window, 600 frames)",
+          "before": "60.04 fps, 223 calls, GPU P50 6.9 ms",
+          "after": "60.03 fps, 222 calls, GPU P50 6.3 ms",
+          "method": "art-creature-film.mjs --perf vs --perf --nolive (same build, one run each)"
+        }
+      ],
+      "limitations": [
+        "Agent review only: Human Art Approval pending",
+        "creature behaviour is shared: applies to every habitat",
+        "one window size, one machine",
+        "the close camera cannot frame the rainbow and the faces together"
+      ],
+      "decision": "0068-living-world-samples.md"
+    },
+    "connected-fluid-bodies": {
+      "title": "Connected fluid bodies: merged lakes, joined banks, runtime waterfall sheets and closed lava pools",
+      "category": "water-wind-vfx",
+      "status": "trial",
+      "version": 2,
+      "updated": "2026-12-19",
+      "summary": "Adjacent compatible water tiles merge into one body: each shared side with matching water spans opens by one bank cell, the surface and banks are regenerated from the resolved cells, and the tile seams are closed so the lake reads as one water plane. Closed lava pools join the same way on one level, with one continuous world-space molten surface. A one-level step between joined water becomes a waterfall: the shared waterfall material over the seam. Fish lanes can cross the seams of one body.",
+      "tags": ["water", "lake", "river", "waterfall", "lava", "fish", "seams", "connected"],
+      "sources": [
+        {
+          "name": "Dioramates tile resolver, water and terrain modules (first-party)",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/fluidBodies.ts",
+          "src/core/tiles.ts",
+          "src/render/terrain.ts",
+          "src/render/waterfall.ts",
+          "src/render/lava.ts",
+          "src/render/marine.ts",
+          "src/world/world.ts",
+          "tools/evidence/water-network-e2e.mjs",
+          "content/palette.json",
+          "content/tiles.json",
+          "tests/fluidBodies.test.ts"
+        ],
+        "usage": "resolveTiles() joins fluid sides through connectFluidTiles (per tile: effective cells, edges and a fluid record per side). fluidBodies(tiles) gives the bodies. Terrain builds a single water plane for corner-joined tiles and four bank bands for corners. buildFallSheets(tiles, content, params) builds waterfall sheets; buildFishLanesForBodies(bodies, count, seed) lays fish across bodies; buildLavaSurface(lavaRect(cells, n, cs), y) builds lava. Only the code w joins; lava joins are not implemented."
+      },
+      "parameters": [
+        {
+          "name": "BANK_SLOT_MARGIN",
+          "where": "src/core/fluidBodies.ts",
+          "note": "0.25: an occupied slot on the bank strip refuses the join"
+        },
+        {
+          "name": "MAX_OPEN_SIDES",
+          "where": "src/core/fluidBodies.ts",
+          "note": "2: a tile may open at most two sides (straight channel or corner)"
+        },
+        {
+          "name": "SWIM_MARGIN",
+          "where": "src/render/marine.ts",
+          "note": "0.16 m: fish orbits keep this margin from the shore of their body"
+        },
+        {
+          "name": "waterDepth / levelHeight",
+          "where": "standards.tile",
+          "note": "a waterfall drop is one level (0.25 m)"
+        }
+      ],
+      "evidence": [
+        "reports/production/water-network/03-lake-2x2.png",
+        "reports/production/water-network/05-river-spring-stream-pond.png",
+        "reports/production/water-network/06-lava-pool-beside-pond.png",
+        "reports/production/water-network/07-lava-pair-merge.png",
+        "reports/production/water-network/08-lava-2x2.png",
+        "reports/production/water-network/09-waterfall-level-step-zoom.png",
+        "reports/production/water-network/coral-lagoon/03-lake-2x2.png",
+        "reports/production/water-network/result.json",
+        "reports/production/water-network/coral-lagoon/result.json"
+      ],
+      "measured": [
+        {
+          "metric": "Frame rate, draw calls and triangles on isolated arrangements (Electron, Standard window, per-step result.json)",
+          "before": "not measured (no A/B)",
+          "after": "59.87-59.99 fps; 23-50 draw calls; 21k-73k triangles on the test arrangements only",
+          "method": "tools/evidence/water-network-e2e.mjs (rAF over 2 s; renderer.info.render); not an A/B, not a full habitat"
+        }
+      ],
+      "limitations": [
+        "Trial only: no human visual approval, no human art review; nothing approved",
+        "Lava joins only on one level; a lava level step is refused. Lava waterfalls, lava flow and lava fish or debris are not implemented",
+        "Lava colours (core, hot glow, crust, basalt bed) are palette entries in group hazard: the hot glow is flagged accent, the crust is lifted to OKLCH L 0.30 to meet the palette floor, and the Thai lava pool name needs native review",
+        "The connected-seam waterfall is 0.25 m tall: a clear read only at close range",
+        "Fish across bodies: verified live in coral-lagoon (6 of 6 fish visited two tiles of one body in 6 s); not tracked over longer periods",
+        "No A/B comparison for the connected-body path; the per-step numbers are not a full-habitat budget",
+        "Existing habitats: the seven scenes with corner-open tiles are straight channels (checked before lava), so their corner-cap branch is not used; npm run check re-verifies the habitat invariants"
+      ],
+      "decision": "0078-connected-fluid-bodies.md"
+    },
+    "core-volume-face-projection": {
+      "title": "Core body scaling and surface-aligned faces",
+      "category": "creature-expression-animation",
+      "status": "trial",
+      "version": 1,
+      "updated": "2026-12-19",
+      "summary": "Uniformly scale each family from the cube root of its core bounding volume. Place authored facial pieces on the body surface with shared proportions, retain closed-eye designs, and attach animation to the resulting holders.",
+      "tags": ["creature", "scale", "face", "surface", "designer-toy"],
+      "sources": [
+        { "name": "Dioramates shared creature rigs and designer-toy standards", "license": "n/a", "use": "first-party" }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/creatureDesign.ts",
+          "src/render/creatureFaceDesign.ts",
+          "src/render/variantRig.ts",
+          "src/core/families.ts",
+          "src/studio/panels/creatureStandards.ts"
+        ],
+        "usage": "Set families.design and each family.design in content/creatures/families.json. Use Creature Standards in Lab to compare authored and standardized views."
+      },
+      "parameters": [
+        {
+          "name": "Core and face ratios",
+          "where": "families.design and families.families.<id>.design",
+          "note": "Core dimensions exclude appendages. Eye line and optional mouth drop accommodate each body shape."
+        }
+      ],
+      "evidence": [
+        "reports/production/creature-standards/standard-front-01.png",
+        "reports/production/creature-standards/standard-three-quarter-06.png"
+      ],
+      "measured": [],
+      "limitations": [
+        "Bounding volume approximates perceived mass. Existing painted blush remains in source textures.",
+        "Closed-eye and mouth designs retain their authored shapes. Human art review remains pending."
+      ],
+      "decision": "0080-creature-body-and-face-standards.md"
+    },
+    "locked-camera-habitat-composition": {
+      "title": "Landmark placement for the locked gameplay camera",
+      "category": "vegetation-placement",
+      "status": "trial",
+      "version": 4,
+      "updated": "2026-12-19",
+      "summary": "Review individual landmark orientations against prior placements, connected approaches, flow and ground contact. Keep successful views and tile ownership.",
+      "tags": ["composition", "camera", "landmarks", "modular", "placement"],
+      "sources": [
+        {
+          "name": "Dioramates environment composition skill and shared placement resolver",
+          "license": "n/a",
+          "use": "first-party"
+        }
+      ],
+      "implementation": {
+        "files": [
+          "src/core/tiles.ts",
+          "src/core/placement.ts",
+          "src/world/player.ts",
+          "src/studio/collection/habitatPreview.ts",
+          "tools/visual-direction/capture.mjs",
+          "content/scenes/forgotten-hollow.json",
+          "content/scenes/ember-valley.json",
+          "tools/visual-direction/functional-refinement.mjs",
+          "tests/habitatFunctionalOrientation.test.ts",
+          "tools/visual-direction/facade-audit.mjs",
+          "tools/visual-direction/facade-report.mjs",
+          "src/core/sceneOps.ts",
+          "src/core/fluidBodies.ts",
+          "tools/visual-direction/tile-ownership-audit.ts",
+          "tools/visual-direction/tile-ownership-proof.mjs",
+          "tools/visual-direction/tile-ownership-lifecycle.mjs",
+          "tests/tileOwnership.test.ts",
+          "tools/visual-direction/tile-ownership-studio.mjs",
+          "tools/visual-direction/tile-ownership-ui.mjs",
+          "tools/visual-direction/tile-ownership-report.mjs"
+        ],
+        "usage": "Compare historical placements with the current scene before changing individual slots. Preserve successful views, natural flow, bridge spans and accessible approaches. Check shared navigation, ground contact and tile ownership, then inspect matched gameplay captures and the live Lab Studio view."
+      },
+      "parameters": [
+        {
+          "name": "Slot rotation and offset",
+          "where": "content/scenes/*.json → tiles[].slots",
+          "note": "Tile-local orientation and translation travel with the tile when the player rotates or moves it."
+        },
+        {
+          "name": "Functional orientation",
+          "where": "content/scenes/*.json and content/tiles.json",
+          "note": "A waterfall pours along its authored local +Z. The tile flow and bridge span determine the valid orientation."
+        }
+      ],
+      "evidence": [
+        "reports/production/habitat-camera/index.html",
+        "reports/production/habitat-camera/before",
+        "reports/production/habitat-camera/after",
+        "reports/production/habitat-camera/before-mini",
+        "reports/production/habitat-camera/after-mini",
+        "reports/production/habitat-camera/studio",
+        "reports/production/habitat-camera/modular",
+        "reports/production/habitat-camera/placement-audit.json",
+        "reports/production/habitat-camera/placement-refinement.json",
+        "reports/production/habitat-function/index.html",
+        "reports/production/habitat-function/selection.json",
+        "reports/production/habitat-function/studio",
+        "reports/production/habitat-function/before",
+        "reports/production/habitat-function/after",
+        "reports/production/habitat-facades/index.html",
+        "reports/production/habitat-facades/selection.json",
+        "reports/production/habitat-facades/placement-audit.json",
+        "reports/production/habitat-facades/before",
+        "reports/production/habitat-facades/after",
+        "reports/production/habitat-facades/studio",
+        "reports/production/tile-ownership/index.html",
+        "reports/production/tile-ownership/changes.json",
+        "reports/production/tile-ownership/audit.json",
+        "reports/production/tile-ownership/tiles",
+        "reports/production/tile-ownership/lifecycle",
+        "reports/production/tile-ownership/studio",
+        "reports/production/tile-ownership/before",
+        "reports/production/tile-ownership/after",
+        "reports/production/tile-ownership/ui"
+      ],
+      "measured": [
+        {
+          "metric": "Matched gameplay-camera habitat pairs",
+          "before": "20 registered habitats captured from the local main baseline",
+          "after": "20 revised habitats captured with the same camera framing, tile counts and object counts",
+          "method": "tools/visual-direction/report.mjs verifies capture hashes, dimensions, camera framing and scene counts against both manifests."
+        },
+        {
+          "metric": "Functional orientation review",
+          "before": "The camera pass rotated nine falls away from their authored flow and changed the orientations of entrances.",
+          "after": "Nine falls follow their receiving channels again. Nineteen entrance approaches were revised across the catalog.",
+          "method": "The functional orientation tests check flow, bridge spans and connected entrance samples. The matched gameplay captures cover every registered habitat."
+        },
+        {
+          "metric": "Targeted orientation review",
+          "before": "20 integrated habitats with the functional orientation pass",
+          "after": "Three shelter slots corrected; 17 habitats retained, including Forgotten Hollow and Ember Valley",
+          "method": "Matched locked-camera Electron captures, historical transform comparison, shared physical audits and creature route tests. Trials in Moonbell Springs, Sakura Retreat and Autumn Hollow turned entrances away from their paths. The Fantasy Tea Garden trial obscured the gazebo."
+        },
+        {
+          "metric": "Tile ownership and targeted orientation",
+          "before": "Three shelter backs faced the gameplay camera and three shelter footprints were concentrated across tile seams.",
+          "after": "Six targeted changes retained the other 14 habitats and all original asset proportions. All nine authored waterfall directions meet water.",
+          "method": "Shared spatial and navigation audit, matched Electron gameplay and tile captures, and an isolated gacha lifecycle in the desktop runtime."
+        }
+      ],
+      "limitations": [
+        "Trial pending human art review. The checks establish framing and physical constraints. Visual choices remain subjective.",
+        "Freely arranged tiles may face away from the authored view. Existing gardens retain saved tile positions.",
+        "A camera-facing trial can obscure adjacent landmarks or block a physical route. Reject those trials and retain the previous placement when no safe improvement is found."
+      ],
+      "decision": "0084-tile-ownership-and-functional-orientation.md"
     }
   },
   "research": {

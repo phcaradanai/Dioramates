@@ -174,3 +174,39 @@ history, including excluded assets and history). For the lightweight workflow th
 - All five remaining non-main branches (art candidates, rejected M06, research R&D) were archived externally and retired; R&D learning knowledge was curated into main's Technique Library/docs/tooling without importing its experimental shader. Full archive refs/bundle hashes/restore instructions: `docs/consolidation/RECOVERY.md`, `docs/consolidation/20261216-single-main-final.md`, and `C:\Users\phcar\Dioramates-recovery\20261216-1828-final-single-main\archive\RESTORATION.md`.
 - Policy and 200 MiB target/exclusion rules were **not changed** by the final cleanup. The refreshed manifest after final docs/R&D edits is `publishing/asset-manifest.json`; its hash and exact included/excluded byte counts are recorded in the external publication receipt `20261216-1828-final-single-main\logs\publish-final-dryrun.json` / `FINAL-STATE.txt`.
 - The final committed local `main` was published only through `node tools/repo/publish.ts --push --authorized --confirm-public` after a clean-tree `--dry-run --json` passed (blockers0, within target, secret scan pass, forbidden/LFS0, exclusions unchanged). Exact final local commit, remote commit, tree, snapshotDigest and clone/content verification are stored in the external checkpoint (`logs\publish-final-push.json`, `verify\publish-clone-final\`, `FINAL-STATE.txt`) **instead of creating any tracked post-publication documentation commit**, so the published snapshot's `PUBLISH-SOURCE.json.sourceCommit` equals final local `main` HEAD. Local full history, recovery refs/bundles, review packs and owner assets were never pushed and repository visibility/storage stayed unchanged.
+
+## 2026-12-20 lightweight snapshot budget and path-rule correction
+
+- **Why:** a direct `git push` of the full production checkout is always rejected as non-fast-forward. The remote
+  `main` is the separate lightweight history: on 2026-12-16 it was `f7290b31…`, published from local `main`
+  `d6fc8ae6…`. The production checkout remains the source of truth and is never pushed directly or force-pushed.
+- **Audit result before correction:** the first read-only `npm run repo:publish` for current local `main` blocked on
+  untracked preview artifacts, a stale asset manifest, the manifest itself exceeding the 10 MiB per-file threshold
+  (10.60 MiB), an over-target 213.52 MiB candidate (13.52 MiB above the unchanged 200 MiB target), and a
+  `generated-output` filename regex that treated source/docs directories named `release` as build output.
+- **Publication selection (thresholds unchanged):** `publishing/policy.json` gained
+  `reportExcludeBinaryExtensions`. Screenshots, renders, contact sheets, recordings and other binary attachments under
+  `reports/` are generated evidence and stay local-only even inside selected report prefixes. Stale binary entries were
+  removed from `reportIncludeFiles`; Markdown reports and selected numeric/text records remain publishable. The
+  public runtime-asset rule is unchanged: every runtime file under `public/assets/` at or below 10 MiB, including the newly tracked
+  `public/assets/environment/tree-lab/tree_birch.runtime.glb`, stays in the lightweight snapshot. The 10 MiB review
+  threshold, 100 MiB hard limit and 200 MiB target were not raised or lowered.
+- **Manifest format:** `tools/repo/manifest.ts` now serialises each asset entry as one compact JSON line while keeping
+  top-level metadata readable. It is still one deterministic JSON document with the same fields, entries, hashes and
+  restore semantics; removing per-field pretty-print whitespace keeps it under the per-file review threshold as the
+  excluded asset store grows and makes diffs one-asset-per-line. Regenerate with `npm run assets:manifest`, review, and
+  commit the refreshed manifest with policy or excluded-asset changes.
+- **Filename guard:** the `generated-output` rule blocks only the repository-root `release/` directory (plus
+  `node_modules/`, `dist/` and `tmp/`), so tracked source/docs such as `tools/release/`, `docs/release/` and selected
+  release reports are not mistaken for build output. Credential, save/profile, archive and other forbidden-path checks
+  are unchanged. Evidence is recorded in `tests/repoPublishing.test.ts`.
+- **Authorization:** an audited publication is still an explicit, separate owner action through
+  `npm run repo:publish -- --push --authorized --confirm-public`; dry-run itself never pushes. Exact receipts for each
+  run live outside Git under the timestamped `C:\Users\phcar\Dioramates-recovery\<timestamp>-pre-publish\` checkpoint.
+- **Post-correction audit (2026-12-20, before the task-branch commit):** the candidate was **2,381 project files +
+  generated `PUBLISH-SOURCE.json` = 2,382 files / 207,652,295 B (198.03 MiB)**, leaving 2,062,905 B of headroom below
+  the unchanged 209,715,200 B target. Largest included file was the 10,414,728 B `tree_v4.runtime.glb`; the refreshed
+  manifest was 9,459,288 B. Forbidden paths 0, LFS filters 0, unclassified excluded 0; secret scan PASS (2,210 text
+  files / 23.48 MiB scanned, 171 binary files skipped, 0 blockers, 638 reviewed PII warnings: 631 local-user paths and 7
+  emails). The only remaining audit blockers at that moment were the intentionally uncommitted task branch and its dirty
+  tree. The final clean-`main` audit and push receipts are kept in the external checkpoint.

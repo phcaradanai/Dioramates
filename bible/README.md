@@ -4,9 +4,9 @@ The Master Bible is the single source of truth for what Pocket Biomes looks like
 built and how it is allowed to change. Humans read it here. The same standards exist as machine config in
 `content/*.json`, validated by `src/core/schema.ts`, and that is what the Studio and the desktop window run.
 
-> **Status, plainly:** nothing is approved yet. Every standard in these chapters is **provisional** until a
-> human approves it in the Studio (Review & Approval). Until then it is the best current proposal, not a
-> rule to defend. The table below shows the live status of every content section.
+> **Status:** The generated section tables show the current content status. Native creature variants also
+> carry their own approval metadata. Human approval is established through the Studio review record.
+> The [current registry](../docs/production/CONTENT_REGISTRY.md) distinguishes runtime placement from art status.
 
 ## The five rules
 
@@ -56,6 +56,7 @@ version.
 | 14 | [Production Toolchain](14-production-toolchain.md) | Local setup, disposable fixtures, diagnostics, composition and specialist routing |
 | 15 | [Physical World](15-physical-world.md) | Shared collision, route planning, support surfaces, movement and contact |
 | 16 | [World Architecture, Camera & Performance Philosophy](16-world-architecture-camera-performance.md) | One persistent living world, modular world capacity and chunks, fixed orthographic camera and free navigation, adaptive runtime, desktop power, provisional targets |
+| 17 | [Visual Direction: The Living Collectible Diorama](17-visual-direction-living-diorama.md) | Proposed visual quality standard (pending human approval): six pillars, Sakura Retreat as benchmark, light identities, signature living effects per habitat, motion and cost rules |
 
 Decisions that shaped the foundation are recorded as short ADRs in [decisions/](decisions/README.md).
 
@@ -73,17 +74,17 @@ The approved snapshot stays the standard until a newer version is approved.
 | `materials` | `content/materials.json` | [03-geometry-material-color.md](03-geometry-material-color.md) | provisional | 1 |
 | `tiles` | `content/tiles.json` | [04-tiles-objects.md](04-tiles-objects.md) | provisional | 1 |
 | `objects` | `content/objects.json` | [04-tiles-objects.md](04-tiles-objects.md) | provisional | 1 |
-| `scene` | `content/scenes/forest-glade.json` | [04-tiles-objects.md](04-tiles-objects.md) | provisional | 4 |
+| `scene` | `content/scenes/forest-glade.json` | [04-tiles-objects.md](04-tiles-objects.md) | provisional | 5 |
 | `creature` | `content/creatures/curlet.json` | [05-creature-identity-behavior.md](05-creature-identity-behavior.md) | candidate | 3 |
 | `animation` | `content/creatures/curlet.anim.json` | [06-motion-animation-vfx.md](06-motion-animation-vfx.md) | candidate | 1 |
 | `behavior` | `content/creatures/curlet.behavior.json` | [05-creature-identity-behavior.md](05-creature-identity-behavior.md) | candidate | 1 |
 | `environment` | `content/environment.json` | [07-lighting-camera-environment.md](07-lighting-camera-environment.md) | provisional | 1 |
 | `economy` | `content/economy.json` | [08-economy-rarity-gacha.md](08-economy-rarity-gacha.md) | provisional | 2 |
 | `collection` | `content/collection.json` | [08-economy-rarity-gacha.md](08-economy-rarity-gacha.md) | provisional | 1 |
-| `families` | `content/creatures/families.json` | [05-creature-identity-behavior.md](05-creature-identity-behavior.md) | provisional | 1 |
+| `families` | `content/creatures/families.json` | [05-creature-identity-behavior.md](05-creature-identity-behavior.md) | provisional | 2 |
 | `desktop` | `content/desktop.json` | [09-ux-ui-desktop.md](09-ux-ui-desktop.md) | provisional | 1 |
-| `techniques` | `content/techniques.json` | [11-technique-library.md](11-technique-library.md) | provisional | 1 |
-| `skills` | `content/skills.json` | [13-hybrid-pipeline-and-skills.md](13-hybrid-pipeline-and-skills.md) | provisional | 1 |
+| `techniques` | `content/techniques.json` | [11-technique-library.md](11-technique-library.md) | provisional | 4 |
+| `skills` | `content/skills.json` | [13-hybrid-pipeline-and-skills.md](13-hybrid-pipeline-and-skills.md) | provisional | 3 |
 <!-- bible:end status-table -->
 
 ## How a standard changes
@@ -115,6 +116,8 @@ The approved snapshot stays the standard until a newer version is approved.
 | `src/render/` | Three.js builders (materials, terrain, props, creature, water, sky, lighting, effects, ambient) |
 | `src/world/` | `PocketWorld` and `CreatureAgent`, the one runtime |
 | `src/studio/`, `src/desktop/`, `electron/` | The Studio, the desktop page and the desktop shell |
+| `locales/`, `src/i18n/`, `electron/i18n.cjs` | Thai (ไทย) + English localization: feature/domain catalogs, canonical locale config, pure typed engine, content key helpers/validation, shell loader |
+| `docs/localization/` | [Localization Standard](../docs/localization/LOCALIZATION_STANDARD.md), [Thai glossary](../docs/localization/GLOSSARY.md), review, rendered visual + performance evidence |
 | `tools/` | CLIs: validate, format, schema and Bible generation, content I/O, skill registry (`skills.ts`) |
 | `reports/` | Measured results: soak tests, desktop performance, hot-reload end-to-end |
 
@@ -130,3 +133,20 @@ The approved snapshot stays the standard until a newer version is approved.
 - **Candidate:** a proposed change with screenshots waiting for a human decision.
 - **Golden Reference:** an approved screenshot that defines the target look; new content is judged against it.
 - **Dewdrop:** the passive currency (chapter 08).
+- **Locale, catalog, key, fallback:** a locale is a supported language tag (`th-TH`, `en-US`); catalogs are flat
+  key→message JSON files grouped by feature/domain under `locales/<locale>/`; keys are stable semantic identifiers
+  (`creature.curlet.name`), never translated text; fallback goes requested locale → English → a safe friendly
+  sentence, never a raw key (ADR 0069, [Localization Standard](../docs/localization/LOCALIZATION_STANDARD.md)).
+- **Player progression is sacred:** everything a player earned, chose, collected, arranged or wrote lives only in the
+  versioned player-data envelope under `%APPDATA%\Dioramates` (never in the application/install/repository directory),
+  with stable IDs, atomic writes, bounded rotating backups, ordered grant-free schema migrations, explicit recovery and
+  player-controlled export/import. Installer, update and future-content work must preserve it. See the permanent
+  [Save and Release Standard](../docs/persistence/SAVE_AND_RELEASE_STANDARD.md), [architecture](../docs/persistence/ARCHITECTURE.md),
+  [ADR 0070](decisions/0070-persistence-release-architecture.md), ch. 08 progression rules, ch. 09 About/tray/update UX and
+  ch. 10 Definition of Done. A **save schema version** (currently 5), **application SemVer** (currently 0.2.0) and
+  **content catalog digest** are independent. The digest is computed from the current content tree by
+  `electron/app-info.cjs`; only package.json owns app version.
+  Portable backups are strict save-only containers, not cloud sync or tamper-proof storage; online update checking is
+  implemented but unconfigured until a real hosted/signed release feed exists; manual NSIS installer updates are the
+  supported update path.
+

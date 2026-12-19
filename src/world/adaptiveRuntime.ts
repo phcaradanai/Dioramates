@@ -155,6 +155,14 @@ export class AdaptiveRuntime {
     this.report = this.emptyReport('habitat');
   }
 
+  /** Quality changes rebuild scatter without replacing the prop or tile meshes.
+   * Keep the original caster flags even if Low or overview has suppressed every live caster.
+   */
+  refreshScatter(): void {
+    this.scatterSignature = '';
+    this.densitySignature = '';
+  }
+
   /** Called once per frame before agents update: sets AI activity and effective particle/vegetation budgets. */
   beforeUpdate(_dt: number): void {
     if (!this.attached) return;

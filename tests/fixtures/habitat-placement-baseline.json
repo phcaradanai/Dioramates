@@ -1,0 +1,174 @@
+{
+  "sourceCommit": "4da34910f9ceb84e1e2584635fd9438450292f66",
+  "habitats": {
+    "forest-glade": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "OPEN_SPACE:meadow_west."
+      ]
+    },
+    "moonbell-springs": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "sakura-retreat": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "autumn-hollow": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "coral-lagoon": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "frostveil-village": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "sunbloom-desert": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "forgotten-hollow": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [
+        "anchor hush_witchs_cottage.nw.observe has no walkable cell nearby"
+      ],
+      "spatial": [
+        "OPEN_SPACE:hush_old_watch_tree.",
+        "STRUCTURE_CLEARANCE:hush_old_watch_tree.c"
+      ]
+    },
+    "oasis-ruins-sanctuary": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [
+        "anchor jade_acacia_rise.c.insect-perch_0 has no walkable cell nearby",
+        "anchor jade_acacia_rise.c.rain-drip_0 has no walkable cell nearby",
+        "anchor jade_palm_court.c.leaf-fall_0 has no walkable cell nearby",
+        "anchor jade_palm_court.c.rain-drip_0 has no walkable cell nearby",
+        "anchor jade_palm_court.c.snow-cap_0 has no walkable cell nearby"
+      ],
+      "spatial": [
+        "DENSITY:jade_acacia_rise.",
+        "SCALE_DOMINANCE:jade_acacia_rise.c",
+        "STRUCTURE_CLEARANCE:jade_acacia_rise.c"
+      ]
+    },
+    "countryside-waterfall-village": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "STRUCTURE_CLEARANCE:mill_pine_corner.c"
+      ]
+    },
+    "fantasy-tea-garden": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "frostland-kingdom": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "pastel-french-garden": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [
+        "anchor rose_lilac_parterre.sw.observe has no walkable cell nearby"
+      ],
+      "spatial": []
+    },
+    "golden-oasis": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "DENSITY:dune_acacia_shade.",
+        "SCALE_DOMINANCE:dune_acacia_shade.c",
+        "STRUCTURE_CLEARANCE:dune_saguaro_ridge.c"
+      ]
+    },
+    "enchanted-twilight-forest": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": []
+    },
+    "mossy-sanctuary": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "DENSITY:fern_sacred_grove.",
+        "OPEN_SPACE:fern_sacred_grove.",
+        "SCALE_DOMINANCE:fern_sacred_grove.c",
+        "STRUCTURE_CLEARANCE:fern_sacred_grove.c"
+      ]
+    },
+    "ember-valley": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [
+        "anchor forge_cinder_tree.c.leaf-fall_0 has no walkable cell nearby",
+        "anchor forge_cinder_tree.c.snow-cap_0 has no walkable cell nearby",
+        "anchor forge_coal_bed.c.leaf-fall_0 has no walkable cell nearby",
+        "anchor forge_coal_bed.c.snow-cap_0 has no walkable cell nearby"
+      ],
+      "spatial": [
+        "OPEN_SPACE:forge_cinder_tree.",
+        "OPEN_SPACE:forge_coal_bed."
+      ]
+    },
+    "alien-lunar-garden": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "OPEN_SPACE:luna_spore_tree."
+      ]
+    },
+    "clockwork-botanical-garden": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [],
+      "spatial": [
+        "OPEN_SPACE:brass_clockmakers_tree."
+      ]
+    },
+    "crystal-cavern": {
+      "islands": 0,
+      "isolatedCells": 0,
+      "unreachable": [
+        "anchor geode_amethyst_tree.c.insect-perch_0 has no walkable cell nearby",
+        "anchor geode_amethyst_tree.c.leaf-fall_0 has no walkable cell nearby",
+        "anchor geode_amethyst_tree.c.rain-drip_0 has no walkable cell nearby",
+        "anchor geode_amethyst_tree.c.snow-cap_0 has no walkable cell nearby"
+      ],
+      "spatial": [
+        "OPEN_SPACE:geode_amethyst_tree."
+      ]
+    }
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "oasis-ruins-sanctuary",
+    "title": "Oasis Ruins Sanctuary",
+    "version": 3,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.oasis-ruins-sanctuary.name",
+  "label": "Oasis Ruins Sanctuary",
+  "seed": 320,
+  "tiles": [
+    {
+      "id": "jade_jade_spring",
+      "nameKey": "place.jade_jade_spring.name",
+      "type": "spring_source",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "n": { "object": "spring_waterfall", "variant": "mossy", "rot": 0, "scale": 1, "offset": [0, 0.05] },
+        "e": { "object": "sun_succulent_rosette", "variant": "classic", "rot": 20, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_palm_court",
+      "nameKey": "place.jade_palm_court.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "hybrid_tree_coconut",
+          "variant": "original",
+          "rot": 45,
+          "scale": 0.88,
+          "offset": [-0.12, -0.12]
+        },
+        "nw": { "object": "flower_patch", "variant": "pink", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "sun_succulent_rosette", "variant": "classic", "rot": 40, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_acacia_rise",
+      "nameKey": "place.jade_acacia_rise.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "hybrid_tree_acacia",
+          "variant": "original",
+          "rot": 45,
+          "scale": 0.86,
+          "offset": [0.15, -0.15]
+        },
+        "sw": { "object": "sun_cactus_round", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_processional_bridge",
+      "nameKey": "place.jade_processional_bridge.name",
+      "type": "stream_straight",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "vermilion_bridge", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "e": { "object": "sun_sandstone_column", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, -0.35] }
+      }
+    },
+    {
+      "id": "jade_broken_colonnade",
+      "nameKey": "place.jade_broken_colonnade.name",
+      "type": "path_end",
+      "x": 1,
+      "z": 1,
+      "rot": 1,
+      "level": 0,
+      "slots": {
+        "n": { "object": "sun_sandstone_column", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "s": { "object": "sun_sandstone_column", "variant": "classic", "rot": 30, "scale": 0.8, "offset": [0, 0] },
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_sun_archive",
+      "nameKey": "place.jade_sun_archive.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "sun_sun_temple", "variant": "classic", "rot": 10, "scale": 0.96, "offset": [-0.1, -0.1] },
+        "se": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_votive_pool",
+      "nameKey": "place.jade_votive_pool.name",
+      "type": "pond_inlet",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "lily_pads", "variant": "pink", "rot": 25, "scale": 0.85, "offset": [0, 0] },
+        "s": { "object": "sun_oasis_reeds", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0.1] }
+      }
+    },
+    {
+      "id": "jade_water_garden",
+      "nameKey": "place.jade_water_garden.name",
+      "type": "path_end",
+      "x": 2,
+      "z": 1,
+      "rot": 3,
+      "level": 0,
+      "slots": {
+        "n": { "object": "sun_sandstone_column", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "s": { "object": "sun_sandstone_column", "variant": "classic", "rot": 0, "scale": 0.75, "offset": [0, 0] },
+        "e": { "object": "sun_oasis_reeds", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "jade_sandstone_door",
+      "nameKey": "place.jade_sandstone_door.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "garland_arch", "variant": "classic", "rot": 35, "scale": 1, "offset": [0, 0] },
+        "sw": { "object": "sun_desert_bloom", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "ne": { "object": "sun_saguaro_small", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "mint", "name": "Sprig", "spawnTile": "jade_broken_colonnade" }
+  ],
+  "ambient": { "butterflies": 3, "fireflies": 7, "birds": 1, "clouds": 2 },
+  "scatterDensity": 0.31,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_coconut",
+      "role": "Palm Court",
+      "source": "assets/models_mesh/trees/tree_coconut_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_coconut.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Tropical Palm Tree (primary), authored greens kept."
+    },
+    {
+      "object": "hybrid_tree_acacia",
+      "role": "Acacia Rise",
+      "source": "assets/models_mesh/trees/tree_acacia_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_acacia.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Stylized Low-Poly Acacia Tree (secondary)."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "summer",
+    "startHour": 9.2,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 226,
+          "sunElevation": 48,
+          "sunColor": "jade_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "jade_sky",
+          "hemiGround": "jade_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 220,
+          "sunElevation": 36,
+          "sunColor": "jade_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "jade_sky",
+          "hemiGround": "jade_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 192,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.55,
+          "shadowIntensity": 0.45,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 188,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.6,
+          "shadowIntensity": 0.85,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 200,
+          "sunElevation": 34,
+          "sunColor": "jade_sun",
+          "sunIntensity": 3.2,
+          "shadowIntensity": 0.95,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 222,
+          "sunElevation": 56,
+          "sunColor": "jade_sun",
+          "sunIntensity": 3.5,
+          "shadowIntensity": 1,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 236,
+          "sunElevation": 34,
+          "sunColor": "jade_sun",
+          "sunIntensity": 3.4,
+          "shadowIntensity": 0.92,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 246,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 3.6,
+          "shadowIntensity": 0.9,
+          "hemiSky": "jade_sky",
+          "hemiGround": "glade_hemi_golden_ground",
+          "hemiIntensity": 1.11,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 252,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.9,
+          "shadowIntensity": 0.78,
+          "hemiSky": "jade_sky",
+          "hemiGround": "glade_hemi_sunset_ground",
+          "hemiIntensity": 1.17,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 254,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.9,
+          "shadowIntensity": 0.45,
+          "hemiSky": "jade_sky",
+          "hemiGround": "hemi_dusk_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 234,
+          "sunElevation": 30,
+          "sunColor": "jade_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "jade_sky",
+          "hemiGround": "jade_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 226,
+          "sunElevation": 48,
+          "sunColor": "jade_sky",
+          "sunIntensity": 0.7,
+          "shadowIntensity": 0.6,
+          "hemiSky": "jade_sky",
+          "hemiGround": "jade_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "jade_sun", "strength": 0.075 },
+      "nightGrade": { "color": "jade_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.16, "cool": "jade_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "jade_petal" } },
+    "mist": {
+      "color": "jade_sky",
+      "density": 0.23,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.14
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 4 },
+      "bushes": 2,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.18, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "jade_surf",
+      "deep": "jade_deep",
+      "foam": "jade_sun",
+      "opacity": 0.91,
+      "roughness": 0.14,
+      "envIntensity": 1.07,
+      "reflectionColor": "jade_sky",
+      "reflectionStrength": 0.29,
+      "waveSpeed": 0.83,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.35,
+      "causticTint": "jade_sun",
+      "drift": { "strength": 0.32, "scale": 3.2, "speed": 0.63, "swirl": 0.06 }
+    },
+    "marine": { "fish": 2, "speed": 0.65, "colors": ["sun_flower_gold", "sun_flower_peach"] },
+    "floating": { "initial": 0, "ambientMax": 0, "shoreRate": 0 }
+  }
+}

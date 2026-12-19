@@ -73,6 +73,10 @@ export class Brain {
   cooldowns = new Map<string, number>();
   reactionCooldowns = new Map<string, number>();
   history: string[] = [];
+  /** Individual lean per behaviour id (personality, continuation 17). Empty = the authored weights unchanged. */
+  bias: Record<string, number> = {};
+  /** This body form's flourish (behavior.signatures[family].steps); a `signature` step plays it, or its `else`. */
+  signature: StepT[] | null = null;
   sleeping = false;
   paused = false;
   time = 0;
@@ -128,7 +132,7 @@ export class Brain {
       const s = b.score;
       let score = s.base + (s.fatigue ?? 0) * (1 - n.energy) + (s.energy ?? 0) * n.energy + (s.curiosity ?? 0) * n.curiosity + (s.joy ?? 0) * n.joy;
       score += night ? (s.night ?? 0) : (s.day ?? 0);
-      score *= b.weight;
+      score *= b.weight * (this.bias[id] ?? 1);
       const recent = this.history.indexOf(id);
       if (recent >= 0) score *= 1 - this.def.selection.repeatPenalty * (1 - recent / Math.max(1, this.def.selection.historySize));
       rows.push({ id, label: b.label, score, p: 0, available: !reason, reason });
@@ -145,6 +149,14 @@ export class Brain {
     return rows;
   }
 
+  /** Drop whatever it is doing and stay quiet for a while (a celebration calls the friends together). */
+  interrupt(holdSeconds: number): void {
+    this.current = null;
+    this.resume = null;
+    this.sleeping = false;
+    this.gapUntil = this.time + holdSeconds;
+  }
+
   force(id: string): void {
     if (!this.def.behaviors[id]) return;
     this.forced = id;
@@ -156,6 +168,15 @@ export class Brain {
   /** Hold off choosing the next behaviour for this long (Studio captures, tests). */
   holdOff(seconds: number): void {
     this.gapUntil = this.time + seconds;
+  }
+
+  prefersRest(threshold: number): boolean {
+    return this.needs.energy < threshold || (this.bias.rest_in_shade ?? 1) > (this.bias.tail_chase ?? 1);
+  }
+
+  /** Queue a coda below the current stack. Interrupting or failing the action discards it too. */
+  continueWith(steps: StepT[]): void {
+    if (steps.length) this.current?.stack.unshift({ steps, i: 0 });
   }
 
   /** Player interaction. Returns true if the reaction started. */
@@ -175,6 +196,11 @@ export class Brain {
     }
     host.stop();
     this.current = { kind: 'reaction', id: name, mode: wasSleeping && r.sleeping ? 'sleep' : 'active', priority: r.priority, stack: [{ steps, i: 0 }], step: null, wait: 0, elapsed: 0, loopsLeft: 0, started: this.time };
+    const company = this.def.living?.company;
+    if (!wasSleeping && name === 'pet' && company) {
+      const quiet = this.prefersRest(company.tired);
+      this.continueWith(quiet ? company.quietTouch : company.playfulTouch);
+    }
     this.note(`reaction: ${name}${wasSleeping ? ' (asleep)' : ''}`);
     this.onChange(this.current);
     return true;
@@ -319,6 +345,11 @@ export class Brain {
       case 'special':
         cur.wait = host.special(step.name, step.duration);
         return true;
+      case 'signature': {
+        const steps = this.signature ?? step.else;
+        if (steps?.length) cur.stack.push({ steps, i: 0 });
+        return true;
+      }
     }
   }
 

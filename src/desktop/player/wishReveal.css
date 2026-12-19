@@ -1,0 +1,161 @@
+/* Capsule choreography in the player overlay. The garden remains visible around the effect. */
+#pb-ui .pb-wish-fx {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  --wish-glow: 38%;
+  --wish-radius: 328px;
+}
+#pb-ui .pb-wish-fx[data-tier="rare"] { --wish-glow: 53%; --wish-radius: 366px; }
+#pb-ui .pb-wish-fx[data-tier="epic"] { --wish-glow: 63%; --wish-radius: 400px; }
+#pb-ui .pb-wish-fx[data-tier="legendary"] { --wish-glow: 74%; --wish-radius: 428px; }
+#pb-ui .pb-wish-halo, #pb-ui .pb-wish-orbit, #pb-ui .pb-wish-shell { grid-area: 1 / 1; }
+#pb-ui .pb-wish-halo {
+  width: min(var(--wish-radius), 100%);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fff5dc 6%, color-mix(in srgb, var(--pb-r) var(--wish-glow), transparent) 38%, transparent 100%);
+  animation: pb-wish-gather var(--wish-rise) ease-out both;
+}
+#pb-ui .pb-wish-orbit {
+  width: 148px;
+  height: 148px;
+  border: 1px solid color-mix(in srgb, var(--pb-r) 65%, white);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pb-r) 52%, transparent), inset 0 0 9px #fff8;
+}
+#pb-ui .pb-wish-fx[data-phase="hold"] .pb-wish-orbit { animation: pb-wish-contract var(--wish-hold) ease-out both; }
+#pb-ui .pb-wish-fx[data-phase="open"] .pb-wish-orbit { animation: pb-wish-wave var(--wish-settle) cubic-bezier(.2,.72,.35,1) both; }
+#pb-ui .pb-wish-fx[data-phase="open"] .pb-wish-halo { animation: pb-wish-release var(--wish-settle) ease-out both; }
+
+#pb-ui .pb-wish-shell {
+  position: relative;
+  width: 104px;
+  height: 102px;
+  --wish-top: #e2eecb;
+  --wish-base: #65957e;
+  --wish-shape: 44% / 42%;
+  filter: drop-shadow(0 10px 10px #44352255);
+  animation: pb-wish-lift var(--wish-rise) both;
+}
+#pb-ui .pb-wish-shell.style { --wish-top: #f5d9eb; --wish-base: #a37caa; }
+#pb-ui .pb-wish-shell.creature {
+  width: 78px;
+  height: 98px;
+  --wish-top: #f7e7c3;
+  --wish-base: #bf9770;
+  --wish-shape: 50% / 59% 59% 41% 41%;
+}
+#pb-ui .pb-wish-half {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--wish-shape);
+  border: 1px solid #fff7;
+  background:
+    radial-gradient(ellipse at 28% 22%, #fff9 0%, transparent 46%),
+    linear-gradient(145deg, var(--wish-top), var(--wish-base) 86%);
+  box-shadow: inset 0 -10px 15px #432d412e;
+}
+#pb-ui .pb-wish-half.top { clip-path: inset(0 0 50%); }
+#pb-ui .pb-wish-half.bottom { clip-path: inset(50% 0 0); }
+#pb-ui .pb-wish-seam {
+  position: absolute;
+  inset: 49% 2% auto;
+  height: 3px;
+  border-radius: 100%;
+  background: #563b463c;
+}
+#pb-ui .pb-wish-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid #fff8;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fff8e0, var(--wish-top));
+  box-shadow: 1px 1px 3px #493a4255;
+}
+#pb-ui .pb-wish-fx[data-phase="hold"] .pb-wish-seam {
+  background: #fff8dc;
+  box-shadow: 0 0 12px 4px var(--pb-r);
+  animation: pb-wish-seam var(--wish-hold) ease-out both;
+}
+#pb-ui .pb-wish-fx[data-phase="open"] :is(.pb-wish-seam, .pb-wish-stamp) { opacity: 0; }
+#pb-ui .pb-wish-fx[data-phase="open"] .pb-wish-half.top { animation: pb-wish-open-top var(--wish-settle) ease-out both; }
+#pb-ui .pb-wish-fx[data-phase="open"] .pb-wish-half.bottom { animation: pb-wish-open-bottom var(--wish-settle) ease-out both; }
+#pb-ui .pb-wish-fx .pb-shard {
+  width: 9px;
+  height: 6px;
+  border-radius: 60% 30%;
+  background: color-mix(in srgb, var(--pb-r) 68%, #fff4d4);
+  animation-duration: var(--wish-settle);
+}
+#pb-ui .pb-wish-fx .pb-shard:nth-of-type(even) { border-radius: 2px; background: #fff3c8; }
+
+#pb-ui .pb-hatchcard.pb-wishcard {
+  position: relative;
+  isolation: isolate;
+  width: min(292px, calc(100% - 32px));
+  padding: 16px;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--pb-r) 42%, #fff7e6);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 23%, color-mix(in srgb, var(--pb-r) 23%, #fff8e9), #fff9ed 72%);
+  box-shadow: 0 12px 30px #3c281941, inset 0 0 0 3px #fff8;
+  animation: pb-wish-arrive 360ms cubic-bezier(.2,.85,.27,1.2) both;
+}
+#pb-ui .pb-wishcard:is([data-tier="rare"], [data-tier="epic"], [data-tier="legendary"]) {
+  box-shadow: 0 12px 30px #3c281941, 0 0 26px color-mix(in srgb, var(--pb-r) 38%, transparent), inset 0 0 0 3px #fff8;
+}
+#pb-ui .pb-wishcard .pb-moment-label { padding: 0; background: none; box-shadow: none; border: 0; }
+#pb-ui .pb-wishcard .pb-moment-art { max-width: 100%; margin: 0; }
+#pb-ui .pb-wishcard.is-instant, #pb-ui .pb-wishcard.is-instant * { animation: none !important; }
+#pb-ui .pb-wishcard .pb-wish-preview { position: absolute; inset: 0; margin: auto; width: 42px; height: 42px; color: #986682; }
+#pb-ui .pb-wishcard .pb-portrait.ready .pb-wish-preview { display: none; }
+#pb-ui .pb-reveal:has(.pb-wish-fx) .pb-reveal-skip {
+  z-index: 1;
+  inset: auto auto max(82px, 17%) 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes pb-wish-lift {
+  0% { transform: translateY(10px) scale(.85); opacity: 0; }
+  24% { transform: translateY(1px) rotate(-5deg); opacity: 1; }
+  44% { transform: translateY(-3px) rotate(6deg); }
+  60% { transform: translateY(-5px) rotate(-9deg); }
+  75% { transform: translateY(-8px) rotate(11deg) scale(1.02, .98); }
+  87% { transform: translateY(-10px) rotate(-7deg) scale(1.05, .97); }
+  100% { transform: translateY(-8px) scale(1.04); }
+}
+@keyframes pb-wish-gather { from { opacity: 0; transform: scale(.72); } to { opacity: .85; transform: scale(1); } }
+@keyframes pb-wish-seam { from { opacity: .42; transform: scaleX(.45); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes pb-wish-contract { from { opacity: .12; transform: scale(1.28); } to { opacity: .87; transform: scale(.79); } }
+@keyframes pb-wish-wave { from { opacity: .87; transform: scale(.79); } to { opacity: 0; transform: scale(2.18); } }
+@keyframes pb-wish-release { from { opacity: .85; transform: scale(1); } to { opacity: 0; transform: scale(1.34); } }
+@keyframes pb-wish-open-top {
+  0% { transform: translateY(0) rotate(0); }
+  28% { transform: translate(-27px, -55px) rotate(-24deg); opacity: 1; }
+  100% { transform: translate(-74px, -9px) rotate(-49deg); opacity: 0; }
+}
+@keyframes pb-wish-open-bottom {
+  0% { transform: translateY(0) rotate(0); }
+  28% { transform: translate(29px, 25px) rotate(23deg); opacity: 1; }
+  100% { transform: translate(68px, 65px) rotate(47deg); opacity: 0; }
+}
+@keyframes pb-wish-arrive {
+  0% { opacity: 0; transform: translateY(10px) scale(.87); }
+  64% { opacity: 1; transform: translateY(-3px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  #pb-ui .pb-wish-fx { display: none; }
+}
+@media (forced-colors: active) {
+  #pb-ui .pb-hatchcard.pb-wishcard { background: Canvas; border-color: CanvasText; color: CanvasText; }
+}

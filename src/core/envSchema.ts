@@ -130,7 +130,7 @@ export const GROUND_SURFACE_DEFAULT = {
   splashGap: [0.16, 0.05] as [number, number],
   look: {
     dampDark: 0.52, gloss: 0.34, rippleStrength: 0.45, snowNormal: 0.9, snowShade: 0.2, slopeCut: [0.5, 0.86] as [number, number],
-    puddleTint: 0.28, puddleMix: 0.85, puddleEdge: 0.05, puddleRough: 0.14, trackScale: 2.0,
+    puddleTint: 0.28, puddleMix: 0.85, puddleEdge: 0.05, puddleRough: 0.14, trackScale: 2.0, trackOpacity: 1,
     snowTrackScale: 3.2, snowTrackPit: 0.72, snowTrackMound: 0.8, snowTrackOpacity: 0.82,
     snowCatch: [0.3, 0.8] as [number, number], snowBlue: 0.28, snowBury: 0.11, snowTip: 0.75,
   },
@@ -161,6 +161,7 @@ export const GroundSurfaceSchema = z.object({
       puddleEdge: z.number().min(0.01).max(0.3).describe('Depth band above the threshold over which the puddle edge fades in: small = ragged puddle, large = clean sheet'),
       puddleRough: Unit.describe('Roughness of a full puddle (low = the sky reflects in it)'),
       trackScale: z.number().min(0.5).max(8).describe('Size of a wet or muddy footprint glyph against the true contact radius, so prints stay readable at diorama scale'),
+      trackOpacity: Unit.default(1).describe('Opacity of a bare-soil, wet or muddy footprint glyph (snow prints keep snowTrackOpacity): low values keep resting spots from reading as a dark mud disc'),
       snowTrackScale: z.number().min(0.5).max(8).describe('Size of a snow footprint glyph against its (landing-compressed) contact radius, so prints read at diorama scale'),
       snowTrackPit: Unit.describe('Darkness of the blue-shaded pit inside a snow footprint'),
       snowTrackMound: Unit.describe('How much brighter than the surrounding cover the displaced snow rim reads on its lit flank'),

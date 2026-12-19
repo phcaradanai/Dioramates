@@ -56,6 +56,7 @@
       "steps": [
         { "do": "goto", "target": "poi", "tag": "observe" },
         { "do": "face", "target": "poi" },
+        { "do": "wait", "min": 0.3, "max": 0.6, "idle": "still" },
         { "do": "anim", "clip": "observe" },
         { "do": "needs", "curiosity": -0.35, "joy": 0.08 },
         { "do": "chance", "p": 0.25, "then": [{ "do": "anim", "clip": "happy_bounce" }] }
@@ -230,7 +231,8 @@
       "mode": "rest",
       "steps": [
         { "do": "wait", "min": 4, "max": 10, "idle": "look" },
-        { "do": "chance", "p": 0.3, "then": [{ "do": "anim", "clip": "look_around" }] }
+        { "do": "chance", "p": 0.3, "then": [{ "do": "anim", "clip": "look_around" }] },
+        { "do": "chance", "p": 0.25, "then": [{ "do": "signature" }] }
       ]
     },
     "greet_camera": {
@@ -243,6 +245,7 @@
       "steps": [
         { "do": "face", "target": "camera" },
         { "do": "anim", "clip": "greet" },
+        { "do": "signature" },
         { "do": "wait", "min": 1, "max": 2, "idle": "look" }
       ]
     },
@@ -288,12 +291,13 @@
       "sleeping": [{ "do": "anim", "clip": "peek" }]
     },
     "pet": {
-      "description": "The cursor rests on Curlet for a moment.",
+      "description": "The cursor rests on the friend for a moment: it leans into your hand and melts — eyes closed, blushing, nuzzling — and sometimes answers with its own flourish.",
       "cooldown": 8,
       "priority": 2,
       "steps": [
         { "do": "face", "target": "camera" },
-        { "do": "anim", "clip": "curl_wiggle" },
+        { "do": "anim", "clip": "melt" },
+        { "do": "chance", "p": 0.5, "then": [{ "do": "signature", "else": [{ "do": "anim", "clip": "curl_wiggle" }] }] },
         { "do": "needs", "joy": 0.1 }
       ],
       "sleeping": [{ "do": "emote", "kind": "heart" }]
@@ -333,6 +337,7 @@
       },
       "steps": [
         { "do": "face", "target": "stimulus" },
+        { "do": "chance", "p": 0.3, "then": [{ "do": "anim", "clip": "double_take" }] },
         { "do": "emote", "kind": "question" },
         { "do": "wait", "min": 0.5, "max": 1.1, "idle": "look" },
         {
@@ -597,10 +602,527 @@
       },
       "steps": [
         { "do": "face", "target": "stimulus" },
+        { "do": "chance", "p": 0.5, "then": [{ "do": "anim", "clip": "double_take" }] },
         { "do": "emote", "kind": "question" },
         { "do": "anim", "clip": "observe" },
         { "do": "needs", "curiosity": -0.06, "joy": 0.05 }
       ]
+    },
+    "greet_friend": {
+      "description": "A friend it has not seen for a while comes close: it turns to face them, a little note pops up and it greets them with a wave of its curl or a happy bounce — and the friend answers a beat later.",
+      "cooldown": 40,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["friend"],
+        "radius": 1.5,
+        "chance": 0.8,
+        "curiosity": 0.25,
+        "falloff": 0.4,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 0.2, "max": 0.35, "idle": "still" },
+        { "do": "emote", "kind": "note" },
+        {
+          "do": "signature",
+          "else": [
+            {
+              "do": "pick",
+              "options": [
+                [{ "do": "anim", "clip": "greet" }],
+                [{ "do": "anim", "clip": "happy_bounce" }],
+                [{ "do": "anim", "clip": "greet" }, { "do": "anim", "clip": "giggle" }]
+              ]
+            }
+          ]
+        },
+        { "do": "needs", "joy": 0.06 }
+      ]
+    },
+    "startle_thunder": {
+      "description": "Thunder rolls a beat after the lightning: the friend jumps, looks up at the sky, then settles (a sleeping friend sleeps through it).",
+      "cooldown": 8,
+      "priority": 2,
+      "trigger": {
+        "stimuli": ["thunder"],
+        "radius": 3,
+        "chance": 0.85,
+        "curiosity": 0,
+        "falloff": 0,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups",
+          "tail_chase",
+          "pond_play",
+          "drink_at_pond",
+          "greet_camera"
+        ]
+      },
+      "steps": [
+        { "do": "anim", "clip": "startle" },
+        { "do": "emote", "kind": "exclaim" },
+        { "do": "wait", "min": 0.3, "max": 0.6, "idle": "still" },
+        {
+          "do": "pick",
+          "options": [
+            [{ "do": "anim", "clip": "look_around", "duration": 1.6 }],
+            [{ "do": "anim", "clip": "observe", "duration": 1.4 }]
+          ]
+        },
+        { "do": "needs", "curiosity": 0.04 }
+      ]
+    },
+    "brace_gust": {
+      "description": "A gust arrives: the friend turns its face into the wind, squints and holds on while its leaf and ears flutter, then shakes itself off (or sneezes when the air tickles its nose). A sleeping friend sleeps through it.",
+      "cooldown": 30,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["gust"],
+        "radius": 3,
+        "chance": 0.45,
+        "curiosity": 0.3,
+        "falloff": 0,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 1.4, "max": 2.4, "idle": "still" },
+        {
+          "do": "pick",
+          "options": [
+            [{ "do": "anim", "clip": "curl_wiggle" }],
+            [{ "do": "anim", "clip": "sneeze" }],
+            [{ "do": "anim", "clip": "happy_bounce" }]
+          ]
+        },
+        { "do": "needs", "joy": 0.03, "curiosity": 0.02 }
+      ]
+    },
+    "greet_cursor": {
+      "description": "Living World: the cursor comes back after a while away and lands near an awake friend: it perks up, turns to you, a little note pops up and it waves (each body form its own way).",
+      "cooldown": 45,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["cursor"],
+        "radius": 2,
+        "chance": 0.75,
+        "curiosity": 0.3,
+        "falloff": 0.3,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups",
+          "drink_at_pond",
+          "pond_play",
+          "tail_chase",
+          "greet_camera"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "camera" },
+        { "do": "anim", "clip": "double_take" },
+        { "do": "emote", "kind": "note" },
+        { "do": "signature", "else": [{ "do": "anim", "clip": "greet" }] },
+        { "do": "needs", "joy": 0.05 }
+      ]
+    },
+    "wonder_rainbow": {
+      "description": "Living World: a rainbow comes out after the shower — the friend turns to it, takes a little breath and gasps, looks up wide-eyed and then melts into a glowing smile; a playful one bounces.",
+      "cooldown": 120,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["rainbow"],
+        "radius": 3,
+        "chance": 0.9,
+        "curiosity": 0.4,
+        "falloff": 0,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups",
+          "drink_at_pond",
+          "pond_play",
+          "greet_camera",
+          "tail_chase"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 0.25, "max": 0.5, "idle": "still" },
+        { "do": "anim", "clip": "wonder" },
+        { "do": "chance", "p": 0.45, "then": [{ "do": "anim", "clip": "happy_bounce" }] },
+        { "do": "wait", "min": 1.5, "max": 3, "idle": "look" },
+        { "do": "needs", "joy": 0.12, "curiosity": -0.05 }
+      ]
+    },
+    "follow_gaze": {
+      "description": "Living World: a friend nearby has noticed something — a beat later this one follows its look in its own way (a quiet glance, a double-take, or its own flourish), and a curious one trots over to see for itself.",
+      "cooldown": 20,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["shared"],
+        "radius": 2.6,
+        "chance": 0.85,
+        "curiosity": 0.6,
+        "falloff": 0.3,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        {
+          "do": "pick",
+          "options": [
+            [{ "do": "wait", "min": 0.6, "max": 1.2, "idle": "look" }],
+            [{ "do": "anim", "clip": "double_take" }],
+            [
+              { "do": "emote", "kind": "question" },
+              { "do": "signature", "else": [{ "do": "anim", "clip": "look_around", "duration": 1.6 }] }
+            ]
+          ]
+        },
+        {
+          "do": "chance",
+          "p": 0.45,
+          "then": [
+            { "do": "goto", "target": "stimulus", "near": 0.45, "speed": 1.05 },
+            { "do": "face", "target": "stimulus" },
+            {
+              "do": "pick",
+              "options": [
+                [{ "do": "anim", "clip": "sniff" }],
+                [{ "do": "anim", "clip": "observe" }],
+                [{ "do": "anim", "clip": "happy_bounce" }]
+              ]
+            }
+          ]
+        },
+        { "do": "needs", "curiosity": -0.04, "joy": 0.04 }
+      ]
+    },
+    "watch_sunset": {
+      "description": "Living World: the golden hour — the friend stops what it was doing, turns toward the low sun, settles and watches it go down with soft eyes and one long contented sigh.",
+      "cooldown": 300,
+      "priority": 1,
+      "trigger": {
+        "stimuli": ["sunset"],
+        "radius": 3,
+        "chance": 0.7,
+        "curiosity": 0.1,
+        "falloff": 0,
+        "interrupts": [
+          "wander",
+          "idle_sit",
+          "explore_object",
+          "groom",
+          "stargaze",
+          "rest_in_shade",
+          "sniff_flowers",
+          "watch_butterfly",
+          "hiccups",
+          "drink_at_pond"
+        ]
+      },
+      "steps": [
+        { "do": "face", "target": "stimulus" },
+        { "do": "wait", "min": 0.6, "max": 1.2, "idle": "still" },
+        { "do": "anim", "clip": "sunset_gaze" },
+        { "do": "wait", "min": 3, "max": 6, "idle": "rest" },
+        { "do": "chance", "p": 0.4, "then": [{ "do": "anim", "clip": "yawn" }] },
+        { "do": "needs", "joy": 0.1, "energy": 0.03 }
+      ]
+    }
+  },
+  "signatures": {
+    "curlet": {
+      "label": "Gardener",
+      "tempo": 1,
+      "steps": [
+        { "do": "anim", "clip": "sniff" },
+        { "do": "emote", "kind": "dew" },
+        { "do": "anim", "clip": "curl_wiggle" }
+      ]
+    },
+    "pipkin": {
+      "label": "Explorer",
+      "tempo": 1.2,
+      "steps": [
+        { "do": "emote", "kind": "exclaim" },
+        { "do": "anim", "clip": "peek" },
+        { "do": "anim", "clip": "look_around", "duration": 1.6 }
+      ]
+    },
+    "puddlim": {
+      "label": "Water Lover",
+      "tempo": 0.9,
+      "steps": [
+        { "do": "emote", "kind": "bubble" },
+        { "do": "anim", "clip": "splash" },
+        { "do": "anim", "clip": "giggle" }
+      ]
+    },
+    "cinderpuff": {
+      "label": "Comforter",
+      "tempo": 0.8,
+      "steps": [
+        { "do": "emote", "kind": "heart" },
+        { "do": "anim", "clip": "curl_wiggle" },
+        { "do": "wait", "min": 0.6, "max": 1, "idle": "still" }
+      ]
+    },
+    "nimbus": {
+      "label": "Dreamer",
+      "tempo": 0.75,
+      "steps": [
+        { "do": "emote", "kind": "star" },
+        { "do": "anim", "clip": "stargaze", "duration": 2.4 },
+        { "do": "wait", "min": 0.5, "max": 0.8, "idle": "still" }
+      ]
+    },
+    "noctule": {
+      "label": "Night Wanderer",
+      "tempo": 1.1,
+      "steps": [
+        { "do": "anim", "clip": "peek" },
+        { "do": "emote", "kind": "sparkle" },
+        { "do": "anim", "clip": "giggle" }
+      ]
+    },
+    "grubbin": {
+      "label": "Treasure Finder",
+      "tempo": 0.85,
+      "steps": [
+        { "do": "anim", "clip": "sniff" },
+        { "do": "emote", "kind": "question" },
+        { "do": "anim", "clip": "observe", "duration": 1.8 }
+      ]
+    }
+  },
+  "living": {
+    "shared": {
+      "stimuli": ["leaf", "petal", "butterfly", "snow_release", "gust_leaf"],
+      "radius": 2.6,
+      "delay": [0.35, 0.8]
+    },
+    "cursor": { "radius": 1.6, "greetAfter": 20 },
+    "rainbow": 0.35,
+    "sunsetLabel": "Golden hour",
+    "staging": 0.4,
+    "company": {
+      "reply": [0.32, 0.69],
+      "chance": 0.71,
+      "tired": 0.52,
+      "distance": 3.4,
+      "play": {
+        "lead": [
+          { "do": "anim", "clip": "play_bow" },
+          { "do": "goto", "target": "explore", "radius": 1.38, "speed": 1.18 },
+          { "do": "face", "target": "stimulus" },
+          { "do": "wait", "min": 0.42, "max": 0.71, "idle": "still" },
+          { "do": "anim", "clip": "happy_bounce" },
+          { "do": "wait", "min": 0.61, "max": 1.14, "idle": "still" }
+        ],
+        "answer": [
+          { "do": "wait", "min": 0.31, "max": 0.56, "idle": "still" },
+          { "do": "anim", "clip": "play_bow" },
+          { "do": "goto", "target": "stimulus", "near": 0.89, "speed": 1.12 },
+          { "do": "face", "target": "stimulus" },
+          { "do": "anim", "clip": "giggle" },
+          { "do": "wait", "min": 0.32, "max": 0.54, "idle": "still" }
+        ]
+      },
+      "settle": {
+        "lead": [
+          { "do": "anim", "clip": "soft_nod" },
+          { "do": "anim", "clip": "sit_rest" },
+          { "do": "wait", "min": 5.1, "max": 7.7, "idle": "rest" },
+          { "do": "emote", "kind": "heart" }
+        ],
+        "answer": [
+          { "do": "goto", "target": "stimulus", "near": 0.89, "speed": 0.82 },
+          { "do": "face", "target": "stimulus" },
+          { "do": "anim", "clip": "soft_nod" },
+          { "do": "emote", "kind": "heart" },
+          { "do": "anim", "clip": "sit_rest" },
+          { "do": "wait", "min": 4.5, "max": 6.5, "idle": "rest" }
+        ]
+      },
+      "playfulTouch": [
+        {
+          "do": "chance",
+          "p": 0.34,
+          "then": [{ "do": "wait", "min": 0.23, "max": 0.45, "idle": "still" }, { "do": "anim", "clip": "play_bow" }]
+        }
+      ],
+      "quietTouch": [{ "do": "wait", "min": 0.18, "max": 0.4, "idle": "still" }, { "do": "anim", "clip": "soft_nod" }]
+    },
+    "discoveries": {
+      "forgotten-hollow": {
+        "tags": ["hearth", "mushroom"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "peek" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "oasis-ruins-sanctuary": {
+        "tags": ["temple", "ruin"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "wonder" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "countryside-waterfall-village": {
+        "tags": ["barley_mill"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "look_around" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "fantasy-tea-garden": {
+        "tags": ["spring", "pavilion"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "sniff" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "frostland-kingdom": {
+        "tags": ["aurora_keep", "ice"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "wonder" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "pastel-french-garden": {
+        "tags": ["garland_arch", "flower"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "soft_nod" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "golden-oasis": {
+        "tags": ["canyon"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "peek" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "enchanted-twilight-forest": {
+        "tags": ["mushroom", "lantern"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "wonder" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "mossy-sanctuary": {
+        "tags": ["temple", "lantern"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "soft_nod" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "ember-valley": {
+        "tags": ["hearth", "crystal"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "double_take" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "alien-lunar-garden": {
+        "tags": ["orbit_dial"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "stargaze" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "clockwork-botanical-garden": {
+        "tags": ["palm_house", "orbit_dial"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "curl_wiggle" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      },
+      "crystal-cavern": {
+        "tags": ["crystal"],
+        "chance": 0.53,
+        "steps": [
+          { "do": "wait", "min": 0.35, "max": 0.77, "idle": "still" },
+          { "do": "anim", "clip": "wonder" },
+          { "do": "wait", "min": 0.5, "max": 1.25, "idle": "look" }
+        ]
+      }
     }
   }
 }

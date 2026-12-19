@@ -9,14 +9,125 @@
     "notes": "Soft matte 'painted vinyl / clay' look. Roughness >= 0.5 for everything except water and pearl finishes. Colours reference palette keys only."
   },
   "materials": {
-    "grass_cap": { "color": "grass_top", "roughness": 0.9, "envIntensity": 0.55, "groundBake": true },
-    "soil": { "color": "soil", "roughness": 0.92, "envIntensity": 0.4 },
-    "sand": { "color": "sand", "roughness": 0.9, "envIntensity": 0.45, "groundBake": true },
-    "path_stone": { "color": "path_stone", "roughness": 0.82, "envIntensity": 0.5, "groundBake": true },
-    "path_stone_alt": { "color": "path_stone_alt", "roughness": 0.85, "envIntensity": 0.5, "groundBake": true },
-    "stone": { "color": "stone", "roughness": 0.8, "envIntensity": 0.55 },
-    "stone_light": { "color": "stone_light", "roughness": 0.8, "envIntensity": 0.55 },
-    "stone_dark": { "color": "stone_dark", "roughness": 0.82, "envIntensity": 0.5 },
+    "grass_cap": {
+      "color": "grass_top",
+      "roughness": 0.96,
+      "envIntensity": 0.38,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "glade_grass_dim",
+        "light": "glade_grass_lit",
+        "patchScale": 0.14,
+        "grainScale": 0.74,
+        "grain": 0.1,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "glade_wet_bank", "strength": 0.72 }
+      }
+    },
+    "soil": {
+      "color": "soil",
+      "roughness": 0.92,
+      "envIntensity": 0.4,
+      "terrainFinish": {
+        "shade": "glade_loam_deep",
+        "light": "glade_loam_lit",
+        "patchScale": 0.12,
+        "grainScale": 0.74,
+        "grain": 0.055,
+        "roughness": 0.07,
+        "vertex": 0.16,
+        "strata": 1.45
+      }
+    },
+    "sand": {
+      "color": "sand",
+      "roughness": 0.9,
+      "envIntensity": 0.45,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "lagoon_sand_shade",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.21,
+        "grainScale": 1.18,
+        "grain": 0.08,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "glade_wet_bank", "strength": 0.53 }
+      }
+    },
+    "path_stone": {
+      "color": "path_stone",
+      "roughness": 0.82,
+      "envIntensity": 0.5,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "path_stone_alt",
+        "light": "path_gray_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "path_stone_alt": {
+      "color": "path_stone_alt",
+      "roughness": 0.85,
+      "envIntensity": 0.5,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "basin_stone_dark",
+        "light": "path_stone",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "stone": {
+      "color": "stone",
+      "roughness": 0.8,
+      "envIntensity": 0.55,
+      "terrainFinish": {
+        "shade": "stone_dark",
+        "light": "stone_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "stone_light": {
+      "color": "stone_light",
+      "roughness": 0.8,
+      "envIntensity": 0.55,
+      "terrainFinish": {
+        "shade": "stone",
+        "light": "stone_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "stone_dark": {
+      "color": "stone_dark",
+      "roughness": 0.82,
+      "envIntensity": 0.5,
+      "terrainFinish": {
+        "shade": "stone_dark",
+        "light": "stone",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
     "moss": { "color": "moss", "roughness": 0.95, "envIntensity": 0.45 },
     "bark": { "color": "bark", "roughness": 0.86, "envIntensity": 0.45 },
     "bark_dark": { "color": "bark_dark", "roughness": 0.88, "envIntensity": 0.4 },
@@ -176,7 +287,21 @@
     "bamboo_green": { "color": "bamboo_green", "roughness": 0.62, "envIntensity": 0.6, "snowCatch": true },
     "bamboo_dark": { "color": "bamboo_dark", "roughness": 0.68, "envIntensity": 0.55, "snowCatch": true },
     "bamboo_leaf": { "color": "bamboo_leaf", "roughness": 0.72, "envIntensity": 0.6, "snowCatch": true },
-    "basin_stone": { "color": "basin_stone", "roughness": 0.86, "envIntensity": 0.5, "snowCatch": true },
+    "basin_stone": {
+      "color": "basin_stone",
+      "roughness": 0.86,
+      "envIntensity": 0.5,
+      "snowCatch": true,
+      "terrainFinish": {
+        "shade": "basin_stone_dark",
+        "light": "path_gray_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
     "basin_stone_dark": { "color": "basin_stone_dark", "roughness": 0.88, "envIntensity": 0.45, "snowCatch": true },
     "zen_sand": { "color": "zen_sand", "roughness": 0.92, "envIntensity": 0.45, "groundBake": true, "snowCatch": true },
     "zen_sand_dark": {
@@ -218,8 +343,37 @@
       "color": "autumn_water_shallow",
       "emissive": "autumn_water_shallow"
     },
-    "lagoon_sand_cap": { "color": "lagoon_sand", "roughness": 0.86, "envIntensity": 0.5, "groundBake": true },
-    "lagoon_sandstone": { "color": "lagoon_sandstone", "roughness": 0.9, "envIntensity": 0.4 },
+    "lagoon_sand_cap": {
+      "color": "lagoon_sand",
+      "roughness": 0.86,
+      "envIntensity": 0.5,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "lagoon_sand_shade",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.18,
+        "grainScale": 1.36,
+        "grain": 0.09,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "lagoon_wet_bank", "strength": 0.66 }
+      }
+    },
+    "lagoon_sandstone": {
+      "color": "lagoon_sandstone",
+      "roughness": 0.9,
+      "envIntensity": 0.4,
+      "terrainFinish": {
+        "shade": "lagoon_sandstone_deep",
+        "light": "lagoon_sandstone_light",
+        "patchScale": 0.1,
+        "grainScale": 0.74,
+        "grain": 0.065,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.32
+      }
+    },
     "lagoon_driftwood": { "color": "driftwood_tan", "roughness": 0.82, "envIntensity": 0.5 },
     "coral_pink": { "color": "coral_pink", "roughness": 0.56, "envIntensity": 0.55 },
     "coral_rose": { "color": "coral_rose", "roughness": 0.58, "envIntensity": 0.52 },
@@ -239,11 +393,55 @@
     "seaweed_a": { "color": "seaweed_a", "roughness": 0.66, "envIntensity": 0.48 },
     "seaweed_b": { "color": "seaweed_b", "roughness": 0.68, "envIntensity": 0.46 },
     "seaweed_c": { "color": "seaweed_c", "roughness": 0.68, "envIntensity": 0.46 },
-    "frost_snow_cap": { "color": "frost_snow_top", "roughness": 0.84, "envIntensity": 0.52, "groundBake": true },
+    "frost_snow_cap": {
+      "color": "frost_snow_top",
+      "roughness": 0.84,
+      "envIntensity": 0.52,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "frost_surface_blue",
+        "light": "frost_surface_white",
+        "patchScale": 0.13,
+        "grainScale": 0.82,
+        "grain": 0.043,
+        "roughness": 0.041,
+        "vertex": 0.11,
+        "shore": { "color": "frost_wet_bank", "strength": 0.58 }
+      }
+    },
     "frost_snow": { "color": "frost_snow_top", "roughness": 0.82, "envIntensity": 0.55, "snowCatch": true },
     "frost_snow_shade": { "color": "frost_snow_shade", "roughness": 0.86, "envIntensity": 0.5, "snowCatch": true },
-    "frost_slate": { "color": "frost_slate_body", "roughness": 0.84, "envIntensity": 0.5, "snowCatch": true },
-    "frost_slate_light": { "color": "frost_slate_light", "roughness": 0.82, "envIntensity": 0.52, "snowCatch": true },
+    "frost_slate": {
+      "color": "frost_slate_body",
+      "roughness": 0.84,
+      "envIntensity": 0.5,
+      "snowCatch": true,
+      "terrainFinish": {
+        "shade": "frost_slate_deep",
+        "light": "frost_slate_light",
+        "patchScale": 0.17,
+        "grainScale": 0.74,
+        "grain": 0.07,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.33
+      }
+    },
+    "frost_slate_light": {
+      "color": "frost_slate_light",
+      "roughness": 0.82,
+      "envIntensity": 0.52,
+      "snowCatch": true,
+      "terrainFinish": {
+        "shade": "frost_slate_body",
+        "light": "frost_slate_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
     "frost_igloo_block": { "color": "frost_snow_shade", "roughness": 0.72, "envIntensity": 0.62, "snowCatch": true },
     "frost_roof_timber": { "color": "frost_roof_warm", "roughness": 0.78, "envIntensity": 0.5, "snowCatch": true },
     "frost_pine_deep": { "color": "frost_pine_deep", "roughness": 0.8, "envIntensity": 0.52, "snowCatch": true },
@@ -314,11 +512,79 @@
       "emissiveIntensity": 0.8,
       "nightEmissive": 1.6
     },
-    "sun_sand_cap": { "color": "sun_sand_top", "roughness": 0.86, "envIntensity": 0.5, "groundBake": true },
-    "sun_sandstone_body": { "color": "sun_sandstone_body", "roughness": 0.9, "envIntensity": 0.4 },
-    "sun_sandstone_light": { "color": "sun_sandstone_light", "roughness": 0.82, "envIntensity": 0.48 },
-    "sun_sandstone_mid": { "color": "sun_sandstone_mid", "roughness": 0.84, "envIntensity": 0.46 },
-    "sun_sandstone_dark": { "color": "sun_sandstone_dark", "roughness": 0.86, "envIntensity": 0.44 },
+    "sun_sand_cap": {
+      "color": "sun_sand_top",
+      "roughness": 0.86,
+      "envIntensity": 0.5,
+      "groundBake": true,
+      "terrainFinish": {
+        "shade": "sun_sand_deep",
+        "light": "sun_sandstone_light",
+        "patchScale": 0.11,
+        "grainScale": 1.09,
+        "grain": 0.085,
+        "roughness": 0.067,
+        "vertex": 0.11,
+        "shore": { "color": "sun_wet_bank", "strength": 0.71 }
+      }
+    },
+    "sun_sandstone_body": {
+      "color": "sun_sandstone_body",
+      "roughness": 0.9,
+      "envIntensity": 0.4,
+      "terrainFinish": {
+        "shade": "sun_sandstone_dark",
+        "light": "sun_sandstone_light",
+        "patchScale": 0.12,
+        "grainScale": 0.74,
+        "grain": 0.067,
+        "roughness": 0.07,
+        "vertex": 0.16,
+        "strata": 1.65
+      }
+    },
+    "sun_sandstone_light": {
+      "color": "sun_sandstone_light",
+      "roughness": 0.82,
+      "envIntensity": 0.48,
+      "terrainFinish": {
+        "shade": "sun_sandstone_mid",
+        "light": "sun_sandstone_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "sun_sandstone_mid": {
+      "color": "sun_sandstone_mid",
+      "roughness": 0.84,
+      "envIntensity": 0.46,
+      "terrainFinish": {
+        "shade": "sun_sandstone_dark",
+        "light": "sun_sandstone_light",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
+    "sun_sandstone_dark": {
+      "color": "sun_sandstone_dark",
+      "roughness": 0.86,
+      "envIntensity": 0.44,
+      "terrainFinish": {
+        "shade": "sun_sandstone_dark",
+        "light": "sun_sandstone_mid",
+        "patchScale": 0.28,
+        "grainScale": 0.98,
+        "grain": 0.064,
+        "roughness": 0.07,
+        "vertex": 0.07
+      }
+    },
     "sun_terracotta": { "color": "sun_terracotta", "roughness": 0.76, "envIntensity": 0.52 },
     "sun_terracotta_dark": { "color": "sun_terracotta_dark", "roughness": 0.8, "envIntensity": 0.48 },
     "sun_peach": { "color": "sun_peach", "roughness": 0.82, "envIntensity": 0.48 },
@@ -347,7 +613,1055 @@
       "emissiveIntensity": 0.72,
       "nightEmissive": 1.8
     },
-    "sun_coral_fabric_rug": { "color": "sun_coral", "roughness": 0.9, "envIntensity": 0.36 }
+    "sun_coral_fabric_rug": { "color": "sun_coral", "roughness": 0.9, "envIntensity": 0.36 },
+    "moonbell_terrain_cap": {
+      "extends": "grass_cap",
+      "terrainFinish": {
+        "shade": "moonbell_grass_dim",
+        "light": "moonbell_grass_lit",
+        "patchScale": 0.16,
+        "grainScale": 0.74,
+        "grain": 0.088,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.68 }
+      }
+    },
+    "moonbell_terrain_body": {
+      "extends": "soil",
+      "terrainFinish": {
+        "shade": "moonbell_loam_deep",
+        "light": "moonbell_loam_lit",
+        "patchScale": 0.13,
+        "grainScale": 0.74,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "moonbell_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "basin_stone",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.22,
+        "grainScale": 1.24,
+        "grain": 0.07,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "sakura_terrain_cap": {
+      "extends": "grass_cap",
+      "terrainFinish": {
+        "shade": "sakura_grass_dim",
+        "light": "sakura_grass_lit",
+        "patchScale": 0.14,
+        "grainScale": 0.74,
+        "grain": 0.088,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "sakura_wet_bank", "strength": 0.68 }
+      }
+    },
+    "sakura_terrain_body": {
+      "extends": "soil",
+      "terrainFinish": {
+        "shade": "sakura_loam_deep",
+        "light": "sakura_loam_lit",
+        "patchScale": 0.13,
+        "grainScale": 0.74,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "sakura_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "basin_stone",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.22,
+        "grainScale": 1.24,
+        "grain": 0.07,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "sakura_wet_bank", "strength": 0.62 }
+      }
+    },
+    "autumn_terrain_cap": {
+      "extends": "grass_cap",
+      "terrainFinish": {
+        "shade": "autumn_grass_dim",
+        "light": "autumn_grass_lit",
+        "patchScale": 0.11,
+        "grainScale": 0.74,
+        "grain": 0.088,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "autumn_wet_bank", "strength": 0.68 }
+      }
+    },
+    "autumn_terrain_body": {
+      "extends": "soil",
+      "terrainFinish": {
+        "shade": "autumn_loam_deep",
+        "light": "autumn_loam_lit",
+        "patchScale": 0.13,
+        "grainScale": 0.74,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "autumn_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "basin_stone",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.22,
+        "grainScale": 1.24,
+        "grain": 0.07,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "autumn_wet_bank", "strength": 0.62 }
+      }
+    },
+    "lagoon_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "lagoon_sand_shade",
+        "light": "lagoon_sand_high",
+        "patchScale": 0.21,
+        "grainScale": 1.16,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "lagoon_wet_bank", "strength": 0.67 }
+      }
+    },
+    "frost_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "frost_surface_blue",
+        "light": "frost_surface_white",
+        "patchScale": 0.21,
+        "grainScale": 1.16,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "frost_wet_bank", "strength": 0.67 }
+      }
+    },
+    "sun_terrain_shelf": {
+      "extends": "sand",
+      "terrainFinish": {
+        "shade": "sun_sand_deep",
+        "light": "sun_sand_top",
+        "patchScale": 0.21,
+        "grainScale": 1.16,
+        "grain": 0.06,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "sun_wet_bank", "strength": 0.67 }
+      }
+    },
+    "hush_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "hush_lit",
+      "terrainFinish": {
+        "shade": "hush_shade",
+        "light": "hush_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "hush_stone", "strength": 0.56 }
+      }
+    },
+    "hush_terrain_body": {
+      "extends": "soil",
+      "color": "hush_shade",
+      "terrainFinish": {
+        "shade": "hush_earth",
+        "light": "hush_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "hush_terrain_shelf": {
+      "extends": "sand",
+      "color": "hush_stone",
+      "terrainFinish": {
+        "shade": "hush_shade",
+        "light": "hush_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "hush_glaze_wall": { "extends": "stone", "color": "hush_stone" },
+    "hush_glaze_step": { "extends": "stone_light", "color": "hush_lit" },
+    "hush_glaze_foot": { "extends": "stone_dark", "color": "hush_earth" },
+    "hush_glaze_rail": { "extends": "bridge_wood", "color": "hush_trim" },
+    "hush_glaze_sprig": { "extends": "bush_a", "color": "hush_grass" },
+    "hush_glaze_leaf": { "extends": "bush_b", "color": "hush_crown" },
+    "hush_glaze_bloom": {
+      "extends": "petal",
+      "color": "hush_petal",
+      "emissive": "hush_petal",
+      "emissiveIntensity": 0.22,
+      "nightEmissive": 0.44
+    },
+    "hush_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "hush_surf",
+      "emissive": "hush_surf",
+      "emissiveIntensity": 0.14
+    },
+    "hush_glaze_foam": { "extends": "waterfall_foam", "color": "hush_sun" },
+    "hush_glaze_gilt": { "extends": "sun_gold", "color": "hush_petal", "metalness": 0.37, "roughness": 0.56 },
+    "jade_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "jade_lit",
+      "terrainFinish": {
+        "shade": "jade_shade",
+        "light": "jade_lit",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "jade_stone", "strength": 0.56 }
+      }
+    },
+    "jade_terrain_body": {
+      "extends": "soil",
+      "color": "jade_shade",
+      "terrainFinish": {
+        "shade": "jade_earth",
+        "light": "jade_shade",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "jade_terrain_shelf": {
+      "extends": "sand",
+      "color": "jade_stone",
+      "terrainFinish": {
+        "shade": "jade_shade",
+        "light": "jade_stone",
+        "patchScale": 0.19,
+        "grainScale": 1.24,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "jade_glaze_wall": { "extends": "stone", "color": "jade_stone" },
+    "jade_glaze_step": { "extends": "stone_light", "color": "jade_lit" },
+    "jade_glaze_foot": { "extends": "stone_dark", "color": "jade_earth" },
+    "jade_glaze_rail": { "extends": "bridge_wood", "color": "jade_trim" },
+    "jade_glaze_sprig": { "extends": "bush_a", "color": "jade_grass" },
+    "jade_glaze_leaf": { "extends": "bush_b", "color": "jade_crown" },
+    "jade_glaze_bloom": { "extends": "petal", "color": "jade_petal" },
+    "jade_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "jade_surf",
+      "emissive": "jade_surf",
+      "emissiveIntensity": 0.14
+    },
+    "jade_glaze_foam": { "extends": "waterfall_foam", "color": "jade_sun" },
+    "mill_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "mill_lit",
+      "terrainFinish": {
+        "shade": "mill_shade",
+        "light": "mill_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "mill_stone", "strength": 0.56 }
+      }
+    },
+    "mill_terrain_body": {
+      "extends": "soil",
+      "color": "mill_shade",
+      "terrainFinish": {
+        "shade": "mill_earth",
+        "light": "mill_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "mill_terrain_shelf": {
+      "extends": "sand",
+      "color": "mill_stone",
+      "terrainFinish": {
+        "shade": "mill_shade",
+        "light": "mill_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "mill_glaze_wall": { "extends": "stone", "color": "mill_stone" },
+    "mill_glaze_step": { "extends": "stone_light", "color": "mill_lit" },
+    "mill_glaze_foot": { "extends": "stone_dark", "color": "mill_earth" },
+    "mill_glaze_rail": { "extends": "bridge_wood", "color": "mill_trim" },
+    "mill_glaze_sprig": { "extends": "bush_a", "color": "mill_grass" },
+    "mill_glaze_leaf": { "extends": "bush_b", "color": "mill_crown" },
+    "mill_glaze_bloom": { "extends": "petal", "color": "mill_petal" },
+    "mill_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "mill_surf",
+      "emissive": "mill_surf",
+      "emissiveIntensity": 0.14
+    },
+    "mill_glaze_foam": { "extends": "waterfall_foam", "color": "mill_sun" },
+    "matcha_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "matcha_lit",
+      "terrainFinish": {
+        "shade": "matcha_shade",
+        "light": "matcha_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "matcha_stone", "strength": 0.56 }
+      }
+    },
+    "matcha_terrain_body": {
+      "extends": "soil",
+      "color": "matcha_shade",
+      "terrainFinish": {
+        "shade": "matcha_earth",
+        "light": "matcha_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "matcha_terrain_shelf": {
+      "extends": "sand",
+      "color": "matcha_stone",
+      "terrainFinish": {
+        "shade": "matcha_shade",
+        "light": "matcha_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "matcha_glaze_wall": { "extends": "stone", "color": "matcha_stone" },
+    "matcha_glaze_step": { "extends": "stone_light", "color": "matcha_lit" },
+    "matcha_glaze_foot": { "extends": "stone_dark", "color": "matcha_earth" },
+    "matcha_glaze_rail": { "extends": "bridge_wood", "color": "matcha_trim" },
+    "matcha_glaze_sprig": { "extends": "bush_a", "color": "matcha_grass" },
+    "matcha_glaze_leaf": { "extends": "bush_b", "color": "matcha_crown" },
+    "matcha_glaze_bloom": { "extends": "petal", "color": "matcha_petal" },
+    "matcha_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "matcha_surf",
+      "emissive": "matcha_surf",
+      "emissiveIntensity": 0.14
+    },
+    "matcha_glaze_foam": { "extends": "waterfall_foam", "color": "matcha_sun" },
+    "rime_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "rime_lit",
+      "terrainFinish": {
+        "shade": "rime_shade",
+        "light": "rime_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "rime_stone", "strength": 0.56 }
+      }
+    },
+    "rime_terrain_body": {
+      "extends": "soil",
+      "color": "rime_shade",
+      "terrainFinish": {
+        "shade": "rime_earth",
+        "light": "rime_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "rime_terrain_shelf": {
+      "extends": "sand",
+      "color": "rime_stone",
+      "terrainFinish": {
+        "shade": "rime_shade",
+        "light": "rime_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "rime_glaze_wall": { "extends": "stone", "color": "rime_stone" },
+    "rime_glaze_step": { "extends": "stone_light", "color": "rime_lit" },
+    "rime_glaze_foot": { "extends": "stone_dark", "color": "rime_earth" },
+    "rime_glaze_rail": { "extends": "bridge_wood", "color": "rime_trim" },
+    "rime_glaze_sprig": { "extends": "bush_a", "color": "rime_grass" },
+    "rime_glaze_leaf": { "extends": "bush_b", "color": "rime_crown" },
+    "rime_glaze_bloom": { "extends": "petal", "color": "rime_petal" },
+    "rime_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "rime_surf",
+      "emissive": "rime_surf",
+      "emissiveIntensity": 0.14
+    },
+    "rime_glaze_foam": { "extends": "waterfall_foam", "color": "rime_sun" },
+    "rime_glaze_aqua": {
+      "extends": "frost_crystal_aqua",
+      "color": "rime_surf",
+      "emissive": "rime_surf",
+      "emissiveIntensity": 0.16
+    },
+    "rime_glaze_blue": {
+      "extends": "frost_crystal_blue",
+      "color": "rime_sky",
+      "emissive": "rime_sky",
+      "emissiveIntensity": 0.16
+    },
+    "rime_glaze_lilac": {
+      "extends": "frost_crystal_lilac",
+      "color": "rime_petal",
+      "emissive": "rime_petal",
+      "emissiveIntensity": 0.16
+    },
+    "rose_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "rose_lit",
+      "terrainFinish": {
+        "shade": "rose_shade",
+        "light": "rose_lit",
+        "patchScale": 0.105,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "rose_stone", "strength": 0.56 }
+      }
+    },
+    "rose_terrain_body": {
+      "extends": "soil",
+      "color": "rose_shade",
+      "terrainFinish": {
+        "shade": "rose_earth",
+        "light": "rose_shade",
+        "patchScale": 0.105,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "rose_terrain_shelf": {
+      "extends": "sand",
+      "color": "rose_stone",
+      "terrainFinish": {
+        "shade": "rose_shade",
+        "light": "rose_stone",
+        "patchScale": 0.105,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "rose_glaze_wall": { "extends": "stone", "color": "rose_stone" },
+    "rose_glaze_step": { "extends": "stone_light", "color": "rose_sun" },
+    "rose_glaze_foot": { "extends": "stone_dark", "color": "rose_earth" },
+    "rose_glaze_rail": { "extends": "bridge_wood", "color": "rose_stone" },
+    "rose_glaze_sprig": { "extends": "bush_a", "color": "rose_grass" },
+    "rose_glaze_leaf": { "extends": "bush_b", "color": "rose_crown" },
+    "rose_glaze_bloom": { "extends": "petal", "color": "rose_petal" },
+    "rose_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "rose_surf",
+      "emissive": "rose_surf",
+      "emissiveIntensity": 0.14
+    },
+    "rose_glaze_foam": { "extends": "waterfall_foam", "color": "rose_sun" },
+    "dune_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "dune_lit",
+      "terrainFinish": {
+        "shade": "dune_shade",
+        "light": "dune_lit",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "dune_stone", "strength": 0.56 }
+      }
+    },
+    "dune_terrain_body": {
+      "extends": "soil",
+      "color": "dune_shade",
+      "terrainFinish": {
+        "shade": "dune_earth",
+        "light": "dune_shade",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "dune_terrain_shelf": {
+      "extends": "sand",
+      "color": "dune_stone",
+      "terrainFinish": {
+        "shade": "dune_shade",
+        "light": "dune_stone",
+        "patchScale": 0.19,
+        "grainScale": 1.24,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "dune_glaze_wall": { "extends": "stone", "color": "dune_stone" },
+    "dune_glaze_step": { "extends": "stone_light", "color": "dune_lit" },
+    "dune_glaze_foot": { "extends": "stone_dark", "color": "dune_earth" },
+    "dune_glaze_rail": { "extends": "bridge_wood", "color": "dune_trim" },
+    "dune_glaze_sprig": { "extends": "bush_a", "color": "dune_grass" },
+    "dune_glaze_leaf": { "extends": "bush_b", "color": "dune_crown" },
+    "dune_glaze_bloom": { "extends": "petal", "color": "dune_petal" },
+    "dune_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "dune_surf",
+      "emissive": "dune_surf",
+      "emissiveIntensity": 0.14
+    },
+    "dune_glaze_foam": { "extends": "waterfall_foam", "color": "dune_sun" },
+    "dusk_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "dusk_lit",
+      "terrainFinish": {
+        "shade": "dusk_shade",
+        "light": "dusk_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "dusk_stone", "strength": 0.56 }
+      }
+    },
+    "dusk_terrain_body": {
+      "extends": "soil",
+      "color": "dusk_shade",
+      "terrainFinish": {
+        "shade": "dusk_earth",
+        "light": "dusk_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "dusk_terrain_shelf": {
+      "extends": "sand",
+      "color": "dusk_stone",
+      "terrainFinish": {
+        "shade": "dusk_shade",
+        "light": "dusk_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "dusk_glaze_wall": { "extends": "stone", "color": "dusk_stone" },
+    "dusk_glaze_step": { "extends": "stone_light", "color": "dusk_lit" },
+    "dusk_glaze_foot": { "extends": "stone_dark", "color": "dusk_earth" },
+    "dusk_glaze_rail": { "extends": "bridge_wood", "color": "dusk_trim" },
+    "dusk_glaze_sprig": { "extends": "bush_a", "color": "dusk_grass" },
+    "dusk_glaze_leaf": { "extends": "bush_b", "color": "dusk_crown" },
+    "dusk_glaze_bloom": {
+      "extends": "petal",
+      "color": "dusk_petal",
+      "emissive": "dusk_petal",
+      "emissiveIntensity": 0.22,
+      "nightEmissive": 0.44
+    },
+    "dusk_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "dusk_surf",
+      "emissive": "dusk_surf",
+      "emissiveIntensity": 0.14
+    },
+    "dusk_glaze_foam": { "extends": "waterfall_foam", "color": "dusk_sun" },
+    "fern_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "fern_lit",
+      "terrainFinish": {
+        "shade": "fern_shade",
+        "light": "fern_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "fern_stone", "strength": 0.56 }
+      }
+    },
+    "fern_terrain_body": {
+      "extends": "soil",
+      "color": "fern_shade",
+      "terrainFinish": {
+        "shade": "fern_earth",
+        "light": "fern_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "fern_terrain_shelf": {
+      "extends": "sand",
+      "color": "fern_stone",
+      "terrainFinish": {
+        "shade": "fern_shade",
+        "light": "fern_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "fern_glaze_wall": { "extends": "stone", "color": "fern_stone" },
+    "fern_glaze_step": { "extends": "stone_light", "color": "fern_lit" },
+    "fern_glaze_foot": { "extends": "stone_dark", "color": "fern_earth" },
+    "fern_glaze_rail": { "extends": "bridge_wood", "color": "fern_trim" },
+    "fern_glaze_sprig": { "extends": "bush_a", "color": "fern_grass" },
+    "fern_glaze_leaf": { "extends": "bush_b", "color": "fern_crown" },
+    "fern_glaze_bloom": { "extends": "petal", "color": "fern_petal" },
+    "fern_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "fern_surf",
+      "emissive": "fern_surf",
+      "emissiveIntensity": 0.14
+    },
+    "fern_glaze_foam": { "extends": "waterfall_foam", "color": "fern_sun" },
+    "fern_glaze_gilt": { "extends": "sun_gold", "color": "fern_petal", "metalness": 0.37, "roughness": 0.56 },
+    "forge_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "forge_lit",
+      "terrainFinish": {
+        "shade": "forge_shade",
+        "light": "forge_lit",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "forge_stone", "strength": 0.56 }
+      }
+    },
+    "forge_terrain_body": {
+      "extends": "soil",
+      "color": "forge_shade",
+      "terrainFinish": {
+        "shade": "forge_earth",
+        "light": "forge_shade",
+        "patchScale": 0.19,
+        "grainScale": 0.74,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "forge_terrain_shelf": {
+      "extends": "sand",
+      "color": "forge_stone",
+      "terrainFinish": {
+        "shade": "forge_shade",
+        "light": "forge_stone",
+        "patchScale": 0.19,
+        "grainScale": 1.24,
+        "grain": 0.125,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "forge_glaze_wall": { "extends": "stone", "color": "forge_stone" },
+    "forge_glaze_step": { "extends": "stone_light", "color": "forge_lit" },
+    "forge_glaze_foot": { "extends": "stone_dark", "color": "forge_earth" },
+    "forge_glaze_rail": { "extends": "bridge_wood", "color": "forge_trim" },
+    "forge_glaze_sprig": { "extends": "bush_a", "color": "forge_grass" },
+    "forge_glaze_leaf": { "extends": "bush_b", "color": "forge_crown" },
+    "forge_glaze_bloom": {
+      "extends": "petal",
+      "color": "forge_petal",
+      "emissive": "forge_petal",
+      "emissiveIntensity": 0.22,
+      "nightEmissive": 0.44
+    },
+    "forge_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "forge_surf",
+      "emissive": "forge_surf",
+      "emissiveIntensity": 0.84
+    },
+    "forge_glaze_foam": { "extends": "waterfall_foam", "color": "forge_petal" },
+    "forge_glaze_aqua": {
+      "extends": "frost_crystal_aqua",
+      "color": "forge_surf",
+      "emissive": "forge_surf",
+      "emissiveIntensity": 0.56
+    },
+    "forge_glaze_blue": {
+      "extends": "frost_crystal_blue",
+      "color": "forge_trim",
+      "emissive": "forge_trim",
+      "emissiveIntensity": 0.56
+    },
+    "forge_glaze_lilac": {
+      "extends": "frost_crystal_lilac",
+      "color": "forge_petal",
+      "emissive": "forge_petal",
+      "emissiveIntensity": 0.56
+    },
+    "luna_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "luna_lit",
+      "terrainFinish": {
+        "shade": "luna_shade",
+        "light": "luna_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "luna_stone", "strength": 0.56 }
+      }
+    },
+    "luna_terrain_body": {
+      "extends": "soil",
+      "color": "luna_shade",
+      "terrainFinish": {
+        "shade": "luna_earth",
+        "light": "luna_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "luna_terrain_shelf": {
+      "extends": "sand",
+      "color": "luna_stone",
+      "terrainFinish": {
+        "shade": "luna_shade",
+        "light": "luna_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "luna_glaze_wall": { "extends": "stone", "color": "luna_stone" },
+    "luna_glaze_step": { "extends": "stone_light", "color": "luna_lit" },
+    "luna_glaze_foot": { "extends": "stone_dark", "color": "luna_earth" },
+    "luna_glaze_rail": { "extends": "bridge_wood", "color": "luna_trim" },
+    "luna_glaze_sprig": { "extends": "bush_a", "color": "luna_grass" },
+    "luna_glaze_leaf": { "extends": "bush_b", "color": "luna_crown" },
+    "luna_glaze_bloom": { "extends": "petal", "color": "luna_petal" },
+    "luna_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "luna_surf",
+      "emissive": "luna_surf",
+      "emissiveIntensity": 0.14
+    },
+    "luna_glaze_foam": { "extends": "waterfall_foam", "color": "luna_sun" },
+    "luna_glaze_aqua": {
+      "extends": "frost_crystal_aqua",
+      "color": "luna_surf",
+      "emissive": "luna_surf",
+      "emissiveIntensity": 0.16
+    },
+    "luna_glaze_blue": {
+      "extends": "frost_crystal_blue",
+      "color": "luna_sky",
+      "emissive": "luna_sky",
+      "emissiveIntensity": 0.16
+    },
+    "luna_glaze_lilac": {
+      "extends": "frost_crystal_lilac",
+      "color": "luna_petal",
+      "emissive": "luna_petal",
+      "emissiveIntensity": 0.16
+    },
+    "brass_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "brass_lit",
+      "terrainFinish": {
+        "shade": "brass_shade",
+        "light": "brass_lit",
+        "patchScale": 0.105,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "brass_stone", "strength": 0.56 }
+      }
+    },
+    "brass_terrain_body": {
+      "extends": "soil",
+      "color": "brass_shade",
+      "terrainFinish": {
+        "shade": "brass_earth",
+        "light": "brass_shade",
+        "patchScale": 0.105,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "brass_terrain_shelf": {
+      "extends": "sand",
+      "color": "brass_stone",
+      "terrainFinish": {
+        "shade": "brass_shade",
+        "light": "brass_stone",
+        "patchScale": 0.105,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "brass_glaze_wall": { "extends": "stone", "color": "brass_stone" },
+    "brass_glaze_step": { "extends": "stone_light", "color": "brass_sun" },
+    "brass_glaze_foot": { "extends": "stone_dark", "color": "brass_earth" },
+    "brass_glaze_rail": { "extends": "bridge_wood", "color": "brass_trim", "metalness": 0.46, "roughness": 0.53 },
+    "brass_glaze_sprig": { "extends": "bush_a", "color": "brass_grass" },
+    "brass_glaze_leaf": { "extends": "bush_b", "color": "brass_crown" },
+    "brass_glaze_bloom": { "extends": "petal", "color": "brass_petal" },
+    "brass_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "brass_surf",
+      "emissive": "brass_surf",
+      "emissiveIntensity": 0.14
+    },
+    "brass_glaze_foam": { "extends": "waterfall_foam", "color": "brass_sun" },
+    "brass_glaze_gilt": { "extends": "sun_gold", "color": "brass_petal", "metalness": 0.37, "roughness": 0.56 },
+    "geode_terrain_cap": {
+      "extends": "grass_cap",
+      "color": "geode_lit",
+      "terrainFinish": {
+        "shade": "geode_shade",
+        "light": "geode_lit",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "geode_stone", "strength": 0.56 }
+      }
+    },
+    "geode_terrain_body": {
+      "extends": "soil",
+      "color": "geode_shade",
+      "terrainFinish": {
+        "shade": "geode_earth",
+        "light": "geode_shade",
+        "patchScale": 0.153,
+        "grainScale": 0.74,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.14,
+        "strata": 1.42
+      }
+    },
+    "geode_terrain_shelf": {
+      "extends": "sand",
+      "color": "geode_stone",
+      "terrainFinish": {
+        "shade": "geode_shade",
+        "light": "geode_stone",
+        "patchScale": 0.153,
+        "grainScale": 1.24,
+        "grain": 0.075,
+        "roughness": 0.07,
+        "vertex": 0.11,
+        "shore": { "color": "moonbell_bank", "strength": 0.62 }
+      }
+    },
+    "geode_glaze_wall": { "extends": "stone", "color": "geode_stone" },
+    "geode_glaze_step": { "extends": "stone_light", "color": "geode_lit" },
+    "geode_glaze_foot": { "extends": "stone_dark", "color": "geode_earth" },
+    "geode_glaze_rail": { "extends": "bridge_wood", "color": "geode_trim" },
+    "geode_glaze_sprig": { "extends": "bush_a", "color": "geode_grass" },
+    "geode_glaze_leaf": { "extends": "bush_b", "color": "geode_crown" },
+    "geode_glaze_bloom": {
+      "extends": "petal",
+      "color": "geode_petal",
+      "emissive": "geode_petal",
+      "emissiveIntensity": 0.22,
+      "nightEmissive": 0.44
+    },
+    "geode_glaze_water": {
+      "extends": "waterfall_sheet",
+      "color": "geode_surf",
+      "emissive": "geode_surf",
+      "emissiveIntensity": 0.14
+    },
+    "geode_glaze_foam": { "extends": "waterfall_foam", "color": "geode_sun" },
+    "geode_glaze_aqua": {
+      "extends": "frost_crystal_aqua",
+      "color": "geode_surf",
+      "emissive": "geode_surf",
+      "emissiveIntensity": 0.16
+    },
+    "geode_glaze_blue": {
+      "extends": "frost_crystal_blue",
+      "color": "geode_sky",
+      "emissive": "geode_sky",
+      "emissiveIntensity": 0.16
+    },
+    "geode_glaze_lilac": {
+      "extends": "frost_crystal_lilac",
+      "color": "geode_petal",
+      "emissive": "geode_petal",
+      "emissiveIntensity": 0.16
+    },
+    "geode_glaze_gilt": { "extends": "sun_gold", "color": "geode_petal", "metalness": 0.37, "roughness": 0.56 },
+    "hush_glaze_basin": { "extends": "autumn_basin_water", "color": "hush_surf" },
+    "hush_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "hush_surf",
+      "emissive": "hush_surf",
+      "emissiveIntensity": 0.14
+    },
+    "mill_glaze_basin": { "extends": "autumn_basin_water", "color": "mill_surf" },
+    "mill_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "mill_surf",
+      "emissive": "mill_surf",
+      "emissiveIntensity": 0.14
+    },
+    "rime_glaze_basin": { "extends": "autumn_basin_water", "color": "rime_surf" },
+    "rime_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "rime_surf",
+      "emissive": "rime_surf",
+      "emissiveIntensity": 0.14
+    },
+    "rose_glaze_cupola": { "extends": "roof_slate", "color": "rose_grass" },
+    "rose_glaze_trim": { "extends": "vermilion_wood_dark", "color": "rose_trim" },
+    "dusk_glaze_basin": { "extends": "autumn_basin_water", "color": "dusk_surf" },
+    "dusk_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "dusk_surf",
+      "emissive": "dusk_surf",
+      "emissiveIntensity": 0.14
+    },
+    "fern_glaze_ruin": { "extends": "sun_ivory_plaster", "color": "fern_stone" },
+    "fern_glaze_basin": { "extends": "autumn_basin_water", "color": "fern_surf" },
+    "fern_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "fern_surf",
+      "emissive": "fern_surf",
+      "emissiveIntensity": 0.14
+    },
+    "forge_glaze_slag": { "extends": "stone", "color": "forge_earth" },
+    "forge_glaze_scoria": { "extends": "stone_light", "color": "forge_shade" },
+    "forge_glaze_basin": { "extends": "autumn_basin_water", "color": "forge_surf" },
+    "forge_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "forge_surf",
+      "emissive": "forge_surf",
+      "emissiveIntensity": 0.84
+    },
+    "luna_glaze_pearl": {
+      "extends": "nest_dome",
+      "color": "luna_sky",
+      "type": "physical",
+      "sheen": 0.5,
+      "sheenColor": "luna_petal"
+    },
+    "brass_glaze_copper": { "extends": "sun_gold_deep", "color": "brass_trim", "metalness": 0.5 },
+    "brass_glaze_verdigris": { "extends": "bush_b", "color": "brass_deep" },
+    "geode_glaze_geode": { "extends": "stone", "color": "geode_shade" },
+    "geode_glaze_basin": { "extends": "autumn_basin_water", "color": "geode_surf" },
+    "geode_glaze_cascade": {
+      "extends": "autumn_waterfall_sheet",
+      "color": "geode_surf",
+      "emissive": "geode_surf",
+      "emissiveIntensity": 0.14
+    }
   },
   "finishes": {
     "vinyl": {
@@ -390,6 +1704,699 @@
       "clearcoatRoughness": 0.4,
       "envIntensity": 0.95,
       "note": "Epic finish: cool sheen + brighter bud at night"
+    }
+  },
+  "terrainByHabitat": {
+    "moonbell-springs": {
+      "grass_cap": "moonbell_terrain_cap",
+      "soil": "moonbell_terrain_body",
+      "sand": "moonbell_terrain_shelf"
+    },
+    "sakura-retreat": {
+      "grass_cap": "sakura_terrain_cap",
+      "soil": "sakura_terrain_body",
+      "sand": "sakura_terrain_shelf"
+    },
+    "autumn-hollow": {
+      "grass_cap": "autumn_terrain_cap",
+      "soil": "autumn_terrain_body",
+      "sand": "autumn_terrain_shelf"
+    },
+    "coral-lagoon": { "sand": "lagoon_terrain_shelf" },
+    "frostveil-village": { "sand": "frost_terrain_shelf" },
+    "sunbloom-desert": { "sand": "sun_terrain_shelf" },
+    "forgotten-hollow": { "grass_cap": "hush_terrain_cap", "soil": "hush_terrain_body", "sand": "hush_terrain_shelf" },
+    "oasis-ruins-sanctuary": {
+      "grass_cap": "jade_terrain_cap",
+      "soil": "jade_terrain_body",
+      "sand": "jade_terrain_shelf"
+    },
+    "countryside-waterfall-village": {
+      "grass_cap": "mill_terrain_cap",
+      "soil": "mill_terrain_body",
+      "sand": "mill_terrain_shelf"
+    },
+    "fantasy-tea-garden": {
+      "grass_cap": "matcha_terrain_cap",
+      "soil": "matcha_terrain_body",
+      "sand": "matcha_terrain_shelf"
+    },
+    "frostland-kingdom": { "grass_cap": "rime_terrain_cap", "soil": "rime_terrain_body", "sand": "rime_terrain_shelf" },
+    "pastel-french-garden": {
+      "grass_cap": "rose_terrain_cap",
+      "soil": "rose_terrain_body",
+      "sand": "rose_terrain_shelf"
+    },
+    "golden-oasis": { "grass_cap": "dune_terrain_cap", "soil": "dune_terrain_body", "sand": "dune_terrain_shelf" },
+    "enchanted-twilight-forest": {
+      "grass_cap": "dusk_terrain_cap",
+      "soil": "dusk_terrain_body",
+      "sand": "dusk_terrain_shelf"
+    },
+    "mossy-sanctuary": { "grass_cap": "fern_terrain_cap", "soil": "fern_terrain_body", "sand": "fern_terrain_shelf" },
+    "ember-valley": { "grass_cap": "forge_terrain_cap", "soil": "forge_terrain_body", "sand": "forge_terrain_shelf" },
+    "alien-lunar-garden": { "grass_cap": "luna_terrain_cap", "soil": "luna_terrain_body", "sand": "luna_terrain_shelf" },
+    "clockwork-botanical-garden": {
+      "grass_cap": "brass_terrain_cap",
+      "soil": "brass_terrain_body",
+      "sand": "brass_terrain_shelf"
+    },
+    "crystal-cavern": { "grass_cap": "geode_terrain_cap", "soil": "geode_terrain_body", "sand": "geode_terrain_shelf" }
+  },
+  "terrainToneMix": 0.86,
+  "terrainShore": { "width": 0.43, "breakup": 0.085, "scale": 4.1 },
+  "gardens": {
+    "forgotten-hollow": {
+      "grass": ["hush_grass", "hush_crown"],
+      "flowers": ["hush_petal", "hush_sun", "hush_stone"],
+      "crown": "hush_crown",
+      "bark": "hush_earth",
+      "dye": 0.08,
+      "props": {
+        "stone": "hush_glaze_wall",
+        "basin_stone": "hush_glaze_wall",
+        "sun_sandstone_mid": "hush_glaze_wall",
+        "frost_snow_shade": "hush_glaze_wall",
+        "stone_light": "hush_glaze_step",
+        "path_stone": "hush_glaze_step",
+        "sun_sandstone_light": "hush_glaze_step",
+        "plaster_cream": "hush_glaze_step",
+        "frost_snow": "hush_glaze_step",
+        "stone_dark": "hush_glaze_foot",
+        "path_stone_alt": "hush_glaze_foot",
+        "basin_stone_dark": "hush_glaze_foot",
+        "bridge_wood_dark": "hush_glaze_foot",
+        "vermilion_wood_dark": "hush_glaze_foot",
+        "roof_slate_dark": "hush_glaze_foot",
+        "bridge_wood": "hush_glaze_rail",
+        "vermilion_wood": "hush_glaze_rail",
+        "roof_coral": "hush_glaze_rail",
+        "roof_slate": "hush_glaze_rail",
+        "frost_roof_timber": "hush_glaze_rail",
+        "sun_terracotta": "hush_glaze_rail",
+        "bush_a": "hush_glaze_sprig",
+        "moss": "hush_glaze_sprig",
+        "leaf_a": "hush_glaze_sprig",
+        "leaf_autumn_a": "hush_glaze_sprig",
+        "bush_b": "hush_glaze_leaf",
+        "leaf_autumn_b": "hush_glaze_leaf",
+        "leaf_autumn_c": "hush_glaze_leaf",
+        "petal": "hush_glaze_bloom",
+        "moonbell_petal": "hush_glaze_bloom",
+        "lavender_sprout": "hush_glaze_bloom",
+        "mush_lavender": "hush_glaze_bloom",
+        "leaf_sakura_a": "hush_glaze_bloom",
+        "waterfall_sheet": "hush_glaze_water",
+        "autumn_waterfall_sheet": "hush_glaze_cascade",
+        "waterfall_foam": "hush_glaze_foam",
+        "sun_gold": "hush_glaze_gilt",
+        "sun_gold_deep": "hush_glaze_gilt",
+        "sun_terracotta_dark": "hush_glaze_gilt",
+        "autumn_basin_water": "hush_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "oasis-ruins-sanctuary": {
+      "grass": ["jade_grass", "jade_crown"],
+      "flowers": ["jade_petal", "jade_sun", "jade_stone"],
+      "crown": "jade_crown",
+      "bark": "jade_earth",
+      "dye": 0.06,
+      "props": {
+        "stone": "jade_glaze_wall",
+        "basin_stone": "jade_glaze_wall",
+        "sun_sandstone_mid": "jade_glaze_wall",
+        "frost_snow_shade": "jade_glaze_wall",
+        "stone_light": "jade_glaze_step",
+        "path_stone": "jade_glaze_step",
+        "sun_sandstone_light": "jade_glaze_step",
+        "plaster_cream": "jade_glaze_step",
+        "frost_snow": "jade_glaze_step",
+        "stone_dark": "jade_glaze_foot",
+        "path_stone_alt": "jade_glaze_foot",
+        "basin_stone_dark": "jade_glaze_foot",
+        "bridge_wood_dark": "jade_glaze_foot",
+        "vermilion_wood_dark": "jade_glaze_foot",
+        "roof_slate_dark": "jade_glaze_foot",
+        "bridge_wood": "jade_glaze_rail",
+        "vermilion_wood": "jade_glaze_rail",
+        "roof_coral": "jade_glaze_rail",
+        "roof_slate": "jade_glaze_rail",
+        "frost_roof_timber": "jade_glaze_rail",
+        "sun_terracotta": "jade_glaze_rail",
+        "bush_a": "jade_glaze_sprig",
+        "moss": "jade_glaze_sprig",
+        "leaf_a": "jade_glaze_sprig",
+        "leaf_autumn_a": "jade_glaze_sprig",
+        "bush_b": "jade_glaze_leaf",
+        "leaf_autumn_b": "jade_glaze_leaf",
+        "leaf_autumn_c": "jade_glaze_leaf",
+        "petal": "jade_glaze_bloom",
+        "moonbell_petal": "jade_glaze_bloom",
+        "lavender_sprout": "jade_glaze_bloom",
+        "mush_lavender": "jade_glaze_bloom",
+        "leaf_sakura_a": "jade_glaze_bloom",
+        "waterfall_sheet": "jade_glaze_water",
+        "autumn_waterfall_sheet": "jade_glaze_water",
+        "waterfall_foam": "jade_glaze_foam"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "countryside-waterfall-village": {
+      "grass": ["mill_grass", "mill_crown"],
+      "flowers": ["mill_petal", "mill_sun", "mill_stone"],
+      "crown": "mill_crown",
+      "bark": "mill_earth",
+      "dye": 0.08,
+      "props": {
+        "stone": "mill_glaze_wall",
+        "basin_stone": "mill_glaze_wall",
+        "sun_sandstone_mid": "mill_glaze_wall",
+        "frost_snow_shade": "mill_glaze_wall",
+        "stone_light": "mill_glaze_step",
+        "path_stone": "mill_glaze_step",
+        "sun_sandstone_light": "mill_glaze_step",
+        "plaster_cream": "mill_glaze_step",
+        "frost_snow": "mill_glaze_step",
+        "stone_dark": "mill_glaze_foot",
+        "path_stone_alt": "mill_glaze_foot",
+        "basin_stone_dark": "mill_glaze_foot",
+        "bridge_wood_dark": "mill_glaze_foot",
+        "vermilion_wood_dark": "mill_glaze_foot",
+        "roof_slate_dark": "mill_glaze_foot",
+        "bridge_wood": "mill_glaze_rail",
+        "vermilion_wood": "mill_glaze_rail",
+        "roof_coral": "mill_glaze_rail",
+        "roof_slate": "mill_glaze_rail",
+        "frost_roof_timber": "mill_glaze_rail",
+        "sun_terracotta": "mill_glaze_rail",
+        "bush_a": "mill_glaze_sprig",
+        "moss": "mill_glaze_sprig",
+        "leaf_a": "mill_glaze_sprig",
+        "leaf_autumn_a": "mill_glaze_sprig",
+        "bush_b": "mill_glaze_leaf",
+        "leaf_autumn_b": "mill_glaze_leaf",
+        "leaf_autumn_c": "mill_glaze_leaf",
+        "petal": "mill_glaze_bloom",
+        "moonbell_petal": "mill_glaze_bloom",
+        "lavender_sprout": "mill_glaze_bloom",
+        "mush_lavender": "mill_glaze_bloom",
+        "leaf_sakura_a": "mill_glaze_bloom",
+        "waterfall_sheet": "mill_glaze_water",
+        "autumn_waterfall_sheet": "mill_glaze_cascade",
+        "waterfall_foam": "mill_glaze_foam",
+        "autumn_basin_water": "mill_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "fantasy-tea-garden": {
+      "grass": ["matcha_grass", "matcha_crown"],
+      "flowers": ["matcha_petal", "matcha_sun", "matcha_stone"],
+      "crown": "matcha_crown",
+      "bark": "matcha_earth",
+      "dye": 0.04,
+      "props": {
+        "stone": "matcha_glaze_wall",
+        "basin_stone": "matcha_glaze_wall",
+        "sun_sandstone_mid": "matcha_glaze_wall",
+        "frost_snow_shade": "matcha_glaze_wall",
+        "stone_light": "matcha_glaze_step",
+        "path_stone": "matcha_glaze_step",
+        "sun_sandstone_light": "matcha_glaze_step",
+        "plaster_cream": "matcha_glaze_step",
+        "frost_snow": "matcha_glaze_step",
+        "stone_dark": "matcha_glaze_foot",
+        "path_stone_alt": "matcha_glaze_foot",
+        "basin_stone_dark": "matcha_glaze_foot",
+        "bridge_wood_dark": "matcha_glaze_foot",
+        "vermilion_wood_dark": "matcha_glaze_foot",
+        "roof_slate_dark": "matcha_glaze_foot",
+        "bridge_wood": "matcha_glaze_rail",
+        "vermilion_wood": "matcha_glaze_rail",
+        "roof_coral": "matcha_glaze_rail",
+        "roof_slate": "matcha_glaze_rail",
+        "frost_roof_timber": "matcha_glaze_rail",
+        "sun_terracotta": "matcha_glaze_rail",
+        "bush_a": "matcha_glaze_sprig",
+        "moss": "matcha_glaze_sprig",
+        "leaf_a": "matcha_glaze_sprig",
+        "leaf_autumn_a": "matcha_glaze_sprig",
+        "bush_b": "matcha_glaze_leaf",
+        "leaf_autumn_b": "matcha_glaze_leaf",
+        "leaf_autumn_c": "matcha_glaze_leaf",
+        "petal": "matcha_glaze_bloom",
+        "moonbell_petal": "matcha_glaze_bloom",
+        "lavender_sprout": "matcha_glaze_bloom",
+        "mush_lavender": "matcha_glaze_bloom",
+        "leaf_sakura_a": "matcha_glaze_bloom",
+        "waterfall_sheet": "matcha_glaze_water",
+        "autumn_waterfall_sheet": "matcha_glaze_water",
+        "waterfall_foam": "matcha_glaze_foam"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "frostland-kingdom": {
+      "grass": ["rime_grass", "rime_crown"],
+      "flowers": ["rime_petal", "rime_sun", "rime_stone"],
+      "crown": "rime_crown",
+      "bark": "rime_earth",
+      "dye": 0.12,
+      "props": {
+        "stone": "rime_glaze_wall",
+        "basin_stone": "rime_glaze_wall",
+        "sun_sandstone_mid": "rime_glaze_wall",
+        "frost_snow_shade": "rime_glaze_wall",
+        "stone_light": "rime_glaze_step",
+        "path_stone": "rime_glaze_step",
+        "sun_sandstone_light": "rime_glaze_step",
+        "plaster_cream": "rime_glaze_step",
+        "frost_snow": "rime_glaze_step",
+        "stone_dark": "rime_glaze_foot",
+        "path_stone_alt": "rime_glaze_foot",
+        "basin_stone_dark": "rime_glaze_foot",
+        "bridge_wood_dark": "rime_glaze_foot",
+        "vermilion_wood_dark": "rime_glaze_foot",
+        "roof_slate_dark": "rime_glaze_foot",
+        "bridge_wood": "rime_glaze_rail",
+        "vermilion_wood": "rime_glaze_rail",
+        "roof_coral": "rime_glaze_rail",
+        "roof_slate": "rime_glaze_rail",
+        "frost_roof_timber": "rime_glaze_rail",
+        "sun_terracotta": "rime_glaze_rail",
+        "bush_a": "rime_glaze_sprig",
+        "moss": "rime_glaze_sprig",
+        "leaf_a": "rime_glaze_sprig",
+        "leaf_autumn_a": "rime_glaze_sprig",
+        "bush_b": "rime_glaze_leaf",
+        "leaf_autumn_b": "rime_glaze_leaf",
+        "leaf_autumn_c": "rime_glaze_leaf",
+        "petal": "rime_glaze_bloom",
+        "moonbell_petal": "rime_glaze_bloom",
+        "lavender_sprout": "rime_glaze_bloom",
+        "mush_lavender": "rime_glaze_bloom",
+        "leaf_sakura_a": "rime_glaze_bloom",
+        "waterfall_sheet": "rime_glaze_water",
+        "autumn_waterfall_sheet": "rime_glaze_cascade",
+        "waterfall_foam": "rime_glaze_foam",
+        "frost_crystal_aqua": "rime_glaze_aqua",
+        "frost_crystal_blue": "rime_glaze_blue",
+        "frost_crystal_lilac": "rime_glaze_lilac",
+        "autumn_basin_water": "rime_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "pastel-french-garden": {
+      "grass": ["rose_grass", "rose_crown"],
+      "flowers": ["rose_petal", "rose_sun", "rose_stone"],
+      "crown": "rose_crown",
+      "bark": "rose_earth",
+      "dye": 0.1,
+      "props": {
+        "stone": "rose_glaze_wall",
+        "basin_stone": "rose_glaze_wall",
+        "sun_sandstone_mid": "rose_glaze_wall",
+        "frost_snow_shade": "rose_glaze_wall",
+        "stone_light": "rose_glaze_step",
+        "path_stone": "rose_glaze_step",
+        "sun_sandstone_light": "rose_glaze_step",
+        "plaster_cream": "rose_glaze_step",
+        "frost_snow": "rose_glaze_step",
+        "stone_dark": "rose_glaze_foot",
+        "path_stone_alt": "rose_glaze_foot",
+        "basin_stone_dark": "rose_glaze_foot",
+        "bridge_wood_dark": "rose_glaze_foot",
+        "vermilion_wood_dark": "rose_glaze_trim",
+        "roof_slate_dark": "rose_glaze_foot",
+        "bridge_wood": "rose_glaze_rail",
+        "vermilion_wood": "rose_glaze_rail",
+        "roof_coral": "rose_glaze_rail",
+        "roof_slate": "rose_glaze_cupola",
+        "frost_roof_timber": "rose_glaze_rail",
+        "sun_terracotta": "rose_glaze_rail",
+        "bush_a": "rose_glaze_sprig",
+        "moss": "rose_glaze_sprig",
+        "leaf_a": "rose_glaze_sprig",
+        "leaf_autumn_a": "rose_glaze_sprig",
+        "bush_b": "rose_glaze_leaf",
+        "leaf_autumn_b": "rose_glaze_leaf",
+        "leaf_autumn_c": "rose_glaze_leaf",
+        "petal": "rose_glaze_bloom",
+        "moonbell_petal": "rose_glaze_bloom",
+        "lavender_sprout": "rose_glaze_bloom",
+        "mush_lavender": "rose_glaze_bloom",
+        "leaf_sakura_a": "rose_glaze_bloom",
+        "waterfall_sheet": "rose_glaze_water",
+        "autumn_waterfall_sheet": "rose_glaze_water",
+        "waterfall_foam": "rose_glaze_foam"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "golden-oasis": {
+      "grass": ["dune_grass", "dune_crown"],
+      "flowers": ["dune_petal", "dune_sun", "dune_stone"],
+      "crown": "dune_crown",
+      "bark": "dune_earth",
+      "dye": 0.05,
+      "props": {
+        "stone": "dune_glaze_wall",
+        "basin_stone": "dune_glaze_wall",
+        "sun_sandstone_mid": "dune_glaze_wall",
+        "frost_snow_shade": "dune_glaze_wall",
+        "stone_light": "dune_glaze_step",
+        "path_stone": "dune_glaze_step",
+        "sun_sandstone_light": "dune_glaze_step",
+        "plaster_cream": "dune_glaze_step",
+        "frost_snow": "dune_glaze_step",
+        "stone_dark": "dune_glaze_foot",
+        "path_stone_alt": "dune_glaze_foot",
+        "basin_stone_dark": "dune_glaze_foot",
+        "bridge_wood_dark": "dune_glaze_foot",
+        "vermilion_wood_dark": "dune_glaze_foot",
+        "roof_slate_dark": "dune_glaze_foot",
+        "bridge_wood": "dune_glaze_rail",
+        "vermilion_wood": "dune_glaze_rail",
+        "roof_coral": "dune_glaze_rail",
+        "roof_slate": "dune_glaze_rail",
+        "frost_roof_timber": "dune_glaze_rail",
+        "sun_terracotta": "dune_glaze_rail",
+        "bush_a": "dune_glaze_sprig",
+        "moss": "dune_glaze_sprig",
+        "leaf_a": "dune_glaze_sprig",
+        "leaf_autumn_a": "dune_glaze_sprig",
+        "bush_b": "dune_glaze_leaf",
+        "leaf_autumn_b": "dune_glaze_leaf",
+        "leaf_autumn_c": "dune_glaze_leaf",
+        "petal": "dune_glaze_bloom",
+        "moonbell_petal": "dune_glaze_bloom",
+        "lavender_sprout": "dune_glaze_bloom",
+        "mush_lavender": "dune_glaze_bloom",
+        "leaf_sakura_a": "dune_glaze_bloom",
+        "waterfall_sheet": "dune_glaze_water",
+        "autumn_waterfall_sheet": "dune_glaze_water",
+        "waterfall_foam": "dune_glaze_foam"
+      },
+      "motion": { "trunkBend": 0.035, "branchSway": 0.095, "flutter": 0.038, "rootHold": 0.24, "crownStart": 0.56 }
+    },
+    "enchanted-twilight-forest": {
+      "grass": ["dusk_grass", "dusk_crown"],
+      "flowers": ["dusk_petal", "dusk_sun", "dusk_stone"],
+      "crown": "dusk_crown",
+      "bark": "dusk_earth",
+      "dye": 0.06,
+      "props": {
+        "stone": "dusk_glaze_wall",
+        "basin_stone": "dusk_glaze_wall",
+        "sun_sandstone_mid": "dusk_glaze_wall",
+        "frost_snow_shade": "dusk_glaze_wall",
+        "stone_light": "dusk_glaze_step",
+        "path_stone": "dusk_glaze_step",
+        "sun_sandstone_light": "dusk_glaze_step",
+        "plaster_cream": "dusk_glaze_step",
+        "frost_snow": "dusk_glaze_step",
+        "stone_dark": "dusk_glaze_foot",
+        "path_stone_alt": "dusk_glaze_foot",
+        "basin_stone_dark": "dusk_glaze_foot",
+        "bridge_wood_dark": "dusk_glaze_foot",
+        "vermilion_wood_dark": "dusk_glaze_foot",
+        "roof_slate_dark": "dusk_glaze_foot",
+        "bridge_wood": "dusk_glaze_rail",
+        "vermilion_wood": "dusk_glaze_rail",
+        "roof_coral": "dusk_glaze_rail",
+        "roof_slate": "dusk_glaze_rail",
+        "frost_roof_timber": "dusk_glaze_rail",
+        "sun_terracotta": "dusk_glaze_rail",
+        "bush_a": "dusk_glaze_sprig",
+        "moss": "dusk_glaze_sprig",
+        "leaf_a": "dusk_glaze_sprig",
+        "leaf_autumn_a": "dusk_glaze_sprig",
+        "bush_b": "dusk_glaze_leaf",
+        "leaf_autumn_b": "dusk_glaze_leaf",
+        "leaf_autumn_c": "dusk_glaze_leaf",
+        "petal": "dusk_glaze_bloom",
+        "moonbell_petal": "dusk_glaze_bloom",
+        "lavender_sprout": "dusk_glaze_bloom",
+        "mush_lavender": "dusk_glaze_bloom",
+        "leaf_sakura_a": "dusk_glaze_bloom",
+        "waterfall_sheet": "dusk_glaze_water",
+        "autumn_waterfall_sheet": "dusk_glaze_cascade",
+        "waterfall_foam": "dusk_glaze_foam",
+        "autumn_basin_water": "dusk_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "mossy-sanctuary": {
+      "grass": ["fern_grass", "fern_crown"],
+      "flowers": ["fern_petal", "fern_sun", "fern_stone"],
+      "crown": "fern_crown",
+      "bark": "fern_earth",
+      "dye": 0.08,
+      "props": {
+        "stone": "fern_glaze_wall",
+        "basin_stone": "fern_glaze_wall",
+        "sun_sandstone_mid": "fern_glaze_wall",
+        "frost_snow_shade": "fern_glaze_wall",
+        "stone_light": "fern_glaze_step",
+        "path_stone": "fern_glaze_step",
+        "sun_sandstone_light": "fern_glaze_step",
+        "plaster_cream": "fern_glaze_step",
+        "frost_snow": "fern_glaze_step",
+        "stone_dark": "fern_glaze_foot",
+        "path_stone_alt": "fern_glaze_foot",
+        "basin_stone_dark": "fern_glaze_foot",
+        "bridge_wood_dark": "fern_glaze_foot",
+        "vermilion_wood_dark": "fern_glaze_foot",
+        "roof_slate_dark": "fern_glaze_foot",
+        "bridge_wood": "fern_glaze_rail",
+        "vermilion_wood": "fern_glaze_rail",
+        "roof_coral": "fern_glaze_rail",
+        "roof_slate": "fern_glaze_rail",
+        "frost_roof_timber": "fern_glaze_rail",
+        "sun_terracotta": "fern_glaze_rail",
+        "bush_a": "fern_glaze_sprig",
+        "moss": "fern_glaze_sprig",
+        "leaf_a": "fern_glaze_sprig",
+        "leaf_autumn_a": "fern_glaze_sprig",
+        "bush_b": "fern_glaze_leaf",
+        "leaf_autumn_b": "fern_glaze_leaf",
+        "leaf_autumn_c": "fern_glaze_leaf",
+        "petal": "fern_glaze_bloom",
+        "moonbell_petal": "fern_glaze_bloom",
+        "lavender_sprout": "fern_glaze_bloom",
+        "mush_lavender": "fern_glaze_bloom",
+        "leaf_sakura_a": "fern_glaze_bloom",
+        "waterfall_sheet": "fern_glaze_water",
+        "autumn_waterfall_sheet": "fern_glaze_cascade",
+        "waterfall_foam": "fern_glaze_foam",
+        "sun_gold": "fern_glaze_gilt",
+        "sun_gold_deep": "fern_glaze_gilt",
+        "sun_terracotta_dark": "fern_glaze_gilt",
+        "sun_ivory_plaster": "fern_glaze_ruin",
+        "sun_peach": "fern_glaze_ruin",
+        "autumn_basin_water": "fern_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.23, "branchSway": 0.55, "flutter": 0.41, "rootHold": 0.24, "crownStart": 0.34 }
+    },
+    "ember-valley": {
+      "grass": ["forge_grass", "forge_crown"],
+      "flowers": ["forge_petal", "forge_sun", "forge_stone"],
+      "crown": "forge_crown",
+      "bark": "forge_earth",
+      "dye": 0.06,
+      "props": {
+        "stone": "forge_glaze_slag",
+        "basin_stone": "forge_glaze_wall",
+        "sun_sandstone_mid": "forge_glaze_wall",
+        "frost_snow_shade": "forge_glaze_wall",
+        "stone_light": "forge_glaze_scoria",
+        "path_stone": "forge_glaze_step",
+        "sun_sandstone_light": "forge_glaze_step",
+        "plaster_cream": "forge_glaze_step",
+        "frost_snow": "forge_glaze_slag",
+        "stone_dark": "forge_glaze_foot",
+        "path_stone_alt": "forge_glaze_foot",
+        "basin_stone_dark": "forge_glaze_foot",
+        "bridge_wood_dark": "forge_glaze_foot",
+        "vermilion_wood_dark": "forge_glaze_foot",
+        "roof_slate_dark": "forge_glaze_foot",
+        "bridge_wood": "forge_glaze_rail",
+        "vermilion_wood": "forge_glaze_rail",
+        "roof_coral": "forge_glaze_rail",
+        "roof_slate": "forge_glaze_rail",
+        "frost_roof_timber": "forge_glaze_rail",
+        "sun_terracotta": "forge_glaze_rail",
+        "bush_a": "forge_glaze_sprig",
+        "moss": "forge_glaze_sprig",
+        "leaf_a": "forge_glaze_sprig",
+        "leaf_autumn_a": "forge_glaze_sprig",
+        "bush_b": "forge_glaze_leaf",
+        "leaf_autumn_b": "forge_glaze_leaf",
+        "leaf_autumn_c": "forge_glaze_leaf",
+        "petal": "forge_glaze_bloom",
+        "moonbell_petal": "forge_glaze_bloom",
+        "lavender_sprout": "forge_glaze_bloom",
+        "mush_lavender": "forge_glaze_bloom",
+        "leaf_sakura_a": "forge_glaze_bloom",
+        "waterfall_sheet": "forge_glaze_water",
+        "autumn_waterfall_sheet": "forge_glaze_cascade",
+        "waterfall_foam": "forge_glaze_foam",
+        "frost_crystal_aqua": "forge_glaze_aqua",
+        "frost_crystal_blue": "forge_glaze_blue",
+        "frost_crystal_lilac": "forge_glaze_lilac",
+        "autumn_basin_water": "forge_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.035, "branchSway": 0.095, "flutter": 0.038, "rootHold": 0.24, "crownStart": 0.56 }
+    },
+    "alien-lunar-garden": {
+      "grass": ["luna_grass", "luna_crown"],
+      "flowers": ["luna_petal", "luna_sun", "luna_stone"],
+      "crown": "luna_crown",
+      "bark": "luna_earth",
+      "dye": 0.08,
+      "props": {
+        "stone": "luna_glaze_wall",
+        "basin_stone": "luna_glaze_wall",
+        "sun_sandstone_mid": "luna_glaze_wall",
+        "frost_snow_shade": "luna_glaze_wall",
+        "stone_light": "luna_glaze_step",
+        "path_stone": "luna_glaze_step",
+        "sun_sandstone_light": "luna_glaze_step",
+        "plaster_cream": "luna_glaze_step",
+        "frost_snow": "luna_glaze_step",
+        "stone_dark": "luna_glaze_foot",
+        "path_stone_alt": "luna_glaze_foot",
+        "basin_stone_dark": "luna_glaze_foot",
+        "bridge_wood_dark": "luna_glaze_foot",
+        "vermilion_wood_dark": "luna_glaze_foot",
+        "roof_slate_dark": "luna_glaze_foot",
+        "bridge_wood": "luna_glaze_rail",
+        "vermilion_wood": "luna_glaze_rail",
+        "roof_coral": "luna_glaze_rail",
+        "roof_slate": "luna_glaze_rail",
+        "frost_roof_timber": "luna_glaze_rail",
+        "sun_terracotta": "luna_glaze_rail",
+        "bush_a": "luna_glaze_sprig",
+        "moss": "luna_glaze_sprig",
+        "leaf_a": "luna_glaze_sprig",
+        "leaf_autumn_a": "luna_glaze_sprig",
+        "bush_b": "luna_glaze_leaf",
+        "leaf_autumn_b": "luna_glaze_leaf",
+        "leaf_autumn_c": "luna_glaze_leaf",
+        "petal": "luna_glaze_bloom",
+        "moonbell_petal": "luna_glaze_bloom",
+        "lavender_sprout": "luna_glaze_bloom",
+        "mush_lavender": "luna_glaze_bloom",
+        "leaf_sakura_a": "luna_glaze_bloom",
+        "waterfall_sheet": "luna_glaze_water",
+        "autumn_waterfall_sheet": "luna_glaze_water",
+        "waterfall_foam": "luna_glaze_foam",
+        "frost_crystal_aqua": "luna_glaze_aqua",
+        "frost_crystal_blue": "luna_glaze_blue",
+        "frost_crystal_lilac": "luna_glaze_lilac",
+        "nest_dome": "luna_glaze_pearl"
+      },
+      "motion": { "trunkBend": 0.035, "branchSway": 0.095, "flutter": 0.038, "rootHold": 0.24, "crownStart": 0.56 }
+    },
+    "clockwork-botanical-garden": {
+      "grass": ["brass_grass", "brass_crown"],
+      "flowers": ["brass_petal", "brass_sun", "brass_stone"],
+      "crown": "brass_crown",
+      "bark": "brass_earth",
+      "dye": 0.06,
+      "props": {
+        "stone": "brass_glaze_wall",
+        "basin_stone": "brass_glaze_wall",
+        "sun_sandstone_mid": "brass_glaze_wall",
+        "frost_snow_shade": "brass_glaze_wall",
+        "stone_light": "brass_glaze_step",
+        "path_stone": "brass_glaze_step",
+        "sun_sandstone_light": "brass_glaze_step",
+        "plaster_cream": "brass_glaze_step",
+        "frost_snow": "brass_glaze_step",
+        "stone_dark": "brass_glaze_foot",
+        "path_stone_alt": "brass_glaze_foot",
+        "basin_stone_dark": "brass_glaze_foot",
+        "bridge_wood_dark": "brass_glaze_copper",
+        "vermilion_wood_dark": "brass_glaze_foot",
+        "roof_slate_dark": "brass_glaze_foot",
+        "bridge_wood": "brass_glaze_rail",
+        "vermilion_wood": "brass_glaze_rail",
+        "roof_coral": "brass_glaze_rail",
+        "roof_slate": "brass_glaze_rail",
+        "frost_roof_timber": "brass_glaze_rail",
+        "sun_terracotta": "brass_glaze_rail",
+        "bush_a": "brass_glaze_sprig",
+        "moss": "brass_glaze_sprig",
+        "leaf_a": "brass_glaze_sprig",
+        "leaf_autumn_a": "brass_glaze_sprig",
+        "bush_b": "brass_glaze_verdigris",
+        "leaf_autumn_b": "brass_glaze_leaf",
+        "leaf_autumn_c": "brass_glaze_leaf",
+        "petal": "brass_glaze_bloom",
+        "moonbell_petal": "brass_glaze_bloom",
+        "lavender_sprout": "brass_glaze_bloom",
+        "mush_lavender": "brass_glaze_bloom",
+        "leaf_sakura_a": "brass_glaze_bloom",
+        "waterfall_sheet": "brass_glaze_water",
+        "autumn_waterfall_sheet": "brass_glaze_water",
+        "waterfall_foam": "brass_glaze_foam",
+        "sun_gold": "brass_glaze_gilt",
+        "sun_gold_deep": "brass_glaze_copper",
+        "sun_terracotta_dark": "brass_glaze_gilt"
+      },
+      "motion": { "trunkBend": 0.035, "branchSway": 0.095, "flutter": 0.038, "rootHold": 0.24, "crownStart": 0.56 }
+    },
+    "crystal-cavern": {
+      "grass": ["geode_grass", "geode_crown"],
+      "flowers": ["geode_petal", "geode_sun", "geode_stone"],
+      "crown": "geode_crown",
+      "bark": "geode_earth",
+      "dye": 0.1,
+      "props": {
+        "stone": "geode_glaze_geode",
+        "basin_stone": "geode_glaze_wall",
+        "sun_sandstone_mid": "geode_glaze_wall",
+        "frost_snow_shade": "geode_glaze_wall",
+        "stone_light": "geode_glaze_step",
+        "path_stone": "geode_glaze_step",
+        "sun_sandstone_light": "geode_glaze_step",
+        "plaster_cream": "geode_glaze_step",
+        "frost_snow": "geode_glaze_geode",
+        "stone_dark": "geode_glaze_foot",
+        "path_stone_alt": "geode_glaze_foot",
+        "basin_stone_dark": "geode_glaze_foot",
+        "bridge_wood_dark": "geode_glaze_foot",
+        "vermilion_wood_dark": "geode_glaze_foot",
+        "roof_slate_dark": "geode_glaze_foot",
+        "bridge_wood": "geode_glaze_rail",
+        "vermilion_wood": "geode_glaze_rail",
+        "roof_coral": "geode_glaze_rail",
+        "roof_slate": "geode_glaze_rail",
+        "frost_roof_timber": "geode_glaze_rail",
+        "sun_terracotta": "geode_glaze_rail",
+        "bush_a": "geode_glaze_sprig",
+        "moss": "geode_glaze_sprig",
+        "leaf_a": "geode_glaze_sprig",
+        "leaf_autumn_a": "geode_glaze_sprig",
+        "bush_b": "geode_glaze_leaf",
+        "leaf_autumn_b": "geode_glaze_leaf",
+        "leaf_autumn_c": "geode_glaze_leaf",
+        "petal": "geode_glaze_bloom",
+        "moonbell_petal": "geode_glaze_bloom",
+        "lavender_sprout": "geode_glaze_bloom",
+        "mush_lavender": "geode_glaze_bloom",
+        "leaf_sakura_a": "geode_glaze_bloom",
+        "waterfall_sheet": "geode_glaze_water",
+        "autumn_waterfall_sheet": "geode_glaze_cascade",
+        "waterfall_foam": "geode_glaze_foam",
+        "frost_crystal_aqua": "geode_glaze_aqua",
+        "frost_crystal_blue": "geode_glaze_blue",
+        "frost_crystal_lilac": "geode_glaze_lilac",
+        "sun_gold": "geode_glaze_gilt",
+        "sun_gold_deep": "geode_glaze_gilt",
+        "sun_terracotta_dark": "geode_glaze_gilt",
+        "autumn_basin_water": "geode_glaze_basin"
+      },
+      "motion": { "trunkBend": 0.035, "branchSway": 0.095, "flutter": 0.038, "rootHold": 0.24, "crownStart": 0.56 }
     }
   }
 }

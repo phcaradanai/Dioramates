@@ -29,6 +29,7 @@ export interface NavCell {
   y: number;
   z: number;
   blockedBy?: string;
+  tight?: boolean;
 }
 
 export interface Poi {
@@ -67,11 +68,40 @@ export class NavGrid {
   /** Total blocking radius (m): capsule radius + standards.tile.physicalClearance (a legacy navClearance total for old files) */
   readonly clearance: number;
 
+  /**
+   * Prefer full coat clearance. On a tight layout, use physical clearance and
+   * make a narrow cell cost more than a detour across the whole grid. Keep
+   * authored connectivity for bridges where even capsule discretisation splits
+   * the graph. Rapier still sweeps the actual family shape on every substep.
+   */
+  static forBody(
+    content: Content, tiles: ResolvedTile[], slots: ResolvedSlot[], layout: PhysicalLayout,
+    base: NavGrid, shape: { radius: number; height: number; bodyRadius?: number },
+  ): NavGrid {
+    const wide = new NavGrid(content, tiles, slots, layout, shape);
+    const connected = (grid: NavGrid) => {
+      const start = Array.from(grid.cells.values()).find(cell => cell.walkable);
+      return start && grid.reachable(start).size === grid.walkableCount();
+    };
+    if (connected(wide)) return wide;
+    const capsule = new NavGrid(content, tiles, slots, layout, {
+      radius: Math.min(shape.radius, shape.height / 2), height: shape.height,
+    });
+    const grid = connected(capsule) ? capsule : new NavGrid(content, tiles, slots, layout);
+    for (const cell of grid.cells.values()) {
+      if (!cell.walkable || wide.cells.get(cell.key)?.walkable) continue;
+      cell.tight = true;
+      cell.cost += base.cells.size;
+    }
+    return grid;
+  }
+
   constructor(
     content: Pick<Content, 'standards' | 'tiles' | 'objects' | 'creature'>,
     tiles: ResolvedTile[],
     slots: ResolvedSlot[],
     layout: PhysicalLayout = buildPhysicalLayout(content, tiles, slots),
+    capsule?: { radius: number; height: number; bodyRadius?: number },
   ) {
     const std = content.standards;
     this.n = std.tile.cellsPerSide;
@@ -84,7 +114,7 @@ export class NavGrid {
     // One clearance knob: the creature capsule plus standards.tile.physicalClearance. Old canonical
     // files that predate physicalClearance keep their former navClearance, read as a conservative
     // TOTAL blocking radius — never smaller than the capsule itself.
-    const motion = physicalMotion(content);
+    const motion = capsule ?? physicalMotion(content);
     this.clearance = std.tile.physicalClearance !== undefined
       ? motion.radius + std.tile.physicalClearance
       : Math.max(std.tile.navClearance ?? 0.175, motion.radius);
@@ -117,6 +147,9 @@ export class NavGrid {
     // atop a cliff never meets the face below it. Terrain colliders never block: they are the
     // ground itself — a raised neighbouring cap is a step, not an obstacle, and the level crossing
     // is judged by the tile level rule below.
+    // Clearance for the wider rendered body applies to solid props. Keep authored
+    // shoreline and terrain clearance so a wider coat does not close a bridge.
+    const bodyGap = Math.max(0, (capsule?.bodyRadius ?? motion.radius) - motion.radius);
     for (const col of layout.colliders) {
       if (col.kind === 'terrain') continue;
       const half = (col.shape === 'cylinder' ? col.height : col.size[1]) / 2;
@@ -132,7 +165,7 @@ export class NavGrid {
               Math.max(Math.abs(dx * cos - dz * sin) - col.size[0] / 2, 0),
               Math.max(Math.abs(dx * sin + dz * cos) - col.size[2] / 2, 0),
             );
-        if (d < this.clearance) {
+        if (d < this.clearance + (col.kind === 'object' ? bodyGap : 0)) {
           cell.walkable = false;
           cell.blockedBy = col.id;
         }
@@ -263,7 +296,7 @@ export class NavGrid {
       const x = ax + (bx - ax) * t, z = az + (bz - az) * t;
       for (const o of [0, clearance, -clearance]) {
         const c = this.cellAt(x + px * o, z + pz * o);
-        if (!c || !c.walkable) return false;
+        if (!c || !c.walkable || c.tight) return false;
         if (o === 0) {
           if (lastLevel !== undefined && c.level !== lastLevel) return false; // keep steps on cell centres
           lastLevel = c.level;

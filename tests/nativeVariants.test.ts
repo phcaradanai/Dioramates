@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { restPose, sampleClip } from '../src/core/anim.ts';
 import { newSave, parseSave, rollEgg, Ledger } from '../src/core/economy.ts';
 import { familyMotion, previewPose } from '../src/core/families.ts';
+import { creatureDesignScale } from '../src/core/creatureDesign.ts';
 import { Rng } from '../src/core/rng.ts';
 import { createCreatureRig } from '../src/render/creatureFactory.ts';
 import { MaterialLibrary, createWorldUniforms } from '../src/render/materials.ts';
@@ -162,10 +163,11 @@ describe('approved native variants in the Creature Egg -> desktop spawn path', (
       expect(agent.variant, def.id).toBe(def.id);
       // collision capsule comes from families.json through familyMotion (agent.ts: motion -> createCharacter), not the GLB bounds
       const motion = familyMotion(c, species);
-      expect(motion.radius, `${def.id} motion radius`).toBeCloseTo(c.families.families[species].collider.radius);
-      expect(motion.height, `${def.id} motion height`).toBeCloseTo(c.families.families[species].collider.height);
-      expect(agent.physical.config.radius, `${def.id} capsule radius`).toBeCloseTo(c.families.families[species].collider.radius);
-      expect(agent.physical.config.height, `${def.id} capsule height`).toBeCloseTo(c.families.families[species].collider.height);
+      const scale = creatureDesignScale(c, species);
+      expect(motion.radius, `${def.id} motion radius`).toBeCloseTo(c.families.families[species].collider.radius * scale);
+      expect(motion.height, `${def.id} motion height`).toBeCloseTo(c.families.families[species].collider.height * scale);
+      expect(agent.physical.config.radius, `${def.id} capsule radius`).toBeCloseTo(motion.radius);
+      expect(agent.physical.config.height, `${def.id} capsule height`).toBeCloseTo(motion.height);
       // the shared family animation profile maps every state to a real clip the native rig then consumes
       const profile = c.families.families[species].preview!;
       for (const state of ['idle', 'walk', 'turn', 'hop'] as const) {

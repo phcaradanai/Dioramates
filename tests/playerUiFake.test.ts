@@ -153,6 +153,10 @@ describe('tiles', () => {
     expect(f.api.buy(key)).toEqual({ ok: true });
     expect(f.api.view().unplacedTiles.map((t) => t.id)).toContain(unlock.id);
 
+    // A tile alone does not expand the world: all nine starter slots are occupied, so purchase land first.
+    expect(f.api.placementCells(unlock.id)).toEqual([]);
+    expect(f.api.buy('capacity:1')).toEqual({ ok: true });
+    expect(f.api.view().capacity).toMatchObject({ unlockedLandSlots: 18, occupiedLandSlots: 9, emptyLandSlots: 9, maxActiveMonsters: 3 });
     const cells = f.api.placementCells(unlock.id);
     expect(cells.length).toBeGreaterThan(0);
     // every cell is adjacent to the scene grid, none overlaps a placed tile

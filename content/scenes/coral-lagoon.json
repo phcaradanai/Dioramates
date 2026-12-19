@@ -3,7 +3,7 @@
   "meta": {
     "id": "coral-lagoon",
     "title": "Coral Lagoon",
-    "version": 1,
+    "version": 5,
     "status": "provisional",
     "bible": "04-tiles-objects.md",
     "notes": "Habitat 04: Coral Lagoon, a modular tropical coastal sanctuary built to the owner's 2026-12-16 directive and Tropical Coastal Toy Diorama concept (inspiration only, not a modeling blueprint). Exactly nine independently reusable tiles in row-major order: A1 Palm Cape, A2 Tidal Cove, A3 Sea Arch Shoal, B1 Shell Beach, B2 Coral Lagoon, B3 Coastal Pier, C1 Sunlit Sandbar, C2 Coral Garden, C3 Seashell Retreat. New sand-capped coastal basin/tide-pool tile types reuse the shared 2 m slab, rounded basin geometry, physics, navigation, ground-weather and water systems; no grass cap, river, waterfall or bridge. Owner-supplied trees are reused unchanged through existing registered runtime derivatives: hybrid_tree_coconut as the A1 landmark and hybrid_tree_grape as the coastal shade accent on B1; zero generated tree geometry. Missing coastal props are original Blender-authored designer-toy GLBs under assets/environment/coral_lagoon. Water caustics, marine silhouettes and sand footprints are configurable shared-runtime options exercised only by this provisional scene. All art remains provisional pending human approval."
@@ -61,7 +61,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "lagoon_sea_arch", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "c": { "object": "lagoon_sea_arch", "variant": "classic", "rot": 35, "scale": 1, "offset": [0, 0] },
         "nw": { "object": "lagoon_starfish", "variant": "classic", "rot": 35, "scale": 1, "offset": [0.02, 0.02] },
         "ne": {
           "object": "lagoon_coral_branch",
@@ -91,7 +91,7 @@
         },
         "e": { "object": "lagoon_driftwood", "variant": "classic", "rot": 22, "scale": 1, "offset": [0.02, 0.05] },
         "se": { "object": "lagoon_starfish", "variant": "classic", "rot": -15, "scale": 1.1, "offset": [0.02, 0] },
-        "sw": { "object": "hybrid_tree_grape", "variant": "original", "rot": -6, "scale": 0.9, "offset": [-0.02, 0.02] }
+        "sw": { "object": "hybrid_tree_grape", "variant": "original", "rot": 45, "scale": 0.9, "offset": [-0.02, 0.02] }
       }
     },
     {
@@ -214,7 +214,13 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "lagoon_seashell_retreat", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "c": {
+          "object": "lagoon_seashell_retreat",
+          "variant": "classic",
+          "rot": 90,
+          "scale": 1,
+          "offset": [-0.75, -0.25]
+        },
         "nw": { "object": "lagoon_coral_fan", "variant": "classic", "rot": -18, "scale": 0.95, "offset": [0.02, 0.02] },
         "ne": { "object": "lagoon_seagrass", "variant": "classic", "rot": -8, "scale": 1, "offset": [-0.02, -0.02] },
         "sw": { "object": "lagoon_starfish", "variant": "classic", "rot": 22, "scale": 1.05, "offset": [0.02, -0.02] },
@@ -264,7 +270,8 @@
       "causticSpeed": 1.2,
       "causticTint": "lagoon_water_glint"
     },
-    "marine": { "fish": 6, "speed": 0.6, "colors": ["coral_gold", "coral_peach", "coral_aqua", "shell_pink"] }
+    "marine": { "fish": 6, "speed": 0.6, "colors": ["coral_gold", "coral_peach", "coral_aqua", "shell_pink"] },
+    "moon": { "intensity": 1.1, "color": "moonlight_silver" }
   },
   "treeSelection": [
     {

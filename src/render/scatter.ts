@@ -3,6 +3,7 @@
  * Deterministic from scene seed + tile id, so a layout looks identical in the Studio and the runtime.
  * Wind + creature push come from the shared world shader (sway attribute = blade height weight).
  */
+import { owningHabitat } from '../core/worldLayout.ts';
 import * as THREE from 'three';
 import type { Content } from '../core/schema.ts';
 import { type ResolvedTile, cellCenterLocal, cellSize } from '../core/tiles.ts';
@@ -146,12 +147,15 @@ export class Scatter {
     const flowerCol: THREE.Color[] = [];
     const pebbles: THREE.Matrix4[] = [];
     const pebbleCol: THREE.Color[] = [];
-    const grassTints = sc.grassMaterials.map((m) => lib.color(lib.resolveDef(m).color));
-    const flowerTints = sc.flowerColors.map((c) => lib.color(c));
+    const defaultGrass = sc.grassMaterials.map((m) => lib.color(lib.resolveDef(m).color));
+    const defaultFlowers = sc.flowerColors.map((c) => lib.color(c));
     const stoneTints = ['stone', 'stone_light', 'path_stone'].map((m) => lib.color(lib.resolveDef(m).color ?? 'stone'));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
 
     for (const t of tiles) {
+      const garden = content.materials.gardens?.[owningHabitat(content, t.id)];
+      const grassTints = garden?.grass.map(c => lib.color(c)) ?? defaultGrass;
+      const flowerTints = garden?.flowers.map(c => lib.color(c)) ?? defaultFlowers;
       const rng = new Rng(hashString(`${content.scene.seed}:${t.id}:scatter`));
       const type = content.tiles.types[t.typeId];
       const wl = tileWaterLayout(t, std, type?.waterShape ?? 'pond');
@@ -194,6 +198,7 @@ export class Scatter {
             p.set(t.origin[0] + lx, t.origin[1], t.origin[2] + lz);
             q.setFromAxisAngle(up, sr.range(0, Math.PI * 2));
             s.set(k, k * sr.range(0.85, 1.25) * (1 + lushness * 0.25), k);
+            s.y *= sc.grassHeight;
             grass.push(m.compose(p, q, s).clone());
             grassCol.push(tint.clone().multiplyScalar(sr.range(0.94, 1.06) * (1 - 0.1 * lushness)));
           }
@@ -238,6 +243,7 @@ export class Scatter {
             p.set(t.origin[0] + lx, t.origin[1], t.origin[2] + lz);
             q.setFromAxisAngle(up, rng.range(0, Math.PI * 2));
             s.set(k, k * rng.range(0.8, 1.25), k);
+            s.y *= sc.grassHeight;
             grass.push(m.compose(p, q, s).clone());
             grassCol.push(rng.pick(grassTints).clone().multiplyScalar(rng.range(0.92, 1.08)));
           });

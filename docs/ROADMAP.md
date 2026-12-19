@@ -1,10 +1,19 @@
 # Development Roadmap — Pocket Biomes
 
+## Current synchronization · 2026-12-19
+
+The [shared registry](production/CONTENT_REGISTRY.md) and [current habitat catalog](production/HABITAT_CATALOG.md)
+cover all registered scenes. The [synchronization record](production/PROJECT-SYNCHRONIZATION.md) lists the
+validated runtime evidence, remaining human reviews and preserved assets. The [backlog](production/BACKLOG.md)
+tracks outstanding decisions. The milestone descriptions below retain their historical scope.
+
 **Status owner: lead.** This is the living development roadmap for Pocket Biomes. It records where the project
 is now and the phased plan for the owner's **World Architecture, Camera & Performance Philosophy** directive
 of 2026-12-15 (Bible [chapter 16](../bible/16-world-architecture-camera-performance.md), ADRs
 [0038](../bible/decisions/0038-orthographic-world-camera-and-chunked-world.md) and
 [0039](../bible/decisions/0039-adaptive-runtime-and-desktop-power.md)).
+
+> **Current staged-production program (2026-12-16, supersedes old review-only status):** Product Owner approval of E01–E12 authorizes the R00–R11 roadmap. Live execution status, evidence, backlog and handoff now live in [`docs/production/`](production/README.md) (start with [`NEXT_ACTION.md`](production/NEXT_ACTION.md)); R01 save integrity and R07 player experience remain in progress and the project is not release-ready. The milestone history below is preserved as baseline evidence.
 
 > **Final status (2026-12-15, lead evidence run): the world-scalability milestone work is implemented,
 > validated and recorded; the provisional 36-tile performance budgets are NOT met.** Phases A–K below are
@@ -40,7 +49,7 @@ human art approval. Nothing is approved in the Studio's Review panel by an agent
 
 | Area | Status | Notes / evidence |
 |---|---|---|
-| **H01 — forest** (`forest-glade`) | integrated; art provisional | The original 3×3 diorama on the shared `PocketWorld`. `moonbell-springs` (Moonbell Springs) is also integrated as an early registered scene; its Moonbell tree is the documented provisional placeholder pending an owner-supplied GLB. |
+| **H01 — forest** (`forest-glade`) | integrated; art provisional | The original 3×3 diorama on the shared `PocketWorld`. Moonbell Springs is also registered and uses the silver birch landmark. The current [habitat catalog](production/HABITAT_CATALOG.md) covers all scenes. |
 | **H02 — Sakura Retreat** (`sakura-retreat`) | integrated; art provisional | ADR [0034](../bible/decisions/0034-sakura-retreat-habitat-02.md); [report](../reports/sakura-retreat/SAKURA-RETREAT-REPORT.md). |
 | **H03 — Autumn Hollow** (`autumn-hollow`) | integrated; art provisional | ADR [0037](../bible/decisions/0037-autumn-hollow-atmosphere-and-reflection.md); [report](../reports/autumn-hollow/AUTUMN-HOLLOW-REPORT.md). |
 | **World architecture, camera, scalability, adaptive runtime & desktop power** | **implemented & evidence recorded; provisional performance targets NOT met** | Owner directive 2026-12-15; Bible chapter 16, ADR 0038, ADR 0039. Implemented on `feat/world-camera-scalability` and integrated. 36-tile measured scorecard: [PERFORMANCE.md](../reports/world-scalability/PERFORMANCE.md) — 58.86 fps / 12.10 ms CPU / 11.64 ms GPU / 1,189.9 calls / 3.37M tris / 2,501.6 MB / 471.22 MB GPU-resource estimate; headline budgets unmet. Functional acceptance, Lab evidence, visual review and limitations: [ACCEPTANCE.md](../reports/world-scalability/ACCEPTANCE.md), [VISUAL-REVIEW.md](../reports/world-scalability/VISUAL-REVIEW.md), [KNOWN-LIMITATIONS.md](../reports/world-scalability/KNOWN-LIMITATIONS.md). the lead appends final status after validation. Measurements: `reports/world-scalability/` (designated evidence path — the sole source of measured results). |

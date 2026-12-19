@@ -1,0 +1,76 @@
+{
+  "sourceLocale": "en-US",
+  "requiredLocales": [
+    "en-US",
+    "th-TH"
+  ],
+  "dynamicKeyPrefixes": [
+    "creature.",
+    "habitat.",
+    "place.",
+    "tile_reward.",
+    "decor_reward.",
+    "skin.",
+    "object.",
+    "rarity.",
+    "egg.",
+    "capsule.",
+    "tile_unlock.",
+    "dialogue.",
+    "event.",
+    "celebration.",
+    "achievement.",
+    "journal.",
+    "wish.",
+    "gacha.",
+    "reward.",
+    "tile.",
+    "trial.",
+    "snapshot.",
+    "format.",
+    "resource.",
+    "shell.",
+    "content.",
+    "personality.",
+    "bond.",
+    "item.",
+    "machine.",
+    "shop.",
+    "capacity."
+  ],
+  "allowIdenticalKeys": [
+    "shell.tray.tooltip"
+  ],
+  "allowIdenticalPatterns": [],
+  "hardcodedUiFiles": [
+    "src/desktop/player/index.ts",
+    "src/desktop/player/viewModel.ts",
+    "src/desktop/main.ts",
+    "electron/main.cjs"
+  ],
+  "hardcodedUiIgnoreLinePatterns": [
+    "focus probe",
+    "const script = `",
+    "const report = \\{",
+    "note: '",
+    "if \\(CPU_LOAD_WORKERS",
+    "packaged: PACKAGED"
+  ],
+  "hardcodedUiAllowedTexts": [
+    "Dioramates",
+    "Dioramates Studio",
+    "Dioramates · cozy desktop garden",
+    "FPS",
+    "Auto",
+    "Smart",
+    "Always",
+    "Never",
+    "Curlet's Secret Garden",
+    "Moonbell Springs",
+    "Sakura Retreat",
+    "Autumn Hollow",
+    "Coral Lagoon",
+    "Frostveil Village",
+    "Sunbloom Desert"
+  ]
+}

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Dioramates application icon — original project-owned artwork (no third-party assets).
+  Concept: a warm peach "sunset" squircle holding Curlet, the plump pear-shaped forest sprite
+  with a single fern fiddlehead on its crown and a glowing lantern bud at the curl's tip.
+  Canonical source: build/icon.svg. Regenerate build/icon.png + build/icon.ico with:
+      node tools/release/make-icon.mjs
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="150" y1="70" x2="880" y2="970" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE2B9"/>
+      <stop offset="0.42" stop-color="#FFC083"/>
+      <stop offset="0.78" stop-color="#F59A6E"/>
+      <stop offset="1" stop-color="#E47E5C"/>
+    </linearGradient>
+    <radialGradient id="bgLight" cx="0.26" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgShade" cx="0.84" cy="0.96" r="0.85">
+      <stop offset="0" stop-color="#B94F38" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#C25A40" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#C25A40" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF8E8" stop-opacity="0.82"/>
+      <stop offset="0.55" stop-color="#FFF6E0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ground" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7E3B20" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#8C4426" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8C4426" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="body" cx="0.35" cy="0.25" r="0.88">
+      <stop offset="0" stop-color="#FFFEF8"/>
+      <stop offset="0.4" stop-color="#FFF4E1"/>
+      <stop offset="0.76" stop-color="#FFE3C0"/>
+      <stop offset="1" stop-color="#F8C594"/>
+    </radialGradient>
+    <linearGradient id="bodyRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#E08B56" stop-opacity="0.62"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="426" y1="244" x2="504" y2="318" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9BE4B4"/>
+      <stop offset="0.5" stop-color="#59C08A"/>
+      <stop offset="1" stop-color="#2F996C"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="500" y1="360" x2="650" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F9567"/>
+      <stop offset="0.45" stop-color="#49B781"/>
+      <stop offset="1" stop-color="#7CD9A4"/>
+    </linearGradient>
+    <radialGradient id="lantern" cx="0.36" cy="0.32" r="0.74">
+      <stop offset="0" stop-color="#FFFEEA"/>
+      <stop offset="0.36" stop-color="#FFED9B"/>
+      <stop offset="0.76" stop-color="#FFCE5B"/>
+      <stop offset="1" stop-color="#F2A137"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF0B0" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#FFE18A" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FFE18A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF9382" stop-opacity="0.78"/>
+      <stop offset="0.6" stop-color="#FF9382" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FF9382" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- warm peach squircle -->
+  <rect x="40" y="40" width="944" height="944" rx="228" fill="url(#bg)"/>
+  <rect x="40" y="40" width="944" height="944" rx="228" fill="url(#bgLight)"/>
+  <rect x="40" y="40" width="944" height="944" rx="228" fill="url(#bgShade)"/>
+  <rect x="60" y="60" width="904" height="904" rx="210" fill="none" stroke="#FFF6E8" stroke-opacity="0.62" stroke-width="8"/>
+
+  <!-- soft cream halo behind the sprite -->
+  <circle cx="512" cy="540" r="390" fill="url(#halo)"/>
+
+  <!-- sparkles -->
+  <g fill="#FFF8E8">
+    <path d="M 0 -26 C 4 -9 9 -4 26 0 C 9 4 4 9 0 26 C -4 9 -9 4 -26 0 C -9 -4 -4 -9 0 -26 Z" transform="translate(192 236) scale(1.1)" opacity="0.92"/>
+    <path d="M 0 -26 C 4 -9 9 -4 26 0 C 9 4 4 9 0 26 C -4 9 -9 4 -26 0 C -9 -4 -4 -9 0 -26 Z" transform="translate(846 332) scale(0.72)" opacity="0.88"/>
+    <path d="M 0 -26 C 4 -9 9 -4 26 0 C 9 4 4 9 0 26 C -4 9 -9 4 -26 0 C -9 -4 -4 -9 0 -26 Z" transform="translate(832 706) scale(0.58)" opacity="0.8"/>
+    <path d="M 0 -26 C 4 -9 9 -4 26 0 C 9 4 4 9 0 26 C -4 9 -9 4 -26 0 C -9 -4 -4 -9 0 -26 Z" transform="translate(188 720) scale(0.46)" opacity="0.7"/>
+  </g>
+
+  <!-- ground shadow -->
+  <ellipse cx="512" cy="852" rx="344" ry="78" fill="url(#ground)"/>
+
+  <!-- fern fiddlehead on the crown (drawn behind the body so the stem grows out of the head) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 512 372 C 504 322 500 270 522 230 C 548 180 604 152 650 170 C 700 190 714 252 684 294 C 656 332 602 338 566 318 C 538 302 530 268 548 244 C 564 222 594 222 610 240 C 620 252 620 268 610 278"
+          stroke="#1F7A56" stroke-opacity="0.35" stroke-width="46"/>
+    <path d="M 512 372 C 504 322 500 270 522 230 C 548 180 604 152 650 170 C 700 190 714 252 684 294 C 656 332 602 338 566 318 C 538 302 530 268 548 244 C 564 222 594 222 610 240 C 620 252 620 268 610 278"
+          stroke="url(#stem)" stroke-width="36"/>
+    <path d="M 514 352 C 507 308 506 264 526 228 C 550 183 602 158 646 174"
+          stroke="#C8F5D6" stroke-opacity="0.5" stroke-width="8"/>
+  </g>
+  <!-- small fern leaf beside the stem base -->
+  <g>
+    <path d="M 508 330 C 468 324 432 298 420 250 C 464 252 500 278 512 314 Z" fill="url(#leaf)"/>
+    <path d="M 497 314 C 476 294 452 272 434 260" fill="none" stroke="#D6F8DF" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- lantern bud at the curl's tip -->
+  <circle cx="604" cy="264" r="150" fill="url(#lanternGlow)"/>
+  <circle cx="602" cy="266" r="42" fill="#E9962F" fill-opacity="0.35"/>
+  <circle cx="600" cy="264" r="38" fill="url(#lantern)"/>
+  <ellipse cx="588" cy="250" rx="13" ry="9" fill="#FFFFFF" fill-opacity="0.8" transform="rotate(-28 588 250)"/>
+
+  <!-- Curlet: plump pear-shaped forest sprite -->
+  <g>
+    <path d="M 512 316 C 424 316 362 366 352 448 C 346 492 310 520 292 570 C 258 662 276 768 364 818 C 412 843 612 843 660 818 C 748 768 766 662 732 570 C 714 520 678 492 672 448 C 662 366 600 316 512 316 Z"
+          fill="url(#body)"/>
+    <path d="M 512 316 C 424 316 362 366 352 448 C 346 492 310 520 292 570 C 258 662 276 768 364 818 C 412 843 612 843 660 818 C 748 768 766 662 732 570 C 714 520 678 492 672 448 C 662 366 600 316 512 316 Z"
+          fill="none" stroke="url(#bodyRim)" stroke-width="10"/>
+    <!-- soft top-left sheen -->
+    <ellipse cx="430" cy="436" rx="118" ry="82" fill="url(#sheen)" transform="rotate(-24 430 436)"/>
+    <!-- little crown dimple where the sprout emerges -->
+    <ellipse cx="512" cy="326" rx="46" ry="12" fill="#E9A873" fill-opacity="0.34"/>
+  </g>
+
+  <!-- face -->
+  <g>
+    <!-- rosy cheeks -->
+    <ellipse cx="378" cy="642" rx="62" ry="42" fill="url(#cheek)"/>
+    <ellipse cx="646" cy="642" rx="62" ry="42" fill="url(#cheek)"/>
+    <!-- eyes -->
+    <ellipse cx="434" cy="590" rx="29" ry="37" fill="#3D2A24"/>
+    <ellipse cx="590" cy="590" rx="29" ry="37" fill="#3D2A24"/>
+    <circle cx="444" cy="578" r="11" fill="#FFFDF4"/>
+    <circle cx="600" cy="578" r="11" fill="#FFFDF4"/>
+    <circle cx="440" cy="604" r="5" fill="#FFFDF4" fill-opacity="0.72"/>
+    <circle cx="596" cy="604" r="5" fill="#FFFDF4" fill-opacity="0.72"/>
+    <!-- tiny warm eyebrows -->
+    <path d="M 410 540 Q 432 528 454 537" fill="none" stroke="#B77A54" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 614 540 Q 592 528 570 537" fill="none" stroke="#B77A54" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+    <!-- smile -->
+    <path d="M 484 648 Q 512 678 540 648" fill="none" stroke="#4A2E26" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

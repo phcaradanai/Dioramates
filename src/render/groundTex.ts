@@ -10,6 +10,7 @@ import type { Content } from '../core/schema.ts';
 import { bakeGround, type GroundBake, type GroundOccluder } from '../core/ground.ts';
 import type { ResolvedTile } from '../core/tiles.ts';
 import type { PropView } from './props.ts';
+import { bakeTerrainShore } from './terrainFinish.ts';
 import type { MaterialLibrary, WorldUniforms } from './materials.ts';
 
 /** Props that cast the shade: everything standing on the ground (not lily pads and the like). */
@@ -41,7 +42,7 @@ export class GroundLight {
 
   constructor(uniforms: WorldUniforms) {
     this.uniforms = uniforms;
-    this.neutral = GroundLight.makeTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
+    this.neutral = GroundLight.makeTexture(new Uint8Array([128, 128, 128, 0]), 1, 1);
     this.tex = this.neutral;
     uniforms.uGround.value = this.neutral;
   }
@@ -81,6 +82,7 @@ export class GroundLight {
       shade: [shade.r, shade.g, shade.b],
       occluders: groundOccluders(content, props),
     });
+    bakeTerrainShore(bake, content, tiles);
     this.bakeMs = performance.now() - t0;
     this.last = bake;
     const old = this.tex;

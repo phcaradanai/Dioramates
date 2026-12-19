@@ -1,0 +1,8 @@
+{
+  "defaultLocale": "en-US",
+  "fallbackLocale": "en-US",
+  "locales": [
+    { "id": "th-TH", "nativeName": "ภาษาไทย", "englishName": "Thai", "intlLocale": "th-TH", "direction": "ltr" },
+    { "id": "en-US", "nativeName": "English", "englishName": "English", "intlLocale": "en-US", "direction": "ltr" }
+  ]
+}

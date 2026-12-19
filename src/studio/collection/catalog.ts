@@ -1,7 +1,10 @@
 import type { Content } from '../../core/schema.ts';
+import { HABITAT_SCENES } from '../../core/content.ts';
+import { habitatPlacements, type HabitatScenes } from '../../core/habitatRegistry.ts';
 import materialLibrary from '../../../assets/creature/materials/a02-material-library.json';
 import treeSources from '../../../tools/trees/sources.json';
 import type { SourceAssetRecord } from './sourceInventory.ts';
+import { creatureReferenceAssets, treeReferenceAssets } from './referenceAssets.ts';
 
 export const collectionTreeSources = treeSources;
 
@@ -13,6 +16,9 @@ export type PreviewSpec = {
   part?: string;
   url?: string;
   sourceBytes?: number;
+  composition?: string;
+  /** Freeze the desktop camera and lighting for the recorded comparison. */
+  cameraStudy?: boolean;
 };
 
 export type MaterialDefinition = { id: string; label: string; gltfParity?: string; runtimeHandoff?: string };
@@ -23,6 +29,8 @@ export type CollectionItem = {
   name: string;
   category: string;
   tags: string[];
+  placement?: 'Active' | 'Parked' | 'Unused' | 'Unknown';
+  approval?: 'approved' | 'candidate' | 'provisional' | 'deprecated' | 'rejected';
   rarity?: string;
   theme?: string;
   body?: string;
@@ -35,7 +43,7 @@ export type CollectionItem = {
   materialDefinitions?: MaterialDefinition[];
   referenceImage?: string;
   compatibility?: string[];
-  status: 'Ready' | 'Provisional' | 'Placeholder' | 'Planned' | 'Missing' | 'Unregistered';
+  status: 'Ready' | 'Provisional' | 'Placeholder' | 'Planned' | 'Missing' | 'Unregistered' | 'Deprecated' | 'Rejected';
   runtime: string;
   description?: string;
   source?: string[];
@@ -53,7 +61,7 @@ export type CollectionItem = {
 export type CoverageRow = { label: string; actual: number; target?: number; note?: string };
 export const rarityDisplay = (rarity: string | undefined) => rarity ?? 'Rarity not assigned';
 export const categories: readonly [string, string][] = [
-  ['habitats', 'Habitats'], ['bodies', 'Body families'], ['anatomy', 'Anatomy options'], ['creatures', 'Creatures'], ['skins', 'Skins'],
+  ['habitats', 'Playable scenes'], ['habitat-themes', 'Collection themes'], ['bodies', 'Body families'], ['anatomy', 'Anatomy options'], ['creatures', 'Creatures'], ['skins', 'Skins'],
   ['tiles', 'Tiles'], ['objects', 'Objects'], ['vegetation', 'Vegetation'], ['unregistered', 'Unregistered assets'], ['rewards', 'Rewards'], ['capsules', 'Capsules'],
   ['eggs', 'Eggs'], ['materials', 'Materials'], ['colors', 'Colors'], ['patterns', 'Patterns'],
   ['behaviors', 'Behaviors'], ['animations', 'Animations'], ['effects', 'Effects'],
@@ -65,8 +73,6 @@ type AssetUrlLoader = () => Promise<string>;
 type SourceAssetMetadata = { kind: string; size: number };
 export type SourceInventory = Readonly<Record<string, AssetUrlLoader | true | SourceAssetMetadata>>;
 const runtimeModelAssets = import.meta.glob('../../../assets/creature/curlet-hero.glb', { query: '?url', import: 'default' }) as Readonly<Record<string, AssetUrlLoader>>;
-const treeReferenceAssets = import.meta.glob('../../../assets/references/trees/*.png', { eager: true, query: '?url', import: 'default' }) as Readonly<Record<string, string>>;
-const creatureReferenceAssets = import.meta.glob('../../../assets/references/mons/**/*.png', { eager: true, query: '?url', import: 'default' }) as Readonly<Record<string, string>>;
 type AppearanceRecipe = { boardId?: string; recipeId?: string; revision?: string; humanVisualApproval?: string; frozenCommit?: string; palette?: string[]; parts?: Record<string, string | null>; materialPreset?: string };
 const appearanceRecipeAssets = import.meta.glob('../../../assets/creature/appearance-recipes/*/*.json', { eager: true, import: 'default' }) as Readonly<Record<string, AppearanceRecipe>>;
 const materialPresets = materialLibrary.presets as Readonly<Record<string, { label?: string; gltfParity?: string; runtimeHandoff?: string }>>;
@@ -116,6 +122,8 @@ export function sourceInventoryFrom(records: readonly SourceAssetRecord[]): Sour
 const displayStatus = (status: string | undefined): CollectionItem['status'] => {
   if (status === 'playable' || status === 'approved') return 'Ready';
   if (status === 'provisional' || status === 'candidate') return 'Provisional';
+  if (status === 'deprecated') return 'Deprecated';
+  if (status === 'rejected') return 'Rejected';
   if (status === 'planned') return 'Planned';
   return 'Unregistered';
 };
@@ -130,20 +138,37 @@ function modelAsset(path: string, inventory: SourceInventory): boolean {
 
 export type TreePrepFacts = Record<string, { bytes?: number; trisAfter?: number; height?: number; originalBytes?: number; originalTriangles?: number; runtimeTriangles?: number; heightM?: number }>;
 
-export function buildCatalog(content: Content, inventory: SourceInventory = runtimeModelAssets, inventoryComplete = false, treePrep: TreePrepFacts = {}): { items: CollectionItem[]; coverage: CoverageRow[] } {
+export function buildCatalog(content: Content, inventory: SourceInventory = runtimeModelAssets, inventoryComplete = false, treePrep: TreePrepFacts = {}, scenes: HabitatScenes = { [content.scene.meta.id]: content.scene }): { items: CollectionItem[]; coverage: CoverageRow[] } {
   const items: CollectionItem[] = [];
   const coll = content.collection;
   const materialIds = Object.keys(content.materials.materials);
   const objectIds = Object.keys(content.objects.objects);
   const tileIds = Object.keys(content.tiles.types);
+  const placements = habitatPlacements(scenes, content.objects.objects);
+  const complete = Object.keys(scenes).length === Object.keys(HABITAT_SCENES).length;
+  const placement = (ids: string[] | undefined, parked?: string[]): CollectionItem['placement'] => ids?.length ? 'Active' : parked?.length ? 'Parked' : complete ? 'Unused' : 'Unknown';
+  for (const [id, entry] of Object.entries(HABITAT_SCENES)) {
+    const scene = scenes[id];
+    const layouts = scene?.compositions ? Object.entries(scene.compositions.layouts).filter(([key]) => key !== scene.compositions!.active) : [];
+    const slots = scene?.tiles.flatMap((tile) => Object.values(tile.slots)) ?? [];
+    items.push({ key: 'habitat:' + id, id, name: scene?.label ?? entry.label, category: 'habitats', tags: ['habitat', 'runtime-scene'],
+      status: scene ? displayStatus(scene.meta.status) : 'Missing', approval: scene?.meta.status, placement: 'Active',
+      runtime: 'Registered desktop scene and Studio composition', source: ['content/' + entry.file],
+      facts: scene ? { 'Placed tiles': String(scene.tiles.length), 'Placed objects': String(slots.length), 'Authored creatures': String(scene.creatures.length),
+        'Active composition': scene.compositions?.active ?? 'single layout', 'Tree selections': scene.treeSelection?.map((tree) => tree.object).join(', ') || 'none',
+        'Object assignments': [...new Set(slots.map((slot) => slot.object))].sort().join(', ') } : {},
+      preview: scene ? { kind: 'habitat', id } : undefined,
+      alternatePreviews: layouts.map(([key, layout]) => ({ label: layout.label ?? key, preview: { kind: 'habitat', id, composition: key } })),
+    });
+  }
 
   for (const [id, habitat] of entries(coll.habitats)) {
     const bound = habitat.tiles.map((tile) => tile.tile).filter((x): x is string => Boolean(x));
     const missing = habitat.tiles.filter((tile) => !tile.tile || !content.tiles.types[tile.tile]);
-    items.push({ key: `habitat:${id}`, id, name: habitat.label, category: 'habitats', tags: ['habitat', habitat.status], rarity: habitat.rarity, theme: habitat.theme,
+    items.push({ key: `habitat-theme:${id}`, id, name: habitat.label, category: 'habitat-themes', tags: ['collection-theme', habitat.status], rarity: habitat.rarity, theme: habitat.theme,
       status: habitat.status === 'planned' ? 'Planned' : missing.length ? 'Missing' : displayStatus(habitat.status), runtime: habitat.status === 'playable' ? 'Bound to runtime tile registry' : habitat.status === 'provisional' ? 'Bound concept; not represented as playable runtime content' : 'Unbound design only; never acquirable',
       description: habitat.atmosphere, source: ['content/collection.json'], models: [], materials: sorted(habitat.materials), requirements: sorted(bound), limitations: missing.length ? [`${missing.length} of 9 logical tile slots have no registered tile binding`] : undefined,
-      facts: { 'Logical tiles': String(habitat.tiles.length), 'Bound tiles': String(bound.length), 'Missing tile bindings': String(missing.length), 'Environment': habitat.environment, bindings: habitat.tiles.map((tile) => `${tile.label}→${tile.tile ?? 'unbound'}`).join('; ') }, preview: bound.length ? { kind: 'habitat', id } : undefined });
+      facts: { 'Logical tiles': String(habitat.tiles.length), 'Bound tiles': String(bound.length), 'Missing tile bindings': String(missing.length), 'Environment': habitat.environment, bindings: habitat.tiles.map((tile) => `${tile.label}→${tile.tile ?? 'unbound'}`).join('; ') } });
   }
 
   const creature = content.creature;
@@ -180,7 +205,7 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
         runtimeGlb: variant.glb,
         materialDefinitions: materialDefinition(variant.materialPreset),
         referenceImage: reference?.[1],
-        status: approved ? 'Ready' : 'Provisional',
+        status: approved ? 'Ready' : 'Provisional', approval: variant.approval,
         runtime: approved
           ? `Human-approved runtime GLB; loads ${variant.glb} as the collectible appearance`
           : `Provisional runtime GLB; loads ${variant.glb} for review only`,
@@ -240,32 +265,35 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
   }
 
   for (const [id, type] of entries(content.tiles.types)) {
-    items.push({ key: `tile:${id}`, id, name: type.label, category: 'tiles', tags: ['tile', ...(type.tags ?? [])], status: content.tiles.meta.status === 'provisional' ? 'Provisional' : displayStatus(content.tiles.meta.status), runtime: 'Registered tile type; runtime contract in src/render/terrain.ts', description: type.description,
-      source: ['content/tiles.json'], materials: sorted([type.cap, type.body, ...content.tiles.path.materials].filter((x): x is string => Boolean(x))), facts: { surfaces: sorted(type.cells.join('').split('')).join(', '), tags: type.tags?.join(', ') ?? '' }, preview: { kind: 'tile', id } });
+    items.push({ key: `tile:${id}`, id, name: type.label, category: 'tiles', tags: ['tile', ...(type.tags ?? [])], status: displayStatus(content.tiles.meta.status), placement: placement(placements.tiles.get(id), placements.parkedTiles.get(id)), approval: content.tiles.meta.status, runtime: 'Registered tile type; runtime contract in src/render/terrain.ts', description: type.description,
+      source: ['content/tiles.json'], materials: sorted([type.cap, type.body, ...content.tiles.path.materials].filter((x): x is string => Boolean(x))), facts: { surfaces: sorted(type.cells.join('').split('')).join(', '), tags: type.tags?.join(', ') ?? '',
+        'Active scenes': placements.tiles.get(id)?.join(', ') ?? 'none', 'Parked scenes': placements.parkedTiles.get(id)?.join(', ') ?? 'none' }, preview: { kind: 'tile', id } });
   }
 
   for (const [id, object] of entries(content.objects.objects)) {
     const visual = object.visual;
-    const meshPath = visual?.mesh;
+    const meshPath = visual?.mesh ?? object.model?.path;
     const meshExists = !meshPath || !inventoryComplete || modelAsset(meshPath, inventory);
     const treeSource = treeSources.find((source) => id === `hybrid_tree_${source.runtimeId}`);
     const treeRuntimePath = treeSource ? `assets/environment/tree-lab/tree_${treeSource.runtimeId}.runtime.glb` : undefined;
     const prep = treeSource ? treePrep[treeSource.runtimeId] : undefined;
     const treeThemes = treeSource ? (object as typeof object & { habitatThemes?: { habitats?: string[] } }).habitatThemes?.habitats : undefined;
     const baseStatus: CollectionItem['status'] = content.objects.meta.status === 'provisional' ? 'Provisional' : displayStatus(content.objects.meta.status);
-    const status = meshPath && !meshExists ? 'Missing' : baseStatus;
+    const status = meshPath && !meshExists ? 'Missing' : object.status ? displayStatus(object.status) : baseStatus;
     const variants = entries(object.variants);
-    items.push({ key: `object:${id}`, id, name: object.label, category: object.category === 'tree' ? 'vegetation' : 'objects', tags: ['object', object.category, ...(object.parts?.length ? ['procedural-parts'] : [])], status,
-      rarity: object.variants[object.defaultVariant]?.rarity, runtime: visual ? `Runtime representation: ${visual.representation}; physical object contract remains registry-based` : 'Runtime procedural object registry', description: object.description,
+    items.push({ key: `object:${id}`, id, name: object.label, category: object.category === 'tree' ? 'vegetation' : 'objects', tags: ['object', object.category, ...(object.parts?.length ? ['procedural-parts'] : [])], status, placement: placement(placements.objects.get(id), placements.parkedObjects.get(id)), approval: object.status ?? content.objects.meta.status,
+      rarity: object.variants[object.defaultVariant]?.rarity, runtime: visual ? `Runtime representation: ${visual.representation}; physical object contract remains registry-based` : object.model ? 'Runtime authored model' : 'Runtime procedural object registry', description: object.description,
       source: ['content/objects.json', ...(visual?.recipe ? [visual.recipe] : []), ...(meshPath ? [meshPath] : []), ...(treeSource ? [treeSource.file, treeRuntimePath!, `public/assets/environment/tree-lab/tree_${treeSource.runtimeId}.prep.json`, treeSource.reference] : [])], models: meshPath ? [meshPath] : [], reference: treeSource?.reference, materials: sorted([...(object.parts ?? []).map((part) => part.material).filter((x): x is string => Boolean(x)), ...variants.flatMap(([, variant]) => Object.values(variant.materials ?? {}))]),
       requirements: sorted(variants.map(([variant]) => variant)), limitations: [meshPath && !meshExists ? `Referenced model file is absent: ${meshPath}` : undefined].filter((value): value is string => Boolean(value)),
       facts: { category: object.category, scale: String(object.scale), footprint: String(object.footprint.radius), height: String(object.height), scaledHeightM: String(object.height * object.scale), representation: visual?.representation ?? 'procedural', visualMesh: meshPath ?? 'none', variants: String(variants.length), parts: String(object.parts?.length ?? 0), anchors: String(Object.keys(object.anchors ?? {}).length),
+        'Active scenes': placements.objects.get(id)?.join(', ') ?? 'none', 'Parked scenes': placements.parkedObjects.get(id)?.join(', ') ?? 'none',
         ...(treeSource ? { 'Source identity': ['v1', 'v2', 'v3', 'v4'].includes(treeSource.id) ? 'sha256 match' : 'source identity: file match', 'Source file': treeSource.file, 'Source SHA-256': treeSource.sha256, 'Source bytes': String(treeSource.bytes), 'Runtime mesh': treeRuntimePath!, 'Runtime bytes': prep?.bytes === undefined ? 'loading prep metadata' : String(prep?.bytes), ...(prep?.originalTriangles === undefined ? {} : { 'Source triangles': String(prep?.originalTriangles) }), 'Runtime triangles': (prep?.runtimeTriangles ?? prep?.trisAfter) === undefined ? 'loading prep metadata' : String(prep?.runtimeTriangles ?? prep?.trisAfter), 'Metric height': (prep?.heightM ?? prep?.height) === undefined ? `${object.height * object.scale} m` : `${prep?.heightM ?? prep?.height} m`, 'Reference image': treeSource.reference, 'Integration status': meshPath ? meshExists ? 'runtime mesh registered' : 'runtime mesh missing' : 'runtime mesh not registered', ...(treeThemes?.length ? { 'Habitat themes': treeThemes.join(', ') } : {}) } : {}) },
       ...(treeSource ? { tags: ['object', object.category, 'tree', ['v1', 'v2', 'v3', 'v4'].includes(treeSource.id) ? 'identity-verified' : 'identity-file-match'] } : {}),
       ...(treeSource && treeThemes?.length ? { compatibility: treeThemes } : {}),
-      preview: meshExists ? treeSource ? { kind: 'model', id: treeRuntimePath!.split('/').at(-1)!, url: `/${treeRuntimePath!.split('/').map(encodeURIComponent).join('/')}` } : { kind: 'object', id } : undefined, alternatePreviews: meshExists ? variants.map(([variant, value]) => ({ label: value.label, preview: { kind: 'object', id, variant } })) : undefined });
+      preview: meshExists ? { kind: 'object', id } : undefined, alternatePreviews: meshExists ? variants.map(([variant, value]) => ({ label: value.label, preview: { kind: 'object', id, variant } })) : undefined });
     for (const [variantId, variant] of variants) {
-      items.push({ key: `object:${id}:${variantId}`, id: `${id}.${variantId}`, name: `${object.label} · ${variant.label}`, category: object.category === 'tree' ? 'vegetation' : 'objects', tags: ['object-variant', object.category], status, rarity: variant.rarity, runtime: `Registered variant of ${id}; geometry and physical contract stay locked to the parent object`, description: object.description, source: ['content/objects.json'], materials: sorted(Object.values(variant.materials ?? {})), requirements: [id, variantId], facts: { object: id, variant: variantId, rarity: variant.rarity ?? 'not specified' }, preview: meshExists ? { kind: 'object', id, variant: variantId } : undefined });
+      items.push({ key: `object:${id}:${variantId}`, id: `${id}.${variantId}`, name: `${object.label} · ${variant.label}`, category: object.category === 'tree' ? 'vegetation' : 'objects', tags: ['object-variant', object.category], status, placement: placement(placements.variants.get(id + ':' + variantId), placements.parkedVariants.get(id + ':' + variantId)), approval: object.status ?? content.objects.meta.status, rarity: variant.rarity, runtime: `Registered variant of ${id}; geometry and physical contract stay locked to the parent object`, description: object.description, source: ['content/objects.json'], materials: sorted(Object.values(variant.materials ?? {})), requirements: [id, variantId], facts: { object: id, variant: variantId, rarity: variant.rarity ?? 'not specified',
+        'Active scenes': placements.variants.get(id + ':' + variantId)?.join(', ') ?? 'none', 'Parked scenes': placements.parkedVariants.get(id + ':' + variantId)?.join(', ') ?? 'none' }, preview: meshExists ? { kind: 'object', id, variant: variantId } : undefined });
     }
   }
 
@@ -283,10 +311,10 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
         'Metric height': (prep?.heightM ?? prep?.height) === undefined ? 'loading prep metadata' : `${prep?.heightM ?? prep?.height} m`, 'Reference image': source.reference, 'Integration status': 'object registry binding not registered' },
       preview: { kind: 'model', id: runtimePath.split('/').at(-1)!, url: encodedPath } });
   }
-  items.push({ key: 'family-lineup:all', id: 'family-lineup-all', name: 'Bodies · all seven', category: 'bodies', tags: ['body-family', 'group-preview'], status: 'Provisional',
-    runtime: 'All seven registered body families at shared metric scale; frozen runtime models remain provisional', source: ['content/creatures/families.json'], requirements: Object.keys(content.families.families), preview: { kind: 'family-lineup', id: 'all' } });
+  items.push({ key: 'family-lineup:all', id: 'family-lineup-all', name: 'Bodies · all registered', category: 'bodies', tags: ['body-family', 'group-preview'], status: 'Provisional',
+    runtime: 'Registered body families at shared metric scale', source: ['content/creatures/families.json'], requirements: Object.keys(content.families.families), preview: { kind: 'family-lineup', id: 'all' } });
   items.push({ key: 'tree-group:all', id: 'tree-group-all', name: 'Trees · all', category: 'vegetation', tags: ['tree', 'group-preview'], status: 'Provisional',
-    runtime: 'All fifteen runtime derivatives arranged side-by-side at true metric scale; source models are not loaded', preview: { kind: 'tree-group', id: 'all' } });
+    runtime: 'Registered tree objects arranged side-by-side using their runtime representations', preview: { kind: 'tree-group', id: 'all' } });
 
   const paletteColors = content.palette.colors;
   for (const [id, color] of entries(paletteColors)) {
@@ -358,13 +386,14 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
   }
 
   for (const [index, capacity] of coll.capacities.entries()) {
-    items.push({ key: `capacity:${index}`, id: String(index), name: `Capacity tier ${index + 1}`, category: 'capacities', tags: ['capacity', `tier-${index + 1}`], status: 'Ready', runtime: 'Save/gameplay capacity contract; not a purchasable asset', source: ['content/collection.json', 'src/core/collection.ts'], facts: { tiles: String(capacity.tiles), creatures: String(capacity.creatures), cost: String(capacity.cost) } });
+      items.push({ key: `capacity:${index}`, id: String(index), name: `Land expansion tier ${index + 1}`, category: 'capacities', tags: ['land-expansion', `tier-${index + 1}`], status: 'Ready', runtime: 'Authoritative world-expansion tier: unlocks land slots only; monster capacity derives from currently placed tiles', source: ['content/collection.json', 'src/core/land.ts', 'src/core/capacity.ts'], facts: { unlockedLandSlots: String(capacity.tiles), slotsAdded: String(index === 0 ? capacity.tiles : capacity.tiles - coll.capacities[index - 1]!.tiles), cost: String(capacity.cost) } });
   }
 
   const count = (category: string) => items.filter((item) => item.category === category).length;
   const countStatus = (category: string, status: CollectionItem['status']) => items.filter((item) => item.category === category && item.status === status).length;
   const coverage: CoverageRow[] = [
-    { label: 'Habitats', actual: countStatus('habitats', 'Ready') + countStatus('habitats', 'Provisional'), target: 18, note: `${countStatus('habitats', 'Ready')} playable · ${countStatus('habitats', 'Provisional')} provisional · ${countStatus('habitats', 'Planned')} planned` },
+    { label: 'Playable scenes', actual: Object.keys(scenes).length, target: Object.keys(HABITAT_SCENES).length, note: 'Loaded registered scene documents' },
+    { label: 'Collection themes', actual: Object.keys(coll.habitats).length, note: 'Reward and design taxonomy' },
     { label: 'Body families', actual: items.filter((item) => item.category === 'bodies' && item.key.startsWith('body:') && item.preview).length, target: 7, note: `${items.filter((item) => item.category === 'bodies' && item.key.startsWith('body:') && item.status === 'Provisional').length} bound/provisional · ${items.filter((item) => item.category === 'bodies' && item.key.startsWith('body:') && item.status === 'Planned').length} planned` },
     { label: 'Creature variants', actual: count('creatures'), target: 60, note: `${countStatus('creatures', 'Ready')} human-approved · ${countStatus('creatures', 'Provisional')} provisional runtime GLBs` },
     { label: 'Production-ready art', actual: items.filter((item) => item.status === 'Ready' && ['models', 'vegetation', 'objects', 'creatures'].includes(item.category)).length, note: 'Repository status only; provisional assets and design definitions do not count as production-ready art' },
@@ -374,8 +403,8 @@ export function buildCatalog(content: Content, inventory: SourceInventory = runt
     { label: 'Tile rewards', actual: Object.keys(coll.tileRewards).length }, { label: 'Object rewards', actual: Object.keys(coll.objectRewards).length },
     { label: 'Behaviors', actual: count('behaviors') }, { label: 'Animation clips', actual: count('animations') },
     { label: 'Model inventory records', actual: count('models') + count('unregistered'), note: `${items.filter((item) => ['models', 'unregistered'].includes(item.category) && item.tags.includes('source') && item.status !== 'Missing').length} source · ${items.filter((item) => ['models', 'unregistered'].includes(item.category) && item.tags.includes('derived') && item.status !== 'Missing').length} derived on disk · ${items.filter((item) => ['models', 'unregistered'].includes(item.category) && item.status === 'Missing').length} referenced files missing` },
-    { label: 'Maximum active tiles', actual: Math.max(...coll.capacities.map((capacity) => capacity.tiles)), note: 'World capacity, not authored tile types' },
-    { label: 'Maximum active creatures', actual: Math.max(...coll.capacities.map((capacity) => capacity.creatures)), note: 'World capacity, not authored creatures' },
+    { label: 'Unlocked land slots at full expansion', actual: Math.max(...coll.capacities.map((capacity) => capacity.tiles)), note: 'Owned land slots across the approved expansion tiers' },
+    { label: 'Maximum active monsters at full land', actual: Math.floor(Math.max(...coll.capacities.map((capacity) => capacity.tiles)) / coll.habitatCapacity.tilesPerHabitat) * coll.habitatCapacity.creaturesPerHabitat, note: 'Derived only from placed tiles under the authoritative formula; owned tiles, inventory and land purchases add none by themselves' },
   ];
   return { items, coverage };
 }

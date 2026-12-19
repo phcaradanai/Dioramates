@@ -5,6 +5,415 @@
   "description": "GENERATED from src/core/schema.ts by tools/gen-schemas.ts. Do not edit by hand.",
   "type": "object",
   "properties": {
+    "solar": {
+      "type": "object",
+      "properties": {
+        "artisticArc": {
+          "type": "object",
+          "properties": {
+            "sunriseHour": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 12,
+              "description": "Local hour the artistic sun crosses the eastern horizon"
+            },
+            "sunsetHour": {
+              "type": "number",
+              "minimum": 12,
+              "maximum": 24,
+              "description": "Local hour it crosses the western horizon; solar noon is midway"
+            },
+            "peakElevation": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 90,
+              "description": "Elevation in degrees at solar noon, due south of the zenith"
+            },
+            "reference": {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "description": "Artistic [hour, elevation°] targets the continuous arc must pass within the validator tolerance"
+            },
+            "tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10,
+              "description": "Allowed degrees between the arc and each reference target"
+            },
+            "palette": {
+              "description": "Where the authored colour keys put sunrise and sunset: the clock is remapped so they land on the arc's real horizon crossings. Omitted = no remap",
+              "type": "object",
+              "properties": {
+                "sunrise": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "Hour of the colour keys' sunrise"
+                },
+                "sunset": {
+                  "type": "number",
+                  "minimum": 12,
+                  "maximum": 24,
+                  "description": "Hour of the colour keys' sunset"
+                }
+              },
+              "required": [
+                "sunrise",
+                "sunset"
+              ]
+            }
+          },
+          "required": [
+            "sunriseHour",
+            "sunsetHour",
+            "peakElevation",
+            "reference",
+            "tolerance"
+          ],
+          "description": "Default 24-hour sun path: a tilted great circle from the east horizon, over the south, to the west horizon"
+        },
+        "studioKeyFollow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How far the image-based key softbox climbs toward a sun that is above it (0 = fixed elevation, 1 = with the sun)"
+        },
+        "studioKeyStep": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Degrees between re-bakes of the image-based key elevation"
+        },
+        "fullLightElevation": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 40
+        },
+        "twilightElevation": {
+          "type": "number",
+          "minimum": -24,
+          "exclusiveMaximum": 0
+        },
+        "shadowIntervalMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 250
+        },
+        "shadowChangeDegrees": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2
+        },
+        "overcastFill": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moon": {
+          "type": "object",
+          "properties": {
+            "fullElevation": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "description": "Moon height (world-up component) at which its light reaches full strength"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Direct moonlight intensity at full strength (the sun key is ~3)"
+            },
+            "color": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Moonlight with the moon high: silver white / pale blue"
+            },
+            "horizonColor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Moonlight with the moon low: cool lavender / soft indigo"
+            }
+          },
+          "required": [
+            "fullElevation",
+            "intensity",
+            "color",
+            "horizonColor"
+          ],
+          "description": "The moon shares the sun's orbit exactly opposite it (ADR 0075); only its light is configured here"
+        }
+      },
+      "required": [
+        "artisticArc",
+        "studioKeyFollow",
+        "studioKeyStep",
+        "fullLightElevation",
+        "twilightElevation",
+        "shadowIntervalMs",
+        "shadowChangeDegrees",
+        "overcastFill",
+        "moon"
+      ]
+    },
+    "atmosphericSunlight": {
+      "type": "object",
+      "properties": {
+        "tiers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32
+              },
+              "resolution": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.75
+              },
+              "particles": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "steps",
+              "resolution",
+              "particles",
+              "samples"
+            ]
+          },
+          "required": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "connectedLimit": {
+          "type": "object",
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "resolution": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.75
+            }
+          },
+          "required": [
+            "steps",
+            "resolution"
+          ]
+        },
+        "softness": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.25
+        },
+        "edge": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depthTolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weatherCutoff": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "daylightFade": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "middayStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "canopyClearance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Metres the sampling volume extends above the tallest measured object, so shafts start above the canopy"
+        },
+        "groundFade": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.5,
+          "description": "Metres above the terrain over which scattering fades in"
+        },
+        "topFade": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "description": "Metres below the volume top over which scattering fades out"
+        },
+        "moonlight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default night scattering as a fraction of a profile's daytime strength (before the far dimmer moon intensity)"
+        },
+        "moonTint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Default cool tint of night rays and motes (replaces the warm daytime tint, then × moon colour)"
+        },
+        "minStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "Below this volume intensity the shafts cannot be seen in the final frame, so the pass is skipped (developer ray views still draw them)"
+        },
+        "windDrift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "particleThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.69
+        },
+        "particleSize": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1
+        },
+        "profiles": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 5,
+                "description": "Minimum volume height above the terrain; the measured canopy can raise it"
+              },
+              "length": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 12,
+                "description": "Minimum marched distance along the view ray; a taller volume lengthens it to reach the ground"
+              },
+              "tint": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "particles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 96
+              },
+              "particleTint": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "moonlight": {
+                "description": "Moonlight scattering strength here; omitted = strength × atmosphericSunlight.moonlight",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "moonTint": {
+                "description": "Cool tint of night rays and motes here; omitted = atmosphericSunlight.moonTint",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "directSky": {
+                "description": "False blocks the shared directional light within this sheltered habitat",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "strength",
+              "density",
+              "height",
+              "length",
+              "tint",
+              "particles",
+              "particleTint"
+            ]
+          }
+        }
+      },
+      "required": [
+        "tiers",
+        "connectedLimit",
+        "softness",
+        "edge",
+        "depthTolerance",
+        "weatherCutoff",
+        "daylightFade",
+        "middayStrength",
+        "canopyClearance",
+        "groundFade",
+        "topFade",
+        "moonlight",
+        "moonTint",
+        "minStrength",
+        "windDrift",
+        "particleThreshold",
+        "particleSize",
+        "profiles"
+      ]
+    },
     "$schema": {
       "type": "string"
     },
@@ -338,6 +747,83 @@
         "density"
       ]
     },
+    "toy": {
+      "type": "object",
+      "properties": {
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "edge": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "spawnGap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dockLift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "glanceSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rustle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "ink",
+        "edge",
+        "strength",
+        "shade",
+        "spawnGap",
+        "dockLift",
+        "glanceSeconds",
+        "rustle"
+      ]
+    },
+    "dayGrade": {
+      "default": {
+        "color": "#FFE6C8",
+        "strength": 0
+      },
+      "description": "V01 soft day grade: one shared, reversible colour pass so greens, pinks and browns sit in one muted, warm palette (0 = off)",
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Warm tint the lit colours drift toward by day (luminance-normalised)"
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "0 = no grade; the share of every daytime lit colour replaced by its luminance in the tint: lowers saturation and warms the whole world together"
+        }
+      },
+      "required": [
+        "color",
+        "strength"
+      ]
+    },
     "nightGrade": {
       "default": {
         "color": "night_grade",
@@ -356,6 +842,12 @@
           "minimum": 0,
           "maximum": 1,
           "description": "0 = no grade; 1 = fully monochrome tint at full night"
+        },
+        "chroma": {
+          "description": "Share of each lit colour's own hue kept inside the night grade (ADR 0075: no uniform blue wash; 0 = luminance-only). Applied with the night, so daytime is unchanged; a habitat light profile's gradeChroma overrides it",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       },
       "required": [
@@ -1000,6 +1492,7 @@
           "puddleEdge": 0.05,
           "puddleRough": 0.14,
           "trackScale": 2,
+          "trackOpacity": 1,
           "snowTrackScale": 3.2,
           "snowTrackPit": 0.72,
           "snowTrackMound": 0.8,
@@ -1327,6 +1820,7 @@
             "puddleEdge": 0.05,
             "puddleRough": 0.14,
             "trackScale": 2,
+            "trackOpacity": 1,
             "snowTrackScale": 3.2,
             "snowTrackPit": 0.72,
             "snowTrackMound": 0.8,
@@ -1419,6 +1913,13 @@
               "minimum": 0.5,
               "maximum": 8,
               "description": "Size of a wet or muddy footprint glyph against the true contact radius, so prints stay readable at diorama scale"
+            },
+            "trackOpacity": {
+              "default": 1,
+              "description": "Opacity of a bare-soil, wet or muddy footprint glyph (snow prints keep snowTrackOpacity): low values keep resting spots from reading as a dark mud disc",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
             },
             "snowTrackScale": {
               "type": "number",
@@ -2681,6 +3182,326 @@
             "colors"
           ]
         },
+        "wildlife": {
+          "description": "Visiting wildlife tuning shared by every habitat that asks for it (scene.wildlife chooses the counts)",
+          "type": "object",
+          "properties": {
+            "dragonfly": {
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "restSeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "awaySeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hoverHeight": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hopArc": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "hopSeconds": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 4
+                },
+                "splashStrength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "activity": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "night",
+                    "any"
+                  ]
+                },
+                "stormMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "colors": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "description": "Ordered slots: [body, accent, wing-or-belly]"
+                }
+              },
+              "required": [
+                "speed",
+                "restSeconds",
+                "awaySeconds",
+                "hoverHeight",
+                "hopArc",
+                "hopSeconds",
+                "splashStrength",
+                "activity",
+                "stormMax",
+                "colors"
+              ]
+            },
+            "frog": {
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "restSeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "awaySeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hoverHeight": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hopArc": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "hopSeconds": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 4
+                },
+                "splashStrength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "activity": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "night",
+                    "any"
+                  ]
+                },
+                "stormMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "colors": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "description": "Ordered slots: [body, accent, wing-or-belly]"
+                }
+              },
+              "required": [
+                "speed",
+                "restSeconds",
+                "awaySeconds",
+                "hoverHeight",
+                "hopArc",
+                "hopSeconds",
+                "splashStrength",
+                "activity",
+                "stormMax",
+                "colors"
+              ]
+            },
+            "bee": {
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "restSeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "awaySeconds": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hoverHeight": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hopArc": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "hopSeconds": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 4
+                },
+                "splashStrength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "activity": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "night",
+                    "any"
+                  ]
+                },
+                "stormMax": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "colors": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Palette key (preferred) or #rrggbb"
+                  },
+                  "description": "Ordered slots: [body, accent, wing-or-belly]"
+                }
+              },
+              "required": [
+                "speed",
+                "restSeconds",
+                "awaySeconds",
+                "hoverHeight",
+                "hopArc",
+                "hopSeconds",
+                "splashStrength",
+                "activity",
+                "stormMax",
+                "colors"
+              ]
+            }
+          },
+          "required": [
+            "dragonfly",
+            "frog",
+            "bee"
+          ]
+        },
         "clouds": {
           "type": "object",
           "properties": {
@@ -3174,6 +3995,12 @@
             },
             "softness": {
               "type": "number"
+            },
+            "footScale": {
+              "default": 1,
+              "description": "Scale of the soft shadow under a creature against its old size: below 1 keeps it inside the feet",
+              "type": "number",
+              "exclusiveMinimum": 0
             }
           },
           "required": [

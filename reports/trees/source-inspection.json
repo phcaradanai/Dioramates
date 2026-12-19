@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T08:44:32.026Z",
+ "generatedAt": "2026-12-18T16:57:00.503Z",
  "sourceRegistry": "tools/trees/sources.json",
  "trees": {
   "v1": {
@@ -1862,6 +1862,636 @@
      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
      "mimeType": "image/png",
      "bytes": 9533612,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "birch": {
+   "id": "birch",
+   "runtimeId": "birch",
+   "name": "silver birch",
+   "file": "assets/models_mesh/trees/tree_birch_v1.glb",
+   "reference": "assets/references/trees/Stylized silver birch tree.png",
+   "sha256": "f21f8242cbcc480627f67528e605cccbdb5c2be9b3241b7518ff7c7b4e92516d",
+   "bytes": 66884184,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.2396090030670166,
+     9.284196978311952e-10,
+     -0.17583590868838556
+    ],
+    "max": [
+     0.2535949945449829,
+     1.17910519943078,
+     0.18326913091016
+    ],
+    "size": [
+     0.4932,
+     1.17911,
+     0.35911
+    ]
+   },
+   "triangles": 1419484,
+   "vertices": 893932,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1419484,
+     "vertices": 893932,
+     "indices": 4258452,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 10783210,
+      "normalBytes": 1927497,
+      "metallicRoughnessBytes": 8531853,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 1927497,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 10783210,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 8531853,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "acacia": {
+   "id": "acacia",
+   "runtimeId": "acacia",
+   "name": "acacia",
+   "file": "assets/models_mesh/trees/tree_acacia_v1.glb",
+   "reference": "assets/references/trees/Stylized Low-Poly Acacia Tree.png",
+   "sha256": "30542cb821516b3cd23418cbf0581853464170d788e09c450eec6dbd37f9a69b",
+   "bytes": 77761296,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.48094600439071655,
+     -1.0994719685165361e-8,
+     -0.5695560107492454
+    ],
+    "max": [
+     0.5143979787826538,
+     0.6416670970275001,
+     0.4314391373311936
+    ],
+    "size": [
+     0.99534,
+     0.64167,
+     1.001
+    ]
+   },
+   "triangles": 1498974,
+   "vertices": 941322,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1498974,
+     "vertices": 941322,
+     "indices": 4496922,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 15949108,
+      "normalBytes": 4394897,
+      "metallicRoughnessBytes": 9305309,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 4394897,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 15949108,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9305309,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "banyan": {
+   "id": "banyan",
+   "runtimeId": "banyan",
+   "name": "banyan",
+   "file": "assets/models_mesh/trees/tree_banyan_v1.glb",
+   "reference": "assets/references/trees/Majestic Stylized Banyan Tree.png",
+   "sha256": "dcc046ba7dd97bf3bdc9faf10e3629ab08c8ba0a9a70c0a11220df909ae7e60e",
+   "bytes": 83989144,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.4869289994239807,
+     -3.92131689120477e-8,
+     -0.45688100558567246
+    ],
+    "max": [
+     0.5174070000648499,
+     0.6114320925553659,
+     0.42587312485914336
+    ],
+    "size": [
+     1.00434,
+     0.61143,
+     0.88275
+    ]
+   },
+   "triangles": 1492652,
+   "vertices": 1061501,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1492652,
+     "vertices": 1061501,
+     "indices": 4477956,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 19981922,
+      "normalBytes": 3120495,
+      "metallicRoughnessBytes": 9004881,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 3120495,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 19981922,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9004881,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "ginkgo": {
+   "id": "ginkgo",
+   "runtimeId": "ginkgo",
+   "name": "golden ginkgo",
+   "file": "assets/models_mesh/trees/tree_ginkgo_v1.glb",
+   "reference": "assets/references/trees/Golden Ginkgo Tree in Miniature.png",
+   "sha256": "9b5f4bd4d7c49dddafe5bb05b9bf16aef559fcf1173b7d30982b6f94b0d04743",
+   "bytes": 73613812,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.5397980213165283,
+     -6.015245822083757e-9,
+     -0.3581439479131092
+    ],
+    "max": [
+     0.556082010269165,
+     1.1411592100041885,
+     0.2978471455272954
+    ],
+    "size": [
+     1.09588,
+     1.14116,
+     0.65599
+    ]
+   },
+   "triangles": 1498672,
+   "vertices": 939315,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1498672,
+     "vertices": 939315,
+     "indices": 4496016,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 13743645,
+      "normalBytes": 2729373,
+      "metallicRoughnessBytes": 9096663,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 2729373,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 13743645,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9096663,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    }
+   ],
+   "sceneNodes": [
+    {
+     "name": "node_0",
+     "mesh": "node_0",
+     "skin": null,
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.7071068286895752,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "joshua": {
+   "id": "joshua",
+   "runtimeId": "joshua",
+   "name": "joshua tree",
+   "file": "assets/models_mesh/trees/tree_joshua_v1.glb",
+   "reference": "assets/references/trees/Stylized Joshua Tree in Bloom.png",
+   "sha256": "a2996a0a724ef16a62e866e61be8b5b2a5982882676e76a1054597e507c421bd",
+   "bytes": 79989372,
+   "nodes": 1,
+   "meshes": 1,
+   "skins": 0,
+   "animations": 0,
+   "extensionsUsed": [
+    "KHR_materials_specular"
+   ],
+   "extensionsRequired": [],
+   "bounds": {
+    "min": [
+     -0.4894990026950836,
+     -2.828683806146676e-8,
+     -0.2667479621385479
+    ],
+    "max": [
+     0.5229669809341431,
+     1.0128711568877196,
+     0.21580202843402782
+    ],
+    "size": [
+     1.01247,
+     1.01287,
+     0.48255
+    ]
+   },
+   "triangles": 1500000,
+   "vertices": 941660,
+   "primitives": [
+    {
+     "node": "node_0",
+     "mesh": "node_0",
+     "material": "Material.001",
+     "mode": 4,
+     "triangles": 1500000,
+     "vertices": 941660,
+     "indices": 4500000,
+     "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1,
+     "alphaMode": "OPAQUE",
+     "doubleSided": true,
+     "textures": {
+      "baseColorBytes": 18298661,
+      "normalBytes": 4397662,
+      "metallicRoughnessBytes": 9157938,
+      "occlusionBytes": null,
+      "emissiveBytes": null
+     }
+    }
+   ],
+   "textures": [
+    {
+     "name": "texture_pbr_20250901_normal",
+     "mimeType": "image/png",
+     "bytes": 4397662,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901",
+     "mimeType": "image/png",
+     "bytes": 18298661,
+     "width": 4096,
+     "height": 4096,
+     "channels": 3,
+     "format": "png"
+    },
+    {
+     "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+     "mimeType": "image/png",
+     "bytes": 9157938,
      "width": 4096,
      "height": 4096,
      "channels": 3,

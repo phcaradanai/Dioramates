@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:45:27.964Z",
+  "generatedAt": "2026-12-18T16:57:08.820Z",
   "trees": [
     {
       "id": "v1",
@@ -1356,6 +1356,456 @@
           "width": 4096,
           "height": 4096,
           "bytes": 9533612,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "birch",
+      "name": "silver birch",
+      "source": {
+        "file": "assets/models_mesh/trees/tree_birch_v1.glb",
+        "bytes": 66884184,
+        "triangles": 1419484,
+        "sha256": "f21f8242cbcc480627f67528e605cccbdb5c2be9b3241b7518ff7c7b4e92516d"
+      },
+      "runtime": {
+        "file": "public/assets/environment/tree-lab/tree_birch.runtime.glb",
+        "bytes": 10296384,
+        "triangles": 120000,
+        "sha256": "5d078d75ef21b70870ba143d27ccc0a41d63b28a2ad1e548a07aa9c4cb72434b"
+      },
+      "heightM": 3.35,
+      "bounds": {
+        "min": [
+          -0.7006301879882812,
+          0.00030400766991078854,
+          -0.5099003911018372
+        ],
+        "max": [
+          0.7004910111427307,
+          3.3499741554260254,
+          0.5098521709442139
+        ]
+      },
+      "rootFootprintRadiusM": 0.15856,
+      "rootBounds": {
+        "min": [
+          -0.22135016322135925,
+          0.00030400766991078854,
+          -0.12636986374855042
+        ],
+        "max": [
+          0.0349346399307251,
+          0.34797972440719604,
+          0.12192854285240173
+        ]
+      },
+      "suggestedCollider": {
+        "shape": "cylinder",
+        "offset": [
+          -0.0958,
+          0.268,
+          -0.0366
+        ],
+        "size": [
+          0.36,
+          0.536,
+          0.36
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material.001",
+          "textures": {
+            "baseColorBytes": 10783210,
+            "normalBytes": 1927497,
+            "metallicRoughnessBytes": 8531853,
+            "occlusionBytes": null,
+            "emissiveBytes": null
+          }
+        }
+      ],
+      "textureSizes": [
+        {
+          "name": "texture_pbr_20250901_normal",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 1927497,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 10783210,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 8531853,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "acacia",
+      "name": "acacia",
+      "source": {
+        "file": "assets/models_mesh/trees/tree_acacia_v1.glb",
+        "bytes": 77761296,
+        "triangles": 1498974,
+        "sha256": "30542cb821516b3cd23418cbf0581853464170d788e09c450eec6dbd37f9a69b"
+      },
+      "runtime": {
+        "file": "public/assets/environment/tree-lab/tree_acacia.runtime.glb",
+        "bytes": 11072624,
+        "triangles": 120000,
+        "sha256": "3701c9716f21dc568af5f3c1ee629ea8f372fda495aaf365f1a074a8666d08ae"
+      },
+      "heightM": 3.5,
+      "bounds": {
+        "min": [
+          -2.712739944458008,
+          0.0013309045461937785,
+          -2.7274045944213867
+        ],
+        "max": [
+          2.7145726680755615,
+          3.499999761581421,
+          2.728572130203247
+        ]
+      },
+      "rootFootprintRadiusM": 0.90022,
+      "rootBounds": {
+        "min": [
+          -1.0962101221084595,
+          0.0013309045461937785,
+          -0.17725393176078796
+        ],
+        "max": [
+          0.48985064029693604,
+          0.3493744134902954,
+          1.3537379503250122
+        ]
+      },
+      "suggestedCollider": {
+        "shape": "cylinder",
+        "offset": [
+          -0.3495,
+          0.28,
+          0.5806
+        ],
+        "size": [
+          1.2604,
+          0.56,
+          1.2604
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material.001",
+          "textures": {
+            "baseColorBytes": 15949108,
+            "normalBytes": 4394897,
+            "metallicRoughnessBytes": 9305309,
+            "occlusionBytes": null,
+            "emissiveBytes": null
+          }
+        }
+      ],
+      "textureSizes": [
+        {
+          "name": "texture_pbr_20250901_normal",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 4394897,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 15949108,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 9305309,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "banyan",
+      "name": "banyan",
+      "source": {
+        "file": "assets/models_mesh/trees/tree_banyan_v1.glb",
+        "bytes": 83989144,
+        "triangles": 1492652,
+        "sha256": "dcc046ba7dd97bf3bdc9faf10e3629ab08c8ba0a9a70c0a11220df909ae7e60e"
+      },
+      "runtime": {
+        "file": "public/assets/environment/tree-lab/tree_banyan.runtime.glb",
+        "bytes": 13805272,
+        "triangles": 119998,
+        "sha256": "4bfe6a9917143c86f51cf862474f719b43e5450b2b0be8e948f0c510e8560cbe"
+      },
+      "heightM": 3.8,
+      "bounds": {
+        "min": [
+          -3.116035223007202,
+          0.0012306770076975226,
+          -2.7382681369781494
+        ],
+        "max": [
+          3.1175577640533447,
+          3.794593095779419,
+          2.738572597503662
+        ]
+      },
+      "rootFootprintRadiusM": 2.40459,
+      "rootBounds": {
+        "min": [
+          -2.289600372314453,
+          0.0012306770076975226,
+          -1.7960867881774902
+        ],
+        "max": [
+          2.0772862434387207,
+          0.3495146930217743,
+          2.5340142250061035
+        ]
+      },
+      "suggestedCollider": {
+        "shape": "cylinder",
+        "offset": [
+          -0.0512,
+          0.304,
+          0.3068
+        ],
+        "size": [
+          3.3664,
+          0.608,
+          3.3664
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material.001",
+          "textures": {
+            "baseColorBytes": 19981922,
+            "normalBytes": 3120495,
+            "metallicRoughnessBytes": 9004881,
+            "occlusionBytes": null,
+            "emissiveBytes": null
+          }
+        }
+      ],
+      "textureSizes": [
+        {
+          "name": "texture_pbr_20250901_normal",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 3120495,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 19981922,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 9004881,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "ginkgo",
+      "name": "golden ginkgo",
+      "source": {
+        "file": "assets/models_mesh/trees/tree_ginkgo_v1.glb",
+        "bytes": 73613812,
+        "triangles": 1498672,
+        "sha256": "9b5f4bd4d7c49dddafe5bb05b9bf16aef559fcf1173b7d30982b6f94b0d04743"
+      },
+      "runtime": {
+        "file": "public/assets/environment/tree-lab/tree_ginkgo.runtime.glb",
+        "bytes": 10722652,
+        "triangles": 120000,
+        "sha256": "f829bba29cee14fc103993010fa9880762c16c293cebeccb855b9a242e242ca7"
+      },
+      "heightM": 3.4,
+      "bounds": {
+        "min": [
+          -1.63215970993042,
+          0.0005661170580424368,
+          -0.9772118926048279
+        ],
+        "max": [
+          1.6315429210662842,
+          3.3997645378112793,
+          0.9767857789993286
+        ]
+      },
+      "rootFootprintRadiusM": 0.3775,
+      "rootBounds": {
+        "min": [
+          -0.564961850643158,
+          0.0005661170580424368,
+          -0.12759573757648468
+        ],
+        "max": [
+          0.1065264344215393,
+          0.3499128818511963,
+          0.4348396062850952
+        ]
+      },
+      "suggestedCollider": {
+        "shape": "cylinder",
+        "offset": [
+          -0.2449,
+          0.272,
+          0.0819
+        ],
+        "size": [
+          0.5284,
+          0.544,
+          0.5284
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material.001",
+          "textures": {
+            "baseColorBytes": 13743645,
+            "normalBytes": 2729373,
+            "metallicRoughnessBytes": 9096663,
+            "occlusionBytes": null,
+            "emissiveBytes": null
+          }
+        }
+      ],
+      "textureSizes": [
+        {
+          "name": "texture_pbr_20250901_normal",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 2729373,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 13743645,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 9096663,
+          "mimeType": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "joshua",
+      "name": "joshua tree",
+      "source": {
+        "file": "assets/models_mesh/trees/tree_joshua_v1.glb",
+        "bytes": 79989372,
+        "triangles": 1500000,
+        "sha256": "a2996a0a724ef16a62e866e61be8b5b2a5982882676e76a1054597e507c421bd"
+      },
+      "runtime": {
+        "file": "public/assets/environment/tree-lab/tree_joshua.runtime.glb",
+        "bytes": 10766260,
+        "triangles": 120000,
+        "sha256": "d5eac90d3e2bb5e5d8d048ed15b40e9ee05fd26a46615b8d433a529578cfa893"
+      },
+      "heightM": 3.3,
+      "bounds": {
+        "min": [
+          -1.6493399143218994,
+          0.00007819362508598715,
+          -0.785408616065979
+        ],
+        "max": [
+          1.649336814880371,
+          3.2997848987579346,
+          0.7860667705535889
+        ]
+      },
+      "rootFootprintRadiusM": 0.69733,
+      "rootBounds": {
+        "min": [
+          -0.8759437203407288,
+          0.00007819362508598715,
+          -0.4478960931301117
+        ],
+        "max": [
+          0.38656291365623474,
+          0.34971097111701965,
+          0.7860667705535889
+        ]
+      },
+      "suggestedCollider": {
+        "shape": "cylinder",
+        "offset": [
+          -0.2476,
+          0.264,
+          0.2473
+        ],
+        "size": [
+          0.9762,
+          0.528,
+          0.9762
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material.001",
+          "textures": {
+            "baseColorBytes": 18298661,
+            "normalBytes": 4397662,
+            "metallicRoughnessBytes": 9157938,
+            "occlusionBytes": null,
+            "emissiveBytes": null
+          }
+        }
+      ],
+      "textureSizes": [
+        {
+          "name": "texture_pbr_20250901_normal",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 4397662,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 18298661,
+          "mimeType": "image/png"
+        },
+        {
+          "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+          "width": 4096,
+          "height": 4096,
+          "bytes": 9157938,
           "mimeType": "image/png"
         }
       ]

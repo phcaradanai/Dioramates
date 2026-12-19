@@ -1,0 +1,22 @@
+{
+  "ui.onboarding.welcome.title": "โลกใบน้อยตรงมุมจอของคุณ",
+  "ui.onboarding.welcome.body": "โลกน้อย ๆ ที่อยู่เป็นเพื่อนคุณเสมอ หยาดน้ำค้างจะค่อย ๆ รวมตัวกันให้ทั้งตอนที่คุณนั่งมอง — และตอนที่คุณไม่อยู่ด้วย",
+  "ui.onboarding.welcome.cta": "เริ่มต้นด้วยไข่ฟรีหนึ่งฟอง",
+  "ui.onboarding.firstEgg.title": "ไข่ฟองแรกของคุณ",
+  "ui.onboarding.firstEgg.body": "{eggName} หนึ่งฟอง ของแถมจากเรา ตอนนี้กำลังนั่งสบาย ๆ อยู่บนขอบหน้าต่างโลกน้อยของคุณ — ให้เวลากับมันสักหน่อยนะ ไข่จะค่อย ๆ ฟักเอง",
+  "ui.onboarding.firstEgg.cta": "รับไข่ไปเลย",
+  "ui.onboarding.hatching.title": "ชู่ว… กำลังฟักอยู่",
+  "ui.onboarding.hatching.body": "มีอะไรตัวเล็ก ๆ กำลังฝันหวานอยู่ในนี้ พอไข่พร้อมแล้ว แตะที่ไข่ได้เลยนะ",
+  "ui.onboarding.hatching.bodyWithEggs": "มีอะไรตัวเล็ก ๆ กำลังฝันหวานอยู่ในนี้ พอไข่พร้อมแล้ว แตะที่ไข่ได้เลยนะ — {summary}",
+  "ui.onboarding.hatching.cta": "เปิดตู้ฟักไข่",
+  "ui.onboarding.meet.title": "ตั้งชื่อเพื่อนใหม่ของคุณ",
+  "ui.onboarding.meet.body": "เพื่อนตัวน้อยคนใหม่ฟักออกมาแล้ว! เจ้าตัวน้อยที่นี่ทุกตัวมีชื่อของตัวเอง — มุมนี้ของโลกก็เป็นของพวกเขาด้วยเหมือนกัน",
+  "ui.onboarding.meet.nameAria": "ตั้งชื่อเจ้าตัวน้อยของคุณ",
+  "ui.onboarding.meet.nameCta": "ใช่เลย ชื่อนี้แหละ!",
+  "ui.onboarding.spend.title": "ใช้หยาดน้ำค้างได้คุ้มค่าจริง ๆ",
+  "ui.onboarding.spend.body": "หยาดน้ำค้างพาไข่ใหม่ โลกที่กว้างขึ้น และลุคสด ๆ มาให้ อยากใช้กับอะไรก็เลือกได้ตามใจ — ของที่นี่ไม่มีวันหมดอายุนะ",
+  "ui.onboarding.spend.cta": "แวะดูร้านค้าหน่อย",
+  "ui.onboarding.spend.titleWish": "มีสิทธิ์ขอพรฟรีรออยู่นะ",
+  "ui.onboarding.spend.bodyWish": "คุณมีตั๋วขอพรสำหรับ {machine} อยู่หนึ่งใบ เปิดหน้าขอพรเพื่อใช้ได้เลย — หยาดน้ำค้างรอได้ และที่นี่ไม่มีอะไรหมดอายุ",
+  "ui.onboarding.spend.ctaWish": "เปิดหน้าขอพร"
+}

@@ -174,7 +174,10 @@ export class Viewport {
     this.canvas.addEventListener('pointerdown', (e) => this.onDown(e));
     this.canvas.addEventListener('pointerup', (e) => this.onUp(e));
     this.canvas.addEventListener('pointermove', (e) => this.onMove(e));
-    this.canvas.addEventListener('pointerleave', () => (this.hovering = { kind: 'none' }));
+    this.canvas.addEventListener('pointerleave', () => {
+      this.hovering = { kind: 'none' };
+      this.world.setCursor(null);
+    });
     this.canvas.addEventListener('wheel', (e) => {
       if (this.world.cameraMode !== 'rig') return;
       e.preventDefault();
@@ -331,6 +334,7 @@ export class Viewport {
     if (e.buttons) return;
     const [x, y] = this.ndc(e);
     this.hovering = this.world.pick(x, y);
+    this.world.setCursor(this.hovering.kind === 'none' ? null : this.hovering.point);
     this.canvas.style.cursor = this.hovering.kind === 'creature' || this.hovering.kind === 'prop' ? 'pointer' : '';
   }
 

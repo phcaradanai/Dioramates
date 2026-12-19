@@ -3,7 +3,7 @@
   "meta": {
     "id": "autumn-hollow",
     "title": "Autumn Hollow",
-    "version": 1,
+    "version": 4,
     "status": "provisional",
     "bible": "04-tiles-objects.md",
     "notes": "Habitat 03: Autumn Hollow, a cozy autumn woodland diorama built to the owner-supplied 2026-12-15 concept (assets/concepts/habitats/h03-autumn-hollow/Autumn-Hollow-concept.png, SHA-256 ad77257c...5dc45c; same image as the owner reference file Autumn Woodland Modular Toy Diorama.png). Nine reusable modular tiles in 3x3 row-major order: Amber Maple Grove, Golden Spring, Autumn Woodland / Pumpkin Patch, Woodland Crossing, Leaf Meadow / Acorn Garden, Amber Pond, Hollow-log Retreat. Terrain reuses the existing meadow/spring_source/stream_straight/pond_inlet bases; water flows seamlessly from Golden Spring (A2) under the Woodland Crossing bridge (B2) into Amber Pond (C2). Trees are the owner-supplied Stylized Autumn Maple tree_maple_v1.glb reused unchanged through the existing tree_v2 runtime/impostor blend: autumn_maple_tree (one hero in A1) and autumn_golden_tree (three in A3 with a golden-weighted leaf-fall palette) — zero generated tree geometry. Every other new prop is a reusable Blender-authored designer-toy GLB under public/assets/environment/autumn. The scene atmosphere profile opens the habitat in autumn at golden afternoon, tunes the shared falling-leaf/floating-leaf field, and enables a Fresnel-weighted warm reflection sheen and autumn pond palette; it does not mutate the shared environment or other scenes. Existing anchorless stepping stones and new anchorless/passable flora keep rest and observation POIs reachable. Provisional pending human visual approval; technical validation implies no art approval."
@@ -19,7 +19,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "autumn_maple_tree", "variant": "maple", "rot": -8, "scale": 0.9, "offset": [0.6, -0.4] },
+        "c": { "object": "autumn_maple_tree", "variant": "maple", "rot": 90, "scale": 0.9, "offset": [0.42, -0.4] },
         "se": { "object": "tree_stump", "variant": "classic", "rot": 12, "scale": 1, "offset": [0.1, 0.1] },
         "sw": { "object": "woodland_mushrooms", "variant": "classic", "rot": -15, "scale": 1, "offset": [-0.06, 0.08] },
         "e": { "object": "autumn_bush", "variant": "classic", "rot": 20, "scale": 0.92, "offset": [0.08, -0.06] },
@@ -107,7 +107,7 @@
       "slots": {
         "ne": { "object": "autumn_bush", "variant": "classic", "rot": -18, "scale": 0.96, "offset": [-0.04, 0] },
         "nw": { "object": "autumn_rocks", "variant": "classic", "rot": 20, "scale": 0.82, "offset": [0.04, 0.04] },
-        "c": { "object": "autumn_golden_tree", "variant": "golden", "rot": 20, "scale": 0.84, "offset": [0, -0.6] },
+        "c": { "object": "autumn_golden_tree", "variant": "golden", "rot": 90, "scale": 0.84, "offset": [0, -0.6] },
         "s": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 20, "scale": 0.9, "offset": [0.06, 0] },
         "se": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -40, "scale": 0.9, "offset": [-0.02, -0.02] },
         "sw": { "object": "autumn_leaf_pile", "variant": "classic", "rot": 70, "scale": 0.8, "offset": [0.02, 0.02] },
@@ -164,7 +164,7 @@
       "rot": 0,
       "level": 0,
       "slots": {
-        "c": { "object": "hollow_log_retreat", "variant": "classic", "rot": 0, "scale": 1, "offset": [0.04, 0.06] },
+        "c": { "object": "hollow_log_retreat", "variant": "classic", "rot": 65, "scale": 1, "offset": [-0.6, 0.25] },
         "nw": { "object": "autumn_bush", "variant": "classic", "rot": 18, "scale": 0.92, "offset": [0.04, 0] },
         "ne": { "object": "autumn_leaf_pile", "variant": "classic", "rot": -18, "scale": 0.86, "offset": [-0.04, 0.02] },
         "se": {

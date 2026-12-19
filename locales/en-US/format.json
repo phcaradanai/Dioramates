@@ -1,0 +1,14 @@
+{
+  "format.duration.compact.seconds": "{seconds}s",
+  "format.duration.compact.minutes": "{minutes}m",
+  "format.duration.compact.hours_minutes": "{hours}h {minutes}m",
+  "format.duration.long.seconds": "{seconds, plural, one {# second} other {# seconds}}",
+  "format.duration.long.minutes": "{minutes, plural, one {# minute} other {# minutes}}",
+  "format.duration.long.hours": "{hours, plural, one {# hour} other {# hours}}",
+  "format.duration.long.hours_minutes": "{hours, plural, one {# hour} other {# hours}} {minutes} min",
+  "format.duration.long.days": "{days, plural, one {# day} other {# days}}",
+  "format.duration.long.days_hours": "{days, plural, one {# day} other {# days}} {hours} h",
+  "format.rate.per_minute": "+{rate}/min",
+  "format.relative.today": "Today, {time}",
+  "format.relative.yesterday": "Yesterday, {time}"
+}

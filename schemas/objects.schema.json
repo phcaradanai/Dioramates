@@ -57,6 +57,66 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "rotor": {
+            "description": "Rigid ornamental motion on named parts, inside the fixed prop envelope",
+            "type": "object",
+            "properties": {
+              "parts": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "pivot": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "axis": {
+                "type": "string",
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rate": {
+                "type": "number",
+                "description": "Still-air radians per second"
+              },
+              "wind": {
+                "type": "number",
+                "description": "Additional radians per metre of local air motion"
+              },
+              "response": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Seconds for angular velocity to approach the moving wind"
+              }
+            },
+            "required": [
+              "parts",
+              "pivot",
+              "axis",
+              "rate",
+              "wind",
+              "response"
+            ]
+          },
           "hearth": {
             "description": "Optional runtime-owned fire effect anchored at the prop origin (visual only; omitted = none)",
             "type": "object",
@@ -107,6 +167,11 @@
           },
           "label": {
             "type": "string"
+          },
+          "nameKey": {
+            "description": "Catalog key for the object name when it is shown to the player; required for player-addressable objects (restylable built-in looks, object rewards, paid/legacy object variants) — checked by content localization validation",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
           },
           "category": {
             "type": "string",
@@ -534,6 +599,11 @@
                 "type": "string",
                 "pattern": "^assets\\/environment\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_.-]+\\.glb$",
                 "description": "Source-faithful textured 3D reference/fallback, metres, ground pivot"
+              },
+              "shadowMesh": {
+                "description": "Optional lighter derivative of the same model, same metres/pivot, used only to cast the sun shadow in mesh representation so a very heavy display mesh is not drawn twice. Never changes how the prop looks, only what the shadow map renders",
+                "type": "string",
+                "pattern": "^assets\\/environment\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_.-]+\\.glb$"
               },
               "representation": {
                 "type": "string",
@@ -1085,6 +1155,11 @@
               "properties": {
                 "label": {
                   "type": "string"
+                },
+                "nameKey": {
+                  "description": "Catalog key for this look when it is shown to the player; required for every variant of a player-addressable object (checked by content localization validation)",
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)+$"
                 },
                 "rarity": {
                   "description": "Optional capsule rarity; absent means unassigned and is never rolled or priced",

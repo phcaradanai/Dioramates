@@ -4,6 +4,7 @@ import { h, button, clear, toast } from '../ui.ts';
 import { assetBrief, buildCatalog, categories, collectionTreeSources, rarityDisplay, sourceInventoryFrom, treeReferenceUrl, type CollectionItem, type CoverageRow, type PreviewSpec, type TreePrepFacts } from '../collection/catalog.ts';
 import { createCollectionPreview, type CollectionPreview } from '../collection/preview.ts';
 import { loadSourceInventory, type SourceAssetRecord } from '../collection/sourceInventory.ts';
+import { loadHabitatScenes, sceneForPreview, type HabitatScenes } from '../../core/habitatRegistry.ts';
 
 const PAGE_SIZE = 36;
 const FALLBACK_RARITY_COLORS: Record<string, string> = {
@@ -11,7 +12,8 @@ const FALLBACK_RARITY_COLORS: Record<string, string> = {
 };
 type SortMode = 'name' | 'category' | 'rarity' | 'status';
 type GroupMode = 'none' | 'category' | 'rarity' | 'status' | 'runtime' | 'theme' | 'body' | 'family';
-type Filters = { search: string; rarity: string; family: string; theme: string; body: string; compatibility: string; production: string; runtime: string; status: string };
+type Filters = { search: string; rarity: string; family: string; theme: string; body: string; compatibility: string; production: string; runtime: string; status: string; placement: string; approval: string };
+const emptyFilters = (): Filters => ({ search: '', rarity: '', family: '', theme: '', body: '', compatibility: '', production: '', runtime: '', status: '', placement: '', approval: '' });
 
 const rarityValue = (item: CollectionItem) => item.rarity?.toLowerCase() ?? '';
 async function loadTreePrep(records: SourceAssetRecord[]): Promise<TreePrepFacts> {
@@ -96,7 +98,9 @@ function matches(item: CollectionItem, filters: Filters, search: string) {
     (!filters.compatibility || item.compatibility?.some((value) => normalized(value).includes(normalized(filters.compatibility))) || normalized(item.body).includes(normalized(filters.compatibility))) &&
     (!filters.production || [...(item.source ?? []), ...(item.models ?? []), ...(item.materials ?? [])].some((value) => normalized(value).includes(normalized(filters.production)))) &&
     (!filters.runtime || normalized(item.runtime).includes(normalized(filters.runtime))) &&
-    (!filters.status || item.status === filters.status);
+    (!filters.status || item.status === filters.status) &&
+    (!filters.placement || item.placement === filters.placement) &&
+    (!filters.approval || item.approval === filters.approval);
 }
 
 export const collectionLibraryWorkspace: Workspace = {
@@ -109,10 +113,11 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
   const root = h('main', { class: 'collection-library', 'aria-label': 'Collection Library' });
   root.dataset.cardSize = 'comfortable';
   const content = ctx.store.content;
+  let scenes: HabitatScenes = { [content.scene.meta.id]: content.scene };
   let catalog = buildCatalog(content);
   let inventoryError = '';
   let category = '';
-  let filters: Filters = { search: '', rarity: '', family: '', theme: '', body: '', compatibility: '', production: '', runtime: '', status: '' };
+  let filters: Filters = emptyFilters();
   let sort: SortMode = 'name';
   let groupMode: GroupMode = 'category';
   let cardSize = 'comfortable';
@@ -195,7 +200,7 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const missing = catalog.items.filter((item) => item.status === 'Missing' || item.status === 'Unregistered').length;
     clear(overview,
       metric('TOTAL ENTRIES', allCount, 'registered inventory records'),
-      metric('READY', ready, 'runtime-ready records', 'ready'),
+      metric('READY', ready, 'bound records', 'ready'),
       metric('PROVISIONAL', provisional, 'in-progress bindings', 'provisional'),
       metric('GAPS', missing, 'missing or unregistered', 'gap'),
       h('div', { class: 'cl-overview-note' }, h('span', null, `${items.length} in this view`), inventoryError ? h('span', { class: 'cl-error-inline' }, `Source inventory note: ${inventoryError}`) : 'Coverage targets remain separate from authored artwork.'),
@@ -232,7 +237,9 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const runtime = h('input', { type: 'search', value: filters.runtime, placeholder: 'Filter runtime binding', 'aria-label': 'Filter runtime bindings', oninput: () => { filters.runtime = runtime.value; page = 1; renderResults(); } }) as HTMLInputElement;
     const rarity = selectControl('Rarity', rarities, filters.rarity, (value) => { filters.rarity = value; page = 1; renderResults(); });
     const family = selectControl('Family', families, filters.family, (value) => { filters.family = value; page = 1; renderResults(); });
-    const productionStatus = selectControl('Production status', [...new Set(items.map((item) => item.status))], filters.status, (value) => { filters.status = value; page = 1; renderResults(); }, (status) => status === 'Ready' ? 'Approved (Ready)' : status);
+    const productionStatus = selectControl('Production status', [...new Set(items.map((item) => item.status))], filters.status, (value) => { filters.status = value; page = 1; renderResults(); }, (status) => status === 'Ready' ? 'Ready / bound' : status);
+    const placement = selectControl('Scene placement', uniqueValues(items, (item) => item.placement ? [item.placement] : []), filters.placement, (value) => { filters.placement = value; page = 1; renderResults(); });
+    const approval = selectControl('Art status', uniqueValues(items, (item) => item.approval ? [item.approval] : []), filters.approval, (value) => { filters.approval = value; page = 1; renderResults(); });
     const theme = selectControl('Theme', themes, filters.theme, (value) => { filters.theme = value; page = 1; renderResults(); });
     const body = selectControl('Body', bodies, filters.body, (value) => { filters.body = value; page = 1; renderResults(); });
     const compatibility = selectControl('Compatibility', compatibilities, filters.compatibility, (value) => { filters.compatibility = value; page = 1; renderResults(); });
@@ -245,9 +252,9 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const size = h('select', { 'aria-label': 'Thumbnail size', onchange: () => { cardSize = size.value; root.dataset.cardSize = cardSize; } }) as HTMLSelectElement;
     for (const [value, label] of [['compact', 'Compact'], ['comfortable', 'Comfortable'], ['large', 'Large']] as const) size.add(new Option(label, value));
     size.value = cardSize;
-    const clearFilters = button('Reset filters', () => { filters = { search: '', rarity: '', family: '', theme: '', body: '', compatibility: '', production: '', runtime: '', status: '' }; category = ''; page = 1; renderFilters(); renderCategoryTabs(); renderResults(); }, { kind: 'ghost' });
+    const clearFilters = button('Reset filters', () => { filters = emptyFilters(); category = ''; page = 1; renderFilters(); renderCategoryTabs(); renderResults(); }, { kind: 'ghost' });
     clear(filtersPanel,
-      h('label', { class: 'cl-filter cl-filter-search' }, h('span', null, 'Search'), search), rarity, family, productionStatus, theme, body, compatibility,
+      h('label', { class: 'cl-filter cl-filter-search' }, h('span', null, 'Search'), search), rarity, family, productionStatus, placement, approval, theme, body, compatibility,
       h('label', { class: 'cl-filter cl-filter-text' }, h('span', null, 'Production'), production),
       h('label', { class: 'cl-filter cl-filter-text' }, h('span', null, 'Runtime'), runtime),
       h('label', { class: 'cl-filter' }, h('span', null, 'Group'), group),
@@ -278,7 +285,9 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const compareToggle = h('label', { class: 'cl-compare-check', title: item.preview ? 'Add to comparison' : 'No registered 3D preview' }, h('input', { type: 'checkbox', checked: selected, disabled: !item.preview, 'aria-label': `Select ${item.name} for comparison`, onchange: () => toggleCompare(item) }), h('span', null, item.preview ? 'Compare' : 'No 3D'));
     const top = h('div', { class: 'cl-card-top' }, h('span', { class: 'cl-card-category' }, categoryLabel(item.category)), compareToggle);
     const identity = item.tags.includes('identity-verified') ? h('span', { class: 'cl-tree-identity verified' }, 'SHA-256 match') : item.tags.includes('identity-file-match') ? h('span', { class: 'cl-tree-identity' }, 'Source identity: file match') : null;
-    const copy = h('div', { class: 'cl-card-copy' }, h('h3', null, item.name), h('div', { class: 'cl-card-tags' }, status, rarity, identity));
+    const copy = h('div', { class: 'cl-card-copy' }, h('h3', null, item.name), h('div', { class: 'cl-card-tags' }, status,
+      item.placement ? h('span', { class: 'cl-card-category' }, item.placement) : null,
+      item.approval ? h('span', { class: 'cl-card-category' }, 'Art · ' + item.approval) : null, rarity, identity));
     const palette = item.swatches?.length ? null : item.palette;
     const swatchColors = item.swatches?.length ? item.swatches : palette;
     const swatches = swatchColors?.length ? h('div', { class: 'cl-swatches', 'aria-label': palette?.length ? 'Native palette' : 'Material swatches' }, ...swatchColors.slice(0, 7).map((color) => h('i', { title: color, style: { backgroundColor: color } }))) : null;
@@ -334,7 +343,7 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const maximum = Math.min(page * PAGE_SIZE, items.length);
     const shown = items.slice(0, maximum);
     if (!items.length) {
-      cardGrid.append(h('div', { class: 'cl-empty' }, h('span', { class: 'cl-empty-mark' }, '∅'), h('h2', null, 'No entries match these filters'), h('p', null, 'Try a broader search, remove a filter, or reset the view.'), button('Reset filters', () => { filters = { search: '', rarity: '', family: '', theme: '', body: '', compatibility: '', production: '', runtime: '', status: '' }; category = ''; page = 1; renderFilters(); renderCategoryTabs(); renderResults(); }, { kind: 'primary' })));
+      cardGrid.append(h('div', { class: 'cl-empty' }, h('span', { class: 'cl-empty-mark' }, '∅'), h('h2', null, 'No entries match these filters'), h('p', null, 'Try a broader search, remove a filter, or reset the view.'), button('Reset filters', () => { filters = emptyFilters(); category = ''; page = 1; renderFilters(); renderCategoryTabs(); renderResults(); }, { kind: 'primary' })));
     } else if (groupMode === 'none') {
       for (const item of shown) cardGrid.append(makeCard(item));
     } else {
@@ -383,6 +392,26 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const identityBadge = item.tags.includes('identity-verified') ? h('span', { class: 'cl-tree-identity verified' }, 'SHA-256 match') : item.tags.includes('identity-file-match') ? h('span', { class: 'cl-tree-identity' }, 'Source identity: file match') : null;
     const badges = h('div', { class: 'cl-card-tags' }, h('span', { class: `cl-status-chip ${statusClass(item.status)}` }, item.status), item.rarity ? rarityBadge(item.rarity) : h('span', { class: 'cl-unassigned' }, rarityDisplay(item.rarity)), identityBadge, h('span', { class: 'cl-card-category' }, categoryLabel(item.category)));
     details.append(badges, h('p', { class: 'cl-inspector-description' }, item.description ?? item.runtime));
+    let cameraComparison = false;
+    let selectedPreview = item.preview;
+    const factsHost = h('section', { class: 'cl-inspector-facts' });
+    const refreshFacts = (composition?: string) => {
+      const scene = item.preview?.kind === 'habitat' ? sceneForPreview(scenes, item.id, composition) : undefined;
+      const slots = scene?.tiles.flatMap((tile) => Object.entries(tile.slots).map(([slot, fill]) => ({
+        tile: tile.id, slot, object: fill.object, variant: fill.variant ?? content.objects.objects[fill.object]?.defaultVariant ?? 'unknown',
+      }))) ?? [];
+      const facts = scene ? {
+        ...item.facts, 'Placed tiles': String(scene.tiles.length), 'Placed objects': String(slots.length),
+        'Active composition': scene.compositions?.active ?? 'single layout',
+        'Object assignments': [...new Set(slots.map((slot) => slot.object))].sort().join(', '),
+      } : item.facts;
+      clear(factsHost,
+        facts && Object.keys(facts).length ? h('dl', { class: 'cl-facts' }, ...Object.entries(facts).flatMap(([label, value]) => [h('dt', null, label), h('dd', null, value)])) : null,
+        scene && slots.length ? h('details', null, h('summary', null, 'Tile and object assignments'),
+          h('ul', null, ...slots.map((slot) => h('li', null, `${slot.tile} / ${slot.slot} → ${slot.object}.${slot.variant}`)))) : null,
+      );
+    };
+    refreshFacts();
     if (item.preview?.kind === 'creature') {
       const boundSkins = Object.entries(content.collection.skins).filter(([, skin]) =>
         skin.binding?.species === item.preview!.id &&
@@ -411,18 +440,19 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
       item.alternatePreviews.forEach(({ label }, index) => variant.add(new Option(label, String(index + 1))));
       details.append(h('label', { class: 'cl-coat-picker' }, h('span', null, 'Object variant'), variant));
     }
-    if (item.category === 'habitats') {
-      const habitat = content.collection.habitats[item.id];
-      if (habitat) {
-        const bound = habitat.tiles.flatMap((entry) => {
-          const tile = entry.tile ? catalog.items.find((candidate) => candidate.category === 'tiles' && candidate.id === entry.tile) : undefined;
-          return tile ? [{ entry, tile }] : [];
-        });
-        details.append(h('h3', null, 'Bound tile entries'), h('p', { class: 'cl-no-layout-note' }, item.id === 'forest' ? 'The forest board has an authored assembled layout.' : 'Individual registry tile bindings are inspectable; no authored assembled board is saved, so no layout is inferred.'), bound.length ? h('div', { class: 'cl-related-tiles' }, ...bound.map(({ entry, tile }) => button(`${entry.label} · ${tile.name}`, () => inspect(tile), { kind: 'ghost' }))) : h('p', { class: 'cl-unassigned' }, 'No bound tile entries.')); 
-      }
+    if (item.category === 'habitats' && item.alternatePreviews?.length) {
+      const layouts = h('select', { 'aria-label': 'Scene composition', onchange: () => {
+        selectedPreview = item.alternatePreviews?.[Number(layouts.value) - 1]?.preview ?? item.preview;
+        refreshFacts(selectedPreview?.composition);
+        if (selectedPreview) dialogPreview?.show([{ ...selectedPreview, cameraStudy: cameraComparison }], 'metric').catch(() => previewArea.append(h('p', { class: 'cl-error-inline' }, 'Composition preview could not be loaded.')));
+      } }) as HTMLSelectElement;
+      layouts.add(new Option('Active composition', '0'));
+      item.alternatePreviews.forEach(({ label }, index) => layouts.add(new Option(label, String(index + 1))));
+      details.append(h('label', { class: 'cl-coat-picker' }, h('span', null, 'Composition'), layouts));
     }
-    const facts = Object.entries(item.facts ?? {});
-    if (facts.length) details.append(h('dl', { class: 'cl-facts' }, ...facts.flatMap(([label, value]) => [h('dt', null, label), h('dd', null, value)])));
+    if (item.placement || item.approval) details.append(h('p', { class: 'cl-runtime-note' },
+      [item.placement ? 'Scene placement: ' + item.placement : '', item.approval ? 'Art status: ' + item.approval : ''].filter(Boolean).join(' · ')));
+    details.append(factsHost);
     if (item.palette?.length) details.append(h('h3', null, 'Native palette'), h('div', { class: 'cl-swatch-list' }, ...item.palette.map((color) => h('span', { title: color }, h('i', { style: { backgroundColor: color } }), color))));
     if (item.anatomy?.length) details.append(h('h3', null, 'Anatomical features'), h('ul', { class: 'cl-anatomy' }, ...item.anatomy.map((feature) => h('li', null, feature.replace(':', ' · ')))));
     if (item.materialDefinitions?.length) details.append(h('h3', null, 'Material definitions'), h('ul', null, ...item.materialDefinitions.map((definition) => h('li', null, h('b', null, definition.label), ` · ${definition.id}`, definition.gltfParity ? h('small', null, ` · ${definition.gltfParity}`) : null))));
@@ -461,7 +491,26 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
     const dialog = openDialog(item.name, body);
     if (item.preview) {
       const host = h('div', { class: 'cl-live-preview' });
-      previewArea.append(host);
+      if (item.category === 'habitats') {
+        const baseline = h('figure', { class: 'cl-camera-baseline', hidden: true },
+          h('figcaption', null, 'Before · recorded gameplay view'),
+          h('img', { src: '/api/habitat-camera-baseline/' + encodeURIComponent(item.id), alt: 'Original gameplay-camera composition' }));
+        const caption = h('figcaption', { hidden: true }, 'Selected layout · live gameplay view');
+        const current = h('figure', null, caption, host);
+        const pair = h('div', { class: 'cl-camera-pair' }, baseline, current);
+        const toggle = button('Compare gameplay camera', () => {
+          cameraComparison = !cameraComparison;
+          baseline.hidden = !cameraComparison;
+          caption.hidden = !cameraComparison;
+          pair.classList.toggle('comparing', cameraComparison);
+          toggle.textContent = cameraComparison ? 'Return to interactive preview' : 'Compare gameplay camera';
+          toggle.setAttribute('aria-pressed', String(cameraComparison));
+          if (selectedPreview) dialogPreview?.show([{ ...selectedPreview, cameraStudy: cameraComparison }], 'metric')
+            .catch(() => previewArea.append(h('p', { class: 'cl-error-inline' }, 'Camera comparison could not be loaded.')));
+        }, { kind: 'chip' });
+        toggle.setAttribute('aria-pressed', 'false');
+        previewArea.append(toggle, pair);
+      } else previewArea.append(host);
       if (item.tags.includes('source') || item.facts?.kind === 'source') previewArea.prepend(h('p', { class: 'cl-source-warning' }, 'Original source geometry is loaded only after an explicit request. Large files can take time and memory.'));
       dialogPreview = createCollectionPreview(host, content);
       dialogPreview.show([item.preview], 'metric').catch((error) => { previewArea.append(h('p', { class: 'cl-error-inline' }, `Preview error: ${text(error)}`)); });
@@ -503,15 +552,43 @@ function renderLibrary(ctx: StudioCtx): HTMLElement {
   gridHost.append(countLine, cardGrid, pager);
   root.append(header, overview, h('details', { class: 'cl-coverage-disclosure' }, h('summary', null, h('span', { class: 'cl-eyebrow' }, 'COVERAGE & TARGETS'), h('small', null, 'Expand authored coverage, target counts, and production notes')), coverage), categoryArea, toolbar, h('div', { class: 'cl-results-heading' }, h('div', null, h('span', { class: 'cl-eyebrow' }, 'INVENTORY'), h('h2', null, 'Browse entries')), h('div', { class: 'cl-results-actions' }, button('Compare selected', compare, { kind: 'primary' }), button('Production gaps · JSON', () => { const missing = catalog.items.filter(isProductionGap); downloadFile('collection-production-gaps.json', JSON.stringify(missing, null, 2), 'application/json'); }, { kind: 'ghost' }), button('Production gaps · Markdown', () => { const missing = catalog.items.filter(isProductionGap); downloadFile('collection-production-gaps.md', markdownExport(missing, catalog.coverage), 'text/markdown'); }, { kind: 'ghost' }))), rootStatus, gridHost);
   renderFilters(); renderCategoryTabs(); renderResults();
+  let inventory: SourceAssetRecord[] = [];
+  let inventoryComplete = false;
+  let treePrep: TreePrepFacts = {};
+  const refreshCatalog = () => {
+    if (destroyed) return;
+    catalog = buildCatalog(ctx.store.content, sourceInventoryFrom(inventory), inventoryComplete, treePrep, scenes);
+    renderFilters(); renderCategoryTabs(); renderResults();
+  };
+  let sceneRefresh = 0;
+  const refreshScenes = async () => {
+    const request = ++sceneRefresh;
+    const result = await loadHabitatScenes(ctx.store.content.scene);
+    if (destroyed || request !== sceneRefresh) return;
+    scenes = result.scenes;
+    if (result.issues.length) {
+      rootStatus.textContent = 'Scene loading issues: ' + result.issues.join(' · ');
+      rootStatus.classList.add('warning');
+    }
+    refreshCatalog();
+  };
+  ctx.watch((event) => { if (event.type === 'change') void refreshScenes(); });
+  const sceneChanged = (event: { key: string; channel: string }) => {
+    if (event.key === 'scene' && event.channel === 'working') void refreshScenes();
+  };
+  import.meta.hot?.on('pb:content-changed', sceneChanged);
+  ctx.own(() => import.meta.hot?.off('pb:content-changed', sceneChanged));
+  void refreshScenes();
   loadSourceInventory().then(async (records: SourceAssetRecord[]) => {
     if (destroyed) return;
     rootStatus.textContent = 'Loading tree prep metadata…';
     rootStatus.classList.remove('warning');
-    const treePrep = await loadTreePrep(records);
+    treePrep = await loadTreePrep(records);
     if (destroyed) return;
     rootStatus.textContent = '';
-    catalog = buildCatalog(content, sourceInventoryFrom(records), true, treePrep);
-    renderFilters(); renderCategoryTabs(); renderResults();
+    inventory = records;
+    inventoryComplete = true;
+    refreshCatalog();
   }).catch((error: unknown) => {
     if (destroyed) return;
     inventoryError = error instanceof Error ? error.message : String(error);

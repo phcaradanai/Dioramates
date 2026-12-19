@@ -178,6 +178,12 @@ one is a pure function in `src/core/` that `tests/motion.test.ts` checks without
 | `hiccup` | 1.4 s | one-shot | lift, squash, eyeOpen, mouthOpen, curl | emote:bubble@0.06 | A surprised little hiccup. |
 | `greet` | 1.7 s | one-shot | curlSway, eyeHappy, mouthOpen, lift, cheekGlow, leaf | emote:note@0.2 | Waves its curl at the player. |
 | `drink` | 3.1 s | one-shot | lean, squash, lookY, eyeOpen, curlBend, mouthOpen, mouthSmile, tailWag, leaf | sip@1.02, sip@1.67, sip@2.27 | Bends to the water and takes three small sips; each sip lets a few drops fall back and rings the pond. |
+| `double_take` | 1.15 s | one-shot | eyeOpen, squash, lift, lean, roll, mouthOpen, curl, leaf |  | Living World: a double-take — a quick blink, eyes snap wide, a little recoil and a stretch, then a curious tilt while it works out what it saw. |
+| `melt` | 2.6 s | one-shot | lean, squash, roll, eyeHappy, mouthSmile, cheekGlow, curl, budGlow, leaf | emote:heart@0.9 | Living World: being petted — it leans into your hand, its eyes close happily, it sinks a little and nuzzles from side to side while it blushes. |
+| `wonder` | 3.6 s | one-shot | squash, lift, lean, lookY, eyeOpen, eyeHappy, mouthOpen, mouthSmile, cheekGlow, budGlow, curl, leaf | emote:sparkle@0.45 | Living World: awe — a little breath in, then a gasp that stretches it tall with wide eyes and an open mouth while it looks up, softening into a happy, glowing smile. |
+| `sunset_gaze` | 6.5 s | one-shot | squash, lean, lookY, eyeHappy, mouthSmile, mouthOpen, cheekGlow, budGlow, curl, leaf |  | Living World: watching the sun go down — it settles, looks a little up toward the light with soft, half-closed eyes and a smile, and lets out one long, slow, contented sigh. |
+| `play_bow` | 1.62 s | one-shot | lean, roll, squash, curl, leaf, eyeOpen, mouthSmile, cheekGlow | emote:note@0.71 | An invitation. Catch the eye, fold forward, hold while the curl lifts, then spring back and cock the head. |
+| `soft_nod` | 1.82 s | one-shot | lean, squash, roll, eyeHappy, eyeOpen, curl, leaf, cheekGlow |  | A slow blink of trust. The body settles before the curled tip follows. |
 <!-- bible:end clips-table -->
 
 ### Authoring a clip
@@ -206,6 +212,14 @@ meshes, so they cost almost nothing when idle.
 - **Clouds** drift slowly and their shadows slide across the tiles.
 - **Butterflies, a visiting bird and fireflies** each run on independent timers; butterflies sometimes land,
   fireflies appear as the light fades and are drawn toward the creature's glowing bud.
+- **Wildlife (ADR 0085, provisional).** Habitats that ask for it (`scene.wildlife` counts) get small visiting
+  creatures on one shared rule set (`src/core/wildlife.ts`): dragonflies hover over pond water in daylight, frogs sit
+  on and hop between pond surfaces at any hour (they come out in rain) and leave a real ripple where they land and
+  dive, and bees visit flower tops by day. Each one arrives, rests, then leaves, and stays away during a storm or at
+  night when its kind is day-only. Every number lives in `environment.vfx.wildlife`. Sakura Retreat is the benchmark;
+  its koi school (`atmosphere.marine`) swims under the pond surface. Creatures are procedural, presentation-only and
+  not saved; they freeze while hidden and stand down in the world overview. Not yet built: a dragonfly catching a koi,
+  a bird bath, bat emergence and rare observation moments.
 - **Emotes** (a heart, a note, a zzz…) rise from the creature as small rounded 3D shapes.
 - **Contact shadow** keeps the creature grounded even where the sun shadow is soft.
 
@@ -248,6 +262,36 @@ meshes, so they cost almost nothing when idle.
 | `vfx.birds.visitEvery` | [55, 140] |  |
 | `vfx.birds.stay` | [10, 26] |  |
 | `vfx.birds.colors` | bird_body, bird_belly, bird_beak |  |
+| `vfx.wildlife.dragonfly.speed` | 1.6 |  |
+| `vfx.wildlife.dragonfly.restSeconds` | [3, 7] |  |
+| `vfx.wildlife.dragonfly.awaySeconds` | [16, 36] |  |
+| `vfx.wildlife.dragonfly.hoverHeight` | [0.22, 0.36] |  |
+| `vfx.wildlife.dragonfly.hopArc` | 0 |  |
+| `vfx.wildlife.dragonfly.hopSeconds` | 1 |  |
+| `vfx.wildlife.dragonfly.splashStrength` | 0 |  |
+| `vfx.wildlife.dragonfly.activity` | day |  |
+| `vfx.wildlife.dragonfly.stormMax` | 0.3 |  |
+| `vfx.wildlife.dragonfly.colors` | coral_aqua, pearl_white, pearl_white | Ordered slots: [body, accent, wing-or-belly] |
+| `vfx.wildlife.frog.speed` | 0.5 |  |
+| `vfx.wildlife.frog.restSeconds` | [9, 22] |  |
+| `vfx.wildlife.frog.awaySeconds` | [20, 45] |  |
+| `vfx.wildlife.frog.hoverHeight` | [0, 0] |  |
+| `vfx.wildlife.frog.hopArc` | 0.16 |  |
+| `vfx.wildlife.frog.hopSeconds` | 0.9 |  |
+| `vfx.wildlife.frog.splashStrength` | 0.55 |  |
+| `vfx.wildlife.frog.activity` | any |  |
+| `vfx.wildlife.frog.stormMax` | 1 |  |
+| `vfx.wildlife.frog.colors` | leaf_green_b, shell_cream, face_ink | Ordered slots: [body, accent, wing-or-belly] |
+| `vfx.wildlife.bee.speed` | 1.1 |  |
+| `vfx.wildlife.bee.restSeconds` | [2.5, 5] |  |
+| `vfx.wildlife.bee.awaySeconds` | [10, 22] |  |
+| `vfx.wildlife.bee.hoverHeight` | [0.14, 0.3] |  |
+| `vfx.wildlife.bee.hopArc` | 0 |  |
+| `vfx.wildlife.bee.hopSeconds` | 1 |  |
+| `vfx.wildlife.bee.splashStrength` | 0 |  |
+| `vfx.wildlife.bee.activity` | day |  |
+| `vfx.wildlife.bee.stormMax` | 0.25 |  |
+| `vfx.wildlife.bee.colors` | sun_gold, face_ink, pearl_white | Ordered slots: [body, accent, wing-or-belly] |
 | `vfx.clouds.speed` | 0.12 |  |
 | `vfx.clouds.height` | 9 |  |
 | `vfx.clouds.scale` | 1 |  |
@@ -299,11 +343,12 @@ meshes, so they cost almost nothing when idle.
 | `vfx.floating.wetShade` | 0.55 | Wet look of a floating piece: darkening and desaturation against the dry airborne palette |
 | `vfx.floating.leafColors` | leaf_autumn_a, leaf_autumn_b, leaf_green_a, leaf_green_b |  |
 | `vfx.floating.petalColors` | leaf_sakura_a, leaf_sakura_b |  |
-| `vfx.emotes.scale` | 0.2 |  |
-| `vfx.emotes.rise` | 0.3 |  |
-| `vfx.emotes.life` | 1.7 |  |
+| `vfx.emotes.scale` | 0.6 |  |
+| `vfx.emotes.rise` | 0.35 |  |
+| `vfx.emotes.life` | 1.9 |  |
 | `vfx.contactShadow.opacity` | 0.3 |  |
 | `vfx.contactShadow.softness` | 0.55 |  |
+| `vfx.contactShadow.footScale` | 0.7 | Scale of the soft shadow under a creature against its old size: below 1 keeps it inside the feet |
 | `vfx.dust.enabled` | true |  |
 | `vfx.dust.opacity` | 0.35 |  |
 <!-- bible:end vfx-table -->
@@ -317,3 +362,7 @@ meshes, so they cost almost nothing when idle.
    at the supported foot plant, landing or rest. Never add a parallel timer for steps, splashes, footprints or powder.
    Surface material, footprint scale, direction and intensity decide the response. Keep recovery rates in `environment.json`.
 4. Check it at day, golden hour and night, and check the frame cost in the Performance workspace.
+
+## Body-specific movement · trial
+
+Each family uses its travel profile in content/creatures/families.json. Drive and braking shape the speed response. Stride changes cadence with measured ground speed. Bank fades at a stop and yields to the jump pose. The native rigs reuse the gait channels and planted-foot reach, with diagonal partners on four-footed bodies. Keep the slow glide of Nimbus distinct from the short steps of Pipkin. Judge a turn, a sustained walk and a settling step together. See [ADR 0055](decisions/0055-living-glade.md).

@@ -26,3 +26,15 @@ export function atmosphereFloating(base: FloatingConfig, atmosphere: Atmosphere 
 export function atmosphereStartHour(globalStartHour: number, atmosphere: Atmosphere | undefined): number {
   return atmosphere?.startHour ?? globalStartHour;
 }
+
+/**
+ * How much dawn mist there is at a clock hour (0..1): it gathers from hours[0], is thickest at hours[1] and has burnt off
+ * by hours[2], with smooth ease in and out. Pure, so the timing is testable (ADR 0063).
+ */
+export function mistAmount(hour: number, hours: readonly [number, number, number]): number {
+  const [start, peak, end] = hours;
+  if (!(start < peak && peak < end)) return 0;
+  const s = (x: number) => x * x * (3 - 2 * x);
+  if (hour <= start || hour >= end) return 0;
+  return hour <= peak ? s((hour - start) / (peak - start)) : s(1 - (hour - peak) / (end - peak));
+}

@@ -1,0 +1,272 @@
+{
+  "$comment": "SIMULATION CANDIDATE ONLY — not read by src/ or electron/ and not the live economy. Approved E11 trial direction values are not production-locked; modeling assumptions are labeled explicitly in the report.",
+  "schema": "dioramates.r03.generous-direction-candidate",
+  "schemaVersion": 1,
+  "configVersion": "r03-candidate-v2.0.0",
+  "status": "direction-candidate-not-live",
+  "title": "Generous Economy direction candidate (R03 trial values and labeled model assumptions)",
+  "provenance": [
+    {
+      "source": "docs/Dioramates_Staged_Plan_REVIEW_v0.1/dioramates_review_pack/03_ECONOMY_COMMERCE.md (Trial configuration — not locked)",
+      "value": "300 Dew/h common reference; rarity multipliers 1.00/1.05/1.10/1.20/1.30; machine prices 600/420/600; weights 50/28/15/6/1; creature pity 20/60; habitat theme pity 10/20/60; duplicate returns 1/2/4/10/25 Stardust; exchange 10/20/40/100/250; offline 10–15%; shares 75/15/7/3% trial; experience trial prices 1500..30000."
+    },
+    {
+      "source": "docs/production/DECISION_REGISTER.md §3",
+      "value": "Generous Economy direction approved; trial numerical values not locked; Human selects final balance after reproducible simulation; faster completion accepted."
+    },
+    {
+      "source": "Model assumptions (NOT approved trial values)",
+      "value": "Lucky-event stochastic realization; offline cap beyond actual absence; expansion tier fees mapped from legacy provisional capacity prices; creative-duplicate price ladder; strategy ring-fence shares and pull policies. See income/expansion/optionalSpending notes and play-strategies config."
+    }
+  ],
+  "currencies": {
+    "dew": "Dewdrop (main currency; abbreviated Dew in simulation tables)",
+    "stardust": "Stardust (recycling/duplicate currency; naming provisional in the approved plan)"
+  },
+  "income": {
+    "commonPerHour": 300,
+    "rarityMultipliers": {
+      "common": 1,
+      "uncommon": 1.05,
+      "rare": 1.1,
+      "epic": 1.2,
+      "legendary": 1.3
+    },
+    "shares": {
+      "passive": 0.75,
+      "activity": 0.15,
+      "harmony": 0.07,
+      "lucky": 0.03
+    },
+    "luckyEvents": {
+      "mode": "stochastic-mean-preserving",
+      "chancePerAwakeHour": 0.03,
+      "payoutMultipleOfHourlyRate": 1,
+      "note": "MODEL ASSUMPTION: passive+activity+harmony (97%) are paid deterministically per awake hour; the 3% lucky share is realized as a mean-preserving windfall: each awake hour has a 3% chance to pay one extra hour of the current roster rate. Expected awake income therefore equals commonPerHour × sum(active rarity multipliers), and the 75/15/7/3 shares are components of the 300 reference, never added on top. The 'deterministic' mode (sensitivity) pays the full 100% every awake hour with no lucky event variance. Offline income uses the expected full rate × offlineEfficiency, not the lucky draw."
+    },
+    "offlineEfficiency": 0.15,
+    "offlineCapHours": null,
+    "note": "MODEL ASSUMPTION: offlineEfficiency is an evaluated trial range (0, 0.10, 0.15). Baseline 0.15 has no cap beyond actual hours away; null means min(gap, actual gap). Legacy 8 h cap is tested only as a sensitivity arm. Offline income uses expected full current hourly roster rate × efficiency. The 24−playHours remainder of each simulated day is offline."
+  },
+  "machines": {
+    "creature": {
+      "label": "Creature Egg",
+      "cost": 600,
+      "rarityWeights": {
+        "common": 50,
+        "uncommon": 28,
+        "rare": 15,
+        "epic": 6,
+        "legendary": 1
+      },
+      "pity": {
+        "epicPlus": 20,
+        "legendary": 60
+      }
+    },
+    "habitat": {
+      "label": "Habitat Capsule (selected theme)",
+      "cost": 420,
+      "rarityWeights": {
+        "common": 50,
+        "uncommon": 28,
+        "rare": 15,
+        "epic": 6,
+        "legendary": 1
+      },
+      "pity": {
+        "rarePlus": 10,
+        "epicPlus": 20,
+        "legendary": 60
+      }
+    },
+    "style": {
+      "label": "Style Capsule",
+      "cost": 600,
+      "rarityWeights": {
+        "common": 50,
+        "uncommon": 28,
+        "rare": 15,
+        "epic": 6,
+        "legendary": 1
+      },
+      "pity": null
+    }
+  },
+  "selection": {
+    "policy": "missing-in-rarity-tier-first-uniform-then-duplicate",
+    "note": "One rarity roll per paid pull. If the rolled rarity still has missing collectibles in that machine's selected pool, one missing item of that rarity is granted uniformly. Only after that rarity tier is complete does a further hit become a duplicate returning Stardust. Habitat draws resolve inside the selected theme; the simulated player works themes sequentially and never switches before the current theme is complete. Style has no approved trial pity in the plan and therefore has none here."
+  },
+  "duplicates": {
+    "stardustReturn": {
+      "common": 1,
+      "uncommon": 2,
+      "rare": 4,
+      "epic": 10,
+      "legendary": 25
+    },
+    "exchangeCost": {
+      "common": 10,
+      "uncommon": 20,
+      "rare": 40,
+      "epic": 100,
+      "legendary": 250
+    },
+    "exchange": {
+      "enabled": true,
+      "rarityPriority": [
+        "legendary",
+        "epic",
+        "rare",
+        "uncommon",
+        "common"
+      ],
+      "machinePriority": [
+        "creature",
+        "habitat",
+        "style"
+      ],
+      "note": "MODEL POLICY: Stardust can redeem any missing collectible of the chosen rarity at the trial cost. The simulated player targets the highest-priority rarity that still has any missing item; it saves dust until that rarity's cost is affordable instead of spending on lower tiers. Within a rarity it chooses the first machine in machinePriority that misses an item, then the earliest theme. Stardust has no other sink in this model. Disabled in one sensitivity arm."
+    }
+  },
+  "expansion": {
+    "modelAssumption": true,
+    "label": "TRIAL SCHEDULE, BUNDLED PER PLOT (Continuation 17, unapproved) — the isolated trial profile sells each awake spot separately in order (slots 2..12: 60, 90, 100, 120, 140, 200, 260, 320, 400, 500, 710; starting entitlement 1, a completed 3x3 plot supports 3 spots). The engine models three plot packages, so each package costs the exact sum of its slot prices: slots 2-6 = 510, slots 7-9 = 780, slots 10-12 = 1,610 (total 2,900). Bundling only delays the earliest spots slightly; it does not change the total. Plot growth has NO separate fee in this model (MODEL ASSUMPTION; plot fees unapproved). costScale arms (0, 4, 16) still test fee uncertainty.",
+    "starter": {
+      "placedTiles": 9,
+      "activeCreatureSlots": 1
+    },
+    "tilesPerPlot": 9,
+    "slotsSupportedPerCompletedPlot": 3,
+    "costScale": 1,
+    "tiers": [
+      {
+        "id": "second_plot_package",
+        "label": "Tier 1: second plot package (awake spots 2-6)",
+        "cost": 510,
+        "tileCapacity": 18,
+        "purchasedActiveSlots": 6
+      },
+      {
+        "id": "third_plot_package",
+        "label": "Tier 2: third plot package (awake spots 7-9)",
+        "cost": 780,
+        "tileCapacity": 27,
+        "purchasedActiveSlots": 9
+      },
+      {
+        "id": "fourth_plot_package",
+        "label": "Tier 3: fourth plot package (awake spots 10-12)",
+        "cost": 1610,
+        "tileCapacity": 36,
+        "purchasedActiveSlots": 12
+      }
+    ],
+    "purchasePolicy": "A strategy buys the next sequential tier as soon as its spendable Dew wallet covers cost × costScale, before considering gacha pulls in that hour. Expansion is never bought from ring-fenced savings/optional funds.",
+    "placementPolicy": "MODEL ASSUMPTION: the player already owns 9 placed starter tiles. Every habitat draw or Stardust exchange that resolves to a tile reward gives one placeable copy and is placed immediately while a purchased tile slot is free; decorative object rewards do not occupy a tile. Completed plots = floor(active placed tiles / 9). The ceiling of supported active creatures is 3 × completed plots; usable active creature slots = min(purchased active slots, ceiling). Starting state: 9 placed tiles, 1 purchased/usable slot, starter creature active. 36 active tiles requires the third package and 36 total tile copies. This is a simplified growth model, not the R05 implementation contract."
+  },
+  "optionalSpending": {
+    "modelAssumption": true,
+    "label": "Optional sinks: experience prices below are the approved plan's TRIAL EXAMPLES (not locked); creative-duplicate ladder prices are simulation-only illustrations. Ring-fence shares live in the strategies config and are player-archetype assumptions, not game rules.",
+    "items": [
+      {
+        "id": "creative_300",
+        "kind": "creative",
+        "label": "Creative duplicate / remodel treat I",
+        "cost": 300,
+        "provenance": "simulation-only illustrative price (no approved creative price list)"
+      },
+      {
+        "id": "creative_600",
+        "kind": "creative",
+        "label": "Creative duplicate / remodel treat II",
+        "cost": 600,
+        "provenance": "simulation-only illustrative price (no approved creative price list)"
+      },
+      {
+        "id": "creative_1200",
+        "kind": "creative",
+        "label": "Creative duplicate / remodel treat III",
+        "cost": 1200,
+        "provenance": "simulation-only illustrative price (no approved creative price list)"
+      },
+      {
+        "id": "experience_picnic",
+        "kind": "experience",
+        "label": "Picnic",
+        "cost": 1500,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_garden_party",
+        "kind": "experience",
+        "label": "Garden party",
+        "cost": 3000,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_birthday",
+        "kind": "experience",
+        "label": "Birthday",
+        "cost": 5000,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_blossom",
+        "kind": "experience",
+        "label": "Blossom festival",
+        "cost": 8000,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_lantern",
+        "kind": "experience",
+        "label": "Lantern festival",
+        "cost": 12000,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_stargazing",
+        "kind": "experience",
+        "label": "Stargazing night",
+        "cost": 15000,
+        "provenance": "approved plan trial example"
+      },
+      {
+        "id": "experience_grand_festival",
+        "kind": "experience",
+        "label": "Grand festival",
+        "cost": 30000,
+        "provenance": "approved plan trial example"
+      }
+    ],
+    "menus": {
+      "creative": [
+        "creative_300",
+        "creative_600",
+        "creative_1200"
+      ],
+      "experiences": [
+        "experience_picnic",
+        "experience_garden_party",
+        "experience_birthday",
+        "experience_blossom",
+        "experience_lantern",
+        "experience_stargazing",
+        "experience_grand_festival"
+      ],
+      "mixed": [
+        "creative_300",
+        "experience_picnic",
+        "creative_600",
+        "experience_garden_party",
+        "creative_1200",
+        "experience_birthday",
+        "experience_blossom",
+        "experience_lantern",
+        "experience_stargazing",
+        "experience_grand_festival"
+      ]
+    }
+  }
+}

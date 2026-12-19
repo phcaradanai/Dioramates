@@ -517,6 +517,159 @@
         "leaf": [[0, 22], [0.55, 32, "smooth"], [2.55, 32], [3.1, 22, "smooth"]]
       },
       "events": [{ "t": 1.02, "name": "sip" }, { "t": 1.67, "name": "sip" }, { "t": 2.27, "name": "sip" }]
+    },
+    "double_take": {
+      "description": "Living World: a double-take — a quick blink, eyes snap wide, a little recoil and a stretch, then a curious tilt while it works out what it saw.",
+      "duration": 1.15,
+      "loop": false,
+      "tracks": {
+        "eyeOpen": [[0, 1], [0.07, 0.25, "in"], [0.16, 1.28, "out"], [0.75, 1.2], [1.15, 1, "smooth"]],
+        "squash": [
+          [0, 0],
+          [0.07, 0.07, "out"],
+          [0.2, -0.13, "out"],
+          [0.42, 0.03, "smooth"],
+          [0.6, 0, "smooth"],
+          [1.15, 0]
+        ],
+        "lift": [[0, 0], [0.2, 0.035, "out"], [0.42, 0, "in"], [1.15, 0]],
+        "lean": [[0, 0], [0.2, -9, "out"], [0.55, 3, "smooth"], [1.15, 0, "smooth"]],
+        "roll": [[0, 0], [0.25, -3, "out"], [0.6, 11, "smooth"], [0.95, 11], [1.15, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.18, 0.35, "out"], [0.7, 0.2], [1, 0, "smooth"]],
+        "curl": [[0, 0.7], [0.18, 0.38, "out"], [1.1, 0.7, "elastic"]],
+        "leaf": [[0, 22], [0.07, 12], [0.22, 62, "out"], [0.7, 46, "smooth"], [1.15, 22, "smooth"]]
+      },
+      "events": []
+    },
+    "melt": {
+      "description": "Living World: being petted — it leans into your hand, its eyes close happily, it sinks a little and nuzzles from side to side while it blushes.",
+      "duration": 2.6,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.45, 9, "smooth"], [2, 9], [2.6, 0, "smooth"]],
+        "squash": [[0, 0], [0.5, 0.11, "smooth"], [2.1, 0.11], [2.6, 0, "smooth"]],
+        "roll": [[0, 0], [0.6, 7, "smooth"], [1.15, -6, "smooth"], [1.7, 4, "smooth"], [2.2, 0, "smooth"]],
+        "eyeHappy": [[0, 0], [0.3, 0.25], [0.55, 1, "smooth"], [2.1, 1], [2.6, 0, "smooth"]],
+        "mouthSmile": [[0, 0.4], [0.5, 0.95, "smooth"], [2.2, 0.95], [2.6, 0.4, "smooth"]],
+        "cheekGlow": [[0, 0.35], [0.6, 0.95, "smooth"], [2.2, 0.95], [2.6, 0.35, "smooth"]],
+        "curl": [[0, 0.7], [0.6, 0.4, "smooth"], [2, 0.4], [2.6, 0.7, "elastic"]],
+        "budGlow": [[0, 0], [0.7, 0.6, "smooth"], [2, 0.6], [2.6, 0, "smooth"]],
+        "leaf": [[0, 22], [0.6, 8, "smooth"], [2, 8], [2.6, 22, "smooth"]]
+      },
+      "events": [{ "t": 0.9, "name": "emote:heart" }]
+    },
+    "wonder": {
+      "description": "Living World: awe — a little breath in, then a gasp that stretches it tall with wide eyes and an open mouth while it looks up, softening into a happy, glowing smile.",
+      "duration": 3.6,
+      "loop": false,
+      "tracks": {
+        "squash": [
+          [0, 0],
+          [0.14, 0.07, "smooth"],
+          [0.4, -0.15, "out"],
+          [1.6, -0.1],
+          [2.3, 0.04, "smooth"],
+          [3.6, 0, "smooth"]
+        ],
+        "lift": [[0, 0], [0.4, 0.04, "out"], [1.6, 0.03], [2.3, 0, "smooth"], [3.6, 0]],
+        "lean": [[0, 0], [0.14, 3, "smooth"], [0.45, -9, "out"], [2.8, -7], [3.6, 0, "smooth"]],
+        "lookY": [[0, 0], [0.45, 0.45, "out"], [2.8, 0.4], [3.6, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.12, 0.85], [0.4, 1.3, "out"], [1.7, 1.24], [2.3, 1, "smooth"], [3.6, 1]],
+        "eyeHappy": [[1.7, 0], [2.3, 0.75, "smooth"], [3.1, 0.75], [3.6, 0, "smooth"]],
+        "mouthOpen": [[0, 0], [0.4, 0.55, "out"], [1.6, 0.45], [2.2, 0.1, "smooth"], [3.6, 0]],
+        "mouthSmile": [[0, 0.4], [1.7, 0.5], [2.3, 0.95, "smooth"], [3.2, 0.95], [3.6, 0.4, "smooth"]],
+        "cheekGlow": [[0, 0.35], [2.3, 0.85, "smooth"], [3.2, 0.85], [3.6, 0.35, "smooth"]],
+        "budGlow": [[0, 0], [0.5, 1, "out"], [2.6, 0.8], [3.6, 0, "smooth"]],
+        "curl": [[0, 0.7], [0.45, 0.3, "out"], [2.6, 0.4], [3.6, 0.7, "elastic"]],
+        "leaf": [[0, 22], [0.14, 14], [0.45, 66, "out"], [2.6, 52, "smooth"], [3.6, 22, "smooth"]]
+      },
+      "events": [{ "t": 0.45, "name": "emote:sparkle" }]
+    },
+    "sunset_gaze": {
+      "description": "Living World: watching the sun go down — it settles, looks a little up toward the light with soft, half-closed eyes and a smile, and lets out one long, slow, contented sigh.",
+      "duration": 6.5,
+      "loop": false,
+      "tracks": {
+        "squash": [
+          [0, 0],
+          [0.8, 0.06, "smooth"],
+          [2.2, -0.05, "smooth"],
+          [4.2, 0.1, "smooth"],
+          [5.6, 0.06, "smooth"],
+          [6.5, 0, "smooth"]
+        ],
+        "lean": [[0, 0], [1, -5, "smooth"], [5.6, -5], [6.5, 0, "smooth"]],
+        "lookY": [[0, 0], [1, 0.25, "smooth"], [5.6, 0.22], [6.5, 0, "smooth"]],
+        "eyeHappy": [[0, 0], [1.2, 0.5, "smooth"], [3, 0.5], [4.2, 0.7, "smooth"], [5.6, 0.6], [6.5, 0, "smooth"]],
+        "mouthSmile": [[0, 0.4], [1.2, 0.85, "smooth"], [5.6, 0.85], [6.5, 0.4, "smooth"]],
+        "mouthOpen": [[2.2, 0], [2.6, 0.18, "smooth"], [4.2, 0.05, "smooth"], [4.6, 0]],
+        "cheekGlow": [[0, 0.35], [1.5, 0.7, "smooth"], [5.6, 0.7], [6.5, 0.35, "smooth"]],
+        "budGlow": [[0, 0], [1.5, 0.5, "smooth"], [5.6, 0.5], [6.5, 0, "smooth"]],
+        "curl": [[0, 0.7], [1.2, 0.5, "smooth"], [5.6, 0.5], [6.5, 0.7, "smooth"]],
+        "leaf": [[0, 22], [1.2, 36, "smooth"], [4.2, 18, "smooth"], [5.6, 30, "smooth"], [6.5, 22, "smooth"]]
+      },
+      "events": []
+    },
+    "play_bow": {
+      "description": "An invitation. Catch the eye, fold forward, hold while the curl lifts, then spring back and cock the head.",
+      "duration": 1.62,
+      "loop": false,
+      "tracks": {
+        "lean": [
+          [0, 0],
+          [0.17, -6, "smooth"],
+          [0.47, 19, "inOut"],
+          [0.84, 17, "smooth"],
+          [1.19, -4, "out"],
+          [1.62, 0, "smooth"]
+        ],
+        "roll": [[0, 0], [0.21, 4, "smooth"], [0.54, -3, "smooth"], [1.16, 9, "smooth"], [1.62, 0, "smooth"]],
+        "squash": [
+          [0, 0],
+          [0.18, -0.045, "smooth"],
+          [0.49, 0.15, "inOut"],
+          [0.86, 0.12],
+          [1.14, -0.065, "out"],
+          [1.35, 0.025, "smooth"],
+          [1.62, 0, "smooth"]
+        ],
+        "curl": [
+          [0, 0.7],
+          [0.24, 0.53, "smooth"],
+          [0.57, 1, "out"],
+          [0.95, 0.93],
+          [1.3, 0.55, "smooth"],
+          [1.62, 0.7, "out"]
+        ],
+        "leaf": [
+          [0, 22],
+          [0.25, 34, "smooth"],
+          [0.56, 6, "smooth"],
+          [0.8, 18, "out"],
+          [1.23, 51, "out"],
+          [1.62, 22, "smooth"]
+        ],
+        "eyeOpen": [[0, 1], [0.12, 0.46, "in"], [0.25, 1.18, "out"], [1.04, 1.14], [1.62, 1, "smooth"]],
+        "mouthSmile": [[0, 0.4], [0.45, 0.97, "smooth"], [1.23, 0.97], [1.62, 0.4, "smooth"]],
+        "cheekGlow": [[0, 0.35], [0.65, 0.94, "smooth"], [1.62, 0.35, "smooth"]]
+      },
+      "events": [{ "t": 0.71, "name": "emote:note" }]
+    },
+    "soft_nod": {
+      "description": "A slow blink of trust. The body settles before the curled tip follows.",
+      "duration": 1.82,
+      "loop": false,
+      "tracks": {
+        "lean": [[0, 0], [0.29, -2, "smooth"], [0.77, 10, "smooth"], [1.48, -1.5, "smooth"], [1.82, 0, "smooth"]],
+        "squash": [[0, 0], [0.78, 0.07, "smooth"], [1.42, -0.015, "smooth"], [1.82, 0, "smooth"]],
+        "roll": [[0, 0], [0.52, -6, "smooth"], [1.17, -5], [1.82, 0, "smooth"]],
+        "eyeHappy": [[0, 0], [0.42, 1, "smooth"], [1.12, 1], [1.49, 0, "smooth"]],
+        "eyeOpen": [[0, 1], [0.54, 0.08, "smooth"], [0.97, 0.08], [1.36, 1, "smooth"]],
+        "curl": [[0, 0.7], [0.97, 0.45, "smooth"], [1.53, 0.8, "smooth"], [1.82, 0.7, "smooth"]],
+        "leaf": [[0, 22], [0.29, 30, "smooth"], [0.94, 9, "smooth"], [1.82, 22, "smooth"]],
+        "cheekGlow": [[0, 0.35], [0.61, 0.9, "smooth"], [1.82, 0.35, "smooth"]]
+      },
+      "events": []
     }
   }
 }

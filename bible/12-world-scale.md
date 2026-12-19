@@ -82,10 +82,14 @@ night halo and the contact blob are flat helpers, not the body, and are excluded
 | `wake` | 135.2 cm | action: reported | ok |
 | `hop` | 123.1 cm | action: reported | ok |
 | `happy_bounce` | 114.5 cm | action: reported | ok |
+| `wonder` | 114.2 cm | action: reported | ok |
 | `curl_wiggle` | 110.7 cm | action: reported | ok |
 | `hiccup` | 109.4 cm | action: reported | ok |
+| `double_take` | 105.8 cm | action: reported | ok |
 | `yawn` | 95 cm | action: reported | ok |
 | `greet` | 94 cm | action: reported | ok |
+| `sunset_gaze` | 94 cm | action: reported | ok |
+| `play_bow` | 93 cm | action: reported | ok |
 | `sneeze` | 92.8 cm | action: reported | ok |
 | `walk` | 90.2 cm | standing or resting: limited | ok |
 | `stargaze` | 89.6 cm | action: reported | ok |
@@ -99,6 +103,8 @@ night halo and the contact blob are flat helpers, not the body, and are excluded
 | `idle` | 85 cm | standing or resting: limited | ok |
 | `sniff` | 85 cm | action: reported | ok |
 | `sit_rest` | 85 cm | standing or resting: limited | ok |
+| `melt` | 85 cm | action: reported | ok |
+| `soft_nod` | 85 cm | action: reported | ok |
 | `rest` | 74.4 cm | standing or resting: limited | ok |
 | `peek` | 69.2 cm | action: reported | ok |
 | `sleep` | 67.9 cm | standing or resting: limited | ok |
@@ -128,7 +134,7 @@ Heights in centimetres. The real height of an object is its design `height` time
 |---|---|---|---|---|---|---|---|
 | `hybrid_tree_v1` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
 | `hybrid_tree_v2` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
-| `hybrid_tree_v3` | tree | 3.4 | 1 | 340 | 300 to 700 | 340 | ok |
+| `hybrid_tree_v3` | tree | 3.4 | 1 | 340 | 300 to 700 | 313 | ok |
 | `hybrid_tree_v4` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
 | `hybrid_tree_cactus` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
 | `hybrid_tree_coconut` | tree | 3.8 | 1 | 380 | 300 to 700 | – | ok |
@@ -156,7 +162,11 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `lavender_berry_bush` | flower | 0.29 | 1 | 29 | 15 to 150 | – | ok |
 | `stepping_stones` | decor | 0.05 | 1 | 5 | 5 to 200 | – | ok |
 | `whisperwood_pine` | tree | 3.6 | 1 | 360 | 300 to 700 | – | ok |
-| `placeholder_moonbell_tree` | tree | 3.35 | 1 | 335 | 300 to 700 | – | ok |
+| `hybrid_tree_birch` | tree | 3.35 | 1 | 335 | 300 to 700 | – | ok |
+| `hybrid_tree_acacia` | tree | 3.5 | 1 | 350 | 300 to 700 | – | ok |
+| `hybrid_tree_banyan` | tree | 3.8 | 1 | 380 | 300 to 700 | – | ok |
+| `hybrid_tree_ginkgo` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
+| `hybrid_tree_joshua` | tree | 3.3 | 1 | 330 | 300 to 700 | – | ok |
 | `sakura_retreat_tree` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
 | `bamboo_spring` | decor | 1.35 | 1 | 135 | 5 to 200 | – | ok |
 | `bamboo_cluster` | bush | 1.64 | 0.95 | 156 | 50 to 160 | – | ok |
@@ -232,6 +242,11 @@ Heights in centimetres. The real height of an object is its design `height` time
 | `sun_sun_temple` | decor | 0.997 | 1.9 | 189 | 5 to 200 | – | ok |
 | `sun_nomad_retreat` | decor | 0.97 | 1.9 | 184 | 5 to 200 | – | ok |
 | `sun_saguaro` | tree | 3.4 | 1 | 340 | 300 to 700 | – | ok |
+| `barley_mill` | decor | 1.8 | 1 | 180 | 5 to 200 | – | ok |
+| `orbit_dial` | decor | 1.43 | 1 | 143 | 5 to 200 | – | ok |
+| `aurora_keep` | decor | 2 | 1 | 200 | 5 to 200 | – | ok |
+| `garland_arch` | decor | 1.56 | 1 | 156 | 5 to 200 | – | ok |
+| `palm_house` | decor | 1.67 | 1 | 167 | 5 to 200 | – | ok |
 <!-- bible:end object-scale-table -->
 
 Slot positions, footprints, anchors and particles of an object all scale with it, because the metric scale is folded into
@@ -325,6 +340,10 @@ hard target are reported as information for owner review; hard placement violati
 Corrected habitat layouts from the 2026-12-16 audit are provisional review candidates, not approved art.
 
 ## Rules for every agent
+
+For creature comparisons, use the core body volume standard in [chapter 05](05-creature-identity-behavior.md).
+Appendages contribute to the standing-height limit and remain visible in the metric review. Collision capsules
+and navigation clearance follow the rendered scale. Variant rarity never changes it.
 
 1. Never make a creature larger or smaller to fix a composition problem. Move the camera, change the framing, change the
    colour or the silhouette. Size is `creature.scale`, one number, and the validator holds it to 100 cm.

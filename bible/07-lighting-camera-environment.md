@@ -7,27 +7,107 @@ Studio and the desktop window.
 
 - **One warm key, soft everything else.** A directional sun (casting soft shadows), a gentle fill light, a
   hemisphere light and a soft environment reflection. No harsh or coloured spotlights.
-- **The light always flatters the view.** The sun and moon azimuth stay in the camera's front-left quadrant, so
-  every form reads with a lit left face, a soft shadow side and a cast shadow falling to the back right. Light
-  never comes from behind the diorama.
-- **Time of day is a set of keys** (hour, sun position and colour, shadow strength, hemisphere colours, sky
-  gradient, exposure, night amount) interpolated smoothly. Editing a key in the Studio's Light & Environment
-  workspace moves the whole world immediately.
-- **Day cycle.** The clock runs accelerated by default, so a whole day passes while you watch (the cycle length is
-  in the table below); it can follow the local time or be fixed on one hour, which is useful for reviewing and for
-  screenshots.
-- **Night is moonlit, not black.** At night lit colours are drawn toward a soft blue moon tint by a grade in the
-  shader and **emissive light stays warm**: the creature's bud, the fireflies and glowing mushrooms read as the
-  little lanterns of the scene.
+- **The sun orbits in world space.** East is +X and north is −Z. The sun rises in the east, reaches its highest elevation near midday and sets in the west. Camera movement and habitat changes leave the light direction in place.
+- **Time keys define the palette.** They interpolate the sky, lighting colors, ambient levels and exposure. The continuous orbit supplies the actual direction and gates the direct light at the horizon.
+- **Live local time is the default.** Daylight follows system time on startup and resume. Keep accelerated and fixed modes for previews. A developer can supply latitude and longitude for a geographic orbit during review.
+- **The moon shares the sun's orbit, opposite it.** The moon direction is the exact negation of the sun direction
+  (ADR 0075). It rises in the east as the sun sets, passes about 5° south of the zenith at midnight and sets in the west
+  at dawn, on the path the noon sun takes. Both bodies are invisible directional sources: no sphere, dome, starfield or
+  track is drawn in gameplay (the optional `sky` backdrop keeps its stars). One directional light, one shadow map and
+  one scattering pass follow whichever body is above the horizon. Both lights are zero at the horizon, so they never
+  cast two shadows and the hand-over has no step.
+- **Night is moonlit, not black.** The moon is a real directional light: silver-white overhead, lavender near the
+  horizon, strongest at midnight and about a sixth of the sun. A habitat can scale it, recolour it and set its shaft
+  strength (`scene.atmosphere.moon`). The night grade draws lit colours toward a cool tint but keeps 60 % of each
+  material's own colour, so the scene never becomes a uniform blue wash. **Emissive light stays warm**: the
+  creature's bud, the fireflies, lanterns and glowing mushrooms read as the little lanterns of the scene.
 - **Shadows are soft and grounded.** Soft shadow maps, a small contact shadow under the creature, and cloud
   shadows drifting over the tiles.
+
+Atmospheric sunlight reuses the live sun shadow map. The shadow cast by foliage, branches, terrain and props controls the shafts, and scene depth stops the volume at the first opaque surface. The existing direct light creates the matching ground pools. The shared cloud field dims the light across the habitat. A depth-aware resolve limits the color lift to the scene’s original coverage on the desktop.
+
+Each habitat can specify its scattering and particle profile. Crystal Cavern blocks direct sunlight, moonlight and scattering across the sheltered footprint. At night the same pass follows the moon with a cool tint at about a tenth of its day strength. Below a measured visibility floor (`atmosphericSunlight.minStrength`) the pass is skipped, so habitats with weak moon profiles cost no scattering at night; Sakura and Forgotten Hollow stay above the floor and show faint moonlit shafts. The connected-world overview follows the existing shadow budget, so the effect resumes in a shadow-enabled local view. The earlier Forest Glade ribbons are documented in [ADR 0062](decisions/0062-silken-sun-rays.md). The current [shadow-map trial](decisions/0073-shadow-map-atmospheric-sunlight.md) awaits human review.
+
+<!-- bible:begin atmospheric-sunlight -->
+> Generated from `content/environment.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `atmosphericSunlight.connectedLimit.steps` | 20 |  |
+| `atmosphericSunlight.connectedLimit.resolution` | 0.36 |  |
+| `atmosphericSunlight.softness` | 0.063 |  |
+| `atmosphericSunlight.edge` | 0.45 |  |
+| `atmosphericSunlight.depthTolerance` | 0.16 |  |
+| `atmosphericSunlight.weatherCutoff` | 0.76 |  |
+| `atmosphericSunlight.daylightFade` | 0.55 |  |
+| `atmosphericSunlight.middayStrength` | 0.36 |  |
+| `atmosphericSunlight.canopyClearance` | 0.4 | Metres the sampling volume extends above the tallest measured object, so shafts start above the canopy |
+| `atmosphericSunlight.groundFade` | 0.45 | Metres above the terrain over which scattering fades in |
+| `atmosphericSunlight.topFade` | 0.9 | Metres below the volume top over which scattering fades out |
+| `atmosphericSunlight.moonlight` | 0.5 | Default night scattering as a fraction of a profile's daytime strength (before the far dimmer moon intensity) |
+| `atmosphericSunlight.moonTint` | #c9d6ff | Default cool tint of night rays and motes (replaces the warm daytime tint, then × moon colour) |
+| `atmosphericSunlight.minStrength` | 0.06 | Below this volume intensity the shafts cannot be seen in the final frame, so the pass is skipped (developer ray views still draw them) |
+| `atmosphericSunlight.windDrift` | 0.11 |  |
+| `atmosphericSunlight.particleThreshold` | 0.025 |  |
+| `atmosphericSunlight.particleSize` | 0.034 |  |
+
+| Tier | Steps | Buffer scale | Particle fraction | Scene MSAA |
+|---|---|---|---|---|
+| `low` | 0 | 0 | 0 | 0 |
+| `medium` | 14 | 0.33 | 0.4 | 4 |
+| `high` | 32 | 0.5 | 1 | 4 |
+
+| Scene | Strength | Density | Height (m) | Reach (m) | Tint | Motes | Mote tint | Moon | Direct sky |
+|---|---|---|---|---|---|---|---|---|---|
+| `forest-glade` | 0.54 | 0.85 | 1.95 | 4.2 | #ffe5b1 | 68 | #ffd191 | 0 | open |
+| `sakura-retreat` | 0.48 | 0.77 | 2.15 | 4.1 | #ffe5ca | 34 | #ffdfba | 0 | open |
+| `mossy-sanctuary` | 0.57 | 0.94 | 2.3 | 4.4 | #e3efb3 | 33 | #e7e7af | 0 | open |
+| `autumn-hollow` | 0.47 | 0.82 | 2.1 | 4.1 | #ffcf86 | 33 | #ffd09b | 0 | open |
+| `coral-lagoon` | 0.22 | 0.54 | 2 | 3.1 | #fff1d6 | 12 | #e9f4ee | 0 | open |
+| `sunbloom-desert` | 0.26 | 0.6 | 1.9 | 3.7 | #ffd092 | 26 | #ffce92 | 0 | open |
+| `golden-oasis` | 0.28 | 0.62 | 2.05 | 3.7 | #ffd894 | 22 | #ffe0a7 | 0 | open |
+| `oasis-ruins-sanctuary` | 0.32 | 0.64 | 2.2 | 3.6 | #ffe1b0 | 23 | #ffdca5 | 0 | open |
+| `frostveil-village` | 0.18 | 0.59 | 2 | 3.6 | #d2e8ff | 18 | #d2eeff | 0 | open |
+| `frostland-kingdom` | 0.21 | 0.64 | 2.1 | 3.7 | #cce5ff | 20 | #d7eeff | 0 | open |
+| `forgotten-hollow` | 0.07 | 0.61 | 1.8 | 3.6 | #b5c7ff | 0 | #bed0ff | 0.4 | open |
+| `crystal-cavern` | 0 | 0 | 1.75 | 3.1 | #c9b5ff | 0 | #e7d8ff | 0 | blocked |
+| `ember-valley` | 0.2 | 0.59 | 2.1 | 3.4 | #ffad83 | 12 | #ffb28c | 0 | open |
+| `countryside-waterfall-village` | 0.38 | 0.72 | 2.15 | 4.5 | #ffe1ac | 26 | #ffdfa8 | 0 | open |
+| `fantasy-tea-garden` | 0.35 | 0.71 | 1.95 | 4 | #ffe3bc | 24 | #ffe4bc | 0 | open |
+| `pastel-french-garden` | 0.3 | 0.63 | 1.9 | 3.8 | #fff0ca | 22 | #ffefcf | 0 | open |
+<!-- bible:end atmospheric-sunlight -->
+
+<!-- bible:begin solar-orbit -->
+> Generated from `content/environment.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `solar.artisticArc.sunriseHour` | 6 | Local hour the artistic sun crosses the eastern horizon |
+| `solar.artisticArc.sunsetHour` | 18 | Local hour it crosses the western horizon; solar noon is midway |
+| `solar.artisticArc.peakElevation` | 85 | Elevation in degrees at solar noon, due south of the zenith |
+| `solar.artisticArc.reference` | [[6,0],[7.5,22],[9,45],[10.5,68],[12,85],[13.5,68],[15,45],[16.5,22],[18,0]] | Artistic [hour, elevation°] targets the continuous arc must pass within the validator tolerance |
+| `solar.artisticArc.tolerance` | 1.5 | Allowed degrees between the arc and each reference target |
+| `solar.artisticArc.palette.sunrise` | 6.8 | Hour of the colour keys' sunrise |
+| `solar.artisticArc.palette.sunset` | 18.8 | Hour of the colour keys' sunset |
+| `solar.studioKeyFollow` | 1 | How far the image-based key softbox climbs toward a sun that is above it (0 = fixed elevation, 1 = with the sun) |
+| `solar.studioKeyStep` | 5 | Degrees between re-bakes of the image-based key elevation |
+| `solar.fullLightElevation` | 11 |  |
+| `solar.twilightElevation` | -11 |  |
+| `solar.shadowIntervalMs` | 40 |  |
+| `solar.shadowChangeDegrees` | 0.12 |  |
+| `solar.overcastFill` | 0.26 |  |
+| `solar.moon.fullElevation` | 0.26 | Moon height (world-up component) at which its light reaches full strength |
+| `solar.moon.intensity` | 0.55 | Direct moonlight intensity at full strength (the sun key is ~3) |
+| `solar.moon.color` | moonlight_silver | Moonlight with the moon high: silver white / pale blue |
+| `solar.moon.horizonColor` | moonlight_lavender | Moonlight with the moon low: cool lavender / soft indigo |
+<!-- bible:end solar-orbit -->
 
 <!-- bible:begin clock-time-keys -->
 > Generated from `content/environment.json` (provisional, v1). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `clock.mode` | accelerated |  |
+| `clock.mode` | local |  |
 | `clock.cycleMinutes` | 18 |  |
 | `clock.startHour` | 9.5 |  |
 | `clock.fixedHour` | 13 |  |
@@ -38,8 +118,8 @@ Studio and the desktop window.
 | 4.6 | Late night | 228° / 36° | moon × 0.6 | 0.55 | hemi_night_sky / hemi_night_ground × 0.6 | sky_night_top → sky_night_bottom | 0.12 | 1.05 | 1 |
 | 5.8 | Blue hour | 200° / 6° | sun_dawn × 0.55 | 0.45 | hemi_dawn_sky / hemi_dawn_ground × 0.8 | sky_dawn_top → sky_dawn_bottom | 0.3 | 1.05 | 0.55 |
 | 6.8 | Sunrise | 196° / 12° | sun_dawn × 2 | 0.82 | hemi_dawn_sky / hemi_dawn_ground × 0.55 | sky_dawn_top → sky_dawn_bottom | 0.28 | 1 | 0.12 |
-| 9 | Morning | 214° / 44° | sun_day × 3.1 | 0.88 | hemi_day_sky / hemi_day_ground × 0.58 | sky_day_top → sky_day_bottom | 0.36 | 1 | 0 |
-| 13 | Noon | 230° / 54° | sun_day × 3.3 | 0.85 | hemi_day_sky / hemi_day_ground × 0.6 | sky_day_top → sky_day_bottom | 0.38 | 1 | 0 |
+| 9 | Morning | 214° / 44° | sun_day × 3.1 | 0.96 | hemi_day_sky / hemi_day_ground × 0.52 | sky_day_top → sky_day_bottom | 0.36 | 0.94 | 0 |
+| 13 | Noon | 230° / 54° | sun_day × 3.3 | 0.96 | hemi_day_sky / hemi_day_ground × 0.52 | sky_day_top → sky_day_bottom | 0.38 | 0.94 | 0 |
 | 16.5 | Afternoon | 246° / 36° | sun_warm × 3.05 | 0.88 | hemi_day_sky / hemi_day_ground × 0.58 | sky_day_top → sky_day_bottom | 0.36 | 1 | 0 |
 | 18.4 | Golden hour | 256° / 14° | sun_golden × 2.5 | 0.82 | hemi_golden_sky / hemi_golden_ground × 0.55 | sky_golden_top → sky_golden_bottom | 0.3 | 1 | 0 |
 | 19.6 | Dusk | 262° / 5° | sun_dusk × 0.9 | 0.5 | hemi_dusk_sky / hemi_dusk_ground × 0.8 | sky_dusk_top → sky_dusk_bottom | 0.32 | 1.03 | 0.55 |
@@ -82,20 +162,30 @@ the trail springs back after they pass. Shadow settings keep soft edges without 
 
 | Setting | Value | Meaning |
 |---|---|---|
+| `toy.ink` | #512E48 |  |
+| `toy.edge` | 0.56 |  |
+| `toy.strength` | 0.86 |  |
+| `toy.shade` | 0.32 |  |
+| `toy.spawnGap` | 0.54 |  |
+| `toy.dockLift` | 0.048 |  |
+| `toy.glanceSeconds` | 1.15 |  |
+| `toy.rustle` | 0.32 |  |
+| `dayGrade.color` | #FFEBD4 | Warm tint the lit colours drift toward by day (luminance-normalised) |
+| `dayGrade.strength` | 0.115 | 0 = no grade; the share of every daytime lit colour replaced by its luminance in the tint: lowers saturation and warms the whole world together |
 | `wind.strength` | 0.55 | Steady breeze (drives base sway, rain tilt and leaf drift) |
 | `wind.gustStrength` | 0.7 | Peak extra push of a gust crest |
-| `wind.gustEvery` | [7, 18] | Seconds between gust events [min, max] |
+| `wind.gustEvery` | [6, 14] | Seconds between gust events [min, max] |
 | `wind.directionDeg` | 60 | Direction the wind blows towards; also the travel direction of the gust front |
 | `wind.speed` | 1 | Cloud-shadow drift multiplier |
 | `wind.front.wavelengthM` | 10 | Distance between gust-band crests along the wind (m). Larger than the diorama = one band at a time |
 | `wind.front.speedMps` | 2.4 | Speed the band travels along the wind (m/s) |
 | `wind.front.edge` | 0.3 | Band sharpness: the sine wave above this (0..1) becomes a gust, below it the air is calm |
-| `wind.envelope.rise` | 1.6 | Seconds for a gust event to build up |
-| `wind.envelope.fall` | 3.2 | Seconds for a gust event to die away |
+| `wind.envelope.rise` | 2 | Seconds for a gust event to build up |
+| `wind.envelope.fall` | 4 | Seconds for a gust event to die away |
 | `wind.turbulence.amp` | 0.35 | Strength of the fast, spatially varying wobble |
 | `wind.turbulence.freq` | 0.45 | Spatial frequency of the wobble (cycles per metre) |
 | `wind.classes.grass.gain` | 4 | Multiplier on base sway + gust push |
-| `wind.classes.grass.flutter` | 2.2 | Multiplier on the fast per-vertex flutter and the turbulence term |
+| `wind.classes.grass.flutter` | 1.8 | Multiplier on the fast per-vertex flutter and the turbulence term |
 | `wind.classes.grass.lag` | 0.5 | Metres the field is sampled upwind per metre of height: tips lag their roots, so the crown follows the trunk |
 | `wind.classes.grass.jitter` | 0.6 | Metres of per-instance offset in where the front is sampled: neighbours catch the same gust a beat apart |
 | `wind.classes.tree.gain` | 13 | Multiplier on base sway + gust push |
@@ -124,7 +214,7 @@ the trail springs back after they pass. Shadow settings keep soft edges without 
 | `shadows.normalBias` | 0.025 |  |
 | `shadows.extent` | 6 |  |
 | `fill.color` | fill_cool | Palette key (preferred) or #rrggbb |
-| `fill.intensity` | 0.45 |  |
+| `fill.intensity` | 0.35 |  |
 | `fill.azimuth` | 40 |  |
 | `fill.elevation` | 28 |  |
 <!-- bible:end wind-grass-shadows -->
@@ -148,7 +238,8 @@ where the desktop shows through). The night grade is the tint the shader applies
 | Setting | Value | Meaning |
 |---|---|---|
 | `nightGrade.color` | night_grade | Moonlight tint the lit colours drift toward at night (luminance-normalised) |
-| `nightGrade.strength` | 0.42 | 0 = no grade; 1 = fully monochrome tint at full night |
+| `nightGrade.strength` | 0.3 | 0 = no grade; 1 = fully monochrome tint at full night |
+| `nightGrade.chroma` | 0.6 | Share of each lit colour's own hue kept inside the night grade (ADR 0075: no uniform blue wash; 0 = luminance-only). Applied with the night, so daytime is unchanged; a habitat light profile's gradeChroma overrides it |
 <!-- bible:end backdrops-grade -->
 
 ## Weather, surface interaction and environmental memory
@@ -271,7 +362,8 @@ softens footprints and warmth melts the cover into wet ground.
 | `surfaces.look.puddleMix` | 0.85 | How completely a full puddle replaces the ground colour |
 | `surfaces.look.puddleEdge` | 0.05 | Depth band above the threshold over which the puddle edge fades in: small = ragged puddle, large = clean sheet |
 | `surfaces.look.puddleRough` | 0.14 | Roughness of a full puddle (low = the sky reflects in it) |
-| `surfaces.look.trackScale` | 2 | Size of a wet or muddy footprint glyph against the true contact radius, so prints stay readable at diorama scale |
+| `surfaces.look.trackScale` | 1 | Size of a wet or muddy footprint glyph against the true contact radius, so prints stay readable at diorama scale |
+| `surfaces.look.trackOpacity` | 0.4 | Opacity of a bare-soil, wet or muddy footprint glyph (snow prints keep snowTrackOpacity): low values keep resting spots from reading as a dark mud disc |
 | `surfaces.look.snowTrackScale` | 3.2 | Size of a snow footprint glyph against its (landing-compressed) contact radius, so prints read at diorama scale |
 | `surfaces.look.snowTrackPit` | 0.72 | Darkness of the blue-shaded pit inside a snow footprint |
 | `surfaces.look.snowTrackMound` | 0.8 | How much brighter than the surrounding cover the displaced snow rim reads on its lit flank |

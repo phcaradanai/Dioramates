@@ -38,3 +38,7 @@ Open **Scene & Tiles → Physical world (functional)**. Select a tile or object 
 - `npx vitest run tests/physicalWorld.test.ts tests/contact.test.ts tests/nav.test.ts` checks the shipped forest and the contact and navigation contracts.
 - `npm run production:physical-world` runs the rendered forest, live mutation and Studio save/reload tests against a disposable copy of the canonical content. See [M04 evidence](../reports/m04/PROGRESS.md).
 - `npm run production:desktop` verifies the native Electron host can build, start, simulate and render the same world.
+
+## Route clearance · Living Glade trial
+
+Use the offset root collider for both the visible sakura and its impostor. For each family, distinguish body space at a prop from the supporting capsule on a bridge. The shared route grid favours wide lanes and keeps narrow passages available when the wider graph would fragment. A connected graph alone cannot certify physical traversal. Inspect tight cells and play the route in Rapier. See [ADR 0055](decisions/0055-living-glade.md).

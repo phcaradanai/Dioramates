@@ -47,10 +47,15 @@ describe('lightweight publishing policy', () => {
     // Bulk per-angle renders stay local-only even inside selected report prefixes (2026-12-16 budget cleanup).
     expect(classifyTrackedPath('reports/trees/qa/tree_dungeon.png', 900 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
     expect(classifyTrackedPath('reports/moonbell-springs/blender-qa/cozy_nest-angles.png', 850 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
-    // Lightweight review evidence in the same report trees remains publishable.
-    expect(classifyTrackedPath('reports/trees/owner-tree-contact-sheet.jpg', 970 * 1024, policy)).toMatchObject({ include: true });
-    expect(classifyTrackedPath('reports/trees/desktop/tree-lab-dungeon.png', 240 * 1024, policy)).toMatchObject({ include: true });
-    expect(classifyTrackedPath('reports/moonbell-springs/shots-day/desktop-high.png', 120 * 1024, policy)).toMatchObject({ include: true });
+    // Binary report attachments stay local-only (2026-12-20 budget correction), even inside selected report prefixes
+    // and even if an old explicit image entry is present. Markdown and numeric/text review records still publish.
+    expect(classifyTrackedPath('reports/trees/owner-tree-contact-sheet.jpg', 1270 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/trees/desktop/tree-lab-dungeon.png', 240 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/moonbell-springs/shots-day/desktop-high.png', 120 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/screenshots/desktop-medium.png', 159 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/world-scalability/visual/studio-after-solo-autumn-ortho.jpg', 150 * 1024, policy)).toMatchObject({ include: false, category: 'generated-evidence' });
+    expect(classifyTrackedPath('reports/autumn-hollow/qa-run.md', 2000, policy)).toMatchObject({ include: true });
+    expect(classifyTrackedPath('reports/moonbell-springs/desktop-final.json', 2000, policy)).toMatchObject({ include: true });
     expect(classifyTrackedPath('reports/art-production/curlet-q4-approval-registry.json', 2000, policy)).toMatchObject({ include: true });
     expect(classifyTrackedPath('unknown-dir/thing.bin', 100, policy)).toMatchObject({ include: false, category: 'unclassified' });
   });
@@ -191,9 +196,14 @@ describe('secret and forbidden-path scanning', () => {
     const blocked = forbiddenPaths([
       fake('.env'), fake('config/.env.local'), fake('tools/id_rsa'), fake('certs/private.pem'), fake('data/save.json'),
       fake('reports/p03_1/B/profiles/after/save.json'), fake('recovery/backup.bundle'), fake('tmp/scratch.txt'), fake('node_modules/pkg/index.js'),
+      fake('release/Dioramates-Setup-0.2.0-x64.exe'), fake('packages/example/dist/bundle.js'), fake('tools/example/node_modules/pkg/index.js'),
     ]).map((x) => x.path);
-    expect(blocked).toEqual(expect.arrayContaining(['.env', 'tools/id_rsa', 'certs/private.pem', 'data/save.json', 'recovery/backup.bundle', 'tmp/scratch.txt', 'node_modules/pkg/index.js']));
-    const allowed = forbiddenPaths([fake('src/world/world.ts'), fake('assets/creature/variants/curlet/CUR-001.runtime.glb'), fake('PUBLISH-SOURCE.json')]);
+    expect(blocked).toEqual(expect.arrayContaining(['.env', 'tools/id_rsa', 'certs/private.pem', 'data/save.json', 'recovery/backup.bundle', 'tmp/scratch.txt', 'node_modules/pkg/index.js', 'release/Dioramates-Setup-0.2.0-x64.exe', 'packages/example/dist/bundle.js', 'tools/example/node_modules/pkg/index.js']));
+    // `release` as a source/docs namespace is not generated output. Only the repository-root release/ directory is.
+    const allowed = forbiddenPaths([
+      fake('src/world/world.ts'), fake('assets/creature/variants/curlet/CUR-001.runtime.glb'), fake('PUBLISH-SOURCE.json'),
+      fake('tools/release/release.mjs'), fake('docs/release/RELEASE_QA.md'), fake('reports/production/release/RELEASE_NOTES.md'),
+    ]);
     expect(allowed).toEqual([]);
   });
 });

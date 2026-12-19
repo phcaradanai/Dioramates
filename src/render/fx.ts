@@ -475,7 +475,7 @@ export class Emotes {
       case 'heart': add('heart', 'heart'); break;
       case 'exclaim': add('bang', 'glow'); break;
       case 'question': add('question', 'sky'); break;
-      case 'note': add('note', 'mint'); add('note', 'mint', 0.09, 0.05, 0.7); break;
+      case 'note': add('note', 'glow'); add('note', 'glow', 0.09, 0.05, 0.7); break; // warm on green grass: a mint note vanished into the meadow
       case 'star': add('star', 'glow'); break;
       case 'sparkle': add('star', 'glow', 0, 0, 0.55); add('star', 'glow', 0.08, 0.07, 0.35); add('star', 'glow', -0.07, 0.09, 0.3); break;
       case 'zzz': add('z', 'moon', 0, 0, 0.7); add('z', 'moon', 0.07, 0.08, 0.85); add('z', 'moon', 0.15, 0.18, 1); break;

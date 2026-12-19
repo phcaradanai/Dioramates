@@ -8,7 +8,201 @@
     "bible": "07-lighting-camera-environment.md",
     "notes": "Time of day is driven by keys interpolated with smoothstep. The key light stays in the front-left quadrant all day (art direction over astronomy) so shading never flips."
   },
-  "clock": { "mode": "accelerated", "cycleMinutes": 18, "startHour": 9.5, "fixedHour": 13 },
+  "solar": {
+    "artisticArc": {
+      "sunriseHour": 6,
+      "sunsetHour": 18,
+      "peakElevation": 85,
+      "reference": [[6, 0], [7.5, 22], [9, 45], [10.5, 68], [12, 85], [13.5, 68], [15, 45], [16.5, 22], [18, 0]],
+      "tolerance": 1.5,
+      "palette": { "sunrise": 6.8, "sunset": 18.8 }
+    },
+    "studioKeyFollow": 1,
+    "studioKeyStep": 5,
+    "fullLightElevation": 11,
+    "twilightElevation": -11,
+    "shadowIntervalMs": 40,
+    "shadowChangeDegrees": 0.12,
+    "overcastFill": 0.26,
+    "moon": {
+      "fullElevation": 0.26,
+      "intensity": 0.55,
+      "color": "moonlight_silver",
+      "horizonColor": "moonlight_lavender"
+    }
+  },
+  "atmosphericSunlight": {
+    "tiers": {
+      "low": { "steps": 0, "resolution": 0, "particles": 0, "samples": 0 },
+      "medium": { "steps": 14, "resolution": 0.33, "particles": 0.4, "samples": 4 },
+      "high": { "steps": 32, "resolution": 0.5, "particles": 1, "samples": 4 }
+    },
+    "connectedLimit": { "steps": 20, "resolution": 0.36 },
+    "softness": 0.063,
+    "edge": 0.45,
+    "depthTolerance": 0.16,
+    "weatherCutoff": 0.76,
+    "daylightFade": 0.55,
+    "middayStrength": 0.36,
+    "canopyClearance": 0.4,
+    "groundFade": 0.45,
+    "topFade": 0.9,
+    "moonlight": 0.5,
+    "moonTint": "#c9d6ff",
+    "minStrength": 0.06,
+    "windDrift": 0.11,
+    "particleThreshold": 0.025,
+    "particleSize": 0.034,
+    "profiles": {
+      "forest-glade": {
+        "strength": 0.54,
+        "density": 0.85,
+        "height": 1.95,
+        "length": 4.2,
+        "tint": "#ffe5b1",
+        "particles": 68,
+        "particleTint": "#ffd191"
+      },
+      "sakura-retreat": {
+        "strength": 0.48,
+        "density": 0.77,
+        "height": 2.15,
+        "length": 4.1,
+        "tint": "#ffe5ca",
+        "particles": 34,
+        "particleTint": "#ffdfba"
+      },
+      "mossy-sanctuary": {
+        "strength": 0.57,
+        "density": 0.94,
+        "height": 2.3,
+        "length": 4.4,
+        "tint": "#e3efb3",
+        "particles": 33,
+        "particleTint": "#e7e7af"
+      },
+      "autumn-hollow": {
+        "strength": 0.47,
+        "density": 0.82,
+        "height": 2.1,
+        "length": 4.1,
+        "tint": "#ffcf86",
+        "particles": 33,
+        "particleTint": "#ffd09b"
+      },
+      "coral-lagoon": {
+        "strength": 0.22,
+        "density": 0.54,
+        "height": 2,
+        "length": 3.1,
+        "tint": "#fff1d6",
+        "particles": 12,
+        "particleTint": "#e9f4ee"
+      },
+      "sunbloom-desert": {
+        "strength": 0.26,
+        "density": 0.6,
+        "height": 1.9,
+        "length": 3.7,
+        "tint": "#ffd092",
+        "particles": 26,
+        "particleTint": "#ffce92"
+      },
+      "golden-oasis": {
+        "strength": 0.28,
+        "density": 0.62,
+        "height": 2.05,
+        "length": 3.7,
+        "tint": "#ffd894",
+        "particles": 22,
+        "particleTint": "#ffe0a7"
+      },
+      "oasis-ruins-sanctuary": {
+        "strength": 0.32,
+        "density": 0.64,
+        "height": 2.2,
+        "length": 3.6,
+        "tint": "#ffe1b0",
+        "particles": 23,
+        "particleTint": "#ffdca5"
+      },
+      "frostveil-village": {
+        "strength": 0.18,
+        "density": 0.59,
+        "height": 2,
+        "length": 3.6,
+        "tint": "#d2e8ff",
+        "particles": 18,
+        "particleTint": "#d2eeff"
+      },
+      "frostland-kingdom": {
+        "strength": 0.21,
+        "density": 0.64,
+        "height": 2.1,
+        "length": 3.7,
+        "tint": "#cce5ff",
+        "particles": 20,
+        "particleTint": "#d7eeff"
+      },
+      "forgotten-hollow": {
+        "strength": 0.07,
+        "density": 0.61,
+        "height": 1.8,
+        "length": 3.6,
+        "tint": "#b5c7ff",
+        "particles": 0,
+        "particleTint": "#bed0ff",
+        "moonlight": 0.4
+      },
+      "crystal-cavern": {
+        "strength": 0,
+        "density": 0,
+        "height": 1.75,
+        "length": 3.1,
+        "tint": "#c9b5ff",
+        "particles": 0,
+        "particleTint": "#e7d8ff",
+        "directSky": false
+      },
+      "ember-valley": {
+        "strength": 0.2,
+        "density": 0.59,
+        "height": 2.1,
+        "length": 3.4,
+        "tint": "#ffad83",
+        "particles": 12,
+        "particleTint": "#ffb28c"
+      },
+      "countryside-waterfall-village": {
+        "strength": 0.38,
+        "density": 0.72,
+        "height": 2.15,
+        "length": 4.5,
+        "tint": "#ffe1ac",
+        "particles": 26,
+        "particleTint": "#ffdfa8"
+      },
+      "fantasy-tea-garden": {
+        "strength": 0.35,
+        "density": 0.71,
+        "height": 1.95,
+        "length": 4,
+        "tint": "#ffe3bc",
+        "particles": 24,
+        "particleTint": "#ffe4bc"
+      },
+      "pastel-french-garden": {
+        "strength": 0.3,
+        "density": 0.63,
+        "height": 1.9,
+        "length": 3.8,
+        "tint": "#fff0ca",
+        "particles": 22,
+        "particleTint": "#ffefcf"
+      }
+    }
+  },
+  "clock": { "mode": "local", "cycleMinutes": 18, "startHour": 9.5, "fixedHour": 13 },
   "timeKeys": [
     {
       "hour": 0,
@@ -85,14 +279,14 @@
       "sunElevation": 44,
       "sunColor": "sun_day",
       "sunIntensity": 3.1,
-      "shadowIntensity": 0.88,
+      "shadowIntensity": 0.96,
       "hemiSky": "hemi_day_sky",
       "hemiGround": "hemi_day_ground",
-      "hemiIntensity": 0.58,
+      "hemiIntensity": 0.52,
       "envIntensity": 0.36,
       "skyTop": "sky_day_top",
       "skyBottom": "sky_day_bottom",
-      "exposure": 1,
+      "exposure": 0.94,
       "night": 0
     },
     {
@@ -102,14 +296,14 @@
       "sunElevation": 54,
       "sunColor": "sun_day",
       "sunIntensity": 3.3,
-      "shadowIntensity": 0.85,
+      "shadowIntensity": 0.96,
       "hemiSky": "hemi_day_sky",
       "hemiGround": "hemi_day_ground",
-      "hemiIntensity": 0.6,
+      "hemiIntensity": 0.52,
       "envIntensity": 0.38,
       "skyTop": "sky_day_top",
       "skyBottom": "sky_day_bottom",
-      "exposure": 1,
+      "exposure": 0.94,
       "night": 0
     },
     {
@@ -199,7 +393,7 @@
     }
   ],
   "shadows": { "radius": 2.6, "bias": -0.0005, "normalBias": 0.025, "extent": 6 },
-  "fill": { "color": "fill_cool", "intensity": 0.45, "azimuth": 40, "elevation": 28 },
+  "fill": { "color": "fill_cool", "intensity": 0.35, "azimuth": 40, "elevation": 28 },
   "studio": {
     "enabled": true,
     "blur": 0.05,
@@ -241,18 +435,19 @@
       }
     ]
   },
-  "nightGrade": { "color": "night_grade", "strength": 0.42 },
+  "dayGrade": { "color": "#FFEBD4", "strength": 0.115 },
+  "nightGrade": { "color": "night_grade", "strength": 0.3, "chroma": 0.6 },
   "wind": {
     "strength": 0.55,
     "gustStrength": 0.7,
-    "gustEvery": [7, 18],
+    "gustEvery": [6, 14],
     "directionDeg": 60,
     "speed": 1,
     "front": { "wavelengthM": 10, "speedMps": 2.4, "edge": 0.3 },
-    "envelope": { "rise": 1.6, "fall": 3.2 },
+    "envelope": { "rise": 2, "fall": 4 },
     "turbulence": { "amp": 0.35, "freq": 0.45 },
     "classes": {
-      "grass": { "gain": 4, "flutter": 2.2, "lag": 0.5, "jitter": 0.6 },
+      "grass": { "gain": 4, "flutter": 1.8, "lag": 0.5, "jitter": 0.6 },
       "tree": { "gain": 13, "flutter": 5, "lag": 0.35, "jitter": 0.25 }
     }
   },
@@ -535,7 +730,8 @@
       "puddleMix": 0.85,
       "puddleEdge": 0.05,
       "puddleRough": 0.14,
-      "trackScale": 2,
+      "trackScale": 1,
+      "trackOpacity": 0.4,
       "snowTrackScale": 3.2,
       "snowTrackPit": 0.72,
       "snowTrackMound": 0.8,
@@ -603,7 +799,7 @@
       "projection": "orthographic",
       "yaw": 45,
       "pitch": 33,
-      "margin": 0.9,
+      "margin": 0.83,
       "panMargin": 0.9,
       "damping": 8.5,
       "panDamping": 13,
@@ -664,6 +860,44 @@
     "fireflies": { "color": "firefly", "size": 0.24, "speed": 0.22, "budAttraction": 0.55 },
     "butterflies": { "colors": ["butterfly_a", "butterfly_b", "butterfly_c"], "speed": 0.75, "landChance": 0.55 },
     "birds": { "visitEvery": [55, 140], "stay": [10, 26], "colors": ["bird_body", "bird_belly", "bird_beak"] },
+    "wildlife": {
+      "dragonfly": {
+        "speed": 1.6,
+        "restSeconds": [3, 7],
+        "awaySeconds": [16, 36],
+        "hoverHeight": [0.22, 0.36],
+        "hopArc": 0,
+        "hopSeconds": 1,
+        "splashStrength": 0,
+        "activity": "day",
+        "stormMax": 0.3,
+        "colors": ["coral_aqua", "pearl_white", "pearl_white"]
+      },
+      "frog": {
+        "speed": 0.5,
+        "restSeconds": [9, 22],
+        "awaySeconds": [20, 45],
+        "hoverHeight": [0, 0],
+        "hopArc": 0.16,
+        "hopSeconds": 0.9,
+        "splashStrength": 0.55,
+        "activity": "any",
+        "stormMax": 1,
+        "colors": ["leaf_green_b", "shell_cream", "face_ink"]
+      },
+      "bee": {
+        "speed": 1.1,
+        "restSeconds": [2.5, 5],
+        "awaySeconds": [10, 22],
+        "hoverHeight": [0.14, 0.3],
+        "hopArc": 0,
+        "hopSeconds": 1,
+        "splashStrength": 0,
+        "activity": "day",
+        "stormMax": 0.25,
+        "colors": ["sun_gold", "face_ink", "pearl_white"]
+      }
+    },
     "clouds": { "speed": 0.12, "height": 9, "scale": 1, "shadowOpacity": 0.13, "area": 9 },
     "water": {
       "shallow": "water_shallow",
@@ -706,8 +940,8 @@
       "leafColors": ["leaf_autumn_a", "leaf_autumn_b", "leaf_green_a", "leaf_green_b"],
       "petalColors": ["leaf_sakura_a", "leaf_sakura_b"]
     },
-    "emotes": { "scale": 0.2, "rise": 0.3, "life": 1.7 },
-    "contactShadow": { "opacity": 0.3, "softness": 0.55 },
+    "emotes": { "scale": 0.6, "rise": 0.35, "life": 1.9 },
+    "contactShadow": { "opacity": 0.3, "softness": 0.55, "footScale": 0.7 },
     "dust": { "enabled": true, "opacity": 0.35 }
   },
   "world": {
@@ -733,5 +967,15 @@
       "post": false
     },
     "simulation": { "activeRadius": 5.5, "reducedDecisionHz": 6, "dormantDecisionHz": 1, "keepPhysicsEveryTick": true }
+  },
+  "toy": {
+    "ink": "#512E48",
+    "edge": 0.56,
+    "strength": 0.86,
+    "shade": 0.32,
+    "spawnGap": 0.54,
+    "rustle": 0.32,
+    "dockLift": 0.048,
+    "glanceSeconds": 1.15
   }
 }

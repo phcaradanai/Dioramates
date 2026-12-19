@@ -86,13 +86,15 @@
       "turnTime": 0.5,
       "turnSpeed": 150,
       "minTurnDeg": 14
-    }
+    },
+    "crowd": { "enabled": true, "spacing": 1.15, "push": 1.1, "decay": 7, "restResist": 0.85 }
   },
   "economy": { "basePointsPerMinute": 10 },
   "defaultVariant": "peach",
   "variants": {
     "peach": {
       "label": "Peach Cream",
+      "nameKey": "creature.curlet.variant.peach.name",
       "rarity": "common",
       "finish": "vinyl",
       "colors": {
@@ -107,6 +109,7 @@
     },
     "butter": {
       "label": "Buttercup",
+      "nameKey": "creature.curlet.variant.butter.name",
       "rarity": "common",
       "finish": "vinyl",
       "colors": {
@@ -121,6 +124,7 @@
     },
     "lilac": {
       "label": "Lilac Dusk",
+      "nameKey": "creature.curlet.variant.lilac.name",
       "rarity": "uncommon",
       "finish": "velvet",
       "colors": {
@@ -135,6 +139,7 @@
     },
     "mint": {
       "label": "Mint Dew",
+      "nameKey": "creature.curlet.variant.mint.name",
       "rarity": "uncommon",
       "finish": "vinyl",
       "colors": {
@@ -149,6 +154,7 @@
     },
     "maple": {
       "label": "Maple Ember",
+      "nameKey": "creature.curlet.variant.maple.name",
       "rarity": "rare",
       "finish": "velvet",
       "colors": {
@@ -163,6 +169,7 @@
     },
     "sakura": {
       "label": "Sakura Pearl",
+      "nameKey": "creature.curlet.variant.sakura.name",
       "rarity": "rare",
       "finish": "pearl",
       "colors": {
@@ -177,6 +184,7 @@
     },
     "midnight": {
       "label": "Midnight Starlit",
+      "nameKey": "creature.curlet.variant.midnight.name",
       "rarity": "epic",
       "finish": "starlit",
       "colors": {
@@ -191,6 +199,7 @@
     },
     "aurora": {
       "label": "Aurora Veil",
+      "nameKey": "creature.curlet.variant.aurora.name",
       "rarity": "legendary",
       "finish": "pearl",
       "status": "provisional",

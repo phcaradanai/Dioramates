@@ -1,29 +1,38 @@
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import materialLibrary from '../assets/creature/materials/a02-material-library.json';
 import { assetBrief, buildCatalog, collectionTreeSources, rarityDisplay, sourceInventoryFrom } from '../src/studio/collection/catalog.ts';
 import { loadContent } from './helpers.ts';
+import { HABITAT_SCENES, parseSection } from '../src/core/content.ts';
 
 describe('Studio collection catalog', () => {
   const content = loadContent();
-  const catalog = buildCatalog(content);
+  const scenes = Object.fromEntries(Object.entries(HABITAT_SCENES).map(([id, entry]) => {
+    const result = parseSection('scene', JSON.parse(readFileSync('content/' + entry.file, 'utf8')));
+    if (!result.ok) throw new Error(result.error);
+    return [id, result.value];
+  }));
+  const catalog = buildCatalog(content, undefined, false, {}, scenes);
   const byKey = (key: string) => catalog.items.find((item) => item.key === key);
 
   it('reflects authored collection totals and capacities without completing planned targets', () => {
-    expect(catalog.coverage.find((row) => row.label === 'Habitats')).toMatchObject({ actual: 2, target: 18 });
+    expect(catalog.coverage.find((row) => row.label === 'Playable scenes')).toMatchObject({ actual: Object.keys(HABITAT_SCENES).length, target: Object.keys(HABITAT_SCENES).length });
+    expect(catalog.coverage.find((row) => row.label === 'Collection themes')).toMatchObject({ actual: Object.keys(content.collection.habitats).length });
     expect(catalog.coverage.find((row) => row.label === 'Body families')).toMatchObject({ actual: 7, target: 7 });
     expect(catalog.coverage.find((row) => row.label === 'Skins')).toMatchObject({ actual: 8, target: 60 });
     expect(catalog.items.filter((item) => item.category === 'materials').map((item) => item.id).sort()).toEqual(Object.keys(content.materials.materials).sort());
-    expect(catalog.coverage.find((row) => row.label === 'Maximum active tiles')?.actual).toBe(36);
-    expect(catalog.coverage.find((row) => row.label === 'Maximum active creatures')?.actual).toBe(12);
-    expect(catalog.items.filter((item) => item.category === 'habitats' && item.status === 'Planned')).toHaveLength(16);
+    expect(catalog.coverage.find((row) => row.label === 'Unlocked land slots at full expansion')?.actual).toBe(36);
+    expect(catalog.coverage.find((row) => row.label === 'Maximum active monsters at full land')?.actual).toBe(12); // floor(36 placed / 9) * 3
+    expect(catalog.coverage.find((row) => row.label === 'Maximum active monsters at full land')?.note).toMatch(/placed tiles/);
+    expect(byKey('capacity:1')?.facts).toEqual({ unlockedLandSlots: '18', slotsAdded: '9', cost: '350' });
+    expect(catalog.items.filter((item) => item.category === 'habitat-themes' && item.status === 'Planned')).toHaveLength(16);
     expect(catalog.items.filter((item) => item.key.startsWith('body:') && item.status === 'Provisional')).toHaveLength(7);
     expect(catalog.items.filter((item) => item.key.startsWith('body:') && item.preview)).toHaveLength(7);
     expect(byKey('body:pipkin')).toMatchObject({ status: 'Provisional', preview: { kind: 'family', id: 'pipkin' } });
     expect(byKey('family-lineup:all')).toMatchObject({ category: 'bodies', status: 'Provisional', preview: { kind: 'family-lineup', id: 'all' } });
-    expect(byKey('habitat:forest')?.status).toBe('Ready');
-    expect(byKey('habitat:park')?.status).toBe('Provisional');
-    expect(byKey('habitat:forest')?.requirements).toEqual([...new Set(content.collection.habitats.forest.tiles.map(({ tile }) => tile).filter(Boolean))].sort());
+    expect(byKey('habitat:forest-glade')).toMatchObject({ status: 'Provisional', placement: 'Active', preview: { kind: 'habitat', id: 'forest-glade' } });
+    expect(byKey('habitat-theme:park')?.status).toBe('Provisional');
+    expect(byKey('habitat-theme:forest')?.requirements).toEqual([...new Set(content.collection.habitats.forest.tiles.map(({ tile }) => tile).filter(Boolean))].sort());
   });
 
   it('exposes only exact Curlet anatomy preview focuses while retaining unpreviewable authored options', () => {
@@ -77,8 +86,8 @@ describe('Studio collection catalog', () => {
     expect(assetBrief(model)).toContain(`\`${path}\``);
   });
 
-  it('registers all fifteen source-to-runtime tree mappings once and preserves encoded original URLs', () => {
-    expect(collectionTreeSources).toHaveLength(15);
+  it('registers all twenty source-to-runtime tree mappings once and preserves encoded original URLs', () => {
+    expect(collectionTreeSources).toHaveLength(20);
     const rows = collectionTreeSources.flatMap((tree) => [
       { path: tree.file, kind: 'glb' as const, size: tree.bytes },
       { path: `assets/environment/tree-lab/tree_${tree.runtimeId}.runtime.glb`, kind: 'glb' as const, size: 1 },
@@ -88,14 +97,14 @@ describe('Studio collection catalog', () => {
       v1: { bytes: 123, originalTriangles: 456, runtimeTriangles: 78, heightM: 3.6 },
     });
     const treeItems = items.filter((item) => /^object:hybrid_tree_[^:]+$/.test(item.key));
-    expect(treeItems).toHaveLength(15);
-    expect(new Set(treeItems.map((item) => item.id)).size).toBe(15);
-    expect(new Set(treeItems.map((item) => item.source?.find((path) => path.startsWith('assets/models_mesh/trees/')))).size).toBe(15);
+    expect(treeItems).toHaveLength(20);
+    expect(new Set(treeItems.map((item) => item.id)).size).toBe(20);
+    expect(new Set(treeItems.map((item) => item.source?.find((path) => path.startsWith('assets/models_mesh/trees/')))).size).toBe(20);
     for (const tree of collectionTreeSources) {
       const object = treeItems.find((item) => item.id === `hybrid_tree_${tree.runtimeId}`)!;
       expect(object.source).toContain(tree.file);
       expect(object.source).toContain(tree.reference);
-      expect(object.preview?.url).toContain(`tree_${tree.runtimeId}.runtime.glb`);
+      expect(object.preview).toMatchObject({ kind: 'object', id: `hybrid_tree_${tree.runtimeId}` });
       expect(object.reference).toBe(tree.reference);
       expect(object.tags).toContain(['v1', 'v2', 'v3', 'v4'].includes(tree.id) ? 'identity-verified' : 'identity-file-match');
       const model = items.find((item) => item.key === `model:${tree.file}`)!;

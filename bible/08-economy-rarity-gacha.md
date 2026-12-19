@@ -10,8 +10,29 @@ expansion. No real-money purchases. Both eggs include Curlet, Pipkin, Puddlim, C
 - **Odds are visible.** The desktop Shop shows rarity chances before purchase; the tables below come from the same content.
 - **Rarity is presentation.** Silhouettes, patterns and finishes can distinguish designs. Creature rarity affects income;
   equipping a cosmetic never changes it.
-- **Everything is data.** `economy.json` defines Dewdrops and eggs; `collection.json` defines capsules, capacity, and exchange values.
+- **Everything is data.** `economy.json` defines Dewdrops, eggs and tile offers; `collection.json` defines capsules, habitat capacity groups, land expansion tiers and exchange values. `src/core/land.ts` derives the purchasable land-slot catalog from that content, so future larger worlds extend by data rather than hardcoded habitat or tile counts.
 - **Ownership is separate from use.** Extra copies remain owned. Compatible copies can be used separately or explicitly exchanged.
+
+## Localized terms
+
+Player-facing economy copy is catalog-driven in ไทย and English while every id, price, weight, odds table and reward
+grant stays language-independent. The Thai display names are glossary-authoritative:
+
+| Concept | English display | Thai display | Canonical id / key family |
+|---|---|---|---|
+| Currency | Dewdrops / dew | หยาดน้ำค้าง | `resource.dew.*`, `economy.currency.id=dew` |
+| Spare-duplicate currency (trial wishes) | Stardust | ฝุ่นดาว | `resource.stardust.*` |
+| Rarity tiers, in order | Common · Uncommon · Rare · Epic · Legendary | ทั่วไป · ไม่ธรรมดา · หายาก · มหากาพย์ · ระดับตำนาน | `rarity.common|uncommon|rare|epic|legendary.name` (order 0–4 from `economy.rarities`) |
+| Creature Egg | Creature Egg | ไข่สิ่งมีชีวิต | `wish.machine.creature.*`, `egg.meadow_egg.name` etc. |
+| Habitat Capsule | Habitat Capsule | แคปซูลถิ่นอาศัย | `capsule.habitat.name` |
+| Style Capsule | Style Capsule | แคปซูลแฟชั่น | `capsule.style.name` |
+| Wishing / wish ticket (trial) | Wishes / wish ticket | ขอพร / ตั๋วขอพร | `resource.wish.*`, `resource.ticket.*` |
+| Memory Album | Memory Album | อัลบั้มความทรงจำ | `ui.journal.*` |
+
+The full bilingual terminology, voice and scene/creature-name tables live in
+[docs/localization/GLOSSARY.md](../docs/localization/GLOSSARY.md); the engineering pipeline and Definition of Done
+are in [the Localization Standard](../docs/localization/LOCALIZATION_STANDARD.md) and
+[Bible 10](10-performance-production-standards.md#definition-of-done).
 
 ## What is live and what is prepared
 
@@ -19,8 +40,40 @@ expansion. No real-money purchases. Both eggs include Curlet, Pipkin, Puddlim, C
 |---|---|
 | Passive generation (rarity-scaled, mood-boosted, sleep-adjusted, offline-aware) | Active desktop creatures |
 | Creature Eggs | Purchase, incubate, hatch and select active creatures |
-| Habitat and Style Capsules | Collect tile, decoration or coat copies; use or exchange duplicates |
-| World capacity | 9 / 3, 18 / 6, 27 / 9, 36 / 12 tiles and creatures |
+| Habitat and Style Capsules | Collect tile, decoration or coat copies into inventory; use or exchange duplicates |
+| Land expansion | Purchase additional empty land slots in ordered approved tiers; land ownership persists independently of tiles and monsters |
+| Tile placement and replacement | Any owned inventory tile may fill an empty unlocked land slot; mixed habitats and rarities count equally; an existing placed tile can be atomically replaced, returning the old tile to inventory |
+| Monster capacity | Derived only from currently placed valid tiles: every full capacity group of placed tiles supports its full group of active monsters; capacity is reversible, and excess active monsters are recalled into the collection when it drops |
+
+## Authoritative world expansion, tile ownership and monster capacity
+
+**Status: binding Product Owner correction, 2026-12-19.** This section supersedes every conflicting earlier interpretation in the Game Bible, the ecosystem design notes, the R05 trial notes and the implementation: purchased creature capacity, permanent awake-spot entitlements, edition active caps, complete-plot gating and "owned tiles count" are **not** part of the runtime rule.
+
+These systems are logically independent:
+
+- **Land expansion** purchases additional unlocked land slots using the approved `collection.capacities` tiers and prices. A new player starts with one full capacity group of unlocked land — the approved 3×3 starting area and its authored starter tiles. Buying a higher tier unlocks only additional empty slots: it never places tiles, never grants tiles, never grants monsters and never raises monster capacity by itself. Purchased land is persistent even when its tile is removed, and an unlocked land slot may be empty. Tiles are never automatically placed and land is never automatically purchased.
+- **Tile ownership** (from the Habitat Gacha, events, achievements, rewards, tile offers or any other approved source) adds owned instances to tile inventory. Owning, obtaining or storing a tile never unlocks land, places it, raises monster capacity or adds active-world income. A player may own many more tiles than available land slots; Gacha stays meaningful when the world is full because new tiles can replace placed tiles or wait for future expansion.
+- **Tile placement** accepts only an owned inventory instance and only an empty unlocked land slot that passes the existing world construction, seam, connectivity and navigation rules. One land slot holds at most one placed tile. Tiles from different habitat themes and every rarity count equally; no 3×3 structure, same-theme collection, fixed habitat arrangement, specific layout or rarity is required. If no empty unlocked slot exists, purchase more land or replace an existing tile.
+- **Tile replacement** is one atomic transaction in the same unlocked slot: validate the slot, validate ownership of the replacement inventory tile, return the existing tile to inventory, place the replacement, keep the occupied count identical, recalculate affected world systems and persist. No expansion fee is charged; the replaced tile is never deleted; and because occupied count never dips, a valid replacement never momentarily lowers monster capacity or needlessly recalls a monster.
+- **Tile removal** returns the tile to inventory, keeps ownership of the tile and land slot, leaves the land slot empty, lowers placed count and immediately recalculates capacity, passive generation, navigation and collision. Purchased land is never removed or relocked.
+
+The one authoritative maximum active monster calculation (`src/core/capacity.ts`) uses only currently occupied valid land slots:
+
+```ts
+const maxActiveMonsters =
+  Math.floor(placedTileCount / tilesPerCapacityGroup)
+  * monstersPerCapacityGroup;
+```
+
+The content rule lives in `collection.habitatCapacity` (`tilesPerHabitat`, `creaturesPerHabitat`; defaults 9 and 3). No other input enters the formula: not purchased land, owned or inventory tiles, owned habitats, historical placements, previously unlocked or permanent monster slots, a highest prior capacity, edition entitlements or completed 3×3 blocks. Capacity grows only at complete groups and is fully reversible: removing the tile that drops a group below its threshold immediately lowers the ceiling. Whenever the placed count decreases and active monsters exceed the new maximum, the excess is recalled into the collection immediately in deterministic roster order; recalled monsters keep identity, rarity, progression, equipment, memories and all collection data, stop contributing to active-world simulation and passive income at once, and can be woken again when tile placement restores capacity. Restoring capacity is automatic and never repurchases land or a slot.
+
+Every land inventory tile is one instance with one state: an instance is either placed in the world or available in inventory, never both. Mandatory invariants at the authoritative gameplay-state level are `placedTileCount <= unlockedLandSlotCount`, each placed tile occupies one valid unlocked land slot, each land slot contains at most one tile, and `activeMonsterCount <= floor(placedTileCount / tilesPerCapacityGroup) * monstersPerCapacityGroup`.
+
+The approved economy loop is preserved: obtain tiles → purchase land → place tiles → every full capacity group of placed tiles increases active monster capacity → deploy monsters → valid active monsters generate passive resources → spend on further progression and expansion. Land remains a real Dew sink; tile ownership never bypasses it, and previously unlocked monster capacity never bypasses current placement. Existing currency types and expansion prices are unchanged.
+
+Save compatibility: `collection.tier` is the purchased land expansion tier and is preserved (clamped only to the content table). Land ownership, empty slots, placed instances, inventory, collection progression, monsters, active deployment, monster progression and currency balances persist. On load, monster capacity is derived from validated placed tiles; obsolete permanently unlocked awake-slot values (`collection.slots`) are ignored and never trusted. Invalid legacy placements (outside owned land or colliding with an already occupied slot, with approved starter tiles at their authored origins taking priority) are safely returned to tile inventory without deleting any owned asset, and excess awake monsters are recalled without deleting progression. Existing save backup/recovery mechanisms are used; player saves are never reset.
+
+The player-facing Habitat screen distinguishes unlocked land slots, occupied land slots, empty land slots, available inventory tiles, active monsters, maximum active monsters and tiles required for the next capacity increase, plus the next monster capacity value. It offers Expand Land / Replace Tile / Cancel when all unlocked slots are occupied and shows a clear warning before confirming any removal that will reduce capacity and recall monsters. All copy is catalog-driven in English and Thai through the existing localization architecture.
 
 ## Rarity and passive points
 
@@ -29,7 +82,7 @@ expansion. No real-money purchases. Both eggs include Curlet, Pipkin, Puddlim, C
 
 | Rarity | Label | Colour | Base weight | Points multiplier | Dewdrops per minute (awake, base) | Creature variants | Object variants |
 |---|---|---|---|---|---|---|---|
-| `common` | Common | rarity_common | 55 | × 1 | 10 / min | 2 | 29 |
+| `common` | Common | rarity_common | 55 | × 1 | 10 / min | 2 | 28 |
 | `uncommon` | Uncommon | rarity_uncommon | 28 | × 1.25 | 12.5 / min | 2 | 4 |
 | `rare` | Rare | rarity_rare | 12 | × 1.6 | 16 / min | 2 | 2 |
 | `epic` | Epic | rarity_epic | 4 | × 2.2 | 22 / min | 1 | 0 |
@@ -120,14 +173,14 @@ the variant it unlocks (the validator errors on drift). Quality references for t
 | `habitat` | Habitat Capsule | 240 | common 55%, uncommon 28%, rare 12%, epic 4%, legendary 1% | Rolls a rarity, then a tile or decoration in that tier. Forest and provisional Park tiles can drop. |
 | `style` | Style Capsule | 150 | common 55%, uncommon 28%, rare 12%, epic 4%, legendary 1% | Rolls a skin: rarity tier by the global curve, then uniformly among that tier's acquirable skins. |
 
-**Capacity tiers**
+**Land expansion tiers** (purchased land ownership only; every tier unlocks empty land slots and never grants monsters, places tiles or adds monster capacity by itself)
 
-| Tier | Tiles | Creatures | Cost |
+| Tier | Unlocked land slots | Slots added | Cost |
 |---|---|---|---|
-| 0 | 9 | 3 | 0 |
-| 1 | 18 | 6 | 350 |
+| 0 | 9 | 9 | 0 |
+| 1 | 18 | 9 | 350 |
 | 2 | 27 | 9 | 800 |
-| 3 | 36 | 12 | 1600 |
+| 3 | 36 | 9 | 1600 |
 
 **Duplicate exchange (dew)**
 
@@ -138,6 +191,23 @@ the variant it unlocks (the validator errors on drift). Quality references for t
 | `rare` | 45 |
 | `epic` | 100 |
 | `legendary` | 250 |
+
+**Capsule reveal**
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `capsuleReveal.egg` | 530 | Neutral Creature Egg buildup in milliseconds |
+| `capsuleReveal.standard` | 590 | Common and Uncommon capsule buildup in milliseconds |
+| `capsuleReveal.rare` | 710 | Rare capsule buildup in milliseconds |
+| `capsuleReveal.epic` | 840 | Epic capsule buildup in milliseconds |
+| `capsuleReveal.legendary` | 960 | Legendary capsule buildup in milliseconds |
+| `capsuleReveal.holdMs` | 190 |  |
+| `capsuleReveal.openMs` | 120 |  |
+| `capsuleReveal.settleMs` | 620 |  |
+| `capsuleReveal.shards.standard` | 4 |  |
+| `capsuleReveal.shards.rare` | 8 |  |
+| `capsuleReveal.shards.epic` | 10 |  |
+| `capsuleReveal.shards.legendary` | 12 |  |
 <!-- bible:end collection-capsules -->
 
 ### Habitat themes
@@ -297,3 +367,37 @@ the variant it unlocks (the validator errors on drift). Quality references for t
 - **A new species:** a species is a creature definition (chapter 05); an egg pool just names it.
 - Keep the first-hour experience gentle: the first unlock should arrive while the player is still enjoying the
   novelty, and nothing should ask for a decision under time pressure.
+
+## Player progression, persistence and economy updates (permanent)
+
+**PLAYER PROGRESSION IS SACRED.** The economy's numbers live in content and its authoritative runtime state lives in the
+versioned save envelope (schema v5, payload v4) described by the [Save and Release Standard](../docs/persistence/SAVE_AND_RELEASE_STANDARD.md)
+and [ADR 0070](decisions/0070-persistence-release-architecture.md). Persistence, installer, release and future content
+work must not alter economy semantics:
+
+- **Persist actual owned state, never re-derive or re-grant it.** Dew, lifetime, unlocks, creatures, owned tile/object/skin
+  instances, gacha wallet/pity/history, transaction receipts and journal memories are saved from the real runtime
+  contract. Instances use stable IDs or explicit authored anchors, never translated names or array positions. Restoring a
+  backup or migrating a schema reproduces recorded ownership; it does not roll gacha, refund, compensate or re-award.
+- **Migrations are structural and grant-free.** The sequential registry v1→v2→v3→v4→v5 only adds required shape/defaults
+  and wraps the validated payload. It never changes points/lifetime, rarity, creature/variant/skin ownership, receipts,
+  gacha counters/wallet/history or unlock lists by rule. A failed or interrupted migration leaves the original bytes
+  untouched and is retried idempotently from them; duplicate migration rewards would be a P0 defect.
+- **Offline progression keeps the existing rules.** The honest 15% efficient closed-form welcome-back grant, 168 h cap,
+  passive-rate/eligible-earner rules, monotonic watermark, clock-rollback pause and no-double-grant receipts remain as
+  specified in this chapter and implemented/tested in the runtime. Installation, update, migration, backup restore,
+  export/import or content digest changes never become offline time and never create back-pay. Invalid/backwards
+  timestamps never re-open offline grants.
+- **Economy or progression rebalances are explicit.** Changing prices, odds, caps or ownership interpretation must not
+  silently rewrite existing saves. If a conversion or compensation is ever approved by a human owner, it is modeled as
+  an explicit, versioned, deterministic, audited and non-duplicating migration/rule with before/after evidence — never
+  an implicit side effect of app update, content refresh, import or migration.
+- **Future content is additive and ownership survives.** Birds, habitats, eggs, rewards, events and journals are
+  definitions; saves hold stable IDs plus player-owned state. Renaming a definition updates labels/catalog keys only.
+  Removing/retiring one uses an explicit mapping/placeholder policy or a new schema migration; it never silently deletes
+  owned instances or changes rarity. Unknown/missing definitions degrade to a localized safe placeholder and keep the
+  player's record intact. Content IDs/localization are validated; the content digest is independent of the app/save
+  version and never triggers mutation by itself.
+- **Evidence is mandatory.** Economy/save tests cover round-trip, legacy v1–v4 chains, newer-schema refusal, no duplicate
+  grants on retry, receipts/offline commits, export/import and recovery; real installed verification is recorded in the
+  release QA evidence. See the [Save and Release Standard](../docs/persistence/SAVE_AND_RELEASE_STANDARD.md) §1–§11.

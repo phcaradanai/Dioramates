@@ -44,24 +44,28 @@ a program that wants something from you.
 The generated inventory below is the honest picture of how much content exists.
 
 <!-- bible:begin content-inventory -->
-> Generated from `content/tiles.json` (provisional, v1) and `content/objects.json` (provisional, v1) and `content/scenes/forest-glade.json` (provisional, v4) and `content/creatures/curlet.json` (candidate, v3) and `content/creatures/curlet.behavior.json` (candidate, v1) and `content/creatures/curlet.anim.json` (candidate, v1) and `content/environment.json` (provisional, v1) and `content/desktop.json` (provisional, v1) and `content/economy.json` (provisional, v2). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
+> Generated from `content/tiles.json` (provisional, v1) and `content/objects.json` (provisional, v1) and `content/scenes/forest-glade.json` (provisional, v5) and `content/creatures/curlet.json` (candidate, v3) and `content/creatures/curlet.behavior.json` (candidate, v1) and `content/creatures/curlet.anim.json` (candidate, v1) and `content/environment.json` (provisional, v1) and `content/desktop.json` (provisional, v1) and `content/economy.json` (provisional, v2). Edit the content (Studio or JSON), never this block; `npm run bible:sync` rewrites it.
 
 | What | Count | Note |
 |---|---|---|
-| Tile types | 36 | Modular, rotatable ground tiles |
+| Tile types | 37 | Modular, rotatable ground tiles |
 | Placed tiles (Golden Scene) | 9 | Curlet's Secret Garden |
-| Objects | 106 | Trees, bushes, rocks, flowers, mushrooms, log, water, decor |
-| Object variants | 115 | Cosmetic only (colour, finish, petals); never change footprint |
+| Objects | 115 | Trees, bushes, rocks, flowers, mushrooms, log, water, decor |
+| Object variants | 124 | Cosmetic only (colour, finish, petals); never change footprint |
 | Creature species | 1 | Curlet, the Fiddlehead Dumpling |
 | Creature colour variants | 8 | common 2, uncommon 2, rare 2, epic 1, legendary 1 |
 | Behaviours | 15 | Needs-driven utility AI |
-| Player reactions | 13 | Gentle responses to the player |
-| Animation clips | 24 | Sparse keyframes over named pose channels |
+| Player reactions | 20 | Gentle responses to the player |
+| Animation clips | 30 | Sparse keyframes over named pose channels |
 | Time-of-day keys | 11 | 18 minute accelerated day |
 | Camera presets | 5 | Shared by Studio and desktop |
 | Quality tiers | 4 | Plus adaptive "auto" |
 | Eggs (architecture only) | 2 | Not live; data and pure roll functions |
 <!-- bible:end content-inventory -->
+
+### Registered habitat scenes beyond the Golden Scene
+
+The generated inventory above describes the Golden Scene and the default content sections. The runtime also registers the standalone habitat scene files in `src/core/content.ts` → `HABITAT_SCENES`: the original companion habitats plus the thirteen **Living gardens** (Forgotten Hollow, Oasis Ruins Sanctuary, Countryside Waterfall Village, Fantasy Tea Garden, Frostland Kingdom, Pastel French Garden, Golden Oasis, Enchanted Twilight Forest, Mossy Sanctuary, Ember Valley, Alien Lunar Garden, Clockwork Botanical Garden and Crystal Cavern). The Living gardens are **provisional candidates for human art and native Thai review**; they are not approved standards and are not silently promoted into the production connected-world roster. Their readable inventory, local palettes, nine-tile themes, landmarks and Thai/English catalogue copy is [docs/production/HABITAT_CATALOG.md](../docs/production/HABITAT_CATALOG.md); the machine sources remain `content/scenes/*.json`, `content/materials.json`, `content/objects.json` and the locale catalogs. Local companion play/rest follow-through and per-garden discovery gestures are described in [ADR 0071](decisions/0071-living-gardens.md) (Proposed). Since the 2026-12-18 habitat art correction ([ADR 0072](decisions/0072-habitat-art-correction.md), Proposed), each garden is built around the owner tree its concept calls for (hollow, palm and acacia, birch and pine, golden ginkgo, frozen willow, cubic topiary, joshua, saguaro and acacia, dungeon crystal, banyan, molten crystal, alien mushroom, steampunk gear, glowing crystal), with its own nine-tile layout and water topology rather than a shared template; recolouring is only a light tint (dye 0.04–0.12) and never replaces the correct species. Tree inventory, usage, palette and composition matrices: [habitat art correction](../docs/production/habitat-art-correction/README.md).
 
 ## Idle-first design rules
 

@@ -1,0 +1,54 @@
+{
+  "$comment": "SYNTHETIC FULL-BASE FIXTURE — NOT playable content, NOT an approval of the 8 provisional Grubbin designs, and NOT read by the game runtime. Built only to benchmark the approved long-term full-base direction counts.",
+  "schema": "dioramates.r03.synthetic-full-base-fixture",
+  "schemaVersion": 1,
+  "fixtureVersion": "synthetic-full-base-v1.0.0",
+  "id": "synthetic-full-base-v1",
+  "label": "SYNTHETIC full-base fixture v1 (60 native variants / 18 themes / 162 unique tiles / 36 active tiles / 12 active creatures)",
+  "synthetic": true,
+  "notice": "SYNTHETIC: assumes a complete 60-variant native creature base, 18 fully reward-bound themes with 9 unique tiles each, 36 placeable active tiles and 12 active creatures. The 8 currently provisional Grubbin designs are NOT treated as approved; the 60-variant rarity distribution is copied from the full native design registry only as a synthetic fixture shape. Synthetic style/wardrobe count is an explicit extrapolation (see style.basis). No row from this fixture is evidence about live obtainability.",
+  "creature": {
+    "nativeVariants": 60,
+    "totalByRarity": {
+      "common": 21,
+      "uncommon": 14,
+      "rare": 10,
+      "epic": 8,
+      "legendary": 7
+    },
+    "starterOwnedRarity": "common",
+    "starterOwnedCount": 1,
+    "basis": "Synthetic 60-variant full base; rarity counts equal the 60 registered native designs (21/14/10/8/7) so the fixture stresses the real rarity mix, but all 60 are treated as enabled in this fixture only."
+  },
+  "habitat": {
+    "themes": 18,
+    "tilesPerTheme": 9,
+    "tierCountsPerTheme": {
+      "common": 3,
+      "uncommon": 2,
+      "rare": 2,
+      "epic": 1,
+      "legendary": 1
+    },
+    "starterThemeOwned": true,
+    "starterOwnedTiles": 9,
+    "allRewardsAreTiles": true,
+    "basis": "18 synthetic themes × 9 tiles per theme = 162 unique tiles; tier composition 3C/2U/2R/1E/1L from the approved direction. Theme 0 is the starter world: its 9 tiles are already owned/placed and count toward the 162."
+  },
+  "style": {
+    "totalByRarity": {
+      "common": 15,
+      "uncommon": 13,
+      "rare": 13,
+      "epic": 10,
+      "legendary": 9
+    },
+    "total": 60,
+    "basis": "SYNTHETIC ASSUMPTION: the approved direction gives no full-base wardrobe count. 60 synthetic styles use the rarity totals of the 60 authored skin definitions in content/collection.json (15/13/13/10/9) as a scale stress only; they are NOT enabled, bound, approved or obtainable."
+  },
+  "goal": {
+    "requiresCapacityForCompletion": true,
+    "requiredPlacedTiles": 36,
+    "requiredActiveCreatures": 12
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "meta": {
+    "id": "frostland-kingdom",
+    "title": "Frostland Kingdom",
+    "version": 3,
+    "status": "provisional",
+    "bible": "04-tiles-objects.md"
+  },
+  "nameKey": "shell.habitat.frostland-kingdom.name",
+  "label": "Frostland Kingdom",
+  "seed": 377,
+  "tiles": [
+    {
+      "id": "rime_silver_bough",
+      "nameKey": "place.rime_silver_bough.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "hybrid_tree_frozen", "variant": "original", "rot": 45, "scale": 0.92, "offset": [0, 0] },
+        "se": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_ice_palace",
+      "nameKey": "place.rime_ice_palace.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "aurora_keep", "variant": "classic", "rot": 25, "scale": 1, "offset": [-0.08, -0.12] },
+        "sw": { "object": "frost_berry_tuft", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_frozen_cascade",
+      "nameKey": "place.rime_frozen_cascade.name",
+      "type": "spring_source",
+      "x": 2,
+      "z": 0,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "woodland_waterfall", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0.02] },
+        "nw": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_sled_run",
+      "nameKey": "place.rime_sled_run.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_wooden_sled", "variant": "classic", "rot": 30, "scale": 1, "offset": [0, 0] },
+        "nw": { "object": "frost_snow_mound", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "se": { "object": "frost_berry_tuft", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_snow_gate",
+      "nameKey": "place.rime_snow_gate.name",
+      "type": "meadow",
+      "x": 1,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": { "object": "frost_snow_pavers", "variant": "classic", "rot": 0, "scale": 1.1, "offset": [0, 0] },
+        "n": { "object": "frost_plaza_gateway", "variant": "classic", "rot": 35, "scale": 0.92, "offset": [0, 0] },
+        "se": { "object": "frost_lantern_post", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_thaw_pool",
+      "nameKey": "place.rime_thaw_pool.name",
+      "type": "pond_inlet",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "s": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 0.8, "offset": [0, 0.1] }
+      }
+    },
+    {
+      "id": "rime_lavender_snow",
+      "nameKey": "place.rime_lavender_snow.name",
+      "type": "meadow",
+      "x": 0,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": { "object": "frost_crystal_cluster", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] },
+        "c": { "object": "frost_snow_mound", "variant": "classic", "rot": 0, "scale": 1.1, "offset": [0, 0] },
+        "se": { "object": "frost_snowcap_rocks", "variant": "classic", "rot": 0, "scale": 0.9, "offset": [0, 0] },
+        "ne": { "object": "frost_berry_tuft", "variant": "classic", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    },
+    {
+      "id": "rime_mirror_lake",
+      "nameKey": "place.rime_mirror_lake.name",
+      "type": "pond",
+      "x": 1,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "nw": {
+          "object": "frost_crystal_cluster",
+          "variant": "classic",
+          "rot": 0,
+          "scale": 0.8,
+          "offset": [-0.2, -0.2]
+        },
+        "se": { "object": "frost_berry_tuft", "variant": "classic", "rot": 0, "scale": 1, "offset": [0.2, 0.2] }
+      }
+    },
+    {
+      "id": "rime_aurora_igloo",
+      "nameKey": "place.rime_aurora_igloo.name",
+      "type": "meadow",
+      "x": 2,
+      "z": 2,
+      "rot": 0,
+      "level": 0,
+      "slots": {
+        "c": {
+          "object": "frost_igloo_retreat",
+          "variant": "classic",
+          "rot": 45,
+          "scale": 1.65,
+          "offset": [-0.24, -0.24]
+        },
+        "nw": { "object": "flower_patch", "variant": "lilac", "rot": 0, "scale": 1, "offset": [0, 0] }
+      }
+    }
+  ],
+  "creatures": [
+    { "id": "curlet-1", "species": "curlet", "variant": "aurora", "name": "Sprig", "spawnTile": "rime_lavender_snow" }
+  ],
+  "ambient": { "butterflies": 3, "fireflies": 7, "birds": 1, "clouds": 4 },
+  "scatterDensity": 0.14,
+  "treeSelection": [
+    {
+      "object": "hybrid_tree_frozen",
+      "role": "Silver Bough",
+      "source": "assets/models_mesh/trees/tree_frozen_v1.glb",
+      "runtime": "assets/environment/tree-lab/tree_frozen.runtime.glb",
+      "representation": "mesh",
+      "status": "provisional",
+      "note": "Owner Frozen Crystal Weeping Willow, cascading branches kept."
+    }
+  ],
+  "atmosphere": {
+    "defaultSeason": "winter",
+    "startHour": 9.75,
+    "light": {
+      "timeKeys": [
+        {
+          "hour": 0,
+          "label": "Midnight",
+          "sunAzimuth": 250,
+          "sunElevation": 48,
+          "sunColor": "rime_sky",
+          "sunIntensity": 0.62,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rime_sky",
+          "hemiGround": "rime_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 4.6,
+          "label": "Late night",
+          "sunAzimuth": 244,
+          "sunElevation": 36,
+          "sunColor": "rime_sky",
+          "sunIntensity": 0.62,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rime_sky",
+          "hemiGround": "rime_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        },
+        {
+          "hour": 5.8,
+          "label": "Blue hour",
+          "sunAzimuth": 216,
+          "sunElevation": 6,
+          "sunColor": "sun_dawn",
+          "sunIntensity": 0.49,
+          "shadowIntensity": 0.45,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.3,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.05,
+          "night": 0.55
+        },
+        {
+          "hour": 6.8,
+          "label": "Sunrise",
+          "sunAzimuth": 212,
+          "sunElevation": 10,
+          "sunColor": "glade_sun_sunrise",
+          "sunIntensity": 2.31,
+          "shadowIntensity": 0.85,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_dawn_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.18,
+          "skyTop": "sky_dawn_top",
+          "skyBottom": "sky_dawn_bottom",
+          "exposure": 1.06,
+          "night": 0.1
+        },
+        {
+          "hour": 8.4,
+          "label": "Morning",
+          "sunAzimuth": 224,
+          "sunElevation": 34,
+          "sunColor": "rime_sun",
+          "sunIntensity": 2.85,
+          "shadowIntensity": 0.95,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.96,
+          "night": 0
+        },
+        {
+          "hour": 13,
+          "label": "Noon",
+          "sunAzimuth": 246,
+          "sunElevation": 56,
+          "sunColor": "rime_sun",
+          "sunIntensity": 3.12,
+          "shadowIntensity": 1,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.61,
+          "envIntensity": 0.28,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 0.94,
+          "night": 0
+        },
+        {
+          "hour": 16,
+          "label": "Afternoon",
+          "sunAzimuth": 260,
+          "sunElevation": 34,
+          "sunColor": "rime_sun",
+          "sunIntensity": 3.03,
+          "shadowIntensity": 0.92,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_day_ground",
+          "hemiIntensity": 0.78,
+          "envIntensity": 0.26,
+          "skyTop": "sky_day_top",
+          "skyBottom": "sky_day_bottom",
+          "exposure": 1.02,
+          "night": 0
+        },
+        {
+          "hour": 17.6,
+          "label": "Golden hour",
+          "sunAzimuth": 270,
+          "sunElevation": 17,
+          "sunColor": "glade_sun_golden",
+          "sunIntensity": 3.2,
+          "shadowIntensity": 0.9,
+          "hemiSky": "rime_sky",
+          "hemiGround": "glade_hemi_golden_ground",
+          "hemiIntensity": 1.11,
+          "envIntensity": 0.15,
+          "skyTop": "sky_golden_top",
+          "skyBottom": "sky_golden_bottom",
+          "exposure": 1.15,
+          "night": 0
+        },
+        {
+          "hour": 18.8,
+          "label": "Sunset",
+          "sunAzimuth": 276,
+          "sunElevation": 7,
+          "sunColor": "glade_sun_sunset",
+          "sunIntensity": 2.58,
+          "shadowIntensity": 0.78,
+          "hemiSky": "rime_sky",
+          "hemiGround": "glade_hemi_sunset_ground",
+          "hemiIntensity": 1.17,
+          "envIntensity": 0.14,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.18,
+          "night": 0.12
+        },
+        {
+          "hour": 19.7,
+          "label": "Dusk",
+          "sunAzimuth": 278,
+          "sunElevation": 3,
+          "sunColor": "sun_dusk",
+          "sunIntensity": 0.8,
+          "shadowIntensity": 0.45,
+          "hemiSky": "rime_sky",
+          "hemiGround": "hemi_dusk_ground",
+          "hemiIntensity": 0.89,
+          "envIntensity": 0.22,
+          "skyTop": "sky_dusk_top",
+          "skyBottom": "sky_dusk_bottom",
+          "exposure": 1.03,
+          "night": 0.55
+        },
+        {
+          "hour": 20.8,
+          "label": "Evening",
+          "sunAzimuth": 258,
+          "sunElevation": 30,
+          "sunColor": "rime_sky",
+          "sunIntensity": 0.62,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rime_sky",
+          "hemiGround": "rime_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 0.95
+        },
+        {
+          "hour": 24,
+          "label": "Midnight",
+          "sunAzimuth": 250,
+          "sunElevation": 48,
+          "sunColor": "rime_sky",
+          "sunIntensity": 0.62,
+          "shadowIntensity": 0.6,
+          "hemiSky": "rime_sky",
+          "hemiGround": "rime_stone",
+          "hemiIntensity": 0.8,
+          "envIntensity": 0.14,
+          "skyTop": "sky_night_top",
+          "skyBottom": "sky_night_bottom",
+          "exposure": 1.05,
+          "night": 1
+        }
+      ],
+      "dayGrade": { "color": "rime_sun", "strength": 0.075 },
+      "nightGrade": { "color": "rime_sky", "strength": 0.24 },
+      "gradeChroma": 0.69,
+      "heroNight": 0.38,
+      "cloudShadow": { "opacity": 0.25, "cool": "rime_sky" }
+    },
+    "night": { "pool": { "radius": 0.6, "strength": 1.1, "color": "rime_petal" } },
+    "mist": {
+      "color": "rime_sky",
+      "density": 0.58,
+      "height": 0.35,
+      "scale": 0.65,
+      "drift": 0.06,
+      "hours": [4.4, 6.4, 9.2],
+      "rain": 0.4
+    },
+    "weather": {
+      "storm": { "minRain": 0.6, "every": [7, 16], "thunderDelay": [0.7, 1.6], "flash": 1.6 },
+      "rainbow": { "afterRain": 0.4, "fadeIn": 5, "hold": 30, "fadeOut": 10, "opacity": 0.45, "radius": 4.2 }
+    },
+    "breeze": {
+      "trees": { "gain": 7 },
+      "bushes": 3,
+      "creatures": { "lean": 10, "roll": 7, "flutter": 16, "squint": 0.6 }
+    },
+    "leaves": { "rateScale": 0.78, "cap": 48, "groundLife": 6, "flutter": 1.1, "landRipple": 0.31 },
+    "water": {
+      "shallow": "rime_surf",
+      "deep": "rime_deep",
+      "foam": "rime_sun",
+      "opacity": 0.91,
+      "roughness": 0.14,
+      "envIntensity": 1.07,
+      "reflectionColor": "rime_sky",
+      "reflectionStrength": 0.29,
+      "waveSpeed": 0.83,
+      "rippleStrength": 1.2,
+      "causticStrength": 0.25,
+      "causticTint": "rime_sun",
+      "drift": { "strength": 0.32, "scale": 3.2, "speed": 0.63, "swirl": 0.06 }
+    },
+    "weatherStart": { "mode": "snow", "intensity": 0.29 },
+    "floating": { "initial": 0, "ambientMax": 0, "shoreRate": 0 },
+    "moon": { "intensity": 1.1, "color": "moonlight_ice" }
+  }
+}
